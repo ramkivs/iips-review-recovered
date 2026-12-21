@@ -1,0 +1,170 @@
+{
+  "specId": "W11-EV-CM-INTAKE-001",
+  "status": "AWAITING_EXTRACTION_AND_PRIOR_VINTAGES",
+  "prepared": "2026-12-21",
+  "authorityContext": "PA-W11-VER-01 Gate Rev 7 (Phase 0): sector.capital-markets admitted PENDING_VERIFICATION with declared floor 8 observations / 5 band families / 2 fiscal years, sector-coverage executor capital-markets-subsegment-coverage + genuine-not-applicable. Engine NOT ENTERED (blocked E-06/E-07). This spec prepares evidence intake only; it authorises no qualification, scoring, corpus freeze, or registry movement. Corpus remains NOT_ASSEMBLED until a PA act freezes it (qualification/wave3-e06-corpus-spec.json).",
+  "issuerSelection": {
+    "engineId": "sector.capital-markets",
+    "ies": "IES-008",
+    "engineVersion": "3.0.0",
+    "firstIssuerProfile": "Listed asset-management company (mutual-fund AMC) — exercises CM-001/CM-002 genuinely. A brokerage-only first corpus would leave CM-001 NOT_APPLICABLE (residual CMK-R1 renormalisation) and under-exercise the declared floor; brokerage coverage belongs in a later observation set.",
+    "subsegmentSelectorValues": [
+      "asset-management",
+      "amc",
+      "asset-manager",
+      "mutual-fund"
+    ],
+    "periodsNeeded": [
+      "FY24",
+      "FY25",
+      "FY26 (3 closes -> 2 YoY growth observations; floor years = 2)"
+    ],
+    "selected": {
+      "issuerId": "HDFCAMC",
+      "legalName": "HDFC Asset Management Company Limited (operator-asserted selection)",
+      "sourceManifest": "manifest.json (operator-generated 2026-12-21T07:16:11Z)",
+      "primarySource": {
+        "file": "HDFCAMC_AR_2025_2026.pdf",
+        "bytes": 31712136,
+        "sha256Prefix": "96BE0CD9D143",
+        "sourceUrl": "https://files.hdfcfund.com/s3fs-public/2026-06/Annual%20Report%20for%20the%20Financial%20Year%202025-26_0.pdf"
+      },
+      "missingVintages": [
+        "FY23 AR (2023)",
+        "FY24 AR (2024) — FY26 AR comparatives/trend tables may partially cover; extraction scan will show"
+      ],
+      "pdfCountOnHand": 1
+    }
+  },
+  "requiredInputs": [
+    {
+      "inputId": "CM_AUM",
+      "derives": [
+        "CM-001 bandAum (closing AUM level)",
+        "CM-002 CM_AUM_GROWTH_YOY_PCT (closing-to-closing)"
+      ],
+      "definition": "Assets under management at fiscal year end, INR crore, on the company's disclosed basis (state whether mutual-fund only or total incl. PMS/alternates if both printed).",
+      "neededForPeriods": [
+        "FY23 (t-1 base)",
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "Annual report MD&A / business review AUM disclosure, or AMFI-sourced ranking table reproduced in the AR; record printed label, PDF page, exact figure.",
+      "format": {
+        "value": "decimal INR crore",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string",
+        "basis": "CLOSING | AVERAGE (must be CLOSING for CM-002 derivation)"
+      }
+    },
+    {
+      "inputId": "CM_NET_FLOWS",
+      "derives": [
+        "CM-008 net flows (inflow/outflow read)"
+      ],
+      "definition": "Net flows for the fiscal year (gross sales minus redemptions), INR crore, as disclosed or as derivable from the AUM bridge (opening + net flows + market movement = closing) — state which.",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "MD&A 'net inflows' disclosure or AUM movement table; if only derivable, record the bridge components (opening, MTM/other, closing) so the derivation is auditable.",
+      "format": {
+        "value": "decimal INR crore (signed)",
+        "locator": "PDF page + printed label or bridge note",
+        "printedAs": "verbatim string",
+        "basis": "DISCLOSED | DERIVED_FROM_BRIDGE (+ components)"
+      }
+    },
+    {
+      "inputId": "CM_COST_TO_INCOME",
+      "derives": [
+        "CM-004 cost-to-income (LOWER_BETTER band family)"
+      ],
+      "definition": "Cost-to-income ratio, percent: operating expenses (excl. finance/VAT pass-throughs per company's own ratio definition) over operating income. Record the company's own definition verbatim if printed.",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "MD&A key-ratios disclosure or computed from P&L notes (employee + other operating expenses vs revenue from operations) — if computed, retain both components with locators; never substitute a differently-defined ratio silently.",
+      "format": {
+        "value": "decimal percent",
+        "locator": "PDF page + printed label (or component locators)",
+        "printedAs": "verbatim string",
+        "basis": "DISCLOSED_RATIO | COMPUTED (+ components)"
+      }
+    },
+    {
+      "inputId": "CM_RECURRING_REVENUE_PCT",
+      "derives": [
+        "CM-005 recurring revenue share"
+      ],
+      "definition": "Share of revenue that is recurring (mutual-fund management/advisory fees on AUM), percent of total revenue from operations. State numerator definition (management fees only vs incl. advisory/PMS recurring fees).",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "Revenue note disaggregation (Ind AS 115) + MD&A revenue-mix disclosure.",
+      "format": {
+        "value": "decimal percent",
+        "locator": "PDF page + note number + printed label",
+        "printedAs": "verbatim string",
+        "basis": "DISCLOSED | COMPUTED (+ components)"
+      }
+    },
+    {
+      "inputId": "CM_MARKET_SHARE",
+      "derives": [
+        "CM-006 market share"
+      ],
+      "definition": "Share of industry AUM, percent. State denominator explicitly (AMFI industry average AUM vs closing industry AUM; MF-only vs incl. alternatives).",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "MD&A competitive-position disclosure or AMFI ranking table in the AR; record rank + share + denominator basis as printed.",
+      "format": {
+        "value": "decimal percent",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string",
+        "basis": "DISCLOSED (denominator stated)"
+      }
+    },
+    {
+      "inputId": "FINANCIAL_BASE",
+      "derives": "Supporting P&L/balance-sheet context for the observation record (revenue, PAT, equity, assets) in the bundle's customary shape.",
+      "definition": "REVENUE_FROM_OPERATIONS, NET_PROFIT (attributable), TOTAL_EQUITY, TOTAL_ASSETS per fiscal year with locators — same discipline as the WI8 bundle.",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "locateIn": "Consolidated P&L and balance sheet.",
+      "format": {
+        "value": "decimal INR crore",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string"
+      }
+    }
+  ],
+  "notRequired": [
+    "Share prices / market capitalisation — the CM v3.0.0 field contract (CM-001..CM-008) carries no valuation-multiple field; no R-6 price pull is needed (contrast Industrials). CM-003/CM-007 are declared-but-unread in the engine (no canonical TER/brokerage metric) — engine-internal, covered by residual scope, nothing to intake.",
+    "Segment revenue splits beyond the recurring-revenue definition above."
+  ],
+  "acceptanceRules": [
+    "Every value carries a verbatim printed string, PDF page (and note number where applicable), and fiscal period — the WI8 bundle discipline.",
+    "Basis stated wherever the metric admits variants: AUM closing vs average; flows disclosed vs bridge-derived; cost-to-income definition; market-share denominator. An unstated basis is an intake defect, not a detail.",
+    "No estimates, no substitution (no average-AUM standing in for closing; no group-level figures for a listed-entity perimeter without disclosure).",
+    "If an input is genuinely not disclosed, record NOT_DISCLOSED with pages searched — the same fail-closed posture as the KEC aftermarket item; the gate executor + genuine-not-applicable rule adjudicate, intake does not improvise.",
+    "Scale: INR crore as printed. Fiscal years ended 31 March."
+  ],
+  "onReceipt": [
+    "Assemble the CM bundle in this directory (data-extraction.json in WI8 shape + locators), audit cross-checks (AUM bridge tie-out; share% x industry denominator vs disclosed AUM).",
+    "Run the v3.0.0 profile resolution as a governed fixture (expect CM-001/002/004/005/006/008 resolved on an AMC; refuse with named gaps on anything missing).",
+    "Exercise the adapter path (apiVersion '3.0') and record outcomes. Corpus freeze (E-06) and entry remain PA acts under PA-W11-VER-01 — this spec authorises none of them."
+  ]
+}

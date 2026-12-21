@@ -1,0 +1,547 @@
+{
+  "deltaId": "WI8-KEC-INDUSTRIALS-V2-DELTA",
+  "specRef": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/delta-intake-v2-spec.json",
+  "status": "KEC2_IMPLEMENTED_KEC1_PENDING_IMPLEMENTATION",
+  "prepared": "2026-12-21",
+  "issuerId": "IN:CIN:L45200MH2005PLC152061",
+  "securityId": "IN:ISIN:INE389H01022",
+  "profileVersion": "2.0.0",
+  "sourceScale": "CRORE",
+  "liveQualificationAllowed": false,
+  "provenance": "Values asserted by the operator-side extraction (SHA-256 prefixes per source PDF recorded per locator). Source PDFs not transferred into this repository; locators recorded as asserted and re-verifiable against the named PDFs. UPDATE 2026-12-21: kec_arena_slices.txt transferred and stored beside this file (ingest-input/kec_arena_slices.txt) — it covers the order-book/intake/financial locator pages for FY23-FY26 ARs, but only 1 of the 21 indexed aftermarket hit pages (see audit.aftermarketCoverage). No value in this file authorises qualification, scoring, or registry movement (PA-B4-QUAL-01 NOT PASSED).",
+  "items": [
+    {
+      "inputId": "IN_ORDER_BOOK_CLOSE",
+      "printedLabel": "Order Book (as on March 31)",
+      "basis": "DISCLOSED_CONSOLIDATED_BASIS_UNVERIFIED",
+      "locators": [
+        {
+          "period": "FY23",
+          "sourceFile": "FY 2022–23 Integrated Annual Report.pdf",
+          "sha256Prefix": "4EF4016C2C63",
+          "pdfPage": 5,
+          "alsoOnPages": [
+            7
+          ],
+          "role": "REFERENCE_BASE",
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "sha256Prefix": "E31DF7201C73",
+          "pdfPage": 5,
+          "alsoOnPages": [
+            7
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "sha256Prefix": "64CBE63313AD",
+          "pdfPage": 5,
+          "alsoOnPages": [
+            10
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "pdfPage": 7,
+          "alsoOnPages": [
+            11
+          ],
+          "status": "EXTRACTED"
+        }
+      ],
+      "printedAs": {
+        "FY23": "30,553 Crore",
+        "FY24": "29,644 Crore",
+        "FY25": "33,398 Crore",
+        "FY26": "36,267 Crore"
+      },
+      "values": {
+        "FY23": 30553.0,
+        "FY24": 29644.0,
+        "FY25": 33398.0,
+        "FY26": 36267.0
+      }
+    },
+    {
+      "inputId": "IN_ORDER_INTAKE_t",
+      "printedLabel": "Order Intake",
+      "basis": "GROSS_OR_NET_UNVERIFIED_IN_SLICE",
+      "locators": [
+        {
+          "period": "FY23",
+          "sourceFile": "FY 2022–23 Integrated Annual Report.pdf",
+          "sha256Prefix": "4EF4016C2C63",
+          "pdfPage": 6,
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "sha256Prefix": "E31DF7201C73",
+          "pdfPage": 6,
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "sha256Prefix": "64CBE63313AD",
+          "pdfPage": 5,
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "pdfPage": 7,
+          "status": "EXTRACTED"
+        }
+      ],
+      "printedAs": {
+        "FY23": "22,378 Crore",
+        "FY24": "18,102 Crore",
+        "FY25": "24,689 Crore",
+        "FY26": "25,280 Crore"
+      },
+      "values": {
+        "FY23": 22378.0,
+        "FY24": 18102.0,
+        "FY25": 24689.0,
+        "FY26": 25280.0
+      }
+    },
+    {
+      "inputId": "CONTRACT_ASSETS_UNBILLED",
+      "printedLabel": "Contract assets (Note 20, net of ECL)",
+      "basis": "NET_OF_ECL_CONSOLIDATED_CRORE",
+      "locators": [
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "sha256Prefix": "E31DF7201C73",
+          "pdfPage": 100,
+          "note": "20",
+          "confirmedIn": [
+            "AR_27014 p.111",
+            "AR_27014 p.126"
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "sha256Prefix": "64CBE63313AD",
+          "pdfPage": 111,
+          "note": "20",
+          "confirmedIn": [
+            "AR_27014 p.126",
+            "AR_30057 p.118",
+            "AR_30057 p.133"
+          ],
+          "status": "EXTRACTED"
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "pdfPage": 118,
+          "note": "20",
+          "confirmedIn": [
+            "AR_30057 p.133"
+          ],
+          "status": "EXTRACTED"
+        }
+      ],
+      "printedAs": {
+        "FY24": "9,088.37",
+        "FY25": "11,043.51",
+        "FY26": "12,127.56"
+      },
+      "values": {
+        "FY24": 9088.37,
+        "FY25": 11043.51,
+        "FY26": 12127.56
+      }
+    },
+    {
+      "inputId": "IN_AFTERMARKET_SHARE_PCT",
+      "printedLabel": "Aftermarket / spares / service revenue share",
+      "basis": "NOT_DISCLOSED_FULL_LOCATOR_SET_VERIFIED",
+      "locators": [
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "sha256Prefix": "E31DF7201C73",
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
+            22,
+            24,
+            107,
+            113,
+            123,
+            158,
+            165,
+            174
+          ],
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 8
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "sha256Prefix": "64CBE63313AD",
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
+            16,
+            57,
+            124,
+            134,
+            177,
+            186
+          ],
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 6
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
+            97,
+            126,
+            132,
+            142,
+            179,
+            186,
+            195
+          ],
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 7
+        }
+      ],
+      "printedAs": {
+        "FY24": "NOT_DISCLOSED",
+        "FY25": "NOT_DISCLOSED",
+        "FY26": "NOT_DISCLOSED"
+      },
+      "values": {
+        "FY24": null,
+        "FY25": null,
+        "FY26": null
+      },
+      "verificationNote": "2026-12-21 FULL-LOCATOR-SET verification, artifacts transferred and independently re-grepped in-repo: 21/21 indexed hit pages in evidence (FY24 8/8, FY25 6/6 incl. p.57 in kec_arena_slices.txt, FY26 7/7 in kec_aftermarket_20pages.txt); aftermarket 0 hits corpus-wide; spares hits are inventory/consumption lines only; no aftermarket/spares/service revenue-share percentage disclosed FY24-FY26. Supersedes §16.547 snippet basis; §16.546 partial-coverage audit preserved as audit.aftermarketCoverageHistory."
+    },
+    {
+      "inputId": "SHARES_OUTSTANDING_AND_PRICE",
+      "printedLabel": "Equity Shares Outstanding (FV Rs. 2) & R-6 closing price",
+      "basis": "SHARES_EXTRACTED_R6_RAW_BHAVCOPY_ATTACHED",
+      "locators": [
+        {
+          "period": "FY24",
+          "sharesSourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "sha256Prefix": "64CBE63313AD",
+          "sharesPdfPage": 112,
+          "note": "23 (also p.126)",
+          "priceSource": null,
+          "priceDate": null,
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20240328_F_[0000.csv.zip]",
+          "priceSha256Prefix": "d4c35cb71965",
+          "priceTradeDate": "2024-03-28",
+          "exchange": "NSE"
+        },
+        {
+          "period": "FY25",
+          "sharesSourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "sharesPdfPage": 119,
+          "note": "23 (also AR_27014 p.112/126, AR_30057 p.133)",
+          "priceSource": null,
+          "priceDate": null,
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20250328_F_[0000.csv.zip]",
+          "priceSha256Prefix": "410d265f4a8d",
+          "priceTradeDate": "2025-03-28",
+          "exchange": "NSE"
+        },
+        {
+          "period": "FY26",
+          "sharesSourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "sha256Prefix": "0D47EC97E52B",
+          "sharesPdfPage": 119,
+          "note": "23 (also p.133)",
+          "priceSource": null,
+          "priceDate": null,
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20260330_F_[0000.csv.zip]",
+          "priceSha256Prefix": "8dc55f1ff968",
+          "priceTradeDate": "2026-03-30",
+          "exchange": "NSE"
+        }
+      ],
+      "printedAs": {
+        "FY24": "shares=257,088,370 | r6PriceInr=694.25 (2024-03-28)",
+        "FY25": "shares=266,200,000 | r6PriceInr=782.75 (2025-03-28)",
+        "FY26": "shares=266,200,000 | r6PriceInr=511.30 (2026-03-30)"
+      },
+      "values": {
+        "FY24": {
+          "sharesOutstanding": 257088370,
+          "r6PriceInr": 694.25
+        },
+        "FY25": {
+          "sharesOutstanding": 266200000,
+          "r6PriceInr": 782.75
+        },
+        "FY26": {
+          "sharesOutstanding": 266200000,
+          "r6PriceInr": 511.3
+        }
+      },
+      "corporateActionAdjustment": "NO_SPLIT_BONUS_RIGHTS_DIVIDENDS_POST_WINDOW",
+      "exchange": "NSE",
+      "isin": "INE389H01022",
+      "symbol": "KEC",
+      "verificationNote": "2026-12-21: R-6 closes from NSE UDiFF BhavCopy daily files now RECEIVED into ingest-input/ (BhavCopy_NSE_CM_0_0_0_{20240328,20250328,20260330}_F_0000.csv.zip). SHA-256 prefixes d4c35cb71965 / 410d265f4a8d / 8dc55f1ff968 MATCH file hashes. KEC rows re-derived in-repo: ISIN INE389H01022, SYMBOL KEC, SERIES EQ — ClsPric 694.25 (2024-03-28), 782.75 (2025-03-28), 511.30 (2026-03-30), each the last trading day of its FY. No split/bonus/rights in window (operator assertion; share-count step FY24->FY25 is issuance, EPS-audit corroborated). R-6 fit: closes within 7 days before period ends; implemented contract wants price >= filedAt within 7d of asOf for post-filing assessments (see fixtureProbe.rerun r6Anchoring)."
+    },
+    {
+      "inputId": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES",
+      "printedLabel": "Investments in associates and joint ventures (consolidated, equity-accounted)",
+      "basis": "NIL_OR_BELOW_ROUNDING_CONSOLIDATED_NOTE_10",
+      "locators": [
+        {
+          "period": "FY23",
+          "sourceFile": "FY 2022–23 Integrated Annual Report.pdf",
+          "pdfPage": 109,
+          "note": "10",
+          "alsoOnPages": [
+            141
+          ],
+          "alsoNote": "AOC-1 Part B p.141"
+        },
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "pdfPage": 112,
+          "note": "10",
+          "alsoOnPages": [
+            144
+          ],
+          "alsoNote": "AOC-1 Part B p.144"
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "pdfPage": 123,
+          "note": "10",
+          "alsoOnPages": [
+            156
+          ],
+          "alsoNote": "AOC-1 Part B p.156"
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "pdfPage": 130,
+          "note": "10",
+          "alsoOnPages": [
+            163
+          ],
+          "alsoNote": "AOC-1 Part B p.163"
+        }
+      ],
+      "printedAs": {
+        "FY23": "nil/below rounding",
+        "FY24": "nil/below rounding",
+        "FY25": "nil/below rounding",
+        "FY26": "nil/below rounding"
+      },
+      "values": {
+        "FY23": 0.0,
+        "FY24": 0.0,
+        "FY25": 0.0,
+        "FY26": 0.0
+      },
+      "verificationNote": "2026-12-21: operator Note 10 + AOC-1 Part B locator set; in-repo scan kec_note10_jv_scan.txt corroborates the structure — no equity-accounted associate/JV carrying values appear in any hit context across the four ARs. The only named 'Associate' entity, Swallow Associates LLP (26.36% -> 25.45%), is a shareholder in KEC itself (share-capital note), not an investee. Al-Sharif JV (51.10%, Saudi Arabia) and other project JVs are Ind AS 111 joint operations ('not jointly controlled' per Note 50(a)/49(a)), proportionately consolidated — correctly outside L-036. Note 10 table pages themselves are locator-asserted (keyword scan, not full-page dumps)."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Closing share counts corroborated by EPS x shares vs NET_PROFIT_ATTRIBUTABLE_TO_OWNERS (bundle)",
+        "result": "PASS within weighted-average tolerance",
+        "detail": "FY24 +0.01%, FY26 +0.00%; FY25 +1.68% — consistent with a mid-year issuance (257,088,370 -> 266,200,000) making the weighted-average denominator smaller than the closing count. No contradiction."
+      },
+      {
+        "check": "Order-book roll-forward: closing vs opening + intake - revenue (bundle revenue)",
+        "result": "COHERENT, basis still formally unverified",
+        "detail": "Gaps +903 cr (FY24), +912 cr (FY25), +1,095 cr (FY26), ~3% each year: closing exceeds the roll-forward, consistent with forex retranslation on the overseas order book. Arithmetic cannot prove the net-of-cancellations basis (PA-PH-A-11); the basis flag stays GROSS_OR_NET_UNVERIFIED_IN_SLICE until the intake-definition wording is produced."
+      },
+      {
+        "check": "Derived v2 metrics from asserted values",
+        "result": "RECORDED",
+        "detail": "backlog/revenue FY24 1.489x, FY25 1.529x, FY26 1.543x; book-to-bill 0.909 / 1.130 / 1.075; order growth (on asserted intake) FY24 -19.1%, FY25 +36.4%, FY26 +2.4%; project-risk exposure 45.6% / 50.6% / 51.6% of revenue."
+      },
+      {
+        "check": "FY23 contract-assets comparative restatement",
+        "result": "NOTED",
+        "detail": "FY23 comparative on FY2023-24 AR p.100 is 7,465.61 cr vs the unadjusted 6,241.18 cr printed in FY2022-23 AR p.96. FY23 unbilled is not required by the v2 profile (FY24-FY26 needed); recorded so no future consumer silently mixes vintages."
+      },
+      {
+        "check": "Aftermarket revenue-share disposition (all indexed hit pages snippet-verified)",
+        "result": "NOT_DISCLOSED FY24-FY26",
+        "detail": "21/21 hit pages searched operator-side; hits are stores/spares inventory and consumption lines only. Consequence: aftermarketShare remains unresolvable under v2.0.0 (field is ALWAYS required, no NOT_APPLICABLE path per PA-B4-NA-GUARD) — a PA ruling input, not an intake-resolvable gap. KEC cannot qualify under the v2.0.0 profile unless the PA grants a bounded treatment."
+      },
+      {
+        "check": "L-036 associates/JV carrying value (Note 10 + AOC-1 Part B, FY23-FY26)",
+        "result": "NIL_OR_BELOW_ROUNDING — logged as-is",
+        "detail": "Scan corroboration: Al-Sharif JV = joint operation (Ind AS 111, proportionate consolidation; undistributed JO earnings are small equity lines, e.g. (34.80)/24.00 cr); EJP KEC JV dissolved 31-Mar-2025; Swallow Associates LLP is a KEC shareholder, not an investee. Residual PA confirmation: EV-bridge treatment of joint operations (share of JO debt/cash already in consolidated lines) — a treatment question, not an intake gap."
+      },
+      {
+        "check": "Order-intake basis wording (PA-PH-A-11 net-of-cancellations) across AR corpus",
+        "result": "UNPROVEN_IN_AR_CORPUS — AR corpus exhausted",
+        "detail": "kec_intake_basis_scan.txt: 12 'cancel' hits corpus-wide, all demat-nomination/guarantee-discharge boilerplate ('discharged, cancelled or have expired', cancelled cheque leaf, nomination opt-out). Intake figures are presented without any gross/net definition. Remaining route: one earnings-release/investor-presentation check (bounded, optional); if also silent, basis acceptance becomes a PA question (bounded residual on asserted intake) — orderGrowth stays provisional until then."
+      }
+    ],
+    "aftermarketCoverageHistory": {
+      "performed": "2026-12-21",
+      "method": "kec_arena_slices.txt (243,414 bytes, 7,012 lines; 4 ARs page-marked) full-text grep + hit-page coverage diff",
+      "grep": "'aftermarket' 0 hits; 'spares' 0 hits; no service-revenue-share percentage anywhere in slices; sole O&M mention is FY25 p.57 capability prose",
+      "coverage": "1 of 21 indexed hit pages present in slices (FY25 p.57, no disclosure found on it); 20 hit pages not produced (FY24 8/8 absent, FY25 5/6 absent, FY26 7/7 absent)",
+      "conclusion": "Status remains UNVERIFIED_SEARCH_LOG. NOT_DISCLOSED is NOT assertable: a negative cannot be proven over pages not in evidence. Slices for the 20 missing hit pages (or operator-side grep context lines for them) are the remaining proof owed."
+    },
+    "aftermarketCoverage": {
+      "performed": "2026-12-21",
+      "method": "Operator-side full locator set: all 21 indexed hit pages in evidence; grep over page set + kec_arena_slices.txt",
+      "indexedPagesTotal": 21,
+      "pagesInEvidence": 21,
+      "fullCorpusCoverage": true,
+      "grepHits": {
+        "aftermarketPctSplit": 0,
+        "sparesRevenueShare": 0
+      },
+      "evidenceArtifacts": [
+        "kec_arena_slices.txt",
+        "kec_aftermarket_20pages.txt",
+        "kec_aftermarket_grep.txt"
+      ],
+      "artifactsInRepo": "All three artifacts in ingest-input/ (kec_arena_slices.txt, kec_aftermarket_20pages.txt, kec_aftermarket_grep.txt)",
+      "conclusion": "NOT_DISCLOSED across FY24-FY26 on a full locator set — now verified in-repo against transferred artifacts. Qualification consequence unchanged: aftermarketShare blocks v2.0.0 absent a PA ruling.",
+      "inRepoVerification": "2026-12-21 independent check: 20pages structure = exactly the 20 missing hit pages (FY24 8, FY25 5, FY26 7; + FY25 p.57 in slices = 21/21); grep: aftermarket 0 hits across all three artifacts, spares 21 hits all inventory/consumption lines, 0 lines combining % with spares/aftermarket/service, 0 service-revenue lines. Operator counts confirmed."
+    }
+  },
+  "openItems": [
+    {
+      "item": "R-6 dated closing prices — RESOLVED (NSE BhavCopy, asserted pending raw-file upload)",
+      "blocks": [
+        "evEbitda / fcfYield — unblocked on price; probe re-run 2026-12-21 resolves both (see fixtureProbe.rerun)"
+      ],
+      "note": "Closes verified in-repo from raw BhavCopy files (hashes + KEC rows match; see item verificationNote). Residue is anchoring only: implemented R-6 wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
+    },
+    {
+      "item": "Order-intake basis — RULED KEC-3 ACCEPT_WITH_CAVEAT (effective on record)",
+      "blocks": [
+        "orderGrowth evidentiary standing (IN_ORDER_GROWTH_YOY_PCT derivation basis)"
+      ],
+      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
+    },
+    {
+      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED (implementation pending)",
+      "blocks": [
+        "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
+      ],
+      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
+    },
+    {
+      "item": "L-036 associates/JV — RULED KEC-4 CONFIRMED_OUTSIDE_L036 (effective on record)",
+      "blocks": [
+        "evEbitda (L-036 leg) — no longer an intake blocker; PA to confirm JO treatment in EV bridge"
+      ],
+      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
+    },
+    {
+      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL — IMPLEMENTED SS16.558 (93400ae)",
+      "blocks": [
+        "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
+      ],
+      "note": "capitalStructure CASH-SIDE-BOUND-NIL landed with 11 regression tests; ruled probe SS16.559 confirms evEbitda resolves from evidenced inputs (netDebt 4966.5 cr)."
+    }
+  ],
+  "fixtureProbe": {
+    "run": "2026-12-21, governed V6 fixture (FY26 evaluation, FY25 prior) built from WI8 bundle + this delta; v2.0.0 profile via qualifyIssuerToEngines (closing-balance derivations allowed)",
+    "outcome": "NOT_QUALIFIED 11/14 resolved — fail-closed exactly on the three genuinely open inputs",
+    "resolved": {
+      "subsegment": "eandc",
+      "archetype": "epc",
+      "ebitdaMarginPct": 7.02,
+      "revenueGrowthPct": 7.59,
+      "debtEbitdaX": 3.259,
+      "rocePct": 12.59,
+      "bookToBill": 1.0755,
+      "orderGrowthPct": 2.39,
+      "operatingMarginPct": 6.18,
+      "projectRiskExposurePct": 51.59,
+      "backlog": "RESOLVED (value carries the unit-basis caveat below)"
+    },
+    "refused": {
+      "evEbitda": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent (L-036 leg now evidenced nil FY23-FY26; joint-operation EV-bridge treatment is a PA confirmation, not an intake gap)",
+      "fcfYield": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent",
+      "aftermarketShare": "MISSING / FIELD_METRIC_ABSENT — now proven NOT_DISCLOSED (snippet-verified 2026-12-21); remains blocking under v2.0.0 absent a PA ruling (no NA path exists for this field)"
+    },
+    "caveats": [
+      "Unit basis: bundle/delta line items are INR crore as printed; governed V6 datasets carry line items in INR and the IN_ORDER_BOOK metric normalises from INR_CRORE, so the probe's backlog field value is inflated x10^7. Ratios formed wholly within one side (margins, debt/EBITDA, growth, exposures) are unaffected. A real governed build must convert line items crore -> INR.",
+      "NIL bindings supplied for CURRENT_INVESTMENTS / NON_CONTROLLING_INTEREST / PREFERENCE_CAPITAL per the bundle notReported record; INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES now evidenced nil/below-rounding FY23-FY26 (Note 10 + AOC-1 Part B, scan-corroborated) with Al-Sharif classified as an Ind AS 111 joint operation (PA confirmation on EV-bridge treatment).",
+      "orderGrowth resolved arithmetically on asserted intake; evidentiary standing remains provisional until the PA-PH-A-11 net-of-cancellations basis wording is produced.",
+      "Probe only: registry posture untouched (PENDING_VERIFICATION, liveQualificationAllowed=false); PA-B4-QUAL-01 remains NOT PASSED."
+    ],
+    "rerun": {
+      "date": "2026-12-21",
+      "label": "RULED-TREATMENT (KEC-2 implemented; KEC-1 ruled but not yet implemented)",
+      "setup": "KEC FY25/FY26 bundle values (Rs crore, CRORE scale); CURRENT_INVESTMENTS/NCI/PREFERENCE/ASSOCIATES as BOUND nils (BS/INVESTMENTS, BS/EQUITY, BS/PREFERENCE_SHARE_CAPITAL, BS/INVESTMENTS); datasetSchema V6; price 511.30 @2026-03-30 (BhavCopy-verified); asOf 2026-03-31; probe-only filedAt/observedAt anchoring + injected derived EBITDA/EBIT (1650.12/1452.74).",
+      "result": "13/14 required fields RESOLVED; sole blocker aftermarketShare MISSING (FIELD_METRIC_ABSENT) pending KEC-1 implementation after design-note sign-off. evEbitda RESOLVED from evidenced inputs: note '(price 511.3 x 266200000 = 136108060000) + netDebt 4966.5 + minority 0 + preference 0 - associatesAndJV 0) / EBITDA 1650.12' — raw 82483737.526 (pre-existing fixture unit artefact), unit-consistent 11.26x. fcfYield -1e-6 artefact (true -5.46%). OPTIONAL_ABSENT decision flags (governance etc.) are outside the 14 required checks.",
+      "tracker": "SS16.559"
+    }
+  },
+  "rulings": [
+    {
+      "id": "KEC-1",
+      "gate": "IN_AFTERMARKET_SHARE_PCT",
+      "selection": "WAIVER_GRANTED",
+      "effect": "Bounded waiver stands in place of the missing field at qualification layer; raw evidence unchanged (NOT_DISCLOSED). Waiver terms (pillar treatment, scope, expiry) to be stated in the PA instrument.",
+      "implementationStatus": "RULED_PENDING_IMPLEMENTATION — scorer/profile waiver mechanism is follow-on engineering (RD-02-style bounded treatment); KEC does not qualify until implemented + tested."
+    },
+    {
+      "id": "KEC-2",
+      "gate": "W07 cash-side CURRENT_INVESTMENTS",
+      "selection": "A_BOUND_NIL",
+      "effect": "Bound NIL_BY_DISCLOSURE (correct BS class, filer presents no such line) counts as zero on the cash side for no-line issuers; zero-fill otherwise remains prohibited.",
+      "implementationStatus": "RULED_PENDING_IMPLEMENTATION — capitalStructure Option B amendment + tests required; probe variant B already demonstrates the arithmetic (EV/EBITDA ~11.26x converted)."
+    },
+    {
+      "id": "KEC-3",
+      "gate": "PA-PH-A-11 intake basis",
+      "selection": "ACCEPT_WITH_CAVEAT",
+      "effect": "Asserted order intake accepted for IN_ORDER_GROWTH_YOY_PCT with written caveat (basis unproven in AR corpus; optional investor-deck check may still be filed).",
+      "implementationStatus": "EFFECTIVE_ON_RECORD — no code change; caveat carried in this file."
+    },
+    {
+      "id": "KEC-4",
+      "gate": "L-036 / EV bridge (Al-Sharif JV)",
+      "selection": "CONFIRMED_OUTSIDE_L036",
+      "effect": "Ind AS 111 joint-operation treatment confirmed; L-036 stays 0.0 cr FY23-FY26.",
+      "implementationStatus": "EFFECTIVE_ON_RECORD — no change (already the treated position)."
+    }
+  ]
+}

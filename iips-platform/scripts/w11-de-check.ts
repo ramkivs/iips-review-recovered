@@ -6,7 +6,7 @@
  * enforces that from three directions:
  *
  *   1. **The specification reproduces** — the gate, its template and its document still agree with the code
- *      that generates them, and all 33 acceptance criteria are covered by the exit criteria.
+ *      that generates them, and all acceptance criteria (11 per engine) are covered by the exit criteria.
  *   2. **The state cannot outrun the evidence** — a filled role has a holder, a claimed observation set has a
  *      dataset digest and an archived path, a signed disposition has a real bound and the Gate Owner's name,
  *      and no verdict may claim `VERIFIED` while the specification says the engine is not entered.
@@ -95,8 +95,8 @@ check('the record template reproduces its digest', template.digest === freshTemp
 check('eight entry criteria', gate.entryCriteria.length === 8, String(gate.entryCriteria.length));
 check('thirteen exit criteria', gate.exitCriteria.length === 13, String(gate.exitCriteria.length));
 check('four named role slots', gate.roles.length === 4, String(gate.roles.length));
-check('three observation floors', gate.observationFloors.length === 3, String(gate.observationFloors.length));
-check('six residual treatments', gate.residualTreatments.length === 6, String(gate.residualTreatments.length));
+check('seven observation floors', gate.observationFloors.length === 7, String(gate.observationFloors.length));
+check('eleven residual treatments', gate.residualTreatments.length === 11, String(gate.residualTreatments.length));
 
 const acceptance = buildAcceptanceEvidence();
 const acceptanceIds = acceptance.engines[0].criteria.map((criterion) => criterion.id);
@@ -119,10 +119,10 @@ check(
 
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
-check('acceptance basis reports 33 / 33 / 0 / 0', gate.basis.acceptance.criteria === 33 && gate.basis.acceptance.pass === 33 && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
+check('acceptance basis reports every criterion passing with 0 open / 0 fail', gate.basis.acceptance.pass === gate.basis.acceptance.criteria && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
 const manifest = buildPinManifestCurrentV14();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
-check('ratification basis is the single instrument', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true);
+check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 7);
 
 /* 4. The state cannot outrun the evidence ------------------------------------- */
 const state = JSON.parse(read(STATE_ARTIFACT));
@@ -237,15 +237,18 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the sole unentered engine (sector.healthcare) still records a blocking criterion',
-  unenteredEngines.length === 1 &&
-    unenteredEngines[0].engineId === 'sector.healthcare' &&
-    unenteredEngines[0].blocking.length > 0,
+  'the five unentered engines (healthcare + Wave-3 four) each record a blocking criterion',
+  unenteredEngines.length === 5 &&
+    unenteredEngines.some((e: any) => e.engineId === 'sector.healthcare' && e.blocking.length > 0) &&
+    unenteredEngines.every((e: any) => e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
-  'evidence acquisition is the only thing still blocking the unentered engine',
-  unenteredEngines.every((engine: any) => engine.blocking.length === 1 && engine.blocking[0] === 'E-06'),
+  'evidence acquisition is the only thing still blocking the unentered engines',
+  /* Gate Rev 7: healthcare is blocked by E-06 alone; the Wave-3 four by E-06 + E-07 (declared
+   * residuals with no dispositions yet) — both are evidence acquisition, never paperwork. */
+  unenteredEngines.every((engine: any) =>
+    engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
 );
 check(
@@ -261,14 +264,14 @@ check(
       ?.exitCriteria.every((criterion: any) => criterion.status === 'NOT ADJUDICATED' && criterion.adjudicatedBy === null),
   ),
 );
-check('no engine is blocked by a paperwork criterion', gate.engines.every((engine: any) => !engine.blocking.some((id: string) => ['E-04', 'E-05', 'E-07'].includes(id))));
+check('no engine is blocked by a paperwork criterion', gate.engines.every((engine: any) => !engine.blocking.some((id: string) => ['E-04', 'E-05'].includes(id))));
 
 /* 5. Downstream ordering ------------------------------------------------------- */
 check('the downstream sequence is gate → registry → routing', JSON.stringify(gate.downstream.sequence.map((step: string) => step.split(' ')[0])) === JSON.stringify(['gate', 'registry', 'opt-in']));
 check('five forbidden shortcuts are recorded', gate.downstream.forbiddenShortcuts.length === 5, String(gate.downstream.forbiddenShortcuts.length));
 check('the rule that a pass is not a certification is recorded', gate.downstream.rules.some((rule: string) => /not a certification/.test(rule)));
 check('the no-silent-fallback rule is recorded', gate.downstream.rules.some((rule: string) => /no silent/.test(rule)));
-check('G-3 is excluded by rule', gate.downstream.rules.some((rule: string) => /G-3/.test(rule)) && gate.downstream.rules.some((rule: string) => /ungranted/.test(rule)));
+check('Wave-3 (G-3) engines are admitted by rule, under the same terms', gate.downstream.rules.some((rule: string) => /Wave-3/.test(rule) && /admitted to this gate at Revision 7/.test(rule)));
 
 /* 6. The document -------------------------------------------------------------- */
 const document = read(GATE_FILE);

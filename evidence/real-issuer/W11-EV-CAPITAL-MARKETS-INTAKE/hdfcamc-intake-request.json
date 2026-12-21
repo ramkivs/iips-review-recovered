@@ -1,0 +1,63 @@
+{
+  "specId": "CAPITAL-MARKETS-INTAKE-V1",
+  "wave": "Wave-3",
+  "sector": "Capital Markets",
+  "issuerId": "HDFCAMC",
+  "status": "EXTRACTED_PARTIALLY_FAIL_CLOSED",
+  "liveQualificationAllowed": false,
+  "provenance": "Operator-supplied intake spec + manifest (2026-12-21). PDF on operator side (G:\\W05_Filings\\AMC\\HDFCAMC); not transferred into repo. Extraction via operator-side pypdf scan (hdfcamc_fy26_cm_scan.txt) pending upload.",
+  "sourceManifest": {
+    "file": "HDFCAMC_AR_2025_2026.pdf",
+    "sha256Prefix": "96BE0CD9D143",
+    "missingYearTags": [
+      "2023",
+      "2024"
+    ],
+    "fy25Ar": {
+      "file": "HDFCAMC_AR_2024_2025.pdf",
+      "sha256": "a2842968c9fe4f00d5e9b330ce3591581c848f089facc4e66ddd7c0338314d5f",
+      "pages": 324,
+      "transferred": true,
+      "extracts": "hdfcamc_fy25ar_extracts.txt"
+    }
+  },
+  "fields": {
+    "AUM_CLOSING_OR_QAAUM": {
+      "FY23": null,
+      "FY24": null,
+      "FY25": null,
+      "FY26": null,
+      "status": "EXTRACTED_CLOSING",
+      "basisNote": "Contract needs CLOSING AUM for CM-001/CM-002 (CM_AUM_GROWTH_YOY_PCT is closing-to-closing). Extract closing AND QAAUM as separately labelled values; never substitute average for closing."
+    },
+    "NET_INFLOWS": {
+      "FY24": null,
+      "FY25": null,
+      "FY26": null,
+      "status": "NOT_DISCLOSED_FULL_CORPUS",
+      "basisNote": "State disclosed vs bridge-derived (opening + net flows + market movement = closing); retain bridge components if derived."
+    },
+    "COST_TO_INCOME_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "basis": "NOT_STATED_IN_AR",
+      "status": "COMPUTED_DEFINITION_NOT_DISCLOSED_FULL_PDF",
+      "basisNote": "Record the company's own ratio definition verbatim from the scan (numerator/denominator); if only components disclosed, compute and retain both."
+    },
+    "RECURRING_FEE_SHARE_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "status": "EXTRACTED_COMPUTED",
+      "basisNote": "Numerator definition to state (management fees on AUM; incl./excl. advisory & PMS recurring fees)."
+    },
+    "MARKET_SHARE_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "denominator": "AMFI closing industry AUM ₹73.7L cr (Mar-26, MD&A Outlook)",
+      "status": "EXTRACTED_FY25_FY26",
+      "basisNote": "Denominator must be stated (AMFI industry average vs closing MF AUM; MF-only vs incl. alternatives); rank if printed."
+    }
+  },
+  "nextArtifactOwed": "hdfcamc_fy26_cm_scan.txt (operator pypdf keyword scan of HDFCAMC_AR_2025_2026.pdf) — upload to workspace; line-grep scans fragment tables, so if AUM/ratio tables come through broken, page-text dumps of the MD&A highlights + AUM tables are the fallback.",
+  "extractionRef": "hdfcamc-extraction.json"
+}

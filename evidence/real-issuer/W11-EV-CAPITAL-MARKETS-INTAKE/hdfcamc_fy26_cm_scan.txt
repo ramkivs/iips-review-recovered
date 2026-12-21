@@ -1,0 +1,52 @@
+--- p.5 (1 line hits, table_score=4) ---
+Assets Under Management
+--- p.17 (3 line hits, table_score=7) ---
+Assets Under Management   (H in Crore)
+2.  March 2021 has been taken as the base for CAGR calculation. Assets under management and actively managed equity-oriented AUM in March 2021 were H 3,95,476 Crore and H 1,65,381
+3. Assets under management (AUM) refers to month-end closing AUM.
+--- p.18 (1 line hits, table_score=0) ---
+assets under management exceeding
+--- p.19 (1 line hits, table_score=0) ---
+industry assets under management are
+--- p.58 (7 line hits, table_score=5) ---
+The industry’s AUM has delivered a CAGR of approximately 19% over the past five years, with cumulative net inflows exceeding
+The momentum continued during FY 2025-26. The industry recorded total net inflows of I 7.4 Lakh Crore, with equity-oriented
+Crore into Gold and Silver ETFs. Debt-oriented funds and liquid funds recorded net inflows of approximately I6,600 Crore and
+FY 2025-26 marked the fourteenth consecutive year of positive net inflows for the mutual fund industry. This streak has endured
+Industry QAAUM (Mar-26)
+Net Inflows (FY26)
+Closing AUM
+--- p.59 (1 line hits, table_score=6) ---
+Closing AUM
+--- p.61 (2 line hits, table_score=11) ---
+Revenue from Operations comprises of investment management fees from Mutual Fund and portfolio management services
+Investment management fees from Mutual Fund consists of fees from various schemes which invest in different categories of
+--- p.71 (1 line hits, table_score=0) ---
+affecting assets under management and revenues. The
+--- p.76 (3 line hits, table_score=11) ---
+Assets under Management (AUM) of HDFC Mutual Fund
+India in terms of total AUM with a market share of 11.4%, based
+on closing AUM as on March 31, 2026. The actively managed
+--- p.77 (1 line hits, table_score=0) ---
+mentioned funds and has Assets under Management of
+--- p.96 (1 line hits, table_score=3) ---
+Monthly Average Assets Under Management (MAAUM) for March 2026 reflect a strong contribution from retail investors,
+--- p.166 (4 line hits, table_score=2) ---
+Key audit matter - Revenue from Investment Management fees
+We have identified revenue from investment management fees as a
+into the system. Investment management fees is a percentage of
+the assets under management ('AUM') managed by the Company.
+--- p.189 (4 line hits, table_score=2) ---
+receives investment management fees from the mutual fund which is charged as a percent of the
+Assets Under Management (AUM) and is recognised on accrual basis. The maximum amount of
+satisfied over time and the investment management fees earned are considered as variable
+management fees which is generally charged as a percent of the Assets Under Management
+--- p.242 (4 line hits, table_score=2) ---
+Key audit matter - Revenue from Investment Management fees
+We have identified revenue from investment management fees as a
+into the system. Investment management fees is a percentage of
+the assets under management ('AUM') managed by the Holding
+--- p.265 (3 line hits, table_score=2) ---
+receives investment management fees from the mutual fund which is charged as a percent of the Assets
+and the investment management fees earned are considered as variable consideration.
+generally charged as a percent of the Assets Under Management (AUM) and is recognised on accrual basis.

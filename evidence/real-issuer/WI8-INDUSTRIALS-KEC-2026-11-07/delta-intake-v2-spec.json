@@ -1,0 +1,137 @@
+{
+  "specId": "WI8-KEC-INDUSTRIALS-V2-DELTA-INTAKE",
+  "status": "EXTRACTED_PARTIALLY_FAIL_CLOSED",
+  "prepared": "2026-12-21",
+  "authorityContext": "PA-B4-QUAL-01 NOT PASSED (Q-GAP-1..6 open; decision packet 2026-12-04). This spec prepares the evidence intake only; it authorises no qualification, scoring, or registry movement. Industrials v2.0.0 profile (TRACKED_ENGINE_PROFILES_V2) resolves formally and refuses an incomplete dataset fail-closed — the four inputs below are exactly the ones it cannot yet resolve for KEC.",
+  "issuer": {
+    "id": "KEC",
+    "name": "KEC International Limited",
+    "engineId": "sector.industrials",
+    "profileVersion": "2.0.0",
+    "subsegmentSelector": "eandc",
+    "archetypeSelector": "epc",
+    "existingBundle": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/data-extraction.json (schema V1 items, FY24/FY25/FY26)",
+    "existingBundleNote": "Present and usable as the financial base: REVENUE_FROM_OPERATIONS, OPERATING_CASH_FLOW, CAPITAL_EXPENDITURE, borrowings (reported + derived SHORT_TERM_BORROWINGS/LEASE_LIABILITIES), TOTAL_EQUITY, TOTAL_ASSETS, NET_PROFIT, EPS_BASIC/DILUTED (FY24/FY25/FY26 with page locators). Missing under the V5/V6 contracts: SHARES_OUTSTANDING and price.",
+    "v2StrictRequirements": [
+      "IN_AFTERMARKET_SHARE_PCT is ALWAYS required under v2.0.0 (PA-B4-NA-04 governs backlog NA only; aftermarketShare has no NOT_APPLICABLE path). Absence blocks qualification — never zero-fill, never NA.",
+      "PROJECT_RISK_EXPOSURE_PCT is ALWAYS required under v2.0.0 on every subsegment (IndustrialsScoreEngineV2 reads IM-012 unconditionally); needs CONTRACT_ASSETS_UNBILLED."
+    ]
+  },
+  "requiredInputs": [
+    {
+      "inputId": "IN_ORDER_BOOK_CLOSE",
+      "derives": "BACKLOG_TO_REVENUE_X (mapping.ts derivation; resolve.ts:1457)",
+      "definition": "Order book outstanding at fiscal year end, INR crore, on the company's disclosed basis.",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "why": "backlog field; KEC is eandc so backlog is NOT_APPLICABLE only for transportation — a real E&C issuer must carry a real order book.",
+      "locateIn": "Annual report MD&A / directors' report order-book disclosure or investor-presentation order book slide; record printed label, PDF page, and the exact as-printed figure.",
+      "format": {
+        "value": "decimal INR crore",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string"
+      }
+    },
+    {
+      "inputId": "IN_ORDER_INTAKE_t",
+      "derives": [
+        "IN_ORDER_GROWTH_YOY_PCT (PA-PH-A-11: 100 × (intake_t − intake_t−1) ÷ intake_t−1)",
+        "IN_BOOK_TO_BILL (operator-entered: orders received ÷ revenue)"
+      ],
+      "definition": "Order intake (new orders received, net of cancellations, consolidated) per fiscal year, INR crore.",
+      "neededForPeriods": [
+        "FY23 (t−1 base for FY24 growth)",
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "why": "orderGrowth and bookToBill fields; FY24 growth needs FY23 intake as its base — collect one extra year.",
+      "locateIn": "Annual report MD&A segment/order inflow disclosure or results presentation 'new orders received' line; state gross vs net-of-cancellations basis explicitly (PA-PH-A-11 approved basis is net).",
+      "format": {
+        "value": "decimal INR crore",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string",
+        "basis": "GROSS | NET_OF_CANCELLATIONS"
+      }
+    },
+    {
+      "inputId": "CONTRACT_ASSETS_UNBILLED",
+      "derives": "PROJECT_RISK_EXPOSURE_PCT = 100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS (PA-PH-A-16)",
+      "definition": "Unbilled revenue / contract assets outstanding at fiscal year end, INR crore, as presented in the consolidated balance sheet (current + non-current contract assets if split).",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "why": "projectRiskExposure field; ALWAYS required under v2.0.0. REVENUE_FROM_OPERATIONS already in the bundle (23,505.54 / 21,846.70 / 19,914.17 crore).",
+      "locateIn": "Consolidated balance sheet 'contract assets' lines + the revenue-recognition note (Ind AS 115 contract balances); if only a combined 'unbilled revenue' figure is printed, record it as such with its note reference.",
+      "format": {
+        "value": "decimal INR crore",
+        "locator": "PDF page + note number + printed label",
+        "printedAs": "verbatim string"
+      }
+    },
+    {
+      "inputId": "IN_AFTERMARKET_SHARE_PCT",
+      "derives": null,
+      "definition": "Disclosed spares, service and aftermarket share of revenue (operator-entered metric; excludes ordinary maintenance/O&M contracting per the V5 contract).",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "why": "aftermarketShare field; ALWAYS required under v2.0.0. For an EPC issuer this may legitimately be a small disclosed service/O&M share — but it must be a DISCLOSED figure from source pages, never estimated or zero-filled.",
+      "locateIn": "MD&A revenue-mix / business-segment disclosure of aftermarket, spares & services, or O&M revenue share. If the annual report discloses no such split, record NOT_DISCLOSED with the pages searched — that is a PA ruling input, not a licence to substitute.",
+      "format": {
+        "value": "decimal percent 0..100",
+        "locator": "PDF page + printed label",
+        "printedAs": "verbatim string",
+        "alternative": "NOT_DISCLOSED (+ pages searched)"
+      }
+    },
+    {
+      "inputId": "SHARES_OUTSTANDING_AND_PRICE",
+      "derives": [
+        "GROSS_DEBT_TO_EBITDA_X (via gross debt; already derivable)",
+        "EV_TO_TRAILING_EBITDA_X (needs equity value)",
+        "FCF_YIELD_MCAP_PCT = 100 × (OCF − capex) ÷ (R-6 price × closing SHARES_OUTSTANDING) (PA-PH-A-03)"
+      ],
+      "definition": "Closing shares outstanding (count) at each fiscal year end, and the R-6 reference price (closing price on the last trading day before the fiscal year end / per the R-6 convention in the derivation contract).",
+      "neededForPeriods": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "why": "evEbitda and fcfYield fields. EPS in the bundle implies a share count but the V5 contract requires SHARES_OUTSTANDING itself (never substitute DILUTED_SHARES, never back-solve from EPS).",
+      "locateIn": "Share capital note (issued/subscribed/paid-up shares) for the count; exchange closing price history (or the annual report market-price table) for the R-6 price. Record both with dates.",
+      "format": {
+        "value": "shares: integer count; price: decimal INR with date",
+        "locator": "note/page for shares; dated source for price",
+        "printedAs": "verbatim string"
+      }
+    }
+  ],
+  "alreadyPresentUsable": [
+    "REVENUE_FROM_OPERATIONS FY24/FY25/FY26 (19,914.17 / 21,846.70 / 23,505.54 crore) with locators",
+    "OPERATING_CASH_FLOW, CAPITAL_EXPENDITURE (capex) FY24/FY25/FY26",
+    "Borrowings: LONG_TERM_BORROWINGS reported; SHORT_TERM_BORROWINGS + LEASE_LIABILITIES derived with derivations recorded",
+    "TOTAL_EQUITY, TOTAL_ASSETS, NET_PROFIT, EPS_BASIC, EPS_DILUTED",
+    "PROFIT_BEFORE_TAX, FINANCE_COSTS, DEPRECIATION_AND_AMORTISATION, EMPLOYEE_BENEFIT_EXPENSE, OTHER_EXPENSES (EBITDA derivation inputs)"
+  ],
+  "acceptanceRules": [
+    "Every value must carry a verbatim printed string, a PDF page (and note number where applicable), and its fiscal period — the same discipline as the existing bundle.",
+    "No figure may be estimated, back-solved, or substituted (no EPS-derived share counts, no zero-filled aftermarket share, no gross intake standing in for the net basis without disclosure).",
+    "If a required input is genuinely not disclosed in the supplied pages, record NOT_DISCLOSED with the pages searched; qualification then remains blocked and the gap goes to the PA — it is not resolved by the intake.",
+    "Scale: INR crore as printed (source_scale=CRORE); shares are counts; prices INR.",
+    "Fiscal years are the Indian fiscal year ended 31 March (FY24 = year ended 2026-03-31 comparative column conventions as in the existing bundle)."
+  ],
+  "onReceipt": [
+    "Extend the WI8 bundle ingest-input with the five inputs above (same item shape: printedLabel/locators/printedAs/values/basis).",
+    "Run the v2.0.0 profile resolution (V5||V6 gates) against the extended dataset as a governed fixture — expect all four amber fields to resolve or refuse with named gaps.",
+    "Exercise the adapter path (apiVersion '2.0', honest NA guard) and record the determination; registry posture does not move without a PA act (liveQualificationAllowed stays false under PA-B4-QUAL-01)."
+  ],
+  "deltaFile": "ingest-input/delta-v2.json (2026-12-21): order book, order intake, contract assets and closing shares EXTRACTED with locators; aftermarketShare proven NOT_DISCLOSED (snippet-verified) — intake closed, PA ruling required since v2.0.0 has no NA path for that field; R-6 prices and intake-basis wording remain open. Governed-fixture probe: NOT_QUALIFIED 11/14."
+}

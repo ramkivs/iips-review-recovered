@@ -44,3 +44,19 @@ docs/integration/W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md wh
 docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md whitespace=-blank-at-eof
 docs/integration/W10-BATCH4-V2-PA-ENGINEERING-AUTHORIZATION-AND-A13-DOCKET-2026-12-04.md whitespace=-blank-at-eof
 docs/integration/W10-PA051-TELECOM-TL005-DECISION-BRIEF-2026-12-04.md whitespace=-blank-at-eof
+
+# Raw filing extracts (verifier ingest inputs): trailing whitespace and CRLF are part of
+# the captured source document. Exact paths only (per this file's no-globs policy);
+# exempt from `git diff --check` whitespace validation without altering evidence bytes.
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy25ar_extracts.txt -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_cm_scan.txt -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_flows_and_fy24_audit.json -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_full_tables.txt -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_mda_62_75.txt -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_mda_62_75_hits.txt -whitespace
+evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_remaining_sweep.json -whitespace
+evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_aftermarket_20pages.txt -whitespace
+evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_aftermarket_grep.txt -whitespace
+evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_arena_slices.txt -whitespace
+evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_intake_basis_scan.txt -whitespace
+evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_note10_jv_scan.txt -whitespace

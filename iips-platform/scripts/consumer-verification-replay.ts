@@ -29,7 +29,7 @@ import {
   isCertifiedV3Engine,
 } from '../src/integration/EngineRegistry';
 import {
-  ARTIFACTS_W11DE_REV5,
+  ARTIFACTS_W11DE_REV7,
   GATE_ARTIFACT,
   REVISION_3_GATE_ARTIFACT,
   REVISION_4_GATE_ARTIFACT,
@@ -410,7 +410,7 @@ function main(): void {
   });
 
   // --- V-02: Thresholds & overlapping inclusive cuts ---
-  const ladderRev9 = readJson<{
+  const ladderRev10 = readJson<{
     digest: string;
     engines: ReadonlyArray<{
       engineId: string;
@@ -418,8 +418,8 @@ function main(): void {
       emittedScores: number[];
       families: ReadonlyArray<{ metricId: string; thresholds: number[]; scores: number[] }>;
     }>;
-  }>(`${ARTIFACTS_W11DE_REV5}/ratified-score-ladder-rev9.json`);
-  const consumerLadder = ladderRev9.engines.find((e) => e.engineId === 'sector.consumer')!;
+  }>(`${ARTIFACTS_W11DE_REV7}/ratified-score-ladder-rev10.json`);
+  const consumerLadder = ladderRev10.engines.find((e) => e.engineId === 'sector.consumer')!;
   const v3BandKeys = Object.keys(cal3.bandScores);
   const v2FamilyChecks = v3BandKeys.map((family) => {
     const rules = cal3.bandScores[family as keyof typeof cal3.bandScores] as unknown as ReadonlyArray<BandRule>;
@@ -476,10 +476,10 @@ function main(): void {
   });
 
   // --- V-05: Posture & registry ---
-  const acceptanceRev9 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
-    `${ARTIFACTS_W11DE_REV5}/v3-acceptance-evidence-rev9.json`,
+  const acceptanceRev10 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
+    `${ARTIFACTS_W11DE_REV7}/v3-acceptance-evidence-rev10.json`,
   );
-  const accConsumer = acceptanceRev9.engines.find((e) => e.engineId === 'sector.consumer') ?? {};
+  const accConsumer = acceptanceRev10.engines.find((e) => e.engineId === 'sector.consumer') ?? {};
   const regBlob = gitBlob('iips-platform/src/integration/EngineRegistry.ts');
 
   // --- V-06: Segment weight sums & coverage ---
@@ -690,7 +690,7 @@ function main(): void {
       isCertifiedV3Consumer: isCertifiedV3Engine('sector.consumer'),
       engineRegistryGitBlob: regBlob,
       engineRegistryMatchesNp12ApprovedBlob: regBlob === APPROVED_ENGINE_REGISTRY_BLOB,
-      acceptanceRev9ConsumerHeader: {
+      acceptanceRev10ConsumerHeader: {
         engineFile: accConsumer.engineFile,
         calibrationFile: accConsumer.calibrationFile,
         calibrationVersion: accConsumer.calibrationVersion,

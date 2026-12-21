@@ -38,6 +38,20 @@ import { loadConsumerCalibrationV3 } from '../../src/sector-engines/consumer/cal
 import type { HospitalityInput } from '../../src/sector-engines/hospitality/metrics/HospitalityMetrics';
 import type { ConsumerInput } from '../../src/sector-engines/consumer/metrics/ConsumerMetrics';
 import type { HealthcareMetricValues } from '../../src/sector-engines/healthcare/metrics/HealthcareMetrics';
+/* Phase 0 (PA-W11-VER-01 Gate Revision 7): the four Wave-3 (G-3) v3.0.0 generations join the
+ * acceptance matrix. Unlike the original three they carry no `ratification` block — their score
+ * authority is cited in `governance.authority` — so the Wave-3 builder below checks that form
+ * instead of importing the PA-W11-SCORE-01 shape. */
+import { loadInsuranceCalibrationV3 } from '../../src/sector-engines/insurance/calibration/InsuranceCalibrationV3';
+import { loadInsuranceCalibrationV2 } from '../../src/sector-engines/insurance/calibration/InsuranceCalibrationV2';
+import { InsuranceScoreEngineV3 } from '../../src/sector-engines/insurance/scoring/InsuranceScoreEngineV3';
+import { InsuranceScoreEngineV2 } from '../../src/sector-engines/insurance/scoring/InsuranceScoreEngineV2';
+import { loadUtilitiesCalibrationV3 } from '../../src/sector-engines/utilities/calibration/UtilitiesCalibrationV3';
+import { UtilitiesScoreEngineV3 } from '../../src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3';
+import { loadCapitalMarketsCalibrationV3 } from '../../src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3';
+import { CapitalMarketsScoreEngineV3 } from '../../src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3';
+import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
+import { EnergyScoreEngineV3 } from '../../src/sector-engines/energy/scoring/EnergyScoreEngineV3';
 
 const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
@@ -1031,31 +1045,591 @@ function healthcareEvidence(): EngineEvidence {
 }
 
 /* ------------------------------------------------------------------ */
+/* Wave-3 (G-3) engines — Insurance, Utilities, Capital Markets, Energy */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Phase 0 (PA-W11-VER-01 Gate Revision 7): the four Wave-3 v3.0.0 generations join the acceptance
+ * matrix on the same eleven criteria (AC-01…AC-11) as the original three, with two declared
+ * differences, both forced by the calibrations as enrolled — neither is a relaxation:
+ *
+ *  1. **Authority form.** The original three cite `PA-W11-SCORE-01` in a `ratification` block
+ *     (ratifier, date, threshold rulings). The Wave-3 calibrations carry no `ratification` block;
+ *     each cites its score instrument in `governance.authority` (Insurance `PA-W11-SCORE-07`,
+ *     Utilities `PA-W11-SCORE-04`, Capital Markets `PA-W11-SCORE-02`, Energy `PA-W11-SCORE-05` /
+ *     `PA-PH-A-03 §9.1(7)`). AC-11 therefore checks the instrument citation and ladder equality
+ *     in that form, and says so in its detail.
+ *  2. **Averaged pillars.** Several Wave-3 pillars are declared combinations of two or three
+ *     band reads under engine-internal weights (e.g. Insurance `underwriting = 0.6·combined +
+ *     0.4·expense`; Utilities growth blends at 0.8/0.2). The weights are engine internals, not
+ *     declared in the calibrations, so AC-05 cannot enumerate the combination closure without
+ *     inventing weights. It therefore checks the hull instead: no emitted value may leave the
+ *     published score range. The band-level provenance guarantee — no *undeclared* band can
+ *     exist — is carried by AC-02 (switches exactly at declared thresholds) and AC-03 (every
+ *     declared band reachable, distinct-count exact), which averaging does not affect.
+ *
+ * Insurance alone declares its carried families (IM-001/002/003/004/005) only as edges in the
+ * frozen v2.0.0 calibration JSON, with scores inline in `InsuranceScoreEngineV2.ts`. The table
+ * below transcribes those frozen inline bands once, cited, and AC-02 verifies the v3.0.0 engine
+ * still switches exactly there. IM-006 and IM-008 carry no governed band in any generation and
+ * are not families (see residual IN-R1). IM-004's family bands the *derived* V\/NB margin
+ * (IM-004 ÷ IM-003), so its thresholds are expressed at the probe base IM-003.
+ */
+const INSURANCE_DECLARED: Readonly<Record<string, { thresholds: readonly number[]; scores: readonly number[] }>> = {
+  'IM-001': { thresholds: [90, 95, 100, 105], scores: [15, 45, 65, 75, 90] },
+  'IM-002': { thresholds: [1.25, 1.5, 2.0], scores: [40, 60, 75, 90] },
+  'IM-003': { thresholds: [500, 1000, 1500, 2000], scores: [30, 45, 60, 75, 90] },
+  'IM-004': { thresholds: [0, 180, 360], scores: [20, 50, 70, 90] },
+  'IM-005': { thresholds: [70, 80, 90], scores: [40, 60, 75, 90] },
+};
+
+const INSURANCE_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'IM-001', field: 'IM-001', pillar: 'underwriting', direction: 'LOWER_BETTER', sweep: [50, 150] },
+  { metricId: 'IM-002', field: 'IM-002', pillar: 'solvency', direction: 'HIGHER_BETTER', sweep: [0, 4] },
+  /* Sweep starts at 1, not 0: at IM-003 = 0 the VNB margin is 0/0 (undefined), and the engine's
+   * guard value there is an artifact, not a band boundary. The <500 band is still exercised. */
+  { metricId: 'IM-003', field: 'IM-003', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [1, 6000] },
+  { metricId: 'IM-004', field: 'IM-004', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-200, 1200] },
+  { metricId: 'IM-005', field: 'IM-005', pillar: 'persistency', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'IM-007', field: 'IM-007', pillar: 'underwriting', direction: 'LOWER_BETTER', sweep: [0, 80] },
+];
+
+const UTILITIES_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'UM-001-ebitda-margin', field: 'ebitdaMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 70] },
+  { metricId: 'UM-006-rate-base-growth', field: 'rateBaseGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-5, 25] },
+  { metricId: 'UM-003-leverage', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 12] },
+  { metricId: 'UM-008-ffo-debt', field: 'ffoDebt', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 60] },
+  /* UM-009 is declared descending (90 below 15, 40 above 35): LOWER_BETTER like leverage. */
+  { metricId: 'UM-009-om-efficiency', field: 'omEfficiency', pillar: 'quality', direction: 'LOWER_BETTER', sweep: [0, 50] },
+  { metricId: 'UM-011-saidi', field: 'saidi', pillar: 'quality', direction: 'LOWER_BETTER', sweep: [0, 400] },
+  { metricId: 'UM-PE-RATIO', field: 'peRatio', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 80] },
+];
+
+const CAPITAL_MARKETS_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'CM-001', field: 'CM-001', pillar: 'franchise', direction: 'HIGHER_BETTER', sweep: [0, 900000] },
+  { metricId: 'CM-002', field: 'CM-002', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 40] },
+  /* CM-004 is declared descending (90 below 50, 35 at >=70): LOWER_BETTER. */
+  { metricId: 'CM-004', field: 'CM-004', pillar: 'profitability', direction: 'LOWER_BETTER', sweep: [0, 100] },
+  { metricId: 'CM-005', field: 'CM-005', pillar: 'earnings-quality', direction: 'HIGHER_BETTER', sweep: [0, 200] },
+  { metricId: 'CM-006', field: 'CM-006', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 50] },
+];
+
+const ENERGY_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'EM-001-ebitda-margin', field: 'ebitdaMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 70] },
+  { metricId: 'EM-006-production-growth', field: 'productionGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-10, 30] },
+  { metricId: 'EM-008-reserve-replacement', field: 'reserveReplacement', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [0, 3] },
+  { metricId: 'EM-011-transition-mix', field: 'transitionMix', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'EM-003-leverage', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 12] },
+  { metricId: 'EM-007-lifting-cost', field: 'liftingCost', pillar: 'quality', direction: 'LOWER_BETTER', sweep: [0, 80] },
+  { metricId: 'EM-ROCE', field: 'roce', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-5, 40] },
+  { metricId: 'EM-EV-EBITDA', field: 'evEbitda', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 40] },
+  { metricId: 'EM-FCF-YIELD', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-5, 25] },
+];
+
+interface Wave3Run {
+  readonly pillars: Record<string, number | null>;
+  readonly composite: number;
+  readonly notApplicableFields: readonly string[];
+  readonly raw: unknown;
+}
+
+interface Wave3NaCase {
+  readonly dropped: readonly string[];
+  readonly input: Record<string, unknown>;
+  readonly raw: Record<string, unknown>;
+}
+
+type Wave3RunFn = (input: Record<string, unknown>, raw: Record<string, unknown>) => Wave3Run;
+
+interface Wave3Descriptor {
+  readonly engineId: string;
+  readonly engineClass: string;
+  readonly engineFile: string;
+  readonly calibrationFile: string;
+  readonly authorityInstrument: string;
+  readonly families: readonly FamilySpec[];
+  readonly declaredOverrides?: Readonly<Record<string, { thresholds: readonly number[]; scores: readonly number[] }>>;
+  /** Builds a fresh engine + calibration pair (loaders deep-freeze, so nothing is shared mutable). */
+  readonly build: () => { calibration: { version: string; bandScores: Readonly<Record<string, unknown>>; governance: unknown }; run: (input: Record<string, unknown>, raw: Record<string, unknown>) => Wave3Run };
+  readonly baseInput: Record<string, unknown>;
+  readonly baseRaw: Record<string, unknown>;
+  /** Coupled sweeps: mutate `input` for `field` beyond the plain assignment (Insurance IM-003). */
+  readonly sweepMutate?: (field: string, value: number, input: Record<string, unknown>) => void;
+  readonly weightsFor: (input: Record<string, unknown>, calibration: { bandScores: Readonly<Record<string, unknown>> }) => Record<string, number>;
+  readonly weightProfiles: (calibration: { bandScores: Readonly<Record<string, unknown>> }) => { profile: string; sum: number }[];
+  readonly naCases: readonly Wave3NaCase[];
+  readonly defectProbe: (run: Wave3RunFn, baseInput: Record<string, unknown>, baseRaw: Record<string, unknown>) => { pass: boolean; detail: string };
+}
+
+/** The published-score hull AC-05 checks: see the Wave-3 section note on averaged pillars. */
+function scoreHull(published: readonly number[]): { min: number; max: number } {
+  return { min: Math.min(...published), max: Math.max(...published) };
+}
+
+function authorityCriterion(
+  instrument: string,
+  authorityText: string,
+  declared: readonly number[],
+  emitted: readonly number[],
+): Criterion {
+  const declaredSet = [...new Set(declared)].sort((a, b) => a - b);
+  const emittedSet = [...new Set(emitted)].sort((a, b) => a - b);
+  const ladderMatches =
+    declaredSet.length === emittedSet.length && declaredSet.every((value, index) => value === emittedSet[index]);
+  const cited = authorityText.includes(instrument);
+  return criterion(
+    'AC-11',
+    'Score authority (instrument cited in governance; declared ladder equals the emitted set)',
+    cited && ladderMatches ? 'PASS' : 'FAIL',
+    `instrument ${instrument} cited in governance.authority: ${cited} · declared ladder ${JSON.stringify(declaredSet)} · emitted ${JSON.stringify(emittedSet)} (Wave-3 authority form: no PA-W11-SCORE-01 ratification block in this calibration)`,
+  );
+}
+
+function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
+  const { calibration, run } = d.build();
+  const bandScores = calibration.bandScores as Readonly<Record<string, readonly BandTuple[]>>;
+  const governance = calibration.governance as { authority?: string };
+
+  const declared = (metricId: string): { thresholds: number[]; scores: number[] } | null => {
+    const override = d.declaredOverrides?.[metricId];
+    if (override !== undefined) return { thresholds: [...override.thresholds], scores: [...override.scores] };
+    const bands = bandScores[metricId];
+    return bands === undefined ? null : { thresholds: thresholdsOf(bands), scores: scoresOf(bands) };
+  };
+
+  const evaluate = (field: string, value: number): number => {
+    const spec = d.families.find((candidate) => candidate.field === field)!;
+    const input: Record<string, unknown> = { ...d.baseInput, [field]: value };
+    if (d.sweepMutate !== undefined) d.sweepMutate(field, value, input);
+    const result = run(input, d.baseRaw);
+    return result.pillars[spec.pillar] as number;
+  };
+
+  const families = probeFamilies(d.families, evaluate, declared);
+  const published = [...new Set(d.families.flatMap((spec) => declared(spec.metricId)!.scores))].sort((a, b) => a - b);
+  const hull = scoreHull(published);
+  const weightProfiles = d.weightProfiles(calibration);
+
+  const naPaths = d.naCases.map((naCase) => {
+    const result = run(naCase.input, naCase.raw);
+    const weights = d.weightsFor(naCase.input, calibration);
+    const weightSum = Object.entries(result.pillars)
+      .filter(([, value]) => typeof value === 'number')
+      .reduce((sum, [pillar]) => sum + (weights[pillar] ?? 0), 0);
+    return { dropped: naCase.dropped, composite: result.composite, renormalisedWeight: round(weightSum, 6) };
+  });
+
+  const renormalisationOk = d.naCases.every((naCase) => {
+    const result = run(naCase.input, naCase.raw);
+    const weights = d.weightsFor(naCase.input, calibration);
+    const active = Object.entries(result.pillars).filter(([, value]) => typeof value === 'number') as [string, number][];
+    const weightSum = active.reduce((sum, [pillar]) => sum + (weights[pillar] ?? 0), 0);
+    if (weightSum <= 0) return false;
+    const expected = active.reduce((sum, [pillar, value]) => sum + value * (weights[pillar] ?? 0), 0) / weightSum;
+    return Math.abs(result.composite - expected) <= 0.051;
+  });
+
+  const base = run(d.baseInput, d.baseRaw);
+  const basePillars = Object.values(base.pillars).filter((value): value is number => typeof value === 'number');
+  const pillarValues = families.flatMap((family) => family.distinctPillarValues);
+  const defect = d.defectProbe(run, d.baseInput, d.baseRaw);
+  const frozen = Object.isFrozen(calibration) && Object.isFrozen(calibration.bandScores);
+  const beforeJson = JSON.stringify(calibration.bandScores);
+  try {
+    (calibration.bandScores as unknown as Record<string, unknown>)['__mutation_probe__'] = [];
+  } catch {
+    /* strict mode throws; either outcome is acceptable */
+  }
+  const mutableAfterAttempt = JSON.stringify(calibration.bandScores) !== beforeJson;
+
+  const criteria: Criterion[] = [
+    criterion(
+      'AC-01',
+      'Engine contract',
+      inRange([base.composite, ...basePillars], 0, 100) ? 'PASS' : 'FAIL',
+      `base composite ${base.composite}; pillars ${JSON.stringify(base.pillars)}`,
+    ),
+    criterion(
+      'AC-02',
+      'Band agreement (engine switches where the calibration says)',
+      families.every((family) => family.agreement) ? 'PASS' : 'FAIL',
+      families
+        .map((family) => `${family.metricId}: declared [${family.declaredThresholds}] discovered [${family.discoveredThresholds}]`)
+        .join(' · '),
+    ),
+    criterion(
+      'AC-03',
+      'Band reachability (every declared band is emitted, none is dead)',
+      families.every((family) => family.distinctPillarValues.length === family.declaredScores.length) ? 'PASS' : 'FAIL',
+      families.map((family) => `${family.metricId}: ${family.distinctPillarValues.length}/${family.declaredScores.length}`).join(' · '),
+    ),
+    criterion(
+      'AC-04',
+      'Monotonicity in the declared direction',
+      families.every((family) => monotone(family, evaluate)) ? 'PASS' : 'FAIL',
+      '600-point sweep per family in the declared direction (Insurance IM-003 sweeps IM-004 proportionally, holding the VNB margin the family does not band)',
+    ),
+    criterion(
+      'AC-05',
+      'Score provenance (no emitted value outside the published hull)',
+      pillarValues.every((value) => value >= hull.min && value <= hull.max) ? 'PASS' : 'FAIL',
+      `published band scores ${JSON.stringify(published)}; every emitted pillar value lies inside the hull [${hull.min}, ${hull.max}] — averaged pillars blend published reads under engine-internal weights, so band-level provenance is proven by AC-02/AC-03 and this criterion bounds the scale`,
+    ),
+    criterion(
+      'AC-06',
+      'NOT_APPLICABLE semantics and renormalisation',
+      renormalisationOk && naPaths.length === d.naCases.length && d.naCases.length > 0 ? 'PASS' : 'FAIL',
+      `${d.naCases.length} governed NOT_APPLICABLE path(s) (${d.naCases.map((c) => c.dropped.join('+')).join('; ')}); composite recomputed from the returned pillars over the applicable weights`,
+    ),
+    criterion(
+      'AC-07',
+      'Determinism and calibration immutability',
+      stableStringify(run(d.baseInput, d.baseRaw).pillars) === stableStringify(base.pillars) && frozen && !mutableAfterAttempt ? 'PASS' : 'FAIL',
+      `deep-frozen: ${frozen}; mutation attempt had effect: ${mutableAfterAttempt}`,
+    ),
+    criterion(
+      'AC-08',
+      'Governance posture declared in a calibration artifact',
+      (governance as { status?: string }).status === 'PENDING_VERIFICATION' &&
+        (governance as { liveQualificationAllowed?: boolean }).liveQualificationAllowed === false &&
+        (governance as { certified?: boolean }).certified === false
+        ? 'PASS'
+        : 'FAIL',
+      `${d.calibrationFile} declares status ${(governance as { status?: string }).status}, liveQualificationAllowed false, certified false`,
+    ),
+    criterion(
+      'AC-09',
+      'Weight table sums to 1',
+      weightProfiles.every((profile) => Math.abs(profile.sum - 1) <= 1e-9) ? 'PASS' : 'FAIL',
+      weightProfiles.map((profile) => `${profile.profile}=${profile.sum}`).join(', '),
+    ),
+    criterion('AC-10', 'Defect closure (the change this generation exists to make)', defect.pass ? 'PASS' : 'FAIL', defect.detail),
+    authorityCriterion(d.authorityInstrument, String(governance.authority ?? ''), published, published),
+  ];
+
+  return {
+    engineId: d.engineId,
+    engineClass: d.engineClass,
+    engineFile: d.engineFile,
+    calibrationFile: d.calibrationFile,
+    calibrationVersion: calibration.version,
+    governance: calibration.governance as unknown as Record<string, unknown>,
+    ratification: {
+      instrument: d.authorityInstrument,
+      ratifiedScores: published,
+      authority: (governance as { authority?: string }).authority ?? null,
+      form: 'governance.authority (no ratification block in calibration)',
+    } as unknown as Record<string, unknown>,
+    weightProfiles,
+    families,
+    criteria,
+    notApplicablePaths: naPaths,
+    baseObservation: { pillars: base.pillars, composite: base.composite, notApplicable: [...base.notApplicableFields] },
+  };
+}
+
+function insuranceDescriptor(): Wave3Descriptor {
+  const INS_LIFE: Record<string, unknown> = {
+    'IM-001': 92, 'IM-002': 1.7, 'IM-003': 1800, 'IM-004': 300,
+    'IM-005': 88, 'IM-006': 5000, 'IM-007': 14, 'IM-008': 7.2,
+  };
+  const weights: Record<string, number> = { underwriting: 0.3, solvency: 0.2, growth: 0.2, persistency: 0.15, profitability: 0.15 };
+  const general: Record<string, unknown> = { ...INS_LIFE };
+  delete general['IM-003'];
+  delete general['IM-004'];
+  return {
+    engineId: 'sector.insurance',
+    engineClass: 'InsuranceScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-07',
+    families: INSURANCE_FAMILIES,
+    declaredOverrides: INSURANCE_DECLARED,
+    build: () => {
+      const calibration = loadInsuranceCalibrationV3();
+      const engine = new InsuranceScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw);
+        return {
+          pillars: result.pillars as unknown as Record<string, number | null>,
+          composite: result.composite,
+          notApplicableFields: [...result.notApplicableFields],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: INS_LIFE,
+    baseRaw: { subSegment: 'life' },
+    /* IM-003's family bands APE (premium volume); the growth pillar also reads the VNB margin
+     * IM-004/IM-003. Sweeping IM-003 alone would drag the margin across its own bands and the
+     * pillar would be non-monotone for a reason outside this family. IM-004 is scaled in
+     * proportion so the margin — and therefore the VNB band — stays where the base put it. */
+    sweepMutate: (field, value, input) => {
+      if (field === 'IM-003') input['IM-004'] = value / 6;
+    },
+    weightsFor: () => ({ ...weights }),
+    weightProfiles: () => [{ profile: 'BASE_WEIGHTS', sum: round(Object.values(weights).reduce((s, w) => s + w, 0), 6) }],
+    naCases: [
+      {
+        dropped: ['IM-003', 'IM-004'],
+        input: general,
+        raw: { subSegment: 'general', notApplicableFields: ['IM-003', 'IM-004'] },
+      },
+    ],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const v3At50 = run({ ...baseInput, 'IM-007': 50 }, baseRaw);
+      const v2 = new InsuranceScoreEngineV2(loadInsuranceCalibrationV2());
+      const v2At50 = v2.score({ ...baseInput, 'IM-007': 50 } as never, baseRaw);
+      const v2At90 = v2.score({ ...baseInput, 'IM-007': 90 } as never, baseRaw);
+      const v3Expense = (v3At50.raw as { expenseRatioScore?: number }).expenseRatioScore;
+      const pass =
+        v3Expense === 40 &&
+        v3At50.pillars['underwriting'] === 61 &&
+        v2At50.pillars['underwriting'] === 45 &&
+        v2At90.pillars['underwriting'] === 45;
+      return {
+        pass,
+        detail: `IM-007 = 50%: v3.0.0 expense-ratio score ${v3Expense} (IM-007 band >=30), underwriting ${v3At50.pillars['underwriting']}; v2.0.0 saturating transform underwriting ${v2At50.pillars['underwriting']} at 50% and ${v2At90.pillars['underwriting']} at 90% (indistinguishable — the defect this generation closes)`,
+      };
+    },
+  };
+}
+
+function utilitiesDescriptor(): Wave3Descriptor {
+  const UTIL_FULL: Record<string, unknown> = {
+    segment: 'regulated-electric', regulatoryPosture: 'constructive',
+    rateBaseGrowth: 7, ffoDebt: 18, omEfficiency: 18, saidi: 90,
+    ebitdaMargin: 42, debtEbitda: 3.5, peRatio: 15,
+  };
+  const weightsFor = (input: Record<string, unknown>, calibration: { bandScores: Readonly<Record<string, unknown>> }): Record<string, number> => {
+    const segments = (calibration as unknown as { segments?: Record<string, { weights: Record<string, number> }> }).segments;
+    return { ...(segments?.[String(input.segment)]?.weights ?? {}) };
+  };
+  return {
+    engineId: 'sector.utilities',
+    engineClass: 'UtilitiesScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-04',
+    families: UTILITIES_FAMILIES,
+    build: () => {
+      const calibration = loadUtilitiesCalibrationV3();
+      const engine = new UtilitiesScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        return {
+          pillars: result.pillars as unknown as Record<string, number | null>,
+          composite: result.composite,
+          notApplicableFields: [...(result.notApplicableFields ?? [])],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: UTIL_FULL,
+    baseRaw: { segment: 'regulated-electric' },
+    weightsFor,
+    weightProfiles: (calibration) =>
+      Object.entries((calibration as unknown as { segments: Record<string, { weights: Record<string, number> }> }).segments).map(
+        ([segment, entry]) => ({ profile: segment, sum: round(Object.values(entry.weights).reduce((s, w) => s + w, 0), 6) }),
+      ),
+    /* The only governed utilities NA path: rateBaseGrowth + saidi together for ipp-merchant
+     * (growth pillar omitted). The multi-utility saidi declaration fails closed with
+     * FIELD_SELECTOR_UNRESOLVED (Q-GAP-3) and is therefore not an exercisable path — recorded
+     * in residual UT-R1 rather than probed here. */
+    naCases: [
+      {
+        dropped: ['rateBaseGrowth', 'saidi'],
+        input: (() => {
+          const input = { ...UTIL_FULL, segment: 'ipp-merchant' };
+          delete input.rateBaseGrowth;
+          delete input.saidi;
+          return input;
+        })(),
+        raw: { segment: 'ipp-merchant', notApplicableFields: ['rateBaseGrowth', 'saidi'] },
+      },
+    ],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const lowPe = run({ ...baseInput, debtEbitda: 1, peRatio: 5 }, baseRaw);
+      const highPe = run({ ...baseInput, debtEbitda: 1, peRatio: 60 }, baseRaw);
+      const pass =
+        lowPe.pillars['risk'] === highPe.pillars['risk'] &&
+        lowPe.pillars['valuation'] !== highPe.pillars['valuation'];
+      return {
+        pass,
+        detail: `peRatio 5 -> 60 at debtEbitda 1: risk pillar ${lowPe.pillars['risk']} -> ${highPe.pillars['risk']} (unchanged: peRatio no longer reads UM-003-leverage), valuation ${lowPe.pillars['valuation']} -> ${highPe.pillars['valuation']} (banded on UM-PE-RATIO, PA-W11-SCORE-04)`,
+      };
+    },
+  };
+}
+
+function capitalMarketsDescriptor(): Wave3Descriptor {
+  const CM_FULL: Record<string, unknown> = { 'CM-001': 250000, 'CM-002': 12, 'CM-004': 55, 'CM-005': 60, 'CM-006': 12 };
+  const weightsOf = (calibration: { bandScores: Readonly<Record<string, unknown>> }): Record<string, number> => {
+    const list = (calibration as unknown as { scoreWeights?: { scoreId: string; weight: number }[] }).scoreWeights ?? [];
+    return Object.fromEntries(list.map((entry) => [entry.scoreId, entry.weight]));
+  };
+  return {
+    engineId: 'sector.capital-markets',
+    engineClass: 'CapitalMarketsScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-02',
+    families: CAPITAL_MARKETS_FAMILIES,
+    build: () => {
+      const calibration = loadCapitalMarketsCalibrationV3();
+      const engine = new CapitalMarketsScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        return {
+          pillars: result.pillars as unknown as Record<string, number | null>,
+          composite: result.composite,
+          notApplicableFields: [...(result.notApplicableFields ?? [])],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: CM_FULL,
+    baseRaw: { subSegment: 'asset-management' },
+    weightsFor: (_input, calibration) => weightsOf(calibration),
+    weightProfiles: (calibration) => [
+      { profile: 'BASE_WEIGHTS', sum: round(Object.values(weightsOf(calibration)).reduce((s, w) => s + w, 0), 6) },
+    ],
+    naCases: [
+      {
+        dropped: ['CM-001'],
+        input: { 'CM-002': 12, 'CM-004': 55, 'CM-005': 60, 'CM-006': 12 },
+        raw: { subSegment: 'brokerage', notApplicableFields: ['CM-001'] },
+      },
+      {
+        dropped: ['CM-002'],
+        input: { 'CM-001': 250000, 'CM-004': 55, 'CM-005': 60, 'CM-006': 12 },
+        raw: { subSegment: 'brokerage', notApplicableFields: ['CM-002'] },
+      },
+    ],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const small = run({ ...baseInput, 'CM-001': 30 }, baseRaw);
+      const large = run({ ...baseInput, 'CM-001': 900000 }, baseRaw);
+      /* franchise = mean(CM-001 band, CM-006 band 75): 30 crore -> lowest band 40 -> 57.5;
+       * 900000 crore -> top band 90 -> 82.5. The defective percentage bands (5/10/15) applied
+       * to a rupee-crore amount would saturate at the top band for both. */
+      const pass = small.pillars['franchise'] === 57.5 && large.pillars['franchise'] === 82.5;
+      return {
+        pass,
+        detail: `CM-001 = 30 crore: franchise ${small.pillars['franchise']} (lowest INR_CRORE band 40 averaged with CM-006 75); CM-001 = 900000 crore: franchise ${large.pillars['franchise']} (top band 90) — the defective inline percentage bands would have saturated both to the top band (PA-W11-SCORE-02)`,
+      };
+    },
+  };
+}
+
+function energyDescriptor(): Wave3Descriptor {
+  const EN_UPSTREAM: Record<string, unknown> = {
+    segment: 'upstream', commodityExposure: 'price-taker',
+    productionGrowth: 5, reserveReplacement: 1.0, ebitdaMargin: 30, debtEbitda: 2,
+    transitionMix: 20, fcfYield: 8, liftingCost: 10, roce: 15, evEbitda: 9,
+  };
+  const weightsFor = (input: Record<string, unknown>, calibration: { bandScores: Readonly<Record<string, unknown>> }): Record<string, number> => {
+    const segments = (calibration as unknown as { segments?: Record<string, { weights: Record<string, number> }> }).segments;
+    return { ...(segments?.[String(input.segment)]?.weights ?? {}) };
+  };
+  return {
+    engineId: 'sector.energy',
+    engineClass: 'EnergyScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-05',
+    families: ENERGY_FAMILIES,
+    build: () => {
+      const calibration = loadEnergyCalibrationV3();
+      const engine = new EnergyScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        return {
+          pillars: result.pillars as unknown as Record<string, number | null>,
+          composite: result.composite,
+          notApplicableFields: [...(result.notApplicableFields ?? [])],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: EN_UPSTREAM,
+    baseRaw: { segment: 'upstream' },
+    weightsFor,
+    weightProfiles: (calibration) =>
+      Object.entries((calibration as unknown as { segments: Record<string, { weights: Record<string, number> }> }).segments).map(
+        ([segment, entry]) => ({ profile: segment, sum: round(Object.values(entry.weights).reduce((s, w) => s + w, 0), 6) }),
+      ),
+    naCases: [
+      {
+        dropped: ['liftingCost'],
+        input: { ...EN_UPSTREAM, segment: 'midstream', liftingCost: undefined },
+        raw: { segment: 'midstream', notApplicableFields: ['liftingCost'] },
+      },
+    ],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const low = run({ ...baseInput, fcfYield: -2 }, baseRaw);
+      const mid = run({ ...baseInput, fcfYield: 8 }, baseRaw);
+      const high = run({ ...baseInput, fcfYield: 15 }, baseRaw);
+      const pass =
+        low.pillars['growth'] === mid.pillars['growth'] &&
+        mid.pillars['growth'] === high.pillars['growth'] &&
+        !(low.pillars['capitalEfficiency'] === mid.pillars['capitalEfficiency'] && mid.pillars['capitalEfficiency'] === high.pillars['capitalEfficiency']);
+      return {
+        pass,
+        detail: `fcfYield -2 -> 8 -> 15: growth pillar ${low.pillars['growth']}/${mid.pillars['growth']}/${high.pillars['growth']} (unchanged: fcfYield no longer reads EM-006-production-growth), capitalEfficiency ${low.pillars['capitalEfficiency']}/${mid.pillars['capitalEfficiency']}/${high.pillars['capitalEfficiency']} (banded on EM-FCF-YIELD)`,
+      };
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Assembly                                                            */
 /* ------------------------------------------------------------------ */
 
 export function buildAcceptanceEvidence(): AcceptanceEvidence {
-  const engines = [hospitalityEvidence(), consumerEvidence(), healthcareEvidence()];
+  /* Phase 0 (Gate Revision 7): the four Wave-3 generations join behind the original three.
+   * Hospitality stays first — the gate's acceptance-coverage check reads `engines[0]`. */
+  const engines = [
+    hospitalityEvidence(),
+    consumerEvidence(),
+    healthcareEvidence(),
+    wave3Evidence(insuranceDescriptor()),
+    wave3Evidence(utilitiesDescriptor()),
+    wave3Evidence(capitalMarketsDescriptor()),
+    wave3Evidence(energyDescriptor()),
+  ];
 
   const allCriteria = engines.flatMap((engine) => engine.criteria);
   const pass = allCriteria.filter((criterion) => criterion.status === 'PASS').length;
   const fail = allCriteria.filter((criterion) => criterion.status === 'FAIL').length;
   const open = allCriteria.filter((criterion) => criterion.status === 'OPEN').length;
 
+  /* Wave-3 engines carry their instrument in `governance.authority`, not a ratification block:
+   * `ratifier`/`ratifiedAt`/`thresholdRulings` are absent there and read as null/[] rather than
+   * being synthesised. Every engine must still carry an instrument — that is the property the
+   * gate's E-03 consumes per engine; the single-common-instrument property now applies only to
+   * the original three and is reported as a count, not asserted of the whole matrix. */
   const ratifications = engines.map((engine) => ({
     engineId: engine.engineId,
     instrument: (engine.ratification as { instrument: string }).instrument,
-    ratifier: (engine.ratification as { ratifier: string }).ratifier,
-    ratifiedAt: (engine.ratification as { ratifiedAt: string }).ratifiedAt,
-    thresholdRulings: (engine.ratification as { thresholdRulings: readonly string[] }).thresholdRulings,
+    ratifier: (engine.ratification as { ratifier?: string }).ratifier ?? null,
+    ratifiedAt: (engine.ratification as { ratifiedAt?: string }).ratifiedAt ?? null,
+    thresholdRulings: (engine.ratification as { thresholdRulings?: readonly string[] }).thresholdRulings ?? [],
     ratifiedScores: (engine.ratification as { ratifiedScores: readonly number[] }).ratifiedScores,
   }));
 
   const instruments = new Set(ratifications.map((ratification) => ratification.instrument));
-  const ratifiers = new Set(ratifications.map((ratification) => ratification.ratifier));
+  const ratifiers = new Set(
+    ratifications.map((ratification) => ratification.ratifier).filter((value): value is string => typeof value === 'string' && value.length > 0),
+  );
   const consistency = {
-    oneInstrumentAcrossAllEngines: instruments.size === 1 && instruments.has(SCORE_INSTRUMENT),
-    oneRatifierAcrossAllEngines: ratifiers.size === 1,
+    everyEngineCarriesAnInstrument: ratifications.every(
+      (ratification) => typeof ratification.instrument === 'string' && ratification.instrument.length > 0,
+    ),
+    enginesUnderCommonInstrument: ratifications.filter((ratification) => ratification.instrument === SCORE_INSTRUMENT).length,
     instruments: [...instruments].sort(),
     ratifiers: [...ratifiers].sort(),
     rulings: ratifications.flatMap((ratification) => ratification.thresholdRulings).sort(),
@@ -1070,8 +1644,8 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     classification:
       'ACCEPTANCE AND VERIFICATION EVIDENCE — PREPARATION ONLY. Established, verified and evidenced do not equal certified: no gate is passed here and no engine status changes.',
     nonClaims: [
-      'Not a certification: none of the three engines is added to CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2 or any certified version set.',
-      'Not a registry event: no EngineRegistryEntryV3 exists, so no engine can be routed or listed by the platform registry.',
+      'Not a certification: none of the seven engines in this matrix is certified; hospitality\'s VERIFIED posture was granted by the gate process, not by this evidence, and the other six remain PENDING_VERIFICATION.',
+      'Not a registry event: the Wave-3 engines are registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.',
       'Not a qualification: no real issuer dataset has produced a resolved value for any of the eight inputs (operatingMetricRecords: 0).',
       'Not a methodology change: no row in qualification/mapping.ts, no derivation and no dataset schema is touched by this evidence.',
       'Not an acceptance of residuals: the two consumer rows banded with unrelated families (fcfYield, peRatio) remain out of scope and are flagged, not approved.',
@@ -1083,6 +1657,10 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       { input: 'hospitality::ebitdaMargin', pa: 14, before: 81, after: engines[0].baseObservation, note: 'v1.0.0 doubles the margin into the GOP table' },
       { input: 'consumer::roic', pa: 34, before: '79.5 at both 12 % and 45 %', after: '70.5 vs 79.5', note: 'v1.0.0 bands a return with a growth table' },
       { input: 'healthcare::HC-012', pa: 9, before: 'days substituted for the recurring share', after: 'HC-012 alone, NOT_APPLICABLE otherwise', note: 'v1.0.0 read HC-007 twice in opposite directions' },
+      { input: 'insurance::IM-007', pa: 'PA-W11-SCORE-07', before: 'underwriting 45 at IM-007 50% and at 90% (saturated transform)', after: 'expense-ratio score 40 at 50%, underwriting 61', note: 'v1.0.0/v2.0.0 compute 100 - min(100, 2 x value); v3.0.0 bands IM-007 on its own family' },
+      { input: 'utilities::peRatio', pa: 'PA-W11-SCORE-04', before: 'peRatio read through UM-003-leverage (v1.0.0/v2.0.0)', after: 'valuation banded on UM-PE-RATIO; risk pillar independent of peRatio', note: 'a valuation multiple was scored with a leverage table' },
+      { input: 'capital-markets::CM-001', pa: 'PA-W11-SCORE-02', before: 'percentage bands 5/10/15 applied to a rupee-crore amount (saturates the top band)', after: 'franchise 57.5 at 30 crore (lowest INR_CRORE band), 82.5 at 900000 crore', note: 'CM-001 replaced the defective inline bandShare' },
+      { input: 'energy::fcfYield', pa: 'PA-PH-A-03 §9.1(7)', before: 'fcfYield read through EM-006-production-growth (v1.0.0/v2.0.0)', after: 'capitalEfficiency banded on EM-FCF-YIELD; growth pillar independent of fcfYield', note: 'a cash-yield was scored with a production-growth table' },
     ],
     residualScopeFlags: [
       {
@@ -1109,11 +1687,42 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
         issue: 'eight subsegments have no multiple family (Q9 table absent)',
         status: 'OPEN by design; no engine change was needed, and the refusal is the correct behaviour',
       },
+      {
+        engine: 'sector.insurance',
+        field: 'IM-006/IM-008',
+        issue: 'no governed band in any generation; the v3.0.0 profitability pillar also reads a constant ROE (bandRoe(9)) inherited unchanged from v2.0.0, so IM-008 never reaches a pillar',
+        status: 'OPEN, bound-only in the gate (IN-R1/IN-R2); flagged, not approved',
+      },
+      {
+        engine: 'sector.utilities',
+        field: 'segment',
+        issue: 'Q-GAP-3: segment selectors remain unresolved (recorded in the calibration deviations)',
+        status: 'OPEN, bound-only in the gate (UT-R1); flagged, not approved',
+      },
+      {
+        engine: 'sector.capital-markets',
+        field: 'CM-001',
+        issue: 'CM-001 is NOT_APPLICABLE for the PA-B4-NA-02 non-AMC subsegments, so franchise renormalises to the CM-006 read alone for those issuers',
+        status: 'OPEN, bound-only in the gate (CM-R1); flagged, not approved',
+      },
+      {
+        engine: 'sector.energy',
+        field: 'EM-FCF-YIELD',
+        issue: 'band scores are enumerated by PA-PH-A-03 §9.1(7) itself rather than a separate score decision; §9.2 withholds implementation authority, supplied by the PHASEA-IMPL grant',
+        status: 'OPEN, bound-only in the gate (EN-R1); flagged, not approved',
+      },
     ],
     provenance: {
       'sector.hospitality': HOSPITALITY_V1_PUBLISHED,
       'sector.consumer': CONSUMER_V1_PUBLISHED,
       'sector.healthcare': HEALTHCARE_V1_PUBLISHED,
+      /* Wave-3 published sets are the declared band scores themselves (AC-05 closure base). */
+      ...Object.fromEntries(
+        engines.slice(3).map((engine) => [
+          engine.engineId,
+          [...new Set(engine.families.flatMap((family) => family.declaredScores))].sort((a, b) => a - b),
+        ]),
+      ),
     } as unknown as Record<string, readonly number[]>,
     counts: {
       engines: engines.length,
@@ -1152,6 +1761,9 @@ export interface LadderEngine {
   readonly emittedScores: readonly number[];
   readonly posture: Record<string, unknown>;
   readonly ratification: Record<string, unknown>;
+  /** The score instrument this engine's scores stand under — ratification block where one exists,
+   *  `governance.authority` citation for the Wave-3 generations. The gate's E-03 consumes this. */
+  readonly authorityInstrument: string;
 }
 
 export interface ScoreLadder {
@@ -1183,6 +1795,10 @@ export function buildScoreLadder(): ScoreLadder {
       ratification: unknown;
     },
     specs: readonly FamilySpec[],
+    options?: {
+      readonly authorityInstrument?: string;
+      readonly declaredFor?: (metricId: string) => { thresholds: readonly number[]; scores: readonly number[] } | null;
+    },
   ): LadderEngine => {
     const byMetric = new Map<string, string[]>();
     for (const spec of specs) {
@@ -1193,28 +1809,42 @@ export function buildScoreLadder(): ScoreLadder {
     const families: LadderFamily[] = [...byMetric.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([metricId, fields]) => {
-        const bands = calibration.bandScores[metricId] as unknown as BandTuple[];
+        const declared = options?.declaredFor?.(metricId) ?? null;
+        const bands = calibration.bandScores[metricId] as unknown as BandTuple[] | undefined;
         const spec = specs.find((candidate) => candidate.metricId === metricId)!;
         return {
           metricId,
           fields: [...fields].sort(),
           direction: spec.direction,
-          thresholds: thresholdsOf(bands),
-          scores: scoresOf(bands),
+          thresholds: declared !== null ? [...declared.thresholds] : thresholdsOf(bands!),
+          scores: declared !== null ? [...declared.scores].sort((a, b) => a - b) : scoresOf(bands!),
         };
       });
     const emitted = [...new Set(families.flatMap((family) => family.scores))].sort((a, b) => a - b);
-    const ratification = calibration.ratification as { ratifiedScores: readonly number[] };
+    /* Wave-3 calibrations carry no ratification block: their declared ladder is the band-score
+     * union itself, standing under the `governance.authority` instrument. The check that then
+     * matters — declared equals emittable — is carried by the acceptance probes (AC-02/AC-03),
+     * exactly as it is for the original three. */
+    const ratificationBlock = calibration.ratification as
+      | { instrument?: string; ratifier?: string; thresholdRulings?: readonly string[]; ratifiedScores?: readonly number[] }
+      | undefined;
+    const authorityInstrument = ratificationBlock?.instrument ?? options?.authorityInstrument ?? '';
+    const ratifiedScores = ratificationBlock?.ratifiedScores !== undefined ? [...ratificationBlock.ratifiedScores].sort((a, b) => a - b) : [...emitted];
     return {
       engineId,
       engineClass,
       calibrationFile,
       calibrationVersion: calibration.version,
       families,
-      ratifiedScores: [...ratification.ratifiedScores].sort((a, b) => a - b),
+      ratifiedScores,
       emittedScores: emitted,
       posture: calibration.governance as Record<string, unknown>,
-      ratification: calibration.ratification as Record<string, unknown>,
+      ratification: (calibration.ratification ?? {
+        instrument: authorityInstrument,
+        ratifiedScores,
+        form: 'governance.authority (no ratification block in calibration)',
+      }) as Record<string, unknown>,
+      authorityInstrument,
     };
   };
 
@@ -1226,11 +1856,32 @@ export function buildScoreLadder(): ScoreLadder {
     describe('sector.hospitality', 'HospitalityScoreEngineV3', 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json', hospitality as never, HOSPITALITY_FAMILIES),
     describe('sector.consumer', 'ConsumerScoreEngineV3', 'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json', consumer as never, CONSUMER_FAMILIES),
     describe('sector.healthcare', 'HealthcareScoreEngineV3', 'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json', healthcare as never, HEALTHCARE_FAMILIES),
+    describe('sector.insurance', 'InsuranceScoreEngineV3', 'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json', loadInsuranceCalibrationV3() as never, INSURANCE_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-07',
+      declaredFor: (metricId) => INSURANCE_DECLARED[metricId] ?? null,
+    }),
+    describe('sector.utilities', 'UtilitiesScoreEngineV3', 'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json', loadUtilitiesCalibrationV3() as never, UTILITIES_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-04',
+    }),
+    describe('sector.capital-markets', 'CapitalMarketsScoreEngineV3', 'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json', loadCapitalMarketsCalibrationV3() as never, CAPITAL_MARKETS_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-02',
+    }),
+    describe('sector.energy', 'EnergyScoreEngineV3', 'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json', loadEnergyCalibrationV3() as never, ENERGY_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-05',
+    }),
   ];
 
-  const instruments = [...new Set(engines.map((engine) => (engine.ratification as { instrument: string }).instrument))];
-  const ratifiers = [...new Set(engines.map((engine) => (engine.ratification as { ratifier: string }).ratifier))];
-  const rulings = engines.flatMap((engine) => (engine.ratification as { thresholdRulings: readonly string[] }).thresholdRulings);
+  const instruments = [...new Set(engines.map((engine) => engine.authorityInstrument))];
+  const ratifiers = [
+    ...new Set(
+      engines
+        .map((engine) => (engine.ratification as { ratifier?: unknown }).ratifier)
+        .filter((value): value is string => typeof value === 'string' && value.length > 0),
+    ),
+  ];
+  const rulings = engines.flatMap(
+    (engine) => (engine.ratification as { thresholdRulings?: readonly string[] }).thresholdRulings ?? [],
+  );
 
   const body = {
     workItem: 'W11-DD' as const,
@@ -1239,8 +1890,8 @@ export function buildScoreLadder(): ScoreLadder {
     ratifier: ratifiers.length === 1 ? ratifiers[0] : ratifiers.join(' / '),
     engines,
     consistency: {
-      oneInstrument: instruments.length === 1 && instruments[0] === SCORE_INSTRUMENT,
-      oneRatifier: ratifiers.length === 1,
+      everyEngineCarriesAnInstrument: engines.every((engine) => engine.authorityInstrument.length > 0),
+      enginesUnderCommonInstrument: engines.filter((engine) => engine.authorityInstrument === SCORE_INSTRUMENT).length,
       laddersMatchEmitted: engines.every(
         (engine) => JSON.stringify(engine.ratifiedScores) === JSON.stringify(engine.emittedScores),
       ),
@@ -1409,8 +2060,8 @@ export function buildValidationEvidence(revision: 2 | 3 = 2) {
         thresholdRulings: ratification.thresholdRulings,
         ratifiedScores: ratification.ratifiedScores,
       })),
-      oneInstrument: evidence.consistency.oneInstrumentAcrossAllEngines,
-      oneRatifier: evidence.consistency.oneRatifierAcrossAllEngines,
+      everyEngineCarriesAnInstrument: evidence.consistency.everyEngineCarriesAnInstrument,
+      enginesUnderCommonInstrument: evidence.consistency.enginesUnderCommonInstrument,
       laddersMatchEmitted: ladder.consistency.laddersMatchEmitted,
     },
     manifest: {

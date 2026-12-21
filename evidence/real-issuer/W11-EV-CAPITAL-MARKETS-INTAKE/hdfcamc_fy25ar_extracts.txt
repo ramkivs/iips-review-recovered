@@ -1,0 +1,319 @@
+SOURCE: HDFCAMC_AR_2024_2025.pdf (operator-transferred 2026-12-21; sha256 a2842968c9fe4f00d5e9b330ce3591581c848f089facc4e66ddd7c0338314d5f; 324 pages; pypdf text extraction in sandbox). Pages below are the extraction-relevant dumps only.
+================ PAGE 32 ================
+Performance Snapshot
+Key Performance Indicators 
+Notes:
+1. FY 19-20 has been taken as the base year for CAGR calculation. Revenue from Operations, Operating Profit, Profit Before Tax and Profit After Tax 
+in FY 19-20 were `2,003 Crore, `1,513 Crore, `1,653 Crore and `1,262 Crore, respectively.
+2. Dividend for FY 24-25 is recommended by the Board of Directors on April 17, 2025 which is subject to shareholders’ approval at the ensuing 
+Annual General Meeting. 
+Revenue from Operations (H in Crore)
+1,853FY 20-21
+3,498FY 24-25
+2,584FY 23-24
+2,167FY 22-23
+2,115FY 21-22
+3,498
+Operating Profit (H in Crore)
+1,400FY 20-21
+2,726FY 24-25
+1,900FY 23-24
+1,555FY 22-23
+1,537FY 21-22
+2,726
+Profit Before Tax  (H in Crore)
+1,749FY 20-21
+3,286FY 24-25
+2,478FY 23-24
+1,871FY 22-23
+1,855FY 21-22
+3,286
+Profit After Tax (H in Crore)
+1,326FY 20-21
+2,461FY 24-25
+1,946FY 23-24
+1,424FY 22-23
+1,393FY 21-22
+2,461
+Return on Equity (%)
+30FY 20-21
+32FY 24-25
+30FY 23-24
+25FY 22-23
+27FY 21-22
+32
+Dividend Per Share (H)
+34FY 20-21
+90FY 24-25
+70FY 23-24
+48FY 22-23
+42FY 21-22
+90
+11.8%
+5Y CAGR
+12.5%
+5Y CAGR
+14.7%
+5Y CAGR
+14.3%
+5Y CAGR
+HDFC ASSET MANAGEMENT COMPANY LIMITED
+14
+PROSPERITY WITH PURPOSE.
+================ PAGE 33 ================
+Notes:
+1. All data is as of March for each year, unless stated otherwise.
+2.  March 2020 has been taken as the base for CAGR calculation. Assets under management and actively managed equity-oriented AUM as of  
+March 2020 were `3,19,090 Crore and `1,20,050 Crore, respectively
+3. Assets Under Management (AUM) refers to month-end closing AUM.
+4. Actively managed equity-oriented AUM includes all solution oriented schemes/portfolios and excludes index funds and ETFs.
+Assets Under Management (H in Crore)
+3,95,476FY 20-21
+7,54,453FY 24-25
+6,07,342FY 23-24
+4,36,696FY 22-23
+4,07,553FY 21-22
+7, 5 4 ,4 5 3
+Active Equity-oriented AUM (H in Crore)
+1,65,381FY 20-21
+4,69,935FY 24-25
+3,75,383FY 23-24
+2,32,233FY 22-23
+1,99,548FY 21-22
+4,69,935
+Systematic Transactions (H in Crore)
+1,035March 2021
+3,653March 2025
+2,935March 2024
+1,711March 2023
+1,231March 2022
+3,653
+Live Individual Accounts (in Lakh)
+88.6FY 20-21
+231.7FY 24-25
+162.5FY 23-24
+112.7FY 22-23
+97.7FY 21-22
+231.7
+Digital Transactions (% of total transactions)
+82FY 20-21
+94FY 24-25
+90FY 23-24
+81FY 22-23
+76FY 21-22
+94
+Individual's Share in AUM (% of monthly average AUM)
+57.6March 2021
+69.6March 2025
+70.8March 2024
+67.2March 2023
+62.4March 2022
+69.6
+26.5%
+5Y CAGR
+31.4%
+5Y CAGR
+18.8%
+5Y CAGR
+19.9%
+5Y CAGR
+15
+ANNUAL REPORT 2024-25
+CORPORATE OVERVIEW        PERFORMANCE SNAPSHOT
+================ PAGE 75 ================
+ (₨ in Crore)
+PARTICULARS
+For the 
+year ended
+March 
+31, 2025
+For the 
+year ended
+March 
+31, 2024
+% 
+Change
+Revenue from Operations 3,498.03 2,584.37 35.35
+Other Income 560.23 578.06 (3.08)
+Total Income 4,058.26 3,162.43 28.33
+Finance Costs 9.41 9.09 3.52
+Fees and Commission Expenses 3.86 2.48 55.65
+Employee Benefits Expenses 388.25 353.46 9.84
+Depreciation, Amortisation and 
+Impairment
+58.41 52.26 11.77
+Other Expenses 311.89 266.95 16.83
+Total Expenses 771.82 684.24 12.80
+Profit before Tax 3,286.44 2,478.19 32.61
+  Current Tax 730.17 517.52 41.09
+  Deferred Tax Charge / 
+(Credit)
+95.22 14.79 543.81
+Tax Expense 825.39 532.31 55.06
+Profit after Tax 2,461.05 1,945.88 26.47
+Revenue from Operations
+Revenue from operations comprises of investment 
+management fees from Mutual Fund and portfolio 
+management services (PMS), Alternative Investment 
+Fund (AIF) and other advisory services fee.
+Investment management fees from Mutual Fund consists 
+of fees from various schemes which invest in different 
+categories of securities like equity, debt etc. In general, fees 
+per unit of AUM from schemes investing in equity securities 
+are substantially higher than schemes investing in debt 
+securities. Within each of these categories of funds, there 
+are variations in the fees per unit of AUM based on factors like 
+fund composition, fund size etc. Hence the quantum of fees 
+is dependent on the size and composition of the AUM and if 
+there are any changes therein, it leads to higher or lower fees 
+on an overall basis.
+The increase in Revenue from Operations from 
+₨ 2,584.37 Crore in FY 23-24 to ₨ 3,498.03 Crore in FY 24-25, 
+was largely due to increase in investment management fee 
+from Mutual Fund by 34.93% from ₨ 2,580.60 Crore in FY 23-24 
+to ₨ 3,481.91 Crore in FY 24-25. The said increase was a result 
+of higher component of equity oriented schemes in the overall 
+Annual Average AUM as well as higher total Annual Average 
+AUM in FY 24-25 as compared to FY 23-24.
+Other Income
+Our other income largely comprises of income from 
+investments which are generated from retained surpluses. 
+Other income was ₨ 560.23 Crore in FY 24-25 as compared to 
+₨ 578.06 Crore in FY 23-24.
+Finance Costs
+Finance costs are on account of accounting treatment 
+prescribed under Ind AS 116 - Leases, where the future 
+lease payments are discounted to its present value and are 
+un-wound subsequently, resulting in finance cost.
+Fees and Commission Expenses
+Fees and commission expenses primarily comprises of 
+commissions paid to distributors for PMS, AIF and advisory 
+business. Our fees and commission expenses increased from 
+₨ 2.48 Crore in FY 23-24 to ₨ 3.86 Crore in FY 24-25.
+Employee Benefits Expenses
+Our employee benefits expenses increased due to the 
+following reasons:
+• An increase in salaries and allowances of employees due to 
+increase in certain emoluments for employees as well as 
+increase in headcount in FY 24-25.
+• Under Employees Stock Option Scheme - 2020 ('ESOS - 
+2020'), apart from stock options granted in the past year(s), 
+the Nomination and Remuneration Committee (NRC) of 
+the Board of Directors of the Company had approved a 
+further grant of 97,500 stock options representing 97,500 
+equity shares of ₨ 5 each to the eligible employees of the 
+Company and its subsidiary.
+In terms of ESOS - 2020, the options shall vest in three 
+tranches. Each of these tranches consisting of 1/3 of the 
+options granted shall vest on the completion of the 1st, 2nd 
+and 3rd year from the date of the grant respectively. The total 
+charge towards the outstanding stock options has decreased 
+from ₨ 47.05 Crore in FY 23-24 to ₨ 22.49 Crore in the FY 24-25 
+and the same is appearing as expense under Share Based 
+Payments to Employees.
+Accounting for equity settled share based payment 
+transaction (employee stock options) at fair value increases 
+the non cash component of Employee Benefits Expenses and 
+is also reflected in Share Options Outstanding Account under 
+Other Equity. This balance of Share Options Outstanding 
+Account is transferred to Securities Premium as and when 
+the stock options are exercised and subsequent allotment of 
+shares. Hence, this charge is neutral to Equity of the Company.
+STATUTORY REPORTS        MANAGEMENT DISCUSSION AND ANALYSIS
+57
+ANNUAL REPORT 2024-25
+================ PAGE 89 ================
+Transfer to Reserves
+There is no amount proposed to be transferred to the 
+reserves. For complete details on movement in Reserves and 
+Surplus during the financial year ended March 31, 2025, please 
+refer to the Statement of Changes in Equity included in the 
+financial statements.
+Capital Structure
+During the year, your Company issued and allotted 3,09,086 
+equity shares of I 5/- each of the Company to eligible 
+employees on exercise of stock options granted under 
+Employee Stock Option Scheme of the Company.
+Consequently, the issued, subscribed and paid-up equity 
+share capital increased from I1,06,74,20,000/- represented 
+by 21,34,84,000 equity shares of I5/- each as on April 1, 2024 
+to I1,06,89,65,430/- represented by 21,37,93,086 equity 
+shares of I5/- each as on March 31, 2025.
+During the year under review, the Company has not issued 
+any:
+a)  shares with differential rights as to dividend, voting or 
+otherwise.
+b)  sweat equity shares.
+Review of Operations
+Assets under Management (AUM) of HDFC Mutual Fund 
+(“HDFC MF”) at the close of FY 2024-25 was I 7.54 Lakh Crore 
+as against an AUM of I 6.07 Lakh Crore at the close of FY 
+2023-24, an increase of 24%. Total Annual Average AUM for 
+FY 2024-25 was I 7.48 Lakh Crore versus I 5.44 Lakh Crore 
+for FY 2023-24. HDFC MF is one of India’s largest mutual funds 
+in terms of total AUM with a market share of 11.5% based on 
+closing AUM. It is also one of the largest mutual funds in terms 
+of actively managed equity-oriented funds, with a market 
+share of 12.9% based on closing AUM. The actively managed 
+equity-oriented AUM at the close of FY 2024-25 was I 4.70 
+Lakh Crore as against I 3.75 Lakh Crore at the close of FY 
+2023-24, an increase of 25%. The actively managed equity-
+oriented annual average AUM constituted 61% of the total 
+annual average AUM and increased by 49% to I 4.54 Lakh 
+Crore.
+Your Company managed a total of 233 Lakh live accounts as 
+on March 31, 2025, predominantly those of individual (retail) 
+unitholders. The Individual monthly average AUM as a percent 
+of total monthly average AUM for March 2025 was steady at 
+70%. Your Company has 280 offices as on March 31, 2025. 
+Your Company has over 95,000 distribution partners.
+Your Company is one of the most preferred choices of 
+individual investors, with a market share of 13.2% of the 
+individual monthly average AUM for March 2025. Of the 5.42 
+Crore unique investors in mutual funds in India (as identified by 
+PAN//PEKRN), we enjoy trust of 1.32 Crore investors, a market 
+penetration of 24%. Your Company’s offering of systematic 
+transactions further enhances its appeal to individual 
+investors looking to invest periodically in a disciplined and 
+risk-mitigating manner. Your Company processed I 43,035 
+Crore through systematic transactions from April 2024 
+to March 2025. These monthly flows provide a strong and 
+stable “order book”, provide predictable flows, with 90% of 
+systematic investment plans (SIPs) subscribed for a tenure of 
+more than 5 years.
+The Company extends Portfolio Management, Segregated 
+Account Services, along with Alternative Investment Funds 
+to High Net-worth individuals, family offices, domestic 
+corporates, trusts, provident funds and domestic cum global 
+institutions, with aggregate assets of I 5,133 Crore as on 
+March 31, 2025.
+Schemes Launched
+The following new schemes were launched during the financial 
+year –
+1. HDFC Manufacturing Fund
+2. HDFC NIFTY100 Low Volatility 30 Index Fund
+3. HDFC Nifty500 Multicap 50:25:25 Index Fund
+4. HDFC Nifty LargeMidcap 250 Index Fund
+5. HDFC Nifty India Digital Index Fund
+6. HDFC Nifty100 Quality 30 Index Fund
+7. HDFC Nifty Top 20 Equal Weight Index Fund
+Directors and Key Managerial Personnel
+Non-Executive Director
+In accordance with the provisions of Section 152(6) of the 
+Companies Act, 2013 ("the Act") read with the Companies 
+(Appointment and Qualification of Directors) Rules, 2014 
+and the Articles of Association of the Company, Mr. Deepak 
+S. Parekh (DIN: 00009078), Non-Executive Non-Independent 
+Director and Chairman, is liable to retire by rotation at the 
+forthcoming Annual General Meeting (AGM) of the Company 
+scheduled to be held on June 25, 2025 and being eligible has 
+offered himself for re-appointment.
+Mr. Deepak S. Parekh, Non-Executive Non-Independent 
+Director and Chairman of the Company having attained 
+the prescribed age limit of 75 years, Special Resolution 
+is proposed in accordance with Regulation 17(1A) ofSEBI 
+Listing Regulations for continuation of his directorship 
+on the Board of Directors of the Company. The members 
+STATUTORY REPORTS        DIRECTORS' REPORT
+71
+ANNUAL REPORT 2024-25
