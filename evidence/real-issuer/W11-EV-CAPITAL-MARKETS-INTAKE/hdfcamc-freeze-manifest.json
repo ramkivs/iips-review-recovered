@@ -1,0 +1,248 @@
+{
+  "freezeId": "HDFCAMC-FREEZE-FY24-FY26-2026-12-21",
+  "status": "ASSEMBLED_AWAITING_PA_FINAL_SIGN_OFF",
+  "assembledAt": "2026-12-21",
+  "actRef": "PA instruction 2026-12-21: assemble HDFC AMC (FY24-FY26) freeze bundle for AMC-3; AMC-2 ex-D&A canonical; AMC-1 CM-008 NOT_DISCLOSED proxyUsed false; no registry flag changes. Tracker SS16.564.",
+  "issuer": {
+    "issuerId": "HDFCAMC",
+    "name": "HDFC Asset Management Company Limited",
+    "cin": "not carried in corpus artifacts (issuer identified by issuerId HDFCAMC throughout the intake bundle)",
+    "subsector": "asset-management (AMC)",
+    "engineId": "sector.capital-markets",
+    "ies": "IES-008",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "verificationStatus": "PENDING_VERIFICATION",
+    "verificationGate": "PA-W11-VER-01"
+  },
+  "periods": [
+    "FY24 (ended 2024-03-31)",
+    "FY25 (ended 2025-03-31)",
+    "FY26 (ended 2026-03-31)"
+  ],
+  "anchorPeriod": "FY23 closing AUM carried solely as the CM-002 FY24 growth base.",
+  "sourceDocuments": [
+    {
+      "doc": "HDFC AMC Annual Report 2025-26 (FY26 AR)",
+      "sha256Prefix": "96BE0CD9D1436495",
+      "bytes": 31712136,
+      "custody": "operator-side; page dumps in bundle (PDF not in repo)"
+    },
+    {
+      "doc": "HDFC AMC Annual Report 2024-25 (FY25 AR)",
+      "sha256Prefix": "a2842968c9fe",
+      "sha256Suffix": "514d5f",
+      "bytes": 6541417,
+      "custody": "operator-transferred; page dumps in bundle (PDF not in repo)"
+    }
+  ],
+  "fields": {
+    "CM-001": {
+      "inputId": "CM_AUM",
+      "requirement": "REQUIRED",
+      "basis": "CLOSING_MONTH_END_AS_OF_MARCH (AR Note 3)",
+      "valuesINRcr": {
+        "FY23_anchor": 436696,
+        "FY24": 607342,
+        "FY25": 754453,
+        "FY26": 843994
+      },
+      "disposition": "PRESENT all frozen years",
+      "locators": "FY26 AR Performance Snapshot (PDF p.17/printed 15), second-vintage tied to FY25 AR Performance Snapshot (printed p.14); cross-tied to MD&A chart and Directors Report (hdfcamc-extraction.json CM_AUM).",
+      "basisObservation": "mapping.ts CM-001 calibration cites FY-end Q4 QAAuM (PA-PH-A-08) as the approved ladder basis while the field meaning/source are closing CM_AUM; corpus carries closing AUM as CM-001 and annual-average AAUM separately labelled NONCONTRACT. No substitution made; basis reconciliation is a sign-off item."
+    },
+    "CM-002": {
+      "inputId": "CM_AUM_GROWTH_YOY_PCT",
+      "requirement": "REQUIRED (DERIVED, AMC subsectors)",
+      "valuesPct": {
+        "FY24": 39.08,
+        "FY25": 24.22,
+        "FY26": 11.87
+      },
+      "derivation": "100 x (CM_AUM_t / CM_AUM_t-1 - 1) on frozen CM-001 closings",
+      "disposition": "PRESENT all frozen years (derived)"
+    },
+    "CM-004": {
+      "inputId": "CM_COST_TO_INCOME_PCT",
+      "requirement": "REQUIRED",
+      "canonicalBasis": "AMC-2 EX_DA_PRIMARY: 100 x (employee benefits + other expenses + fees & commission expenses) / revenue from operations; ESOP/PSU and CSR included as reported within employee benefits / other expenses.",
+      "canonicalValuesPct": {
+        "FY24": 24.1,
+        "FY25": 20.13,
+        "FY26": 19.94
+      },
+      "componentsINRcr": {
+        "FY24": {
+          "revenueFromOperations": 2584.37,
+          "employeeBenefits": 353.46,
+          "otherExpenses": 266.95,
+          "feesCommission": 2.48,
+          "depreciation": 52.26,
+          "financeCosts": 9.09,
+          "totalExpenses": 684.24,
+          "esopCharge": 47.05,
+          "mfInvestmentManagementFees": 2580.6
+        },
+        "FY25": {
+          "revenueFromOperations": 3498.03,
+          "employeeBenefits": 388.25,
+          "otherExpenses": 311.89,
+          "feesCommission": 3.86,
+          "depreciation": 58.41,
+          "financeCosts": 9.41,
+          "totalExpenses": 771.82,
+          "esopCharge": 22.49,
+          "mfInvestmentManagementFees": 3481.91
+        },
+        "FY26": {
+          "revenueFromOperations": 4118.53,
+          "employeeBenefits": 480.88,
+          "otherExpenses": 334.32,
+          "feesCommission": 5.91,
+          "depreciation": 72.7,
+          "financeCosts": 13.27,
+          "totalExpenses": 907.08,
+          "esopCharge": 169.22,
+          "mfInvestmentManagementFees": 4103.15
+        }
+      },
+      "esopChargesINRcr": {
+        "FY24": 47.05,
+        "FY25": 22.49,
+        "FY26": 169.22
+      },
+      "esopEvidence": "Share-based payment charge reported inside Employee Benefits Expenses: FY24 47.05 and FY25 22.49 per FY25 AR MD&A (hdfcamc_fy25ar_extracts.txt); FY26 169.22 per FY26 AR MD&A (hdfcamc_fy26_mda_62_75.txt: increased from 22.49 in FY24-25 to 169.22 in FY25-26, under ESOP & PSU Scheme 2025).",
+      "sensitivitiesPct_nonCanonical": {
+        "FY24": {
+          "canonical_ex_da": 24.1,
+          "incl_da": 26.12,
+          "ex_esop": 22.28,
+          "incl_da_ex_esop": 24.3
+        },
+        "FY25": {
+          "canonical_ex_da": 20.13,
+          "incl_da": 21.8,
+          "ex_esop": 19.48,
+          "incl_da_ex_esop": 21.15
+        },
+        "FY26": {
+          "canonical_ex_da": 19.94,
+          "incl_da": 21.7,
+          "ex_esop": 15.83,
+          "incl_da_ex_esop": 17.59
+        }
+      },
+      "sensitivityLegend": "incl_da adds depreciation; ex_esop subtracts the ESOP charge from employee benefits; incl_da_ex_esop applies both. Backup sensitivities only — canonical basis is ex-D&A.",
+      "revenueConsistency": "Single revenue-from-operations line per year is the denominator for both CM-004 and CM-005; component sums tie to reported totalExpenses each year (FY24 684.24, FY25 771.82, FY26 907.08). MF fee lines: FY24 2,580.60 / FY25 3,481.91 / FY26 4,103.15.",
+      "locators": "FY25/FY26 MD&A P&L tables (FY26 AR PDF p.61/printed 59 in hdfcamc_fy26_full_tables.txt); FY24 MD&A comparative P&L in FY25 AR (PDF p.75, hdfcamc_fy25ar_extracts.txt).",
+      "disposition": "PRESENT all frozen years (computed from disclosed components; issuer C/I definition absent from corpus — full-PDF sweep 0 hits)"
+    },
+    "CM-005": {
+      "inputId": "CM_RECURRING_REVENUE_PCT",
+      "requirement": "REQUIRED",
+      "valuesPct": {
+        "FY24": 99.85,
+        "FY25": 99.54,
+        "FY26": 99.63
+      },
+      "derivation": "100 x MF investment management fees / revenue from operations (same revenue line as CM-004)",
+      "disposition": "PRESENT all frozen years (computed)",
+      "openItemCarried": "Numerator definition (MF fees only vs incl. PMS/AIF recurring advisory) remains a calibration-owner read; residual is 15-16 cr on ~4,100 cr revenue so either numerator rounds to the same frozen values at 2dp."
+    },
+    "CM-006": {
+      "inputId": "CM_MARKET_SHARE_PCT",
+      "requirement": "REQUIRED",
+      "valuesPct": {
+        "FY24": null,
+        "FY25": 11.5,
+        "FY26": 11.4
+      },
+      "disposition": "PRESENT FY25-FY26 (issuer-stated, closing basis); FY24 ABSENT — no issuer-stated share in corpus; implied-denominator checks only (audit), never frozen as a value. Gap carried explicitly.",
+      "locators": "FY26 AR Directors Report PDF p.76/printed 74 (11.4%); FY25 AR Directors Report PDF p.89 (11.5%); denominators tied to industry closing chart (hdfcamc-extraction.json CM_MARKET_SHARE_PCT)."
+    },
+    "CM-003": {
+      "inputId": "n/a (TER)",
+      "requirement": "UNMAPPED in qualification mapping",
+      "disposition": "OUT_OF_CORPUS — not one of the 5 E-06 fields; no TER extraction attempted."
+    },
+    "CM-007": {
+      "inputId": "n/a (brokerage income)",
+      "requirement": "UNMAPPED",
+      "disposition": "NOT_APPLICABLE — AMC subsegment issuer; brokerage income field does not apply."
+    },
+    "CM-008": {
+      "inputId": "CM_NET_FLOWS",
+      "requirement": "DECLARED_UNUSED (optional) in qualification mapping; AMC-1 ruling FAIL_CLOSED_NO_AMFI_PROXY governs this corpus",
+      "values": {
+        "FY24": null,
+        "FY25": null,
+        "FY26": null
+      },
+      "disposition": "NOT_DISCLOSED all frozen years (full-corpus sweep: 316pp FY26 AR + MD&A dump + FY24 audit; industry/SIP/accounting-boilerplate hits only)",
+      "proxyUsed": false,
+      "proxyNote": "No AMFI-derived estimates, no NAM India parallel track, no placeholders. CM-008 stays unresolved for this corpus by ruling."
+    }
+  },
+  "coverageLedger": {
+    "inWindowFieldYears": "14 of 15 (5 E-06 fields x FY24-FY26); single absence = CM-006 FY24",
+    "families": "5 (AUM level, AUM growth, cost-to-income, recurring revenue, market share); years 3 (FY24-FY26)",
+    "floorNote": "Gate Rev 7 CM floor referenced in extraction audit (8 obs / 5 families / 2 yrs) is met on families and years; CM-006 FY24 cell gap carried for sign-off judgement."
+  },
+  "boundariesHeld": {
+    "engineRegistryFlagsTouched": false,
+    "wave3CorpusSpecEdited": false,
+    "allCheck": "PA-W11-VER-01 posture and KEC qualification untouched; sector.capital-markets remains PENDING_VERIFICATION."
+  },
+  "onSignOffCorpusSpecAction": "If PA signs off: record in wave3-e06-corpus-spec.json engines[2] E-06 corpus as frozen HDFCAMC FY24-FY26 (5 fields; CM-008 NOT_DISCLOSED carried; CM-006 FY24 gap carried) and advance spec status accordingly. NOT applied by this assembly.",
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/capital-markets-intake-spec.json",
+      "sha256": "5f1c6590cd8ef90ecf6c1b110b14785085dcef3680253d54a13a4c3954baf503"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-extraction.json",
+      "sha256": "80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-intake-request.json",
+      "sha256": "13c75b24865165e9d24134e42e039f51a0fe4baf73492cf935fdc734d9c29748"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy25ar_extracts.txt",
+      "sha256": "7b4fdcec7f0afae315b8c8f4b8908e198883a8c71482a9e3f3591e92d79c0466"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_cm_scan.txt",
+      "sha256": "38c1f42f15c139a1597fd64bbfc0f6492b57d65970d8869262f908d8c484b21e"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_flows_and_fy24_audit.json",
+      "sha256": "c7edfba4d6609b47e9c2f94c5a670886d82527ded5d382306e70505cb20c2678"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_full_tables.txt",
+      "sha256": "b423f5d050e0ec1c3aa88fda500b2b9ac6c0aa552e00aa164f428dd7a0d6a5b2"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_mda_62_75.txt",
+      "sha256": "68202d13b4e1dc3dba49881541e5bd9c226a1917329900915acb004877e9fab0"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_mda_62_75_hits.txt",
+      "sha256": "a2b77fc6bfe95e428c838efd5376c75697511fc410a9e937d595b429a7aa292c"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc_fy26_remaining_sweep.json",
+      "sha256": "e946e488e96d43ca0628ca9d8dc859c9de7f38665dc8ff3f0c941d3fd592a920"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/manifest.json",
+      "sha256": "79f2fc5ceb29f161d252ecc0bedbeb437ae74a3c5bd34f445b613eeef4a7dc8c"
+    }
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest (self-reference excluded by construction).",
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest excluding the fingerprint object itself",
+    "sha256": "bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e"
+  }
+}

@@ -397,8 +397,8 @@
       "note": "Corpus has no net-flows observation by ruling; any future freeze proposal must carry this explicitly."
     },
     {
-      "item": "Freeze deferred (AMC-3)",
-      "note": "Requires fresh PA act after AMC-1/AMC-2 application; not requested yet."
+      "item": "Freeze assembled pending PA final sign-off (AMC-3 execution instruction 2026-12-21)",
+      "note": "Freeze bundle assembled as hdfcamc-freeze-manifest.json (FY24-FY26, CM-008 NOT_DISCLOSED carried, AMC-2 canonical ex-D&A). Awaiting PA final sign-off; wave3 corpus spec NOT flipped by assembly. Tracker SS16.564."
     }
   ],
   "rulings": [
@@ -423,5 +423,6 @@
       "effect": "Freeze NOT approved at this time. AMC-1/AMC-2 rulings now recorded; freeze requires a fresh subsequent PA act (with CM-008 gap carried explicitly). Corpus remains NOT_ASSEMBLED; gate status for sector.capital-markets unchanged (NOT ENTERED, E-06/E-07).",
       "implementationStatus": "DEFERRED."
     }
-  ]
+  ],
+  "freezeRef": "hdfcamc-freeze-manifest.json (this directory) — assembled 2026-12-21 per PA AMC-3 execution instruction; status ASSEMBLED_AWAITING_PA_FINAL_SIGN_OFF; see tracker SS16.564."
 }

@@ -29261,3 +29261,14 @@ Executed **Path 1** end-to-end per PA authorisation (`2026-12-17`), with **zero 
 **Engine-flag distinction (recorded explicitly):** the registry-level `liveQualificationAllowed: false` under PA-W11-VER-01 is **unchanged** — as with VERIFIED hospitality (also `false`) and as asserted by `w11-dc-check`/`w11-dd-check` (15 falses). The act qualifies the issuer; engine live capability remains a separate gate act, and PA-B4-QUAL-01 / Rev 7 gate postures are unchanged.
 
 **Carried caveats:** KEC-3 intake basis (accept-with-caveat); KEC-4 Al-Sharif JV outside L-036 (0.0 stands); **H1 FY27 NWC/net-debt drift ~₹7,793 cr** (PA-stated in the act, not evidenced in-bundle — FY26 ruled net debt 4,966.5 cr stands for this qualification; drift carried for any live reassessment). **Price anchor:** live assessments must refresh BhavCopy within the 7-day R-6 window; archived ₹511.30 @2026-03-30 is superseded as a live anchor (retained as probe evidence). **Downstream isolation:** HDFC AMC remains unassembled (AMC-3); Insurance intake independent. **Next free line: §16.564.**
+
+
+## 16.564 HDFC AMC FY24–FY26 freeze bundle ASSEMBLED for AMC-3 (awaiting PA final sign-off) — fingerprint bfa80c02… (2026-12-21)
+
+**Artifact:** `evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-freeze-manifest.json` (ASSEMBLED_AWAITING_PA_FINAL_SIGN_OFF). **Fingerprint (SHA-256, canonical JSON excl. fingerprint object; self-verified on write): `bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e`**, binding the 11 bundle evidence files by per-file SHA-256.
+
+**AMC-2 canonical (ex-D&A):** CM-004 = 24.10% / 20.13% / 19.94% (FY24/FY25/FY26) via (employee benefits + other expenses + fees & commission)/revenue-from-operations; components tie to reported total expenses yearly; sensitivities frozen as non-canonical (incl-D&A 26.12/21.80/21.70; ex-ESOP 22.28/19.48/15.83 on ESOP charges ₹47.05/₹22.49/₹169.22 cr evidenced in-bundle; both 24.30/21.15/17.59). **Revenue double-check PASSED:** the single revenue-from-operations line (2,584.37 / 3,498.03 / 4,118.53) is the denominator for both CM-004 and CM-005 (99.85/99.54/99.63).
+
+**AMC-1:** CM-008 NOT_DISCLOSED FY24–FY26, `proxyUsed: false` (no AMFI estimates/placeholders; runtime requirement DECLARED_UNUSED noted). **Coverage:** 14/15 field-years — CM-001 closing AUM (607,342/754,453/843,994; FY23 anchor), CM-002 growth (39.08/24.22/11.87), CM-004, CM-005 all present; **CM-006 FY24 absent** (issuer-stated share FY25 11.5%/FY26 11.4% only) — gap carried explicitly. CM-001 QAAuM-basis calibration observation and CM-005 numerator open item carried as sign-off items.
+
+**Boundaries held:** no engine registry flags touched (PA-W11-VER-01 and KEC untouched); wave3 corpus spec NOT edited — the on-sign-off spec action is recorded inside the manifest. **Next free line: §16.565.**
