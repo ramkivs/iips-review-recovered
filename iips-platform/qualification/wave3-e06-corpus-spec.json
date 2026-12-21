@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.2.0",
+  "specVersion": "0.3.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -14,11 +14,115 @@
       "requiredCorpora": [
         {
           "kind": "EV-2",
-          "description": "IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22 (revenue account / premium & claims) and non-life NL-30 forms, so IM-003/IM-004 paired NOT_APPLICABLE (non-life) and IM-007 persistency (life) are evidenced on filed figures, not synthetic ones."
+          "description": "IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22 (revenue account / premium & claims) and non-life NL-30 forms, so IM-003/IM-004 paired NOT_APPLICABLE (non-life) and IM-007 persistency (life) are evidenced on filed figures, not synthetic ones.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerId": "LIC",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+            "fingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.569 (sealing SS16.568)",
+            "documentBinding": {
+              "FY24": {
+                "file": "LICI_FY24_NSE.pdf",
+                "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+                "pages": 792
+              },
+              "FY25": {
+                "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+                "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+                "pages": 804
+              },
+              "FY26": {
+                "file": "FY26_dhan_lodr_candidate.pdf",
+                "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+                "pages": 974,
+                "note": "LODR wrapper; report body from PDF p.39"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-002",
+              "IM-003",
+              "IM-004",
+              "IM-005",
+              "IM-006",
+              "IM-007"
+            ],
+            "locks": [
+              "IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER (no proxy)",
+              "IM-005 canonical = premium-basis 13th (77.66/74.84/74.64); policy-basis non-canonical sensitivity"
+            ],
+            "carriedCaveats": [
+              "FY26 Note 35/36 discount-amortisation policy bridge (RevAcct 10,958.97 cr; P&L 51.84 cr) — no blended series",
+              "ASM-accretion transfer amounts FY25/FY26 unlocated in-bundle (FY24 29,518.75 cr net of tax)",
+              "IM-008 context-only (unmapped); PAT par/non-par single split not printed as such"
+            ],
+            "outstandingLegs": [
+              "EV-2 non-life issuer leg (NL-30)",
+              "E-06 non-life issuer leg"
+            ]
+          }
         },
         {
           "kind": "E-06",
-          "description": "Frozen E-06 real-filing observation corpus (one pinned annual period per issuer, CONSOLIDATED scope) covering IM-001..IM-008 for every enrolled issuer."
+          "description": "Frozen E-06 real-filing observation corpus (one pinned annual period per issuer, CONSOLIDATED scope) covering IM-001..IM-008 for every enrolled issuer.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerId": "LIC",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+            "fingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.569 (sealing SS16.568)",
+            "documentBinding": {
+              "FY24": {
+                "file": "LICI_FY24_NSE.pdf",
+                "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+                "pages": 792
+              },
+              "FY25": {
+                "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+                "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+                "pages": 804
+              },
+              "FY26": {
+                "file": "FY26_dhan_lodr_candidate.pdf",
+                "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+                "pages": 974,
+                "note": "LODR wrapper; report body from PDF p.39"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-002",
+              "IM-003",
+              "IM-004",
+              "IM-005",
+              "IM-006",
+              "IM-007"
+            ],
+            "locks": [
+              "IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER (no proxy)",
+              "IM-005 canonical = premium-basis 13th (77.66/74.84/74.64); policy-basis non-canonical sensitivity"
+            ],
+            "carriedCaveats": [
+              "FY26 Note 35/36 discount-amortisation policy bridge (RevAcct 10,958.97 cr; P&L 51.84 cr) — no blended series",
+              "ASM-accretion transfer amounts FY25/FY26 unlocated in-bundle (FY24 29,518.75 cr net of tax)",
+              "IM-008 context-only (unmapped); PAT par/non-par single split not printed as such"
+            ],
+            "outstandingLegs": [
+              "EV-2 non-life issuer leg (NL-30)",
+              "E-06 non-life issuer leg"
+            ]
+          }
         }
       ]
     },
