@@ -1,0 +1,270 @@
+{
+  "extractionId": "UTL-W11-EV-UTILITIES-INTAKE-EXTRACT-001",
+  "status": "PARTIAL_ATTACHMENT_EXTRACTED_FAIL_CLOSED",
+  "prepared": "2026-12-21",
+  "scope": "Standalone (licensed-entity) financial statements as printed. Consolidated MD&A aggregates noted as context only where they differ.",
+  "derivationBasis": "Canonical mapping derivations: EBITDA = PBT + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION; EBITDA margin = 100*EBITDA/REVENUE_FROM_OPERATIONS; revenue growth YoY on revenue from operations; gross debt = borrowings (NC+current incl. current maturities as printed) + lease liabilities (W07 aggregate as printed lines); FFO = OPERATING_PROFIT_BEFORE_WORKING_CAPITAL - INCOME_TAX_PAID - FINANCE_COSTS_PAID (as printed CF lines), FFO/debt = 100*FFO/gross debt.",
+  "items": [
+    {
+      "inputId": "UM_SAIDI",
+      "field": "UT-001 (SAIDI)",
+      "archetypeRule": "REGULATED_DISCOM: required where printed",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached docs",
+      "locators": [
+        {
+          "issuer": "Torrent FY24",
+          "pdfPage": 54,
+          "note": "Qualitative only: 'SAIDI and SAIFI recorded significant reduction' — no numeric values printed in attached AR"
+        },
+        {
+          "issuer": "CESC FY24",
+          "pdfPage": 143,
+          "note": "System deployment mention ('Automated Reliability Indices monitoring System (SAIDI/SAIFI)') — no values"
+        },
+        {
+          "issuer": "CESC FY26",
+          "note": "Zero SAIDI/SAIFI hits full-text sweep"
+        },
+        {
+          "issuer": "Torrent BRSR FY25",
+          "note": "Zero hits (ESG sidecar)"
+        }
+      ],
+      "verificationNote": "FAIL-CLOSED: no SAIDI/SAIFI numbers extracted or estimated. Regulator tariff filings are the natural source — both GERC slots are 404_NOT_FOUND (see slot matrix). Torrent FY24 franchised-area losses/collection efficiency (~100%) printed p.54 recorded as context, not SAIDI substitutes."
+    },
+    {
+      "inputId": "UM_ALLOWED_ROE",
+      "field": "allowedROE",
+      "values": {
+        "TOR-FY24": 14
+      },
+      "disposition": "PRESENT Torrent (GERC cost-plus post-tax RoE 14% for distribution; CERC transmission 15% context p.58). CESC: NOT_DISCLOSED_AS_PRINTED all attached (ratio-table 'Return on Equity' 7.81% FY24 / 8.69% FY26 is PAT/avg-equity financial ratio — different concept, context only, warned).",
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 181,
+          "source": "MD&A regulated business: GERC allows cost-plus post-tax RoE 14% (repeated generation p.41)"
+        }
+      ]
+    },
+    {
+      "inputId": "RAB_GROWTH_YOY_PCT",
+      "field": "UT-003 (rate-base growth)",
+      "archetypeRule": "NOT_APPLICABLE for MERCHANT_IPP (JSW design-level); REGULATED_DISCOM derivation needs RAB levels t/t-1",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached docs",
+      "verificationNote": "No regulated-asset-base levels printed under RAB/regulated-asset-base labels in any attached PDF (sweeps: 'regulated asset base'/'rate base' 0 hits). CESC FY26 highlights graphic 'Asset Base 73,221' is a group asset graphic — explicitly NOT RAB, not substituted. Capital employed/net worth printed (context in extraction financial-base notes) but RAB != those aggregates; no proxy taken. GERC/WBERC tariff orders (404 slots) are the natural RAB source."
+    },
+    {
+      "inputId": "FFO_TO_GROSS_DEBT_PCT",
+      "field": "ffoToDebt",
+      "basis": "DERIVED per mapping formula from standalone CF/BS lines",
+      "valuesPct": {
+        "TOR-FY24": 25.925865112269612,
+        "CES-FY24": 12.498764687218802,
+        "CES-FY26": 12.011245438589114
+      },
+      "componentsINRcr": {
+        "TOR-FY24": {
+          "opBeforeWC": 3763.21,
+          "taxPaid": 438.03,
+          "financeCostsPaid": 798.86,
+          "ffo": 2526.32,
+          "grossDebt": 9744.4
+        },
+        "CES-FY24": {
+          "opBeforeWC": 2328.37,
+          "taxPaid": 358.06,
+          "financeCostsPaid": 768.81,
+          "ffo": 1201.5,
+          "grossDebt": 9612.95
+        },
+        "CES-FY26": {
+          "opBeforeWC": 2544.51,
+          "taxPaid": 317.02,
+          "financeCostsPaid": 885.53,
+          "ffo": 1341.9600000000003,
+          "grossDebt": 11172.53
+        }
+      },
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 269,
+          "source": "Standalone CF: OP before WC 3,763.21; taxes paid (438.03); finance costs paid (798.86) p.270; BS borrowings+leases p.267"
+        },
+        {
+          "issuer": "CES-FY24",
+          "pdfPage": 159,
+          "source": "CF: OP before WC 2,328.37; income tax paid (358.06); finance costs paid (768.81); financing-liabilities reconciliation gross debt 9,612.95 p.160"
+        },
+        {
+          "issuer": "CES-FY26",
+          "pdfPage": 177,
+          "source": "CF: OP before WC 2,544.51; tax paid (317.02); finance costs paid (885.53) p.177-178; gross debt 11,172.53"
+        }
+      ],
+      "verificationNote": "Comparative-year sets from printed comparatives: TOR FY23 FFO/debt 36.77% (3,099.33/8,430.25); CES FY23 14.60% (1,232.99/8,442.70); CES FY25 11.71% (1,371.78/11,712.56) — context, same formulas."
+    },
+    {
+      "inputId": "UM_OM_EFFICIENCY_PCT",
+      "field": "omEfficiency",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached docs",
+      "verificationNote": "No O&M-efficiency percentage printed (Torrent 'O&M' hits are safety/staffing prose). P&L components recorded for context: TOR employee benefits 544.02 + other expenses 1,290.84 (FY24 standalone); CES employee 991.44 + other 1,237.85 (FY24), 1,049.00 + 1,231.04 (FY26). No % manufactured (O&M scope inside other expenses undefined in filings)."
+    },
+    {
+      "inputId": "EBITDA_MARGIN_PCT",
+      "field": "ebitdaMargin",
+      "basis": "DERIVED canonical (PBT+FIN+D&A)/revenue-from-operations, standalone",
+      "valuesPct": {
+        "TOR-FY24": 21.80166718778812,
+        "CES-FY24": 27.665181652757738,
+        "CES-FY26": 27.4616765427253
+      },
+      "componentsINRcr": {
+        "TOR-FY24": {
+          "pbt": 2446.27,
+          "financeCosts": 781.43,
+          "da": 1123.25,
+          "ebitdaDerived": 4350.95,
+          "revenue": 19956.96,
+          "ebitdaIssuerPrinted": 4904
+        },
+        "CES-FY24": {
+          "pbt": 921.93,
+          "financeCosts": 738.58,
+          "da": 720.35,
+          "ebitdaDerived": 2380.86,
+          "revenue": 8605.98,
+          "regulatoryIncomeInPBT": 1496.36,
+          "ebitdaExRegulatory": 884.5000000000002
+        },
+        "CES-FY26": {
+          "pbt": 1124.62,
+          "financeCosts": 869.95,
+          "da": 678.08,
+          "ebitdaDerived": 2672.65,
+          "revenue": 9732.29,
+          "regulatoryIncomeInPBT": 534.51,
+          "ebitdaExRegulatory": 2138.1400000000003
+        }
+      },
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 268,
+          "source": "Standalone P&L (revenue 19,956.96; finance 781.43; D&A 1,123.25); issuer MD&A EBITDA 4,904 consolidated-basis context p.37"
+        },
+        {
+          "issuer": "CES-FY24",
+          "pdfPage": 158,
+          "source": "Standalone P&L (revenue 8,605.98; finance 738.58; D&A 720.35; regulatory income 1,496.36 inside PBT)"
+        },
+        {
+          "issuer": "CES-FY26",
+          "pdfPage": 176,
+          "source": "Standalone P&L (revenue 9,732.29; finance 869.95; D&A 678.08; regulatory income 534.51)"
+        }
+      ],
+      "verificationNote": "WARNING CESC: canonical margin includes regulatory income in PBT (FY24 margin 27.67% vs ex-regulatory 10.28%; FY26 27.46% vs 21.97%) — both forms recorded; canonical per mapping formula on as-filed PBT. Torrent issuer-printed margin (16.77%) is on consolidated/total-income basis — not canonical, context only."
+    },
+    {
+      "inputId": "REVENUE_GROWTH_YOY_PCT",
+      "field": "revenueGrowth",
+      "basis": "DERIVED YoY on revenue from operations (standalone)",
+      "valuesPct": {
+        "TOR-FY24": 5.949919888385247,
+        "CES-FY24": 7.939179655311235,
+        "CES-FY26": 1.5468424589212937
+      },
+      "verificationNote": "Cross-ties: CES FY26 printed +1.5% (derived 1.55); TOR printed revenue growth 5.8% is consolidated-basis (standalone derived 5.95) — scope noted."
+    },
+    {
+      "inputId": "GROSS_DEBT_TO_EBITDA_X",
+      "field": "grossDebtToEbitda",
+      "basis": "DERIVED gross debt (printed borrowings+leases lines) / canonical EBITDA",
+      "valuesX": {
+        "TOR-FY24": 2.239602845355612,
+        "CES-FY24": 4.037595658711558,
+        "CES-FY26": 4.180319158887247
+      },
+      "verificationNote": "Torrent issuer prints Net Debt/EBITDA 2.25x (consolidated, net basis) — coincidentally near canonical gross 2.24x standalone; bases differ, both recorded. CESC ex-regulatory variants: FY24 10.87x, FY26 5.23x (context)."
+    },
+    {
+      "inputId": "FINANCIAL_BASE",
+      "printedLabel": "PAT / revenue context (standalone, ₹ crore)",
+      "values": {
+        "TOR-FY24": {
+          "pat": 1798.03,
+          "revenueFromOperations": 19956.96,
+          "totalIncome": 20446.56
+        },
+        "CES-FY24": {
+          "pat": 775,
+          "revenueFromOperations": 8605.98,
+          "totalIncome": 8728.64
+        },
+        "CES-FY26": {
+          "pat": 852,
+          "revenueFromOperations": 9732.29,
+          "totalIncome": 9939.48
+        }
+      },
+      "verificationNote": "CESC PAT as printed in Directors' Report/MD&A tables (rounded crore in narrative; P&L exact components in dumps). Torrent PAT = profit for the year standalone P&L."
+    },
+    {
+      "inputId": "BRSR_SIDECAR",
+      "printedLabel": "Torrent BRSR FY25 (UTL-BRSR-TOR-FY25, 49pp)",
+      "disposition": "EXTRACTED_SIDECAR_CONTEXT — no UT numeric fields in this document",
+      "locators": [
+        {
+          "pdfPage": 2,
+          "source": "Business activities % of turnover: T&D 85.59%, thermal gen 11.42%, renewables 1.87% (entity-level, BRSR basis)"
+        }
+      ],
+      "verificationNote": "Zero SAIDI/SAIFI/ROE hits. Retained as ESG sidecar evidence only; contributes no UT-001..008 numeric values."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Attached PDFs vs operator manifest (bytes/pages/SHA-256)",
+        "result": "PASS 4/4 exact (TOR-FY24, BRSR-TOR-FY25, CES-FY24, CES-FY26)"
+      },
+      {
+        "check": "SAIDI/SAIFI numeric sweep (all attached, full-text)",
+        "result": "CONFIRMED ABSENT as numbers: Torrent qualitative-only p.54; CESC FY24 system-mention p.143; CESC FY26/BRSR zero hits"
+      },
+      {
+        "check": "RAB levels sweep",
+        "result": "CONFIRMED ABSENT under RAB/regulated-asset-base labels (UT-003 NOT_DISCLOSED)"
+      },
+      {
+        "check": "Comparative ties (CESC FY26 comparatives vs FY24-origin FY23; Torrent FY23 comparatives)",
+        "result": "PASS for revenue/PBT/finance/D&A/OPBW/debt components used in FY23/FY25 context sets"
+      },
+      {
+        "check": "CESC canonical EBITDA regulatory-income sensitivity",
+        "result": "QUANTIFIED both forms (see EBITDA_MARGIN_PCT item)"
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "UT-001 SAIDI numeric source",
+      "note": "GERC tariff-order slots 404_NOT_FOUND; SAIDI actuals/targets live in regulator filings. PA to direct source (re-fetch tariff orders or accept NOT_DISCLOSED at freeze)."
+    },
+    {
+      "item": "UT-003 RAB levels source",
+      "note": "Same regulator-filing dependency. Capital-employed proxies explicitly not substituted."
+    },
+    {
+      "item": "Unattached >10MB filings (9 slots incl. JSW leg)",
+      "note": "Downloaded per operator manifest but not attached here; numeric extraction fail-closed until attached. JSW archetype locks (UT-001/UT-003 N/A, PPA_HEAVY_PROXY caveat) recorded design-level only."
+    },
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "Partial-attachment sealing only. Corpus remains NOT_ASSEMBLED; spec untouched; no freeze fingerprint over extracted values until PA acts (Tata slots excluded from core fingerprint by archetype rule)."
+    }
+  ]
+}
