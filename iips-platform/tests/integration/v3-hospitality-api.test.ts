@@ -172,7 +172,8 @@ test("execute '3.0' on an unknown engine is DENIED with reason uncertified-capab
 });
 
 test('registered-but-unfactored v3 engines fail loudly with factory-missing (zero fallback)', () => {
-  for (const engineId of ['sector.consumer', 'sector.healthcare']) {
+  /* Wave 1C factored sector.consumer (see v3-consumer-api.test.ts); healthcare waits for its wave. */
+  for (const engineId of ['sector.healthcare']) {
     assert.equal(isRegisteredEngineV3(engineId), true, `${engineId} is registered`);
     assert.throws(
       () => adapter.execute({ apiVersion: '3.0', engineId, requestId: 'x', inputs: {} }),

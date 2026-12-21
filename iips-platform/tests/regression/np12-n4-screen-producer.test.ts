@@ -1179,7 +1179,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
     referenceBlob: '99ccf7f27a0febfda5ba09d17b8c678066e39a7e',
-    approvedBlob: '5f33b9a457e7853b17593493d253c3dccde424da',
+    // Wave 1C: ConsumerEngineV3 thin host (agentV3 wrap) added to EngineApiAdapter.ts and 'sector.consumer' registered in ENGINE_FACTORY_V3 — dispatchable under apiVersion '3.0'; posture unchanged (zero CERTIFIED, zero routable, no silent fallback).
+    approvedBlob: '6fbb83d02d2c8109bb8571c1f8a83bd68c618472',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
