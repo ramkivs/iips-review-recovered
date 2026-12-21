@@ -1,0 +1,55 @@
+{
+  "specId": "CAPITAL-MARKETS-INTAKE-V1",
+  "wave": "Wave-3",
+  "sector": "Capital Markets",
+  "issuerId": "HDFCAMC",
+  "status": "AWAITING_EXTRACTION_AND_PRIOR_VINTAGES",
+  "liveQualificationAllowed": false,
+  "provenance": "Operator-supplied intake spec + manifest (2026-12-21). PDF on operator side (G:\\W05_Filings\\AMC\\HDFCAMC); not transferred into repo. Extraction via operator-side pypdf scan (hdfcamc_fy26_cm_scan.txt) pending upload.",
+  "sourceManifest": {
+    "file": "HDFCAMC_AR_2025_2026.pdf",
+    "sha256Prefix": "96BE0CD9D143",
+    "missingYearTags": [
+      "2023",
+      "2024"
+    ]
+  },
+  "fields": {
+    "AUM_CLOSING_OR_QAAUM": {
+      "FY23": null,
+      "FY24": null,
+      "FY25": null,
+      "FY26": null,
+      "status": "PENDING_EXTRACTION",
+      "basisNote": "Contract needs CLOSING AUM for CM-001/CM-002 (CM_AUM_GROWTH_YOY_PCT is closing-to-closing). Extract closing AND QAAUM as separately labelled values; never substitute average for closing."
+    },
+    "NET_INFLOWS": {
+      "FY24": null,
+      "FY25": null,
+      "FY26": null,
+      "status": "PENDING_EXTRACTION",
+      "basisNote": "State disclosed vs bridge-derived (opening + net flows + market movement = closing); retain bridge components if derived."
+    },
+    "COST_TO_INCOME_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "basis": "ISSUER_DEFINED_UNVERIFIED",
+      "status": "PENDING_EXTRACTION",
+      "basisNote": "Record the company's own ratio definition verbatim from the scan (numerator/denominator); if only components disclosed, compute and retain both."
+    },
+    "RECURRING_FEE_SHARE_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "status": "PENDING_EXTRACTION",
+      "basisNote": "Numerator definition to state (management fees on AUM; incl./excl. advisory & PMS recurring fees)."
+    },
+    "MARKET_SHARE_PCT": {
+      "FY25": null,
+      "FY26": null,
+      "denominator": "UNVERIFIED",
+      "status": "PENDING_EXTRACTION",
+      "basisNote": "Denominator must be stated (AMFI industry average vs closing MF AUM; MF-only vs incl. alternatives); rank if printed."
+    }
+  },
+  "nextArtifactOwed": "hdfcamc_fy26_cm_scan.txt (operator pypdf keyword scan of HDFCAMC_AR_2025_2026.pdf) — upload to workspace; line-grep scans fragment tables, so if AUM/ratio tables come through broken, page-text dumps of the MD&A highlights + AUM tables are the fallback."
+}
