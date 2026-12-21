@@ -96,7 +96,10 @@ function stateOf(blockingFieldsCount: number, engineCodes: readonly Qualificatio
 
 function isBlockingField(field: FieldQualification): boolean {
   if (field.requirement === 'REQUIRED') {
-    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE';
+    // WAIVED is satisfied-with-disclosure (Option A): the governance waiver binding is republished on the
+    // field and the engine, the denominator stays at the full required count, and the state is never a
+    // clean qualification. An unwaived absence (MISSING) still blocks exactly as before.
+    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE' && field.outcome !== 'WAIVED';
   }
   if (field.requirement === 'CONDITIONAL') {
     return (
@@ -243,6 +246,7 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     if (blockingFieldsCount > 0) engineCodes.push('ENGINE_REQUIRED_INPUT_UNRESOLVED');
     const state = stateOf(blockingFieldsCount, engineCodes);
 
+    const engineWaivers = marked.flatMap((field) => (field.waiver === undefined ? [] : [field.waiver]));
     engines.push(
       Object.freeze({
         engineId: profile.engineId,
@@ -256,6 +260,9 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
         requiredInputs: requiredFields.length,
         requiredResolved,
         fields: Object.freeze(marked),
+        // Surfaced only when a waiver actually applied: a QUALIFIED engine carrying this list is
+        // qualified *with* waivers, and unwaived engines keep their pre-waiver payload shape.
+        ...(engineWaivers.length === 0 ? {} : { waivers: Object.freeze(engineWaivers) }),
       }),
     );
   }
@@ -278,9 +285,21 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     fieldsNotApplicable,
     fieldsNotEvaluated: allFields.filter((field) => field.outcome === 'NOT_EVALUATED').length,
     fieldsOptionalAbsent: allFields.filter((field) => field.outcome === 'OPTIONAL_ABSENT').length,
+    // Published only when a governance waiver actually applied (payload-shape discipline, as on the field).
+    ...(allFields.some((field) => field.outcome === 'WAIVED')
+      ? { fieldsWaived: allFields.filter((field) => field.outcome === 'WAIVED').length }
+      : {}),
   });
 
   const limitations = drawLimitations(profiles, policy);
+  const appliedWaivers = allFields.flatMap((field) => (field.waiver === undefined ? [] : [field.waiver]));
+  if (appliedWaivers.length > 0) {
+    limitations.push(
+      `Governance waiver(s) applied: ${appliedWaivers.map((waiver) => `${waiver.waiverId} (${waiver.rulingRef})`).join('; ')}. ` +
+        'Waived fields carry no value and no proxy (proxyUsed: false); the underlying absence remains on the record, the ' +
+        'required-input denominator is unchanged, and a QUALIFIED state here is qualified with waivers — not a clean qualification.',
+    );
+  }
   if (fieldsNotApplicable > 0) {
     limitations.push(
       'One or more required inputs resolved to NOT_APPLICABLE from closed issuer subSegment rules: no value or zero was fabricated, and W11 refuses v1.0.0 execution wherever omitting an inapplicable field would trigger a v1.0.0 neutral default or runtime error.',

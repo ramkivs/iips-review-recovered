@@ -1,7 +1,7 @@
 {
   "deltaId": "WI8-KEC-INDUSTRIALS-V2-DELTA",
   "specRef": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/delta-intake-v2-spec.json",
-  "status": "KEC2_IMPLEMENTED_KEC1_PENDING_IMPLEMENTATION",
+  "status": "RULED_TREATMENTS_IMPLEMENTED_AWAITING_QUALIFICATION_ACT",
   "prepared": "2026-12-21",
   "issuerId": "IN:CIN:L45200MH2005PLC152061",
   "securityId": "IN:ISIN:INE389H01022",
@@ -458,11 +458,11 @@
       "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
     },
     {
-      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED (implementation pending)",
+      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED — IMPLEMENTED SS16.562",
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
-      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
+      "note": "Governance waiver registry (GOV-WAIVER-01): WAIVED_BOUNDED resolution, intra-quality scorer renorm, tuple+expiry isolation; 19 regression tests. Ruled probe: 14/14 accounted, QUALIFIED with waivers. liveQualificationAllowed still false."
     },
     {
       "item": "L-036 associates/JV — RULED KEC-4 CONFIRMED_OUTSIDE_L036 (effective on record)",
@@ -476,7 +476,7 @@
       "blocks": [
         "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
       ],
-      "note": "capitalStructure CASH-SIDE-BOUND-NIL landed with 11 regression tests; ruled probe SS16.559 confirms evEbitda resolves from evidenced inputs (netDebt 4966.5 cr)."
+      "note": "capitalStructure CASH-SIDE-BOUND-NIL landed with 11 regression tests; ruled probe SS16.561 confirms evEbitda resolves from evidenced inputs (netDebt 4966.5 cr)."
     }
   ],
   "fixtureProbe": {
@@ -508,10 +508,9 @@
     ],
     "rerun": {
       "date": "2026-12-21",
-      "label": "RULED-TREATMENT (KEC-2 implemented; KEC-1 ruled but not yet implemented)",
-      "setup": "KEC FY25/FY26 bundle values (Rs crore, CRORE scale); CURRENT_INVESTMENTS/NCI/PREFERENCE/ASSOCIATES as BOUND nils (BS/INVESTMENTS, BS/EQUITY, BS/PREFERENCE_SHARE_CAPITAL, BS/INVESTMENTS); datasetSchema V6; price 511.30 @2026-03-30 (BhavCopy-verified); asOf 2026-03-31; probe-only filedAt/observedAt anchoring + injected derived EBITDA/EBIT (1650.12/1452.74).",
-      "result": "13/14 required fields RESOLVED; sole blocker aftermarketShare MISSING (FIELD_METRIC_ABSENT) pending KEC-1 implementation after design-note sign-off. evEbitda RESOLVED from evidenced inputs: note '(price 511.3 x 266200000 = 136108060000) + netDebt 4966.5 + minority 0 + preference 0 - associatesAndJV 0) / EBITDA 1650.12' — raw 82483737.526 (pre-existing fixture unit artefact), unit-consistent 11.26x. fcfYield -1e-6 artefact (true -5.46%). OPTIONAL_ABSENT decision flags (governance etc.) are outside the 14 required checks.",
-      "tracker": "SS16.559"
+      "label": "RULED-TREATMENT FINAL (KEC-1 waiver mechanism implemented + KEC-2; SS16.562)",
+      "setup": "KEC-shaped V6 dataset (bundle FY25/FY26 values, bound nils as evidenced, BhavCopy close 511.30 @2026-03-30, asOf 2026-03-31; probe-only filedAt/observedAt anchoring + injected derived EBITDA/EBIT).",
+      "result": "14/14 required accounted: 13 RESOLVED + aftermarketShare WAIVED (FIELD_WAIVED_BY_GOVERNANCE, GOV-WAIVER-01, proxyUsed:false). Engine state QUALIFIED with waivers surfaced (requiredInputs 14, requiredResolved 13); summary.fieldsWaived=1; limitation published. evEbitda RESOLVED (netDebt 4966.5cr; raw 82483737.526 fixture artefact = 11.26x unit-consistent). prepareEngineExecution PREPARED with waivedFields=[aftermarketShare]; adapter apiVersion 2.0 COMPLETED composite 56.4, quality pillar intra-renormalised, waivedFields echoed. liveQualificationAllowed remains false — qualification is a separate PA act."
     }
   },
   "rulings": [

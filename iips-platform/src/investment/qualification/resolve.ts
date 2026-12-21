@@ -51,6 +51,7 @@ import type {
   SubsectorApplicabilityRule,
 } from './types';
 import { daysBetween, isFiniteNumber, snapshotObservation, type NumericalObservationSnapshot } from './evidence';
+import { matchGovernanceWaiver, type WaiverBinding } from './waivers';
 
 /** Result of resolving one field, before requirement/engine aggregation. */
 export interface Resolution {
@@ -60,6 +61,11 @@ export interface Resolution {
   readonly codes: readonly QualificationCode[];
   readonly evidence: FieldEvidence | null;
   readonly note: string;
+  /**
+   * Present only when `outcome` is `WAIVED`: the governance waiver that admitted proceeding without this
+   * field. Threaded onto the published field so the caveat travels with the qualification.
+   */
+  readonly waiver?: WaiverBinding;
 }
 
 const round6 = (value: number): number => Number(value.toFixed(6));
@@ -508,13 +514,44 @@ export class FieldResolver {
     return { ok: true, record, value: observation.value, evidence: metricEvidence };
   }
 
-  private resolveMetric(_mapping: FieldMapping, metricId: MetricId): Resolution {
+  private resolveMetric(mapping: FieldMapping, metricId: MetricId): Resolution {
     const target = this.target as FinancialPeriodView;
     const outcome = this.resolveOperatingMetricForPeriod(metricId, target, {
       requiredScope: this.context.policy.requiredStatementScope,
       freshnessWindowDays: null,
     });
-    if (!outcome.ok) return outcome.resolution;
+    if (!outcome.ok) {
+      // Governance waiver (see `waivers.ts`): an *absent* canonical metric may proceed as WAIVED_BOUNDED
+      // only when a registry entry matches the full scope tuple (engine + version + field + issuer +
+      // period end, unexpired at the assessment date). Any other refusal — including a metric that exists
+      // for a different period — is never waived: the waiver covers non-disclosure, not mis-perioded
+      // evidence. No value is synthesised; the absence stays on the record.
+      if (outcome.resolution.outcome === 'MISSING' && outcome.resolution.codes.includes('FIELD_METRIC_ABSENT')) {
+        const binding = matchGovernanceWaiver({
+          engineId: mapping.engineId,
+          engineVersion: mapping.engineVersion,
+          field: mapping.field,
+          issuerId: this.context.issuerId,
+          periodEnd: target.periodEnd,
+          asOf: this.context.asOf,
+        });
+        if (binding !== null) {
+          return {
+            outcome: 'WAIVED',
+            value: null,
+            unit: null,
+            codes: ['FIELD_WAIVED_BY_GOVERNANCE'],
+            evidence: null,
+            note:
+              `No ${metricId} record exists for this issuer; the field is WAIVED_BOUNDED under governance waiver ${binding.waiverId} ` +
+              `(${binding.rulingRef}, expires ${binding.expiresOn}): no value was fabricated and no proxy was used (proxyUsed: false); ` +
+              'the consuming scorer renormalises strictly inside the affected pillar. The underlying absence remains on the record.',
+            waiver: binding,
+          };
+        }
+      }
+      return outcome.resolution;
+    }
     const { record, value, evidence } = outcome;
     const issuer = this.content.issuers.find((candidate) => candidate.issuerId === this.context.issuerId);
 
@@ -2896,5 +2933,8 @@ export function fieldQualification(mapping: FieldMapping, resolution: Resolution
     codes: Object.freeze([...resolution.codes]),
     evidence: resolution.evidence,
     note: resolution.note,
+    // The waiver binding is republished only when a waiver actually applied, so unwaived payloads are
+    // byte-identical to their pre-waiver form.
+    ...(resolution.waiver === undefined ? {} : { waiver: resolution.waiver }),
   });
 }

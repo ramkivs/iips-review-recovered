@@ -128,6 +128,7 @@ export class IndustrialsEngineV2 implements SectorPlugin {
         calibrationVersion: this.calibration.version,
         verificationStatus: 'PENDING_VERIFICATION',
         notApplicableFields: score.notApplicableFields,
+        waivedFields: score.waivedFields,
         omittedPillars: score.omittedPillars,
         ontology: INDUSTRIALS_ONTOLOGY_METADATA_V2,
       },

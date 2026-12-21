@@ -33,6 +33,9 @@ import type {
   IssuerSector, DatasetContent, NormalizedPeriod } from '../fundamentals/types';
 import type { LineItemId } from '../contracts/lineItems';
 import type { NumericalObservationSnapshot } from './evidence';
+import type { WaiverBinding } from './waivers';
+
+export type { WaiverBinding } from './waivers';
 
 /** Schema of the published qualification report. Bumped only with a contract change. */
 export const ISSUER_QUALIFICATION_SCHEMA_VERSION = 1 as const;
@@ -78,6 +81,7 @@ export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'DECISION_FLAG' | 'D
 export type FieldOutcome =
   | 'RESOLVED'
   | 'NOT_APPLICABLE'
+  | 'WAIVED'
   | 'OPTIONAL_ABSENT'
   | 'UNSUPPORTED'
   | 'CONFLICT'
@@ -130,6 +134,7 @@ export type QualificationCode =
   | 'FIELD_SELECTOR_UNRESOLVED'
   | 'FIELD_SUBSECTOR_NOT_APPLICABLE'
   | 'FIELD_DECISION_FLAG_UNSUPPORTED'
+  | 'FIELD_WAIVED_BY_GOVERNANCE'
   | 'FIELD_CONDITIONAL_INPUT_DEFAULTED';
 
 /** Every code's severity. A `BLOCKING` code on a required field fails the engine. */
@@ -165,6 +170,7 @@ export const QUALIFICATION_CODE_SEVERITY: Readonly<Record<QualificationCode, 'BL
   FIELD_SELECTOR_UNRESOLVED: 'BLOCKING',
   FIELD_SUBSECTOR_NOT_APPLICABLE: 'LIMITATION',
   FIELD_DECISION_FLAG_UNSUPPORTED: 'LIMITATION',
+  FIELD_WAIVED_BY_GOVERNANCE: 'LIMITATION',
   FIELD_CONDITIONAL_INPUT_DEFAULTED: 'LIMITATION',
 });
 
@@ -248,6 +254,8 @@ export interface FieldUnits {
 /** One declared engine input and its complete mapping record. */
 export interface FieldMapping {
   readonly engineId: string;
+  /** Profile engine version this mapping was materialized from; absent only on hand-built mappings (waiver matching then fails closed). */
+  readonly engineVersion?: string;
   readonly field: string;
   readonly label: string;
   readonly declaredType: 'number' | 'string' | 'string[]' | 'boolean';
@@ -398,6 +406,12 @@ export interface FieldQualification {
   readonly codes: readonly QualificationCode[];
   readonly evidence: FieldEvidence | null;
   readonly note: string;
+  /**
+   * Present only when `outcome` is `WAIVED`: the governance waiver binding that let qualification proceed
+   * without this field (scope tuple, ruling ref, expiry, `proxyUsed: false`). Absent otherwise, so
+   * unwaived payloads are byte-identical to their pre-waiver form.
+   */
+  readonly waiver?: WaiverBinding;
 }
 
 export interface EngineQualification {
@@ -413,6 +427,11 @@ export interface EngineQualification {
   readonly requiredInputs: number;
   readonly requiredResolved: number;
   readonly fields: readonly FieldQualification[];
+  /**
+   * Waiver bindings applied to this engine's fields, when any. A `QUALIFIED` state carrying this list is
+   * qualified *with* waivers — satisfied-with-disclosure, never a clean qualification. Absent when none.
+   */
+  readonly waivers?: readonly WaiverBinding[];
 }
 
 export interface QualificationSummary {
@@ -432,6 +451,8 @@ export interface QualificationSummary {
   readonly fieldsNotEvaluated: number;
   /** Advisory decision flags with no governed source: published as a limitation, never blocking. */
   readonly fieldsOptionalAbsent: number;
+  /** Required fields waived under the governance waiver registry. Present only when at least one applied. */
+  readonly fieldsWaived?: number;
 }
 
 /** The published qualification artefact. Readiness only: no score, verdict or recommendation. */
