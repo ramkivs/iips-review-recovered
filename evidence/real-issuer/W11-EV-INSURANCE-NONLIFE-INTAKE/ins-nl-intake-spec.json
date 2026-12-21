@@ -1,0 +1,150 @@
+{
+  "specId": "W11-EV-INSNL-INTAKE-001",
+  "status": "DRAFT_PROPOSED_SLATE_AWAITING_PA_CONFIRMATION",
+  "prepared": "2026-12-21",
+  "authorityContext": "PA-W11-VER-01 Gate Rev 7: sector.insurance (IES-007) registered v3.0.0 PENDING_VERIFICATION. Wave-3 corpus spec v0.5.0 requires for this engine EV-2 (IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22, non-life NL-30 forms) and E-06 (frozen real-filing corpus IM-001..IM-008, CONSOLIDATED scope). Life legs frozen SS16.569 (LIC, fingerprint 042493c8...). Outstanding: the non-life issuer leg (EV-2 NL-30 + E-06) recorded in the LIC freeze. PA selected this leg as the next step 2026-12-21 (tracker SS16.579). This draft prepares intake evidence structure ONLY: it authorises no download, qualification, freeze, or registry movement. Corpus spec and registry are NOT mutated by this intake. Downloads gated on PA slate confirmation + explicit authorisation (Energy SS16.575 pattern).",
+  "issuerSelection": {
+    "engineId": "sector.insurance",
+    "ies": "IES-007",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "selectionBasis": "PROPOSED slate pending PA confirmation. One general-insurer issuer (subsector values general / general-insurance, both inside the governed IM-003/IM-004 NOT_APPLICABLE lists) exercises the non-life evidence profile genuinely: IM-001 combined ratio (locked NOT_DISCLOSED for LIC as life), IM-002 solvency, IM-007 expense ratio on the NL-30 Total EoM basis (PA-PH-A-07 S13.1(3)); IM-003 APE / IM-004 VNB resolve NOT_APPLICABLE by archetype lock (PA 001/PA 002) — evidenced, never fabricated (v1 engine omission is UNSAFE_THROWS_OR_NEUTRAL_DEFAULT per mapping). Periods FY24-FY26 (3 vintages at 31-Mar points), mirroring the LIC leg.",
+    "subsectorSelectorValuesNAforIM003IM004": [
+      "general",
+      "general-insurance",
+      "property-casualty",
+      "p-c",
+      "pc",
+      "health",
+      "health-insurance",
+      "reinsurance",
+      "reinsurer",
+      "multi-line",
+      "composite-non-life"
+    ],
+    "proposed": [
+      {
+        "legPriority": "Leg 1 (Primary)",
+        "issuer": "ICICI Lombard General Insurance Company Ltd",
+        "ticker": "ICICIGI",
+        "subsector": "general",
+        "archetype": "GENERAL_INSURER",
+        "rationale": "Largest private-sector listed general insurer; annual reports publish IRDAI-format revenue account / profit & loss / balance sheet, solvency disclosure, and combined-ratio reporting — exercises IM-001/IM-002/IM-007 on filed figures.",
+        "confirmedByPA": false
+      },
+      {
+        "legPriority": "Leg 1 (Backup)",
+        "issuer": "The New India Assurance Company Ltd",
+        "ticker": "NIACL",
+        "subsector": "general",
+        "archetype": "GENERAL_INSURER",
+        "rationale": "PSU general insurer; fallback only if primary prints fail fail-closed checks. Slots drafted, NOT authorised.",
+        "confirmedByPA": false
+      }
+    ],
+    "excludedPendingPADecision": [
+      {
+        "issuer": "Star Health and Allied Insurance Company Ltd",
+        "ticker": "STARHEALTH",
+        "subsector": "health",
+        "disposition": "QUARANTINED_PENDING_PA_DECISION",
+        "slotsCreated": 0,
+        "reason": "Standalone health insurer: distinct evidence profile (health persistency/renewal prints exist where general-insurer persistency does not). Candidate later Proof leg; not in this slate unless PA directs."
+      },
+      {
+        "issuer": "General Insurance Corporation of India (GIC Re)",
+        "ticker": "GICRE",
+        "subsector": "reinsurance",
+        "disposition": "QUARANTINED_PENDING_PA_DECISION",
+        "slotsCreated": 0,
+        "reason": "Reinsurer economics: combined-ratio semantics differ from direct general insurance; archetype governance for a reinsurance leg not yet confirmed. Zero slots."
+      },
+      {
+        "issuer": "HDFC Ergo General Insurance",
+        "ticker": null,
+        "subsector": "general",
+        "disposition": "EXCLUDED_UNLISTED",
+        "slotsCreated": 0,
+        "reason": "Unlisted subsidiary; E-06 corpus is over listed filed annual reports (LIC precedent)."
+      }
+    ],
+    "periodsNeeded": [
+      "FY24",
+      "FY25",
+      "FY26 (point-in-time solvency at each 31-Mar)"
+    ],
+    "documentsPerVintage": "Annual Report PDF (consolidated financial statements + IRDAI-format revenue account/P&L/balance sheet + solvency-margin disclosure as printed). NL-30 return: ARs reproduce IRDAI-format statements; presence of the standalone NL-30 form inside the AR is verified at extraction — if absent, EV-2 NL-30 evidence rests on the AR IRDAI-format statements and the gap is flagged (operator may supply the insurer-published NL-30 return only under PA download authorisation)."
+  },
+  "requiredInputs": [
+    {
+      "inputId": "IM_COMBINED_RATIO",
+      "field": "IM-001",
+      "requirement": "REQUIRED_PRINT",
+      "nonLifeRule": "Headline non-life field (locked NOT_DISCLOSED/N_A_LIFE_INSURER for LIC SS16.569). Printed combined ratio as reported; derived-from-revenue-account-components only if the calibration basis is governed at extraction — NOT asserted in advance. Absent print = MISSING, never 0, no proxy.",
+      "locateIn": "AR MD&A / underwriting disclosure / revenue-account notes (combined ratio % as printed)"
+    },
+    {
+      "inputId": "IM_SOLVENCY",
+      "field": "IM-002",
+      "requirement": "REQUIRED_PRINT",
+      "nonLifeRule": "Applicable both archetypes; available solvency margin / required solvency margin at 31-Mar as printed.",
+      "locateIn": "Solvency disclosure per IRDAI (Assets, Liabilities and Solvency Margin) Regulations as reproduced in AR"
+    },
+    {
+      "inputId": "IM_APE",
+      "field": "IM-003",
+      "requirement": "NOT_APPLICABLE",
+      "nonLifeRule": "Life-only (PA 001). Subsector general/general-insurance is inside the governed NOT_APPLICABLE list: resolve NOT_APPLICABLE, never fabricate 0, never substitute GWP for APE."
+    },
+    {
+      "inputId": "IM_VNB",
+      "field": "IM-004",
+      "requirement": "NOT_APPLICABLE",
+      "nonLifeRule": "Life-only (PA 002). Same lock as IM-003; VNB-margin never substituted."
+    },
+    {
+      "inputId": "IM_PERSISTENCY",
+      "field": "IM-005",
+      "requirement": "REQUIRED_DECLARATION_PRINT_OR_ABSENT",
+      "nonLifeRule": "Mapping declaration carries no subsector applicability lock. General insurers do not conventionally print persistency: print-or-NOT_DISCLOSED fail-closed; renewal counts/ratios never substituted without PA calibration.",
+      "locateIn": "AR MD&A / policyholder disclosure (only if printed as persistency %)"
+    },
+    {
+      "inputId": "IM_EMBEDDED_VALUE",
+      "field": "IM-006",
+      "requirement": "MAPPED_OPTIONAL_UNSCORED",
+      "nonLifeRule": "Mapped but unread by scoring/decision path (LIC precedent). Print-or-NOT_DISCLOSED; expected absent for general insurer (EV is a life concept)."
+    },
+    {
+      "inputId": "IM_EXPENSE_RATIO_PCT",
+      "field": "IM-007",
+      "requirement": "REQUIRED_DERIVED_ON_NL30_BASIS_OR_PRINTED",
+      "nonLifeRule": "IRDAI Total EoM basis NL-30 for non-life (PA-PH-A-07 S13.1(3)): (Operating Expenses + Commission) / Gross Written Premium x 100. Printed expense ratio preferred; components pinned verbatim from revenue account either way.",
+      "locateIn": "Revenue account (operating expenses, commission) + GWP disclosure"
+    },
+    {
+      "inputId": "IM_INVESTMENT_YIELD",
+      "field": "IM-008",
+      "requirement": "UNMAPPED_CONTEXT_ONLY",
+      "nonLifeRule": "Declared but unread; no canonical metric (LIC carrycaveat precedent). Context prints recorded, never promoted."
+    }
+  ],
+  "failClosedRules": [
+    "Absent REQUIRED print = MISSING, never 0 (PA discipline; cf. LIC IM-001 lock, Energy liftingCost SS16.578).",
+    "IM-003/IM-004: NOT_APPLICABLE by archetype lock for subsector general — evidenced as lock, zero fabricated values.",
+    "No proxies: GWP never substitutes APE; renewal ratios never substitute persistency; segment combined ratios never substitute entity combined ratio.",
+    "Vintage citation: comparatives in a later vintage never promote an absent print into an earlier vintage (OIL-FY25 RRR precedent SS16.578).",
+    "Scope: E-06 insurance leg is CONSOLIDATED per corpus spec; segmental revenue-account sub-tables are context components only."
+  ],
+  "authAndSourceModes": {
+    "downloads": "NOT AUTHORISED in this draft. On PA confirmation: operator downloads AR PDFs (+ NL-30 return if posted) to operator-side raw dir and pushes to evidence branch evidence/insurance-nonlife-intake-raw (new branch off current arena HEAD); agent re-hashes from origin objects before any extraction (F1/custody pattern SS16.576).",
+    "filenameConvention": "Proposed slot filenames INSNL-* (canonical = operator-pushed names at custody; mapping recorded in addendum, NRG/ENR precedent).",
+    "urlProvenance": "Operator to record source URLs at push (Energy SS16.576 lesson: hashes recorded, URLs not — non-blocking but requested)."
+  },
+  "operatorInstructions": [
+    "Await PA slate confirmation + download authorisation (this draft).",
+    "On authorisation: download FY24/FY25/FY26 annual reports for confirmed primary (backup only if directed); record URL, bytes, SHA-256, pages per file.",
+    "Push to evidence/insurance-nonlife-intake-raw; do not rename to slot IDs (canonical pushed names preserved)."
+  ],
+  "boundaries": "Spec v0.5.0 untouched (top NOT_ASSEMBLED, frozenAt null); registry untouched (sector.insurance PENDING_VERIFICATION); LIC freeze 042493c8.../SS16.569, Utilities c073fadb.../SS16.573, HDFCAMC bfa80c02.../SS16.565, Energy 9f3ebbe0.../SS16.578 and custody addenda SS16.571/SS16.576 byte-untouched; PR #876 unmerged."
+}

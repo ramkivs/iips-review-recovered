@@ -1,0 +1,153 @@
+{
+  "worksheetId": "INSNL-INTAKE-WORKSHEET-001",
+  "status": "DRAFT_PROPOSED_NOT_AUTHORIZED",
+  "prepared": "2026-12-21",
+  "specRef": "ins-nl-intake-spec.json (W11-EV-INSNL-INTAKE-001)",
+  "slots": [
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY24",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY24",
+      "slotClass": "CORE_EV2_E06",
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY25",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY25",
+      "slotClass": "CORE_EV2_E06",
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY26",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY26",
+      "slotClass": "CORE_EV2_E06",
+      "status": "PROPOSED_NOT_AUTHORIZED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY24",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY24",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY24",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY25",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY25",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY25",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY26",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY26",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY26",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": null,
+      "issuer": "Star Health and Allied Insurance Company Ltd",
+      "ticker": "STARHEALTH",
+      "subsector": "health",
+      "status": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0,
+      "caveats": [
+        "HEALTH_SUBSECTOR_DISTINCT_PROFILE",
+        "ZERO_SLOTS"
+      ]
+    },
+    {
+      "slotId": null,
+      "issuer": "General Insurance Corporation of India (GIC Re)",
+      "ticker": "GICRE",
+      "subsector": "reinsurance",
+      "status": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0,
+      "caveats": [
+        "REINSURER_ARCHETYPE_GOVERNANCE_PENDING",
+        "ZERO_SLOTS"
+      ]
+    }
+  ],
+  "notes": "Slot filenames INSNL-* are PROPOSED worksheet names; operator-pushed filenames are canonical at custody (addendum maps them). http_status/url/hashes null until operator push + re-hash verification (SS16.576 pattern). EV-2 NL-30 form presence inside AR verified at extraction."
+}
