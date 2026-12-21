@@ -11,9 +11,11 @@ export * from './evidence';
 export {
   DERIVATIONS,
   TRACKED_ENGINE_PROFILES,
+  TRACKED_ENGINE_PROFILES_V2,
   allFieldMappings,
   canonicalJson,
   getEngineProfile,
+  getEngineProfileV2,
   type DerivationDefinition,
   type FieldDeclaration,
 } from './mapping';

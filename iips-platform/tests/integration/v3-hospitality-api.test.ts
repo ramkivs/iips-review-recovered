@@ -54,15 +54,15 @@ test('W-R2 posture: hospitality VERIFIED, consumer/healthcare PENDING, nothing C
     assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION', `${engineId} is not part of this promotion`);
   }
 
-  assert.equal(CERTIFIED_ENGINES_V3.length, 3, 'exactly three v3 entries');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 7, 'three original v3 entries + four Wave-3 entries (order 5–8)');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
   assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 0, 'no v3 entry is routable');
 });
 
-test("listEngines('3.0') returns the three registered v3 entries with registry posture", () => {
+test("listEngines('3.0') returns the seven registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 3);
+  assert.equal(list.engines.length, 7);
   const hospitality = list.engines.find((e) => e.engineId === 'sector.hospitality');
   assert.ok(hospitality);
   assert.equal(hospitality.engineVersion, '3.0.0');
@@ -70,7 +70,7 @@ test("listEngines('3.0') returns the three registered v3 entries with registry p
   assert.equal(hospitality.verificationStatus, 'VERIFIED');
   const consumer = list.engines.find((e) => e.engineId === 'sector.consumer');
   assert.equal(consumer?.verificationStatus, 'PENDING_VERIFICATION');
-  assert.equal(list.provenance.certifiedCount, 3);
+  assert.equal(list.provenance.certifiedCount, 7);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
 });
 
@@ -153,9 +153,9 @@ test("execute '3.0' on a v1-only engine is 422 — no silent v3→v1 routing", (
     'v1-certified engines refuse apiVersion 3.0',
   );
   assert.throws(
-    () => adapter.execute({ apiVersion: '3.0', engineId: 'sector.insurance', requestId: 'x', inputs: {} }),
+    () => adapter.execute({ apiVersion: '3.0', engineId: 'sector.technology', requestId: 'x', inputs: {} }),
     (e: unknown) => e instanceof ApiValidationError && e.status === 422 && /unsupported-api-version: 3\.0/.test(e.message),
-    'v2-registered engines refuse apiVersion 3.0 — each generation opts in separately',
+    'engines with no v3 registration refuse apiVersion 3.0 — each generation opts in separately (sector.insurance is Wave-3 registered; see v3-wave3-api.test.ts)',
   );
 });
 

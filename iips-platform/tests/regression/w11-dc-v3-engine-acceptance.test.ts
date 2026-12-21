@@ -16,8 +16,9 @@
  * entries, `D-3` removed `fcfYield` from the scored path and `D-4` split `peRatio` into its own
  * valuation family. The Revision 2 artifacts in `w11-dd-2026-12-04/` are FROZEN and digest-asserted.
  *
- * It still does **not** promote, register or certify anything: the three `CERTIFIED_ENGINES_V3`
- * entries are all `PENDING_VERIFICATION` with `routingEligible: false`, nothing is `CERTIFIED`,
+ * It still does **not** promote, register or certify anything: the `CERTIFIED_ENGINES_V3`
+ * entries are `PENDING_VERIFICATION` (hospitality VERIFIED WITH LIMITATIONS, VR v4) with
+ * `routingEligible: false`, nothing is `CERTIFIED`,
  * and ratification of a score ladder is not certification.
  */
 import { describe, test } from 'node:test';
@@ -612,11 +613,11 @@ describe('W11-DD — layering and non-invasiveness', () => {
     const registry = readFileSync(resolve(PLATFORM, 'src/integration/EngineRegistry.ts'), 'utf8');
     // W11-DL / D-2 replaced an absence assertion with a STRONGER presence-and-posture one.
     assert.match(registry, /interface EngineRegistryEntryV3\b/, 'the v3 entry type must exist (PA-W11-DK-01 D-2)');
-    assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 3, 'exactly three v3 entries');
+    assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 7, 'exactly seven v3 entries (hospitality/consumer/healthcare + Wave-3 insurance/utilities/capital-markets/energy)');
     assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
-    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry may be routable');
+    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 10, '8 v2 + 2 v3 (sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4)');
+    assert.equal(pending, 14, '8 v2 + 6 v3 (sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; Wave-3 four enrolled PENDING)');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

@@ -30,6 +30,7 @@ import { DEFAULT_QUALIFICATION_POLICY } from '../../src/investment/qualification
 import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
 import { EnergyScoreEngineV3 } from '../../src/sector-engines/energy/scoring/EnergyScoreEngineV3';
 import { loadEnergyCalibrationV2 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV2';
+import { getEngineEntryV3 } from '../../src/integration/EngineRegistry';
 
 const REPO = resolve(__dirname, '../../..');
 const readJson = (p: string): any => JSON.parse(readFileSync(resolve(REPO, p), 'utf8'));
@@ -521,12 +522,21 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     assert.equal(row('sector.capital-markets', 'CM-001').status, 'MAPPED');
   });
 
-  test('the v3 engine is not registered, certified or routable', () => {
+  test('the v3 engine is enrolled PENDING_VERIFICATION — not certified, not routable', () => {
     assert.equal(calibration.governance.certified, false);
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    // The registry is out of scope; the v3 engine must not have been smuggled into it.
-    const registry = readFileSync(resolve(REPO, 'iips-platform/src/integration/EngineRegistry.ts'), 'utf8');
-    assert.doesNotMatch(registry, /EnergyScoreEngineV3/);
-    assert.doesNotMatch(registry, /energy-calibration-3\.0\.0/);
+    // Wave 3 (order 8) enrolled sector.energy v3.0.0 in CERTIFIED_ENGINES_V3 under
+    // PA-W11-VER-01. Enrollment is nameability only: the entry must remain
+    // PENDING_VERIFICATION on the same gate, non-live and non-routable, until the
+    // E-06 corpus passes verification. (This supersedes the tranche-era assertion
+    // that the registry must not mention the v3 engine at all.)
+    const entry = getEngineEntryV3('sector.energy');
+    assert.ok(entry !== undefined, 'sector.energy must be enrolled in CERTIFIED_ENGINES_V3 (Wave 3, order 8)');
+    assert.equal(entry.engineVersion, '3.0.0');
+    assert.equal(entry.calibrationProfile, 'energy-calibration-3.0.0');
+    assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION');
+    assert.equal(entry.verificationGate, 'PA-W11-VER-01');
+    assert.equal(entry.liveQualificationAllowed, false);
+    assert.equal(entry.routingEligible, false);
   });
 });

@@ -1,0 +1,71 @@
+{
+  "specId": "wave3-e06-corpus-spec",
+  "specVersion": "0.1.0",
+  "status": "NOT_ASSEMBLED",
+  "gate": "PA-W11-VER-01",
+  "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
+  "engines": [
+    {
+      "engineId": "sector.insurance",
+      "ies": "IES-007",
+      "engineVersion": "3.0.0",
+      "calibrationVersion": "3.0.0",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "requiredCorpora": [
+        {
+          "kind": "EV-2",
+          "description": "IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22 (revenue account / premium & claims) and non-life NL-30 forms, so IM-003/IM-004 paired NOT_APPLICABLE (non-life) and IM-007 persistency (life) are evidenced on filed figures, not synthetic ones."
+        },
+        {
+          "kind": "E-06",
+          "description": "Frozen E-06 real-filing observation corpus (one pinned annual period per issuer, CONSOLIDATED scope) covering IM-001..IM-008 for every enrolled issuer."
+        }
+      ]
+    },
+    {
+      "engineId": "sector.utilities",
+      "ies": "IES-012",
+      "engineVersion": "3.0.0",
+      "calibrationVersion": "3.0.0",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "requiredCorpora": [
+        {
+          "kind": "E-06",
+          "description": "Frozen E-06 corpus from standard Ind AS filings proving all 8 fields on real issuers, including saidi (SAIDI/SAIFI reliability disclosures) on regulated-electric issuers; ipp-merchant NOT_APPLICABLE path (rateBaseGrowth + saidi) evidenced on a merchant issuer; multi-utility saidi remains fail-closed by design and must be shown refused, not waived."
+        }
+      ]
+    },
+    {
+      "engineId": "sector.capital-markets",
+      "ies": "IES-008",
+      "engineVersion": "3.0.0",
+      "calibrationVersion": "3.0.0",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "requiredCorpora": [
+        {
+          "kind": "EV-3",
+          "description": "Five boundary-adjacent issuers straddling the CM-001 AUM band edges, so the INR_CRORE ladder is verified at its boundaries on filed AUM."
+        },
+        {
+          "kind": "E-06",
+          "description": "Frozen E-06 corpus over the 5 CM fields proving the mixed-disclosure cases: AMC (CM-006 AUM franchise) vs brokerage/wealth (CM-001/CM-002 NOT_APPLICABLE renormalisation)."
+        }
+      ]
+    },
+    {
+      "engineId": "sector.energy",
+      "ies": "IES-011",
+      "engineVersion": "3.0.0",
+      "calibrationVersion": "3.0.0",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "requiredCorpora": [
+        {
+          "kind": "E-06",
+          "description": "Frozen E-06 corpus over the 10 EM fields, including the heavier operating disclosures: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted."
+        }
+      ]
+    }
+  ],
+  "frozenAt": null,
+  "promotionRule": "No entry moves above PENDING_VERIFICATION until its corpus is frozen (content digests pinned, observation freeze recorded) and PA-W11-VER-01 passes on that frozen corpus via its evidence/gate machinery. Synthetic fixtures in tests/integration/v3-wave3-api.test.ts prove dispatch honesty only and are not corpus evidence."
+}
