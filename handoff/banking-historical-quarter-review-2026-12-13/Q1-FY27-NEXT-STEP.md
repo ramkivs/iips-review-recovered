@@ -1,6 +1,6 @@
 # Banking pilot — Q1 FY27 historical source review
 
-**Status: source review only. No Q1 score, portfolio inference, or W10/W11 execution.** The existing Q2 snapshots are unchanged. Two banks and two quarters cannot validate quarterly thresholds or establish real-data backtest safety.
+**Status: source review only. No Q1 score, portfolio inference, or W10/W11 execution.** The existing Q2 snapshots are unchanged. Two banks and two quarters cannot validate quarterly thresholds or establish real-data backtest safety. See [Q1-EVIDENCE-REVIEW.md](Q1-EVIDENCE-REVIEW.md) for the subsequent field-by-field review and working cutoff.
 
 ## Comparison clock
 
