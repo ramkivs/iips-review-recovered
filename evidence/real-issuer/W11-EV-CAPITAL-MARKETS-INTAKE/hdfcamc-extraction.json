@@ -182,7 +182,7 @@
           "feesCommission": 5.91,
           "revenue": 4118.53
         },
-        "sensitivity": "Including D&A in numerator: FY25 21.8%, FY26 21.7%. Excl finance costs throughout (13.27/9.41). Issuer-stated definition (MD&A ratios discussion, pages not dumped) governs when produced — owed with business-review pages. FY24 incl-D&A: 26.12%. FY24 P&L comparatives per FY25 AR (HDFCAMC_AR_2024_2025.pdf, sha256 a2842968...514d5f) MD&A p.75.",
+        "sensitivity": "Including D&A in numerator: FY25 21.8%, FY26 21.7%. Excl finance costs throughout (13.27/9.41). Issuer-stated definition (MD&A ratios discussion, pages not dumped) governs when produced — owed with business-review pages. FY24 incl-D&A: 26.12%. FY24 P&L comparatives per FY25 AR (HDFCAMC_AR_2024_2025.pdf, sha256 a2842968...514d5f) MD&A p.75. Ex-ESOP/PSU non-cash charge (verified MD&A p.62 + flows audit): FY25 ₹22.49 cr -> 19.49%; FY26 ₹69.22 cr -> 18.26%.",
         "FY24": {
           "employee": 353.46,
           "other": 266.95,
@@ -380,17 +380,21 @@
       {
         "check": "FY25 share denominator implied 7,54,453/11.5% = ~65.6L cr",
         "result": "CONSISTENT with FY26 AR industry chart Mar-25 total (~65.7L cr)"
+      },
+      {
+        "check": "Full-PDF flows audit (316pp, 22 hit pages, wide keyword net)",
+        "result": "CONFIRMED: no issuer net inflows anywhere (industry pp.58-59, SIP prose, accounting-policy inflow/outflow boilerplate, lease outflows, capital-redemption-reserve/bonus notes only). FY24 samples tie to FY25 AR extraction."
       }
     ]
   },
   "openItems": [
     {
       "item": "Company net inflows (CM-008) — NOT DISCLOSED in full FY26 AR (sweep-proven)",
-      "note": "Closed as intake-negative 2026-12-21. PA decision: accept AMFI-derived net flows as an evidence class, accept corpus without CM-008 coverage, or select supplemental issuer(s) for flow coverage."
+      "note": "Closed as intake-negative 2026-12-21. PA decision: accept AMFI-derived net flows as an evidence class, accept corpus without CM-008 coverage, or select supplemental issuer(s) for flow coverage. Proposed disposition: PA Decision Brief item 5 (reject AMFI substitution; NAM India parallel option) — status remains fail-closed pending PA act."
     },
     {
       "item": "Cost-to-income issuer definition — NOT STATED anywhere in FY26 AR (full-PDF sweep)",
-      "note": "Computed values retained with formula + sensitivities (incl/excl D&A, ex-ESOP). PA/calibration owner to confirm intended CM-004 definition; no further pages can cure — issuer simply does not publish this ratio."
+      "note": "Computed values retained with formula + sensitivities (incl/excl D&A, ex-ESOP). PA/calibration owner to confirm intended CM-004 definition; no further pages can cure — issuer simply does not publish this ratio. Proposed disposition: PA Decision Brief item 6 (lock ex-D&A formula, ESOP/CSR as reported) — pending calibration-owner sign-off."
     },
     {
       "item": "CM-005 numerator definition confirmation",

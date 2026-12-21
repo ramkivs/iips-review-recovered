@@ -455,28 +455,28 @@
       "blocks": [
         "orderGrowth evidentiary standing (IN_ORDER_GROWTH_YOY_PCT derivation basis)"
       ],
-      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
+      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence. Proposed disposition: PA Decision Brief item 3 (accept as-is with written caveat after optional 1x investor-deck check) — pending PA act."
     },
     {
       "item": "Aftermarket share — NOT_DISCLOSED (proven); PA ruling input",
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
-      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
+      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture. Proposed disposition: PA Decision Brief item 1 (bounded waiver; fallback fail-closed) — pending PA act."
     },
     {
       "item": "L-036 associates/JV — RESOLVED as evidenced nil (Note 10); Ind AS 111 joint-operation EV-bridge treatment = PA confirmation",
       "blocks": [
         "evEbitda (L-036 leg) — no longer an intake blocker; PA to confirm JO treatment in EV bridge"
       ],
-      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
+      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed. Proposed disposition: PA Decision Brief item 4 (confirm Ind AS 111 JO outside L-036; L-036 stays 0.0) — pending PA act."
     },
     {
       "item": "W07 cash-side PRESENT rule (CURRENT_INVESTMENTS) — contract/PA question",
       "blocks": [
         "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
       ],
-      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around."
+      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around. Proposed disposition: PA Decision Brief item 2 (schema exception / cash-line mapping for no-line issuers; zero-fill prohibited unless explicitly mapped) — pending PA act."
     }
   ],
   "fixtureProbe": {
