@@ -1,0 +1,253 @@
+{
+  "manifestId": "LICI-CORPUS-BINDING-FY24-FY26-2026-12-21",
+  "status": "SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-21",
+  "actRef": "PA Wave-3 Insurance intake instruction 2026-12-21 (LICI NSE:LICI corpus binding & schema mapping); tracker SS16.568. Intake sealing only — NOT a corpus freeze (freeze requires fresh PA sign-off act; AMC-3 precedent).",
+  "issuer": {
+    "issuerId": "LIC",
+    "legalName": "Life Insurance Corporation of India",
+    "ticker": "NSE: LICI",
+    "subsector": "life (life-insurance selector family)",
+    "engineId": "sector.insurance",
+    "ies": "IES-007",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "verificationStatus": "PENDING_VERIFICATION",
+    "verificationGate": "PA-W11-VER-01"
+  },
+  "periods": [
+    "FY24 (ended 2024-03-31)",
+    "FY25 (ended 2025-03-31)",
+    "FY26 (ended 2026-03-31)"
+  ],
+  "documentBinding": [
+    {
+      "fiscalYear": "FY24",
+      "file": "LICI_FY24_NSE.pdf",
+      "bytes": 10640975,
+      "pages": 792,
+      "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+      "suppliedAs": "LICI_FY24_NSE.zip.txt (ZIP container; inner PDF hash-verified)",
+      "verified": true
+    },
+    {
+      "fiscalYear": "FY25",
+      "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+      "bytes": 8835857,
+      "pages": 804,
+      "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+      "suppliedAs": "plain PDF",
+      "verified": true
+    },
+    {
+      "fiscalYear": "FY26",
+      "file": "FY26_dhan_lodr_candidate.pdf",
+      "bytes": 11549718,
+      "pages": 974,
+      "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+      "suppliedAs": "FY26_dhan_lodr_candidate.pdf.7z.txt (7z container); LODR wrapper — annual report body from PDF p.39 (bookmark Final_334926_LIC_AR_2025-26), printed page = PDF page - 40; filing tail pp.971-974 excluded from metrics extraction",
+      "verified": true
+    }
+  ],
+  "custody": "PDFs operator-side (HDFCAMC precedent; not committed to repo). Binding is by SHA-256 above; evidence in repo = page dumps + extraction + this manifest. Re-extraction from the bound PDFs must reproduce the extraction values.",
+  "fields": {
+    "IM-001": {
+      "inputId": "IM_COMBINED_RATIO",
+      "requirement": "REQUIRED",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED_METRIC (fail-closed)",
+      "values": {
+        "FY24": null,
+        "FY25": null,
+        "FY26": null
+      },
+      "note": "Issuer publishes no combined ratio (life revenue-account presentation; zero-hit sweep, 2,570pp). Mapping REQUIRED/bands are a non-life construct with no subsector applicability carved out — governed life-basis treatment is an open PA/calibration item. No proxy, no derivation taken."
+    },
+    "IM-002": {
+      "inputId": "IM_SOLVENCY_RATIO",
+      "requirement": "REQUIRED",
+      "disposition": "PRESENT",
+      "values": {
+        "FY24": 1.98,
+        "FY25": 2.11,
+        "FY26": 2.35
+      },
+      "note": "ASM ratio before proposed final dividend; FY26 within-India basis as labelled."
+    },
+    "IM-003": {
+      "inputId": "IM_APE",
+      "requirement": "REQUIRED (life)",
+      "disposition": "PRESENT",
+      "valuesINRcr": {
+        "FY24": 56970,
+        "FY25": 56828,
+        "FY26": 66961
+      },
+      "splitsINRcr": "Par/NonPar/Group per extraction item (sums tie)."
+    },
+    "IM-004": {
+      "inputId": "IM_VNB",
+      "requirement": "REQUIRED (life)",
+      "disposition": "PRESENT",
+      "valuesINRcr": {
+        "FY24": 9583,
+        "FY25": 10011,
+        "FY26": 14179
+      },
+      "vnbMarginPct_context": {
+        "FY24": 16.8,
+        "FY25": 17.6,
+        "FY26": 21.2
+      }
+    },
+    "IM-005": {
+      "inputId": "IM_PERSISTENCY",
+      "requirement": "REQUIRED",
+      "disposition": "PRESENT (both bases)",
+      "premiumBasisPct": {
+        "FY24": {
+          "13th": 77.66,
+          "61st": 60.88
+        },
+        "FY25": {
+          "13th": 74.84,
+          "61st": 63.12
+        },
+        "FY26": {
+          "13th": 74.64,
+          "61st": 59.31
+        }
+      },
+      "policyBasisPct": {
+        "FY24": {
+          "13th": 66.99,
+          "61st": 48.59
+        },
+        "FY25": {
+          "13th": 64.12,
+          "61st": 50.31
+        },
+        "FY26": {
+          "13th": 64.87,
+          "61st": 46.88
+        }
+      },
+      "note": "Canonical basis (premium vs policy) = calibration read; both frozen, neither chosen. FY24 full 13th-61st curve in extraction."
+    },
+    "IM-006": {
+      "inputId": "IM_EMBEDDED_VALUE",
+      "requirement": "MAPPED (optional)",
+      "disposition": "PRESENT",
+      "valuesINRcr": {
+        "FY24": 727344,
+        "FY25": 776876,
+        "FY26": 789185
+      }
+    },
+    "IM-007": {
+      "inputId": "IM_EXPENSE_RATIO",
+      "requirement": "REQUIRED",
+      "disposition": "PRESENT",
+      "valuesPct": {
+        "FY24": 15.57,
+        "FY25": 12.42,
+        "FY26": 11.91
+      },
+      "note": "Expense of Management to Gross Direct Premium Ratio as printed (denominator verbatim)."
+    },
+    "IM-008": {
+      "inputId": "IM_INVESTMENT_YIELD",
+      "requirement": "UNMAPPED",
+      "disposition": "CONTEXT_ONLY",
+      "valuesPct": {
+        "FY24": {
+          "policyholders": 8.93,
+          "shareholders": 8.02
+        },
+        "FY25": {
+          "policyholders": 8.65,
+          "shareholders": 6.93
+        },
+        "FY26": {
+          "policyholders": 8.92,
+          "shareholders": 6.61
+        }
+      },
+      "note": "Without unrealised gains. Unmapped field — context only."
+    },
+    "PAT_split": {
+      "disposition": "PARTIAL (as disclosed)",
+      "shareholdersPAT_INRcr": {
+        "FY24": 40675.79,
+        "FY25": 48151.17,
+        "FY26": 57418.55
+      },
+      "phSurplusFromOperations_INRcr": {
+        "FY24": 34708.54,
+        "FY25": 47839.95,
+        "FY26": 55183.68
+      },
+      "note": "No single par/non-par PAT split printed. Composition caveat: shareholder PAT includes Non-Par ASM accretion transfer (policy since Sep-2022; FY24 amount 29,518.75 cr net of tax; FY25/FY26 amounts not located as printed)."
+    }
+  },
+  "fy26AccountingPolicyChange": {
+    "note": "Effect of change in Accounting Policy in respect of Investment (FY26 Note 35 standalone PDF p.573; Note 36 consolidated PDF p.911 — identical).",
+    "change": "Discount on Non-Linked Business and Non-Unit Linked fund debt securities (incl. Government Securities) where face value exceeds historical cost: previously recognised as profit on redemption/maturity; from FY26 amortised straight-line over remaining holding period to maturity, so as to make a more appropriate presentation.",
+    "quantifiedFY26": {
+      "revenueAccount_discountAmortisationCr": 10958.97,
+      "revenueAccount_premiumAmortisationAdjCr": 1537.08,
+      "plAccount_discountAmortisationCr": 51.84,
+      "plAccount_premiumAmortisationAdjCr": 50.1
+    },
+    "comparabilityBridge": "FY24/FY25 investment income recognised the discount only on redemption/maturity; FY26 recognises it progressively (straight-line). FY26 revenue-account investment income and PH surplus therefore include 10,958.97 cr discount amortisation (after premium-amortisation adjustment as worded in the note) that prior years do not; shareholder P&L includes 51.84 cr (after 50.10 cr premium-amortisation adjustment). NO adjusted/blended series is manufactured: each vintage stands as reported on its own policy basis, and YoY deltas crossing FY26 must be read with this bridge. FY24/FY25 introduced no in-year policy change (FY24 auditor emphasis references the continuing Sep-2022 ASM-transfer policy).",
+    "treatment": "GOVERNED CAVEAT carried on the corpus — deltas not blended; any future qualification over FY26-vintage PAT/surplus must carry this note.",
+    "corroboration": "Investment Asset Schedules 8/8A/8B adjusted correspondingly (per note)."
+  },
+  "comparabilityNotes": [
+    "FY26 highlights regroup FY25 premium components (FYP 37,025.38 vs origin 36,997.52; Renewal 2,62,063.43 vs 2,61,390.54) — gross/net totals tie exactly; origin-vintage values retained in extraction.",
+    "ASM accretion transfer (Non-Par PH surplus -> shareholders) inflates shareholder PAT composition in all years (Sep-2022 policy); FY24 amount 29,518.75 cr net of tax disclosed; FY25/FY26 amounts not located as printed.",
+    "Solvency margin stated before proposed final dividend (FY24/FY25); FY26 within-India-business label.",
+    "Highlights PAT FY24 rounded 40,676.00 vs summary 40,675.79 (0.21) — summary value canonical in extraction."
+  ],
+  "coverageLedger": {
+    "fields": "IM-002..IM-007 present all years (IM-008 context-only unmapped); IM-001 absent as reported metric (fail-closed, open PA item).",
+    "financialbase": "Premium (gross/net + splits), PAT split as disclosed, AUM, EV/VNB/APE/persistency/solvency/expense-ratio all extracted with page locators; second/third-vintage ties verified."
+  },
+  "boundariesHeld": {
+    "engineRegistryFlagsTouched": false,
+    "wave3CorpusSpecEdited": false,
+    "untouched": "PA-W11-VER-01 posture; KEC QUALIFIED_WITH_WAIVER (a467886); HDFC AMC freeze bfa80c02… — none altered.",
+    "corpusStatus": "NOT_ASSEMBLED overall (CM E-06 FROZEN_PARTIAL only); sector.insurance PENDING_VERIFICATION."
+  },
+  "onFreezeSignOffSpecAction": "If PA signs off a freeze: record engines[sector.insurance] E-06 (and EV-2 life leg) in wave3-e06-corpus-spec.json against this manifest fingerprint, with IM-001 disposition + FY26 policy-change caveat carried. NOT applied by this sealing.",
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/insurance-intake-request.json",
+      "sha256": "1ee3cbd3d02ab013826f8f81aa4765fe6b09880b4400b1dc408733ec7ec3e2d9"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/insurance-intake-spec.json",
+      "sha256": "ec87b0210cc7767735db2fbafec59ce047188db5c969a28f7b716722fc6f940f"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-extraction.json",
+      "sha256": "8cbdc5ef43bbda63e1a483704e5ed75bf50408569f15b33d885382df03032231"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici_fy24_extracts.txt",
+      "sha256": "37261a4c63d062186917162e006a127ec246d29c6cd6c4a3f4388b095d78d2f5"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici_fy25_extracts.txt",
+      "sha256": "a770712f13e316f54032e9293c3ba0e7620074c6e1b2678f99e817b143008ae5"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici_fy26_extracts.txt",
+      "sha256": "7dc90dbdbcaa0b770bb74c9f08942fa3f0fb68a7a2bbed2f573a2a722c1e6779"
+    }
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest (self-reference excluded by construction). PDFs bound by documentBinding hashes (operator-side custody).",
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest excluding the fingerprint object itself",
+    "sha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a"
+  }
+}

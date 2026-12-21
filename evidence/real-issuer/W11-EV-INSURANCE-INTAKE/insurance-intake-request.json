@@ -3,17 +3,35 @@
   "wave": "Wave-3",
   "sector": "Insurance",
   "issuerId": "LIC",
-  "status": "INITIALIZED_AWAITING_OPERATOR_DOCUMENTS",
+  "status": "EXTRACTED_PARTIALLY_FAIL_CLOSED",
   "liveQualificationAllowed": false,
-  "provenance": "Initialised 2026-12-21 on PA go-ahead (tracker SS16.567) after the KEC-1 checkpoint lifted the intake hold (SS16.566). No source documents on hand yet.",
+  "provenance": "Updated 2026-12-21 (tracker SS16.568): three operator PDFs hash-verified (SHA-256/bytes/pages exact vs PA binding values); PDFs operator-side, dumps + extraction in bundle (HDFCAMC precedent).",
   "sourceManifest": {
-    "documentsRequested": [
-      "LIC Annual Report FY24 (PDF)",
-      "LIC Annual Report FY25 (PDF)",
-      "LIC Annual Report FY26 (PDF)"
+    "documents": [
+      {
+        "file": "LICI_FY24_NSE.pdf",
+        "bytes": 10640975,
+        "pages": 792,
+        "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+        "container": "supplied as LICI_FY24_NSE.zip.txt (ZIP); inner PDF verified"
+      },
+      {
+        "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+        "bytes": 8835857,
+        "pages": 804,
+        "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+        "container": "plain PDF"
+      },
+      {
+        "file": "FY26_dhan_lodr_candidate.pdf",
+        "bytes": 11549718,
+        "pages": 974,
+        "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+        "container": "supplied as .7z.txt (7z); LODR wrapper — report body from PDF p.39 (bookmark Final_334926_LIC_AR_2025-26); printed = PDF - 40"
+      }
     ],
-    "documentsOnHand": 0,
-    "note": "IRDAI annual-return statements (life Form L-22 revenue account; solvency disclosure) are expected as reproduced in the annual reports; if separately filed, upload those PDFs too."
+    "documentsOnHand": 3,
+    "pdfCustody": "Operator-side PDFs (not committed); SHA-256-bound in lici-corpus-manifest.json; page dumps in bundle."
   },
   "fields": [
     {
@@ -57,6 +75,6 @@
       "requirement": "UNMAPPED (context only)"
     }
   ],
-  "nextArtifactOwed": "Operator upload of LIC Annual Report PDFs (FY24/FY25/FY26); extraction then proceeds per insurance-intake-spec.json extractionProtocol.",
-  "extractionRef": null
+  "nextArtifactOwed": "PA freeze decision on sealed corpus (lici-corpus-manifest.json + fingerprint); extractionRef updated.",
+  "extractionRef": "lici-extraction.json"
 }
