@@ -4,6 +4,8 @@
 
 Values are reported percentages; changes are **Q2 minus Q1 in percentage points**, calculated from displayed rounded values. They are not relative percentage changes. No ratio is silently annualised or recalculated from underlying financials.
 
+The fixed, local, holding-free JSON comparison can be reproduced from the repository root with `iips-platform/node_modules/.bin/tsx handoff/banking-historical-quarter-review-2026-12-13/compare-reported-ratios.ts`. It reads the existing Q2 constants without modifying them and emits no composite. The opt-in personal panel also exposes it as an independent, collapsed review—not as a holding or Q1 assessment. To regenerate that static panel data, redirect the command's output to `frontend/src/features/personal-portfolio/localBankingQuarterComparison.generated.json`. Focused checks: `iips-platform/node_modules/.bin/tsx --test handoff/banking-historical-quarter-review-2026-12-13/test_compare_reported_ratios.ts`.
+
 ## HDFC Bank
 
 | Reported measure | Q1 | Q2 snapshot | Change (pp) |
@@ -33,6 +35,10 @@ The capital comparison mixes the Q1 release's one-decimal **19.6%** and Q2 snaps
 | Total CAR | 16.84 | 16.68 | −0.16 |
 
 The Q1 NIM includes an issuer-reported 8 bp tax-refund benefit; the table uses the headline value, without adjustment. The Q1 presentation does not explicitly identify its NIM denominator; Q2's IEA basis is **user-attested for Q2**, not verified or automatically extended to Q1. Accordingly the NIM row is a descriptive difference between reported headlines, not a confirmed like-for-like basis comparison. ICICI reports NPA against customer assets including credit substitutes, unlike HDFC's advances basis. ROE annualisation remains unconfirmed. CASA uses period-end values, not the 38.1% / 35.8% average ratios.
+
+### ICICI NIM: later issuer context, not a scoring input
+
+The [October Q2 issuer release](https://www.icici.bank.in/about-us/news-room/2026/performance-review-quarter-ended-september-30-2026) also reports **4.28% for Q1 excluding tax-refund interest**, and describes the Q2 impact as **negligible**, not zero. The difference between displayed Q2 headline 4.18% and that Q1 ex-refund value is **−0.10 percentage points**, versus −0.18 points between headlines. This is contextual arithmetic, not an exact adjusted change, proof of consistent denominators, or a replacement input for either snapshot. The October disclosure postdates the Q1 cutoff and cannot establish availability at that earlier date.
 
 ## Additional bounded source observations
 
