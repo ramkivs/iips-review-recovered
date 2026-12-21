@@ -1,0 +1,198 @@
+{
+  "schema": "personal-banking-sensitivity-v1",
+  "asOfEod": "2026-12-13",
+  "thresholdStatus": "UNVALIDATED_FOR_INTERIM",
+  "note": "Synthetic single-ratio probes; not predictions or observations. 0.001 percentage point below and above the nearest band boundary.",
+  "banks": [
+    {
+      "key": "hdfc",
+      "isin": "INE040A01034",
+      "baseline": 69.6,
+      "metrics": [
+        {
+          "id": "BM-001",
+          "name": "ROA",
+          "pillar": "profitability",
+          "current": 1.78,
+          "band": 75,
+          "boundary": 1.8,
+          "below": 69.6,
+          "at": 69.6,
+          "above": 70.8
+        },
+        {
+          "id": "BM-002",
+          "name": "ROE",
+          "pillar": "profitability",
+          "current": 13.5,
+          "band": 75,
+          "boundary": 13,
+          "below": 68.7,
+          "at": 69.6,
+          "above": 69.6
+        },
+        {
+          "id": "BM-003",
+          "name": "NIM",
+          "pillar": "profitability",
+          "current": 3.32,
+          "band": 70,
+          "boundary": 3,
+          "below": 68.7,
+          "at": 69.6,
+          "above": 69.6
+        },
+        {
+          "id": "BM-004",
+          "name": "CASA",
+          "pillar": "funding-quality",
+          "current": 31.6,
+          "band": 60,
+          "boundary": 35,
+          "below": 69.6,
+          "at": 71.8,
+          "above": 71.8
+        },
+        {
+          "id": "BM-005",
+          "name": "GNPA",
+          "pillar": "asset-quality",
+          "current": 1.11,
+          "band": 75,
+          "boundary": 1,
+          "below": 71.5,
+          "at": 69.6,
+          "above": 69.6
+        },
+        {
+          "id": "BM-006",
+          "name": "NNPA",
+          "pillar": "asset-quality",
+          "current": 0.37,
+          "band": 90,
+          "boundary": 0.5,
+          "below": 69.6,
+          "at": 67.7,
+          "above": 67.7
+        },
+        {
+          "id": "BM-014",
+          "name": "CET1",
+          "pillar": "capital-strength",
+          "current": 17.1,
+          "band": 85,
+          "boundary": 13,
+          "below": 68.5,
+          "at": 69.6,
+          "above": 69.6
+        },
+        {
+          "id": "BM-015",
+          "name": "Total CAR",
+          "pillar": "capital-strength",
+          "current": 18.87,
+          "band": 85,
+          "boundary": 15,
+          "below": 68.5,
+          "at": 69.6,
+          "above": 69.6
+        }
+      ]
+    },
+    {
+      "key": "icici",
+      "isin": "INE090A01021",
+      "baseline": 74.8,
+      "metrics": [
+        {
+          "id": "BM-001",
+          "name": "ROA",
+          "pillar": "profitability",
+          "current": 2.26,
+          "band": 90,
+          "boundary": 1.8,
+          "below": 73.6,
+          "at": 73.6,
+          "above": 74.8
+        },
+        {
+          "id": "BM-002",
+          "name": "ROE",
+          "pillar": "profitability",
+          "current": 16.6,
+          "band": 90,
+          "boundary": 16,
+          "below": 73.9,
+          "at": 74.8,
+          "above": 74.8
+        },
+        {
+          "id": "BM-003",
+          "name": "NIM",
+          "pillar": "profitability",
+          "current": 4.18,
+          "band": 85,
+          "boundary": 4,
+          "below": 73.9,
+          "at": 74.8,
+          "above": 74.8
+        },
+        {
+          "id": "BM-004",
+          "name": "CASA",
+          "pillar": "funding-quality",
+          "current": 36.1,
+          "band": 75,
+          "boundary": 35,
+          "below": 72.6,
+          "at": 74.8,
+          "above": 74.8
+        },
+        {
+          "id": "BM-005",
+          "name": "GNPA",
+          "pillar": "asset-quality",
+          "current": 1.2,
+          "band": 75,
+          "boundary": 1,
+          "below": 76.7,
+          "at": 74.8,
+          "above": 74.8
+        },
+        {
+          "id": "BM-006",
+          "name": "NNPA",
+          "pillar": "asset-quality",
+          "current": 0.3,
+          "band": 90,
+          "boundary": 0.5,
+          "below": 74.8,
+          "at": 73,
+          "above": 73
+        },
+        {
+          "id": "BM-014",
+          "name": "CET1",
+          "pillar": "capital-strength",
+          "current": 16.01,
+          "band": 85,
+          "boundary": 13,
+          "below": 73.7,
+          "at": 74.8,
+          "above": 74.8
+        },
+        {
+          "id": "BM-015",
+          "name": "Total CAR",
+          "pillar": "capital-strength",
+          "current": 16.68,
+          "band": 85,
+          "boundary": 15,
+          "below": 73.7,
+          "at": 74.8,
+          "above": 74.8
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  */
 import hdfc from './localHdfcAssessment.generated.json';
 import icici from './localIciciAssessment.generated.json';
+import sensitivity from './localBankingSensitivity.generated.json';
 import type { UserPortfolioHolding } from '../../api/userPortfolios';
 
 function matchesIsin(holding: UserPortfolioHolding, isin: string): boolean {
@@ -14,6 +15,26 @@ function matchesIsin(holding: UserPortfolioHolding, isin: string): boolean {
   const a = typeof flat === 'string' && flat.trim() ? flat.trim().toUpperCase() : null;
   const b = nested?.isin.trim().toUpperCase() ?? null;
   return !(a && b && a !== b) && (a || b) === isin;
+}
+
+function SensitivityDetails({ isin, label, baseline }: { readonly isin: string; readonly label: string; readonly baseline: number }) {
+  const bank = sensitivity.banks.find(item => item.isin === isin && item.baseline === baseline);
+  if (!bank) return null;
+  return <details>
+    <summary>{label} reported inputs and hypothetical band sensitivity</summary>
+    <p>Historical provisional; quarterly thresholds are unvalidated. Band scores are not composite contributions. Each hypothetical changes only one ratio, holding the other seven fixed; it is not a prediction or observed result.</p>
+    <p>The boundary is the nearest frozen band boundary. Resulting composites are shown at 0.001 percentage point below, exactly at, and 0.001 above it; equality rules differ. Baseline composite: {bank.baseline.toFixed(1)}.</p>
+    <div style={{ overflowX: 'auto' }}>
+      <table aria-label={`${label} hypothetical band sensitivity`}>
+        <thead><tr><th scope="col">Reported ratio</th><th scope="col">Input %</th><th scope="col">Band score</th><th scope="col">Nearest boundary %</th><th scope="col">Composite below / at / above</th></tr></thead>
+        <tbody>{bank.metrics.map(metric => <tr key={metric.id}>
+          <th scope="row">{metric.name}</th><td>{metric.current}</td><td>{metric.band}</td><td>{metric.boundary}</td>
+          <td>{metric.below.toFixed(1)} / {metric.at.toFixed(1)} / {metric.above.toFixed(1)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Growth, operating efficiency and valuation remain neutral 50 rather than measured. ICICI customer-assets NPA basis limits comparability with advances-based peer ratios.</p>
+  </details>;
 }
 
 export function PersonalLocalBankingAssessment({ holdings, enabled }: {
@@ -57,6 +78,8 @@ export function PersonalLocalBankingAssessment({ holdings, enabled }: {
         <p>GNPA and NNPA use customer assets, so peer comparison with advances-based ratios is caveated. CASA uses period-end, not the 35.8% average. Capital includes profits for the period.</p>
         <p>ISIN is a manual, unverified association. Availability and revision checks are manual.</p>
       </details> : null}
+      {hasHdfc ? <SensitivityDetails isin={hdfc.isin} label="HDFC" baseline={hdfc.composite} /> : null}
+      {hasIcici ? <SensitivityDetails isin={icici.isin} label="ICICI" baseline={icici.composite} /> : null}
     </section>
   );
 }

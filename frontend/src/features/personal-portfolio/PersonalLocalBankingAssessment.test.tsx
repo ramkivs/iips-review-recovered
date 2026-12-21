@@ -38,6 +38,10 @@ describe('personal local Banking snapshot',()=>{
   expect(screen.getByText(/NIM denominator is user-attested/)).toHaveTextContent('ROE annualisation convention is unconfirmed');
   expect(screen.getByText(/NIM denominator is user-attested/)).toHaveTextContent('Customer-assets NPA ratios limit peer comparability');
   expect(screen.getByText(/Quarterly thresholds are unvalidated/)).toHaveTextContent('neutral 50');
+  const hdfcTable=within(screen.getByRole('table',{name:'HDFC hypothetical band sensitivity',hidden:true}));
+  expect(Array.from(hdfcTable.getByRole('row',{name:/ROA/}).querySelectorAll('td'),cell=>cell.textContent)).toEqual(['1.78','75','1.8','69.6 / 69.6 / 70.8']);
+  const iciciTable=within(screen.getByRole('table',{name:'ICICI hypothetical band sensitivity',hidden:true}));
+  expect(Array.from(iciciTable.getByRole('row',{name:/NIM/}).querySelectorAll('td'),cell=>cell.textContent)).toEqual(['4.18','85','4','73.9 / 74.8 / 74.8']);
   expect(fetch).not.toHaveBeenCalled();fetch.mockRestore();
  });
  it('supports nested ISIN, updates when the selected portfolio changes, and never fetches',()=>{
