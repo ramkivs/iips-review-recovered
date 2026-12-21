@@ -173,7 +173,7 @@
     {
       "inputId": "IN_AFTERMARKET_SHARE_PCT",
       "printedLabel": "Aftermarket / spares / service revenue share",
-      "basis": "NOT_DISCLOSED_SNIPPET_VERIFIED",
+      "basis": "NOT_DISCLOSED_FULL_LOCATOR_SET_VERIFIED",
       "locators": [
         {
           "period": "FY24",
@@ -191,7 +191,8 @@
             165,
             174
           ],
-          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 8
         },
         {
           "period": "FY25",
@@ -207,7 +208,8 @@
             177,
             186
           ],
-          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 6
         },
         {
           "period": "FY26",
@@ -224,7 +226,8 @@
             186,
             195
           ],
-          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split",
+          "pagesInEvidence": 7
         }
       ],
       "printedAs": {
@@ -237,7 +240,7 @@
         "FY25": null,
         "FY26": null
       },
-      "verificationNote": "2026-12-21 operator snippet verification over all 21 indexed hit pages: every hit is a stores/spares inventory-or-consumption line; no aftermarket/spares/service revenue-share percentage is disclosed in FY24-FY26 ARs. Snippet text asserted, not transferred into repo (same provenance class as the other extracted values). Prior coverage audit (audit.aftermarketCoverage) stands as the record of what the transferred slices did/did not cover."
+      "verificationNote": "2026-12-21 operator full-locator-set verification: all 21 indexed hit pages in evidence operator-side (FY24 8/8, FY25 6/6, FY26 7/7); grep: aftermarket %-split 0 hits, spares-revenue-share 0 hits; every hit is a stores/spares inventory-or-consumption line. Named artifacts kec_aftermarket_20pages.txt + kec_aftermarket_grep.txt asserted but NOT yet transferred into this repo (upload pending — grep counts not independently re-verifiable in-repo until they land). Supersedes the snippet-verified basis of §16.547; the repo-held partial-coverage audit (§16.546) is preserved in audit.aftermarketCoverageHistory for provenance."
     },
     {
       "inputId": "SHARES_OUTSTANDING_AND_PRICE",
@@ -325,12 +328,30 @@
         "detail": "21/21 hit pages searched operator-side; hits are stores/spares inventory and consumption lines only. Consequence: aftermarketShare remains unresolvable under v2.0.0 (field is ALWAYS required, no NOT_APPLICABLE path per PA-B4-NA-GUARD) — a PA ruling input, not an intake-resolvable gap. KEC cannot qualify under the v2.0.0 profile unless the PA grants a bounded treatment."
       }
     ],
-    "aftermarketCoverage": {
+    "aftermarketCoverageHistory": {
       "performed": "2026-12-21",
       "method": "kec_arena_slices.txt (243,414 bytes, 7,012 lines; 4 ARs page-marked) full-text grep + hit-page coverage diff",
       "grep": "'aftermarket' 0 hits; 'spares' 0 hits; no service-revenue-share percentage anywhere in slices; sole O&M mention is FY25 p.57 capability prose",
       "coverage": "1 of 21 indexed hit pages present in slices (FY25 p.57, no disclosure found on it); 20 hit pages not produced (FY24 8/8 absent, FY25 5/6 absent, FY26 7/7 absent)",
       "conclusion": "Status remains UNVERIFIED_SEARCH_LOG. NOT_DISCLOSED is NOT assertable: a negative cannot be proven over pages not in evidence. Slices for the 20 missing hit pages (or operator-side grep context lines for them) are the remaining proof owed."
+    },
+    "aftermarketCoverage": {
+      "performed": "2026-12-21",
+      "method": "Operator-side full locator set: all 21 indexed hit pages in evidence; grep over page set + kec_arena_slices.txt",
+      "indexedPagesTotal": 21,
+      "pagesInEvidence": 21,
+      "fullCorpusCoverage": true,
+      "grepHits": {
+        "aftermarketPctSplit": 0,
+        "sparesRevenueShare": 0
+      },
+      "evidenceArtifacts": [
+        "kec_arena_slices.txt",
+        "kec_aftermarket_20pages.txt",
+        "kec_aftermarket_grep.txt"
+      ],
+      "artifactsInRepo": "kec_arena_slices.txt only; kec_aftermarket_20pages.txt and kec_aftermarket_grep.txt asserted operator-side, upload pending (workspace check 2026-12-21: not received)",
+      "conclusion": "NOT_DISCLOSED across FY24-FY26 on a full locator set (asserted; in-repo re-verification pending artifact upload). Qualification consequence unchanged: aftermarketShare blocks v2.0.0 absent a PA ruling."
     }
   },
   "openItems": [
@@ -361,7 +382,7 @@
       "blocks": [
         "evEbitda completeness (L-036 leg) once price exists"
       ],
-      "note": "WI8 bundle recorded this as not representable under schema V1. Before any real EV computation the consolidated balance-sheet carrying value must be extracted (or a true NIL_BY_DISCLOSURE evidenced) — do not carry a nil forward on assumption."
+      "note": "WI8 bundle recorded this as not representable under schema V1. Before any real EV computation the consolidated balance-sheet carrying value must be extracted (Note 10 / equity-accounted investees page dump) or a true NIL_BY_DISCLOSURE evidenced — do not carry a nil forward on assumption."
     }
   ],
   "fixtureProbe": {
