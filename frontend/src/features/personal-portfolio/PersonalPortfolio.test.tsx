@@ -29,10 +29,12 @@ interface Seed {
   readonly name: string;
   readonly revision: number;
   readonly symbols: readonly string[];
+  readonly isins?: readonly (string | undefined)[];
 }
 
-const holding = (symbol: string, quantity: number): UserPortfolioHolding => ({
+const holding = (symbol: string, quantity: number, isin?: string): UserPortfolioHolding => ({
   symbol,
+  ...(isin ? { isin } : {}),
   companyId: `MANUAL:${symbol}`,
   quantity,
   averageBuyPrice: 100,
@@ -46,11 +48,11 @@ const holding = (symbol: string, quantity: number): UserPortfolioHolding => ({
   resolutionDisposition: 'NON_PRODUCTION_OPERATOR_BYPASS',
 });
 
-const viewOf = (id: string, name: string, revision: number, symbols: readonly string[]): UserPortfolioView => ({
+const viewOf = (id: string, name: string, revision: number, symbols: readonly string[], isins?: readonly (string | undefined)[]): UserPortfolioView => ({
   portfolioId: id,
   portfolioName: name,
   revision,
-  holdings: symbols.map((s, i) => holding(s, 10 + i)),
+  holdings: symbols.map((s, i) => holding(s, 10 + i, isins?.[i])),
   totalMarketValue: symbols.reduce((sum, _s, i) => sum + (10 + i) * 110, 0),
   totalHoldingsCount: symbols.length,
   weightSumPercentage: symbols.length === 0 ? 0 : 100,
@@ -98,9 +100,10 @@ function mockProvider(seeds: readonly Seed[]) {
         name: String(body?.portfolioName ?? proposed),
         revision: 1,
         symbols: (body?.holdings as { symbol: string }[] | undefined)?.map((h) => h.symbol) ?? [],
+        isins: (body?.holdings as { isin?: string }[] | undefined)?.map((h) => h.isin) ?? [],
       };
       store.set(proposed, created);
-      return json(201, { portfolio: viewOf(created.id, created.name, created.revision, created.symbols) });
+      return json(201, { portfolio: viewOf(created.id, created.name, created.revision, created.symbols, created.isins) });
     }
 
     const detail = /^\/api\/user-portfolios\/([^/]+)$/.exec(url);
@@ -108,7 +111,7 @@ function mockProvider(seeds: readonly Seed[]) {
       const id = decodeURIComponent(detail[1]);
       const p = store.get(id);
       if (!p) return json(404, { error: 'not-found' });
-      if (method === 'GET') return json(200, { portfolio: viewOf(p.id, p.name, p.revision, p.symbols) });
+      if (method === 'GET') return json(200, { portfolio: viewOf(p.id, p.name, p.revision, p.symbols, p.isins) });
       if (method === 'DELETE') {
         const guard = Number(body?.expectedRevision);
         if (guard !== p.revision) return json(409, { error: 'revision-conflict' });
@@ -126,7 +129,8 @@ function mockProvider(seeds: readonly Seed[]) {
       const guard = Number(body?.expectedRevision);
       if (guard !== p.revision) return json(409, { error: 'revision-conflict' });
       const symbols = (body?.holdings as { symbol: string }[] | undefined)?.map((h) => h.symbol) ?? [];
-      const next: Seed = { ...p, revision: p.revision + 1, symbols };
+      const isins = (body?.holdings as { isin?: string }[] | undefined)?.map((h) => h.isin) ?? [];
+      const next: Seed = { ...p, revision: p.revision + 1, symbols, isins };
       store.set(id, next);
       return json(200, {
         success: true,
@@ -138,7 +142,7 @@ function mockProvider(seeds: readonly Seed[]) {
         weightSumPercentage: 100,
         savedAt: '2026-11-12T00:00:00.000Z',
         provenanceDigest: 'c'.repeat(64),
-        portfolio: viewOf(next.id, next.name, next.revision, next.symbols),
+        portfolio: viewOf(next.id, next.name, next.revision, next.symbols, next.isins),
       });
     }
 
@@ -629,5 +633,80 @@ describe('Personal Portfolio — guarantees carried over', () => {
     await user.clear(screen.getByLabelText('Quantity'));
     expect(screen.getByTestId('pp-save')).toBeDisabled();
     expect(calls.some((c) => c.method === 'PUT')).toBe(false);
+  });
+});
+
+
+describe('Personal Portfolio — opted-in local Banking snapshot', () => {
+  it('is hidden by default and appears only with the explicit local build flag', async () => {
+    vi.stubEnv('VITE_PERSONAL_OFFLINE_HDFC', 'true');
+    try {
+      mockProvider([
+        { id: 'PERSONAL-aaaa-1111', name: 'Bank', revision: 1, symbols: ['HDFCBANK'], isins: ['INE040A01034'] },
+        { id: 'PERSONAL-bbbb-2222', name: 'Other', revision: 1, symbols: ['INFY'] },
+      ]);
+      const user = userEvent.setup();
+      renderPage();
+      expect(await screen.findByDisplayValue('HDFCBANK')).toBeInTheDocument();
+      const section = await screen.findByRole('region', { name: 'Local banking assessments' });
+      expect(within(section).getByText(/69.6 \/ 100/)).toBeInTheDocument();
+      await user.click(screen.getByTestId('pp-select-PERSONAL-bbbb-2222'));
+      expect(await screen.findByDisplayValue('INFY')).toBeInTheDocument();
+      const next = screen.getByRole('region', { name: 'Local banking assessments' });
+      expect(within(next).queryByText(/69.6 \/ 100/)).not.toBeInTheDocument();
+      expect(within(next).getByText('Unavailable')).toBeInTheDocument();
+    } finally { vi.unstubAllEnvs(); }
+  });
+  it('does not mount the snapshot without the opt-in', async () => {
+    vi.stubEnv('VITE_PERSONAL_OFFLINE_HDFC', 'false');
+    try {
+      mockProvider([{ id:'PERSONAL-aaaa-1111', name:'Bank', revision:1, symbols:['HDFCBANK'], isins:['INE040A01034'] }]);
+      renderPage();
+      await screen.findByDisplayValue('HDFCBANK');
+      expect(screen.queryByRole('region', { name:'Local banking assessments' })).not.toBeInTheDocument();
+    } finally { vi.unstubAllEnvs(); }
+  });
+});
+
+
+describe('Personal Portfolio — optional manual ISIN', () => {
+  it('creates and reads back an explicit ISIN and displays the local HDFC assessment', async () => {
+    vi.stubEnv('VITE_PERSONAL_OFFLINE_HDFC', 'true');
+    try {
+      const { calls } = mockProvider([]);const user=userEvent.setup();renderPage();
+      await screen.findByTestId('pp-list-empty');
+      await composeNewPortfolio(user,'Test portfolio','HDFCBANK');
+      await user.type(screen.getByLabelText('ISIN (optional)'),'ine040a01034');
+      await user.click(screen.getByTestId('pp-create-submit'));
+      const panel=await screen.findByRole('region',{name:'Local banking assessments'});
+      expect(within(panel).getByText(/69.6 \/ 100/)).toBeInTheDocument();
+      const create=calls.find(c=>c.method==='POST'&&c.url==='/api/user-portfolios');
+      expect((create?.body?.holdings as {isin?:string}[])[0]?.isin).toBe('INE040A01034');
+      expect(screen.getByLabelText('ISIN (optional)')).toHaveValue('INE040A01034');
+    } finally {vi.unstubAllEnvs();}
+  });
+  it('rejects incomplete ISINs and accepts omission', async () => {
+    const { calls }=mockProvider([]);const user=userEvent.setup();renderPage();
+    await screen.findByTestId('pp-list-empty');await composeNewPortfolio(user,'Manual','HDFCBANK');
+    const isin=screen.getByLabelText('ISIN (optional)');await user.type(isin,'ABC');
+    expect(screen.getByTestId('pp-validation')).toHaveTextContent('ISIN must be 12 letters or digits');
+    expect(screen.getByTestId('pp-create-submit')).toBeDisabled();
+    expect(calls.filter(c=>c.method==='POST')).toHaveLength(0);
+    await user.clear(isin);await user.click(screen.getByTestId('pp-create-submit'));
+    await screen.findByTestId('pp-revision');
+    const create=calls.find(c=>c.method==='POST'&&c.url==='/api/user-portfolios');
+    expect((create?.body?.holdings as Record<string,unknown>[])[0]).not.toHaveProperty('isin');
+  });
+  it('clears the previous ISIN on a symbol change and permits a new explicit ISIN', async () => {
+    const {calls}=mockProvider([{id:'PERSONAL-aaaa-1111',name:'Test',revision:1,symbols:['HDFCBANK'],isins:['INE040A01034']}]);
+    const user=userEvent.setup();renderPage();await screen.findByDisplayValue('HDFCBANK');
+    expect(screen.getByLabelText('ISIN (optional)')).toHaveValue('INE040A01034');
+    await user.clear(screen.getByLabelText('Symbol'));await user.type(screen.getByLabelText('Symbol'),'OTHER');
+    expect(screen.getByLabelText('ISIN (optional)')).toHaveValue('');
+    await user.type(screen.getByLabelText('ISIN (optional)'),'INE009A01021');
+    await user.click(screen.getByTestId('pp-save'));
+    await waitFor(()=>expect(screen.getByTestId('pp-revision')).toHaveTextContent('2'));
+    const save=calls.find(c=>c.method==='PUT');
+    expect((save?.body?.holdings as {isin?:string}[])[0]?.isin).toBe('INE009A01021');
   });
 });

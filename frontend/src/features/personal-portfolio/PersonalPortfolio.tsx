@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * Personal Portfolio — the owner's local, durable, multi-portfolio manual-entry surface.
  *
@@ -84,6 +85,7 @@ import { formatInr, formatPct, shortDigest } from '../user-portfolios/UserPortfo
 import { isPersonalPortfolioId, newPersonalPortfolioId } from './personalPortfolioIds';
 import { W30SourcedValuation } from './W30SourcedValuation';
 import { AfterHoursCloseReference } from './AfterHoursCloseReference';
+import { PersonalLocalBankingAssessment } from './PersonalLocalBankingAssessment';
 import './PersonalPortfolio.css';
 
 const PERSONAL_PORTFOLIO_NAME_MAX = 100;
@@ -137,7 +139,7 @@ function rowsFromView(view: UserPortfolioView): EditableRow[] {
     currentPrice: String(holding.currentPrice),
     active: holding.active,
     originalSymbol: holding.symbol.trim().toUpperCase(),
-    isin: holding.isin,
+    isin: holding.isin ?? holding.securityIdentity?.isin,
     exchange: holding.exchange,
   }));
 }
@@ -165,10 +167,15 @@ function parseRows(rows: readonly EditableRow[]): { holdings?: UserPortfolioHold
     if (!Number.isFinite(currentPrice) || currentPrice < 0) {
       return { error: `Row ${index + 1} (${symbol}): current price must be zero or more.` };
     }
-    // Optional observed identifiers belong to the original symbol, not a replacement.
+    const isin = row.isin?.trim().toUpperCase() ?? '';
+    if (isin && !/^[A-Z0-9]{12}$/.test(isin)) {
+      return { error: `Row ${index + 1} (${symbol}): ISIN must be 12 letters or digits, or left blank.` };
+    }
+    // A symbol edit clears the old identifier in the editor; a newly entered ISIN
+    // is an owner-supplied non-authoritative association, never inferred by ticker.
     const sameHolding = symbol === row.originalSymbol;
     holdings.push({ symbol, quantity, averageBuyPrice, currentPrice, active: row.active,
-      ...(sameHolding && row.isin !== undefined ? { isin: row.isin } : {}),
+      ...(isin ? { isin } : {}),
       ...(sameHolding && row.exchange !== undefined ? { exchange: row.exchange } : {}),
     });
   }
@@ -761,6 +768,7 @@ export function PersonalPortfolio() {
                         </caption>
                         <colgroup>
                           <col className="pp-col-symbol" />
+                          <col className="pp-col-isin" />
                           <col className="pp-col-quantity" />
                           <col className="pp-col-average" />
                           <col className="pp-col-current" />
@@ -770,6 +778,7 @@ export function PersonalPortfolio() {
                         <thead>
                           <tr>
                             <th scope="col">Symbol</th>
+                            <th scope="col">ISIN (optional)</th>
                             <th scope="col" className="bw-num">Quantity</th>
                             <th scope="col" className="bw-num">Average buy price</th>
                             <th scope="col" className="bw-num">Stored/manual current price</th>
@@ -787,7 +796,19 @@ export function PersonalPortfolio() {
                                   value={row.symbol}
                                   placeholder="RELIANCE"
                                   disabled={saving}
-                                  onChange={(e) => updateRow(row.key, { symbol: e.target.value })}
+                                  onChange={(e) => updateRow(row.key, { symbol: e.target.value, ...(e.target.value.trim().toUpperCase() !== row.symbol.trim().toUpperCase() ? { isin: '', exchange: undefined } : {}) })}
+                                />
+                              </td>
+                              <td data-label="ISIN (optional)">
+                                <input
+                                  className="bw-control pp-input pp-input--symbol"
+                                  aria-label="ISIN (optional)"
+                                  value={row.isin ?? ''}
+                                  placeholder="Optional"
+                                  maxLength={12}
+                                  autoCapitalize="characters"
+                                  disabled={saving}
+                                  onChange={(e) => updateRow(row.key, { isin: e.target.value })}
                                 />
                               </td>
                               <td data-label="Quantity">
@@ -841,6 +862,7 @@ export function PersonalPortfolio() {
                         </tbody>
                       </table>
                     </div>
+                    <p className="pp-actions__feedback">ISIN is optional and manually entered. It does not verify the holding or issuer.</p>
 
                     {/*
                       * Client-side validation. Deliberately not a live region: it is derived
@@ -912,6 +934,11 @@ export function PersonalPortfolio() {
                           <BrokerSummaryItem label="Provenance" value={shortDigest(view.provenanceDigest)} sub="content digest" />
                         </BrokerSummary>
                       </div>
+                    </BrokerPanel>
+                  ) : null}
+                  {view !== null && view.portfolioId === selectedId && status.kind !== 'loading' && import.meta.env.VITE_PERSONAL_OFFLINE_HDFC === 'true' ? (
+                    <BrokerPanel eyebrow="Personal offline" title="Local Banking assessments" hint="An explicitly enabled, fixed historical snapshot; separate from W10/W11." secondary tight>
+                      <PersonalLocalBankingAssessment holdings={view.holdings} enabled />
                     </BrokerPanel>
                   ) : null}
                   {view !== null ? (

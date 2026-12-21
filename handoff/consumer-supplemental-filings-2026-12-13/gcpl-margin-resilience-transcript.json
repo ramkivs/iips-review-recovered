@@ -1,0 +1,139 @@
+{
+  "status": "SCREENING_ONLY_SIMULATED_DATES_NOT_ADMITTED",
+  "units": "INR crore",
+  "sources": [
+    {
+      "path": "pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "sha": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "page": 469
+    },
+    {
+      "path": "pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "sha": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "page": 493
+    }
+  ],
+  "rows": [
+    {
+      "year": 2023,
+      "source": 0,
+      "revenue": 13315.97,
+      "pbt": 2132.73,
+      "finance": 175.74,
+      "da": 236.29,
+      "filedAt": "2024-08-01"
+    },
+    {
+      "year": 2024,
+      "source": 1,
+      "revenue": 14096.11,
+      "pbt": 198.23,
+      "finance": 296.37,
+      "da": 240.96,
+      "filedAt": "2025-08-01"
+    },
+    {
+      "year": 2025,
+      "source": 1,
+      "revenue": 14364.29,
+      "pbt": 2671.89,
+      "finance": 350.11,
+      "da": 234,
+      "filedAt": "2025-08-01"
+    }
+  ],
+  "field": {
+    "engineId": "sector.consumer",
+    "field": "marginResilience",
+    "label": "Margin resilience",
+    "requirement": "REQUIRED",
+    "status": "DERIVED",
+    "transformation": "clamp(1 − population standard deviation ÷ mean, 0, 1) over the EBITDA-margin series of up to five consecutive annual CONSOLIDATED periods (three minimum)",
+    "outcome": "RESOLVED",
+    "value": 0.519409,
+    "unit": "INDEX",
+    "codes": [],
+    "evidence": {
+      "periodEnd": "2025-03-31",
+      "periodStart": "2024-04-01",
+      "statementScope": "CONSOLIDATED",
+      "basis": "DERIVED",
+      "presence": "DERIVED",
+      "reason": null,
+      "source": {
+        "kind": "DERIVED",
+        "ref": "w10-derivation/MARGIN_RESILIENCE_INDEX"
+      },
+      "filingRef": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf#pdfPage=493",
+      "filedAt": "2025-08-01",
+      "sourceClass": null,
+      "sourceValue": null,
+      "components": [
+        {
+          "name": "EBITDA",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 32560000000,
+          "periodEnd": "2025-03-31",
+          "basis": "DERIVED",
+          "sourceRef": "DATASET:derived:EBITDA@in-fin/1.0.0",
+          "filingRef": null
+        },
+        {
+          "name": "REVENUE_FROM_OPERATIONS",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 143642900000,
+          "periodEnd": "2025-03-31",
+          "basis": "AS_FILED",
+          "sourceRef": "FILING:handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf#pdfPage=493",
+          "filingRef": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf#pdfPage=493"
+        },
+        {
+          "name": "EBITDA",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 7355600000,
+          "periodEnd": "2024-03-31",
+          "basis": "DERIVED",
+          "sourceRef": "DATASET:derived:EBITDA@in-fin/1.0.0",
+          "filingRef": null
+        },
+        {
+          "name": "REVENUE_FROM_OPERATIONS",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 140961100000,
+          "periodEnd": "2024-03-31",
+          "basis": "AS_FILED",
+          "sourceRef": "FILING:handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf#pdfPage=493",
+          "filingRef": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf#pdfPage=493"
+        },
+        {
+          "name": "EBITDA",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 25447600000,
+          "periodEnd": "2023-03-31",
+          "basis": "DERIVED",
+          "sourceRef": "DATASET:derived:EBITDA@in-fin/1.0.0",
+          "filingRef": null
+        },
+        {
+          "name": "REVENUE_FROM_OPERATIONS",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 133159700000,
+          "periodEnd": "2023-03-31",
+          "basis": "AS_FILED",
+          "sourceRef": "FILING:handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf#pdfPage=469",
+          "filingRef": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf#pdfPage=469"
+        }
+      ]
+    },
+    "note": "1 − population deviation (7.528628) ÷ mean EBITDA margin (15.665362%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+  },
+  "notes": [
+    "Filing and as-of dates are simulated. FY24 exceptional items and perimeter changes require comparability review. The three-year window is not proof that no additional consecutive history exists."
+  ]
+}

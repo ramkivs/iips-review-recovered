@@ -1,0 +1,39 @@
+{
+  "status": "BYTE_PINNED_SOURCE_SIMULATED_DATES_TIMING_UNVERIFIED",
+  "source": {
+    "kind": "FILING",
+    "ref": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+    "sha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674"
+  },
+  "sourcePages": {
+    "balance": 468,
+    "pnl": 469,
+    "taxReconciliation": 502
+  },
+  "simulatedFilingDate": "2024-08-01",
+  "simulatedAsOf": "2024-08-02",
+  "currencyUnit": "INR_CRORE (converted to INR)",
+  "inputs": {
+    "PROFIT_BEFORE_TAX": 198.23,
+    "FINANCE_COSTS": 296.37,
+    "TAX_EXPENSE": 758.78,
+    "TOTAL_EQUITY": 12598.57,
+    "CASH_AND_CASH_EQUIVALENTS": 402.78
+  },
+  "resolverField": {
+    "engineId": "sector.consumer",
+    "field": "roic",
+    "label": "Return on invested capital",
+    "requirement": "REQUIRED",
+    "status": "DERIVED",
+    "transformation": "100 × NOPAT ÷ (TOTAL_EQUITY + GROSS_DEBT − CASH_AND_CASH_EQUIVALENTS); NOPAT = EBIT × (1 − effective tax rate), EBIT = PROFIT_BEFORE_TAX + FINANCE_COSTS and GROSS_DEBT = W07 capital-structure/1.0.0 aggregate at the same pinned period end",
+    "outcome": "INVALID",
+    "value": null,
+    "unit": null,
+    "codes": [
+      "FIELD_OUT_OF_RANGE"
+    ],
+    "evidence": null,
+    "note": "the effective tax rate (3.827776) implied by TAX_EXPENSE ÷ PROFIT_BEFORE_TAX at 2024-03-31 is outside [0, 1]; the ruling authorises no statutory fallback."
+  }
+}

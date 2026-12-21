@@ -1,0 +1,57 @@
+       Financial Statements | Consolidated
+
+
+Note 10: Income Taxes
+
+A  Income tax expense consists of the following:
+i   Tax expense recognised in the Statement of Profit and Loss                                                      ` Crore
+                                                                                        Year ended        Year ended
+                                                                          March 31, 2023    March 31, 2022
+    Current Tax:
+    Current tax on profits for the year                                                        396.25             397.31
+    Deferred tax (net)                                                                           7.21                9.15
+   MAT Credit Recognised (adjustment on account of previous period audit)                             (6.00)               (37.23)
+   MAT credit utilised                                                                       32.81                2.64
+    Total income tax expense                                                              430.27            371.87
+    Deferred tax is in respect of origination and reversal of temporary differences.
+ii   Current Tax and Deferred Tax related to items recognised in Other Comprehensive Income during the year :             ` Crore
+                                                                                        Year ended        Year ended
+                                                                          March 31, 2023    March 31, 2022
+   On remeasurements of defined benefit plans
+          Deferred tax                                                                                   (1.74)                 (1.76)
+   On revaluation of cash flow hedges
+          Deferred tax                                                                                   (0.07)                              -
+   TOTAL                                                                                               (1.81)                (1.76)
+
+B   Reconciliation of tax expense and the accounting profit
+    The reconciliation between estimated income tax expense at statutory income tax rate and income tax expense reported in
+    Consolidated Statement of Profit and Loss is given below:
+                                                                                                                  ` Crore
+                                                                                        Year ended        Year ended
+                                                                          March 31, 2023    March 31, 2022
+     Profit Before Tax                                                                        2,132.73            2,155.26
+    Statutory Income tax rate                                                         32.70%           31.94%
+    Expected income tax expense                                                           697.50             688.35
+    Tax effect of adjustments to reconcile expected Income Tax Expense to reported
+    Income Tax Expense:
+    Deduction under Sec 80IC & 80IE of Indian Income Tax Act, 1961                                (300.53)              (290.67)
+     Effect of other tax offsets                                                                    1.39                4.16
+    Tax impact of income not subject to tax                                                               (3.26)                 (3.36)
+    Tax effects of amounts which are not deductible for taxable income                              12.61              10.91
+    Tax effect on divestment of investment in associate                                                                                      -               (16.54)
+    Reversal of DTA due to rate change                                                                                                              -               (25.54)
+    Adjustments for current tax of prior periods (Excess MAT utilised) (Refer note (e)
+                                                                                                           (6.00)               (37.23)
+    below)
+    Deferred Tax Asset not recognised on losses                                                 60.03              42.49
+    Tax benefits in overseas jurisdictions                                                              (33.97)               (10.46)
+    Others                                                                                    2.50                9.76
+    Total income tax expense                                                              430.27            371.87
+    The Company benefits from the tax holiday available to units set up under section 80-IC and 80-IE of Income Tax Act, 1961.
+    These tax holidays are available for a period of ten years from the date of commencement of operations.
+
+
+
+
+
+                                                                                                         367

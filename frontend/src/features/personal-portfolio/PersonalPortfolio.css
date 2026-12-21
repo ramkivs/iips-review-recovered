@@ -32,17 +32,18 @@
  * every row lands on the same columns. Quantity is given enough share to hold a four-figure
  * price with its padding, which the previous fixed pixel widths did not guarantee.
  */
-.pp-col-symbol { width: 24%; }
-.pp-col-quantity { width: 15%; }
-.pp-col-average { width: 18%; }
-.pp-col-current { width: 18%; }
-.pp-col-active { width: 8%; }
-.pp-col-actions { width: 17%; }
+.pp-col-symbol { width: 18%; }
+.pp-col-isin { width: 19%; }
+.pp-col-quantity { width: 12%; }
+.pp-col-average { width: 15%; }
+.pp-col-current { width: 15%; }
+.pp-col-active { width: 7%; }
+.pp-col-actions { width: 14%; }
 
 /* A floor, so the columns can never be squeezed below a usable control. The wrapper
    scrolls inside the panel before the page ever scrolls horizontally. */
 .pp-table {
-  min-width: 520px;
+  min-width: 680px;
 }
 
 /* Overrides the shared table's top alignment: in an editable row every control must sit on

@@ -1,0 +1,13 @@
+# Disabled quarterly Banking — structural diagnostics
+
+The isolated `iips-platform/src/investment/quarterly-banking/diagnostics.ts` inspects an **untrusted claim** against test-only structural conventions. It always returns `WITHHELD` with permanent disabled/unverified issues; it never returns a score, engine inputs, qualification, readiness or an execution plan. `prepareQuarterlyBanking` still refuses without reading any input, has no enable switch, and no live route imports this module.
+
+The diagnostic checks the claimed quarter/scope, position and identity fields, date syntax and EOD chronology, inclusive candidate 135-day freshness, all eight required fields and their declared design bases/units, exact-decimal string syntax (without converting to floating point), field issuer/scope/period/version binding, local source digest **format**, source/locator/evidence-reference presence, conflicts among source claims and repeated locators. It detects unknown or duplicate fields and malformed/unreadable input. It copies no claim values into its diagnostic result. Six diagnostic tests plus three disabled-boundary tests pass.
+
+## Important limitations
+
+No date, identity, rights, document bytes, financial value, issuer origin or locator is authenticated. A syntactically valid hash is not compared to bytes here. The validator does not establish version-history completeness or safely select among filings, enforce numerical range or cross-field relations, validate arithmetic/DAGs, consult a portfolio store, resolve security identity, or establish calibrated return definitions. Decimal syntax checking is not decimal arithmetic. It does not establish publication history, source permission, or eligibility to score. The candidate basis names, calendar rules and 135 days are design/tests only and may need change following methodology review. Even a perfectly formed claim remains withheld with those explicit limitations.
+
+Verification from `iips-platform`: disabled + diagnostic tests **9/9**; `npm run typecheck` passes; `npm run test:iid` **2508 passed, 1 skipped, 0 failed**. No real HDFC input was submitted. No frozen engine, W10/W11 selection or Consumer frozen data was modified.
+
+Next: design a separately governed, versioned evidence producer and immutable snapshot contract that can supply independently verified source/identity and revision completeness, then test it offline against missing/contradictory/future evidence and actual byte digests. The disabled entry point must remain unchanged until separate governance and end-to-end activation decisions. Do not treat the prior synthetic SHA experiments or asserted evidence refs as the authoritative producer.

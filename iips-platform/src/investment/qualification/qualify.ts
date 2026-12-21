@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { crossFieldIssues } from '../contracts/operatingMetrics';
 import { selectSeries } from '../assessment/periods';
 import type { FinancialPeriodView } from '../assessment/types';
-import type { DatasetContent } from '../fundamentals/types';
+import type { DatasetContent, NormalizedPeriod } from '../fundamentals/types';
 import { canonicalJson, TRACKED_ENGINE_PROFILES } from './mapping';
 import { FieldResolver, fieldQualification } from './resolve';
 import {
@@ -59,11 +59,16 @@ function mappingDigest(profiles: readonly EngineQualificationProfile[]): string 
   return createHash('sha256').update(canonicalJson(profiles)).digest('hex');
 }
 
-function latestAnnualAtScope(content: DatasetContent, issuerId: string, scope: 'CONSOLIDATED' | 'STANDALONE'): FinancialPeriodView | null {
-  const series = selectSeries(content.periods, issuerId);
-  const matching = series.annual.filter((view) => view.statementScope === scope);
-  if (matching.length === 0) return null;
-  return [...matching].sort((a, b) => (a.periodEnd < b.periodEnd ? 1 : a.periodEnd > b.periodEnd ? -1 : 0))[0] ?? null;
+// Bind context to the same annual record that produced the selected view, never a
+// same-date quarter, other scope or as-filed record ahead of a selected restatement.
+function selectedPeriod(content: DatasetContent, issuerId: string, view: FinancialPeriodView | null): NormalizedPeriod | null {
+  if (view === null) return null;
+  return content.periods.find((period) =>
+    period.issuerId === issuerId && period.period.periodType === 'ANNUAL' &&
+    period.period.statementScope === view.statementScope && period.period.periodStart === view.periodStart &&
+    period.period.periodEnd === view.periodEnd && period.basis === view.basis &&
+    period.filingRef === view.filingRef && period.filedAt === view.filedAt,
+  ) ?? null;
 }
 
 function drawLimitations(profiles: readonly EngineQualificationProfile[], policy: QualificationPolicy): string[] {
@@ -135,10 +140,12 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     profiles = allProfiles.filter((profile) => requested.includes(profile.engineId));
   }
 
-  const series = selectSeries(content.periods, issuerId);
+  // W10 must honor its explicit scope before series selection. The shared
+  // assessment selector's default consolidated preference is unchanged.
+  const series = selectSeries(content.periods.filter((period) => period.period.statementScope === policy.requiredStatementScope), issuerId);
   const pinned = request.periodEnd ?? null;
   const chosen = pinned === null
-    ? latestAnnualAtScope(content, issuerId, policy.requiredStatementScope)
+    ? series.annual.find((view) => view.statementScope === policy.requiredStatementScope) ?? null
     : series.annual.find((view) => view.periodEnd === pinned && view.statementScope === policy.requiredStatementScope) ?? null;
   if (pinned !== null && chosen === null) {
     throw new IssuerQualificationError(
@@ -162,8 +169,8 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     sector: issuer.sector,
     asOf,
     datasetVersion: request.datasetVersion ?? null,
-    period: content.periods.find((period) => period.issuerId === issuerId && period.period.periodEnd === chosen?.periodEnd) ?? null,
-    prior: content.periods.find((period) => period.issuerId === issuerId && period.period.periodEnd === prior?.periodEnd) ?? null,
+    period: selectedPeriod(content, issuerId, chosen),
+    prior: selectedPeriod(content, issuerId, prior),
     statementScope: chosen?.statementScope ?? null,
     policy,
   });

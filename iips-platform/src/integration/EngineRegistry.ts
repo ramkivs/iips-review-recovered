@@ -497,7 +497,7 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
 /**
  * `W11-DL` / `D-2` — `PA-W11-A13-V3-MANIFEST` Revision 3 registry event.
  *
- * These three entries make the `v3.0.0` engines **nameable**. They do not make them
+ * These entries make the `v3.0.0` engines **nameable**. They do not make them
  * certified, verified, qualified or routable. Every entry carries
  * `verificationStatus: 'PENDING_VERIFICATION'` until `PA-W11-VER-01` passes and a
  * subsequent PA act promotes it; `certified` is not a field this registry may set to
@@ -506,6 +506,15 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  * `CERTIFIED_ENGINES_V3` is deliberately NOT a claim that the engines are certified —
  * the name is fixed by `W-R2`'s requirement text, and the posture is carried by the
  * per-entry fields, which `w11-de-check` asserts on every entry.
+ *
+ * Wave 3 (order 5–8: Insurance `IES-007`, Utilities `IES-012`, Capital Markets
+ * `IES-008`, Energy `IES-011`) — clean G-3 `v3` engines whose scorer/calibration
+ * pairs were built and pinned in A13 Manifest Revision 14. Enrolled here under
+ * `PA-W11-VER-01` at `PENDING_VERIFICATION` with `liveQualificationAllowed: false`
+ * and `routingEligible: false`; `v2` promotion is skipped for these four. The remaining
+ * gate work is the `E-06`/`EV-2`/`EV-3` real-filing corpus per engine (see
+ * `iips-platform/qualification/wave3-e06-corpus-spec.json`); no entry moves above
+ * `PENDING_VERIFICATION` until that corpus is frozen and verified.
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
@@ -576,6 +585,90 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     ontologyDimensions: 8,
     freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01',
     readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.insurance',
+    ies: 'IES-007',
+    iesTitle: 'Insurance Sector Engine',
+    sectorFamily: 'Insurance',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'insurance-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-007 v3.0 (PA-W11-SCORE-07 IM-007 / PA-W11-A13-V3-MANIFEST Rev 14)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (E-06/EV-2 corpus outstanding: IRDAI L-22/NL-30 filings)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.utilities',
+    ies: 'IES-012',
+    iesTitle: 'Utilities Sector Engine',
+    sectorFamily: 'Utilities',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'utilities-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-012 v3.0 (PA-W11-SCORE-04 UM-PE-RATIO / PA-W11-A13-V3-MANIFEST Rev 14)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (E-06 corpus outstanding: prove saidi on real filings)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.capital-markets',
+    ies: 'IES-008',
+    iesTitle: 'Capital Markets Sector Engine',
+    sectorFamily: 'Capital Markets',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'capital-markets-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-008 v3.0 (PA-W11-SCORE-02 CM-001 / PA-W11-A13-V3-MANIFEST Rev 14)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (EV-3 boundary-adjacent corpus + E-06 outstanding)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.energy',
+    ies: 'IES-011',
+    iesTitle: 'Energy Sector Engine',
+    sectorFamily: 'Energy',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'energy-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-011 v3.0 (PA-W11-SCORE-05 EM-ROCE/EM-EV-EBITDA + PA-PH-A-03 EM-FCF-YIELD / PA-W11-A13-V3-MANIFEST Rev 14)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (E-06 corpus outstanding: reserve replacement / lifting cost)',
     verificationStatus: 'PENDING_VERIFICATION',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'PENDING PA-W11-VER-01',

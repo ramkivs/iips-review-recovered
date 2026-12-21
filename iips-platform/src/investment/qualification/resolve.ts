@@ -551,7 +551,7 @@ export class FieldResolver {
       }
       if (normSub === 'diversified') {
         const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
-        if (datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5') {
+        if (datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA) {
           return refuse(
             'UNSUPPORTED',
             'FIELD_SOURCE_UNSUPPORTED',
@@ -642,7 +642,7 @@ export class FieldResolver {
     const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
     const issuer = this.content.issuers.find((candidate) => candidate.issuerId === this.context.issuerId);
     const cq = issuer?.clinicalQuality;
-    if (cq !== undefined && datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5') {
+    if (cq !== undefined && datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA) {
       return refuse(
         'UNSUPPORTED',
         'FIELD_SOURCE_UNSUPPORTED',
@@ -729,7 +729,7 @@ export class FieldResolver {
     const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
     const vocabulary = mapping.source.kind === 'ISSUER_BUSINESS_MODEL' ? mapping.source.vocabulary : [];
     const issuer = this.content.issuers.find((candidate) => candidate.issuerId === this.context.issuerId);
-    if ((issuer?.businessModel !== undefined || issuer?.hospitalityInventorySharePct !== undefined) && datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5') {
+    if ((issuer?.businessModel !== undefined || issuer?.hospitalityInventorySharePct !== undefined) && datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA) {
       return refuse(
         'UNSUPPORTED',
         'FIELD_SOURCE_UNSUPPORTED',
@@ -850,7 +850,7 @@ export class FieldResolver {
 
     if (
       (issuer?.archetype !== undefined || issuer?.hybridDominant !== undefined || issuer?.revenueMixPct !== undefined) &&
-      datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5'
+      datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA
     ) {
       return {
         error: refuse(
@@ -970,7 +970,7 @@ export class FieldResolver {
 
     if (
       (issuer?.archetype !== undefined || issuer?.revenueMixPct !== undefined) &&
-      datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5'
+      datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA
     ) {
       return {
         error: refuse(

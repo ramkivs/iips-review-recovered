@@ -3,7 +3,9 @@
  *
  * Thin, versioned, auditable adapter that exposes the 13 frozen v1.0.0 certified engines
  * (apiVersion: '1.0'), opt-in Batch 4 v2.0.0 engines (apiVersion: '2.0'), and the W-R5
- * opt-in v3.0.0 dispatch (apiVersion: '3.0', currently sector.hospitality) via the
+ * opt-in v3.0.0 dispatch (apiVersion: '3.0': sector.hospitality VERIFIED, plus the
+ * Wave-3 sector.insurance / sector.utilities / sector.capital-markets / sector.energy
+ * at PENDING_VERIFICATION) via the
  * governed platform runtime (no alternate path). Zero silent fallback across generations:
  * each apiVersion instantiates strictly from its own factory map.
  *
@@ -52,6 +54,20 @@ import { MaterialsEngineV2 } from '../sector-engines/materials/MaterialsEngineV2
 import { HospitalityScoreEngineV3 } from '../sector-engines/hospitality/scoring/HospitalityScoreEngineV3';
 import { loadHospitalityCalibrationV3 } from '../sector-engines/hospitality/calibration/HospitalityCalibrationV3';
 import type { HospitalityInput } from '../sector-engines/hospitality/metrics/HospitalityMetrics';
+
+/* Wave 3 (order 5–8): same direct-path style for the four clean G-3 v3 generations.
+ * Their pinned scoring/calibration artifacts are read, never modified. */
+import { InsuranceScoreEngineV3 } from '../sector-engines/insurance/scoring/InsuranceScoreEngineV3';
+import { loadInsuranceCalibrationV3 } from '../sector-engines/insurance/calibration/InsuranceCalibrationV3';
+import { loadInsuranceCalibrationV2 } from '../sector-engines/insurance/calibration/InsuranceCalibrationV2';
+import type { InsuranceMetricValues } from '../sector-engines/insurance/metrics/InsuranceMetrics';
+import { UtilitiesScoreEngineV3 } from '../sector-engines/utilities/scoring/UtilitiesScoreEngineV3';
+import { loadUtilitiesCalibrationV3 } from '../sector-engines/utilities/calibration/UtilitiesCalibrationV3';
+import { CapitalMarketsScoreEngineV3 } from '../sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3';
+import { loadCapitalMarketsCalibrationV3 } from '../sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3';
+import type { CapitalMarketsMetricValues } from '../sector-engines/capital-markets/metrics/CapitalMarketsMetrics';
+import { EnergyScoreEngineV3 } from '../sector-engines/energy/scoring/EnergyScoreEngineV3';
+import { loadEnergyCalibrationV3 } from '../sector-engines/energy/calibration/EnergyCalibrationV3';
 
 import {
   CERTIFIED_ENGINES,
@@ -224,8 +240,387 @@ export class HospitalityEngineV3 implements SectorPlugin {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Wave 3 (order 5–8) — G-3 v3.0.0 plugins at PENDING_VERIFICATION.    */
+/*                                                                     */
+/*  Same contract as HospitalityEngineV3 above: thin host over the     */
+/*  pinned v3 scorer + calibration pair, capabilities exactly          */
+/*  metrics/scoring/calibration, verdict a pure read of the            */
+/*  calibration verdict bands, override flags NOT applied, absent /    */
+/*  NOT_APPLICABLE inputs renormalised by the scorer — never a         */
+/*  neutral default. Registration makes these engines nameable and     */
+/*  dispatchable under apiVersion '3.0'; it does not verify, certify   */
+/*  or live-qualify any of them (registry posture stays               */
+/*  PENDING_VERIFICATION until PA-W11-VER-01 passes on an E-06         */
+/*  corpus and a PA act promotes the entry).                           */
+/* ------------------------------------------------------------------ */
+
+/** Finite-number extraction shared by the Wave-3 wrappers: absent stays absent, present must be finite. */
+function finiteMetrics(raw: Record<string, unknown>, fields: readonly string[]): Record<string, number> {
+  const metrics: Record<string, number> = {};
+  for (const field of fields) {
+    const value = raw[field];
+    if (value === undefined || value === null) continue;
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      throw new Error(`invalid numeric field ${field}: must be a finite number`);
+    }
+    metrics[field] = value;
+  }
+  return metrics;
+}
+
+function verdictFromMinMaxBands(
+  bands: readonly { readonly min: number; readonly max: number; readonly verdict: string }[],
+  composite: number,
+): string {
+  for (const band of bands) {
+    if (composite >= band.min && composite <= band.max) return band.verdict;
+  }
+  return 'Avoid';
+}
+
+function verdictFromMinScoreBands(
+  bands: readonly { readonly minScore: number; readonly maxScore: number; readonly verdict: string }[],
+  composite: number,
+): string {
+  for (const band of bands) {
+    if (composite >= band.minScore && composite <= band.maxScore) return band.verdict;
+  }
+  return 'Avoid';
+}
+
+function registryVerificationStatusV3(engineId: string): EngineV2VerificationStatus {
+  return getEngineEntryV3(engineId)?.verificationStatus ?? 'PENDING_VERIFICATION';
+}
+
+/**
+ * Insurance Sector Plugin v3.0.0 (IES-007, Wave 3 order 5) — host over the pinned
+ * `InsuranceScoreEngineV3` + `insurance-calibration-3.0.0` pair (G-3.Insurance
+ * `IM-007` band family, PA-W11-SCORE-07). The v3 calibration declares only the
+ * `IM-007` family, so the verdict bands are read from the v2.0.0 calibration —
+ * the generation whose bands the v3 scorer reproduces byte-for-byte except
+ * `IM-007`. Paired non-life `IM-003`/`IM-004` NOT_APPLICABLE omits `growth`.
+ */
+export class InsuranceEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.insurance',
+    sectorFamily: 'Insurance',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.insurance',
+    sectorFamily: 'Insurance',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-007 v3.0' },
+  };
+
+  private readonly calibration = loadInsuranceCalibrationV3();
+  private readonly verdictBands = loadInsuranceCalibrationV2().verdictMapping;
+  private readonly scoreEngine = new InsuranceScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const metrics = finiteMetrics(raw, ['IM-001', 'IM-002', 'IM-003', 'IM-004', 'IM-005', 'IM-006', 'IM-007', 'IM-008']) as InsuranceMetricValues;
+
+    const subSegment = typeof raw.subSegment === 'string' ? raw.subSegment : typeof raw.subsegment === 'string' ? raw.subsegment : typeof raw.segment === 'string' ? raw.segment : undefined;
+    const guardNa = Array.isArray(raw.notApplicableFields) ? (raw.notApplicableFields as string[]) : undefined;
+    const score = this.scoreEngine.score(metrics, raw, {
+      ...(subSegment !== undefined ? { subSegment } : {}),
+      ...(guardNa !== undefined ? { notApplicableFields: guardNa } : {}),
+    });
+    const verdict = verdictFromMinScoreBands(this.verdictBands, score.composite);
+
+    const snapshotScores: Record<string, number> = { composite: score.composite };
+    for (const [pillar, value] of Object.entries(score.pillars)) {
+      if (typeof value === 'number') snapshotScores[pillar] = value;
+    }
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      snapshotScores,
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+        expenseRatioScore: score.expenseRatioScore,
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
+/**
+ * Utilities Sector Plugin v3.0.0 (IES-012, Wave 3 order 6) — host over the pinned
+ * `UtilitiesScoreEngineV3` + `utilities-calibration-3.0.0` pair (G-3.Utilities
+ * `UM-PE-RATIO` family, PA-W11-SCORE-04). The scorer's own guard reads `segment`
+ * (closed 5-enum), `regulatoryPosture` and the `rateBaseGrowth`/`saidi`
+ * NOT_APPLICABLE declarations from the raw input; `multi-utility` `saidi` stays
+ * fail-closed exactly as pinned.
+ */
+export class UtilitiesEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.utilities',
+    sectorFamily: 'Utilities',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.utilities',
+    sectorFamily: 'Utilities',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-012 v3.0' },
+  };
+
+  private readonly calibration = loadUtilitiesCalibrationV3();
+  private readonly scoreEngine = new UtilitiesScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const segment = typeof raw.segment === 'string' ? raw.segment : typeof raw.subSegment === 'string' ? raw.subSegment : typeof raw.subsegment === 'string' ? raw.subsegment : undefined;
+    const guardNa = Array.isArray(raw.notApplicableFields) ? (raw.notApplicableFields as string[]) : undefined;
+    const score = this.scoreEngine.score(raw as never, {
+      ...(segment !== undefined ? { segment } : {}),
+      ...(guardNa !== undefined ? { notApplicableFields: guardNa } : {}),
+    });
+    const verdict = verdictFromMinMaxBands(this.calibration.verdictMapping, score.composite);
+
+    const cleanMetrics = finiteMetrics(raw, [
+      'rateBaseGrowth', 'allowedRoe', 'ffoDebt', 'omEfficiency', 'demandGrowth', 'saidi',
+      'transitionCapexIntensity', 'ebitdaMargin', 'revenueGrowth', 'debtEbitda', 'peRatio', 'roe',
+    ]);
+    const snapshotScores: Record<string, number> = { composite: score.composite };
+    for (const [pillar, value] of Object.entries(score.pillars)) {
+      if (typeof value === 'number') snapshotScores[pillar] = value;
+    }
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      cleanMetrics,
+      snapshotScores,
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
+/**
+ * Capital Markets Sector Plugin v3.0.0 (IES-008, Wave 3 order 7) — host over the
+ * pinned `CapitalMarketsScoreEngineV3` + `capital-markets-calibration-3.0.0` pair
+ * (G-3.Capital-Markets `CM-001` INR_CRORE level ladder, PA-W11-SCORE-02). Non-AMC
+ * houses declare `CM-001` (and `CM-002`) NOT_APPLICABLE with a subSegment selector;
+ * the scorer renormalises `franchise` to 100% `CM-006` instead of defaulting.
+ */
+export class CapitalMarketsEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.capital-markets',
+    sectorFamily: 'Capital Markets',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.capital-markets',
+    sectorFamily: 'Capital Markets',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-008 v3.0' },
+  };
+
+  private readonly calibration = loadCapitalMarketsCalibrationV3();
+  private readonly scoreEngine = new CapitalMarketsScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const metrics = finiteMetrics(raw, ['CM-001', 'CM-002', 'CM-003', 'CM-004', 'CM-005', 'CM-006', 'CM-007', 'CM-008']) as CapitalMarketsMetricValues;
+
+    const subSegment = typeof raw.subSegment === 'string' ? raw.subSegment : typeof raw.subsegment === 'string' ? raw.subsegment : typeof raw.segment === 'string' ? raw.segment : undefined;
+    const guardNa = Array.isArray(raw.notApplicableFields) ? (raw.notApplicableFields as string[]) : undefined;
+    const score = this.scoreEngine.score(metrics, raw, {
+      ...(subSegment !== undefined ? { subSegment } : {}),
+      ...(guardNa !== undefined ? { notApplicableFields: guardNa } : {}),
+    });
+    const verdict = verdictFromMinScoreBands(this.calibration.verdictMapping, score.composite);
+
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      { composite: score.composite, ...score.pillars },
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+        warnings: [...score.warnings],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
+/**
+ * Energy Sector Plugin v3.0.0 (IES-011, Wave 3 order 8) — host over the pinned
+ * `EnergyScoreEngineV3` + `energy-calibration-3.0.0` pair (G-3.Energy `EM-ROCE` /
+ * `EM-EV-EBITDA` under PA-W11-SCORE-05, `EM-FCF-YIELD` under PA-PH-A-03). The
+ * scorer's own guard reads `segment` (closed enum), `commodityExposure` and the
+ * `liftingCost` NOT_APPLICABLE declaration (non-upstream only) from the raw input;
+ * `reserveReplacement` stays always-required.
+ */
+export class EnergyEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.energy',
+    sectorFamily: 'Energy',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.energy',
+    sectorFamily: 'Energy',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-011 v3.0' },
+  };
+
+  private readonly calibration = loadEnergyCalibrationV3();
+  private readonly scoreEngine = new EnergyScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const segment = typeof raw.segment === 'string' ? raw.segment : typeof raw.subSegment === 'string' ? raw.subSegment : typeof raw.subsegment === 'string' ? raw.subsegment : undefined;
+    const guardNa = Array.isArray(raw.notApplicableFields) ? (raw.notApplicableFields as string[]) : undefined;
+    const score = this.scoreEngine.score(raw as never, {
+      ...(segment !== undefined ? { segment } : {}),
+      ...(guardNa !== undefined ? { notApplicableFields: guardNa } : {}),
+    });
+    const verdict = verdictFromMinMaxBands(this.calibration.verdictMapping, score.composite);
+
+    const cleanMetrics = finiteMetrics(raw, [
+      'productionGrowth', 'liftingCost', 'reserveReplacement', 'ebitdaMargin', 'revenueGrowth',
+      'debtEbitda', 'roce', 'transitionMix', 'fcfYield', 'evEbitda',
+    ]);
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      cleanMetrics,
+      { composite: score.composite, ...score.pillars },
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
+  'sector.insurance': () => new InsuranceEngineV3(),
+  'sector.utilities': () => new UtilitiesEngineV3(),
+  'sector.capital-markets': () => new CapitalMarketsEngineV3(),
+  'sector.energy': () => new EnergyEngineV3(),
 };
 
 export function makeRegisteredEngineV3(engineId: string): SectorPlugin {
@@ -749,7 +1144,7 @@ export class EngineApiAdapter {
         provenance: {
           certifiedCount: CERTIFIED_ENGINES_V3.length,
           source:
-            'W11 / PA-W11-VER-01 — 3 registered v3.0.0 sector engines (gate → W-R2 registry → W-R5 opt-in routing)',
+            'W11 / PA-W11-VER-01 — registered v3.0.0 sector engines (gate → W-R2 registry → W-R5 opt-in routing)',
           freshness: allCertified ? 'FROZEN' : 'PENDING_VERIFICATION',
           runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' },
         },
@@ -828,11 +1223,32 @@ export class EngineApiAdapter {
 
     let dispatchInputs: Record<string, unknown> = req.inputs;
     if (apiVersion === '2.0') {
+      // Wave 4 (order 9) note: this injection is honest for `sector.industrials` —
+      // `validateAndBuildV2Guard` only ever carries NOT_APPLICABLE fields the caller
+      // actually declared (top-level and/or inputs, agreement-checked), and the
+      // pinned `IndustrialsScoreEngineV2.validateGuard` cross-checks `__naGuard`
+      // against the direct `notApplicableFields` before renormalising growth.
+      // No subsector auto-claim exists here; `backlog` is NOT_APPLICABLE only when
+      // declared for `transportation`. Caller-smuggled `__naGuard` keys are refused
+      // (400) inside `validateAndBuildV2Guard` before this injection runs.
       const guard = validateAndBuildV2Guard(req);
       dispatchInputs = {
         ...req.inputs,
         __naGuard: guard,
       };
+    }
+    if (apiVersion === '3.0') {
+      // Wave-3 v3 plugins read their segment / NOT_APPLICABLE declarations from the
+      // input record (the pinned scorers' own guards). Honour the typed top-level
+      // request fields by merging them in when the inputs do not already carry the
+      // key — inputs always win, and no 2.0-style __naGuard is synthesised here.
+      const merged: Record<string, unknown> = { ...req.inputs };
+      if (req.subSegment !== undefined && merged.subSegment === undefined) merged.subSegment = req.subSegment;
+      if (req.archetype !== undefined && merged.archetype === undefined) merged.archetype = req.archetype;
+      if (req.notApplicableFields !== undefined && merged.notApplicableFields === undefined) {
+        merged.notApplicableFields = req.notApplicableFields;
+      }
+      dispatchInputs = merged;
     }
 
     const verificationStatus: EngineV2VerificationStatus | 'CERTIFIED' =

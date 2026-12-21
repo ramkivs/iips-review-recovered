@@ -1,0 +1,133 @@
+{
+  "schema": "hdfc-q2fy27-manual-provenance-receipts/0.1.0",
+  "scope": "single-issuer, standalone Q2 FY27 manual-review pilot; not source admission",
+  "as_of_eod_date": "2026-12-13",
+  "receipts": [
+    {
+      "id": "bse_se_2026_27_126",
+      "document_reference": "SE/2026-27/126",
+      "sha256_reported_by_user": "1a25f460842bbd8e3632a000cdbc625d7aa1ec2934d3b0d8b60d270bb33e3bdf",
+      "bytes_independently_checked_in_this_workspace": false,
+      "handling": "MANUAL_VERIFICATION_ONLY",
+      "note": "User reports matching document and byte length; PDF bytes and digest were not independently verified here. Matching is a user-reported claim, not a validated provenance receipt.",
+      "byte_length_reported_by_user": 1193121
+    },
+    {
+      "id": "ir_doc_3",
+      "document_reference": "Q2 FY27 key parameters",
+      "sha256_reported_by_user": "4cc3b714c4de34f2129b450f67979ed70d3981bd426cb8a2f8610c3ecabe84f1",
+      "bytes_independently_checked_in_this_workspace": true,
+      "handling": "MANUAL_VERIFICATION_ONLY",
+      "note": "Prior uploaded PDF bytes were hashed and page 2 visually reviewed; digest does not prove origin, date or permission. PDF is not stored in the repository."
+    },
+    {
+      "id": "sec_6k_q2_research",
+      "accession": "0001193125-26-424680",
+      "filed_date": "2026-10-19",
+      "handling": "RESEARCH_LEAD_NOT_ADMITTED",
+      "note": "ADR-side 6-K exhibit contains separately labelled standalone results and release. Local filing equivalence, jurisdiction/basis parity, dissemination time and intended-use rights have not been established."
+    }
+  ],
+  "bse_announcement_row": {
+    "document_reference": "SE/2026-27/126",
+    "board_letter_date": "2026-10-17",
+    "previously_observed_listing_date": "2026-10-17",
+    "status": "USER_REPORTED_MANUAL_OBSERVATION_NOT_INDEPENDENTLY_AUTHENTICATED",
+    "note": "User reports linkage, dissemination timestamp, and matching size. PDF bytes and source linkage have not been independently verified in this workspace.",
+    "dissemination_time_reported_by_user": "2026-10-17T13:56:35+05:30",
+    "title_reported_by_user": "Board Meeting Outcome for Approval Of Unaudited Standalone And Consolidated Financial Results",
+    "displayed_size_reported_by_user": "1.14 MB"
+  },
+  "revision_check": {
+    "as_of_eod_date": "2026-12-13",
+    "status": "USER_REPORTED_BSE_ONLY_NOT_INDEPENDENTLY_VERIFIED",
+    "source": "BSE Corporate Announcements listing, HDFC Bank 500180",
+    "reviewer": "User (Ramakrishnan), as reported",
+    "reported_check_as_of_date": "2026-12-17",
+    "reported_search_start": "2026-10-17",
+    "reported_search_end": "2026-12-17",
+    "reported_page": "1 of 1",
+    "reported_total_announcements": 31,
+    "user_reported_observation": "No superseding or corrigendum Q2 FY27 filing observed on BSE through 2026-12-13 EOD or 2026-12-17. Other entries described as non-results corporate updates.",
+    "follow_on_items_reported_by_user": [
+      {
+        "type": "earnings presentation",
+        "dissemination_time": "2026-10-17T15:15:38+05:30"
+      },
+      {
+        "type": "audio recording",
+        "dissemination_time": "2026-10-17T22:09:53+05:30"
+      },
+      {
+        "type": "transcript",
+        "dissemination_time": "2026-10-23T22:50:38+05:30"
+      }
+    ],
+    "date_consistency_caveat": "User confirmed that 2026-12-17 was the intended manual check date, after the 2026-12-13 pilot EOD cutoff. The claimed review date is later than the session date available to the assistant; the review and listing were not independently inspected here. Post-cutoff entries are excluded from the 13 December EOD observation.",
+    "issuer_ir_coverage": "USER_REPORTED_RETROSPECTIVE_MANUAL_REVIEW; see issuer_ir_revision_check",
+    "conclusion": "User reports no Q2 superseding or corrigendum filing on BSE through 13 December EOD; a separate retrospective issuer IR check is user-attested. Neither check was independently verified by the assistant, and neither proves complete historical corrections, rights or methodology approval.",
+    "reported_check_date_confirmed_by_user": true,
+    "last_announcement_at_or_before_eod": {
+      "dissemination_time": "2026-12-09T16:00:16+05:30",
+      "description": "Notice of Postal Ballot",
+      "source": "user-reported manual BSE listing review"
+    },
+    "post_cutoff_items": {
+      "count": 5,
+      "reported_date_range": "2026-12-14 to 2026-12-17",
+      "description": "Routine corporate updates, including ESOP/RSU, newspaper publication, board/management changes and ESG ratings; no Q2 results supersession observed, per user."
+    }
+  },
+  "issuer_ir_revision_check": {
+    "receipt_type": "issuer_ir_revision_check",
+    "issuer": "HDFC Bank Ltd",
+    "exchange_security_code": "500180",
+    "fiscal_period": "Q2 FY27 (ended 2026-09-30)",
+    "as_of_cutoff_utc": "2026-12-13T18:29:59Z",
+    "cutoff_note": "13 Dec 2026 EOD IST",
+    "checked_at_utc": "2026-12-19T05:00:00Z",
+    "checked_at_ist": "2026-12-19T10:30:00+05:30",
+    "review_timing": "POST_CUTOFF_RETROSPECTIVE",
+    "verification_mode": "USER_REPORTED_MANUAL_ATTESTATION_NOT_INDEPENDENTLY_VERIFIED",
+    "ir_index_url": "https://www.hdfc.bank.in/about-us/investor-relations/financial-results",
+    "total_links_observed": 5,
+    "active_ir_docs_matched": [
+      {
+        "id": "ir_doc_1",
+        "file": "ir_q2fy27_01_HDFCB-Transcript-Oct17-2026-vF.pdf",
+        "byte_length": 250619,
+        "sha256": "cb41b74ecaa05b439937eaf6d733d83b285756421a9751a91ec2275b931df729"
+      },
+      {
+        "id": "ir_doc_2",
+        "file": "ir_q2fy27_02_q2fy27-earnings-presentation.pdf",
+        "byte_length": 939244,
+        "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
+      },
+      {
+        "id": "ir_doc_3",
+        "file": "ir_q2fy27_03_key-parameters-financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+        "byte_length": 240009,
+        "sha256": "4cc3b714c4de34f2129b450f67979ed70d3981bd426cb8a2f8610c3ecabe84f1"
+      },
+      {
+        "id": "ir_doc_4",
+        "file": "ir_q2fy27_04_financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+        "byte_length": 721013,
+        "sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531"
+      },
+      {
+        "id": "ir_doc_5",
+        "file": "ir_q2fy27_05_press-release-sep-2026.pdf",
+        "byte_length": 284989,
+        "sha256": "f98c9279d2f5d991005b76546c0494b0421cf7d4c22328f3ed55afaf3abe0539"
+      }
+    ],
+    "parked_ir_count_in_manifest": 43,
+    "superseding_or_revised_files_found": false,
+    "post_cutoff_additions_observed": [],
+    "notes": "User reports retrospective manual check against cutoff, paired with BSE 31-announcement check. Rights remain MANUAL_VERIFICATION_ONLY; pilot stays PILOT_QUARANTINED.",
+    "independent_verification": "Prior local upload of ir_doc_3 was hashed and visually reviewed; other four documents, listing, and claimed dates were not independently verified for this receipt.",
+    "limitations": "A retrospective listing may not reveal removed, overwritten, unindexed or differently named documents and cannot alone prove historical availability or complete corrections. User-reported 19 December check date is later than the session date available to the assistant. Hashes other than the previously checked ir_doc_3 are user-reported claims."
+  }
+}

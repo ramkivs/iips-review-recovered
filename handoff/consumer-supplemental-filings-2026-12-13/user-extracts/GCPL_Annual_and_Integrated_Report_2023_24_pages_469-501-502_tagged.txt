@@ -1,0 +1,186 @@
+=== [PAGE 469] (GCPL_Annual_and_Integrated_Report_2023_24.pdf) ===
+Financial Statements | Consolidated
+
+
+Consolidated Statement of Proﬁt and Loss for the year ended March 31, 2024
+                                                                                                                    ` Crore
+                                                                  Note         Year ended        Year ended        Particulars                                                                     No.     March 31, 2024    March 31, 2023
+      Revenue
+  I.     Revenue from Operations                                             29           14,096.11           13,315.97
+  II.    Other income                                                       30             268.95             168.41
+ III.    Total Income (I + II)                                                                 14,365.06         13,484.38
+ IV.   Expenses
+       Cost of Materials Consumed                                           31            5,677.89            6,184.67
+       Purchases of Stock-in-Trade                                                            655.54             305.18
+      Changes in Inventories of Finished Goods, Stock-in-Trade and Work-in-                                                                        32               (13.13)             212.94       Progress
+      Employee Beneﬁts Expense                                           33            1,249.34            1,111.48
+       Finance costs                                                       34             296.37             175.74
+       Depreciation and Amortization Expenses                                 35             240.96             236.29
+       Other Expenses                                                     36            3,583.00            3,071.24
+        Total Expenses                                                                     11,689.97         11,297.54
+ V.    Proﬁt before Exceptional Items and Tax (III-IV)                                           2,675.09           2,186.84
+ VI.    Exceptional Items (Net)                                               37            (2,476.86)               (54.11)
+ VII.   Proﬁt before Tax (V+VI)                                                              198.23           2,132.73
+ VIII.  Tax expense:
+         (1)   Current Tax                                               10A             394.63             396.25
+         (2)   Deferred Tax                                              10A             364.15              34.02
+        Total Tax Expense                                                                   758.78            430.27
+ IX.   Proﬁt / (Loss) for the Year (IX-X)                                                            (560.55)           1,702.46
+ X.    Proﬁt/(Loss) for the year                                                                   (560.55)           1,702.46
+ XI.   Other Comprehensive Income / (Loss)
+     A       (i)    Items that will not be reclassiﬁed to proﬁt or loss
+                Remeasurements of deﬁned beneﬁt plans                                           0.49                7.14
+                       (ii)   Income tax related to items that will not be reclassifed to proﬁt or                                                                  10A                0.15                 (1.74)                    loss
+                                                                                                0.64               5.40
+      B       (i)    Items that will be reclassiﬁed to proﬁt or loss
+                      a)   Exchange differences in translating ﬁnancial statements of                                                                                                  (144.49)             547.30                        foreign operations
+                   b)    Effective portion of gains and loss on hedging instruments                                                                                            12.42                0.42                            in a cash ﬂow hedge
+                       c)   Debt instruments measured at fair value through other                                                                                                0.66                              -                     comprehensive income
+                       (ii)   Income tax related to items that will be reclassifed to proﬁt or                                                                  10A                    loss
+                        (a)   The effective portion of gains on hedging instruments in a                                                                                                             (3.49)                 (0.07)                      cash ﬂow hedge
+                      (b)  Debt instruments measured at fair value through other                                                                                                             (0.08)                              -                     comprehensive income
+                                                                                                  (134.98)            547.65
+      Other Comprehensive Income / (Loss) (net of income tax) (A+B)                             (134.34)            553.05
+ XII.   Total Comprehensive Income/ (Loss) for the Year (X+XI)                                     (694.89)           2,255.51
+       Proﬁt / (Loss) attributable to:
+      Owners of the Company                                                                    (560.55)           1,702.46
+       Non-controlling interests                                                                                                                            -                              -
+      Other Comprehensive Income / (Loss) attributable to:
+      Owners of the Company                                                                    (134.34)            553.05
+       Non-controlling interests                                                                                                                            -                                -
+        Total comprehensive income /(Loss) attributable to:
+      Owners of the Company                                                                    (694.89)           2,255.51
+       Non-controlling interests                                                                                                                            -                                -
+ XIII.  Earnings per equity share (`)
+        1.    Basic                                                         38                 (5.48)             16.65
+        2.    Diluted                                                                                        (5.48)             16.65
+The accompanying notes 1 to 59 are an integral part of the Consolidated Financial Statements.
+As per our report of even date attached                  For and on behalf of the Board of Directors
+For B S R & Co. LLP
+Chartered Accountants
+Firm Regn No. 101248W/W-100022
+                                                   Nisaba Godrej                     Sudhir Sitapati
+                                                        Executive Chairperson            Managing Director and CEO
+                                                     DIN: 00591503                 DIN : 09197063
+Vijay Mathur                                             Aasif Malbari                     Rahul Botadara
+Partner                                                   Chief Financial Ofﬁcer           Company Secretary and
+M.No. 046476                                                                       Compliance Ofﬁcer
+Mumbai, May 06, 2024
+
+
+
+                                                                                                          467
+
+=== [PAGE 501] (GCPL_Annual_and_Integrated_Report_2023_24.pdf) ===
+Financial Statements | Consolidated
+
+
+
+
+                                                                                                                    ` Crore Note 7: Other Investments (Non-Current)
+                                                                                   Amounts
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Quoted, fully paid up:
+ At Amortised Cost
+ Investments in Target Mutual fund                                                           213.80             199.08
+ Unquoted, fully paid up:
+ At amortised cost
+ Investments in Government Bonds                                                           568.63             640.25
+ Investments in Non-convertible Debentures with Non-Banking Financial Companies                  997.09                              -
+ At Fair Value through Proﬁt or Loss
+ Investment – Early Spring Fund                                                                   7.96                              -
+ Investment in Equity Instruments*
+                                                                                                                                                                             -                              -
+ Godrej One Premises Management Pvt Ltd.* (1400 equity shares of ` 10 each)
+ Total                                                                                      1,787.48            839.33
+ Aggregate Amount of Unquoted Investments                                                  1,573.68             640.25
+ Aggregate Amount of Quoted Investments                                                    213.80             199.08
+ Aggregate Market Value of Quoted Investments                                               213.76             199.30
+ Aggregate Provision for Impairment in the Value of Investments                                                                         -                              -
+* mounts less than 0.01 crores
+
+                                                                                                                    ` Crore Note 8: Loans (Non-Current)
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Unsecured, Considered Good, Unless Otherwise Stated
+ Loans to Employees                                                                                  0.01                0.03
+ Total                                                                                          0.01               0.03
+
+                                                                                                                    ` Crore Note 9: Other Non-Current Financial Assets
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Unsecured, Considered Good, Unless Otherwise Stated
+ Security Deposits                                                                            23.92              21.01
+ Others                                                                                        1.01                0.60
+ TOTAL                                                                                     24.93             21.61
+
+ Note 10: Income Taxes
+
+ A  Income tax expense consists of the following:
+  i   Tax expense recognised in the Statement of Proﬁt and Loss                                                      ` Crore
+                                                                                         Year ended        Year ended
+                                                                           March 31, 2024    March 31, 2023
+     Current Tax:
+     Current tax on proﬁts for the year                                                        394.63             396.25
+     Deferred tax (net)                                                                       70.07                7.21
+    MAT Credit Recognised (adjustment on account of previous period audit)                          0.62                 (6.00)
+    MAT credit utilised                                                                    198.46              32.81
+    MAT credit derecognised                                                                 95.00                              -
+      Total income tax expense                                                              758.78            430.27
+     Deferred tax is in respect of origination and reversal of temporary differences. This also includes derecognition of previously
+     recognised deductible temporary differences (i.e MAT).
+
+
+
+                                                                                                          499
+
+=== [PAGE 502] (GCPL_Annual_and_Integrated_Report_2023_24.pdf) ===
+ii   Deferred Tax related to items recognised in Other Comprehensive Income during the year :                           ` Crore
+                                                                                             Year ended        Year ended
+                                                                               March 31, 2024    March 31, 2023
+       On remeasurements of deﬁned beneﬁt plans
+               Deferred tax                                                                          0.15                 (1.74)
+       On revaluation of cash ﬂow hedges
+               Deferred tax                                                                                   (3.49)                 (0.07)
+       On Debt instruments measured at fair value through other comprehensive income
+               Deferred tax                                                                                   (0.08)                              -
+        TOTAL                                                                                               (3.42)                (1.81)
+
+    B   Reconciliation of tax expense and the accounting proﬁt
+         The reconciliation between estimated income tax expense at statutory income tax rate and income tax expense reported in
+          Consolidated Statement of Proﬁt and Loss is given below:
+                                                                                                                        ` Crore
+                                                                                             Year ended        Year ended
+                                                                               March 31, 2024    March 31, 2023
+          Proﬁt Before Tax                                                                      198.23            2,132.73
+         Income tax rate (Weighted Average Tax rate for group)                                  35.41%           32.70%
+         Expected income tax expense                                                             70.20             697.50
+         Tax effect of adjustments to reconcile expected Income Tax Expense to reported
+        Income Tax Expense:
+         Deduction under Sec 80IC & 80IE of Indian Income Tax Act, 1961                                (108.33)              (300.53)
+           Effect of other tax offsets                                                                    3.47                1.39
+          Tax impact of income not subject to tax                                                               (7.29)                 (3.26)
+          Tax effects of amounts which are not deductible for taxable income                            276.93              12.61
+         Adjustments for current tax of prior periods (Excess MAT utilised) (Refer note (e) below)               0.62                 (6.00)
+         Deferred Tax Asset not recognised on losses (Refer note (h) below)                            231.23              60.03
+          Tax effect of long term capital losses for which no deferred tax asset is recognised
+                                                                                             269.49                              -
+           (Refer note (h) below)
+          Tax impacts/ beneﬁts in overseas jurisdictions                                                11.57               (33.97)
+         Others                                                                                 10.88                2.50
+           Total income tax expense                                                              758.78            430.27
+         The Company beneﬁts from the tax holiday available to units set up under section 80-IC and 80-IE of Income Tax Act, 1961.
+         These tax holidays are available for a period of ten years from the date of commencement of operations.
+
+    C   Tax Assets And Liabilities                                                                                       ` Crore
+                                                                                     As at            As at
+                                                                               March 31, 2024    March 31, 2023
+         Non-Current Tax Assets (net)                                                            121.59             101.32
+          Current Tax Liabilities (net)                                                                58.46              14.71
+
+
+
+
+
+500

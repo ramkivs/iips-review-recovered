@@ -581,7 +581,7 @@ describe('W11 — Batch 1A fail-closed execution & NOT_APPLICABLE v1.0.0 safety'
   const CM_ISSUER = 'IN:EQISIN:IN0000000108';
   const IND_ISSUER = 'IN:EQISIN:IN0000000140';
 
-  test('Capital Markets and Industrials remain refused at W11 even after CM-002 and backlog resolve or turn NOT_APPLICABLE', () => {
+  test('Capital Markets and Industrials remain refused at W11 under the certified v1.0.0 profiles even after CM-002 and backlog resolve or turn NOT_APPLICABLE (Wave 4: Industrials v2.0.0 qualification is proven separately in w10-industrials-v2-qualification)', () => {
     const cmContent = dataset({
       issuers: [issuer({ issuerId: CM_ISSUER, legalName: 'Broking Corp (synthetic)', sector: 'Capital Markets', subSegment: 'Brokerage' })],
       periods: [period({ issuerId: CM_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(500, FY26.periodEnd) } })],
@@ -691,7 +691,7 @@ describe('W11 — Batch 1A fail-closed execution & NOT_APPLICABLE v1.0.0 safety'
     }
   });
 
-  test('Batch 1B: Industrials remains refused at W11 under both default and CLOSING policies while roce transitions cleanly', () => {
+  test('Batch 1B: Industrials remains refused at W11 under the certified v1.0.0 profiles, both default and CLOSING policies, while roce transitions cleanly (Wave 4: the v2.0.0 profile resolves roce identically — see w10-industrials-v2-qualification)', () => {
     const indContent = dataset({
       issuers: [issuer({ issuerId: IND_ISSUER, legalName: 'KEC Synthetic Works', sector: 'Industrials', subSegment: 'eandc' })],
       periods: [period({

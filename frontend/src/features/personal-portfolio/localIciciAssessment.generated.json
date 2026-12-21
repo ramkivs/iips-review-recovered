@@ -1,0 +1,76 @@
+{
+  "schema": "personal-icici-local-assessment-v1",
+  "isin": "INE090A01021",
+  "issuer": "ICICI Bank Ltd",
+  "scope": "STANDALONE",
+  "periodEnd": "2026-09-30",
+  "asOfEod": "2026-12-13",
+  "composite": 74.8,
+  "pillars": {
+    "asset-quality": 82.5,
+    "profitability": 88.5,
+    "funding-quality": 75,
+    "capital-strength": 85,
+    "growth": 50,
+    "operating-efficiency": 50,
+    "valuation": 50
+  },
+  "ratios": [
+    {
+      "id": "BM-001",
+      "value": 2.26
+    },
+    {
+      "id": "BM-002",
+      "value": 16.6
+    },
+    {
+      "id": "BM-003",
+      "value": 4.18
+    },
+    {
+      "id": "BM-004",
+      "value": 36.1
+    },
+    {
+      "id": "BM-005",
+      "value": 1.2
+    },
+    {
+      "id": "BM-006",
+      "value": 0.3
+    },
+    {
+      "id": "BM-014",
+      "value": 16.01
+    },
+    {
+      "id": "BM-015",
+      "value": 16.68
+    }
+  ],
+  "policy": {
+    "type": "REPORTED_RATIO_ONLY",
+    "allow_silent_annualisation": false,
+    "quarterly_thresholds": "UNVALIDATED_FOR_INTERIM",
+    "roe": {
+      "annualisation_basis": "UNCONFIRMED"
+    },
+    "nim": {
+      "reported_annualisation": "NUMBER_OF_MONTHS",
+      "denominator": "AVERAGE_INTEREST_EARNING_ASSETS",
+      "basis_status": "BASIS_USER_ATTESTED"
+    },
+    "casa": {
+      "basis": "PERIOD_END",
+      "average_percent_metadata_only": 35.8
+    },
+    "npa": {
+      "basis": "CUSTOMER_ASSETS_BASIS",
+      "peer_basis_match": "CAVEATED"
+    },
+    "capital": {
+      "profits": "INCLUDING_PERIOD_PROFITS"
+    }
+  }
+}

@@ -1172,12 +1172,13 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     path: 'iips-platform/src/integration/EngineRegistry.ts',
     referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
     // PA-W11-VER-01 Rev 5 / Manifest Rev 14: hospitality (Rev 14 / VR v2 ref), consumer (ENTERED, Rev 14), healthcare (Rev 14) v3 metadata updated (was 8bdf67b712834f3c17c203546d68d3447ca8fff1).
-    approvedBlob: 'da63750385901b6ca8a43c716523001b43e16fac',
+    // Wave 3 (orders 5-8): insurance/utilities/capital-markets/energy v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification); Wave 4 (order 9): adapter guard-honesty note for sector.industrials. Posture unchanged: zero CERTIFIED, zero routable.
+    approvedBlob: '605d1f1663aba4f54c8d7a162fc3d4f814734f64',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
     referenceBlob: '99ccf7f27a0febfda5ba09d17b8c678066e39a7e',
-    approvedBlob: 'd2ba1b6a9aded4890b809da29d4c6f6c886818c0',
+    approvedBlob: '5f33b9a457e7853b17593493d253c3dccde424da',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({

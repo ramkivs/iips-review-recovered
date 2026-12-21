@@ -1,0 +1,136 @@
+{
+  "classification": "SYNTHETIC_ONLY_NOT_HDFC_NOT_APPROVED_POLICY",
+  "asOf": "2026-09-30",
+  "originalFiledAt": "2026-05-16",
+  "revisionFiledAt": "2026-10-01",
+  "originalOnly": {
+    "executions": [
+      {
+        "periodEnd": "2026-03-31",
+        "roa": 1,
+        "roe": 12,
+        "profitLineage": [
+          {
+            "field": "BM-001",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 1,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_ASSETS at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_ASSETS_PCT",
+            "filingRef": "FIL-W10-TEST-FY26",
+            "sourceClass": null
+          },
+          {
+            "field": "BM-002",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 12,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_EQUITY at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_EQUITY_PCT",
+            "filingRef": "FIL-W10-TEST-FY26",
+            "sourceClass": null
+          }
+        ],
+        "composite": 65.1
+      }
+    ],
+    "refusals": []
+  },
+  "withFutureRestatement": {
+    "executions": [
+      {
+        "periodEnd": "2026-03-31",
+        "roa": 2,
+        "roe": 24,
+        "profitLineage": [
+          {
+            "field": "BM-001",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 2,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_ASSETS at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_ASSETS_PCT",
+            "filingRef": "FUTURE-REVISION-FICTIONAL",
+            "sourceClass": null
+          },
+          {
+            "field": "BM-002",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 24,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_EQUITY at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_EQUITY_PCT",
+            "filingRef": "FUTURE-REVISION-FICTIONAL",
+            "sourceClass": null
+          }
+        ],
+        "composite": 69.7
+      }
+    ],
+    "refusals": []
+  },
+  "fixtureOnlyPreFiltered": {
+    "executions": [
+      {
+        "periodEnd": "2026-03-31",
+        "roa": 1,
+        "roe": 12,
+        "profitLineage": [
+          {
+            "field": "BM-001",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 1,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_ASSETS at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_ASSETS_PCT",
+            "filingRef": "FIL-W10-TEST-FY26",
+            "sourceClass": null
+          },
+          {
+            "field": "BM-002",
+            "requirement": "REQUIRED",
+            "mappingStatus": "DERIVED",
+            "value": 12,
+            "unit": "PERCENT",
+            "transformation": "100 × NET_PROFIT ÷ TOTAL_EQUITY at the same period end",
+            "periodEnd": "2026-03-31",
+            "statementScope": "CONSOLIDATED",
+            "basis": "DERIVED",
+            "presence": "DERIVED",
+            "sourceRef": "w10-derivation/NET_PROFIT_TO_EQUITY_PCT",
+            "filingRef": "FIL-W10-TEST-FY26",
+            "sourceClass": null
+          }
+        ],
+        "composite": 65.1
+      }
+    ],
+    "refusals": []
+  },
+  "conclusion": "Synthetic future restatement changes current W11 inputs; current path is not point-in-time safe for this case. The fixture-only filter is not a complete or approved fix."
+}

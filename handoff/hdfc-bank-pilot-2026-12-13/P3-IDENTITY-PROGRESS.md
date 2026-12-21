@@ -1,0 +1,13 @@
+# P3 — identity discovery in progress
+
+Issuer-owned [listing disclosure](https://www.hdfc.bank.in/about-us/corporate-governance/listing) states domestic equity ISIN `INE040A01034`, BSE scrip `500180` and NSE symbol `HDFCBANK`. The [BSE-hosted 17 October 2026 results letter](https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5d5fb37-aa66-401c-85d6-58ccd3982828.pdf) identifies HDFC Bank Limited, CIN `L65920MH1994PLC080618`, NSE `HDFCBANK` and BSE `500180`. These web-extracted disclosures are source leads, not a validated production roster with effective windows, immutable source files, licensed use or a match to the user's actual position. Domestic equity is not the NYSE ADS identified separately in the issuer disclosure.
+
+`frontend/server/investment/sources.ts` projects actual owner-bound portfolio rows to identity observations and preserves missing/rejected fields; `holding-identity-transport.ts` resolves these against configured governed runtime identity sources. P1's deliberately limited Infosys roster was never a test of an HDFC-capable roster or deployed user portfolio.
+
+**Synthetic route coverage:** after configuring Node to trust the existing system CA bundle, four targeted frontend identity/IPC suites passed 44/44 tests. These exercise test/captured fixtures, including projection, conflict and missing-identifier handling, effective listing cases, owner-scoped read plumbing and empty-roster refusal. This does not resolve the user's holding or test an admitted HDFC roster.
+
+**Still required:** confirm the identity-source admission/rights and effective dates for the specific exchange/security; determine which security and exchange the actual owner-bound holding carries without inferring; run the configured holding-to-resolver route and retain a privacy-safe result; verify issuer/security binding against the financial dataset. Do not create a production roster record or assert that the user owns a particular listing solely on this page. Status remains **IN PROGRESS**, not complete.
+
+## Personal local-use update
+
+Added a practical offline ISIN-to-local-score command: `local_hdfc_holding_score.ts` accepts the known domestic equity ISIN only and links it to the local provisional score. It does not establish ownership or a particular exchange, read a real portfolio, or use the governed resolver; wrong ISINs, ticker-only and ADS-only inputs are refused. The local match, scorer and identity-resolver regression tests pass 35/35 and typechecks pass. This advances a personal manual workflow without claiming a live holding or listing. Details: `P3-LOCAL-HOLDING-LINK.md`.

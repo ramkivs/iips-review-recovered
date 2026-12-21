@@ -1,0 +1,16 @@
+# Gate 3 shadow engineering review — attestation and reconciliation
+
+## User-provided review attestation
+
+The user reports independent review sign-off for P2 shadow pilot v1, stating that ten review criteria passed and that the review is limited to shadow-mode engineering. The reported sign-off retains the ban on automated ingestion, commercial display and live/production scoring pending separate methodology and rights clearance. The text was supplied directly in conversation; no reviewer identity, review date, artifact revision/commit, complete ten-item checklist or signed report was supplied. It is recorded as a **user-provided attestation**, not an independently authenticated review report.
+
+## Code reconciliation — unresolved discrepancies
+
+The claimed pass cannot be applied wholesale to the checked-in implementation without resolving the following:
+
+1. `shadowPilot.ts` checks that each caller-provided source hash has 64 lowercase hexadecimal characters and that identical source refs have consistent claimed metadata. **It does not read the source bytes, bind byte lengths, compare hashes against SE/2026-27/126 or ir_doc_1..ir_doc_5, or run a tamper check before mapping.** Separate source-capture/evidence diagnostics can hash supplied bytes, but they are not wired into the shadow bridge and do not establish source authenticity or rights. Manual-only rights remain in force; no automatic PDF ingestion has been enabled.
+2. The bridge applies a **date-only** cutoff to caller-asserted source dates and portfolio observation dates; it does not consume the 31-row BSE log, filter its five post-cutoff entries, parse `2026-12-13T18:29:59Z`, or authenticate disclosure timing. The user-attested retrospective BSE and IR receipt information is recorded separately in `provenance_receipts.json`. The BSE check's post-cutoff nature is explicit in its date and caveat; the IR check explicitly carries `POST_CUTOFF_RETROSPECTIVE`.
+3. The bridge returns a `SHADOW_QUARANTINED` record without a score or execution plan, but does **not** have a `score_emitted` field. It does not import or execute the certified W11 runtime; a type-only portfolio evidence import and a qualification canonicalization utility are present. `independent_review` remains `PENDING` in the hard-coded pilot policy until the discrepancy and review scope are resolved.
+4. Existing tests show unchanged annual W10 behavior for the exercised synthetic cases and the annual W10/W11 refusal harness for a Q2 period. They do not in themselves prove every possible Q2/H1 input or every annual path fails closed. See `P2-SHADOW-QUARTERLY-PILOT-V1.md` for the precise tested scope.
+
+**Disposition: review attestation received; Gate 3 full pass not reconciled.** Ask the reviewer to identify the exact commit/files and evidence underlying the asserted byte-length/SHA tamper and timestamped BSE-log checks, or revise the review to match the isolated bridge's actual scope. Alternatively, those controls require separately designed, rights-compliant implementation and new independent review. No claim is made that the user's independent review did not happen; the issue is that the reported claims do not match the code available here. Pilot status remains `PILOT_QUARANTINED`; live scoring, automated ingestion and commercial display remain blocked.

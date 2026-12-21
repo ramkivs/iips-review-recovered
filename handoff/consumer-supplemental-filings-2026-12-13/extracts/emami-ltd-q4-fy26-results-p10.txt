@@ -1,0 +1,68 @@
+                                EMAMI LIMITED
+                                CIN No : L63993WB1983PLC036030
+               Regd. Office :- 687 Anandapur, Emami Tower, E. M. Bypass, Kolkata 700 107, West Bengal
+                         STATEMENT OF ASSETS AND LIABILITIES
+                                                                                                          ₹ in Lacs
+                                                                                          Consolidated
+S.N.                       PARTICULARS                                 Audited         Audited
+                                                                    As at 31.03.2026   As at 31.03.2025
+    ASSETS
+ 1  Non-Current Assets
+      (a) Property, Plant and Equipment                                                            52,924             54,455
+      (b) Capital Work-in-Progress                                                               79              1,328
+      (c) Investment Properties                                                                       4,007              5,108
+      (d) Goodwill                                                                                   6,819              6,819
+      (e) Other Intangible Assets                                                                   20,681             29,222
+       (f) Right of Use Assets                                                                          4,215              2,834
+      (g) Intangible Assets under Development                                                    58              169
+      (h) Investments accounted for using equity method                                             8,659             11,189
+       (i) Financial Assets
+           (i) Investments                                                                            27,585             13,982
+           (ii) Loans                                                                             475              525
+            (iii) Other Financial assets                                                                    1,140              1,020
+       (j) Deferred Tax Assets (Net) (Refer Note 4)                                                   62,617             52,393
+      (k) Other Non-Current Assets                                                             899              952
+                                                                                                     1,90,158            1,79,996
+ 2  Current assets
+      (a) Inventories                                                                               39,957             30,810
+      (b) Financial Assets
+           (i) Investments                                                                            47,188             42,402
+           (ii) Trade Receivables                                                                      34,332             45,129
+            (iii) Cash and Cash Equivalents                                                             17,675             10,463
+         (iv) Bank Balance other than (iii) above                                                     23,309             16,828
+         (v) Loans                                                                                    2,319              420
+         (vi) Other Financial Assets                                                                    7,288             12,954
+     (c)Current Tax Assets (Net)                                                                 72               45
+      (d) Other Current Assets                                                                     21,346             14,315
+                                                                                                     1,93,486            1,73,366
+      Total Assets (1+2)                                                                             3,83,644            3,53,362
+    EQUITY AND LIABILITIES
+ 1  Equity
+      (a) Equity Share Capital                                                                         4,365              4,365
+      (b) Other Equity                                                                                2,88,033            2,65,114
+     Total Equity attributable to equity holders of the Parent                                      2,92,398            2,69,479
+      (c) Non-Controlling Interest                                                                        (154)               (143)
+     Total Equity                                                                                   2,92,244            2,69,336
+
+    LIABILITIES
+ 2  Non-Current Liabilities
+      (a) Financial Liabilities
+           (i) Lease Liabilities                                                                           2,412              1,728
+           (ii) Other Financial Liabilities                                                            321              304
+      (b) Provisions                                                                                  3,135              1,929
+      (c) Deferred Tax Liabilities (Net)                                                          593              841
+      (d) Other Non-Current Liabilities                                                               1,115              1,289
+                                                                                                      7,576              6,091
+ 3  Current Liabilities
+      (a) Financial Liabilities
+           (i) Borrowings                                                                             12,238              6,208
+           (ii) Lease Liabilities                                                                           1,542              1,042
+            (iii) Trade Payables
+             Total outstanding dues of Micro & Small Enterprises                                    5,300              5,607
+             Total outstanding dues of creditors other than Micro & Small Enterprises               42,406             37,953
+         (iv) Other Financial Liabilities                                                                6,663             12,579
+      (b) Other Current Liabilities                                                                    3,847              4,230
+      (c) Provisions                                                                                  9,904              8,532
+      (d) Current Tax Liabilities (Net)                                                                1,924              1,784
+                                                                                                  83,824             77,935
+      Total Equity and Liabilities (1+2+3)                                                          3,83,644            3,53,362
