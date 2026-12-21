@@ -29272,3 +29272,10 @@ Executed **Path 1** end-to-end per PA authorisation (`2026-12-17`), with **zero 
 **AMC-1:** CM-008 NOT_DISCLOSED FY24–FY26, `proxyUsed: false` (no AMFI estimates/placeholders; runtime requirement DECLARED_UNUSED noted). **Coverage:** 14/15 field-years — CM-001 closing AUM (607,342/754,453/843,994; FY23 anchor), CM-002 growth (39.08/24.22/11.87), CM-004, CM-005 all present; **CM-006 FY24 absent** (issuer-stated share FY25 11.5%/FY26 11.4% only) — gap carried explicitly. CM-001 QAAuM-basis calibration observation and CM-005 numerator open item carried as sign-off items.
 
 **Boundaries held:** no engine registry flags touched (PA-W11-VER-01 and KEC untouched); wave3 corpus spec NOT edited — the on-sign-off spec action is recorded inside the manifest. **Next free line: §16.565.**
+
+
+## 16.565 AMC-3 FINAL SIGN-OFF executed: HDFC AMC freeze approved (fingerprint bfa80c02…); Wave-3 spec E-06 CM leg FROZEN_PARTIAL (2026-12-21)
+
+**Act** (`evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/freeze-signoff-act.json`, base `5a86975`): PA final sign-off approves the HDFC AMC FY24–FY26 freeze against SHA-256 `bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e` (recomputed exact at sign-off; approved manifest + hashed evidence byte-untouched — this act is a new file outside the frozen set). **AMC-2 canonical locked ex-D&A (24.10/20.13/19.94)**; sensitivities non-canonical. **CM-008 NOT_DISCLOSED (`proxyUsed: false`)**; **CM-006 FY24 unmanufactured**; CM-001/CM-005 caveats carried as recorded.
+
+**Spec action executed:** `wave3-e06-corpus-spec.json` (0.1.0 → 0.2.0) — `engines[sector.capital-markets].requiredCorpora[E-06]` now records the signed-off freeze (manifest, fingerprint, carried gaps/caveats) at status **FROZEN_PARTIAL**: AMC leg frozen; E-06 brokerage/wealth leg and EV-3 boundary corpus still outstanding. Top-level spec status remains `NOT_ASSEMBLED` (Insurance/Utilities/Energy untouched; `frozenAt` null). **Boundaries:** PA-W11-VER-01 untouched (no registry movement; CM remains PENDING_VERIFICATION/`liveQualificationAllowed: false`); KEC state untouched. **Next free line: §16.566.**

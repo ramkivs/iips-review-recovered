@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.1.0",
+  "specVersion": "0.2.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -48,7 +48,40 @@
         },
         {
           "kind": "E-06",
-          "description": "Frozen E-06 corpus over the 5 CM fields proving the mixed-disclosure cases: AMC (CM-006 AUM franchise) vs brokerage/wealth (CM-001/CM-002 NOT_APPLICABLE renormalisation)."
+          "description": "Frozen E-06 corpus over the 5 CM fields proving the mixed-disclosure cases: AMC (CM-006 AUM franchise) vs brokerage/wealth (CM-001/CM-002 NOT_APPLICABLE renormalisation).",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerId": "HDFCAMC",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-freeze-manifest.json",
+            "fingerprintSha256": "bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.565 (assembly SS16.564)",
+            "fieldsFrozen": [
+              "CM-001",
+              "CM-002",
+              "CM-004",
+              "CM-005",
+              "CM-006"
+            ],
+            "canonicalBasis": "AMC-2 EX_DA_PRIMARY for CM-004 (24.10/20.13/19.94); sensitivities non-canonical.",
+            "carriedGaps": [
+              "CM-008 NOT_DISCLOSED all years (proxyUsed: false, AMC-1)",
+              "CM-006 FY24 absent (issuer-stated FY25/FY26 only)"
+            ],
+            "carriedCaveats": [
+              "CM-001 QAAuM-ladder-basis observation (closing carried as sourced, no substitution)",
+              "CM-005 numerator definition open read (values identical at 2dp)"
+            ],
+            "outstandingLegs": [
+              "E-06 brokerage/wealth mixed-disclosure leg (CM-001/CM-002 NOT_APPLICABLE renormalisation) not yet frozen",
+              "EV-3 five boundary-adjacent issuer corpus not yet assembled"
+            ]
+          }
         }
       ]
     },
