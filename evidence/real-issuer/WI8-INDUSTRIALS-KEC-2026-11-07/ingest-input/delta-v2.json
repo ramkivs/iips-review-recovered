@@ -1,7 +1,7 @@
 {
   "deltaId": "WI8-KEC-INDUSTRIALS-V2-DELTA",
   "specRef": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/delta-intake-v2-spec.json",
-  "status": "RULED_PENDING_IMPLEMENTATION_KEC1_KEC2",
+  "status": "KEC2_IMPLEMENTED_KEC1_PENDING_IMPLEMENTATION",
   "prepared": "2026-12-21",
   "issuerId": "IN:CIN:L45200MH2005PLC152061",
   "securityId": "IN:ISIN:INE389H01022",
@@ -472,11 +472,11 @@
       "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
     },
     {
-      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL (implementation pending)",
+      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL — IMPLEMENTED SS16.558 (93400ae)",
       "blocks": [
         "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
       ],
-      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around."
+      "note": "capitalStructure CASH-SIDE-BOUND-NIL landed with 11 regression tests; ruled probe SS16.559 confirms evEbitda resolves from evidenced inputs (netDebt 4966.5 cr)."
     }
   ],
   "fixtureProbe": {
@@ -507,11 +507,11 @@
       "Probe only: registry posture untouched (PENDING_VERIFICATION, liveQualificationAllowed=false); PA-B4-QUAL-01 remains NOT PASSED."
     ],
     "rerun": {
-      "run": "2026-12-21, R-6 prices supplied (NSE BhavCopy closes, operator-asserted); assessment anchored at period end (asOf 2026-03-31, price 2026-03-30, fixture filedAt set to price date to exercise the R-6 window)",
-      "outcomeEvidenced": "NOT_QUALIFIED 12/14 — evEbitda DERIVATION_BLOCKED (W07 cash-side PRESENT rule: CURRENT_INVESTMENTS bound-nil blocks net debt, capitalStructure Option B); fcfYield RESOLVED; aftermarketShare MISSING (proven NOT_DISCLOSED)",
-      "outcomeVariant": "13/14 with CURRENT_INVESTMENTS as PRESENT 0 (arithmetic demonstration only — assumes a printed nil line ingestible as PRESENT 0; NOT the evidenced state: bundle records no current-investments line presented, NOT_REPORTED)",
-      "r6Anchoring": "R-6 as implemented (selectPrice) requires price.asOf >= period filedAt AND within 7 days of asOf. The supplied closes are period-end closes (last trading day of each FY); they anchor period-end assessments only where dataset filedAt <= close date. A real governed run assessed after filing (FY26 AR filed ~Jul-2026) needs a then-current close — a bounded one-line BhavCopy pull at assessment time. No corporate actions in window per operator assertion (adjustment null accepted).",
-      "unitCaveat": "Line items fed in crore numbers (bundle scale) vs price x shares in INR: fcfYield prints ~-1e-6 (true -5.46% after x10^7 conversion: (OCF -414.12 - capex 328.68) cr / (511.30 x 266.2m = 13,611.2 cr mcap)); evEbitda variant prints 8.25e7 (true ~11.26x: EV ~ (13,611.2 + netDebt ~4,966.5) cr / EBITDA 1,650.12 cr). Outcomes/resolution unaffected; magnitudes need the conversion in any real build."
+      "date": "2026-12-21",
+      "label": "RULED-TREATMENT (KEC-2 implemented; KEC-1 ruled but not yet implemented)",
+      "setup": "KEC FY25/FY26 bundle values (Rs crore, CRORE scale); CURRENT_INVESTMENTS/NCI/PREFERENCE/ASSOCIATES as BOUND nils (BS/INVESTMENTS, BS/EQUITY, BS/PREFERENCE_SHARE_CAPITAL, BS/INVESTMENTS); datasetSchema V6; price 511.30 @2026-03-30 (BhavCopy-verified); asOf 2026-03-31; probe-only filedAt/observedAt anchoring + injected derived EBITDA/EBIT (1650.12/1452.74).",
+      "result": "13/14 required fields RESOLVED; sole blocker aftermarketShare MISSING (FIELD_METRIC_ABSENT) pending KEC-1 implementation after design-note sign-off. evEbitda RESOLVED from evidenced inputs: note '(price 511.3 x 266200000 = 136108060000) + netDebt 4966.5 + minority 0 + preference 0 - associatesAndJV 0) / EBITDA 1650.12' — raw 82483737.526 (pre-existing fixture unit artefact), unit-consistent 11.26x. fcfYield -1e-6 artefact (true -5.46%). OPTIONAL_ABSENT decision flags (governance etc.) are outside the 14 required checks.",
+      "tracker": "SS16.559"
     }
   },
   "rulings": [
