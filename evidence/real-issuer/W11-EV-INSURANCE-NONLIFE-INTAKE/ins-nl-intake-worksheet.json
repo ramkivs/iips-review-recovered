@@ -13,17 +13,19 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY24",
       "slotClass": "CORE_EV2_E06",
-      "status": "CONFIRMED_BY_PA",
-      "bytes": null,
-      "pages": null,
-      "sha256": null,
-      "url": null,
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "bytes": 12384288,
+      "pages": 351,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "DOWNLOADS_AUTHORIZED_SS16580",
+        "CUSTODY_VERIFIED_SS16582",
         "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
-      ]
+      ],
+      "operator_file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
     },
     {
       "slotId": "INSNL-L1-ICICIGI-FY25",
@@ -34,17 +36,19 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY25",
       "slotClass": "CORE_EV2_E06",
-      "status": "CONFIRMED_BY_PA",
-      "bytes": null,
-      "pages": null,
-      "sha256": null,
-      "url": null,
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "bytes": 12030687,
+      "pages": 360,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf",
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "DOWNLOADS_AUTHORIZED_SS16580",
+        "CUSTODY_VERIFIED_SS16582",
         "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
-      ]
+      ],
+      "operator_file": "annual-report-fy2025.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf"
     },
     {
       "slotId": "INSNL-L1-ICICIGI-FY26",
@@ -55,17 +59,19 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY26",
       "slotClass": "CORE_EV2_E06",
-      "status": "CONFIRMED_BY_PA",
-      "bytes": null,
-      "pages": null,
-      "sha256": null,
-      "url": null,
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "bytes": 27611504,
+      "pages": 366,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "DOWNLOADS_AUTHORIZED_SS16580",
+        "CUSTODY_VERIFIED_SS16582",
         "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
-      ]
+      ],
+      "operator_file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
     },
     {
       "slotId": "INSNL-L1B-NIACL-FY24",

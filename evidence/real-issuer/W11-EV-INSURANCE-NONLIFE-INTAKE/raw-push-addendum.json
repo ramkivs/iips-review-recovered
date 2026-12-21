@@ -1,0 +1,84 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (post-confirmation; no sealed non-life manifest exists yet -- worksheet is the intake artifact)",
+  "recordedAt": "2026-12-21",
+  "trackerRef": "SS16.582 (slate confirmed SS16.580; push script SS16.581)",
+  "branch": "evidence/insurance-nonlife-intake-raw",
+  "commits": {
+    "push": "99b26c2 (3 PDFs -> raw/)"
+  },
+  "base": "3c5d0d3 (origin/arena/47606b7c-iips-review-recovered at push time)",
+  "pushedBy": "Operator running scripts/push-insnl-intake.ps1 from operator raw folder; manifest-pinned file list with pre/post-copy SHA-256 verification.",
+  "verifiedBy": "Agent re-hash from origin branch objects (git cat-file stream, explicit refspec): all 3 PDFs SHA-256 + bytes exact vs insnl-operator-manifest.json, %PDF headers true, pypdf page counts recorded below.",
+  "slotIdConvention": "Operator files keep operator filenames (canonical at custody); operator slot ids INSNL-L1-ICICI-* map to worksheet slot ids INSNL-L1-ICICIGI-* (ICICI->ICICIGI) -- mapping recorded per file.",
+  "files": [
+    {
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "slotId": "INSNL-L1-ICICI-FY24",
+      "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "bytes": 12384288,
+      "pages": 351,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "operatorSha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "operatorBytes": 12384288,
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "source_mode": "MANUAL_BROWSER_NSE"
+    },
+    {
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "slotId": "INSNL-L1-ICICI-FY25",
+      "file": "annual-report-fy2025.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf",
+      "bytes": 12030687,
+      "pages": 360,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "operatorSha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "operatorBytes": 12030687,
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf",
+      "source_mode": "MANUAL_BROWSER_IR"
+    },
+    {
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "slotId": "INSNL-L1-ICICI-FY26",
+      "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "bytes": 27611504,
+      "pages": 366,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "operatorSha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "operatorBytes": 27611504,
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "source_mode": "MANUAL_BROWSER_NSE"
+    }
+  ],
+  "notPushed": [
+    {
+      "issuer": "The New India Assurance Company Ltd (NIACL)",
+      "disposition": "BACKUP_INACTIVE_SS16580",
+      "slots": 3,
+      "reason": "Activate only if primary prints fail fail-closed checks."
+    },
+    {
+      "issuer": "Star Health and Allied Insurance Company Ltd",
+      "disposition": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "General Insurance Corporation of India (GIC Re)",
+      "disposition": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0
+    }
+  ],
+  "caveats": [
+    "NL-30 standalone return presence inside the annual reports is UNVERIFIED until extraction -- fail-closed flag carried (SS16.579).",
+    "FY26 file naming carries filing timestamp 27052026 (NSE archive) -- vintage FY26 by content, confirmed at extraction.",
+    "Source URLs recorded by operator (NSE archives FY24/FY26, insurer IR FY25) -- unlike Energy SS16.576, provenance URLs on record."
+  ],
+  "boundariesHeld": "PA-W11-VER-01 untouched; corpus spec v0.5.0 untouched (top NOT_ASSEMBLED); NIC/HDFCAMC/LICI/Utilities/Energy freezes untouched; custody addenda SS16.571/SS16.576 byte-untouched; PR #876 open unmerged."
+}
