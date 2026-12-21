@@ -1,0 +1,117 @@
+{
+  "mode": "SINGLE_USER_OFFLINE_PROVISIONAL",
+  "asOfEod": "2026-12-13",
+  "scope": "STANDALONE_Q2_FY27",
+  "thresholds": "UNVALIDATED_FOR_INTERIM",
+  "peerBasisMatch": "CAVEATED",
+  "notice": "Fixed reported ratios only; neutral 50 growth, operating efficiency and valuation. Not W10/W11, a live score or investment advice.",
+  "hdfc": {
+    "issuer": "HDFC Bank Ltd",
+    "composite": 69.6,
+    "pillars": {
+      "asset-quality": 82.5,
+      "profitability": 73.5,
+      "funding-quality": 60,
+      "capital-strength": 85,
+      "growth": 50,
+      "operating-efficiency": 50,
+      "valuation": 50
+    },
+    "caveats": [
+      "Personal local use only; not a certified or live score.",
+      "Quarterly use of frozen Banking thresholds is UNVALIDATED_FOR_INTERIM.",
+      "Ratios and revision checks were manually reviewed; source origin and complete revision history are not independently authenticated.",
+      "BSE timing is user-reported; SEC filing acceptance is not dissemination and the exact availability of the CASA source has not been independently verified.",
+      "ROA, ROE and IEA NIM are used as reported: exact issuer averaging and annualisation conventions remain unknown; no annualisation is applied.",
+      "Growth, operating-efficiency and valuation pillars are fixed at neutral 50 by the frozen engine, not measured from this quarter.",
+      "No investment recommendation, decision override or market valuation is calculated."
+    ]
+  },
+  "icici": {
+    "status": "LOCAL_PROVISIONAL_ONLY",
+    "issuer": "ICICI Bank Ltd",
+    "scope": "STANDALONE",
+    "periodEnd": "2026-09-30",
+    "asOfEod": "2026-12-13",
+    "identity": {
+      "isin": "INE090A01021",
+      "association": "MANUAL_UNVERIFIED"
+    },
+    "policy": {
+      "type": "REPORTED_RATIO_ONLY",
+      "allow_silent_annualisation": false,
+      "quarterly_thresholds": "UNVALIDATED_FOR_INTERIM",
+      "roe": {
+        "annualisation_basis": "UNCONFIRMED"
+      },
+      "nim": {
+        "reported_annualisation": "NUMBER_OF_MONTHS",
+        "denominator": "AVERAGE_INTEREST_EARNING_ASSETS",
+        "basis_status": "BASIS_USER_ATTESTED"
+      },
+      "casa": {
+        "basis": "PERIOD_END",
+        "average_percent_metadata_only": 35.8
+      },
+      "npa": {
+        "basis": "CUSTOMER_ASSETS_BASIS",
+        "peer_basis_match": "CAVEATED"
+      },
+      "capital": {
+        "profits": "INCLUDING_PERIOD_PROFITS"
+      }
+    },
+    "ratios": [
+      {
+        "id": "BM-001",
+        "value": 2.26
+      },
+      {
+        "id": "BM-002",
+        "value": 16.6
+      },
+      {
+        "id": "BM-003",
+        "value": 4.18
+      },
+      {
+        "id": "BM-004",
+        "value": 36.1
+      },
+      {
+        "id": "BM-005",
+        "value": 1.2
+      },
+      {
+        "id": "BM-006",
+        "value": 0.3
+      },
+      {
+        "id": "BM-014",
+        "value": 16.01
+      },
+      {
+        "id": "BM-015",
+        "value": 16.68
+      }
+    ],
+    "pillars": {
+      "asset-quality": 82.5,
+      "profitability": 88.5,
+      "funding-quality": 75,
+      "capital-strength": 85,
+      "growth": 50,
+      "operating-efficiency": 50,
+      "valuation": 50
+    },
+    "composite": 74.8,
+    "caveats": [
+      "Single-user local provisional snapshot; not a certified, current, live or W10/W11 score.",
+      "Quarterly thresholds are UNVALIDATED_FOR_INTERIM. Growth, operating efficiency and valuation are neutral 50, not measured.",
+      "ROE convention unconfirmed; NIM denominator is user-attested, not independently verified. No additional annualisation.",
+      "Customer-assets NPA basis limits comparability with advances-based peer ratios.",
+      "Publication availability and revision checks remain manual; date printed on a document is not dissemination evidence.",
+      "ISIN is an unverified manual association; no security identity, market valuation or investment recommendation is inferred."
+    ]
+  }
+}

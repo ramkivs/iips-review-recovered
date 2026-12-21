@@ -21,6 +21,25 @@ describe('personal local Banking snapshot',()=>{
   expect(screen.getByText(/separate from W10\/W11/)).toBeInTheDocument();
   expect(screen.getByText(/Quarterly thresholds are unvalidated/)).toBeInTheDocument();
  });
+ it('shows both separate snapshots with ICICI caveats, refusing inactive, missing and conflicting identifiers without network or mutation',()=>{
+  const fetch=vi.spyOn(globalThis,'fetch');
+  const icici=Object.freeze({...base,symbol:'ICICIBANK',isin:'INE090A01021'});
+  const holdings=Object.freeze([Object.freeze({...base}),icici,
+   Object.freeze({...icici,symbol:'INACTIVE ICICI',active:false}),
+   Object.freeze({...icici,symbol:'MISSING',isin:undefined}),
+   Object.freeze({...icici,symbol:'CONFLICT',securityIdentity:identity('INE040A01034')}),
+   Object.freeze({...icici,symbol:'NESTED',isin:undefined,securityIdentity:identity('ine090a01021')}),
+   Object.freeze({...icici,symbol:'BAD NESTED',securityIdentity:{...identity(''),isin:''}})]);
+  render(<PersonalLocalBankingAssessment enabled holdings={holdings}/>);
+  const rows=within(screen.getByRole('table',{name:'Local banking assessment screener'})).getAllByRole('row').slice(1);
+  expect(rows[0]).toHaveTextContent('69.6 / 100');expect(rows[1]).toHaveTextContent('74.8 / 100');
+  [2,3,4,6].forEach(i=>expect(rows[i]).toHaveTextContent('Unavailable'));
+  expect(rows[5]).toHaveTextContent('74.8 / 100');
+  expect(screen.getByText(/NIM denominator is user-attested/)).toHaveTextContent('ROE annualisation convention is unconfirmed');
+  expect(screen.getByText(/NIM denominator is user-attested/)).toHaveTextContent('Customer-assets NPA ratios limit peer comparability');
+  expect(screen.getByText(/Quarterly thresholds are unvalidated/)).toHaveTextContent('neutral 50');
+  expect(fetch).not.toHaveBeenCalled();fetch.mockRestore();
+ });
  it('supports nested ISIN, updates when the selected portfolio changes, and never fetches',()=>{
   const fetch=vi.spyOn(globalThis,'fetch');
   const {rerender}=render(<PersonalLocalBankingAssessment enabled holdings={[{...base,isin:undefined,securityIdentity:identity('INE040A01034')}]}/>);
