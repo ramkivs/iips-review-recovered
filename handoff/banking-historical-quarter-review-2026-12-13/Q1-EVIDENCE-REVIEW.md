@@ -1,0 +1,32 @@
+# Q1 FY27 — bounded historical evidence review
+
+## Decision
+
+Proceed with **2026-09-12 EOD IST as the working historical review cutoff** in response to the user's direction; it is a calendar-date EOD, not a trading session. The quarter ended 74 calendar days earlier, within the provisional 135-day design/testing window. This does not make the Q1 assessment fresh at the existing 2026-12-13 Q2 cutoff, when Q1 is 166 days old.
+
+**No Q1 composite is emitted.** The review improves field and timing evidence but does not establish historical availability for every source-dependent value or the Q1 ICICI NIM denominator. The Q2-specific user attestation is not silently extended to Q1. This is a bounded manual review, not a claim of exhaustive revision checks or source authentication. The Q2 snapshots are unchanged.
+
+## Field-level review
+
+| Item | Evidence reviewed | Outcome |
+|---|---|---|
+| HDFC ROA | Q1 issuer presentation, key metrics, reports **1.85%**. The original statutory results in the SEC exhibit report **0.46% average assets, not annualised**. | Different reported conventions/precision, not interchangeable. Use 1.85% as reported under the existing presentation-ratio policy if admitted; do not derive it from 0.46% or add annualisation. Exact presentation convention remains unconfirmed. |
+| HDFC ROE and NIM | Q1 presentation reports **13.8%** ROE; issuer release reports NIM **3.40% on interest-earning assets**, versus 3.26% on total assets. | Retain presentation ROE and IEA NIM as reported; no inferred annualisation or averaging convention. |
+| HDFC CASA and NPA | Issuer release says CASA **32.3%** of total deposits at June 30; GNPA **1.17% of gross advances**, NNPA **0.41% of net advances**. | Period-end CASA; advances-basis NPA. Do not substitute averages or ex-agriculture numbers. |
+| HDFC capital | Issuer release says CET1 **17.4%** and total CAR **19.6%**. Statutory results give total CAR **19.57%**. | Reported precision differs: retain 19.6% if using the presentation/release policy, not an invented adjustment. Q1 profit-inclusion convention not established in the reviewed release. |
+| ICICI ROA and ROE | Statutory standalone results explicitly label **2.49% ROA annualised**; presentation reports ROE **17.1%**. | Use reported values only if admitted, with no additional annualisation; ROE convention remains unconfirmed. |
+| ICICI NIM | Presentation slide 9 reports **4.36%**, annualised by number of months, including **8 bp** tax-refund interest benefit. Slide 40 separately lists yield on total interest-earning assets. | Slide 40 does not explicitly define the NIM denominator. Q1 IEA denominator remains unverified; do not infer it from the adjacent yield row, subtract the benefit, or extend the Q2-only user attestation. |
+| ICICI CASA | Presentation's outstanding deposits table reports **39.5%** for June 30; the separate average deposits table reports **38.1%**. | Use period-end 39.5%, never average 38.1%, if admitted. |
+| ICICI NPA | Statutory results footnote: customer assets include advances and credit substitutes; **1.38% / 0.35%**. Advances-only **1.42% / 0.36%**. | Customer-assets ratios match the Q2 pilot's stated basis, but comparison to HDFC advances ratios remains caveated. Do not silently replace them with advances-only ratios. |
+| ICICI capital | Presentation's capital highlight reports CET1 **16.19%**, total CAR **16.84%**, including Q1 profits. | Profit inclusion documented for ICICI; HDFC equivalence not established. |
+
+## Timing and revision observations
+
+- [HDFC SEC 6-K index](https://www.sec.gov/Archives/edgar/data/1144967/000119312526308398/0001193125-26-308398-index.htm) shows filing date 2026-07-20 and acceptance 2026-07-20 08:18:27. Its [exhibit](https://www.sec.gov/Archives/edgar/data/1144967/000119312526308398/d101962dex99.htm) contains the July 18 board outcome, statutory results and press release. Acceptance is an administrative timestamp, not independent proof of exact public dissemination; the exhibit does not establish availability of the separate presentation's ROE.
+- The [HDFC presentation](https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-1/q1fy27-earnings-presentation.pdf) is dated July 18 and the [release](https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-1/press-release-june-2026.pdf) describes results approved that day. A [July 18 news report](https://www.moneycontrol.com/news/business/earnings/hdfc-bank-q1-net-profit-rises-5-to-rs-19-059-72-crore-nii-at-rs-33-535-95-crore-13977298.html) corroborates selected reported ROA, NIM, NPA and CAR values, not each source document's publication time or the entire input set.
+- The [ICICI exchange presentation](https://www.bseindia.com/xml-data/corpfiling/AttachHis/881c8fc3-a4c2-40ff-bacf-d68efc0e3d7a.pdf) is dated July 18, with a cover signature at 16:34:44 IST; the signature alone does not establish exchange dissemination. The [statutory results](https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2027/financial-results-q1-2027.pdf) state board approval on July 18. A [July 18 news report](https://www.moneycontrol.com/news/business/earnings/icici-bank-q1-profit-rises-16-to-rs-14-804-crore-nii-at-rs-24-384-crore-13977300.html) corroborates selected NIM and NPA figures, not the period-end CASA or every input's historical availability.
+- These observations support the chronology but do **not** independently verify every field's availability by the chosen cutoff, identify all later corrections, or establish the absence of relevant corrections. No later Q2 comparative is used as Q1 cutoff evidence. No independent complete revision review is claimed.
+
+## Boundary
+
+This is single-user, local and offline. Source authentication, exhaustive revision-history completeness, production, distribution and shared/live integration are permanently out of scope, not pilot blockers. Before calculating, the specific Q1 timing and basis assumptions must be adequately supported or expressly adopted for the provisional review; uncertainty must remain visible. No holdings or security identity are inferred. Quarterly thresholds are unvalidated; growth, operating efficiency and valuation are neutral 50, not measured. Shared W11's historical look-ahead issue remains; the fictional guard is not a real-data remedy. Sourced valuation remains separate and unresolved.
