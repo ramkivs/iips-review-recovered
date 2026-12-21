@@ -245,7 +245,7 @@
     {
       "inputId": "SHARES_OUTSTANDING_AND_PRICE",
       "printedLabel": "Equity Shares Outstanding (FV Rs. 2) & R-6 closing price",
-      "basis": "SHARES_EXTRACTED_PRICE_PENDING_EXCHANGE_PULL",
+      "basis": "SHARES_EXTRACTED_R6_RAW_BHAVCOPY_ATTACHED",
       "locators": [
         {
           "period": "FY24",
@@ -255,7 +255,11 @@
           "note": "23 (also p.126)",
           "priceSource": null,
           "priceDate": null,
-          "status": "PARTIAL_SHARES_ONLY"
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20240328_F_[0000.csv.zip]",
+          "priceSha256Prefix": "d4c35cb71965",
+          "priceTradeDate": "2024-03-28",
+          "exchange": "NSE"
         },
         {
           "period": "FY25",
@@ -265,7 +269,11 @@
           "note": "23 (also AR_27014 p.112/126, AR_30057 p.133)",
           "priceSource": null,
           "priceDate": null,
-          "status": "PARTIAL_SHARES_ONLY"
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20250328_F_[0000.csv.zip]",
+          "priceSha256Prefix": "410d265f4a8d",
+          "priceTradeDate": "2025-03-28",
+          "exchange": "NSE"
         },
         {
           "period": "FY26",
@@ -275,28 +283,37 @@
           "note": "23 (also p.133)",
           "priceSource": null,
           "priceDate": null,
-          "status": "PARTIAL_SHARES_ONLY"
+          "status": "EXTRACTED",
+          "priceSourceFile": "BhavCopy_NSE_CM_0_0_0_20260330_F_[0000.csv.zip]",
+          "priceSha256Prefix": "8dc55f1ff968",
+          "priceTradeDate": "2026-03-30",
+          "exchange": "NSE"
         }
       ],
       "printedAs": {
-        "FY24": "shares=257,088,370 | price=PENDING",
-        "FY25": "shares=266,200,000 | price=PENDING",
-        "FY26": "shares=266,200,000 | price=PENDING"
+        "FY24": "shares=257,088,370 | r6PriceInr=694.25 (2024-03-28)",
+        "FY25": "shares=266,200,000 | r6PriceInr=782.75 (2025-03-28)",
+        "FY26": "shares=266,200,000 | r6PriceInr=511.30 (2026-03-30)"
       },
       "values": {
         "FY24": {
           "sharesOutstanding": 257088370,
-          "r6PriceInr": null
+          "r6PriceInr": 694.25
         },
         "FY25": {
           "sharesOutstanding": 266200000,
-          "r6PriceInr": null
+          "r6PriceInr": 782.75
         },
         "FY26": {
           "sharesOutstanding": 266200000,
-          "r6PriceInr": null
+          "r6PriceInr": 511.3
         }
-      }
+      },
+      "corporateActionAdjustment": "NO_SPLIT_BONUS_RIGHTS_DIVIDENDS_POST_WINDOW",
+      "exchange": "NSE",
+      "isin": "INE389H01022",
+      "symbol": "KEC",
+      "verificationNote": "2026-12-21: R-6 closes pulled from NSE BhavCopy daily files (last trading day of each FY: 2024-03-28 / 2025-03-28 / 2026-03-30 — each FY-end 31 Mar was a holiday/weekend), raw files asserted attached operator-side with SHA-256 prefixes recorded per locator. Raw CSVs NOT yet received into this workspace — closes recorded as asserted pending upload (upload + re-grep closes provenance, cf. SS16.548 pattern). No split/bonus/rights in window per operator assertion; share-count step FY24->FY25 (+3.5%) is issuance, corroborated by EPS x shares audit. R-6 contract fit: each close is within 7 days before its period end; adjustment window [periodEnd, priceAsOf] empty of corporate actions."
     },
     {
       "inputId": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES",
@@ -427,12 +444,11 @@
   },
   "openItems": [
     {
-      "item": "R-6 closing prices FY24-FY26 (INR, dated)",
+      "item": "R-6 dated closing prices — RESOLVED (NSE BhavCopy, asserted pending raw-file upload)",
       "blocks": [
-        "evEbitda (EV_TO_TRAILING_EBITDA_X)",
-        "fcfYield (FCF_YIELD_MCAP_PCT)"
+        "evEbitda / fcfYield — unblocked on price; probe re-run 2026-12-21 resolves both (see fixtureProbe.rerun)"
       ],
-      "note": "R-6 contract: governed selectPrice within 7 days of asOf, corporate-action adjusted across [periodEnd, priceAsOf] (mapping.ts PA 036). Monthly high/low tables in the ARs do not satisfy this; a dated exchange close pull is required. Sandbox cannot reach exchange hosts — operator-supplied."
+      "note": "Closes: FY24 694.25 (2024-03-28), FY25 782.75 (2025-03-28), FY26 511.30 (2026-03-30), each the last trading day of its FY. Probe re-run resolves fcfYield; evEbitda arithmetic demonstrated under variant (see fixtureProbe.rerun). Two residues: (1) raw BhavCopy files to be transferred into ingest-input/ to complete provenance; (2) R-6 anchoring — implemented contract wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
     },
     {
       "item": "Order-intake basis proof (net of cancellations, PA-PH-A-11)",
@@ -454,6 +470,13 @@
         "evEbitda (L-036 leg) — no longer an intake blocker; PA to confirm JO treatment in EV bridge"
       ],
       "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
+    },
+    {
+      "item": "W07 cash-side PRESENT rule (CURRENT_INVESTMENTS) — contract/PA question",
+      "blocks": [
+        "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
+      ],
+      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around."
     }
   ],
   "fixtureProbe": {
@@ -482,6 +505,13 @@
       "NIL bindings supplied for CURRENT_INVESTMENTS / NON_CONTROLLING_INTEREST / PREFERENCE_CAPITAL per the bundle notReported record; INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES now evidenced nil/below-rounding FY23-FY26 (Note 10 + AOC-1 Part B, scan-corroborated) with Al-Sharif classified as an Ind AS 111 joint operation (PA confirmation on EV-bridge treatment).",
       "orderGrowth resolved arithmetically on asserted intake; evidentiary standing remains provisional until the PA-PH-A-11 net-of-cancellations basis wording is produced.",
       "Probe only: registry posture untouched (PENDING_VERIFICATION, liveQualificationAllowed=false); PA-B4-QUAL-01 remains NOT PASSED."
-    ]
+    ],
+    "rerun": {
+      "run": "2026-12-21, R-6 prices supplied (NSE BhavCopy closes, operator-asserted); assessment anchored at period end (asOf 2026-03-31, price 2026-03-30, fixture filedAt set to price date to exercise the R-6 window)",
+      "outcomeEvidenced": "NOT_QUALIFIED 12/14 — evEbitda DERIVATION_BLOCKED (W07 cash-side PRESENT rule: CURRENT_INVESTMENTS bound-nil blocks net debt, capitalStructure Option B); fcfYield RESOLVED; aftermarketShare MISSING (proven NOT_DISCLOSED)",
+      "outcomeVariant": "13/14 with CURRENT_INVESTMENTS as PRESENT 0 (arithmetic demonstration only — assumes a printed nil line ingestible as PRESENT 0; NOT the evidenced state: bundle records no current-investments line presented, NOT_REPORTED)",
+      "r6Anchoring": "R-6 as implemented (selectPrice) requires price.asOf >= period filedAt AND within 7 days of asOf. The supplied closes are period-end closes (last trading day of each FY); they anchor period-end assessments only where dataset filedAt <= close date. A real governed run assessed after filing (FY26 AR filed ~Jul-2026) needs a then-current close — a bounded one-line BhavCopy pull at assessment time. No corporate actions in window per operator assertion (adjustment null accepted).",
+      "unitCaveat": "Line items fed in crore numbers (bundle scale) vs price x shares in INR: fcfYield prints ~-1e-6 (true -5.46% after x10^7 conversion: (OCF -414.12 - capex 328.68) cr / (511.30 x 266.2m = 13,611.2 cr mcap)); evEbitda variant prints 8.25e7 (true ~11.26x: EV ~ (13,611.2 + netDebt ~4,966.5) cr / EBITDA 1,650.12 cr). Outcomes/resolution unaffected; magnitudes need the conversion in any real build."
+    }
   }
 }
