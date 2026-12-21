@@ -17,7 +17,7 @@
  * `metrics/*Metrics.ts` interfaces and the consumption evidence comes from the frozen `scoring/`,
  * `decision/` and `calibration` files named in each profile.
  */
-import { CERTIFIED_ENGINES } from '../../integration/EngineRegistry';
+import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2 } from '../../integration/EngineRegistry';
 import type { MetricId } from '../contracts/operatingMetrics';
 import type { LineItemId } from '../contracts/lineItems';
 import type {
@@ -2172,6 +2172,67 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
   flag('marginCompression', 'Margin compression', 'Industrials decision `marginCompression` override'),
 ];
 
+/**
+ * Industrials field declarations for the `v2.0.0` qualification profile (Wave 4, order 9).
+ *
+ * Derived from the certified `v1.0.0` declarations above — never hand-copied, so a v1
+ * correction propagates — with exactly the three applicability changes the pinned
+ * `IndustrialsScoreEngineV2` + `PA-B4-NA-GUARD` impose:
+ *
+ *  - `backlog`: NOT_APPLICABLE only for `transportation` (the closed 6-segment v2 enum;
+ *    distributor/logistics/trading are not v2 selectors and fail closed), and omission
+ *    is SAFE because the v2 scorer renormalises growth instead of propagating NaN.
+ *  - `aftermarketShare`: ALWAYS required in v2.0.0 — the NA guard authorises only
+ *    `backlog` on `sector.industrials`, so the v1.0.0 NOT_APPLICABLE path is gone.
+ *  - `projectRiskExposure`: ALWAYS required in v2.0.0 — the v2 scorer reads IM-012
+ *    unconditionally; the v1.0.0 E&C/EPC-only applicability does not carry forward.
+ *
+ * Every other declaration (including the four tracker-amber fields `archetype`,
+ * `evEbitda`, `roce`, `aftermarketShare`) is carried over unchanged: same source,
+ * same derivation, same freshness. What changes is only what the v2 engine refuses.
+ */
+const INDUSTRIALS_FIELDS_V2: readonly FieldDeclaration[] = INDUSTRIALS_FIELDS.map((declaration) => {
+  switch (declaration.field) {
+    case 'backlog':
+      return {
+        ...declaration,
+        applicability: Object.freeze({
+          kind: 'SUBSECTOR' as const,
+          applicableSubsectors: Object.freeze(['capital-goods', 'aero-defense', 'eandc', 'electrical-equipment', 'diversified']),
+          notApplicableSubsectors: Object.freeze(['transportation']),
+          engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' as const,
+          rationale:
+            'PA-B4-NA-04 (v2.0.0): backlog NOT_APPLICABLE only for transportation in the closed 6-segment enum; IndustrialsScoreEngineV2 renormalises growth over IM-010/IM-002 when backlog is omitted, so omission is safe — unlike v1.0.0 NaN propagation.',
+        }),
+        calibration:
+          declaration.calibration +
+          ' In the v2.0.0 profile the NOT_APPLICABLE set is exactly {transportation}; distributor/logistics/trading subsectors are not v2.0.0 selectors and fail closed with FIELD_SELECTOR_UNRESOLVED rather than resolving NOT_APPLICABLE.',
+      };
+    case 'aftermarketShare':
+      return {
+        ...declaration,
+        applicability: undefined,
+        calibration:
+          declaration.calibration +
+          ' In v2.0.0 this field is ALWAYS required: PA-B4-NA-GUARD authorises only `backlog` NOT_APPLICABLE on sector.industrials, so no NOT_APPLICABLE path exists and an absent observation blocks qualification rather than renormalising quality.',
+        missing:
+          'An absent IN_AFTERMARKET_SHARE_PCT observation is MISSING and blocks the v2.0.0 profile — never zero and never NOT_APPLICABLE (PA-B4-NA-GUARD allows only backlog).',
+      };
+    case 'projectRiskExposure':
+      return {
+        ...declaration,
+        applicability: undefined,
+        calibration:
+          declaration.calibration +
+          ' In v2.0.0 this field is ALWAYS required on every subsegment: IndustrialsScoreEngineV2 reads IM-012 unconditionally, so the v1.0.0 E&C/EPC-only applicability does not carry forward.',
+        missing:
+          'An absent CONTRACT_ASSETS_UNBILLED observation is MISSING and blocks the v2.0.0 profile on every subsegment — never zero and never NOT_APPLICABLE.',
+      };
+    default:
+      return declaration;
+  }
+});
+
 /* ============================================================= INSURANCE ==== */
 
 const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
@@ -3301,6 +3362,54 @@ export const TRACKED_ENGINE_PROFILES: readonly EngineQualificationProfile[] = Ob
 
 export function getEngineProfile(engineId: string): EngineQualificationProfile | undefined {
   return TRACKED_ENGINE_PROFILES.find((profile) => profile.engineId === engineId);
+}
+
+/**
+ * Profile builder for the additive `v2.0.0` qualification registry (Wave 4, order 9).
+ * Mirrors `profile()` but reads the `CERTIFIED_ENGINES_V2` entry, so `engineVersion` is
+ * `2.0.0` and `calibrationVersion` carries the v2 calibration profile name — the same
+ * convention `profile()` uses for the certified generation. The v1.0.0 tracked profiles
+ * above are untouched; this is a separate, opt-in profile set (`TRACKED_ENGINE_PROFILES_V2`)
+ * that a caller passes via `QualificationRequest.profiles`.
+ */
+function profileV2(
+  engineId: string,
+  sectorFamily: EngineQualificationProfile['sectorFamily'],
+  declaredIn: string,
+  hasIndexSignature: boolean,
+  fields: readonly FieldDeclaration[],
+): EngineQualificationProfile {
+  const entry = CERTIFIED_ENGINES_V2.find((candidate) => candidate.engineId === engineId);
+  if (entry === undefined) throw new Error(`W10 mapping (v2): ${engineId} is not in the Batch 4 v2 registry`);
+  return Object.freeze({
+    engineId,
+    ies: entry.ies,
+    sectorFamily,
+    certifiedSectorFamily: entry.sectorFamily,
+    engineVersion: entry.engineVersion,
+    calibrationVersion: entry.calibrationProfile,
+    declaredIn,
+    hasIndexSignature,
+    fields: Object.freeze(fields.map((declaration) => materialize(engineId, declaration))),
+  });
+}
+
+/**
+ * The `v2.0.0` W10 qualification profiles (Wave 4, order 9: Industrials).
+ *
+ * Industrials is the first Batch-4 sector to carry a v2 profile: `IndustrialsEngineV2`
+ * already exists and scores under `apiVersion: '2.0'`, but until now every W10 profile
+ * described the certified `v1.0.0` contract only. This profile describes the contract
+ * the v2 scorer actually reads. It is a readiness statement only — passing it does not
+ * clear `PA-B4-QUAL-01` (recorded NOT PASSED) and `liveQualificationAllowed` stays
+ * `false` in the engine registry.
+ */
+export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] = Object.freeze([
+  profileV2('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V2),
+]);
+
+export function getEngineProfileV2(engineId: string): EngineQualificationProfile | undefined {
+  return TRACKED_ENGINE_PROFILES_V2.find((profile) => profile.engineId === engineId);
 }
 
 /** Every mapping record in registry order — the audited inventory behind the published matrix. */
