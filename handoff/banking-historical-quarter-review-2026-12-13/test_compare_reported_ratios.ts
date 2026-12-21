@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { compareReportedRatios } from './compare-reported-ratios';
 import { HDFC_LOCAL_PILOT, localHdfcQ2Score } from '../hdfc-bank-pilot-2026-12-13/local_hdfc_q2_score';
 import { ICICI_LOCAL_PILOT, scoreIcici } from '../icici-bank-pilot-2026-12-13/local_icici_q2_score';
@@ -28,6 +29,11 @@ test('output identifies unadmitted Q1, separate clocks and material basis caveat
   assert.match(r.banks[1].rows.find(row => row.id === 'BM-004')!.caveat, /Period-end/);
   assert.match(r.banks[1].rows.find(row => row.id === 'BM-005')!.caveat, /cross-bank basis differs/);
   assert.match(r.banks[0].rows.find(row => row.id === 'BM-015')!.caveat, /Mixed displayed precision/);
+});
+
+test('fixed browser comparison data matches the local generator exactly', () => {
+  const path = `${__dirname}/../../frontend/src/features/personal-portfolio/localBankingQuarterComparison.generated.json`;
+  assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')), compareReportedRatios());
 });
 
 test('issuer tax-refund context is separate from unchanged headline inputs', () => {
