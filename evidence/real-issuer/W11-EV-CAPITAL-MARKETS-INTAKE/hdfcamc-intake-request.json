@@ -12,7 +12,14 @@
     "missingYearTags": [
       "2023",
       "2024"
-    ]
+    ],
+    "fy25Ar": {
+      "file": "HDFCAMC_AR_2024_2025.pdf",
+      "sha256": "a2842968c9fe4f00d5e9b330ce3591581c848f089facc4e66ddd7c0338314d5f",
+      "pages": 324,
+      "transferred": true,
+      "extracts": "hdfcamc_fy25ar_extracts.txt"
+    }
   },
   "fields": {
     "AUM_CLOSING_OR_QAAUM": {
@@ -47,7 +54,7 @@
       "FY25": null,
       "FY26": null,
       "denominator": "AMFI closing industry AUM ₹73.7L cr (Mar-26, MD&A Outlook)",
-      "status": "EXTRACTED_FY26_ONLY",
+      "status": "EXTRACTED_FY25_FY26",
       "basisNote": "Denominator must be stated (AMFI industry average vs closing MF AUM; MF-only vs incl. alternatives); rank if printed."
     }
   },

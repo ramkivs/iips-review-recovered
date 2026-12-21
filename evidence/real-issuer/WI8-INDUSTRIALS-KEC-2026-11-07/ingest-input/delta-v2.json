@@ -313,7 +313,7 @@
       "exchange": "NSE",
       "isin": "INE389H01022",
       "symbol": "KEC",
-      "verificationNote": "2026-12-21: R-6 closes pulled from NSE BhavCopy daily files (last trading day of each FY: 2024-03-28 / 2025-03-28 / 2026-03-30 — each FY-end 31 Mar was a holiday/weekend), raw files asserted attached operator-side with SHA-256 prefixes recorded per locator. Raw CSVs NOT yet received into this workspace — closes recorded as asserted pending upload (upload + re-grep closes provenance, cf. SS16.548 pattern). No split/bonus/rights in window per operator assertion; share-count step FY24->FY25 (+3.5%) is issuance, corroborated by EPS x shares audit. R-6 contract fit: each close is within 7 days before its period end; adjustment window [periodEnd, priceAsOf] empty of corporate actions."
+      "verificationNote": "2026-12-21: R-6 closes from NSE UDiFF BhavCopy daily files now RECEIVED into ingest-input/ (BhavCopy_NSE_CM_0_0_0_{20240328,20250328,20260330}_F_0000.csv.zip). SHA-256 prefixes d4c35cb71965 / 410d265f4a8d / 8dc55f1ff968 MATCH file hashes. KEC rows re-derived in-repo: ISIN INE389H01022, SYMBOL KEC, SERIES EQ — ClsPric 694.25 (2024-03-28), 782.75 (2025-03-28), 511.30 (2026-03-30), each the last trading day of its FY. No split/bonus/rights in window (operator assertion; share-count step FY24->FY25 is issuance, EPS-audit corroborated). R-6 fit: closes within 7 days before period ends; implemented contract wants price >= filedAt within 7d of asOf for post-filing assessments (see fixtureProbe.rerun r6Anchoring)."
     },
     {
       "inputId": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES",
@@ -448,7 +448,7 @@
       "blocks": [
         "evEbitda / fcfYield — unblocked on price; probe re-run 2026-12-21 resolves both (see fixtureProbe.rerun)"
       ],
-      "note": "Closes: FY24 694.25 (2024-03-28), FY25 782.75 (2025-03-28), FY26 511.30 (2026-03-30), each the last trading day of its FY. Probe re-run resolves fcfYield; evEbitda arithmetic demonstrated under variant (see fixtureProbe.rerun). Two residues: (1) raw BhavCopy files to be transferred into ingest-input/ to complete provenance; (2) R-6 anchoring — implemented contract wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
+      "note": "Closes verified in-repo from raw BhavCopy files (hashes + KEC rows match; see item verificationNote). Residue is anchoring only: implemented R-6 wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
     },
     {
       "item": "Order-intake basis proof (net of cancellations, PA-PH-A-11)",
