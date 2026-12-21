@@ -81,52 +81,52 @@
       "locators": [
         {
           "period": "FY25",
-          "pdfPage": 76,
-          "printedPage": 74,
-          "source": "Directors' Report Review of Operations; also p.59 MD&A"
+          "pdfPage": 63,
+          "printedPage": 61,
+          "source": "MD&A Key Financial Ratios table: Annual Average AUM (₹ Crore) 7,48,070.62 (+19.05% FY26)"
         },
         {
           "period": "FY26",
-          "pdfPage": 76,
-          "printedPage": 74,
-          "source": "same"
+          "pdfPage": 63,
+          "printedPage": 61,
+          "source": "same: 8,90,551.35"
         }
       ],
       "printedAs": {
-        "FY25": "7.48 Lakh Crore",
-        "FY26": "8.91 Lakh Crore"
+        "FY25": "7,48,070.62",
+        "FY26": "8,90,551.35"
       },
       "values": {
-        "FY25": 748000,
-        "FY26": 891000
+        "FY25": 748070.62,
+        "FY26": 890551.35
       },
       "verificationNote": "Recorded for context only. CM_AUM contract is closing; QAAUM/annual-average must never substitute. Labelled NONCONTRACT to prevent silent misuse."
     },
     {
       "inputId": "CM_NET_FLOWS",
       "printedLabel": "Net inflows (company)",
-      "basis": "NOT_DISCLOSED_IN_EXTRACTED_PAGES",
+      "basis": "NOT_DISCLOSED_FULL_CORPUS_SWEEP",
       "locators": [
         {
-          "note": "Dumped pages carry industry net inflows only (FY26 ₹7.4 Lakh Crore, p.58). Company net inflows / AUM bridge components not in artifacts; MD&A business-review pages (~pp.62-75) not dumped. SIP+STP processed ₹52,609 cr FY26 (p.76) is gross systematic transactions, NOT net flows."
+          "note": "Full-PDF operator sweep (hdfcamc_fy26_remaining_sweep.json): 'net inflow/flow' hits only p.58-59 industry figures (FY26 industry net inflows ₹7.4L cr; monthly SIP series). MD&A pp.62-75 dump independently grepped: zero company net-flow hits. HDFC AMC does not disclose issuer-level net inflows in the FY26 AR."
         }
       ],
       "printedAs": {
-        "FY24": "NOT_DISCLOSED_IN_ARTIFACTS",
-        "FY25": "NOT_DISCLOSED_IN_ARTIFACTS",
-        "FY26": "NOT_DISCLOSED_IN_ARTIFACTS"
+        "FY24": "NOT_DISCLOSED",
+        "FY25": "NOT_DISCLOSED",
+        "FY26": "NOT_DISCLOSED"
       },
       "values": {
         "FY24": null,
         "FY25": null,
         "FY26": null
       },
-      "verificationNote": "Cannot be bridge-derived from artifacts (market-movement component absent). Owed: MD&A business-review page dumps."
+      "verificationNote": "Upgraded 2026-12-21 from NOT_DISCLOSED_IN_EXTRACTED_PAGES to full-corpus negative on sweep + MD&A dump evidence. AMFI-published sales/redemption data could in principle derive net flows externally, but that is a different evidence class than filing disclosure — recorded as a PA/calibration decision, NOT taken at intake. CM-008 remains unresolved; corpus cannot exercise it from this issuer's filings."
     },
     {
       "inputId": "CM_COST_TO_INCOME_PCT",
       "printedLabel": "Cost-to-income ratio (computed; issuer definition not in extracted pages)",
-      "basis": "COMPUTED_COMPONENTS_RETAINED_DEFINITION_PENDING",
+      "basis": "COMPUTED_COMPONENTS_RETAINED_DEFINITION_NOT_DISCLOSED_FULL_PDF",
       "locators": [
         {
           "period": "FY25",
@@ -164,7 +164,8 @@
           "revenue": 4118.53
         },
         "sensitivity": "Including D&A in numerator: FY25 21.8%, FY26 21.7%. Excl finance costs throughout (13.27/9.41). Issuer-stated definition (MD&A ratios discussion, pages not dumped) governs when produced — owed with business-review pages."
-      }
+      },
+      "verificationNote": "Full-PDF sweep: 0 verbatim 'cost-to-income/cost to income' hits (hdfcamc_fy26_remaining_sweep.json cost_to_income=[]); MD&A Key Financial Ratios table (p.63) carries no C/I ratio (AAUM, PAT%, turnover, current ratio, operating margin 77.98%/77.94%, net margin). Issuer definition genuinely absent — computed values stand on stated formula. Cross-check: operating profit margin 77.98% implies ~22% cost load on operating-income definitions, consistent with the incl-D&A variant (21.70%) rather than excl-D&A (19.94%) — definition-sensitive, flagged. ESOP/PSU non-cash charge ₹69.22 cr FY26 sits inside employee costs (MD&A p.62 dump, verified); ex-ESOP FY26 variant = 18.26%. CSR ₹34.59->42.51 cr likewise inside other expenses."
     },
     {
       "inputId": "CM_RECURRING_REVENUE_PCT",
@@ -206,7 +207,7 @@
           "period": "FY26",
           "pdfPage": 76,
           "printedPage": 74,
-          "source": "Directors' Report: 'market share of 11.4%, based on closing AUM as on March 31, 2026' (implied industry closing AUM ~₹74.0 Lakh Crore; denominator basis AMFI closing, as printed)"
+          "source": "Directors' Report (p.76): 'market share of 11.4%, based on closing AUM as on March 31, 2026'; denominator sourced MD&A Outlook (PDF p.64): industry AUM 'reaching ₹73.7 Lakh Crore as of March' [2026] — 8,43,994/73,70,000 = 11.45% ties to stated 11.4% (rounding). Basis: AMFI closing AUM."
         },
         {
           "period": "FY25",
@@ -225,7 +226,8 @@
         "label": "Actively managed equity-oriented market share (segment denominator)",
         "FY26": 13.0,
         "locator": "p.20 MD_AND_CEO message ('market share of 13% as on March 31, 2026' in actively-managed-equity context); p.76 gives active equity closing AUM 5.21L cr FY26 / 4.70L cr FY25 (₹5,21,243 cr Mar-26 per p.17 trend). Segment-basis share — NOT a substitute for CM_MARKET_SHARE total read."
-      }
+      },
+      "verificationNote": "Denominator now sourced in-artifact (was implied-only). FY25 share still not stated in FY26 AR extracted pages."
     },
     {
       "inputId": "FINANCIAL_BASE",
@@ -241,25 +243,55 @@
           "period": "FY26",
           "pdfPage": 61,
           "printedPage": 59
+        },
+        {
+          "period": "FY24-FY26",
+          "pdfPage": 63,
+          "printedPage": 61,
+          "source": "MD&A Statement of Assets and Liabilities table + Return on Networth walk (p.64)"
         }
       ],
       "printedAs": {
         "FY25": "Revenue 3,498.03; PAT 2,461.05",
-        "FY26": "Revenue 4,118.53; PAT 2,859.36"
+        "FY26": "Revenue 4,118.53; PAT 2,859.36",
+        "FY24": "Total Equity (networth, BOP FY25) 7,079.07"
       },
       "values": {
         "FY25": {
           "revenueFromOperations": 3498.03,
           "profitAfterTax": 2461.05,
-          "totalIncome": 4058.26
+          "totalIncome": 4058.26,
+          "profitBeforeTax": 3286.44,
+          "totalEquity": 8134.14,
+          "totalAssets": 8753.63
         },
         "FY26": {
           "revenueFromOperations": 4118.53,
           "profitAfterTax": 2859.36,
-          "totalIncome": 4617.26
+          "totalIncome": 4617.26,
+          "profitBeforeTax": 3710.18,
+          "totalEquity": 9231.09,
+          "totalAssets": 9988.39
         },
-        "FY24": "NOT_DISCLOSED_IN_ARTIFACTS (FY25-26 AR carries FY25 comparatives only; FY24 needs FY24-25/FY23-24 AR)"
-      }
+        "FY24": {
+          "totalEquity": 7079.07,
+          "note": "From Return on Networth walk (MD&A p.64 dump): networth at beginning of FY25 = 7,079.07. FY24 revenue/PAT not in artifacts."
+        }
+      },
+      "relatedObservations": [
+        {
+          "label": "1:1 bonus issue Nov-2025",
+          "detail": "21,41,54,246 fully paid-up bonus shares allotted 1:1 (total shares ~42.84 cr post-issue; MD&A dump ll.1237-1241). Dividend ₹54/sh FY26 vs ₹45/sh FY25 (bonus-adjusted). Context for any per-share reads; CM v3.0.0 contract carries no per-share field."
+        },
+        {
+          "label": "Issuer debt-free",
+          "detail": "Key Ratios note (p.63): Interest Coverage / Debt-Equity not presented as company is debt free at Mar-26 and Mar-25; finance costs are Ind AS 116 lease accounting only."
+        },
+        {
+          "label": "Key ratios (MD&A p.63)",
+          "detail": "Operating profit margin FY26 77.98% / FY25 77.94%; net profit margin 61.93%/60.64%; current ratio 8.68/8.03; PAT % of AAUM 0.32/0.33. No cost-to-income line exists."
+        }
+      ]
     }
   ],
   "audit": {
@@ -280,25 +312,33 @@
       {
         "check": "Floor coverage outlook (Gate Rev 7 CM floor 8 obs / 5 families / 2 yrs)",
         "result": "PARTIAL: AUM levels FY23-26 + growth FY24-26 (closing, clean), recurring FY25-26, cost-to-income computed FY25-26, share FY26 only, net flows absent. Freeze NOT recommended on current artifacts (also a PA act)."
+      },
+      {
+        "check": "Full-corpus negatives (operator sweep JSON + MD&A 62-75 dump independently grepped)",
+        "result": "CONFIRMED: cost_to_income 0 hits full PDF; company net flows 0 hits (industry-only, pp.58-59)"
+      },
+      {
+        "check": "Market-share denominator tie: 8,43,994 / 73,70,000 (₹73.7L cr industry closing, MD&A Outlook)",
+        "result": "PASS: 11.45% vs stated 11.4% (rounding)"
       }
     ]
   },
   "openItems": [
     {
-      "item": "Company net inflows FY24-FY26 (CM-008)",
-      "note": "Owed: MD&A business-review pages (~pp.62-75 of PDF) dumps — not in current artifacts."
+      "item": "Company net inflows (CM-008) — NOT DISCLOSED in full FY26 AR (sweep-proven)",
+      "note": "Closed as intake-negative 2026-12-21. PA decision: accept AMFI-derived net flows as an evidence class, accept corpus without CM-008 coverage, or select supplemental issuer(s) for flow coverage."
     },
     {
-      "item": "Issuer-stated cost-to-income definition",
-      "note": "MD&A ratios discussion presumed in undumped pages; computed values retained with formula + sensitivity until produced."
+      "item": "Cost-to-income issuer definition — NOT STATED anywhere in FY26 AR (full-PDF sweep)",
+      "note": "Computed values retained with formula + sensitivities (incl/excl D&A, ex-ESOP). PA/calibration owner to confirm intended CM-004 definition; no further pages can cure — issuer simply does not publish this ratio."
     },
     {
       "item": "Market share FY25 (total, closing)",
       "note": "Not stated in extracted pages; FY24-25 AR or MD&A business review may carry comparative."
     },
     {
-      "item": "FY24 financial base (revenue/PAT)",
-      "note": "Needs FY24-25 or FY23-24 AR vintage (manifest missingYearTags 2023/2024)."
+      "item": "FY24 revenue/PAT — still owed (equity recovered)",
+      "note": "FY24 total equity ₹7,079.07 cr recovered via networth walk. FY24 revenue/PAT need FY24-25 or FY23-24 AR (28 FY24-reference pages exist in FY26 AR per sweep, densest pp.16-17/60-61 — spot-check optional, financials comparatives carry only FY25)."
     },
     {
       "item": "CM-005 numerator definition confirmation",

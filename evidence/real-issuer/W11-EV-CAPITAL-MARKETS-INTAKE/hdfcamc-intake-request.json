@@ -27,14 +27,14 @@
       "FY24": null,
       "FY25": null,
       "FY26": null,
-      "status": "NOT_DISCLOSED_IN_ARTIFACTS",
+      "status": "NOT_DISCLOSED_FULL_CORPUS",
       "basisNote": "State disclosed vs bridge-derived (opening + net flows + market movement = closing); retain bridge components if derived."
     },
     "COST_TO_INCOME_PCT": {
       "FY25": null,
       "FY26": null,
-      "basis": "ISSUER_DEFINED_UNVERIFIED",
-      "status": "EXTRACTED_COMPUTED",
+      "basis": "NOT_STATED_IN_AR",
+      "status": "COMPUTED_DEFINITION_NOT_DISCLOSED_FULL_PDF",
       "basisNote": "Record the company's own ratio definition verbatim from the scan (numerator/denominator); if only components disclosed, compute and retain both."
     },
     "RECURRING_FEE_SHARE_PCT": {
@@ -46,7 +46,7 @@
     "MARKET_SHARE_PCT": {
       "FY25": null,
       "FY26": null,
-      "denominator": "UNVERIFIED",
+      "denominator": "AMFI closing industry AUM ₹73.7L cr (Mar-26, MD&A Outlook)",
       "status": "EXTRACTED_FY26_ONLY",
       "basisNote": "Denominator must be stated (AMFI industry average vs closing MF AUM; MF-only vs incl. alternatives); rank if printed."
     }
