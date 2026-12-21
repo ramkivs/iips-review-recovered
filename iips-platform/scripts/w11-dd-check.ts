@@ -270,15 +270,15 @@ for (const path of CALIBRATIONS) {
  */
 const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
-check('the registry holds exactly three v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 3,
+check('the registry holds exactly seven v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 7,
   String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('ten registry entries are PENDING_VERIFICATION (8 v2 + 2 v3; hospitality VERIFIED via VR v4)', pendingFieldCount === 10, `${pendingFieldCount}`);
-check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 3);
-check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
+check('thirteen registry entries are PENDING_VERIFICATION (8 v2 + 5 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2)', pendingFieldCount === 13, `${pendingFieldCount}`);
+check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 7);
+check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
 check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));
-check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 3);
+check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 7);
 check('D-1 is applied: an unrecognised version throws rather than falling through',
   /unrecognised engine version/.test(registry));
 check('no certification constant was added', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

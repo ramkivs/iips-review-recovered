@@ -50,8 +50,8 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **67** | 58% |
-| 🟡 AMBER | **37** | 32% |
+| 🟢 GREEN | **68** | 59% |
+| 🟡 AMBER | **36** | 31% |
 | 🔴 RED | **12** | 10% |
 | **Total** | **116** | 100% |
 
@@ -75,7 +75,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Capital Markets (`IES-008`) | `CM-005` |
 | Healthcare (`IES-009`) | `HC-007`, `HC-012`, `qualityFlag` |
 | Hospitality (`IES-010`) | `businessModel`, `ebitdaMargin`, `roic` |
-| Consumer (`IES-013`) | `priceContribution`, `marginResilience`, `roic` |
+| Consumer (`IES-013`) | `priceContribution`, `marginResilience` |
 | Energy (`IES-011`) | `productionGrowth`, `transitionMix` |
 | Utilities (`IES-012`) | `saidi` |
 | Industrials (`IES-014`) | `archetype`, `evEbitda`, `roce`, `aftermarketShare` |
@@ -95,7 +95,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Hospitality (`IES-010`) | `occupancy`, `revpar`, `revparGrowth`, `gopMargin`, `feeMix`, `debtEbitda` |
 | Energy (`IES-011`) | `segment`, `liftingCost`, `reserveReplacement`, `ebitdaMargin`, `debtEbitda`, `roce`, `evEbitda`, `fcfYield` |
 | Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
-| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
+| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
 | Technology (`IES-015`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `customerConcentration`, `capexIntensity` |
 | Materials (`IES-020`) | `MM-004`, `MM-008` |
@@ -113,13 +113,13 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
 | `sector.energy` | `IES-011` | 10 | 8 | 2 | 0 | 0 |
 | `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 0 |
-| `sector.consumer` | `IES-013` | 10 | 5 | 3 | 2 | 2 |
+| `sector.consumer` | `IES-013` | 10 | 6 | 2 | 2 | 2 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 14 | 9 | 4 | 1 | 1 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 2 | 6 | 2 | 2 |
-| **Total** | | **116** | **67** | **37** | **12** | **12** |
+| **Total** | | **116** | **68** | **36** | **12** | **12** |
 
 Seven engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking and insurance are all GREEN; the other five are GREEN or AMBER.
 
@@ -274,7 +274,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 51 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3093` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 52 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Utilities `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-SCORE-04` | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `UtilitiesScoreEngineV3` · `utilities-calibration-3.0.0.json` | w10map · w10qual · w11exec · utilities-acceptance · g3-utilities-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
 
-### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 5 · 🟡 3 · 🔴 2
+### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 6 · 🟡 2 · 🔴 2
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -286,8 +286,8 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 58 | `fcfYield` | Free-cash-flow yield | CONFLICT → CONFLICT | PA 032 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1069` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 032 HOLD; `PA-PH-A-03` derivation approved, consumer contract/bands unimplemented. |
 | 59 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1113` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 60 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1128` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 61 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Consumer `PHASEA-IMPL-G3-CONSUMER-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-DK-01` D-4 | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
-| 62 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 034; owner approval 2026-12-04) | `mapping.ts:1199` · `DERIVATIONS:ROIC_PCT` (L298) · `ConsumerScoreEngineV3.ts` (`CM-005-roic`) | w10map · w11db · consumer-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shares one `ROIC_PCT` definition with hospitality; the band family is v3.0.0 and uncertified. | Certify `v3.0.0`; no admitted issuer dataset yet. |
+| 61 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Consumer `PHASEA-IMPL-G3-CONSUMER-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-DK-01` D-4 | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `VERIFIED` under PA-W11-VER-01 VR v2 (still uncertified and not routable), and awaits an admitted issuer dataset. |
+| 62 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 034; owner approval 2026-12-04) | `mapping.ts:1199` · `DERIVATIONS:ROIC_PCT` (L298) · `ConsumerScoreEngineV3.ts` (`CM-005-roic`) | w10map · w11db · consumer-acceptance | decided · implemented · tested (v3.0.0) | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker (band family `CM-005-roic` verified under PA-W11-VER-01 VR v2). | None at the contract layer; the v3 engine is `VERIFIED` under PA-W11-VER-01 VR v2 (still uncertified and not routable), and awaits an admitted issuer dataset. |
 
 ### 4.9 `sector.industrials` — Industrials (`IES-014`): 14 required · 🟢 10 · 🟡 4 · 🔴 0
 
