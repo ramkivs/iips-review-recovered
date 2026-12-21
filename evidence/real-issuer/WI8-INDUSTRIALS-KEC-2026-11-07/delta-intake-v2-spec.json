@@ -133,5 +133,5 @@
     "Run the v2.0.0 profile resolution (V5||V6 gates) against the extended dataset as a governed fixture — expect all four amber fields to resolve or refuse with named gaps.",
     "Exercise the adapter path (apiVersion '2.0', honest NA guard) and record the determination; registry posture does not move without a PA act (liveQualificationAllowed stays false under PA-B4-QUAL-01)."
   ],
-  "deltaFile": "ingest-input/delta-v2.json (2026-12-21): order book, order intake, contract assets and closing shares EXTRACTED with locators; R-6 prices, intake-basis wording and aftermarket proof remain open fail-closed items. Governed-fixture probe: NOT_QUALIFIED 11/14, refusing exactly on price (evEbitda, fcfYield) and aftermarketShare."
+  "deltaFile": "ingest-input/delta-v2.json (2026-12-21): order book, order intake, contract assets and closing shares EXTRACTED with locators; aftermarketShare proven NOT_DISCLOSED (snippet-verified) — intake closed, PA ruling required since v2.0.0 has no NA path for that field; R-6 prices and intake-basis wording remain open. Governed-fixture probe: NOT_QUALIFIED 11/14."
 }

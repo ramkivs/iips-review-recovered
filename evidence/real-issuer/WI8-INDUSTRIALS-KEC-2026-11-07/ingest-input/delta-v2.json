@@ -173,13 +173,15 @@
     {
       "inputId": "IN_AFTERMARKET_SHARE_PCT",
       "printedLabel": "Aftermarket / spares / service revenue share",
-      "basis": "DISCLOSED_PCT_OR_NOT_DISCLOSED",
+      "basis": "NOT_DISCLOSED_SNIPPET_VERIFIED",
       "locators": [
         {
           "period": "FY24",
           "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
           "sha256Prefix": "E31DF7201C73",
-          "indexedHitPages": [
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
             22,
             24,
             107,
@@ -189,44 +191,15 @@
             165,
             174
           ],
-          "snippetVerified": false,
-          "status": "UNVERIFIED_SEARCH_LOG",
-          "coverageAudit": {
-            "hitPages": [
-              22,
-              24,
-              107,
-              113,
-              123,
-              158,
-              165,
-              174
-            ],
-            "coveredInSlices": [],
-            "slicesPagesPresent": [
-              5,
-              6,
-              7,
-              11,
-              16,
-              53,
-              54,
-              55,
-              95,
-              96,
-              100,
-              101,
-              152,
-              153,
-              167
-            ]
-          }
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
         },
         {
           "period": "FY25",
           "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
           "sha256Prefix": "64CBE63313AD",
-          "indexedHitPages": [
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
             16,
             57,
             124,
@@ -234,47 +207,15 @@
             177,
             186
           ],
-          "snippetVerified": true,
-          "status": "UNVERIFIED_SEARCH_LOG",
-          "coverageAudit": {
-            "hitPages": [
-              16,
-              57,
-              124,
-              134,
-              177,
-              186
-            ],
-            "coveredInSlices": [
-              57
-            ],
-            "slicesPagesPresent": [
-              5,
-              10,
-              14,
-              15,
-              17,
-              18,
-              57,
-              58,
-              106,
-              111,
-              112,
-              126,
-              164,
-              165,
-              179,
-              180
-            ],
-            "p57Finding": "Printed p.108 MD&A industry-outlook prose (BIM/AI, Asia-Pacific and India construction outlook). Sole service-adjacent sentence: clients expect partners to offer \"Operations & Maintenance (O&M) under one roof\" — capability/trend prose, no revenue-share figure. No aftermarket disclosure on the page."
-          }
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
         },
         {
           "period": "FY26",
           "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
           "sha256Prefix": "0D47EC97E52B",
-          "pdfPageHit": 97,
-          "indexedHitPages": [
+          "snippetVerified": true,
+          "status": "NOT_DISCLOSED",
+          "searchedHitPages": [
             97,
             126,
             132,
@@ -283,50 +224,20 @@
             186,
             195
           ],
-          "snippetVerified": false,
-          "status": "UNVERIFIED_SEARCH_LOG",
-          "coverageAudit": {
-            "hitPages": [
-              97,
-              126,
-              132,
-              142,
-              179,
-              186,
-              195
-            ],
-            "coveredInSlices": [],
-            "slicesPagesPresent": [
-              7,
-              11,
-              15,
-              16,
-              19,
-              61,
-              62,
-              112,
-              113,
-              118,
-              119,
-              133,
-              172,
-              173,
-              188,
-              189
-            ]
-          }
+          "finding": "Stores/spares inventory and consumption lines only; no aftermarket revenue % split"
         }
       ],
       "printedAs": {
-        "FY24": "UNVERIFIED_SEARCH_LOG",
-        "FY25": "UNVERIFIED_SEARCH_LOG",
-        "FY26": "UNVERIFIED_SEARCH_LOG"
+        "FY24": "NOT_DISCLOSED",
+        "FY25": "NOT_DISCLOSED",
+        "FY26": "NOT_DISCLOSED"
       },
       "values": {
         "FY24": null,
         "FY25": null,
         "FY26": null
-      }
+      },
+      "verificationNote": "2026-12-21 operator snippet verification over all 21 indexed hit pages: every hit is a stores/spares inventory-or-consumption line; no aftermarket/spares/service revenue-share percentage is disclosed in FY24-FY26 ARs. Snippet text asserted, not transferred into repo (same provenance class as the other extracted values). Prior coverage audit (audit.aftermarketCoverage) stands as the record of what the transferred slices did/did not cover."
     },
     {
       "inputId": "SHARES_OUTSTANDING_AND_PRICE",
@@ -407,6 +318,11 @@
         "check": "FY23 contract-assets comparative restatement",
         "result": "NOTED",
         "detail": "FY23 comparative on FY2023-24 AR p.100 is 7,465.61 cr vs the unadjusted 6,241.18 cr printed in FY2022-23 AR p.96. FY23 unbilled is not required by the v2 profile (FY24-FY26 needed); recorded so no future consumer silently mixes vintages."
+      },
+      {
+        "check": "Aftermarket revenue-share disposition (all indexed hit pages snippet-verified)",
+        "result": "NOT_DISCLOSED FY24-FY26",
+        "detail": "21/21 hit pages searched operator-side; hits are stores/spares inventory and consumption lines only. Consequence: aftermarketShare remains unresolvable under v2.0.0 (field is ALWAYS required, no NOT_APPLICABLE path per PA-B4-NA-GUARD) — a PA ruling input, not an intake-resolvable gap. KEC cannot qualify under the v2.0.0 profile unless the PA grants a bounded treatment."
       }
     ],
     "aftermarketCoverage": {
@@ -434,11 +350,11 @@
       "note": "Produce the intake-definition wording from the MD&A/results presentation slice. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
     },
     {
-      "item": "Aftermarket share snippet/grep proof",
+      "item": "Aftermarket share — NOT_DISCLOSED (proven); PA ruling input",
       "blocks": [
-        "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path"
+        "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
-      "note": "Slices received 2026-12-21 and grepped: zero 'aftermarket'/'spares' hits in the produced text and no service-revenue-share percentage; the sole covered hit page (FY25 p.57) carries no disclosure. BUT 20 of 21 indexed hit pages are not in the slices, so NOT_DISCLOSED cannot yet be asserted. Owed: slice text (or grep context lines) for FY24 pp.22,24,107,113,123,158,165,174; FY25 pp.16,124,134,177,186; FY26 pp.97,126,132,142,179,186,195."
+      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
     },
     {
       "item": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES extraction",
@@ -467,7 +383,7 @@
     "refused": {
       "evEbitda": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent",
       "fcfYield": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent",
-      "aftermarketShare": "MISSING / FIELD_METRIC_ABSENT — IN_AFTERMARKET_SHARE_PCT not yet evidenced (UNVERIFIED_SEARCH_LOG)"
+      "aftermarketShare": "MISSING / FIELD_METRIC_ABSENT — now proven NOT_DISCLOSED (snippet-verified 2026-12-21); remains blocking under v2.0.0 absent a PA ruling (no NA path exists for this field)"
     },
     "caveats": [
       "Unit basis: bundle/delta line items are INR crore as printed; governed V6 datasets carry line items in INR and the IN_ORDER_BOOK metric normalises from INR_CRORE, so the probe's backlog field value is inflated x10^7. Ratios formed wholly within one side (margins, debt/EBITDA, growth, exposures) are unaffected. A real governed build must convert line items crore -> INR.",
