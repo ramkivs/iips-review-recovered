@@ -240,7 +240,7 @@
         "FY25": null,
         "FY26": null
       },
-      "verificationNote": "2026-12-21 operator full-locator-set verification: all 21 indexed hit pages in evidence operator-side (FY24 8/8, FY25 6/6, FY26 7/7); grep: aftermarket %-split 0 hits, spares-revenue-share 0 hits; every hit is a stores/spares inventory-or-consumption line. Named artifacts kec_aftermarket_20pages.txt + kec_aftermarket_grep.txt asserted but NOT yet transferred into this repo (upload pending — grep counts not independently re-verifiable in-repo until they land). Supersedes the snippet-verified basis of §16.547; the repo-held partial-coverage audit (§16.546) is preserved in audit.aftermarketCoverageHistory for provenance."
+      "verificationNote": "2026-12-21 FULL-LOCATOR-SET verification, artifacts transferred and independently re-grepped in-repo: 21/21 indexed hit pages in evidence (FY24 8/8, FY25 6/6 incl. p.57 in kec_arena_slices.txt, FY26 7/7 in kec_aftermarket_20pages.txt); aftermarket 0 hits corpus-wide; spares hits are inventory/consumption lines only; no aftermarket/spares/service revenue-share percentage disclosed FY24-FY26. Supersedes §16.547 snippet basis; §16.546 partial-coverage audit preserved as audit.aftermarketCoverageHistory."
     },
     {
       "inputId": "SHARES_OUTSTANDING_AND_PRICE",
@@ -350,8 +350,9 @@
         "kec_aftermarket_20pages.txt",
         "kec_aftermarket_grep.txt"
       ],
-      "artifactsInRepo": "kec_arena_slices.txt only; kec_aftermarket_20pages.txt and kec_aftermarket_grep.txt asserted operator-side, upload pending (workspace check 2026-12-21: not received)",
-      "conclusion": "NOT_DISCLOSED across FY24-FY26 on a full locator set (asserted; in-repo re-verification pending artifact upload). Qualification consequence unchanged: aftermarketShare blocks v2.0.0 absent a PA ruling."
+      "artifactsInRepo": "All three artifacts in ingest-input/ (kec_arena_slices.txt, kec_aftermarket_20pages.txt, kec_aftermarket_grep.txt)",
+      "conclusion": "NOT_DISCLOSED across FY24-FY26 on a full locator set — now verified in-repo against transferred artifacts. Qualification consequence unchanged: aftermarketShare blocks v2.0.0 absent a PA ruling.",
+      "inRepoVerification": "2026-12-21 independent check: 20pages structure = exactly the 20 missing hit pages (FY24 8, FY25 5, FY26 7; + FY25 p.57 in slices = 21/21); grep: aftermarket 0 hits across all three artifacts, spares 21 hits all inventory/consumption lines, 0 lines combining % with spares/aftermarket/service, 0 service-revenue lines. Operator counts confirmed."
     }
   },
   "openItems": [
