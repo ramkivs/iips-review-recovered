@@ -54,6 +54,14 @@ export function compareReportedRatios() {
     q1: { periodEnd: '2026-06-30', workingHistoricalEodIst: '2026-09-12', inputStatus: 'REVIEW_LEADS_NOT_ADMITTED' },
     q2: { periodEnd: '2026-09-30', asOfEodIst: '2026-12-13', inputStatus: 'EXISTING_LOCAL_SNAPSHOT' },
     notice: 'Single-user local offline review. Differences are Q2 minus Q1 in percentage points; no new score, annualisation, holdings inference or W10/W11. Quarterly thresholds are unvalidated; growth, operating efficiency and valuation are neutral 50 in existing scores, not measured. Historical availability and basis caveats remain; see Q1-EVIDENCE-REVIEW.md.',
+    iciciNimContext: {
+      status: 'LATER_Q2_DISCLOSURE_CONTEXT_ONLY_NOT_SCORING_INPUT',
+      q1ExTaxRefundPercent: 4.28,
+      q2HeadlinePercent: 4.18,
+      differencePercentagePoints: (hundredths(4.18) - hundredths(4.28)) / 100,
+      note: 'The issuer calls the Q2 tax-refund impact negligible, not zero. This is a displayed-figure comparison, not an exact adjusted change or confirmed like-for-like denominator. The October Q2 disclosure is not evidence of Q1 cutoff availability.',
+      source: 'https://www.icici.bank.in/about-us/news-room/2026/performance-review-quarter-ended-september-30-2026',
+    },
     banks,
   };
 }

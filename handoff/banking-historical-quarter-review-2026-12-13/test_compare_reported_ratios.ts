@@ -29,3 +29,18 @@ test('output identifies unadmitted Q1, separate clocks and material basis caveat
   assert.match(r.banks[1].rows.find(row => row.id === 'BM-005')!.caveat, /cross-bank basis differs/);
   assert.match(r.banks[0].rows.find(row => row.id === 'BM-015')!.caveat, /Mixed displayed precision/);
 });
+
+test('issuer tax-refund context is separate from unchanged headline inputs', () => {
+  const report = compareReportedRatios();
+  const context = report.iciciNimContext;
+  assert.equal(context.status, 'LATER_Q2_DISCLOSURE_CONTEXT_ONLY_NOT_SCORING_INPUT');
+  assert.equal(context.q1ExTaxRefundPercent, 4.28);
+  assert.equal(context.q2HeadlinePercent, 4.18);
+  assert.equal(context.differencePercentagePoints, -0.10);
+  assert.match(context.note, /negligible, not zero/);
+  assert.match(context.note, /not evidence of Q1 cutoff availability/);
+  const headline = report.banks[1].rows.find(row => row.id === 'BM-003')!;
+  assert.equal(headline.q1Percent, 4.36);
+  assert.equal(headline.q2Percent, 4.18);
+  assert.equal(headline.changePercentagePoints, -0.18);
+});

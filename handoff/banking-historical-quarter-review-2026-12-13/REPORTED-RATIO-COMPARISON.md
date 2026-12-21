@@ -36,6 +36,10 @@ The capital comparison mixes the Q1 release's one-decimal **19.6%** and Q2 snaps
 
 The Q1 NIM includes an issuer-reported 8 bp tax-refund benefit; the table uses the headline value, without adjustment. The Q1 presentation does not explicitly identify its NIM denominator; Q2's IEA basis is **user-attested for Q2**, not verified or automatically extended to Q1. Accordingly the NIM row is a descriptive difference between reported headlines, not a confirmed like-for-like basis comparison. ICICI reports NPA against customer assets including credit substitutes, unlike HDFC's advances basis. ROE annualisation remains unconfirmed. CASA uses period-end values, not the 38.1% / 35.8% average ratios.
 
+### ICICI NIM: later issuer context, not a scoring input
+
+The [October Q2 issuer release](https://www.icici.bank.in/about-us/news-room/2026/performance-review-quarter-ended-september-30-2026) also reports **4.28% for Q1 excluding tax-refund interest**, and describes the Q2 impact as **negligible**, not zero. The difference between displayed Q2 headline 4.18% and that Q1 ex-refund value is **−0.10 percentage points**, versus −0.18 points between headlines. This is contextual arithmetic, not an exact adjusted change, proof of consistent denominators, or a replacement input for either snapshot. The October disclosure postdates the Q1 cutoff and cannot establish availability at that earlier date.
+
 ## Additional bounded source observations
 
 - A third-party [HDFC slide review](https://ca.investing.com/news/company-news/hdfc-bank-q1-fy27-slides-deposit-growth-strong-margins-under-pressure-93CH-4740670) displays a July 18 publication date and reports the Q1 presentation's 1.85% ROA and 13.8% ROE. A third-party [ICICI Q1 review](https://recursivegains.com/analysis/icicibank/2026-06/) displays an August 15 date and describes the 39.5% period-end CASA, 16.19% CET1 and 16.84% CAR. These corroborate selected figures and chronology, but are not proof of original exchange dissemination, archival immutability or no later revisions. Web pages can be edited; displayed dates and available current contents alone do not prove what each page contained on that date.
