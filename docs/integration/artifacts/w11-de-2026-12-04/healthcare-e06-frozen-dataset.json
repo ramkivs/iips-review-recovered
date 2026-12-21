@@ -1,0 +1,713 @@
+{
+  "schema": "HC-E06-FROZEN-DATASET-V1",
+  "status": "FROZEN_WITH_QUALIFICATIONS",
+  "engineId": "sector.healthcare",
+  "engineVersion": "3.0.0",
+  "calibrationProfile": "healthcare-calibration-3.0.0",
+  "frozenAt": "2026-12-15",
+  "frozenBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+  "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+  "digestBasis": "sha256 over the canonical (key-sorted) projection of the eight sealed records: recordId, workItem, source document SHA-256s, recordDigest, composite, coverage, extraction count, genuine NOT_APPLICABLE and MISSING dispositions, clinical standing",
+  "observationsArchive": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15",
+  "audit": {
+    "samplePercent": 100,
+    "agreementPercent": 100,
+    "method": "every DERIVED value recomputed from audited inputs at build; every DIRECT value and quote re-verified against the cited PDF page by the audit transcript",
+    "transcript": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt"
+  },
+  "floors": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 2,
+    "bandFamiliesExercised": 4,
+    "distinctClinicalStandings": 2,
+    "hc007PathObservations": 6,
+    "hc012NaPathObservations": 2,
+    "estimatedObservations": 0,
+    "businessModels": [
+      "hospital",
+      "pharma",
+      "diagnostics"
+    ]
+  },
+  "candidate": {
+    "observations": [
+      {
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "issuer": "Apollo Hospitals Enterprise Limited",
+        "identifier": "L85110TN1979PLC008035",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+        "documentSha256": [
+          "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f"
+        ],
+        "recordDigest": "0577bc4b411f5008cebd83f8d9a36355b82c528816055d0f299da3a42cc297e1",
+        "composite": 69.2,
+        "coverage": {
+          "present": 3,
+          "required": 5,
+          "ratio": 0.6,
+          "missingFields": [
+            "HC-007",
+            "HC-012"
+          ]
+        },
+        "pillars": {
+          "utilization": 60,
+          "revenue-quality": 0,
+          "profitability": 60,
+          "clinical-quality": 90,
+          "efficiency": 0
+        },
+        "notApplicable": [
+          "revenue-quality",
+          "efficiency"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-012",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed."
+          }
+        ],
+        "missing": [
+          {
+            "field": "HC-007",
+            "presence": "MISSING",
+            "reason": "AUDITED_FS_RASTER_ONLY",
+            "note": "Consolidated balance-sheet pages have no machine-readable text in the staged PDF; deriving an estimate from another basis is not permitted (estimated observations void the set)."
+          }
+        ],
+        "input": {
+          "HC-001": 67,
+          "HC-004": 14.9,
+          "qualityFlag": "PASS"
+        },
+        "extractions": [
+          {
+            "extractionId": "APOLLO-01-HC001",
+            "field": "HC-001",
+            "method": "DIRECT",
+            "value": 67,
+            "unit": "%",
+            "page": 11,
+            "quote": "67% Occupancy"
+          },
+          {
+            "extractionId": "APOLLO-02-HC004",
+            "field": "HC-004",
+            "method": "DIRECT",
+            "value": 14.9,
+            "unit": "%",
+            "page": 11,
+            "quote": "14.9% EBITDA Margin",
+            "derivation": "issuer-stated on the financial dashboard; cross-checks to 37,693 / 252,285 = 14.94%"
+          }
+        ],
+        "sealDigest": "cedb8f31a3508d52c4eafd194d6144f0016384d80d4d62353101e849815baecb"
+      },
+      {
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "issuer": "Max Healthcare Institute Limited",
+        "identifier": "L72200MH2001PLC322854",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+        "documentSha256": [
+          "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c"
+        ],
+        "recordDigest": "ffd2dc1ce1449f1458e196344c26de32d853aa7c61032f369023e708496081a0",
+        "composite": 85.3,
+        "coverage": {
+          "present": 4,
+          "required": 5,
+          "ratio": 0.8,
+          "missingFields": [
+            "HC-012"
+          ]
+        },
+        "pillars": {
+          "utilization": 75,
+          "revenue-quality": 0,
+          "profitability": 90,
+          "clinical-quality": 90,
+          "efficiency": 90
+        },
+        "notApplicable": [
+          "revenue-quality"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-012",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed."
+          }
+        ],
+        "missing": [],
+        "input": {
+          "HC-001": 76,
+          "HC-004": 26.8,
+          "HC-007": 21.6,
+          "qualityFlag": "PASS"
+        },
+        "extractions": [
+          {
+            "extractionId": "MAX-01-HC001",
+            "field": "HC-001",
+            "method": "DIRECT",
+            "value": 76,
+            "unit": "%",
+            "page": 122,
+            "quote": "76% Occupancy in FY2025-26"
+          },
+          {
+            "extractionId": "MAX-02-HC004",
+            "field": "HC-004",
+            "method": "DERIVED",
+            "value": 26.8,
+            "unit": "%",
+            "page": 127,
+            "quote": "Revenue from operations 8,373 ... Other income 163 ... Profit before interest, depreciation, tax and exceptional items (PBIDT) 2,405",
+            "derivation": "(PBIDT - other income) / revenue from operations x 100 = (2,405 - 163) / 8,373 x 100 = 26.776 -> 26.8",
+            "inputs": {
+              "pbidt": 2405,
+              "otherIncome": 163,
+              "revenue": 8373
+            }
+          },
+          {
+            "extractionId": "MAX-03-HC007",
+            "field": "HC-007",
+            "method": "DERIVED",
+            "value": 21.6,
+            "unit": "days",
+            "page": 219,
+            "quote": "(i) Trade receivables 13 41,679 29,524 ... (ii) Trade receivables 13 7,915 8,875 (consolidated balance sheet, lakh)",
+            "derivation": "(41,679 + 7,915) lakh / 100 = 495.94 crore; 495.94 / 8,373 x 365 = 21.61 -> 21.6 days",
+            "inputs": {
+              "receivablesCurrentLakh": 41679,
+              "receivablesNonCurrentLakh": 7915,
+              "revenueCr": 8373
+            }
+          }
+        ],
+        "sealDigest": "dbba49f8acde4b09abc002f99b52d56c8dcd1f24086d37cb84ce4bec69673a8a"
+      },
+      {
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "issuer": "Dr. Reddy's Laboratories Limited",
+        "identifier": "L85195TG1984PLC004507",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202425_20f.pdf",
+        "documentSha256": [
+          "3d7f420225442a6c14917a9fe3aef3afa0b3090e185346368e663f263074942c"
+        ],
+        "recordDigest": "eba99947778f76c75aff6524603d5c1de37e6c7ab940403ae12a3b107da641d2",
+        "composite": 41.7,
+        "coverage": {
+          "present": 4,
+          "required": 5,
+          "ratio": 0.8,
+          "missingFields": [
+            "HC-001"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 40,
+          "profitability": 90,
+          "clinical-quality": 0,
+          "efficiency": 35
+        },
+        "notApplicable": [
+          "utilization"
+        ],
+        "clinicalStanding": "FAIL",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+          }
+        ],
+        "missing": [],
+        "input": {
+          "HC-004": 27.3,
+          "HC-007": 101.4,
+          "HC-012": 17.2,
+          "qualityFlag": "FAIL",
+          "regulatoryFlag": "ACTION"
+        },
+        "extractions": [
+          {
+            "extractionId": "DREDDY2425-01-HC004",
+            "field": "HC-004",
+            "method": "DERIVED",
+            "value": 27.3,
+            "unit": "%",
+            "page": 122,
+            "quote": "Results from operating activities (A) 842 71,843 (PDF p.122) ... Depreciation and amortization 200 17,058 14,841 12,636 (PDF p.128)",
+            "derivation": "(71,843 + 17,058) / 325,535 x 100 = 27.312 -> 27.3",
+            "inputs": {
+              "operatingResults": 71843,
+              "da": 17058,
+              "revenue": 325535
+            }
+          },
+          {
+            "extractionId": "DREDDY2425-02-HC007",
+            "field": "HC-007",
+            "method": "DERIVED",
+            "value": 101.4,
+            "unit": "days",
+            "page": 121,
+            "quote": "Trade and other receivables 9 1,058 90,420 80,298 (balance sheet, PDF p.121)",
+            "derivation": "90,420 / 325,535 x 365 = 101.41 -> 101.4 days",
+            "inputs": {
+              "receivablesNet": 90420,
+              "revenue": 325535
+            }
+          },
+          {
+            "extractionId": "DREDDY2425-03-HC012",
+            "field": "HC-012",
+            "method": "DERIVED",
+            "value": 17.2,
+            "unit": "%",
+            "page": 150,
+            "quote": "India 55,830 48,473 50,499 ... Rs. 325,535 (revenue by country, PDF p.150)",
+            "derivation": "55,830 / 325,535 x 100 = 17.15 -> 17.2",
+            "inputs": {
+              "indiaRevenue": 55830,
+              "totalRevenue": 325535
+            }
+          }
+        ],
+        "sealDigest": "21a055e24ca3986ce79f536350ad5811fafac4ed5f92c35ced11a3b9660bce66"
+      },
+      {
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "issuer": "Dr. Reddy's Laboratories Limited",
+        "identifier": "L85195TG1984PLC004507",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf",
+        "documentSha256": [
+          "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9",
+          "27376bd65c17aba7f22111a3c4651a12c6ea7066b5fbfa17c485fd3e4f3db2f3"
+        ],
+        "recordDigest": "f634e2006a4364d9f7112c5efd219161f79d0e1ac026b49f8d5009f1171b9963",
+        "composite": 37.7,
+        "coverage": {
+          "present": 4,
+          "required": 5,
+          "ratio": 0.8,
+          "missingFields": [
+            "HC-001"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 40,
+          "profitability": 75,
+          "clinical-quality": 0,
+          "efficiency": 35
+        },
+        "notApplicable": [
+          "utilization"
+        ],
+        "clinicalStanding": "FAIL",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+          }
+        ],
+        "missing": [],
+        "input": {
+          "HC-004": 23,
+          "HC-007": 108,
+          "HC-012": 19,
+          "qualityFlag": "FAIL",
+          "regulatoryFlag": "ACTION"
+        },
+        "extractions": [
+          {
+            "extractionId": "DREDDY2426-01-HC004",
+            "field": "HC-004",
+            "method": "DIRECT",
+            "value": 23,
+            "unit": "%",
+            "page": 63,
+            "quote": "Profitability Ratios EBITDA margin % 23% 28% 30% 30% 24%"
+          },
+          {
+            "extractionId": "DREDDY2426-02-HC007",
+            "field": "HC-007",
+            "method": "DIRECT",
+            "value": 108,
+            "unit": "days",
+            "page": 63,
+            "quote": "Working Capital Ratios ... Debtors Days 108 95 103 103 108"
+          },
+          {
+            "extractionId": "DREDDY2426-03-HC012",
+            "field": "HC-012",
+            "method": "DIRECT",
+            "value": 19,
+            "unit": "%",
+            "page": 57,
+            "quote": "India contributed to 21% of our global generics sales, making it the third-largest geography within the segment and 19% of our overall sales"
+          }
+        ],
+        "sealDigest": "1d7b3608a931ba0a246f8114952eed6b7cf9da361089ba33404cd2544dfe9205"
+      },
+      {
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "issuer": "Cipla Limited",
+        "identifier": "L24239MH1935PLC002380",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+        "documentSha256": [
+          "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a"
+        ],
+        "recordDigest": "ece44496ecabc59a3071d9b93ffd0dd1da60f12b18f0779c2e92c36b0bf2311e",
+        "composite": 75,
+        "coverage": {
+          "present": 3,
+          "required": 5,
+          "ratio": 0.6,
+          "missingFields": [
+            "HC-001",
+            "HC-012"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 0,
+          "profitability": 90,
+          "clinical-quality": 90,
+          "efficiency": 35
+        },
+        "notApplicable": [
+          "utilization",
+          "revenue-quality"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+          }
+        ],
+        "missing": [
+          {
+            "field": "HC-012",
+            "presence": "MISSING",
+            "reason": "NO_CANONICAL_RECURRING_DISCLOSURE",
+            "note": "Audited filing discloses geography/therapy splits only; no recurring-revenue base and no consolidated India share stated as recurring. Subsector rubric not satisfied without estimation, which is not permitted."
+          }
+        ],
+        "input": {
+          "HC-004": 25.9,
+          "HC-007": 74.3,
+          "qualityFlag": "PASS"
+        },
+        "extractions": [
+          {
+            "extractionId": "CIPLA2425-01-HC004",
+            "field": "HC-004",
+            "method": "DERIVED",
+            "value": 25.9,
+            "unit": "%",
+            "page": 7,
+            "quote": "27,548 FY 2024-25 7,128 FY 2024-25",
+            "derivation": "7,128 / 27,548 x 100 = 25.87 -> 25.9 (cross-checked: the FY2025-26 AR KPI chart prints 25.9 for FY2024-25)",
+            "inputs": {
+              "ebitda": 7128,
+              "revenue": 27548
+            }
+          },
+          {
+            "extractionId": "CIPLA2425-02-HC007",
+            "field": "HC-007",
+            "method": "DERIVED",
+            "value": 74.3,
+            "unit": "days",
+            "page": 371,
+            "quote": "Unsecured, considered good 5,579.37 4,844.78 Unsecured, credit impaired 28.49 65.17 Total 5,607.86 4,909.95",
+            "derivation": "trade receivables note total 5,607.86 / 27,548 x 365 = 74.30 -> 74.3 days",
+            "inputs": {
+              "receivablesTotal": 5607.86,
+              "revenue": 27548
+            }
+          }
+        ],
+        "sealDigest": "89cbeb4183347e3601f66477bc4b1183b72d507b9d63cc144ec8c9989dad17d4"
+      },
+      {
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "issuer": "Cipla Limited",
+        "identifier": "L24239MH1935PLC002380",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202526_ar.pdf",
+        "documentSha256": [
+          "f6f1f80d8af8a98814baa88eef1fa4d1d9acae3b5793003d6c9bb3f3fd060983"
+        ],
+        "recordDigest": "0be553d7457efacf881a12e5d0e9b248721e8d97bb8da52a805cdfd7f756593c",
+        "composite": 69.5,
+        "coverage": {
+          "present": 3,
+          "required": 5,
+          "ratio": 0.6,
+          "missingFields": [
+            "HC-001",
+            "HC-012"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 0,
+          "profitability": 75,
+          "clinical-quality": 90,
+          "efficiency": 35
+        },
+        "notApplicable": [
+          "utilization",
+          "revenue-quality"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+          }
+        ],
+        "missing": [
+          {
+            "field": "HC-012",
+            "presence": "MISSING",
+            "reason": "NO_CANONICAL_RECURRING_DISCLOSURE",
+            "note": "Audited filing discloses geography/therapy splits only; no recurring-revenue base stated. Subsector rubric not satisfied without estimation, which is not permitted."
+          }
+        ],
+        "input": {
+          "HC-004": 21,
+          "HC-007": 74.2,
+          "qualityFlag": "PASS"
+        },
+        "extractions": [
+          {
+            "extractionId": "CIPLA2426-01-HC004",
+            "field": "HC-004",
+            "method": "DIRECT",
+            "value": 21,
+            "unit": "%",
+            "page": 128,
+            "quote": "EBITDA amounting to J 5,925 crores in FY 2025-26 which is 21.0% of global revenue",
+            "derivation": "issuer-stated; J is the extraction glyph for the rupee sign"
+          },
+          {
+            "extractionId": "CIPLA2426-02-HC007",
+            "field": "HC-007",
+            "method": "DERIVED",
+            "value": 74.2,
+            "unit": "days",
+            "page": 376,
+            "quote": "Unsecured, considered good 5,684.78 5,579.37 Unsecured, credit impaired 41.29 28.49 Total 5,726.07 5,607.86",
+            "derivation": "trade receivables note total 5,726.07 / 28,163 x 365 = 74.21 -> 74.2 days",
+            "inputs": {
+              "receivablesTotal": 5726.07,
+              "revenue": 28163
+            }
+          }
+        ],
+        "sealDigest": "d8efdda771df11537816e265d366377d16586e555eae0437c493b78fd0b9b3b3"
+      },
+      {
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "issuer": "Dr. Lal PathLabs Limited",
+        "identifier": "L74899DL1995PLC065388",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+        "documentSha256": [
+          "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89"
+        ],
+        "recordDigest": "2815fbd493a3d77aea11616fa08ca7d385076cbe4dd0a0e92a0f5118f9a77a98",
+        "composite": 90,
+        "coverage": {
+          "present": 4,
+          "required": 5,
+          "ratio": 0.8,
+          "missingFields": [
+            "HC-001"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 90,
+          "profitability": 90,
+          "clinical-quality": 90,
+          "efficiency": 90
+        },
+        "notApplicable": [
+          "utilization"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed."
+          }
+        ],
+        "missing": [],
+        "input": {
+          "HC-004": 28.3,
+          "HC-007": 15.6,
+          "HC-012": 99.99,
+          "qualityFlag": "PASS"
+        },
+        "extractions": [
+          {
+            "extractionId": "LAL2425-01-HC004",
+            "field": "HC-004",
+            "method": "DERIVED",
+            "value": 28.3,
+            "unit": "%",
+            "page": 22,
+            "quote": "EBITDA* (₹ in million) FY 21 4,363 FY 22 5,607 FY 23 4,898 FY 24 6,092 FY 25 6,956 (PDF p.22) ... Sale of services 24,612.22 22,265.02 Other operating revenues 1.73 1.39 24,613.95 (PDF p.294)",
+            "derivation": "6,956 / 24,613.95 x 100 = 28.26 -> 28.3",
+            "inputs": {
+              "ebitda": 6956,
+              "revenue": 24613.95
+            }
+          },
+          {
+            "extractionId": "LAL2425-02-HC007",
+            "field": "HC-007",
+            "method": "DERIVED",
+            "value": 15.6,
+            "unit": "days",
+            "page": 184,
+            "quote": "(ii) Trade receivables 14 1,053.95 874.66 (PDF p.184) ... Sale of services 24,612.22 22,265.02 Other operating revenues 1.73 1.39 24,613.95 (PDF p.294)",
+            "derivation": "1,053.95 / 24,613.95 x 365 = 15.60 -> 15.6 days",
+            "inputs": {
+              "receivables": 1053.95,
+              "revenue": 24613.95
+            }
+          },
+          {
+            "extractionId": "LAL2425-03-HC012",
+            "field": "HC-012",
+            "method": "DERIVED",
+            "value": 99.99,
+            "unit": "%",
+            "page": 216,
+            "quote": "Sale of services 23,514.42 21,249.24 Other operating revenues 1.73 1.39 23,516.15",
+            "derivation": "23,514.42 / 23,516.15 x 100 = 99.9927 -> 99.99",
+            "inputs": {
+              "serviceRevenue": 23514.42,
+              "totalRevenue": 23516.15
+            }
+          }
+        ],
+        "sealDigest": "b367b447321bce43fcc8654fcfc042ddca153ce335508b5d835b2c1519cfc5ad"
+      },
+      {
+        "recordId": "LAL-FY2026-OBSERVATION-01",
+        "issuer": "Dr. Lal PathLabs Limited",
+        "identifier": "LALPATHLAB",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+        "documentSha256": [
+          "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1",
+          "faaf407851a3e10917437400321cb3e5e6cff65273f66e7d01506ebc0a2a0676"
+        ],
+        "recordDigest": "d342a80e3b03e98f241883082f81cdebebd0587b7203038d93bd9a38c1b0bf1c",
+        "composite": 90,
+        "coverage": {
+          "present": 1,
+          "required": 5,
+          "ratio": 0.2,
+          "missingFields": [
+            "HC-001",
+            "HC-004",
+            "HC-007",
+            "HC-012"
+          ]
+        },
+        "pillars": {
+          "utilization": 0,
+          "revenue-quality": 0,
+          "profitability": 0,
+          "clinical-quality": 90,
+          "efficiency": 0
+        },
+        "notApplicable": [
+          "utilization",
+          "revenue-quality",
+          "profitability",
+          "efficiency"
+        ],
+        "clinicalStanding": "PASS",
+        "genuineNotApplicable": [
+          {
+            "field": "HC-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed."
+          }
+        ],
+        "missing": [
+          {
+            "field": "HC-004",
+            "presence": "MISSING",
+            "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+            "note": "BRSR Core carries no income statement in the staged PDF; deriving EBITDA is impossible without the annual-report financials, which were not found at intake."
+          },
+          {
+            "field": "HC-007",
+            "presence": "MISSING",
+            "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+            "note": "BRSR Core carries no balance sheet in the staged PDF; receivable days cannot be derived."
+          },
+          {
+            "field": "HC-012",
+            "presence": "MISSING",
+            "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+            "note": "BRSR Core carries no revenue disaggregation in the staged PDF; recurring share cannot be derived."
+          }
+        ],
+        "input": {
+          "qualityFlag": "PASS"
+        },
+        "extractions": [],
+        "sealDigest": "8515b02e5d6b8f18dc099cd8e5fcf8d559ce3362086c73977ed1d3e30e8e203c"
+      }
+    ]
+  },
+  "limitations": [
+    "HC-007 is absent on 2 of 8 records (Apollo FY2025-26 raster-only balance sheet; Lal FY2025-26 BRSR has no financial statements) — efficiency pillar exercised on 6/8.",
+    "HC-012 is present on 3 of 8 records, genuine NOT_APPLICABLE on the 2 hospital records (closed rule), MISSING on Cipla both years and Lal FY2025-26 — revenue-quality pillar exercised on 3/8.",
+    "Cipla partner-site import alert (Pharmathen) is third-party and recorded in the FY2025-26 perimeter, not scored as an own-facility standing.",
+    "Lal FY2025-26 is an intentionally thin record (BRSR + AGM intimation only) admitted for fiscal-year coverage with all financial inputs MISSING, never estimated."
+  ]
+}

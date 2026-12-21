@@ -1,0 +1,1494 @@
+{
+  "asOf": "2026-12-21",
+  "determinismDigest": "932a30f537d7ea11867061ee24bae4a773f10b6cb190ce5cdb348c6de48500d3",
+  "engineId": "sector.healthcare",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 7,
+  "v01_contractDeterminism": {
+    "allFiniteInZeroToOneHundred": true,
+    "calibrationFile": {
+      "blobMatchesNp12": true,
+      "gitBlob": "b71f4db8cb23ac5012f0953c49e4387ea866a340",
+      "np12ApprovedBlob": "b71f4db8cb23ac5012f0953c49e4387ea866a340",
+      "path": "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json",
+      "sha256": "ec229f36d9e7dbed4f9cf8b96a501ff3ade9f3971ecac6c02591bdec2abff53c"
+    },
+    "calibrationVersionOnResponse": [
+      "3.0.0"
+    ],
+    "compositeMatchesSealedOutputs": true,
+    "engineVersionOnResponse": [
+      "3.0.0"
+    ],
+    "pillarsMatchSealedOutputs": true,
+    "runsIdenticalInProcess": true
+  },
+  "v02_thresholds": [
+    {
+      "allCutsWithin1e6": true,
+      "bisections": [
+        {
+          "cut": 60,
+          "foundAt": 60,
+          "within1e6": true
+        },
+        {
+          "cut": 70,
+          "foundAt": 70,
+          "within1e6": true
+        },
+        {
+          "cut": 80,
+          "foundAt": 80,
+          "within1e6": true
+        }
+      ],
+      "declaredThresholds": [
+        60,
+        70,
+        80
+      ],
+      "direction": "HIGHER_BETTER",
+      "everyRungReachable": true,
+      "metricId": "HC-001-utilization",
+      "midpointConstancy": [
+        {
+          "constant": true,
+          "from": -1000000000,
+          "rung": 35,
+          "sample": -499999970,
+          "to": 60
+        },
+        {
+          "constant": true,
+          "from": 60,
+          "rung": 60,
+          "sample": 65,
+          "to": 70
+        },
+        {
+          "constant": true,
+          "from": 70,
+          "rung": 75,
+          "sample": 75,
+          "to": 80
+        },
+        {
+          "constant": true,
+          "from": 80,
+          "rung": 90,
+          "sample": 500000040,
+          "to": 1000000000
+        }
+      ],
+      "noUndeclaredSwitch": true,
+      "reachability": [
+        {
+          "emitted": 35,
+          "probeValue": 59,
+          "reachable": true,
+          "rung": 35
+        },
+        {
+          "emitted": 60,
+          "probeValue": 65,
+          "reachable": true,
+          "rung": 60
+        },
+        {
+          "emitted": 75,
+          "probeValue": 75,
+          "reachable": true,
+          "rung": 75
+        },
+        {
+          "emitted": 90,
+          "probeValue": 81,
+          "reachable": true,
+          "rung": 90
+        }
+      ]
+    },
+    {
+      "allCutsWithin1e6": true,
+      "bisections": [
+        {
+          "cut": 10,
+          "foundAt": 10,
+          "within1e6": true
+        },
+        {
+          "cut": 15,
+          "foundAt": 15,
+          "within1e6": true
+        },
+        {
+          "cut": 25,
+          "foundAt": 25,
+          "within1e6": true
+        }
+      ],
+      "declaredThresholds": [
+        10,
+        15,
+        25
+      ],
+      "direction": "HIGHER_BETTER",
+      "everyRungReachable": true,
+      "metricId": "HC-004-profitability",
+      "midpointConstancy": [
+        {
+          "constant": true,
+          "from": -1000000000,
+          "rung": 40,
+          "sample": -499999995,
+          "to": 10
+        },
+        {
+          "constant": true,
+          "from": 10,
+          "rung": 60,
+          "sample": 12.5,
+          "to": 15
+        },
+        {
+          "constant": true,
+          "from": 15,
+          "rung": 75,
+          "sample": 20,
+          "to": 25
+        },
+        {
+          "constant": true,
+          "from": 25,
+          "rung": 90,
+          "sample": 500000012.5,
+          "to": 1000000000
+        }
+      ],
+      "noUndeclaredSwitch": true,
+      "reachability": [
+        {
+          "emitted": 40,
+          "probeValue": 9,
+          "reachable": true,
+          "rung": 40
+        },
+        {
+          "emitted": 60,
+          "probeValue": 12.5,
+          "reachable": true,
+          "rung": 60
+        },
+        {
+          "emitted": 75,
+          "probeValue": 20,
+          "reachable": true,
+          "rung": 75
+        },
+        {
+          "emitted": 90,
+          "probeValue": 26,
+          "reachable": true,
+          "rung": 90
+        }
+      ]
+    },
+    {
+      "allCutsWithin1e6": true,
+      "bisections": [
+        {
+          "cut": 30,
+          "foundAt": 30,
+          "within1e6": true
+        },
+        {
+          "cut": 40,
+          "foundAt": 40,
+          "within1e6": true
+        },
+        {
+          "cut": 50,
+          "foundAt": 50,
+          "within1e6": true
+        }
+      ],
+      "declaredThresholds": [
+        30,
+        40,
+        50
+      ],
+      "direction": "LOWER_BETTER",
+      "everyRungReachable": true,
+      "metricId": "HC-007-efficiency",
+      "midpointConstancy": [
+        {
+          "constant": true,
+          "from": -1000000000,
+          "rung": 90,
+          "sample": -499999985,
+          "to": 30
+        },
+        {
+          "constant": true,
+          "from": 30,
+          "rung": 75,
+          "sample": 35,
+          "to": 40
+        },
+        {
+          "constant": true,
+          "from": 40,
+          "rung": 60,
+          "sample": 45,
+          "to": 50
+        },
+        {
+          "constant": true,
+          "from": 50,
+          "rung": 35,
+          "sample": 500000025,
+          "to": 1000000000
+        }
+      ],
+      "noUndeclaredSwitch": true,
+      "reachability": [
+        {
+          "emitted": 35,
+          "probeValue": 51,
+          "reachable": true,
+          "rung": 35
+        },
+        {
+          "emitted": 60,
+          "probeValue": 49,
+          "reachable": true,
+          "rung": 60
+        },
+        {
+          "emitted": 75,
+          "probeValue": 39,
+          "reachable": true,
+          "rung": 75
+        },
+        {
+          "emitted": 90,
+          "probeValue": 29,
+          "reachable": true,
+          "rung": 90
+        }
+      ]
+    },
+    {
+      "allCutsWithin1e6": true,
+      "bisections": [
+        {
+          "cut": 50,
+          "foundAt": 50,
+          "within1e6": true
+        },
+        {
+          "cut": 70,
+          "foundAt": 70,
+          "within1e6": true
+        }
+      ],
+      "declaredThresholds": [
+        50,
+        70
+      ],
+      "direction": "HIGHER_BETTER",
+      "everyRungReachable": true,
+      "metricId": "HC-012-revenue-quality",
+      "midpointConstancy": [
+        {
+          "constant": true,
+          "from": -1000000000,
+          "rung": 40,
+          "sample": -499999975,
+          "to": 50
+        },
+        {
+          "constant": true,
+          "from": 50,
+          "rung": 70,
+          "sample": 60,
+          "to": 70
+        },
+        {
+          "constant": true,
+          "from": 70,
+          "rung": 90,
+          "sample": 500000035,
+          "to": 1000000000
+        }
+      ],
+      "noUndeclaredSwitch": true,
+      "reachability": [
+        {
+          "emitted": 40,
+          "probeValue": -999999999999,
+          "reachable": true,
+          "rung": 40
+        },
+        {
+          "emitted": 70,
+          "probeValue": 60,
+          "reachable": true,
+          "rung": 70
+        },
+        {
+          "emitted": 90,
+          "probeValue": 71,
+          "reachable": true,
+          "rung": 90
+        }
+      ]
+    }
+  ],
+  "v03_boundaries": [
+    {
+      "changeWithinEpsilon": true,
+      "cut": 60,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-001-utilization",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 60,
+      "rungAtCutMinus": 35,
+      "rungAtCutPlus": 60,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 70,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-001-utilization",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 75,
+      "rungAtCutMinus": 60,
+      "rungAtCutPlus": 75,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 80,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-001-utilization",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 75,
+      "rungAtCutMinus": 75,
+      "rungAtCutPlus": 90,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 10,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-004-profitability",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 60,
+      "rungAtCutMinus": 40,
+      "rungAtCutPlus": 60,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 15,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-004-profitability",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 75,
+      "rungAtCutMinus": 60,
+      "rungAtCutPlus": 75,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 25,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-004-profitability",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 75,
+      "rungAtCutMinus": 75,
+      "rungAtCutPlus": 90,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 30,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-007-efficiency",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 75,
+      "rungAtCutMinus": 90,
+      "rungAtCutPlus": 75,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 40,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-007-efficiency",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 60,
+      "rungAtCutMinus": 75,
+      "rungAtCutPlus": 60,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 50,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-007-efficiency",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 35,
+      "rungAtCutMinus": 60,
+      "rungAtCutPlus": 35,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 50,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-012-revenue-quality",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 70,
+      "rungAtCutMinus": 40,
+      "rungAtCutPlus": 70,
+      "rungMovesDeclaredWay": true
+    },
+    {
+      "changeWithinEpsilon": true,
+      "cut": 70,
+      "inclusiveSideMatchesCal": true,
+      "metricId": "HC-012-revenue-quality",
+      "noOffLadderRung": true,
+      "pass": true,
+      "rungAtCut": 90,
+      "rungAtCutMinus": 70,
+      "rungAtCutPlus": 90,
+      "rungMovesDeclaredWay": true
+    }
+  ],
+  "v04_naRenormalisation": [
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 69.2,
+      "handComputation": 69.2,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "revenue-quality",
+        "efficiency"
+      ],
+      "recordId": "APOLLO-FY2026-OBSERVATION-01",
+      "renormalisedWeightSum": 0.65
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 85.3,
+      "handComputation": 85.3,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "revenue-quality"
+      ],
+      "recordId": "MAX-FY2026-OBSERVATION-01",
+      "renormalisedWeightSum": 0.8
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 41.7,
+      "handComputation": 41.7,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization"
+      ],
+      "recordId": "DREDDY-FY2025-OBSERVATION-01",
+      "renormalisedWeightSum": 0.75
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 37.7,
+      "handComputation": 37.7,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization"
+      ],
+      "recordId": "DREDDY-FY2026-OBSERVATION-01",
+      "renormalisedWeightSum": 0.75
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 75,
+      "handComputation": 75,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization",
+        "revenue-quality"
+      ],
+      "recordId": "CIPLA-FY2025-OBSERVATION-01",
+      "renormalisedWeightSum": 0.55
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 69.5,
+      "handComputation": 69.5,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization",
+        "revenue-quality"
+      ],
+      "recordId": "CIPLA-FY2026-OBSERVATION-01",
+      "renormalisedWeightSum": 0.55
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 90,
+      "handComputation": 90,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization"
+      ],
+      "recordId": "LAL-FY2025-OBSERVATION-01",
+      "renormalisedWeightSum": 0.75
+    },
+    {
+      "absentInputsNeverScoredAsZero": true,
+      "composite": 90,
+      "handComputation": 90,
+      "matchesHand": true,
+      "noZeroSubstitution": true,
+      "notApplicableFields": [
+        "utilization",
+        "revenue-quality",
+        "profitability",
+        "efficiency"
+      ],
+      "recordId": "LAL-FY2026-OBSERVATION-01",
+      "renormalisedWeightSum": 0.2
+    }
+  ],
+  "v05_posture": {
+    "calProfileMatchesEntry": true,
+    "calVersionMatchesEntry": true,
+    "calibrationGovernance": {
+      "authority": "W11-DB Batch 5 methodology implementation — PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
+      "bandScoreBasis": "The 35/40/60/70/75/90 ladder is the sector convention already published in v1.0.0; no score value is new. Thresholds are frozen v1.0.0 constants. Ratified under PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
+      "certified": false,
+      "deviations": [
+        "HC-007 is read once, as trade-receivable days, by the efficiency pillar only; it no longer substitutes for HC-012 revenue quality",
+        "a missing pillar is NOT_APPLICABLE and the composite renormalises over what is present, instead of the v1.0.0 neutral defaults (occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90)"
+      ],
+      "liveQualificationAllowed": false,
+      "status": "PENDING_VERIFICATION",
+      "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified"
+    },
+    "certifiedConstantExists": false,
+    "isCertifiedV3Engine": false,
+    "liveQualificationAllowed": false,
+    "readinessCitesRecord": true,
+    "routingEligible": false,
+    "verificationGate": "PA-W11-VER-01",
+    "verificationStatus": "VERIFIED",
+    "zeroCertifiedInRegistry": true
+  },
+  "v06_weights": {
+    "corpusBusinessModels": [
+      "diagnostics",
+      "hospital",
+      "pharma"
+    ],
+    "declaredEngineModels": [],
+    "declaredEngineSegments": [],
+    "everyProfileSumsToOne": true,
+    "note": "The healthcare v3.0.0 engine declares no business-model or segment selector: one fixed five-pillar profile. businessModels (hospital/pharma/diagnostics) is observation metadata in the frozen corpus, exercised8/8, and never changes the scored weights.",
+    "profiles": [
+      {
+        "name": "fixed-five-pillar",
+        "sum": 1,
+        "within1e12": true
+      }
+    ]
+  },
+  "v07_defectClosure": {
+    "atLeastTwoInflationScenarios": true,
+    "atLeastTwoRealObservations": true,
+    "defectObservationCount": 8,
+    "everyRecoveryBlocked": true,
+    "inflationScenarioCount": 4,
+    "observations": [
+      {
+        "deltaV1MinusV3": -1.2,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": null,
+        "missingMetrics": [
+          "HC-007",
+          "HC-012"
+        ],
+        "preCorrectionHigher": false,
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "recoveryBlocked": null,
+        "v1Composite": 68,
+        "v3Composite": 69.2
+      },
+      {
+        "deltaV1MinusV3": -9.1,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": true,
+        "missingMetrics": [
+          "HC-012"
+        ],
+        "preCorrectionHigher": false,
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "recoveryBlocked": null,
+        "v1Composite": 76.2,
+        "v3Composite": 85.3
+      },
+      {
+        "deltaV1MinusV3": 8.3,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": null,
+        "missingMetrics": [
+          "HC-001"
+        ],
+        "preCorrectionHigher": true,
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "recoveryBlocked": true,
+        "v1Composite": 50,
+        "v3Composite": 41.7
+      },
+      {
+        "deltaV1MinusV3": 9.3,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": null,
+        "missingMetrics": [
+          "HC-001"
+        ],
+        "preCorrectionHigher": true,
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "recoveryBlocked": true,
+        "v1Composite": 47,
+        "v3Composite": 37.7
+      },
+      {
+        "deltaV1MinusV3": 3,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": true,
+        "missingMetrics": [
+          "HC-001",
+          "HC-012"
+        ],
+        "preCorrectionHigher": true,
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "recoveryBlocked": true,
+        "v1Composite": 78,
+        "v3Composite": 75
+      },
+      {
+        "deltaV1MinusV3": 5.5,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": true,
+        "missingMetrics": [
+          "HC-001",
+          "HC-012"
+        ],
+        "preCorrectionHigher": true,
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "recoveryBlocked": true,
+        "v1Composite": 75,
+        "v3Composite": 69.5
+      },
+      {
+        "deltaV1MinusV3": -3.8,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": null,
+        "missingMetrics": [
+          "HC-001"
+        ],
+        "preCorrectionHigher": false,
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "recoveryBlocked": null,
+        "v1Composite": 86.2,
+        "v3Composite": 90
+      },
+      {
+        "deltaV1MinusV3": -18.2,
+        "exercisesDefaultOrSubstitutionDefect": true,
+        "hc007ToRevenueQualitySubstitutionClosed": null,
+        "missingMetrics": [
+          "HC-001",
+          "HC-004",
+          "HC-007",
+          "HC-012"
+        ],
+        "preCorrectionHigher": false,
+        "recordId": "LAL-FY2026-OBSERVATION-01",
+        "recoveryBlocked": null,
+        "v1Composite": 71.8,
+        "v3Composite": 90
+      }
+    ],
+    "substitutionClosedOnRealData": true
+  },
+  "v08_ladderConformance": {
+    "calibrationEmittedScores": [
+      35,
+      40,
+      60,
+      70,
+      75,
+      90
+    ],
+    "everyRealRungOnLadder": true,
+    "probeUnionRealEqualsLadder": true,
+    "ratifiedEqualsEmittable": true,
+    "ratifiedLadder": [
+      35,
+      40,
+      60,
+      70,
+      75,
+      90
+    ],
+    "realCells": [
+      {
+        "metricId": "HC-001-utilization",
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "rung": 60
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "rung": 60
+      },
+      {
+        "metricId": "HC-001-utilization",
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "rung": 75
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "rung": 35
+      },
+      {
+        "metricId": "HC-012-revenue-quality",
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "rung": 40
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "rung": 75
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "rung": 35
+      },
+      {
+        "metricId": "HC-012-revenue-quality",
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "rung": 40
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "rung": 35
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "rung": 75
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "rung": 35
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "rung": 90
+      },
+      {
+        "metricId": "HC-012-revenue-quality",
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "rung": 90
+      }
+    ],
+    "realEmittedRungs": [
+      35,
+      40,
+      60,
+      75,
+      90
+    ],
+    "union": [
+      35,
+      40,
+      60,
+      70,
+      75,
+      90
+    ]
+  },
+  "v09_observationAudit": {
+    "auditAgreementPercent": 100,
+    "auditSamplePercent": 100,
+    "auditTranscript": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt",
+    "bothSidesPerFamily": [
+      {
+        "metricId": "HC-001-utilization",
+        "populatedOn": 2,
+        "straddlesAtLeastOneThreshold": true,
+        "thresholds": [
+          60,
+          70,
+          80
+        ]
+      },
+      {
+        "metricId": "HC-004-profitability",
+        "populatedOn": 7,
+        "straddlesAtLeastOneThreshold": true,
+        "thresholds": [
+          10,
+          15,
+          25
+        ]
+      },
+      {
+        "metricId": "HC-007-efficiency",
+        "populatedOn": 6,
+        "straddlesAtLeastOneThreshold": true,
+        "thresholds": [
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "metricId": "HC-012-revenue-quality",
+        "populatedOn": 3,
+        "straddlesAtLeastOneThreshold": true,
+        "thresholds": [
+          50,
+          70
+        ]
+      }
+    ],
+    "derivationsRecomputed": 11,
+    "distinctStandings": [
+      "FAIL",
+      "PASS"
+    ],
+    "everyFamilyStraddles": true,
+    "floors": {
+      "bandFamiliesExercised": 4,
+      "businessModels": [
+        "hospital",
+        "pharma",
+        "diagnostics"
+      ],
+      "distinctClinicalStandings": 2,
+      "estimatedObservations": 0,
+      "fiscalYears": 2,
+      "hc007PathObservations": 6,
+      "hc012NaPathObservations": 2,
+      "realIssuerObservations": 8
+    },
+    "genuineNotInferred": true
+  },
+  "v10_refusals": {
+    "nilPeriodBehaviour": "the healthcare engine declares no NIL-period refusal: no NIL metric exists in HC-001..HC-012 (ROIC/PBT refusals are other sectors' documented paths)",
+    "nonFiniteInput": {
+      "loud": true,
+      "reason": "Error: invalid numeric field HC-001: must be a finite number",
+      "state": "FAILED"
+    },
+    "realGenuineNA": [
+      {
+        "na": [
+          "HC-012"
+        ],
+        "recordId": "APOLLO-FY2026-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-012"
+        ],
+        "recordId": "MAX-FY2026-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "DREDDY-FY2025-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "DREDDY-FY2026-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "CIPLA-FY2025-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "CIPLA-FY2026-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "LAL-FY2025-OBSERVATION-01"
+      },
+      {
+        "na": [
+          "HC-001"
+        ],
+        "recordId": "LAL-FY2026-OBSERVATION-01"
+      }
+    ],
+    "realMissingInputs": [
+      {
+        "missing": [
+          "HC-007",
+          "HC-012"
+        ],
+        "recordId": "APOLLO-FY2026-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-012"
+        ],
+        "recordId": "MAX-FY2026-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001"
+        ],
+        "recordId": "DREDDY-FY2025-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001"
+        ],
+        "recordId": "DREDDY-FY2026-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001",
+          "HC-012"
+        ],
+        "recordId": "CIPLA-FY2025-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001",
+          "HC-012"
+        ],
+        "recordId": "CIPLA-FY2026-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001"
+        ],
+        "recordId": "LAL-FY2025-OBSERVATION-01"
+      },
+      {
+        "missing": [
+          "HC-001",
+          "HC-004",
+          "HC-007",
+          "HC-012"
+        ],
+        "recordId": "LAL-FY2026-OBSERVATION-01"
+      }
+    ],
+    "unavailableInputBehaviour": "absent input -> NOT_APPLICABLE pillar + weight renormalisation (never a neutral default, never 0 as a score)"
+  },
+  "v11_residualBounds": {
+    "hcR1": {
+      "matchesState": true,
+      "method": "max pairwise composite delta across quality PASS/FAIL/null on all 8 frozen observations",
+      "perObservation": [
+        {
+          "fail": 41.5,
+          "maxDelta": 27.7,
+          "null": 60,
+          "pass": 69.2,
+          "recordId": "APOLLO-FY2026-OBSERVATION-01"
+        },
+        {
+          "fail": 62.8,
+          "maxDelta": 22.5,
+          "null": 83.8,
+          "pass": 85.3,
+          "recordId": "MAX-FY2026-OBSERVATION-01"
+        },
+        {
+          "fail": 41.7,
+          "maxDelta": 24,
+          "null": 56.8,
+          "pass": 65.7,
+          "recordId": "DREDDY-FY2025-OBSERVATION-01"
+        },
+        {
+          "fail": 37.7,
+          "maxDelta": 24,
+          "null": 51.4,
+          "pass": 61.7,
+          "recordId": "DREDDY-FY2026-OBSERVATION-01"
+        },
+        {
+          "fail": 42.3,
+          "maxDelta": 32.7,
+          "null": 66.4,
+          "pass": 75,
+          "recordId": "CIPLA-FY2025-OBSERVATION-01"
+        },
+        {
+          "fail": 36.8,
+          "maxDelta": 32.7,
+          "null": 57.9,
+          "pass": 69.5,
+          "recordId": "CIPLA-FY2026-OBSERVATION-01"
+        },
+        {
+          "fail": 66,
+          "maxDelta": 24,
+          "null": 90,
+          "pass": 90,
+          "recordId": "LAL-FY2025-OBSERVATION-01"
+        },
+        {
+          "fail": 0,
+          "maxDelta": 90,
+          "null": 0,
+          "pass": 90,
+          "recordId": "LAL-FY2026-OBSERVATION-01"
+        }
+      ],
+      "recomputedBound": 90,
+      "signed": true,
+      "stateBound": 90
+    },
+    "hcR2": {
+      "matchesState": true,
+      "method": "max |composite(with missing input supplied at band edges) - composite(as built)| across all missing-input cells",
+      "perCell": [
+        {
+          "base": 69.2,
+          "edges": [
+            0,
+            1000
+          ],
+          "maxDelta": 6.4,
+          "missingField": "HC-007",
+          "recordId": "APOLLO-FY2026-OBSERVATION-01",
+          "withHigh": 62.8,
+          "withLow": 73.1
+        },
+        {
+          "base": 75,
+          "edges": [
+            0,
+            100
+          ],
+          "maxDelta": 9.3,
+          "missingField": "HC-012",
+          "recordId": "CIPLA-FY2025-OBSERVATION-01",
+          "withHigh": 79,
+          "withLow": 65.7
+        },
+        {
+          "base": 69.5,
+          "edges": [
+            0,
+            100
+          ],
+          "maxDelta": 7.8,
+          "missingField": "HC-012",
+          "recordId": "CIPLA-FY2026-OBSERVATION-01",
+          "withHigh": 75,
+          "withLow": 61.7
+        },
+        {
+          "base": 90,
+          "edges": [
+            0,
+            100
+          ],
+          "maxDelta": 25,
+          "missingField": "HC-004",
+          "recordId": "LAL-FY2026-OBSERVATION-01",
+          "withHigh": 90,
+          "withLow": 65
+        },
+        {
+          "base": 90,
+          "edges": [
+            0,
+            1000
+          ],
+          "maxDelta": 23.6,
+          "missingField": "HC-007",
+          "recordId": "LAL-FY2026-OBSERVATION-01",
+          "withHigh": 66.4,
+          "withLow": 90
+        },
+        {
+          "base": 90,
+          "edges": [
+            0,
+            100
+          ],
+          "maxDelta": 25,
+          "missingField": "HC-012",
+          "recordId": "LAL-FY2026-OBSERVATION-01",
+          "withHigh": 90,
+          "withLow": 65
+        }
+      ],
+      "recomputedBound": 25,
+      "signed": true,
+      "stateBound": 25
+    }
+  },
+  "v12_v1V3Paired": {
+    "cells": [
+      {
+        "equal": true,
+        "family": "utilization",
+        "inflated": false,
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "v1": 60,
+        "v3": 60
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "v1": 60,
+        "v3": 60
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "utilization",
+        "inflated": false,
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "v1": 75,
+        "v3": 75
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "v1": 35,
+        "v3": 35
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "v1": 0,
+        "v3": 0
+      },
+      {
+        "equal": true,
+        "family": "revenue-quality",
+        "inflated": false,
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "v1": 40,
+        "v3": 40
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "v1": 75,
+        "v3": 75
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "v1": 35,
+        "v3": 35
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "v1": 0,
+        "v3": 0
+      },
+      {
+        "equal": true,
+        "family": "revenue-quality",
+        "inflated": false,
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "v1": 40,
+        "v3": 40
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "v1": 35,
+        "v3": 35
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "v1": 75,
+        "v3": 75
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "v1": 35,
+        "v3": 35
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "profitability",
+        "inflated": false,
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "efficiency",
+        "inflated": false,
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "revenue-quality",
+        "inflated": false,
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      },
+      {
+        "equal": true,
+        "family": "clinical-quality",
+        "inflated": false,
+        "recordId": "LAL-FY2026-OBSERVATION-01",
+        "v1": 90,
+        "v3": 90
+      }
+    ],
+    "equalCells": 26,
+    "inflatedCells": 0,
+    "note": "The frozen v1.0.0 healthcare engine never throws on this cohort (missing metrics take neutral defaults), so every populated non-retired cell is paired directly; the default/substitution composites are adjudicated under V-07.",
+    "pairedCells": 26,
+    "pass": true,
+    "v1ThrowCases": 0
+  },
+  "v13_bundle": {
+    "acceptanceRev10DigestReproduces": "57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c",
+    "adapterBlob": "c274e4bede555db420e9b48d1060e144fbe879e8",
+    "adapterMatchesNp12ApprovedBlob": true,
+    "auditTranscriptRawSha256": "3fbb1b6693f5e102a464f5c6ff441b41c80491ebd6851b82b09a96101e21439f",
+    "corpusScript": {
+      "bytes": 50626,
+      "sha256": "c9e9038247ebb56bf436edde70f85dc2066b8ea628d43ce6d6ef4fb4af6276a3"
+    },
+    "corpusSummaryRawSha256": "28fd5821528c23900a294806f201d47ad91a918cc79c972491357903e9916e94",
+    "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+    "datasetRawSha256": "7eeee9804cbc79ba17f1ff574f59870d85c7bd3d02f64c14e195d0a4b36adfe3",
+    "gateSpecDigestReproduces": "41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261",
+    "ladderRev10Digest": "2e5125649cec4fe47d6158788fc2dfcc20dab5d7129a7d361d33389a93bbf7e5",
+    "manifestRev14Digest": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "observationFiles": [
+      {
+        "bytes": 6759,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/apollo_fy2026_observation_01.json",
+        "recordId": "APOLLO-FY2026-OBSERVATION-01",
+        "sha256": "773ad22e7444dbc1e25a1b45ed028609602140f00d41be294975ba1b8b078a5b"
+      },
+      {
+        "bytes": 7534,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/max_fy2026_observation_01.json",
+        "recordId": "MAX-FY2026-OBSERVATION-01",
+        "sha256": "428e2e6345187f5db9b3e1aafcb940c102997520d6f925952833f489e9592310"
+      },
+      {
+        "bytes": 7486,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/dreddy_fy2025_observation_01.json",
+        "recordId": "DREDDY-FY2025-OBSERVATION-01",
+        "sha256": "cbd69c7edf38f501b5bc63e8e158a16323c780db4e8aef8164be092bbbf4e0c7"
+      },
+      {
+        "bytes": 7343,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/dreddy_fy2026_observation_01.json",
+        "recordId": "DREDDY-FY2026-OBSERVATION-01",
+        "sha256": "b633b25d25b57f07e32609bb6c6cc41668b6dcf110f0404289aeab13b5c9bfa2"
+      },
+      {
+        "bytes": 7387,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/cipla_fy2025_observation_01.json",
+        "recordId": "CIPLA-FY2025-OBSERVATION-01",
+        "sha256": "f62d55472272495f0bb39b57e94959f322e204afe8827a9182f665fedf57e1da"
+      },
+      {
+        "bytes": 7395,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/cipla_fy2026_observation_01.json",
+        "recordId": "CIPLA-FY2026-OBSERVATION-01",
+        "sha256": "ccf40375b8576cbc0728bd1f01462fb5b1c788f02e62ef80fd5f2bbb4c24572c"
+      },
+      {
+        "bytes": 7651,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/lal_fy2025_observation_01.json",
+        "recordId": "LAL-FY2025-OBSERVATION-01",
+        "sha256": "e8857566659a4a7f200ed56371093a3fbc442113b2ebb9ef252f7a9fc41dd744"
+      },
+      {
+        "bytes": 6921,
+        "path": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/lal_fy2026_observation_01.json",
+        "recordId": "LAL-FY2026-OBSERVATION-01",
+        "sha256": "94c9d15a1b783a8224072eccfc1241b458b4c6217207ccfacb65625d7980bd5e"
+      }
+    ],
+    "registryBlob": "d3a5e0cfe6f543498c91468c43896c3741059f5e",
+    "registryMatchesNp12ApprovedBlob": true,
+    "templateDigestReproduces": "b55cee74f266b9d783d5a34bb0594b46a7d20426d1d955a7d0cfd97afcf85951"
+  }
+}

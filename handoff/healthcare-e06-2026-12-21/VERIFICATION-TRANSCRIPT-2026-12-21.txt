@@ -1,0 +1,196 @@
+W11-EV-HEALTHCARE-E06 — VERIFICATION TRANSCRIPT (2026-12-21)
+================================================================================
+Engine:            sector.healthcare (IES-009, engine v3.0.0, calibration 3.0.0)
+Gate:              PA-W11-VER-01 Revision 7
+                   spec digest 41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261
+Candidate base:    arena/4910da8d-iips-review-recovered @ e97199aa (pre-act tip)
+Environment:       Node v22.22.3, tsx runner, Linux single-user sandbox
+Verdict recorded:  verification-record-healthcare-2026-12-21.json
+                   (VERIFIED WITH LIMITATIONS; HC-R1 bound 90 / HC-R2 bound 25 carried)
+
+--------------------------------------------------------------------------------
+1. CORPUS GENERATION — deterministic, two runs
+--------------------------------------------------------------------------------
+$ cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts
+  run 1: exit 0
+  run 2: exit 0, byte-identical outputs
+  datasetDigest = ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174
+  (both runs)
+
+Floors (all pass):
+  realIssuerObservations      8   (>= 8)
+  fiscalYears                 2   (>= 2)  [2025, 2026]
+  bandFamiliesExercised       4   (exactly 4) [HC-001, HC-004, HC-007, HC-012]
+  distinctClinicalStandings   2   (>= 2)  [6 PASS + 2 FAIL, genuine:true, inferred:false]
+  hc007PathObservations       6   (>= 1)
+  hc012NaPathObservations     2   (>= 1)  [Apollo + Max, hospital rule, non-empty notes]
+  estimatedObservations       0   (== 0)
+  businessModels              [hospital, pharma, diagnostics]
+
+Residual bounds computed by the corpus script:
+  HC-R1 = 90   (max tri-state PASS/FAIL/null composite delta; LAL-FY2026 thin record)
+  HC-R2 = 25   (max band-edge composite delta on MISSING cells; HC-012 edges on LAL-FY2026)
+
+Extractions: 18 total (11 DERIVED with in-build recompute 11/11, 7 DIRECT).
+Hand-verified composites: Apollo 69.2, Max 85.3, DReddy FY24-25 41.7,
+DReddy FY25-26 37.7, Cipla FY24-25 75.0, Cipla FY25-26 69.5,
+Lal FY24-25 90.0, Lal FY25-26 90.0.
+
+Outputs: docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/
+  (8 observation records + healthcare-e06-summary.json)
+Frozen dataset: docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json
+
+--------------------------------------------------------------------------------
+2. INDEPENDENT PAGE / QUOTE / IDENTITY AUDIT
+--------------------------------------------------------------------------------
+Method: page-tagged text dumps of all staged PDFs (pypdf/fitz, produced once at
+intake; raw PDF SHA-256 verified at intake) + inline python re-grep. Every
+extraction quote, clinical-standing quote and issuer identifier is
+substring-matched against the cited PDF page(s) after stripping (PDF p.N)
+annotation fragments.
+
+  page/quote/identity checks:  44/44  PASS
+  derived recompute (in-build): 11/11 PASS
+  extraction-level sample:      18/18 (100%) at 100% agreement
+
+Transcript: docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/
+            healthcare-e06-audit-transcript-2026-12-15.txt
+            sha256 3fbb1b6693f5e102a464f5c6ff441b41c80491ebd6851b82b09a96101e21439f
+            overall: PASS
+
+--------------------------------------------------------------------------------
+3. STATE OF RECORD + GATE
+--------------------------------------------------------------------------------
+$ npx tsx scripts/w11-de-gate.ts
+  gate spec 41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261
+  (PA-W11-VER-01 rev 7) — unchanged by this act; verification-gate.json now
+  reports sector.healthcare ENTERED, 8/8 entry criteria, blocking [].
+  outcome: IN PROGRESS · 3 of 7 engines entered · 0 registry-eligible
+
+$ npx tsx scripts/w11-de-check.ts
+  PASS — 115 checks (spec reproduces; state cannot outrun the evidence;
+  posture did not move: nothing certified, no registry-eligible in the gate).
+
+verification-state.json Revision 7:
+  observations[2] (sector.healthcare): 8 obs, datasetDigest ecc6c7cc..., evidencePath
+  docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15, auditSample 100,
+  auditAgreement 100, hc007Path 6, hc012NaPath 2, 8 grounded clinicalStandings,
+  8 genuine NOT_APPLICABLE entries with non-empty notes.
+  residualDispositions: HC-R1 BOUNDED signed bound 90, evidencePath = summary +
+  audit transcript + frozen dataset; HC-R2 BOUNDED signed bound 25, same evidence.
+  (HM-R2/CM-R1/CM-R2/CM-R3 remain CLOSED as ratified.)
+
+--------------------------------------------------------------------------------
+4. W-R2 REGISTRY FLIP + COORDINATED np12 RE-PIN
+--------------------------------------------------------------------------------
+iips-platform/src/integration/EngineRegistry.ts
+  blob d3a5e0cfe6f543498c91468c43896c3741059f5e
+  sector.healthcare: PENDING_VERIFICATION -> VERIFIED
+  freezeManifest   'PA-W11-A13-V3-MANIFEST Revision 14 — PA-W11-VER-01 VERIFIED (VR healthcare-2026-12-21)'
+  readinessCertificate cites verification-record-healthcare-2026-12-21.json
+  and both carried bounds; liveQualificationAllowed false; routingEligible false.
+  Zero CERTIFIED entries; zero routable; calibration governance unchanged
+  (PENDING_VERIFICATION / certified false).
+
+np12 A13 pins re-pinned so index == worktree == approvedBlob (git hash-object):
+  EngineRegistry.ts            d3a5e0cfe6f543498c91468c43896c3741059f5e  (this act)
+  EngineApiAdapter.ts          c274e4bede555db420e9b48d1060e144fbe879e8  (live bytes: healthcare wrap + KEC-1 guard; no edit in this act)
+  IndustrialsEngineV2.ts       8f264bcfa75859bd2c99450b798abe2fe29a5b43  (KEC-1 re-roll re-pinned)
+  IndustrialsScoreEngineV2.ts  8f862b90b4ee0136459fc169197421ccb1441b2e  (KEC-1 re-roll re-pinned)
+Replay literals re-pointed: consumer-verification-replay.ts and
+hospitality-verification-replay.ts now cite d3a5e0cf... as the np12-approved
+registry blob.
+
+$ npx tsx --test tests/regression/np12-n4-screen-producer.test.ts
+  51/51 pass (A13 baseline 5ca181c7 recovered by fetch --deepen=1500)
+
+--------------------------------------------------------------------------------
+5. VERIFICATION REPLAY (read-only, no frozen artifact mutated)
+--------------------------------------------------------------------------------
+$ npx tsx scripts/healthcare-verification-replay.ts
+  exit 0, determinismDigest
+  932a30f537d7ea11867061ee24bae4a773f10b6cb190ce5cdb348c6de48500d3
+
+$ npx tsx scripts/healthcare-verification-replay.ts --determinism-only   (process A)
+$ npx tsx scripts/healthcare-verification-replay.ts --determinism-only   (process B)
+  byte-identical stdout, sha256
+  bdabb4675ea2b5540bdb85adf1bcd387b8015f1ed5cd8a9979ccbf595fbf3aa4
+
+Output: handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json
+        sha256 ae16157fb5c81326ab5cf9e8a209a83e79be0d7aa19ae771b12ce6ecc124ac76
+
+Exit-criterion conditions (V-01..V-13), all satisfied:
+  V-01  two in-process runs identical; all composites/pillars finite in [0,100];
+        sealed outputs reproduce exactly; calibration git blob matches the np12
+        A13 pin b71f4db8cb23ac5012f0953c49e4387ea866a340; response carries
+        engine 3.0.0 / calibration 3.0.0.
+  V-02  every declared threshold re-derived by bisection from the running engine
+        within 1e-6 (11/11 cuts); midpoint scan finds no undeclared switch point;
+        every ratified rung reachable by probe.
+  V-03  11/11 boundary probes at cut-1e-6 / cut / cut+1e-6: rung changes on the
+        declared side only, no off-ladder rung, direction respected.
+  V-04  real NOT_APPLICABLE inputs (Apollo, Max, Cipla x2, Lal FY25-26, DReddy
+        HC-001) report NA, never zero; weight sum renormalises (e.g. Apollo
+        0.65) and composite equals the hand computation at 1e-9 (69.2 = 69.2).
+  V-05  registry posture at adjudication time: VERIFIED, liveQualificationAllowed
+        false, routingEligible false, isCertifiedV3Engine false, zero CERTIFIED
+        in the registry, no CERTIFIED_ENGINES_V3.ts, calibration governance
+        PENDING_VERIFICATION / certified false, readiness cites this record.
+  V-06  single fixed five-pillar profile sums to 1 within 1e-12; the engine
+        declares no model/segment selector (corpus businessModels are
+        observation metadata: hospital, pharma, diagnostics).
+  V-07  defect closure on real observations: 8/8 observations exercise the v1
+        neutral-default or HC-007->revenue-quality substitution path; 4
+        scenarios where the pre-correction score was higher (DReddy x2,
+        Cipla x2) all keep the corrected v3 value strictly below it (recovery
+        blocked); substitution closed on real data (HC-012-absent records report
+        revenue-quality NA under v3).
+  V-08  real emitted rungs {35,40,60,75,90} subset of ratified ladder
+        [35,40,60,70,75,90]; probe union real == ladder as sets; ratified ==
+        calibration-emittable (laddersMatchEmitted true).
+  V-09  floors as in section 1; audit 100% sample at 100% agreement; every band
+        family straddles at least one declared threshold on real values;
+        standings genuine, not inferred.
+  V-10  non-finite input fails loudly (FAILED, 'invalid numeric field HC-001');
+        unavailable inputs -> NA + renormalisation, never a neutral default;
+        healthcare declares no ROIC/PBT or NIL-period refusal (no such metric
+        exists in HC-001..HC-012).
+  V-11  bounds recomputed independently of the corpus script:
+        HC-R1 = 90 == state bound (signed); HC-R2 = 25 == state bound (signed),
+        6 MISSING cells swept at band edges (genuine NOT_APPLICABLE excluded,
+        mirroring the corpus rule).
+  V-12  26/26 populated non-retired cells: v3 band == v1.0.0 band, 0 inflated,
+        0 v1 throw cases on this cohort.
+  V-13  gate spec digest, record template digest and acceptance-rev10 digest
+        reproduce from their builders; ladder rev10 / manifest rev14 digests
+        cited; all 8 observation files, frozen dataset, corpus summary, audit
+        transcript and corpus script hashed; registry and adapter blobs match
+        the np12 approvedBlob literals.
+
+--------------------------------------------------------------------------------
+6. TEST SUITES + CHECKS (npx tsx --test / check scripts)
+--------------------------------------------------------------------------------
+tsc --noEmit                                   0 diagnostics
+w11-de-verification-gate.test.ts               54/54
+w11-dc-v3-engine-acceptance.test.ts            58/58
+v3-hospitality + v3-healthcare + v3-consumer
+  + v3-wave3 api suites                        40/40
+np12-n4-screen-producer.test.ts                51/51
+w11-dc-check.ts                                PASS (96 checks)
+w11-dd-check.ts                                PASS (187 checks)
+w11-de-check.ts                                PASS (115 checks)
+
+--------------------------------------------------------------------------------
+NOT EXAMINED
+--------------------------------------------------------------------------------
+- Direct binary-PDF text re-extraction inside this transcript run: the audit
+  uses the page-tagged text dumps produced once from the sealed PDFs (raw PDF
+  SHA-256 and byte lengths verified at intake, manifest 45f70254...).
+- Full-history git verification: shallow clone deepened to 2761 commits for the
+  A13 baseline; GitHub CI runs fetch-depth 0.
+- Independent second-human verification: single-user personal sandbox per
+  W11-DM — the attestation is an attributed written instruction with
+  deterministic machine-checkable artifacts; no cryptographic signature and no
+  external regulator verification is claimed.
+
+— Principal / Program Authority (Ramki), 2026-12-21

@@ -1,0 +1,251 @@
+{
+    "schema":  "w11-healthcare-intake-transfer/1",
+    "generatedAtUtc":  "2026-12-21T12:48:28Z",
+    "repository":  "https://github.com/ramkivs/iips-review-recovered.git",
+    "branch":  "arena/4910da8d-iips-review-recovered",
+    "destination":  "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE",
+    "sealedManifest":  {
+                           "sourcePath":  "G:\\W05_Filings\\W11-EV-HEALTHCARE-INTAKE_20261221_172147\\manifest.sealed.json",
+                           "sha256":  "45f702544d1e3538209f9e56d1a083e191f6b4127cc0fa79c083f60cb4f2a40b"
+                       },
+    "sourceStageRoot":  "G:\\W05_Filings\\W11-EV-HEALTHCARE-INTAKE_20261221_172147",
+    "counts":  {
+                   "manifestRecords":  34,
+                   "transferredFiles":  30,
+                   "failedDownloads":  4
+               },
+    "files":  [
+                  {
+                      "recordId":  "apollo_hospitals_enterprise_fy202425_ar",
+                      "relativePath":  "landing_pages_html/apollo_hospitals_enterprise_fy202425_ar.html",
+                      "role":  "annual_report",
+                      "bytes":  367842,
+                      "sha256":  "7d0cc95cf064d71211c9c7243524eec5807eafa400e64518eae3b830e1624117"
+                  },
+                  {
+                      "recordId":  "apollo_hospitals_enterprise_fy202425_sup",
+                      "relativePath":  "supporting_filings/apollo_hospitals_enterprise_fy202425_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  473724,
+                      "sha256":  "a67f627ca6b9eeb55fc27b4aa0e7309fea42ed1c6442cab3f723df48ab312fa9"
+                  },
+                  {
+                      "recordId":  "apollo_hospitals_enterprise_fy202425_extra1",
+                      "relativePath":  "landing_pages_html/apollo_hospitals_enterprise_fy202425_extra1.html",
+                      "role":  "notes_extra",
+                      "bytes":  272103,
+                      "sha256":  "0aa1d915ae8d6697990c588ea9c5f44c0c5ebe64541123611d58333ec200468e"
+                  },
+                  {
+                      "recordId":  "apollo_hospitals_enterprise_fy202526_ar",
+                      "relativePath":  "annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+                      "role":  "annual_report",
+                      "bytes":  3801088,
+                      "sha256":  "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f"
+                  },
+                  {
+                      "recordId":  "apollo_hospitals_enterprise_fy202526_sup",
+                      "relativePath":  "supporting_filings/apollo_hospitals_enterprise_fy202526_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  635114,
+                      "sha256":  "45e285116fe95e217082b636162b684c309b707bc2c4a67f8dd296b0ac81ee91"
+                  },
+                  {
+                      "recordId":  "max_healthcare_institute_fy202425_sup",
+                      "relativePath":  "supporting_filings/max_healthcare_institute_fy202425_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  2259865,
+                      "sha256":  "b1b370932ede1a159b95e110c5672cc9116ee63f743e3bbe2ce48d0a7617275b"
+                  },
+                  {
+                      "recordId":  "max_healthcare_institute_fy202425_extra1",
+                      "relativePath":  "landing_pages_html/max_healthcare_institute_fy202425_extra1.html",
+                      "role":  "notes_extra",
+                      "bytes":  1170956,
+                      "sha256":  "cbdbec066997b2024dc0345affbdeaa0844b5001345ab11aab17b480bedd1562"
+                  },
+                  {
+                      "recordId":  "max_healthcare_institute_fy202526_sup",
+                      "relativePath":  "supporting_filings/max_healthcare_institute_fy202526_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  2459980,
+                      "sha256":  "8673910520b48c476d51b8d0b959c2e24b8ccfe8149d01d08a9d0006beb16051"
+                  },
+                  {
+                      "recordId":  "max_healthcare_institute_fy202526_extra1",
+                      "relativePath":  "landing_pages_html/max_healthcare_institute_fy202526_extra1.html",
+                      "role":  "notes_extra",
+                      "bytes":  256978,
+                      "sha256":  "219dd8c79429e491421606baf4ef2e0dd60f857eefc23daeb0e47767a4189b84"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202425_sup",
+                      "relativePath":  "landing_pages_html/dr_reddy_s_laboratories_fy202425_sup.html",
+                      "role":  "supporting",
+                      "bytes":  261194,
+                      "sha256":  "1eccca6e8462cd532ba4e56612cf41ae241f87f72a5653f177212bb0acc4e07f"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202425_extra1",
+                      "relativePath":  "landing_pages_html/dr_reddy_s_laboratories_fy202425_extra1.html",
+                      "role":  "notes_extra",
+                      "bytes":  1171545,
+                      "sha256":  "58b065b4e09a97ee0101fc4dbb42dd599ac105c74484a41128a8e059fb71f8ac"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202526_ar",
+                      "relativePath":  "landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html",
+                      "role":  "annual_report",
+                      "bytes":  1604524,
+                      "sha256":  "1bdf073103ea967d8a35d1d2dd74d0c1129962f883b42c7d77e801bc7ae9b9d5"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202526_sup",
+                      "relativePath":  "supporting_filings/dr_reddy_s_laboratories_fy202526_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  3412434,
+                      "sha256":  "27376bd65c17aba7f22111a3c4651a12c6ea7066b5fbfa17c485fd3e4f3db2f3"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202526_extra1",
+                      "relativePath":  "supporting_filings/dr_reddy_s_laboratories_fy202526_extra1.pdf",
+                      "role":  "notes_extra",
+                      "bytes":  1298305,
+                      "sha256":  "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202526_extra2",
+                      "relativePath":  "supporting_filings/dr_reddy_s_laboratories_fy202526_extra2.pdf",
+                      "role":  "notes_extra",
+                      "bytes":  1298305,
+                      "sha256":  "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af"
+                  },
+                  {
+                      "recordId":  "cipla_fy202425_ar",
+                      "relativePath":  "landing_pages_html/cipla_fy202425_ar.html",
+                      "role":  "annual_report",
+                      "bytes":  4212,
+                      "sha256":  "7e637200f6d77c7aea17f5df4454a1f0af638c9742c317416819be0533adc4e0"
+                  },
+                  {
+                      "recordId":  "cipla_fy202425_sup",
+                      "relativePath":  "supporting_filings/cipla_fy202425_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  2745915,
+                      "sha256":  "67929dd2593609abbde2e2666c8e83d2c8677a71b008aae1240a5787903e147f"
+                  },
+                  {
+                      "recordId":  "cipla_fy202526_ar",
+                      "relativePath":  "annual_reports_pdf/cipla_fy202526_ar.pdf",
+                      "role":  "annual_report",
+                      "bytes":  20106651,
+                      "sha256":  "f6f1f80d8af8a98814baa88eef1fa4d1d9acae3b5793003d6c9bb3f3fd060983"
+                  },
+                  {
+                      "recordId":  "cipla_fy202526_sup",
+                      "relativePath":  "supporting_filings/cipla_fy202526_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  1115493,
+                      "sha256":  "7ed0d019712f602b6d5d2a89195f0cab5d68f7a7ee69cb8c822af1d68eabf3ba"
+                  },
+                  {
+                      "recordId":  "cipla_fy202526_extra1",
+                      "relativePath":  "supporting_filings/cipla_fy202526_extra1.pdf",
+                      "role":  "notes_extra",
+                      "bytes":  517355,
+                      "sha256":  "deffcf367f212e2c969ce1f8851ef11d8f34561d10bb26d2b1f5ffe83c4c2b57"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202425_ar",
+                      "relativePath":  "annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+                      "role":  "annual_report",
+                      "bytes":  13612474,
+                      "sha256":  "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202425_sup",
+                      "relativePath":  "supporting_filings/dr_lal_pathlabs_fy202425_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  1879070,
+                      "sha256":  "46dc85039c6e41e81624bd5cd893105ece7a950b320bcae540ddb6a98ee1ee72"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202425_extra1",
+                      "relativePath":  "supporting_filings/dr_lal_pathlabs_fy202425_extra1.pdf",
+                      "role":  "notes_extra",
+                      "bytes":  401892,
+                      "sha256":  "fea840f8559d3c97087ff3fee8ab312fe338dffa13f949ca4689f22720f7f0de"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202526_ar",
+                      "relativePath":  "annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+                      "role":  "annual_report",
+                      "bytes":  828492,
+                      "sha256":  "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202526_sup",
+                      "relativePath":  "supporting_filings/dr_lal_pathlabs_fy202526_sup.pdf",
+                      "role":  "supporting",
+                      "bytes":  2095566,
+                      "sha256":  "faaf407851a3e10917437400321cb3e5e6cff65273f66e7d01506ebc0a2a0676"
+                  },
+                  {
+                      "recordId":  "dr_lal_pathlabs_fy202526_extra1",
+                      "relativePath":  "landing_pages_html/dr_lal_pathlabs_fy202526_extra1.html",
+                      "role":  "notes_extra",
+                      "bytes":  293291,
+                      "sha256":  "c79f73eb1ce210a8aff9e1d8f0057eb48f3f32ec1134f5904b85ef13f5413b13"
+                  },
+                  {
+                      "recordId":  "cipla_fy202425_ar_v2",
+                      "relativePath":  "annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+                      "role":  "annual_report_patch",
+                      "bytes":  13660877,
+                      "sha256":  "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202425_20f",
+                      "relativePath":  "annual_reports_pdf/dr_reddy_s_laboratories_fy202425_20f.pdf",
+                      "role":  "annual_report_patch",
+                      "bytes":  6384701,
+                      "sha256":  "3d7f420225442a6c14917a9fe3aef3afa0b3090e185346368e663f263074942c"
+                  },
+                  {
+                      "recordId":  "max_healthcare_institute_fy202526_ar_v2",
+                      "relativePath":  "annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+                      "role":  "annual_report_patch",
+                      "bytes":  14660266,
+                      "sha256":  "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c"
+                  },
+                  {
+                      "recordId":  "dr_reddy_s_laboratories_fy202526_ar_v2",
+                      "relativePath":  "annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf",
+                      "role":  "annual_report_patch",
+                      "bytes":  25681937,
+                      "sha256":  "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9"
+                  }
+              ],
+    "failedDownloads":  [
+                            {
+                                "recordId":  "max_healthcare_institute_fy202425_ar",
+                                "reason":  "curl exit 22",
+                                "sourceUrl":  "https://www.sustainabilityreports.com/max-healthcare-institute/2025/integrated-annual-report"
+                            },
+                            {
+                                "recordId":  "max_healthcare_institute_fy202526_ar",
+                                "reason":  "curl exit 22",
+                                "sourceUrl":  "https://www.maxhealthcare.in/investors/corporategovernance/general-meetings-and-postal-ballot"
+                            },
+                            {
+                                "recordId":  "dr_reddy_s_laboratories_fy202425_ar",
+                                "reason":  "curl exit 22",
+                                "sourceUrl":  "https://www.sustainabilityreports.com/dr-reddys-laboratories/2025/integrated-annual-report"
+                            },
+                            {
+                                "recordId":  "cipla_fy202425_extra1",
+                                "reason":  "curl exit 22",
+                                "sourceUrl":  "https://bseindia.com/xml-data/corpfiling/AttachLive/7df04df6-1591-4b69-9127-ec80043a747f.pdf"
+                            }
+                        ]
+}

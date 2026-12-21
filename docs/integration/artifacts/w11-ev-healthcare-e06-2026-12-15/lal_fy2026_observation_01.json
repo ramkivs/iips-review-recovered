@@ -1,0 +1,158 @@
+{
+  "recordId": "LAL-FY2026-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "LAL-FY2026",
+    "kind": "BRSR",
+    "title": "Dr. Lal PathLabs Limited BRSR FY2025-26 (intake: no direct annual-report PDF found) + AGM dispatch intimation (supporting)",
+    "publisher": "Dr. Lal PathLabs Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+    "sha256": "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1",
+    "bytes": 828492,
+    "locator": "BRSR Core PDF p.1-p.48 (financial statements not present in the staged copy); issuer CIN bound via FY2024-25 AR PDF p.117 and the supporting AGM intimation letterhead"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+      "sha256": "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1",
+      "bytes": 828492
+    },
+    {
+      "role": "supporting",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_lal_pathlabs_fy202526_sup.pdf",
+      "sha256": "faaf407851a3e10917437400321cb3e5e6cff65273f66e7d01506ebc0a2a0676",
+      "bytes": 2095566
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Dr. Lal PathLabs Limited",
+    "identifier": "LALPATHLAB",
+    "identifierKind": "EXCHANGE_SYMBOL",
+    "bindingPage": 1,
+    "bindingNote": "EXCHANGE_SYMBOL printed at PDF p.1 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2026,
+  "fiscalYearLabel": "FY2025-26",
+  "periodEnd": "2026-03-31",
+  "perimeter": {
+    "subsector": "diagnostics",
+    "rules": [
+      "Honest thin observation: the staged FY2025-26 filing is the BRSR Core plus a 3-page AGM-dispatch intimation; it carries no financial statements, so HC-004/HC-007/HC-012 are MISSING with reasons — never estimated.",
+      "The BRSR text layer is partially garbled (subset-font labels); numbers and the identity of the filing remain readable, and no metric value is taken from garbled text.",
+      "Covers fiscal year 2026 with a second, distinct filing so the corpus spans two fiscal years without re-using one document for two periods.",
+      "Quality PASS grounded under PA-010 by documented absence of adverse official action in the staged BRSR/intimation."
+    ],
+    "notes": []
+  },
+  "extractions": [],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed."
+    },
+    {
+      "field": "HC-004",
+      "presence": "MISSING",
+      "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+      "note": "BRSR Core carries no income statement in the staged PDF; deriving EBITDA is impossible without the annual-report financials, which were not found at intake."
+    },
+    {
+      "field": "HC-007",
+      "presence": "MISSING",
+      "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+      "note": "BRSR Core carries no balance sheet in the staged PDF; receivable days cannot be derived."
+    },
+    {
+      "field": "HC-012",
+      "presence": "MISSING",
+      "reason": "NO_FINANCIAL_STATEMENTS_IN_STAGED_COPY",
+      "note": "BRSR Core carries no revenue disaggregation in the staged PDF; recurring share cannot be derived."
+    }
+  ],
+  "businessModel": "diagnostics",
+  "clinicalStanding": {
+    "standing": "PASS",
+    "genuine": true,
+    "inferred": false,
+    "basis": "No adverse official regulatory action disclosed in the staged BRSR/intimation; documented full-text absence of PA-010 classes.",
+    "evidencePage": 41,
+    "evidenceDoc": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+    "quote": "full-text scan of dr_lal_pathlabs_fy202526_ar.txt: warning letter=0, import alert=0, Official Action=0 (BRSR product-safety section PDF p.41 reviewed)",
+    "pa010Class": "no adverse official action in period (inspection observations with response, VAI/EIR closure, or documented absence)"
+  },
+  "input": {
+    "qualityFlag": "PASS"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 0,
+      "revenue-quality": 0,
+      "profitability": 0,
+      "clinical-quality": 90,
+      "efficiency": 0
+    },
+    "composite": 90,
+    "clinicalQualityFail": false,
+    "notApplicable": [
+      "utilization",
+      "revenue-quality",
+      "profitability",
+      "efficiency"
+    ],
+    "coverage": {
+      "present": 1,
+      "required": 5,
+      "ratio": 0.2,
+      "missingFields": [
+        "HC-001",
+        "HC-004",
+        "HC-007",
+        "HC-012"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "LAL-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "1aa694413c8bc876f68063805eb9e77ce251f541bec8302a3d77ccf53fbac594",
+      "extractionSetDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "recordDigest": "d342a80e3b03e98f241883082f81cdebebd0587b7203038d93bd9a38c1b0bf1c",
+      "provenanceDigest": "be87cfb96a1451a18f91d6591d9fccf61dabbd664f67ddca2a30174d7def0f8a",
+      "extractions": 0,
+      "derived": 0,
+      "direct": 0,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 0,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "8515b02e5d6b8f18dc099cd8e5fcf8d559ce3362086c73977ed1d3e30e8e203c"
+}

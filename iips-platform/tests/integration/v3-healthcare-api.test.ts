@@ -2,10 +2,10 @@
  * Wave 2 (Batch 5 finish) — healthcare v3.0.0 opt-in dispatch (IES-009).
  *
  * Verifies the `HealthcareEngineV3` wrap end to end through the governed adapter:
- *   - Registry posture: sector.healthcare stays PENDING_VERIFICATION on PA-W11-VER-01
- *     (gate NOT ENTERED — the E-06 real-filing corpus is a separate act), zero CERTIFIED,
- *     liveQualificationAllowed false, routingEligible false — the wrap makes the entry
- *     dispatchable, it does NOT move certification, routing or verification posture.
+ *   - Registry posture: sector.healthcare is VERIFIED on PA-W11-VER-01 (VR
+ *     healthcare-2026-12-21, VERIFIED WITH LIMITATIONS, HC-R1/HC-R2 bounds carried),
+ *     zero CERTIFIED, liveQualificationAllowed false, routingEligible false — VERIFIED
+ *     is not CERTIFIED: the entry still never routes and never live-qualifies.
  *   - execute apiVersion '3.0' on sector.healthcare: COMPLETED from the pinned
  *     HealthcareScoreEngineV3 + healthcare-calibration-3.0.0 pair, deterministic, five
  *     healthcare pillars, absent inputs renormalised NOT_APPLICABLE (revenue-quality from
@@ -36,14 +36,17 @@ const HC_FULL_INPUT: Record<string, unknown> = {
   qualityFlag: 'PASS',
 };
 
-test('Wave 2 registry posture: sector.healthcare stays PENDING_VERIFICATION (gate NOT ENTERED), never routable or live-qualifiable', () => {
+test('W-R2 registry posture: sector.healthcare is VERIFIED under VR healthcare-2026-12-21, never routable or live-qualifiable', () => {
   const entry = getEngineEntryV3('sector.healthcare');
   assert.ok(entry, 'sector.healthcare must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(entry.engineVersion, '3.0.0');
-  assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION', 'the wrap must not flip verification posture');
+  assert.equal(entry.verificationStatus, 'VERIFIED', 'VR healthcare-2026-12-21 realises registry eligibility as VERIFIED');
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.match(entry.readinessCertificate, /NOT ENTERED/);
-  assert.equal(entry.liveQualificationAllowed, false, 'wrap ≠ live qualification');
+  assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS/);
+  assert.match(entry.readinessCertificate, /HC-R1 bound 90/);
+  assert.match(entry.readinessCertificate, /HC-R2 bound 25/);
+  assert.match(entry.readinessCertificate, /verification-record-healthcare-2026-12-21\.json/);
+  assert.equal(entry.liveQualificationAllowed, false, 'VERIFIED ≠ live qualification');
   assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
   assert.equal(isRegisteredEngineV3('sector.healthcare'), true);
   // The wrap itself: registered + factored, instantiable without factory-missing.
@@ -61,8 +64,8 @@ test("execute '3.0' on sector.healthcare runs the v3 plugin end to end (agentV3 
   assert.equal(res.engineVersion, '3.0.0', 'the answer comes from v3.0.0, never a v1 substitute');
   assert.equal(
     res.verificationStatus,
-    'PENDING_VERIFICATION',
-    'the registry posture travels on the response — dispatchable is not verified',
+    'VERIFIED',
+    'the registry posture travels on the response — VR healthcare-2026-12-21 (VERIFIED is not CERTIFIED)',
   );
   assert.equal(res.provenance.engineVersion, '3.0.0');
   assert.equal(res.provenance.calibrationVersion, '3.0.0');

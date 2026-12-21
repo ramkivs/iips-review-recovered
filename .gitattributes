@@ -60,3 +60,17 @@ evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_aftermarket
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_arena_slices.txt -whitespace
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_intake_basis_scan.txt -whitespace
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_note10_jv_scan.txt -whitespace
+
+# W11 healthcare E-06 intake (raw issuer captures): same rationale as the extracts above —
+# the sealed manifest arrives with CRLF as sealed and the landing pages are verbatim web
+# captures; whitespace checks must not force byte edits to evidence.
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/manifest.sealed.json -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/apollo_hospitals_enterprise_fy202425_ar.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/apollo_hospitals_enterprise_fy202425_extra1.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/max_healthcare_institute_fy202425_extra1.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/max_healthcare_institute_fy202526_extra1.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202425_sup.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202425_extra1.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/cipla_fy202425_ar.html -whitespace
+evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_lal_pathlabs_fy202526_extra1.html -whitespace

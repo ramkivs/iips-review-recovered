@@ -40,7 +40,7 @@ const FULL_INPUT: Record<string, unknown> = {
   roic: 12,
 };
 
-test('W-R2 posture: hospitality + consumer VERIFIED, healthcare PENDING, nothing CERTIFIED or routable', () => {
+test('W-R2 posture: hospitality, consumer and healthcare VERIFIED, nothing CERTIFIED or routable', () => {
   const hospitality = getEngineEntryV3('sector.hospitality');
   assert.ok(hospitality, 'sector.hospitality must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(hospitality.verificationStatus, 'VERIFIED', 'VR v4 registry eligibility is realised as VERIFIED');
@@ -59,7 +59,12 @@ test('W-R2 posture: hospitality + consumer VERIFIED, healthcare PENDING, nothing
 
   const healthcare = getEngineEntryV3('sector.healthcare');
   assert.ok(healthcare, 'sector.healthcare must remain registered');
-  assert.equal(healthcare.verificationStatus, 'PENDING_VERIFICATION', 'sector.healthcare is not part of this promotion');
+  assert.equal(healthcare.verificationStatus, 'VERIFIED', 'VR healthcare-2026-12-21 registry eligibility is realised as VERIFIED');
+  assert.match(healthcare.readinessCertificate, /VERIFIED WITH LIMITATIONS/, 'the HC-R1/HC-R2 bounded posture travels with the entry');
+  assert.match(healthcare.readinessCertificate, /HC-R1 bound 90/, 'the clinical-standing bound stays visible');
+  assert.match(healthcare.readinessCertificate, /HC-R2 bound 25/, 'the dataset-dependence bound stays visible');
+  assert.equal(healthcare.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
+  assert.equal(healthcare.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 7, 'three original v3 entries + four Wave-3 entries (order 5–8)');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');

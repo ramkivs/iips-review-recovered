@@ -1,0 +1,51 @@
+=== APOLLO-FY2026-OBSERVATION-01 ===
+  [EXTRACT] APOLLO-01-HC001 p.[11] -> PASS
+  [EXTRACT] APOLLO-02-HC004 p.[11] -> PASS
+  [QUALITY] absence scan apollo_hospitals_enterprise_fy202526_ar {'warning letter': 0, 'import alert': 0, 'official action': 0} form483=False -> PASS
+  [IDENTITY] L85110TN1979PLC008035 at p.1 -> PASS
+=== CIPLA-FY2025-OBSERVATION-01 ===
+  [EXTRACT] CIPLA2425-01-HC004 p.[7] -> PASS
+  [EXTRACT] CIPLA2425-02-HC007 p.[371] -> PASS
+  [QUALITY] PASS p.[68] -> PASS
+  [IDENTITY] L24239MH1935PLC002380 at p.13 -> PASS
+=== CIPLA-FY2026-OBSERVATION-01 ===
+  [EXTRACT] CIPLA2426-01-HC004 p.[128] -> PASS
+  [EXTRACT] CIPLA2426-02-HC007 p.[376] -> PASS
+  [QUALITY] PASS p.[62] -> PASS
+  [IDENTITY] L24239MH1935PLC002380 at p.12 -> PASS
+=== DREDDY-FY2025-OBSERVATION-01 ===
+  [EXTRACT] DREDDY2425-01-HC004 p.[122, 128] -> PASS
+  [EXTRACT] DREDDY2425-02-HC007 p.[121] -> PASS
+  [EXTRACT] DREDDY2425-03-HC012 p.[150] -> PASS
+  [QUALITY] FAIL p.[53] -> PASS
+  [IDENTITY] L85195TG1984PLC004507 at p.28 -> PASS
+=== DREDDY-FY2026-OBSERVATION-01 ===
+  [EXTRACT] DREDDY2426-01-HC004 p.[63] -> PASS
+  [EXTRACT] DREDDY2426-02-HC007 p.[63] -> PASS
+  [EXTRACT] DREDDY2426-03-HC012 p.[57] -> PASS
+  [QUALITY] FAIL p.[44] -> PASS
+  [IDENTITY] L85195TG1984PLC004507 at p.1 -> PASS
+=== LAL-FY2025-OBSERVATION-01 ===
+  [EXTRACT] LAL2425-01-HC004 p.[22, 294] -> PASS
+  [EXTRACT] LAL2425-02-HC007 p.[184, 294] -> PASS
+  [EXTRACT] LAL2425-03-HC012 p.[216] -> PASS
+  [QUALITY] absence scan dr_lal_pathlabs_fy202425_ar {'warning letter': 0, 'import alert': 0, 'official action': 0} form483=False -> PASS
+  [IDENTITY] L74899DL1995PLC065388 at p.117 -> PASS
+=== LAL-FY2026-OBSERVATION-01 ===
+  [QUALITY] absence scan dr_lal_pathlabs_fy202526_ar {'warning letter': 0, 'import alert': 0, 'official action': 0} form483=False -> PASS
+  [IDENTITY] LALPATHLAB at p.1 -> PASS
+=== MAX-FY2026-OBSERVATION-01 ===
+  [EXTRACT] MAX-01-HC001 p.[122] -> PASS
+  [EXTRACT] MAX-02-HC004 p.[127] -> PASS
+  [EXTRACT] MAX-03-HC007 p.[219] -> PASS
+  [QUALITY] absence scan max_healthcare_institute_fy202526_ar_v2 {'warning letter': 0, 'import alert': 0, 'official action': 0} form483=False -> PASS
+  [IDENTITY] L72200MH2001PLC322854 at p.3 -> PASS
+
+=== DERIVED RECOMPUTE (in-build, scripts/w11-ev-healthcare-corpus.ts) ===
+  11/11 -> PASS
+
+=== AUDIT TOTAL ===
+page/quote/identity checks: 44/44 -> PASS
+derived recompute: 11/11 -> PASS
+extraction-level sample: 18/18 (100%) ; agreement 100%
+overall: PASS

@@ -1,0 +1,178 @@
+{
+  "recordId": "DREDDY-FY2026-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "DREDDY-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Dr. Reddy's Laboratories Limited Annual Report 2025-26 (v2) + Form 20-F FY2025-26 (supporting)",
+    "publisher": "Dr. Reddy's Laboratories Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf",
+    "sha256": "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9",
+    "bytes": 25681937,
+    "locator": "Key financial ratios PDF p.63 (AR v2); India share narrative PDF p.57 (AR v2); NMPA passage PDF p.44 and Note 34 PDF p.194 (20-F supporting)"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf",
+      "sha256": "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9",
+      "bytes": 25681937
+    },
+    {
+      "role": "supporting",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_sup.pdf",
+      "sha256": "27376bd65c17aba7f22111a3c4651a12c6ea7066b5fbfa17c485fd3e4f3db2f3",
+      "bytes": 3412434
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Dr. Reddy's Laboratories Limited",
+    "identifier": "L85195TG1984PLC004507",
+    "identifierKind": "CIN",
+    "bindingPage": 1,
+    "bindingNote": "CIN printed at PDF p.1 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2026,
+  "fiscalYearLabel": "FY2025-26",
+  "periodEnd": "2026-03-31",
+  "perimeter": {
+    "subsector": "pharma",
+    "rules": [
+      "HC-004 DIRECT from the issuer five-year ratio table: EBITDA margin % 23 (FY2026 column). The narrative prints 22.8% on a basis including one-off items (recorded, not used).",
+      "HC-007 DIRECT: Debtors Days 108 (FY2026 column of the same audited ratio table; issuer formula: receivables netted against daily average sales).",
+      "HC-012 (pharma subsector rule): domestic India revenue share, issuer-stated 19% of overall sales (PDF p.57).",
+      "Quality FAIL grounded under PA-010: the NMPA import/sale suspension (same continuing action, active into FY2025-26 until 2026-02-28) is disclosed in the supporting 20-F PDF p.44; US FDA inspections in the period closed VAI/NAI (Note 34, PDF p.194) and do not change the standing."
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "DREDDY2426-01-HC004",
+      "field": "HC-004",
+      "method": "DIRECT",
+      "value": 23,
+      "unit": "%",
+      "page": 63,
+      "quote": "Profitability Ratios EBITDA margin % 23% 28% 30% 30% 24%"
+    },
+    {
+      "extractionId": "DREDDY2426-02-HC007",
+      "field": "HC-007",
+      "method": "DIRECT",
+      "value": 108,
+      "unit": "days",
+      "page": 63,
+      "quote": "Working Capital Ratios ... Debtors Days 108 95 103 103 108"
+    },
+    {
+      "extractionId": "DREDDY2426-03-HC012",
+      "field": "HC-012",
+      "method": "DIRECT",
+      "value": 19,
+      "unit": "%",
+      "page": 57,
+      "quote": "India contributed to 21% of our global generics sales, making it the third-largest geography within the segment and 19% of our overall sales"
+    }
+  ],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+    },
+    {
+      "field": "HC-004",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-007",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-012",
+      "presence": "PRESENT"
+    }
+  ],
+  "businessModel": "pharma",
+  "clinicalStanding": {
+    "standing": "FAIL",
+    "genuine": true,
+    "inferred": false,
+    "basis": "PA-010: continuing official regulatory action on own product/facility, active inside FY2025-26 (NMPA import/sale suspension until 2026-02-28; Violation List listing), disclosed in the issuer's own Form 20-F.",
+    "evidencePage": 44,
+    "evidenceDoc": "supporting_filings/dr_reddy_s_laboratories_fy202526_sup.pdf",
+    "quote": "The NMPA has suspended the import, sale, and use of our Atomoxetine Hydrochloride Capsules effective August 30, 2024 ... suspending our eligibility to participate in national centralized drug procurement activities from August 30, 2024 to February 28, 2026.",
+    "pa010Class": "official regulatory action on own product/facility (import/sale suspension by national regulator — PA-010 import-alert/OAI class)"
+  },
+  "input": {
+    "HC-004": 23,
+    "HC-007": 108,
+    "HC-012": 19,
+    "qualityFlag": "FAIL",
+    "regulatoryFlag": "ACTION"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 0,
+      "revenue-quality": 40,
+      "profitability": 75,
+      "clinical-quality": 0,
+      "efficiency": 35
+    },
+    "composite": 37.7,
+    "clinicalQualityFail": true,
+    "notApplicable": [
+      "utilization"
+    ],
+    "coverage": {
+      "present": 4,
+      "required": 5,
+      "ratio": 0.8,
+      "missingFields": [
+        "HC-001"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "DREDDY-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "aa030ba2c4650e9f21ff9aeebcc7d587407752881f467998539711e1d24b57e7",
+      "extractionSetDigest": "88e8cb5b0ca4d1e248ce3c75cff33b5cf30008aad66fb02ee73b8f5f1393dfb5",
+      "recordDigest": "f634e2006a4364d9f7112c5efd219161f79d0e1ac026b49f8d5009f1171b9963",
+      "provenanceDigest": "9e36154ec9dd4a36f1b936ea4d6a9fed15f26c50d30f1460487b23dcdb78a68d",
+      "extractions": 3,
+      "derived": 0,
+      "direct": 3,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 0,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "1d7b3608a931ba0a246f8114952eed6b7cf9da361089ba33404cd2544dfe9205"
+}
