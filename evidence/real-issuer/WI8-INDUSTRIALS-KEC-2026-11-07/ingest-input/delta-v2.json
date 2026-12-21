@@ -8,7 +8,7 @@
   "profileVersion": "2.0.0",
   "sourceScale": "CRORE",
   "liveQualificationAllowed": false,
-  "provenance": "Values asserted by the operator-side extraction (SHA-256 prefixes per source PDF recorded per locator). The source PDFs and the kec_arena_locators.json / kec_arena_slices.txt companions were NOT transferred into this repository; locators below are recorded as asserted and are re-verifiable against the named PDFs. No value in this file authorises qualification, scoring, or registry movement (PA-B4-QUAL-01 NOT PASSED).",
+  "provenance": "Values asserted by the operator-side extraction (SHA-256 prefixes per source PDF recorded per locator). Source PDFs not transferred into this repository; locators recorded as asserted and re-verifiable against the named PDFs. UPDATE 2026-12-21: kec_arena_slices.txt transferred and stored beside this file (ingest-input/kec_arena_slices.txt) — it covers the order-book/intake/financial locator pages for FY23-FY26 ARs, but only 1 of the 21 indexed aftermarket hit pages (see audit.aftermarketCoverage). No value in this file authorises qualification, scoring, or registry movement (PA-B4-QUAL-01 NOT PASSED).",
   "items": [
     {
       "inputId": "IN_ORDER_BOOK_CLOSE",
@@ -190,7 +190,37 @@
             174
           ],
           "snippetVerified": false,
-          "status": "UNVERIFIED_SEARCH_LOG"
+          "status": "UNVERIFIED_SEARCH_LOG",
+          "coverageAudit": {
+            "hitPages": [
+              22,
+              24,
+              107,
+              113,
+              123,
+              158,
+              165,
+              174
+            ],
+            "coveredInSlices": [],
+            "slicesPagesPresent": [
+              5,
+              6,
+              7,
+              11,
+              16,
+              53,
+              54,
+              55,
+              95,
+              96,
+              100,
+              101,
+              152,
+              153,
+              167
+            ]
+          }
         },
         {
           "period": "FY25",
@@ -204,8 +234,40 @@
             177,
             186
           ],
-          "snippetVerified": false,
-          "status": "UNVERIFIED_SEARCH_LOG"
+          "snippetVerified": true,
+          "status": "UNVERIFIED_SEARCH_LOG",
+          "coverageAudit": {
+            "hitPages": [
+              16,
+              57,
+              124,
+              134,
+              177,
+              186
+            ],
+            "coveredInSlices": [
+              57
+            ],
+            "slicesPagesPresent": [
+              5,
+              10,
+              14,
+              15,
+              17,
+              18,
+              57,
+              58,
+              106,
+              111,
+              112,
+              126,
+              164,
+              165,
+              179,
+              180
+            ],
+            "p57Finding": "Printed p.108 MD&A industry-outlook prose (BIM/AI, Asia-Pacific and India construction outlook). Sole service-adjacent sentence: clients expect partners to offer \"Operations & Maintenance (O&M) under one roof\" — capability/trend prose, no revenue-share figure. No aftermarket disclosure on the page."
+          }
         },
         {
           "period": "FY26",
@@ -222,7 +284,37 @@
             195
           ],
           "snippetVerified": false,
-          "status": "UNVERIFIED_SEARCH_LOG"
+          "status": "UNVERIFIED_SEARCH_LOG",
+          "coverageAudit": {
+            "hitPages": [
+              97,
+              126,
+              132,
+              142,
+              179,
+              186,
+              195
+            ],
+            "coveredInSlices": [],
+            "slicesPagesPresent": [
+              7,
+              11,
+              15,
+              16,
+              19,
+              61,
+              62,
+              112,
+              113,
+              118,
+              119,
+              133,
+              172,
+              173,
+              188,
+              189
+            ]
+          }
         }
       ],
       "printedAs": {
@@ -316,7 +408,14 @@
         "result": "NOTED",
         "detail": "FY23 comparative on FY2023-24 AR p.100 is 7,465.61 cr vs the unadjusted 6,241.18 cr printed in FY2022-23 AR p.96. FY23 unbilled is not required by the v2 profile (FY24-FY26 needed); recorded so no future consumer silently mixes vintages."
       }
-    ]
+    ],
+    "aftermarketCoverage": {
+      "performed": "2026-12-21",
+      "method": "kec_arena_slices.txt (243,414 bytes, 7,012 lines; 4 ARs page-marked) full-text grep + hit-page coverage diff",
+      "grep": "'aftermarket' 0 hits; 'spares' 0 hits; no service-revenue-share percentage anywhere in slices; sole O&M mention is FY25 p.57 capability prose",
+      "coverage": "1 of 21 indexed hit pages present in slices (FY25 p.57, no disclosure found on it); 20 hit pages not produced (FY24 8/8 absent, FY25 5/6 absent, FY26 7/7 absent)",
+      "conclusion": "Status remains UNVERIFIED_SEARCH_LOG. NOT_DISCLOSED is NOT assertable: a negative cannot be proven over pages not in evidence. Slices for the 20 missing hit pages (or operator-side grep context lines for them) are the remaining proof owed."
+    }
   },
   "openItems": [
     {
@@ -339,7 +438,7 @@
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path"
       ],
-      "note": "Indexed hit pages are UNVERIFIED_SEARCH_LOG. Attach kec_arena_slices.txt excerpts (or grep output) for the hit pages; only then can the item become a disclosed percentage or a proven NOT_DISCLOSED for PA ruling."
+      "note": "Slices received 2026-12-21 and grepped: zero 'aftermarket'/'spares' hits in the produced text and no service-revenue-share percentage; the sole covered hit page (FY25 p.57) carries no disclosure. BUT 20 of 21 indexed hit pages are not in the slices, so NOT_DISCLOSED cannot yet be asserted. Owed: slice text (or grep context lines) for FY24 pp.22,24,107,113,123,158,165,174; FY25 pp.16,124,134,177,186; FY26 pp.97,126,132,142,179,186,195."
     },
     {
       "item": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES extraction",
