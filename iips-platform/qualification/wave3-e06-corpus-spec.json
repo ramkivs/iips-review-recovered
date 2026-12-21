@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.3.0",
+  "specVersion": "0.4.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -135,7 +135,103 @@
       "requiredCorpora": [
         {
           "kind": "E-06",
-          "description": "Frozen E-06 corpus from standard Ind AS filings proving all 8 fields on real issuers, including saidi (SAIDI/SAIFI reliability disclosures) on regulated-electric issuers; ipp-merchant NOT_APPLICABLE path (rateBaseGrowth + saidi) evidenced on a merchant issuer; multi-utility saidi remains fail-closed by design and must be shown refused, not waived."
+          "description": "Frozen E-06 corpus from standard Ind AS filings proving all 8 fields on real issuers, including saidi (SAIDI/SAIFI reliability disclosures) on regulated-electric issuers; ipp-merchant NOT_APPLICABLE path (rateBaseGrowth + saidi) evidenced on a merchant issuer; multi-utility saidi remains fail-closed by design and must be shown refused, not waived.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerIds": [
+              "TORNTPOWER",
+              "CESC",
+              "JSWENERGY"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl-corpus-manifest.json",
+            "fingerprintSha256": "c073fadb8b63a00a61f74c207a19b2c0dff98f5704fcaa2ccc2ae9aaa6e421ea",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.573 (re-seal SS16.572; partial seal SS16.570; custody SS16.571)",
+            "documentBinding": {
+              "UTL-L1-TOR-FY24": {
+                "file": "UTL-L1-TOR-FY24.pdf",
+                "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+                "pages": 497
+              },
+              "UTL-BRSR-TOR-FY25": {
+                "file": "UTL-BRSR-TOR-FY25.pdf",
+                "sha256": "425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+                "pages": 49,
+                "note": "ESG sidecar (BRSR); no UT numeric fields"
+              },
+              "UTL-L1B-CES-FY24": {
+                "file": "UTL-L1B-CES-FY24.pdf",
+                "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+                "pages": 261
+              },
+              "UTL-L1B-CES-FY26": {
+                "file": "UTL-L1B-CES-FY26.pdf",
+                "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+                "pages": 298
+              },
+              "UTL-L1-TOR-FY25": {
+                "file": "UTL-L1-TOR-FY25.pdf",
+                "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+                "pages": 527
+              },
+              "UTL-L1-TOR-FY26": {
+                "file": "UTL-L1-TOR-FY26.pdf",
+                "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+                "pages": 592
+              },
+              "UTL-L1B-CES-FY25": {
+                "file": "UTL-L1B-CES-FY25.pdf",
+                "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+                "pages": 314
+              },
+              "UTL-L2A-IPP-FY24": {
+                "file": "UTL-L2A-IPP-FY24.pdf",
+                "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+                "pages": 581
+              },
+              "UTL-L2A-IPP-FY25": {
+                "file": "UTL-L2A-IPP-FY25.pdf",
+                "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+                "pages": 721
+              },
+              "UTL-L2A-IPP-FY26": {
+                "file": "UTL-L2A-IPP-FY26.pdf",
+                "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+                "pages": 379
+              }
+            },
+            "fieldsFrozen": [
+              "ebitdaMargin",
+              "revenueGrowth",
+              "debtEbitda",
+              "ffoDebt",
+              "allowedRoe"
+            ],
+            "canonicalBasis": "Canonical mapping derivations on as-filed statements — standalone licensed-entity (Torrent, CESC), consolidated group (JSW Energy MERCHANT_IPP); CESC margin incl. regulatory income canonical (ex-regulatory sensitivity carried); JSW FY26 EBITDA pre-exceptional canonical (post-exceptional sensitivity carried); allowedRoe frozen as printed disposition (Torrent FY24 vintage 14% GERC; all other issuer-vintages NOT_DISCLOSED).",
+            "locks": [
+              "UT-001 (saidi) NOT_DISCLOSED_AS_REPORTED — REGULATED_DISCOM qualitative only, no numeric proxy; Tata Power x3 REFUSED_FAIL_CLOSED (MULTI_UTILITY), excluded from core fingerprint",
+              "UT-003 (rateBaseGrowth) NOT_DISCLOSED — no RAB levels printed; capital-employed proxy forbidden, not substituted",
+              "JSW Energy UT-001/UT-003 NOT_APPLICABLE_MERCHANT_IPP + PPA_HEAVY_PROXY (92% long-term PPA prints); FY26 Note 43 business-combination step-up caveat",
+              "allowedRoe: GERC 14% frozen FY24-vintage print only (FY25/FY26 NOT_DISCLOSED_IN_VINTAGE; CERC transmission 15.50% not substituted); CESC allowed-RoE % unprinted (ratio-table ROE is not allowed ROE)",
+              "omEfficiency NOT_DISCLOSED_AS_REPORTED all vintages — no manufactured percentage"
+            ],
+            "carriedCaveats": [
+              "GERC tariff slots UTL-TARIFF-L1-FY25/FY26 NOT_FOUND_404_FAIL_CLOSED — outside core fingerprint; SAIDI/RAB natural source unfetched",
+              "CESC canonical margin includes regulatory income (FY24 +1,496.36 cr; FY25 +1,134.80 cr; FY26 +534.51 cr); ex-regulatory variants carried as sensitivities",
+              "JSW FY26 exceptional item -65.19 cr below canonical pre-exceptional EBITDA (post-exceptional margin 58.13% sensitivity)",
+              "Tata Power x3 REFUSED_FAIL_CLOSED — bound via operator-manifest hash only, excluded from core fingerprint preimage by archetype rule"
+            ],
+            "outstandingLegs": [
+              "E-06 MULTI_UTILITY (Tata Power) leg REFUSED_FAIL_CLOSED — UT-001 refused by archetype rule; no extraction, not frozen",
+              "GERC/WBERC tariff-order source for UT-001 SAIDI numeric + UT-003 RAB levels (404 slots) — PA direction pending",
+              "CESC allowed-RoE/O&M-efficiency basis calibration (WBERC reads carry no printed %)"
+            ]
+          }
         }
       ]
     },
