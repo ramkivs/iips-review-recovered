@@ -117,7 +117,17 @@ try {
     if ($sourceFiles.Count -eq 0) { throw "No files to copy in $SourceDir (expected *.pdf files, or pass -Files)." }
     Write-Host "Files to push ($($sourceFiles.Count)):"
     foreach ($f in $sourceFiles) {
-        $hash = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+        # .NET SHA-256 (Get-FileHash returns a property-less placeholder under -WhatIf on PS 5.1)
+        $sha256 = [System.Security.Cryptography.SHA256]::Create()
+        $stream = $null
+        try {
+            $stream = [System.IO.File]::OpenRead($f.FullName)
+            $hash = ([System.BitConverter]::ToString($sha256.ComputeHash($stream)) -replace '-', '')
+        }
+        finally {
+            if ($null -ne $stream) { $stream.Close() }
+            $sha256.Dispose()
+        }
         Write-Host ('  {0,-42} {1,12:N0} bytes  sha256:{2}...' -f $f.Name, $f.Length, $hash.Substring(0, 16))
     }
     Write-Host ''
