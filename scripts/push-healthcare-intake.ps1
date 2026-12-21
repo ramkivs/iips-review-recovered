@@ -81,20 +81,26 @@ $manifest     = $manifestRaw | ConvertFrom-Json
 $records      = @($manifest.records)
 $manifestHash = Get-Sha256Hex -File $ManifestPath
 
-if ($records.Count -ne [int]$manifest.counts.record_count) {
-  throw "Manifest count mismatch: records=$($records.Count) vs counts.record_count=$($manifest.counts.record_count)"
+# The sealed manifest keeps its counts at the top level.
+foreach ($countKey in 'record_count', 'pdf_count', 'patch_record_count', 'unique_pdf_sha256_count') {
+  if ($manifest.PSObject.Properties.Name -notcontains $countKey) {
+    throw "Manifest is missing required field '$countKey' — wrong file? Expected the sealed intake manifest.sealed.json."
+  }
+}
+if ($records.Count -ne [int]$manifest.record_count) {
+  throw "Manifest count mismatch: records=$($records.Count) vs record_count=$($manifest.record_count)"
 }
 $pdfRecords = @($records | Where-Object { $_.is_pdf -eq $true })
-if ($pdfRecords.Count -ne [int]$manifest.counts.pdf_count) {
-  throw "Manifest count mismatch: pdfs=$($pdfRecords.Count) vs counts.pdf_count=$($manifest.counts.pdf_count)"
+if ($pdfRecords.Count -ne [int]$manifest.pdf_count) {
+  throw "Manifest count mismatch: pdfs=$($pdfRecords.Count) vs pdf_count=$($manifest.pdf_count)"
 }
 $patchRecords = @($records | Where-Object { $_.role -eq 'annual_report_patch' })
-if ($patchRecords.Count -ne [int]$manifest.counts.patch_record_count) {
-  throw "Manifest count mismatch: patches=$($patchRecords.Count) vs counts.patch_record_count=$($manifest.counts.patch_record_count)"
+if ($patchRecords.Count -ne [int]$manifest.patch_record_count) {
+  throw "Manifest count mismatch: patches=$($patchRecords.Count) vs patch_record_count=$($manifest.patch_record_count)"
 }
 $uniquePdfHashes = @($pdfRecords | ForEach-Object { $_.sha256 } | Sort-Object -Unique)
-if ($uniquePdfHashes.Count -ne [int]$manifest.counts.unique_pdf_sha256_count) {
-  throw "Manifest count mismatch: unique pdf hashes=$($uniquePdfHashes.Count) vs counts.unique_pdf_sha256_count=$($manifest.counts.unique_pdf_sha256_count)"
+if ($uniquePdfHashes.Count -ne [int]$manifest.unique_pdf_sha256_count) {
+  throw "Manifest count mismatch: unique pdf hashes=$($uniquePdfHashes.Count) vs unique_pdf_sha256_count=$($manifest.unique_pdf_sha256_count)"
 }
 
 # --- 2. Resolve the stage root ----------------------------------------------
@@ -162,7 +168,7 @@ foreach ($r in $records) {
     bytes    = [long]$r.bytes
     sha256   = $hash
     isPdf    = [bool]$r.is_pdf
-    fy       = [string]$r.fiscal_year
+    fy       = [string]$r.fy
   })
 }
 
