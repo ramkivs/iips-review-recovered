@@ -1,0 +1,62 @@
+{
+  "specId": "INSURANCE-INTAKE-V1",
+  "wave": "Wave-3",
+  "sector": "Insurance",
+  "issuerId": "LIC",
+  "status": "INITIALIZED_AWAITING_OPERATOR_DOCUMENTS",
+  "liveQualificationAllowed": false,
+  "provenance": "Initialised 2026-12-21 on PA go-ahead (tracker SS16.567) after the KEC-1 checkpoint lifted the intake hold (SS16.566). No source documents on hand yet.",
+  "sourceManifest": {
+    "documentsRequested": [
+      "LIC Annual Report FY24 (PDF)",
+      "LIC Annual Report FY25 (PDF)",
+      "LIC Annual Report FY26 (PDF)"
+    ],
+    "documentsOnHand": 0,
+    "note": "IRDAI annual-return statements (life Form L-22 revenue account; solvency disclosure) are expected as reproduced in the annual reports; if separately filed, upload those PDFs too."
+  },
+  "fields": [
+    {
+      "field": "IM-001",
+      "inputId": "IM_COMBINED_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-002",
+      "inputId": "IM_SOLVENCY_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-003",
+      "inputId": "IM_APE",
+      "requirement": "REQUIRED (life only)"
+    },
+    {
+      "field": "IM-004",
+      "inputId": "IM_VNB",
+      "requirement": "REQUIRED (life only)"
+    },
+    {
+      "field": "IM-005",
+      "inputId": "IM_PERSISTENCY",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-006",
+      "inputId": "IM_EMBEDDED_VALUE",
+      "requirement": "MAPPED (optional)"
+    },
+    {
+      "field": "IM-007",
+      "inputId": "IM_EXPENSE_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-008",
+      "inputId": "IM_INVESTMENT_YIELD",
+      "requirement": "UNMAPPED (context only)"
+    }
+  ],
+  "nextArtifactOwed": "Operator upload of LIC Annual Report PDFs (FY24/FY25/FY26); extraction then proceeds per insurance-intake-spec.json extractionProtocol.",
+  "extractionRef": null
+}

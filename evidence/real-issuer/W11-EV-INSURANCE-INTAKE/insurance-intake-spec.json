@@ -1,0 +1,99 @@
+{
+  "specId": "W11-EV-INS-INTAKE-001",
+  "status": "INITIALIZED_AWAITING_OPERATOR_DOCUMENTS",
+  "prepared": "2026-12-21",
+  "authorityContext": "PA-W11-VER-01 Gate Rev 7: sector.insurance (IES-007) registered v3.0.0 PENDING_VERIFICATION with liveQualificationAllowed: false. Wave-3 corpus spec (qualification/wave3-e06-corpus-spec.json, v0.2.0) requires for this engine: EV-2 (IRDAI-filed annual returns per enrolled life and non-life issuer — life L-22 revenue account / premium & claims, non-life NL-30 forms) and E-06 (frozen real-filing corpus IM-001..IM-008, one pinned annual period per issuer, CONSOLIDATED scope). This spec prepares evidence intake only; it authorises no qualification, scoring, corpus freeze, or registry movement. Corpus remains NOT_ASSEMBLED until PA acts freeze it. Intake hold lifted at KEC-1 checkpoint (tracker SS16.566); initialised on PA go-ahead 2026-12-21 (SS16.567).",
+  "issuerSelection": {
+    "engineId": "sector.insurance",
+    "ies": "IES-007",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "firstIssuerProfile": "Listed life insurer — exercises IM-003 (APE) and IM-004 (VNB) genuinely (life-only REQUIRED fields; NOT_APPLICABLE for non-life subsectors) plus IM-005 persistency, IM-002 solvency, IM-007 expense ratio, IM-006 embedded value. A non-life first corpus would leave IM-003/IM-004 NOT_APPLICABLE and under-exercise the life legs; non-life paired coverage belongs in a later observation set (EV-2).",
+    "subsegmentSelectorValues": [
+      "life",
+      "life-insurance",
+      "life-insurer"
+    ],
+    "selected": {
+      "issuerId": "LIC",
+      "legalName": "Life Insurance Corporation of India (operator selection, 2026-12-21; CIN to be confirmed from the filing itself at extraction — not asserted in advance)",
+      "primarySourceNeeded": "LIC Annual Report PDFs FY24, FY25, FY26 (operator upload; filing PDFs are not fetched into the repo by the agent)",
+      "alsoNeeded": "IRDAI annual return statements as reproduced in / accompanying the annual report (life Form L-22 revenue account; solvency disclosure per IRDAI (Assets, Liabilities and Solvency Margin) Regulations as printed)",
+      "documentsOnHand": 0
+    },
+    "periodsNeeded": [
+      "FY24",
+      "FY25",
+      "FY26 (point-in-time solvency/EV at each 31-Mar; 3 annual observations per flow field)"
+    ]
+  },
+  "requiredInputs": [
+    {
+      "inputId": "IM_COMBINED_RATIO",
+      "field": "IM-001",
+      "requirement": "REQUIRED",
+      "definition": "Claims and expenses over premiums (%), as reported or as computable from the revenue account on the mapping's stated basis.",
+      "locateIn": "Annual report MD&A / financial results discussion and revenue account (Form L-22) premium, claims and expenses lines.",
+      "openQuestion": "Combined ratio is primarily a general-insurance construct; for a life issuer the applicable basis (revenue-account claims+expenses/premiums vs expense ratio IM-007) is a calibration-owner read recorded at extraction. No basis is assumed by this spec."
+    },
+    {
+      "inputId": "IM_SOLVENCY_RATIO",
+      "field": "IM-002",
+      "requirement": "REQUIRED",
+      "definition": "Available solvency margin / required solvency margin (%) at 31 March, as disclosed.",
+      "locateIn": "Solvency disclosure in annual report (MD&A / notes) and IRDAI return; record printed label and date."
+    },
+    {
+      "inputId": "IM_APE",
+      "field": "IM-003",
+      "requirement": "REQUIRED (life only; NOT_APPLICABLE non-life)",
+      "definition": "Annualised premium equivalent (INR crore) including group single premiums, as reported.",
+      "locateIn": "MD&A / business review new-business premium disclosure; record whether regular/single split is printed."
+    },
+    {
+      "inputId": "IM_VNB",
+      "field": "IM-004",
+      "requirement": "REQUIRED (life only; NOT_APPLICABLE non-life)",
+      "definition": "Value of new business written in the period (INR crore, actual value — not VNB margin), as reported.",
+      "locateIn": "MD&A / embedded-value disclosure; record VNB margin separately if printed (margin is context, never a substitute)."
+    },
+    {
+      "inputId": "IM_PERSISTENCY",
+      "field": "IM-005",
+      "requirement": "REQUIRED",
+      "definition": "Persistency of the in-force book (%); record every printed basis (13th month, 25th, 37th, 49th, 61st) separately — never collapse to one figure.",
+      "locateIn": "MD&A persistency table; record premium-basis vs policy-basis label as printed."
+    },
+    {
+      "inputId": "IM_EMBEDDED_VALUE",
+      "field": "IM-006",
+      "requirement": "MAPPED (optional declaration in mapping)",
+      "definition": "Reported embedded value (INR crore) at 31 March, with basis (EEV/Ind ASEV/other) as printed.",
+      "locateIn": "Embedded value disclosure in MD&A / annual report; record method label and any restatement note."
+    },
+    {
+      "inputId": "IM_EXPENSE_RATIO",
+      "field": "IM-007",
+      "requirement": "REQUIRED",
+      "definition": "Expense ratio (%) as reported (management expenses / premium basis as printed).",
+      "locateIn": "Revenue account / MD&A ratio disclosures; record denominator basis exactly as printed."
+    },
+    {
+      "inputId": "IM_INVESTMENT_YIELD",
+      "field": "IM-008",
+      "requirement": "UNMAPPED in qualification mapping",
+      "definition": "Yield on investment portfolio if printed — context only; field is unmapped and out of the frozen corpus scope.",
+      "locateIn": "Investment performance disclosure; recorded for context at extraction, never scored."
+    }
+  ],
+  "extractionProtocol": [
+    "Operator uploads LIC Annual Report PDFs (FY24/FY25/FY26) to the workspace; verify SHA-256 prefixes and record provenance in the extraction artifact.",
+    "pypdf page dumps per vintage (MD&A, revenue account/Form L-22, solvency, EV/VNB sections); values as-printed with PDF-page locators; second-vintage ties where comparatives repeat.",
+    "Fail-closed dispositions per field (PRESENT / NOT_DISCLOSED / NOT_APPLICABLE with reason); no derived substitution beyond mapping-stated derivations.",
+    "Freeze only on a fresh PA act (AMC-3 precedent): assembled bundle + fingerprint to PA, then corpus-spec record on sign-off."
+  ],
+  "boundaries": {
+    "registryFlags": "Untouched — sector.insurance remains PENDING_VERIFICATION, liveQualificationAllowed: false.",
+    "corpusSpec": "Unchanged by intake initialisation; remains NOT_ASSEMBLED overall (CM E-06 FROZEN_PARTIAL only)."
+  }
+}
