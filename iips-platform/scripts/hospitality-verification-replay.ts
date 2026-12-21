@@ -549,10 +549,10 @@ function main(): void {
   }
 
   // --- V-05: posture & metadata drift ---
-  const acceptanceRev8 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
-    'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json',
+  const acceptanceRev10 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
+    'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/v3-acceptance-evidence-rev10.json',
   );
-  const accHosp = acceptanceRev8.engines.find((e) => e.engineId === 'sector.hospitality') ?? {};
+  const accHosp = acceptanceRev10.engines.find((e) => e.engineId === 'sector.hospitality') ?? {};
   const regEntry = getEngineEntryV3('sector.hospitality');
   const regBlob = gitBlob('iips-platform/src/integration/EngineRegistry.ts');
   const v05 = {
@@ -573,7 +573,7 @@ function main(): void {
     isCertifiedV3Hospitality: isCertifiedV3Engine('sector.hospitality'),
     engineRegistryGitBlob: regBlob,
     engineRegistryMatchesNp12ApprovedBlob: regBlob === '605d1f1663aba4f54c8d7a162fc3d4f814734f64',
-    acceptanceRev8HospitalityHeader: {
+    acceptanceRev10HospitalityHeader: {
       engineFile: accHosp.engineFile,
       calibrationFile: accHosp.calibrationFile,
       calibrationVersion: accHosp.calibrationVersion,

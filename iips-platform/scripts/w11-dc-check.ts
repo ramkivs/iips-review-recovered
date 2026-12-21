@@ -164,13 +164,13 @@ check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 const registry = read(REGISTRY);
 /* W11-DL / PA-W11-DK-01 D-2: the registry now carries three v3.0.0 entries. The absence assertion
  * is replaced by a stronger presence-and-posture assertion: they exist, and none is qualified. */
-check('registry carries exactly three v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3);
-check('the three v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3 && /EngineRegistryEntryV3/.test(registry));
-check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 3);
+check('registry carries exactly seven v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
+check('the seven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7 && /EngineRegistryEntryV3/.test(registry));
+check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. W-R2 flipped
  * sector.hospitality to VERIFIED (VR v4), so ten entries remain PENDING (8 v2 + consumer/healthcare). */
-check('ten entries remain PENDING_VERIFICATION (8 v2 + 2 v3)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 10);
-check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
+check('fourteen entries remain PENDING_VERIFICATION (8 v2 + 6 v3)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 14);
+check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
 /* Report ------------------------------------------------------------------ */

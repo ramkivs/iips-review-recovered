@@ -69,8 +69,11 @@ const REV7_PINS_DIGEST = 'daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d
 /* PA-W11-VER-01 Rev 4 (2026-12-17) issues the live generation at Revision 8 (manifest Revision 13)
  * to fix SM-15 (`calibrationFile: hospitality-calibration-3.1.0.json`) alongside SM-02/SM-01/SM-09. */
 const REV9_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17';
-const LIVE_EVIDENCE_PATH = `${REV9_DIR}/v3-acceptance-evidence-rev9.json`;
-const LIVE_LADDER_PATH = `${REV9_DIR}/ratified-score-ladder-rev9.json`;
+/* PA-W11-VER-01 Gate Rev 7 (Phase 0, 2026-12-21): the live generation is Revision 10 (seven
+ * engines) in the Rev7 gate directory. Revision 9 stays frozen in REV9_DIR. */
+const GATE_REV7_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21';
+const LIVE_EVIDENCE_PATH = `${GATE_REV7_DIR}/v3-acceptance-evidence-rev10.json`;
+const LIVE_LADDER_PATH = `${GATE_REV7_DIR}/ratified-score-ladder-rev10.json`;
 /** Digest of record for the frozen Revision 5 pin manifest (written by W11-DS, superseded by W11-ED). */
 const REV5_PINS_DIGEST = '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
 /** Digest of record for the frozen Revision 5 validation evidence (written by W11-DD). */
@@ -163,7 +166,7 @@ const criterion = (id: string, criterionId: string) => engine(id).criteria.find(
 
 describe('W11-DD — the committed evidence is the evidence', () => {
   test('the evidence artifact is not stale: it equals a fresh build, byte for byte', () => {
-    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-dd-evidence.ts`');
+    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-de-rev7-evidence.ts`');
     assert.equal(stableStringify(committedEvidence), stableStringify(fresh));
   });
 
@@ -201,10 +204,10 @@ describe('W11-DD — the committed evidence is the evidence', () => {
     assert.equal(JSON.parse(readFileSync(resolve(REPO, FROZEN_PINS), 'utf8')).digest, FROZEN_PINS_DIGEST);
   });
 
-  test('three engines, eleven criteria each, and no declared gap left', () => {
-    assert.equal(fresh.engines.length, 3);
-    assert.equal(fresh.counts.criteria, 33);
-    assert.equal(fresh.counts.pass, 33);
+  test('seven engines, eleven criteria each, and no declared gap left', () => {
+    assert.equal(fresh.engines.length, 7);
+    assert.equal(fresh.counts.criteria, 77);
+    assert.equal(fresh.counts.pass, 77);
     assert.equal(fresh.counts.fail, 0);
     assert.equal(fresh.counts.open, 0, 'HC-R3 closed the healthcare gap; nothing may silently reopen it');
     for (const candidate of fresh.engines) assert.equal(candidate.criteria.length, 11, candidate.engineId);
@@ -213,25 +216,44 @@ describe('W11-DD — the committed evidence is the evidence', () => {
   test('no engine claims certification, registration or qualification', () => {
     assert.equal(committedEvidence.classification.includes('PREPARATION ONLY'), true);
     assert.equal(committedEvidence.nonClaims.length, 5);
-    assert.match(committedEvidence.nonClaims.join(' '), /no EngineRegistryEntryV3 exists/);
+    assert.match(committedEvidence.nonClaims.join(' '), /registered at PENDING_VERIFICATION under PA-W11-VER-01/);
+    assert.match(committedEvidence.nonClaims.join(' '), /no entry here is routable/);
     assert.match(committedEvidence.nonClaims.join(' '), /operatingMetricRecords: 0/);
   });
 });
 
-describe('W11-DD — one score-ratification authority across three engines', () => {
-  test('every engine cites the same instrument, ratified by the same authority', () => {
-    assert.equal(fresh.consistency.oneInstrumentAcrossAllEngines, true);
-    assert.equal(fresh.consistency.oneRatifierAcrossAllEngines, true);
-    assert.deepEqual(fresh.consistency.instruments, [SCORE_INSTRUMENT]);
+describe('W11-DD — score authority across seven engines (one instrument per engine)', () => {
+  /* Gate Revision 7 (Phase 0): the single-common-instrument property now scopes to the original
+   * three. Every engine must carry SOME instrument; the Wave-3 four cite theirs in
+   * `governance.authority` (no ratification block exists to read ratifier/rulings from). */
+  test('every engine cites a score instrument; the original three share PA-W11-SCORE-01', () => {
+    assert.equal(fresh.consistency.everyEngineCarriesAnInstrument, true);
+    assert.equal(fresh.consistency.enginesUnderCommonInstrument, 3);
+    assert.deepEqual(fresh.consistency.instruments, ['PA-W11-SCORE-01', 'PA-W11-SCORE-02', 'PA-W11-SCORE-04', 'PA-W11-SCORE-05', 'PA-W11-SCORE-07']);
+    assert.deepEqual(fresh.consistency.ratifiers, ['Principal / Program Authority (Ramki)']);
+    const expectedInstrument: Record<string, string> = {
+      'sector.hospitality': SCORE_INSTRUMENT,
+      'sector.consumer': SCORE_INSTRUMENT,
+      'sector.healthcare': SCORE_INSTRUMENT,
+      'sector.insurance': 'PA-W11-SCORE-07',
+      'sector.utilities': 'PA-W11-SCORE-04',
+      'sector.capital-markets': 'PA-W11-SCORE-02',
+      'sector.energy': 'PA-W11-SCORE-05',
+    };
     for (const candidate of fresh.engines) {
-      const ratification = candidate.ratification as { instrument: string; workItem: string; ratifier: string };
-      assert.equal(ratification.instrument, SCORE_INSTRUMENT, candidate.engineId);
-      assert.equal(ratification.workItem, 'W11-DD', candidate.engineId);
-      assert.match(ratification.ratifier, /Principal \/ Program Authority/, candidate.engineId);
+      const ratification = candidate.ratification as { instrument: string; workItem?: string; ratifier?: string; form?: string };
+      assert.equal(ratification.instrument, expectedInstrument[candidate.engineId], candidate.engineId);
+      if (candidate.engineId === 'sector.hospitality' || candidate.engineId === 'sector.consumer' || candidate.engineId === 'sector.healthcare') {
+        assert.equal(ratification.workItem, 'W11-DD', candidate.engineId);
+        assert.match(ratification.ratifier!, /Principal \/ Program Authority/, candidate.engineId);
+      } else {
+        assert.match(ratification.form!, /governance\.authority/, candidate.engineId);
+        assert.equal(ratification.ratifier, undefined, candidate.engineId);
+      }
     }
   });
 
-  test('AC-11 passes for all three engines', () => {
+  test('AC-11 passes for all seven engines', () => {
     for (const candidate of fresh.engines) {
       assert.equal(candidate.criteria.find((c) => c.id === 'AC-11')!.status, 'PASS', candidate.engineId);
     }
@@ -242,12 +264,13 @@ describe('W11-DD — one score-ratification authority across three engines', () 
       assert.deepEqual(candidate.ratifiedScores, candidate.emittedScores, candidate.engineId);
     }
     assert.equal(freshLadder.consistency.laddersMatchEmitted, true);
-    assert.equal(freshLadder.consistency.oneInstrument, true);
-    assert.equal(freshLadder.consistency.oneRatifier, true);
+    assert.equal(freshLadder.consistency.everyEngineCarriesAnInstrument, true);
+    assert.equal(freshLadder.consistency.enginesUnderCommonInstrument, 3);
+    assert.deepEqual(freshLadder.consistency.ratifiers, ['Principal / Program Authority (Ramki)']);
   });
 
   test('the three threshold rulings are recorded once each, on the engine they govern', () => {
-    const rulings = fresh.engines.flatMap((candidate) => (candidate.ratification as { thresholdRulings: string[] }).thresholdRulings);
+    const rulings = fresh.engines.flatMap((candidate) => (candidate.ratification as { thresholdRulings?: string[] }).thresholdRulings ?? []);
     assert.deepEqual([...rulings].sort(), ['CM-R4', 'HC-R3', 'HM-R1']);
     assert.deepEqual((engine('sector.hospitality').ratification as { thresholdRulings: string[] }).thresholdRulings, ['HM-R1']);
     assert.deepEqual((engine('sector.consumer').ratification as { thresholdRulings: string[] }).thresholdRulings, ['CM-R4']);
@@ -358,9 +381,9 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     /* PA-W11-VER-01 Rev 4 issues the live validation evidence at Revision 8; Revision 7 stays frozen on disk. */
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-acceptance-evidence-rev7.json`), 'utf8')).digest, REV7_EVIDENCE_DIGEST, 'the Revision 7 acceptance evidence must not be rewritten');
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-a13-pin-manifest-rev12.json`), 'utf8')).digest, REV7_PINS_DIGEST, 'the Revision 12 pin manifest must not be rewritten');
-    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${REV9_DIR}/validation-evidence-rev9.json`), 'utf8'));
+    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${GATE_REV7_DIR}/validation-evidence-rev10.json`), 'utf8'));
     const rebuilt = buildValidationEvidence(3);
-    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 8 validation evidence is stale');
+    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 10 validation evidence is stale');
     assert.equal(stableStringify(committedLive), stableStringify(rebuilt), 'the validation instrument must reproduce the live artifact byte for byte');
     assert.equal(rebuilt.manifest.revision, 5, 'the instrument records the Revision 5 membership it read from the frozen artifact');
     assert.equal(rebuilt.manifest.paths, 15, 'the instrument records the Revision 5 membership, not the live one');
@@ -368,13 +391,17 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     const committed = committedLive;
     assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
     assert.equal(committed.healthcareIdentity.divergences, 0);
-    assert.equal(committed.acceptance.criteria, 33);
+    assert.equal(committed.acceptance.criteria, 77); /* Gate Rev 7: 11 x 7 engines */
     assert.equal(committed.manifest.paths, 15, 'W11-DS admitted 3 Capital Markets v3.0.0 files at Revision 5');
     assert.equal(committed.manifest.newPathsUnderW11DD.length, 2);
     assert.deepEqual(committed.ratification.engines.map((entry: { instrument: string }) => entry.instrument), [
       SCORE_INSTRUMENT,
       SCORE_INSTRUMENT,
       SCORE_INSTRUMENT,
+      'PA-W11-SCORE-07',
+      'PA-W11-SCORE-04',
+      'PA-W11-SCORE-02',
+      'PA-W11-SCORE-05',
     ]);
   });
 
