@@ -1,0 +1,175 @@
+{
+  "recordId": "CIPLA-FY2025-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "CIPLA-FY2025",
+    "kind": "ANNUAL_REPORT",
+    "title": "Cipla Limited Annual Report 2024-25 (v2)",
+    "publisher": "Cipla Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+    "sha256": "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a",
+    "bytes": 13660877,
+    "locator": "KPI page PDF p.7; trade-receivables ageing note PDF p.371; regulatory-inspection passage PDF p.68"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+      "sha256": "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a",
+      "bytes": 13660877
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Cipla Limited",
+    "identifier": "L24239MH1935PLC002380",
+    "identifierKind": "CIN",
+    "bindingPage": 13,
+    "bindingNote": "CIN printed at PDF p.13 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2025,
+  "fiscalYearLabel": "FY2024-25",
+  "periodEnd": "2025-03-31",
+  "perimeter": {
+    "subsector": "pharma",
+    "rules": [
+      "HC-004 derived from the KPI bar labels: EBITDA 7,128 / revenue 27,548 = 25.9% (both figures printed, PDF p.7; cross-checked against the 25.9 printed for FY2024-25 in the FY2025-26 AR KPI chart, PDF p.128).",
+      "HC-007 derived from the audited trade-receivables note total 5,607.86 crore (PDF p.371); 5,607.86 / 27,548 x 365 = 74.3 days.",
+      "HC-012 MISSING (not NA): the audited filing discloses geography and therapy splits (the FY2024-25 geography donut on PDF p.145 is scoped to the API business, not consolidated revenue) and no recurring-revenue base; no canonical recurring share is derivable without estimating.",
+      "Quality PASS grounded under PA-010: 22 Form 483 observations across five own sites with responses; no USFDA warning letters; inspections concluded VAI with EIRs (PDF p.68)."
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "CIPLA2425-01-HC004",
+      "field": "HC-004",
+      "method": "DERIVED",
+      "value": 25.9,
+      "unit": "%",
+      "page": 7,
+      "quote": "27,548 FY 2024-25 7,128 FY 2024-25",
+      "derivation": "7,128 / 27,548 x 100 = 25.87 -> 25.9 (cross-checked: the FY2025-26 AR KPI chart prints 25.9 for FY2024-25)",
+      "inputs": {
+        "ebitda": 7128,
+        "revenue": 27548
+      }
+    },
+    {
+      "extractionId": "CIPLA2425-02-HC007",
+      "field": "HC-007",
+      "method": "DERIVED",
+      "value": 74.3,
+      "unit": "days",
+      "page": 371,
+      "quote": "Unsecured, considered good 5,579.37 4,844.78 Unsecured, credit impaired 28.49 65.17 Total 5,607.86 4,909.95",
+      "derivation": "trade receivables note total 5,607.86 / 27,548 x 365 = 74.30 -> 74.3 days",
+      "inputs": {
+        "receivablesTotal": 5607.86,
+        "revenue": 27548
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed."
+    },
+    {
+      "field": "HC-004",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-007",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-012",
+      "presence": "MISSING",
+      "reason": "NO_CANONICAL_RECURRING_DISCLOSURE",
+      "note": "Audited filing discloses geography/therapy splits only; no recurring-revenue base and no consolidated India share stated as recurring. Subsector rubric not satisfied without estimation, which is not permitted."
+    }
+  ],
+  "businessModel": "pharma",
+  "clinicalStanding": {
+    "standing": "PASS",
+    "genuine": true,
+    "inferred": false,
+    "basis": "PA-010: own-site inspections closed without escalation — no warning letter, VAI + EIR for all FY2024-25 USFDA inspections.",
+    "evidencePage": 68,
+    "evidenceDoc": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+    "quote": "The Company received 22 Form 483 observations from the inspections at Patalganga, Kurkumbh, Goa, Virgonagar and Medispray. During FY 2024-25, no USFDA Warning Letters were received. The USFDA inspections ... were successfully concluded with Voluntary Action Indicated ('VAI') classifications, followed by the issuance of Establishment Inspection Reports ('EIRs').",
+    "pa010Class": "no adverse official action in period (inspection observations with response, VAI/EIR closure, or documented absence)"
+  },
+  "input": {
+    "HC-004": 25.9,
+    "HC-007": 74.3,
+    "qualityFlag": "PASS"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 0,
+      "revenue-quality": 0,
+      "profitability": 90,
+      "clinical-quality": 90,
+      "efficiency": 35
+    },
+    "composite": 75,
+    "clinicalQualityFail": false,
+    "notApplicable": [
+      "utilization",
+      "revenue-quality"
+    ],
+    "coverage": {
+      "present": 3,
+      "required": 5,
+      "ratio": 0.6,
+      "missingFields": [
+        "HC-001",
+        "HC-012"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "CIPLA-FY2025-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "6efd784bbd41078038cecb7ba530782fd58d797f22df83db08f4032a77758e81",
+      "extractionSetDigest": "46ed93cfd619e8e081e544845f3dd9a8537e4a56ddfd4bcbd7219e74da1acf96",
+      "recordDigest": "ece44496ecabc59a3071d9b93ffd0dd1da60f12b18f0779c2e92c36b0bf2311e",
+      "provenanceDigest": "76446a5d6e20d75949d6d926791077a2d611a47771aba941007355815e039e28",
+      "extractions": 2,
+      "derived": 2,
+      "direct": 0,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 2,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "89cbeb4183347e3601f66477bc4b1183b72d507b9d63cc144ec8c9989dad17d4"
+}

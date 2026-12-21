@@ -1,0 +1,186 @@
+{
+  "recordId": "LAL-FY2025-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "LAL-FY2025",
+    "kind": "ANNUAL_REPORT",
+    "title": "Dr. Lal PathLabs Limited Annual Report 2024-25",
+    "publisher": "Dr. Lal PathLabs Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+    "sha256": "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89",
+    "bytes": 13612474,
+    "locator": "KPI page PDF p.22; balance sheet PDF p.184; revenue-by-country/group note PDF p.294; revenue disaggregation note PDF p.216"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+      "sha256": "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89",
+      "bytes": 13612474
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Dr. Lal PathLabs Limited",
+    "identifier": "L74899DL1995PLC065388",
+    "identifierKind": "CIN",
+    "bindingPage": 117,
+    "bindingNote": "CIN printed at PDF p.117 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2025,
+  "fiscalYearLabel": "FY2024-25",
+  "periodEnd": "2025-03-31",
+  "perimeter": {
+    "subsector": "diagnostics",
+    "rules": [
+      "HC-004 derived: EBITDA 6,956 / group revenue 24,613.95 x 100 = 28.26 -> 28.3 (PDF p.22 + p.294).",
+      "HC-007 derived: group trade receivables 1,053.95 / group revenue 24,613.95 x 365 = 15.6 days (PDF p.184 + p.294).",
+      "HC-012 (diagnostics subsector rule): core pathology services revenue share = sale of services 23,514.42 / total 23,516.15 x 100 = 99.99 (audited revenue note, PDF p.216 — the note states the entire revenue from contracts with customers is for pathological investigation services).",
+      "Quality PASS grounded under PA-010 by documented absence of adverse official action (0 warning letter / import alert / Official Action / Form 483 occurrences); BRSR recall question: voluntary recalls \"Not applicable since the Company operates in the service sector\"."
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "LAL2425-01-HC004",
+      "field": "HC-004",
+      "method": "DERIVED",
+      "value": 28.3,
+      "unit": "%",
+      "page": 22,
+      "quote": "EBITDA* (₹ in million) FY 21 4,363 FY 22 5,607 FY 23 4,898 FY 24 6,092 FY 25 6,956 (PDF p.22) ... Sale of services 24,612.22 22,265.02 Other operating revenues 1.73 1.39 24,613.95 (PDF p.294)",
+      "derivation": "6,956 / 24,613.95 x 100 = 28.26 -> 28.3",
+      "inputs": {
+        "ebitda": 6956,
+        "revenue": 24613.95
+      }
+    },
+    {
+      "extractionId": "LAL2425-02-HC007",
+      "field": "HC-007",
+      "method": "DERIVED",
+      "value": 15.6,
+      "unit": "days",
+      "page": 184,
+      "quote": "(ii) Trade receivables 14 1,053.95 874.66 (PDF p.184) ... Sale of services 24,612.22 22,265.02 Other operating revenues 1.73 1.39 24,613.95 (PDF p.294)",
+      "derivation": "1,053.95 / 24,613.95 x 365 = 15.60 -> 15.6 days",
+      "inputs": {
+        "receivables": 1053.95,
+        "revenue": 24613.95
+      }
+    },
+    {
+      "extractionId": "LAL2425-03-HC012",
+      "field": "HC-012",
+      "method": "DERIVED",
+      "value": 99.99,
+      "unit": "%",
+      "page": 216,
+      "quote": "Sale of services 23,514.42 21,249.24 Other operating revenues 1.73 1.39 23,516.15",
+      "derivation": "23,514.42 / 23,516.15 x 100 = 99.9927 -> 99.99",
+      "inputs": {
+        "serviceRevenue": 23514.42,
+        "totalRevenue": 23516.15
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed."
+    },
+    {
+      "field": "HC-004",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-007",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-012",
+      "presence": "PRESENT"
+    }
+  ],
+  "businessModel": "diagnostics",
+  "clinicalStanding": {
+    "standing": "PASS",
+    "genuine": true,
+    "inferred": false,
+    "basis": "No adverse official regulatory action disclosed; documented full-text absence of PA-010 classes; BRSR recalls not applicable (service sector).",
+    "evidencePage": 153,
+    "evidenceDoc": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+    "quote": "Voluntary recalls Not applicable since the Company operates in the service sector. However, it ensures that services are of superior quality for the benefit of our customers. Forced recalls [nil] (BRSR, PDF p.153); full-text scan: warning letter=0, import alert=0, Official Action=0, Form 483=0",
+    "pa010Class": "no adverse official action in period (inspection observations with response, VAI/EIR closure, or documented absence)"
+  },
+  "input": {
+    "HC-004": 28.3,
+    "HC-007": 15.6,
+    "HC-012": 99.99,
+    "qualityFlag": "PASS"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 0,
+      "revenue-quality": 90,
+      "profitability": 90,
+      "clinical-quality": 90,
+      "efficiency": 90
+    },
+    "composite": 90,
+    "clinicalQualityFail": false,
+    "notApplicable": [
+      "utilization"
+    ],
+    "coverage": {
+      "present": 4,
+      "required": 5,
+      "ratio": 0.8,
+      "missingFields": [
+        "HC-001"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "LAL-FY2025-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "7d56f019a212379629ad14634ba33ad0861ca3df0deb1ee96927bbc5cf114e0a",
+      "extractionSetDigest": "520d12f9aadb62460eb9582c82d0d4a0426ec6af0d183a11cc6619371cfbc68d",
+      "recordDigest": "2815fbd493a3d77aea11616fa08ca7d385076cbe4dd0a0e92a0f5118f9a77a98",
+      "provenanceDigest": "528de03e4184b88ab3e016da58cd2becde5a01bbdaf7c3ce2f03b0b47b32bb1b",
+      "extractions": 3,
+      "derived": 3,
+      "direct": 0,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 3,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "b367b447321bce43fcc8654fcfc042ddca153ce335508b5d835b2c1519cfc5ad"
+}

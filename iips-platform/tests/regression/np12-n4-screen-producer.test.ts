@@ -1174,14 +1174,16 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // PA-W11-VER-01 Rev 5 / Manifest Rev 14: hospitality (Rev 14 / VR v2 ref), consumer (ENTERED, Rev 14), healthcare (Rev 14) v3 metadata updated (was 8bdf67b712834f3c17c203546d68d3447ca8fff1).
     // Wave 3 (orders 5-8): insurance/utilities/capital-markets/energy v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification); Wave 4 (order 9): adapter guard-honesty note for sector.industrials. Posture unchanged: zero CERTIFIED, zero routable.
     // Wave 1C: sector.consumer flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried); liveQualificationAllowed/routingEligible stay false.
-    approvedBlob: '983768a8dbd7f77884474445ccc5b7044f4fbdab',
+    // Healthcare E-06 (W11-EV-HEALTHCARE-E06, 2026-12-21): sector.healthcare flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR healthcare-2026-12-21 (VERIFIED WITH LIMITATIONS; HC-R1 bound 90 / HC-R2 bound 25 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: 'd3a5e0cfe6f543498c91468c43896c3741059f5e',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
     referenceBlob: '99ccf7f27a0febfda5ba09d17b8c678066e39a7e',
     // Wave 1C: ConsumerEngineV3 thin host (agentV3 wrap) added to EngineApiAdapter.ts and 'sector.consumer' registered in ENGINE_FACTORY_V3 — dispatchable under apiVersion '3.0'; posture unchanged (zero CERTIFIED, zero routable, no silent fallback).
-    // Wave 2 (Batch 5 finish): HealthcareEngineV3 thin host added and 'sector.healthcare' registered — all seven registered v3 engines now factored; sector.healthcare stays PENDING_VERIFICATION (gate NOT ENTERED; E-06 corpus deferred).
-    approvedBlob: '322ef40b936a9267a3a2ad4d3881ef06ff6be9ef',
+    // Wave 2 (Batch 5 finish): HealthcareEngineV3 thin host added and 'sector.healthcare' registered — all seven registered v3 engines now factored.
+    // KEC-1 (93991250): WAIVED_BOUNCED end-to-end added the adapter 2.0 guard (54 lines) without re-pinning here; Healthcare E-06 (2026-12-21) re-pins the reviewed live bytes so index == worktree == approvedBlob. No adapter edit in the healthcare act itself.
+    approvedBlob: 'c274e4bede555db420e9b48d1060e144fbe879e8',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1231,9 +1233,10 @@ const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze
   'iips-platform/src/sector-engines/industrials/industrials-expected-outputs-2.0.0.json': '44f7dc972ae0beec548cb7fbef8b1a0c9c34c857',
   'iips-platform/src/sector-engines/industrials/industrials-validation-fixtures-2.0.0.json': '7087adb1c8567cedde8b9b65d73c48a801767302',
   'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV2.ts': '30659741556857f7e21e4b8cb82386576f3963d2',
-  'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV2.ts': 'fd228cb85276a080605aebb080f017e2d8e828de',
+  // KEC-1 (93991250) re-rolled the scored path (WAIVED_BOUNDED intra-quality renorm) without re-pinning; Healthcare E-06 (2026-12-21) re-pins the reviewed live bytes (index == worktree == approved).
+  'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV2.ts': '8f862b90b4ee0136459fc169197421ccb1441b2e',
   'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV2.ts': '48f92aa4ae22c774638593b30f72cc9a43b8ba0b',
-  'iips-platform/src/sector-engines/industrials/IndustrialsEngineV2.ts': '8576a276416576ed3e98638c20e81dac1ca6f644',
+  'iips-platform/src/sector-engines/industrials/IndustrialsEngineV2.ts': '8f264bcfa75859bd2c99450b798abe2fe29a5b43',
   'iips-platform/src/sector-engines/insurance/insurance-calibration-2.0.0.json': 'd36cd5010c5e7f00ffdfc824b9e45092f6d7055d',
   'iips-platform/src/sector-engines/insurance/insurance-golden-reference-2.0.0.json': 'afb17dc55c8b5f80d02877476e3552a475d9e65e',
   'iips-platform/src/sector-engines/insurance/insurance-expected-outputs-2.0.0.json': 'a57aba648d858f1ca0ea29bffcb38ec138b19f88',

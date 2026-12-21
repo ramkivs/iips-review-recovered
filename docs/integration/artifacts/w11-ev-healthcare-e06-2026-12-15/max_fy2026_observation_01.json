@@ -1,0 +1,183 @@
+{
+  "recordId": "MAX-FY2026-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "MAX-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Max Healthcare Institute Limited Annual Report 2025-26 (v2)",
+    "publisher": "Max Healthcare Institute Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+    "sha256": "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c",
+    "bytes": 14660266,
+    "locator": "Occupancy PDF p.122; audited consolidated results PDF p.127; consolidated balance sheet PDF p.219"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+      "sha256": "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c",
+      "bytes": 14660266
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Max Healthcare Institute Limited",
+    "identifier": "L72200MH2001PLC322854",
+    "identifierKind": "CIN",
+    "bindingPage": 3,
+    "bindingNote": "CIN printed at PDF p.3 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2026,
+  "fiscalYearLabel": "FY2025-26",
+  "periodEnd": "2026-03-31",
+  "perimeter": {
+    "subsector": "hospital",
+    "rules": [
+      "HC-004 derived on the operations basis used by peer issuers: (PBIDT - other income) / revenue from operations; issuer also prints PBIDT margin 28.2% on a total-income denominator (recorded, not used).",
+      "HC-007 derived from audited consolidated trade receivables (current 41,679 + non-current 7,915 lakh = 49,594 lakh = INR 495.94 crore) / revenue from operations 8,373 crore x 365.",
+      "Network-basis figures (gross revenue INR 10,538 crore, operating EBITDA INR 2,638 crore) are recorded in the filing but NOT mixed with the audited consolidated basis.",
+      "Quality PASS grounded under PA-010 by documented absence: 0 occurrences of \"warning letter\", \"import alert\", \"Official Action\", \"Form 483\"; BRSR product-recall question answered \"Not applicable\"."
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "MAX-01-HC001",
+      "field": "HC-001",
+      "method": "DIRECT",
+      "value": 76,
+      "unit": "%",
+      "page": 122,
+      "quote": "76% Occupancy in FY2025-26"
+    },
+    {
+      "extractionId": "MAX-02-HC004",
+      "field": "HC-004",
+      "method": "DERIVED",
+      "value": 26.8,
+      "unit": "%",
+      "page": 127,
+      "quote": "Revenue from operations 8,373 ... Other income 163 ... Profit before interest, depreciation, tax and exceptional items (PBIDT) 2,405",
+      "derivation": "(PBIDT - other income) / revenue from operations x 100 = (2,405 - 163) / 8,373 x 100 = 26.776 -> 26.8",
+      "inputs": {
+        "pbidt": 2405,
+        "otherIncome": 163,
+        "revenue": 8373
+      }
+    },
+    {
+      "extractionId": "MAX-03-HC007",
+      "field": "HC-007",
+      "method": "DERIVED",
+      "value": 21.6,
+      "unit": "days",
+      "page": 219,
+      "quote": "(i) Trade receivables 13 41,679 29,524 ... (ii) Trade receivables 13 7,915 8,875 (consolidated balance sheet, lakh)",
+      "derivation": "(41,679 + 7,915) lakh / 100 = 495.94 crore; 495.94 / 8,373 x 365 = 21.61 -> 21.6 days",
+      "inputs": {
+        "receivablesCurrentLakh": 41679,
+        "receivablesNonCurrentLakh": 7915,
+        "revenueCr": 8373
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-004",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-007",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-012",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed."
+    }
+  ],
+  "businessModel": "hospital",
+  "clinicalStanding": {
+    "standing": "PASS",
+    "genuine": true,
+    "inferred": false,
+    "basis": "No adverse official regulatory action disclosed; documented full-text absence of PA-010 classes in the staged AR.",
+    "evidencePage": 122,
+    "evidenceDoc": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+    "quote": "full-text scan of max_healthcare_institute_fy202526_ar_v2.pdf: warning letter=0, import alert=0, Official Action=0, Form 483=0; BRSR \"Details of instances of product recalls on account of safety issues: Not applicable\"",
+    "pa010Class": "no adverse official action in period (inspection observations with response, VAI/EIR closure, or documented absence)"
+  },
+  "input": {
+    "HC-001": 76,
+    "HC-004": 26.8,
+    "HC-007": 21.6,
+    "qualityFlag": "PASS"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 75,
+      "revenue-quality": 0,
+      "profitability": 90,
+      "clinical-quality": 90,
+      "efficiency": 90
+    },
+    "composite": 85.3,
+    "clinicalQualityFail": false,
+    "notApplicable": [
+      "revenue-quality"
+    ],
+    "coverage": {
+      "present": 4,
+      "required": 5,
+      "ratio": 0.8,
+      "missingFields": [
+        "HC-012"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "MAX-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "2eccdb0cd7afeeda307ab1a63f024d8e274f7d16a8dc45ce870225b8c1ecbc1f",
+      "extractionSetDigest": "f0488749c7a7ed24535a69b1d940f7064e7b5293b5e5225c91a6807b0ad1bb56",
+      "recordDigest": "ffd2dc1ce1449f1458e196344c26de32d853aa7c61032f369023e708496081a0",
+      "provenanceDigest": "75aac9b78a158af08fc25e55a79a56382cd57a5a8295de808f4fd351dfd87b53",
+      "extractions": 3,
+      "derived": 2,
+      "direct": 1,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 2,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "dbba49f8acde4b09abc002f99b52d56c8dcd1f24086d37cb84ce4bec69673a8a"
+}

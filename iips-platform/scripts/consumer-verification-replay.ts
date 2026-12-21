@@ -55,7 +55,7 @@ const CONSUMER_CAL_V1_PATH = 'iips-platform/src/sector-engines/consumer/consumer
 const CONSUMER_GOLDEN_PATH = 'iips-platform/src/sector-engines/consumer/consumer-golden-reference-1.0.0.json';
 const CONSUMER_ADM_PATH = 'handoff/consumer-e06-2026-12-13/CONSUMER-E06-ADM-2026-12-16.md';
 const CONSUMER_TIMING_PATH = 'handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md';
-const APPROVED_ENGINE_REGISTRY_BLOB = '983768a8dbd7f77884474445ccc5b7044f4fbdab';
+const APPROVED_ENGINE_REGISTRY_BLOB = 'd3a5e0cfe6f543498c91468c43896c3741059f5e';
 
 type BandRule = readonly [string, number, number] | readonly [string, number, number, number];
 

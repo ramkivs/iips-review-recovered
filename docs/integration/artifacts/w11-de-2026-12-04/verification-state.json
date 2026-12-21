@@ -43,7 +43,7 @@
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare is unchanged and remains unentered. Gate Revision 5 (e826bf06…, 2026-12-17) supersedes Revision 4 (cc895e26…, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded…) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479…). Gate Revision 6 (168a741b…, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06…, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06…, superseding archived 12-observation v1 9c8d3610… at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged — the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare E-06 entered 2026-12-15 under the grounded quality decision (8/8 entry criteria; dataset digest ecc6c7cc…; HC-R1/HC-R2 signed BOUNDED). Gate Revision 5 (e826bf06…, 2026-12-17) supersedes Revision 4 (cc895e26…, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded…) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479…). Gate Revision 6 (168a741b…, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06…, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06…, superseding archived 12-observation v1 9c8d3610… at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged — the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly. Healthcare E-06 entered 2026-12-15: 8 sealed real-issuer observations across FY2024-25 and FY2025-26 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2), 4/4 band families, 2 distinct clinical standings (6 PASS / 2 FAIL — Dr. Reddy's NMPA own-action), HC-007 path on 6, HC-012 NA path on 2 hospitals; dataset docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -312,15 +312,130 @@
       ]
     },
     {
-      "auditAgreementPercent": 0,
-      "auditSamplePercent": 0,
-      "bandFamiliesExercised": 0,
-      "datasetDigest": "",
+      "auditAgreementPercent": 100,
+      "auditSamplePercent": 100,
+      "bandFamiliesExercised": 4,
+      "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
       "engineId": "sector.healthcare",
       "estimatedObservations": 0,
-      "evidencePath": "",
-      "fiscalYears": 0,
-      "realIssuerObservations": 0
+      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15",
+      "fiscalYears": 2,
+      "realIssuerObservations": 8,
+      "businessModels": [
+        "hospital",
+        "pharma",
+        "diagnostics"
+      ],
+      "clinicalStandings": [
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "APOLLO-FY2026-OBSERVATION-01"
+        },
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "MAX-FY2026-OBSERVATION-01"
+        },
+        {
+          "standing": "FAIL",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "DREDDY-FY2025-OBSERVATION-01"
+        },
+        {
+          "standing": "FAIL",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "DREDDY-FY2026-OBSERVATION-01"
+        },
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "CIPLA-FY2025-OBSERVATION-01"
+        },
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "CIPLA-FY2026-OBSERVATION-01"
+        },
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "LAL-FY2025-OBSERVATION-01"
+        },
+        {
+          "standing": "PASS",
+          "genuine": true,
+          "inferred": false,
+          "recordId": "LAL-FY2026-OBSERVATION-01"
+        }
+      ],
+      "notApplicableObservations": [
+        {
+          "genuine": true,
+          "field": "HC-012",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
+          "recordId": "APOLLO-FY2026-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-012",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
+          "recordId": "MAX-FY2026-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+          "recordId": "DREDDY-FY2025-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+          "recordId": "DREDDY-FY2026-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+          "recordId": "CIPLA-FY2025-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+          "recordId": "CIPLA-FY2026-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
+          "recordId": "LAL-FY2025-OBSERVATION-01"
+        },
+        {
+          "genuine": true,
+          "field": "HC-001",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
+          "recordId": "LAL-FY2026-OBSERVATION-01"
+        }
+      ],
+      "hc007PathObservations": 6,
+      "hc012NaPathObservations": 2
     }
   ],
   "residualDispositions": [
@@ -381,34 +496,30 @@
       "signed": true
     },
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki) — healthcare E-06 corpus act, 2026-12-15",
+      "bound": 90,
+      "boundBasis": "Computed over the 8 frozen healthcare observations: for every record the composite is scored under quality PASS, FAIL and null with HealthcareScoreEngineV3, and the maximum pairwise delta is taken. Max delta = 90 pts (LAL-FY2026 thin record: clinical-quality is the only applicable pillar, so PASS=90 vs FAIL=0/null=0). Full-input records move at most 32.7 pts on this set and 20.0 pts at the clinical-quality weight 0.20 x 90. The tri-state is exercised on real filed evidence — 6 PASS + 2 FAIL (Dr. Reddy's NMPA action), genuine:true and inferred:false on every record — and a null standing drops the pillar instead of scoring a silent 0.",
+      "disposition": "BOUNDED",
       "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §8",
+      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
       "id": "HC-R1",
-      "note": "Clinical standing is tri-state. Measured on the running engine: PASS composite 72.0, FAIL 54.0, null 67.5 (pillar dropped and renormalised, never scored 0 into the composite). Absence never becomes a pass. Caller implementation deferred: no platform caller of HealthcareScoreEngineV3 exists and HealthcareEngine.ts is byte-identical to baseline 5ca181c7. PA-approved as BOUNDED under PA-W11-DK-01 D-7 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
-      "paApproved": "PA-W11-DK-01 D-7",
-      "paApprovedAt": "2026-12-07",
-      "proposedBound": 5.5,
-      "proposedDisposition": "BOUNDED",
-      "signed": false
+      "note": "HC-R1 (clinical standing — no governed source; tri-state qualityFail caller migration): grounded on the corpus side by deriving every standing from filed evidence under PA-010 and by proving the V3 scorer handles all three states (PASS at clinicalQuality.pass=90, FAIL at fail=0, null dropped + renormalised). Bound is the worst-case composite effect of the standing on this set.",
+      "outstanding": "",
+      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
+      "signed": true
     },
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki) — healthcare E-06 corpus act, 2026-12-15",
+      "bound": 25,
+      "boundBasis": "Computed over the 8 frozen healthcare observations: for every MISSING banded input the composite is re-scored with the value supplied at both band edges (HC-001/HC-004/HC-012 at 0 and 100, HC-007 at 0 and 1000 days) and the max |delta| vs the as-built composite is taken = 25 pts (HC-012 edges 40 vs 90 on the revenue-quality weight 0.20 where the other pillars hold). Presence caps on this set: HC-007 present on 6/8 (efficiency usable 75 pct), HC-012 present on 3/8 + genuine NOT_APPLICABLE on 2/8 (closed hospital rule, non-empty notes) + MISSING on 3/8 (revenue-quality usable 37.5 pct). Caps are carried in the dataset limitations and the verification record.",
+      "disposition": "BOUNDED",
       "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §9",
+      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
       "id": "HC-R2",
-      "note": "Efficiency pillar requires a CLOSING receivables balance (RECEIVABLE_DAYS, policy gate CLOSING_BALANCE_DENOMINATOR). Measured: with HC-007 absent the engine drops efficiency and renormalises, composite 78.5 vs 72.0 present (movement 6.5). Usable set capped at qualification. PA-approved as BOUNDED under PA-W11-DK-01 D-8 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
-      "paApproved": "PA-W11-DK-01 D-8",
-      "paApprovedAt": "2026-12-07",
-      "proposedBound": 6.5,
-      "proposedDisposition": "BOUNDED",
-      "signed": false
+      "note": "HC-R2 (closing receivables / dataset dependence): HC-007 path exercised on 6 observations (floor 1); HC-012 NA path exercised on the 2 hospital observations with genuine non-empty notes (floor 1). Every absent input is MISSING with a stated reason — 0 estimated observations in the set (§5.1). Bound = worst-case composite effect of supplying the missing inputs at band edges.",
+      "outstanding": "",
+      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
+      "signed": true
     }
   ],
   "revision": 7,
@@ -446,7 +557,16 @@
       "title": "Sector Reviewer"
     }
   ],
-  "stateStatus": "ENTERED — sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
-  "updatedAt": "2026-12-21",
-  "updatedBy": "Principal / Program Authority (Ramki) — hospitality VR v2 (SM-10) post-merge on main ad6310dd (PR #844), Rev 4 / Acceptance Rev 8 / Manifest Rev 13; V-08..V-10 and V-12 (RD-01..RD-05) unwaived"
+  "stateStatus": "ENTERED — sector.hospitality, sector.consumer and sector.healthcare (E-06) frozen and returned",
+  "updatedAt": "2026-12-15",
+  "updatedBy": "Principal / Program Authority (Ramki) — healthcare E-06 corpus freeze (8 sealed observations, dataset ecc6c7cc…) + HC-R1/HC-R2 computed bounds; hospitality and consumer entries unchanged",
+  "healthcareE06Entry": {
+    "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+    "engineId": "sector.healthcare",
+    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
+    "observationCount": 8,
+    "status": "ENTERED",
+    "enteredAt": "2026-12-15",
+    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-HEALTHCARE-E06 dataset freeze (grounded quality decision, 2026-12-15)"
+  }
 }
