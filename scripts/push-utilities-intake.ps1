@@ -40,7 +40,7 @@
 .NOTES
   Prerequisites: git on PATH; run from anywhere (repo root is auto-detected
   from the script location unless -RepoRoot is given); 'gh' CLI only needed
-  when -CreatePR is used. PDFs are committed as-is (binary) — keep drops to
+  when -CreatePR is used. PDFs are committed as-is (binary) - keep drops to
   filing PDFs only; the bundle manifest (utl-corpus-manifest.json) binds them
   by SHA-256, so do not rename files after hashing.
 #>
@@ -70,7 +70,7 @@ param(
     # Repo root override. Default: parent folder of this script's folder.
     [string]$RepoRoot = '',
 
-    # Open a pull request after pushing (prepared only — this script never merges).
+    # Open a pull request after pushing (prepared only - this script never merges).
     [switch]$CreatePR,
     [string]$PRTitle = 'Utilities intake raw PDFs (operator-supplied)'
 )
@@ -126,7 +126,7 @@ try {
     git fetch origin $BaseBranch | Out-Null
     $dirty = git status --porcelain
     if ($dirty) {
-        throw "Working tree is dirty — commit or stash first so unrelated changes are not swept in:`n$dirty"
+        throw "Working tree is dirty - commit or stash first so unrelated changes are not swept in:`n$dirty"
     }
 
     # --- Branch ----------------------------------------------------------------
