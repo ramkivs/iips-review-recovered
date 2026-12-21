@@ -71,6 +71,9 @@ import { loadEnergyCalibrationV3 } from '../sector-engines/energy/calibration/En
 import { ConsumerScoreEngineV3 } from '../sector-engines/consumer/scoring/ConsumerScoreEngineV3';
 import { loadConsumerCalibrationV3 } from '../sector-engines/consumer/calibration/ConsumerCalibrationV3';
 import type { ConsumerInput } from '../sector-engines/consumer/metrics/ConsumerMetrics';
+import { HealthcareScoreEngineV3 } from '../sector-engines/healthcare/scoring/HealthcareScoreEngineV3';
+import { loadHealthcareCalibrationV3 } from '../sector-engines/healthcare/calibration/HealthcareCalibrationV3';
+import { loadHealthcareCalibration } from '../sector-engines/healthcare/calibration/HealthcareCalibration';
 
 import {
   CERTIFIED_ENGINES,
@@ -706,9 +709,103 @@ export class ConsumerEngineV3 implements SectorPlugin {
   onComplete(): void { /* no-op */ }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Wave 2 (Batch 5 finish) — healthcare v3.0.0 plugin (the agentV3    */
+/*  wrap for IES-009). Thin host over the pinned                      */
+/*  `HealthcareScoreEngineV3` + `healthcare-calibration-3.0.0` pair,   */
+/*  capabilities exactly metrics/scoring/calibration. Verdict is a     */
+/*  pure read of the frozen v1.0.0 verdict bands (the 3.0.0 profile    */
+/*  declares none — the insurance v3 precedent of reading the prior    */
+/*  generation's bands), sorted ascending exactly as HealthcareDecision*/
+/*  does; override flags are NOT applied (SectorPlugin contract).      */
+/*  Absent inputs are renormalised NOT_APPLICABLE by the scorer —      */
+/*  never a neutral default; `qualityFlag` maps FAIL -> 'FAIL', absent */
+/*  -> not-governed (clinical-quality NA), anything else -> 'PASS'     */
+/*  (v1 HealthcareEngine parity: only 'FAIL' fails). The registry      */
+/*  entry stays PENDING_VERIFICATION — this wrap only makes it         */
+/*  dispatchable; the E-06 real-filing corpus, PA-W11-VER-01 and       */
+/*  promotion are a separate act.                                      */
+/* ------------------------------------------------------------------ */
+
+export class HealthcareEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.healthcare',
+    sectorFamily: 'Healthcare',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.healthcare',
+    sectorFamily: 'Healthcare',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-009 v3.0' },
+  };
+
+  private readonly calibration = loadHealthcareCalibrationV3();
+  private readonly scoreEngine = new HealthcareScoreEngineV3(this.calibration);
+  private readonly verdictBands = [...loadHealthcareCalibration().verdictMapping].sort(
+    (a, b) => a.minScore - b.minScore,
+  );
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+
+    const hcFields = ['HC-001', 'HC-002', 'HC-003', 'HC-004', 'HC-005', 'HC-006', 'HC-007', 'HC-008', 'HC-009', 'HC-010', 'HC-011', 'HC-012'] as const;
+    // Partial input is deliberate: the v3 scorer marks absent metrics NOT_APPLICABLE and
+    // renormalises over what is present instead of reaching for a neutral default.
+    const metrics = finiteMetrics(raw, hcFields);
+    const quality: 'PASS' | 'FAIL' | null =
+      raw.qualityFlag === undefined || raw.qualityFlag === null
+        ? null
+        : raw.qualityFlag === 'FAIL'
+          ? 'FAIL'
+          : 'PASS';
+
+    const score = this.scoreEngine.score(metrics, quality);
+    const verdict = verdictFromMinScoreBands(this.verdictBands, score.composite);
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      { composite: score.composite, ...score.pillars },
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicable],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
   'sector.consumer': () => new ConsumerEngineV3(),
+  'sector.healthcare': () => new HealthcareEngineV3(),
   'sector.insurance': () => new InsuranceEngineV3(),
   'sector.utilities': () => new UtilitiesEngineV3(),
   'sector.capital-markets': () => new CapitalMarketsEngineV3(),

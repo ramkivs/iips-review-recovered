@@ -3,9 +3,10 @@
  *
  * Verifies the first ENGINE_FACTORY_V3 route end to end through the governed adapter:
  *   - W-R2 registry posture: sector.hospitality VERIFIED (VR v4, LIM-RD02-HM010 carried),
- *     sector.consumer / sector.healthcare still PENDING_VERIFICATION, zero CERTIFIED,
- *     every v3 entry non-routable and non-live-qualifiable.
- *   - listEngines('3.0') lists the three registered v3 entries with registry posture.
+ *     sector.consumer VERIFIED (VR v2), sector.healthcare + the Wave-3 four still
+ *     PENDING_VERIFICATION, zero CERTIFIED, every v3 entry non-routable and
+ *     non-live-qualifiable.
+ *   - listEngines('3.0') lists the seven registered v3 entries with registry posture.
  *   - execute apiVersion '3.0' on sector.hospitality: COMPLETED, engineVersion '3.0.0',
  *     verificationStatus VERIFIED, composite/pillars/verdict from HospitalityScoreEngineV3
  *     + hospitality-calibration-3.1.0, deterministic across runs.
@@ -16,7 +17,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { EngineApiAdapter, ApiValidationError } from '../../src/integration/EngineApiAdapter';
+import { EngineApiAdapter, ApiValidationError, makeRegisteredEngineV3 } from '../../src/integration/EngineApiAdapter';
 import {
   CERTIFIED_ENGINES_V3,
   getEngineEntryV3,
@@ -171,14 +172,14 @@ test("execute '3.0' on an unknown engine is DENIED with reason uncertified-capab
   assert.equal(res.reason, 'uncertified-capability');
 });
 
-test('registered-but-unfactored v3 engines fail loudly with factory-missing (zero fallback)', () => {
-  /* Wave 1C factored sector.consumer (see v3-consumer-api.test.ts); healthcare waits for its wave. */
-  for (const engineId of ['sector.healthcare']) {
+test('every registered v3 engine is factored — factory-missing is unreachable on the v3 route (zero fallback)', () => {
+  /* Wave 2 finished the Batch 5 cohort: sector.healthcare is factored too
+   * (v3-healthcare-api.test.ts); no registered engine may be factory-missing. */
+  for (const { engineId } of CERTIFIED_ENGINES_V3) {
     assert.equal(isRegisteredEngineV3(engineId), true, `${engineId} is registered`);
-    assert.throws(
-      () => adapter.execute({ apiVersion: '3.0', engineId, requestId: 'x', inputs: {} }),
-      (e: unknown) => e instanceof Error && /factory-missing/.test(e.message) && e.message.includes(engineId),
-      `${engineId} has no v3 plugin yet — the dispatch must fail loudly, never fall back to v1`,
+    assert.doesNotThrow(
+      () => makeRegisteredEngineV3(engineId),
+      `${engineId} must have a v3 plugin — a registered engine failing factory-missing would be a governance defect`,
     );
   }
 });
