@@ -297,6 +297,66 @@
           "r6PriceInr": null
         }
       }
+    },
+    {
+      "inputId": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES",
+      "printedLabel": "Investments in associates and joint ventures (consolidated, equity-accounted)",
+      "basis": "NIL_OR_BELOW_ROUNDING_CONSOLIDATED_NOTE_10",
+      "locators": [
+        {
+          "period": "FY23",
+          "sourceFile": "FY 2022–23 Integrated Annual Report.pdf",
+          "pdfPage": 109,
+          "note": "10",
+          "alsoOnPages": [
+            141
+          ],
+          "alsoNote": "AOC-1 Part B p.141"
+        },
+        {
+          "period": "FY24",
+          "sourceFile": "FY 2023–24 Integrated Annual Report.pdf",
+          "pdfPage": 112,
+          "note": "10",
+          "alsoOnPages": [
+            144
+          ],
+          "alsoNote": "AOC-1 Part B p.144"
+        },
+        {
+          "period": "FY25",
+          "sourceFile": "AR_27014_KEC_2024_2025_A_18072025165456.pdf",
+          "pdfPage": 123,
+          "note": "10",
+          "alsoOnPages": [
+            156
+          ],
+          "alsoNote": "AOC-1 Part B p.156"
+        },
+        {
+          "period": "FY26",
+          "sourceFile": "AR_30057_KEC_2025_2026_A_13078882_29072026201039.pdf",
+          "pdfPage": 130,
+          "note": "10",
+          "alsoOnPages": [
+            163
+          ],
+          "alsoNote": "AOC-1 Part B p.163"
+        }
+      ],
+      "printedAs": {
+        "FY23": "nil/below rounding",
+        "FY24": "nil/below rounding",
+        "FY25": "nil/below rounding",
+        "FY26": "nil/below rounding"
+      },
+      "values": {
+        "FY23": 0.0,
+        "FY24": 0.0,
+        "FY25": 0.0,
+        "FY26": 0.0
+      },
+      "verificationNote": "2026-12-21: operator Note 10 + AOC-1 Part B locator set; in-repo scan kec_note10_jv_scan.txt corroborates the structure — no equity-accounted associate/JV carrying values appear in any hit context across the four ARs. The only named 'Associate' entity, Swallow Associates LLP (26.36% -> 25.45%), is a shareholder in KEC itself (share-capital note), not an investee. Al-Sharif JV (51.10%, Saudi Arabia) and other project JVs are Ind AS 111 joint operations ('not jointly controlled' per Note 50(a)/49(a)), proportionately consolidated — correctly outside L-036. Note 10 table pages themselves are locator-asserted (keyword scan, not full-page dumps)."
     }
   ],
   "audit": {
@@ -326,6 +386,16 @@
         "check": "Aftermarket revenue-share disposition (all indexed hit pages snippet-verified)",
         "result": "NOT_DISCLOSED FY24-FY26",
         "detail": "21/21 hit pages searched operator-side; hits are stores/spares inventory and consumption lines only. Consequence: aftermarketShare remains unresolvable under v2.0.0 (field is ALWAYS required, no NOT_APPLICABLE path per PA-B4-NA-GUARD) — a PA ruling input, not an intake-resolvable gap. KEC cannot qualify under the v2.0.0 profile unless the PA grants a bounded treatment."
+      },
+      {
+        "check": "L-036 associates/JV carrying value (Note 10 + AOC-1 Part B, FY23-FY26)",
+        "result": "NIL_OR_BELOW_ROUNDING — logged as-is",
+        "detail": "Scan corroboration: Al-Sharif JV = joint operation (Ind AS 111, proportionate consolidation; undistributed JO earnings are small equity lines, e.g. (34.80)/24.00 cr); EJP KEC JV dissolved 31-Mar-2025; Swallow Associates LLP is a KEC shareholder, not an investee. Residual PA confirmation: EV-bridge treatment of joint operations (share of JO debt/cash already in consolidated lines) — a treatment question, not an intake gap."
+      },
+      {
+        "check": "Order-intake basis wording (PA-PH-A-11 net-of-cancellations) across AR corpus",
+        "result": "UNPROVEN_IN_AR_CORPUS — AR corpus exhausted",
+        "detail": "kec_intake_basis_scan.txt: 12 'cancel' hits corpus-wide, all demat-nomination/guarantee-discharge boilerplate ('discharged, cancelled or have expired', cancelled cheque leaf, nomination opt-out). Intake figures are presented without any gross/net definition. Remaining route: one earnings-release/investor-presentation check (bounded, optional); if also silent, basis acceptance becomes a PA question (bounded residual on asserted intake) — orderGrowth stays provisional until then."
       }
     ],
     "aftermarketCoverageHistory": {
@@ -369,7 +439,7 @@
       "blocks": [
         "orderGrowth evidentiary standing (IN_ORDER_GROWTH_YOY_PCT derivation basis)"
       ],
-      "note": "Produce the intake-definition wording from the MD&A/results presentation slice. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
+      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
     },
     {
       "item": "Aftermarket share — NOT_DISCLOSED (proven); PA ruling input",
@@ -379,11 +449,11 @@
       "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
     },
     {
-      "item": "INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES extraction",
+      "item": "L-036 associates/JV — RESOLVED as evidenced nil (Note 10); Ind AS 111 joint-operation EV-bridge treatment = PA confirmation",
       "blocks": [
-        "evEbitda completeness (L-036 leg) once price exists"
+        "evEbitda (L-036 leg) — no longer an intake blocker; PA to confirm JO treatment in EV bridge"
       ],
-      "note": "WI8 bundle recorded this as not representable under schema V1. Before any real EV computation the consolidated balance-sheet carrying value must be extracted (Note 10 / equity-accounted investees page dump) or a true NIL_BY_DISCLOSURE evidenced — do not carry a nil forward on assumption."
+      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
     }
   ],
   "fixtureProbe": {
@@ -403,13 +473,13 @@
       "backlog": "RESOLVED (value carries the unit-basis caveat below)"
     },
     "refused": {
-      "evEbitda": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent",
+      "evEbitda": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent (L-036 leg now evidenced nil FY23-FY26; joint-operation EV-bridge treatment is a PA confirmation, not an intake gap)",
       "fcfYield": "DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING — R-6 price absent",
       "aftermarketShare": "MISSING / FIELD_METRIC_ABSENT — now proven NOT_DISCLOSED (snippet-verified 2026-12-21); remains blocking under v2.0.0 absent a PA ruling (no NA path exists for this field)"
     },
     "caveats": [
       "Unit basis: bundle/delta line items are INR crore as printed; governed V6 datasets carry line items in INR and the IN_ORDER_BOOK metric normalises from INR_CRORE, so the probe's backlog field value is inflated x10^7. Ratios formed wholly within one side (margins, debt/EBITDA, growth, exposures) are unaffected. A real governed build must convert line items crore -> INR.",
-      "NIL_BY_DISCLOSURE bindings were supplied for CURRENT_INVESTMENTS / NON_CONTROLLING_INTEREST / PREFERENCE_CAPITAL / INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES per the bundle notReported record — fixture bindings only; the associates/JV carrying value is still owed real extraction before any EV computation.",
+      "NIL bindings supplied for CURRENT_INVESTMENTS / NON_CONTROLLING_INTEREST / PREFERENCE_CAPITAL per the bundle notReported record; INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES now evidenced nil/below-rounding FY23-FY26 (Note 10 + AOC-1 Part B, scan-corroborated) with Al-Sharif classified as an Ind AS 111 joint operation (PA confirmation on EV-bridge treatment).",
       "orderGrowth resolved arithmetically on asserted intake; evidentiary standing remains provisional until the PA-PH-A-11 net-of-cancellations basis wording is produced.",
       "Probe only: registry posture untouched (PENDING_VERIFICATION, liveQualificationAllowed=false); PA-B4-QUAL-01 remains NOT PASSED."
     ]
