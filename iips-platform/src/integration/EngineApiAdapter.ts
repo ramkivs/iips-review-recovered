@@ -68,6 +68,9 @@ import { loadCapitalMarketsCalibrationV3 } from '../sector-engines/capital-marke
 import type { CapitalMarketsMetricValues } from '../sector-engines/capital-markets/metrics/CapitalMarketsMetrics';
 import { EnergyScoreEngineV3 } from '../sector-engines/energy/scoring/EnergyScoreEngineV3';
 import { loadEnergyCalibrationV3 } from '../sector-engines/energy/calibration/EnergyCalibrationV3';
+import { ConsumerScoreEngineV3 } from '../sector-engines/consumer/scoring/ConsumerScoreEngineV3';
+import { loadConsumerCalibrationV3 } from '../sector-engines/consumer/calibration/ConsumerCalibrationV3';
+import type { ConsumerInput } from '../sector-engines/consumer/metrics/ConsumerMetrics';
 
 import {
   CERTIFIED_ENGINES,
@@ -615,8 +618,97 @@ export class EnergyEngineV3 implements SectorPlugin {
   onComplete(): void { /* no-op */ }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Wave 1C — consumer v3.0.0 plugin (the deferred agentV3 wrap)       */
+/*                                                                     */
+/*  Same contract as HospitalityEngineV3 / the Wave-3 hosts: thin host  */
+/*  over the pinned `ConsumerScoreEngineV3` + `consumer-calibration-3.0.0` */
+/*  pair, capabilities exactly metrics/scoring/calibration, verdict a  */
+/*  pure read of the calibration verdict bands, absent inputs          */
+/*  renormalised NOT_APPLICABLE by the scorer — never a neutral        */
+/*  default. `brandLoyalty` (PA 030 REJECT) and `fcfYield` (PA 032     */
+/*  HOLD) are out of the scored path and are never read here;          */
+/*  `capital-efficiency` is NA on every assessment by D-3. The          */
+/*  registry entry is already VERIFIED (VR v2); this wrap only makes   */
+/*  it dispatchable — it does not change certification, routing or     */
+/*  live-qualification posture.                                        */
+/* ------------------------------------------------------------------ */
+
+export class ConsumerEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.consumer',
+    sectorFamily: 'Consumer',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.consumer',
+    sectorFamily: 'Consumer',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-013 v3.0' },
+  };
+
+  private readonly calibration = loadConsumerCalibrationV3();
+  private readonly scoreEngine = new ConsumerScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+
+    const segment = raw.segment;
+    if (typeof segment !== 'string' || !Object.prototype.hasOwnProperty.call(this.calibration.segments, segment)) {
+      throw new Error(`invalid segment: expected one of ${Object.keys(this.calibration.segments).join(', ')}`);
+    }
+
+    const scoredFields = ['revenueGrowth', 'priceContribution', 'marginResilience', 'ebitdaMargin', 'debtEbitda', 'peRatio', 'roic'] as const;
+    // Partial input is deliberate: the v3 scorer marks absent metrics NOT_APPLICABLE and
+    // renormalises over what is present instead of reaching for a neutral default.
+    const metrics = finiteMetrics(raw, scoredFields);
+    const input = { segment, ...metrics } as ConsumerInput;
+
+    const score = this.scoreEngine.score(input);
+    const verdict = verdictFromMinMaxBands(this.calibration.verdictMapping, score.composite);
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      { composite: score.composite, ...score.pillars },
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicable],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
+  'sector.consumer': () => new ConsumerEngineV3(),
   'sector.insurance': () => new InsuranceEngineV3(),
   'sector.utilities': () => new UtilitiesEngineV3(),
   'sector.capital-markets': () => new CapitalMarketsEngineV3(),
