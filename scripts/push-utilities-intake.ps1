@@ -1,0 +1,186 @@
+<#
+.SYNOPSIS
+  Push operator-supplied raw filing PDFs into the repository on a NEW evidence branch.
+
+.DESCRIPTION
+  Copies PDF files from an operator raw-filings folder (default:
+  G:\W05_Filings\UTILITIES\raw) into an evidence bundle directory in the repo
+  (default: evidence\real-issuer\W11-EV-UTILITIES-INTAKE\raw), commits them on a
+  new branch (default: evidence/utilities-intake-raw, created from origin/main),
+  and pushes the branch. Optionally opens a pull request (never merges).
+
+  Modelled on the operator pattern of push-healthcare-intake.ps1: copy raw PDFs
+  -> new evidence branch -> commit -> push. This copy is parameterised so it can
+  be reused for any intake (healthcare, next utilities leg, energy, ...): change
+  -SourceDir, -BundleDir, -BranchName and -CommitMessage only.
+
+  Safety: aborts if the working tree is dirty (so unrelated local changes are
+  never swept into the evidence commit). Supports -WhatIf for a dry run.
+
+.EXAMPLE
+  # Utilities (defaults as above):
+  powershell -ExecutionPolicy Bypass -File scripts\push-utilities-intake.ps1
+
+.EXAMPLE
+  # Dry run first:
+  powershell -ExecutionPolicy Bypass -File scripts\push-utilities-intake.ps1 -WhatIf
+
+.EXAMPLE
+  # Reuse for a healthcare raw drop:
+  powershell -ExecutionPolicy Bypass -File scripts\push-utilities-intake.ps1 `
+    -SourceDir 'G:\W05_Filings\HEALTHCARE\raw' `
+    -BundleDir 'evidence\real-issuer\W11-EV-HEALTHCARE-INTAKE\raw' `
+    -BranchName 'evidence/healthcare-intake-raw' `
+    -CommitMessage 'Healthcare intake: raw filing PDFs (operator-supplied)'
+
+.EXAMPLE
+  # ...and open a PR (prepared only, never merged) with:
+  ... -CreatePR -PRTitle 'Utilities intake raw PDFs (operator-supplied)'
+
+.NOTES
+  Prerequisites: git on PATH; run from anywhere (repo root is auto-detected
+  from the script location unless -RepoRoot is given); 'gh' CLI only needed
+  when -CreatePR is used. PDFs are committed as-is (binary) — keep drops to
+  filing PDFs only; the bundle manifest (utl-corpus-manifest.json) binds them
+  by SHA-256, so do not rename files after hashing.
+#>
+[CmdletBinding(SupportsShouldProcess = $true)]
+param(
+    # Operator raw-filings folder holding the PDFs to push.
+    [string]$SourceDir = 'G:\W05_Filings\UTILITIES\raw',
+
+    # Repo evidence bundle folder (relative to repo root) receiving the copies.
+    [string]$BundleDir = 'evidence\real-issuer\W11-EV-UTILITIES-INTAKE\raw',
+
+    # New evidence branch to create from origin/<BaseBranch> and push.
+    [string]$BranchName = 'evidence/utilities-intake-raw',
+
+    # Branch the evidence branch is created from.
+    [string]$BaseBranch = 'main',
+
+    # Optional explicit file list (names inside SourceDir). Default: all *.pdf.
+    [string[]]$Files = @(),
+
+    # Optional extra files (by name, from SourceDir) to copy alongside PDFs,
+    # e.g. -ExtraFiles 'utilities_manifest.json'.
+    [string[]]$ExtraFiles = @(),
+
+    [string]$CommitMessage = 'Utilities intake: raw filing PDFs (operator-supplied, hash-bound in bundle corpus manifest)',
+
+    # Repo root override. Default: parent folder of this script's folder.
+    [string]$RepoRoot = '',
+
+    # Open a pull request after pushing (prepared only — this script never merges).
+    [switch]$CreatePR,
+    [string]$PRTitle = 'Utilities intake raw PDFs (operator-supplied)'
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+function Invoke-Step {
+    param([string]$What, [scriptblock]$Body)
+    if ($PSCmdlet.ShouldProcess($What, 'Execute')) { & $Body }
+}
+
+# --- Resolve repo root -------------------------------------------------------
+if (-not $RepoRoot) {
+    $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+}
+Push-Location $RepoRoot
+try {
+    Write-Host "Repo root : $RepoRoot"
+    Write-Host "SourceDir : $SourceDir"
+    Write-Host "BundleDir : $BundleDir (under repo root)"
+    Write-Host "Branch    : $BranchName (from origin/$BaseBranch)"
+    Write-Host ''
+
+    # --- Validate source -----------------------------------------------------
+    if (-not (Test-Path -LiteralPath $SourceDir -PathType Container)) {
+        throw "SourceDir not found: $SourceDir (plug in the drive / fix the path, or pass -SourceDir)."
+    }
+    $sourceFiles = @()
+    if ($Files.Count -gt 0) {
+        foreach ($name in $Files) {
+            $p = Join-Path $SourceDir $name
+            if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw "Listed file not found: $p" }
+            $sourceFiles += Get-Item -LiteralPath $p
+        }
+    } else {
+        $sourceFiles = @(Get-ChildItem -LiteralPath $SourceDir -Filter '*.pdf' -File | Sort-Object Name)
+    }
+    foreach ($name in $ExtraFiles) {
+        $p = Join-Path $SourceDir $name
+        if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { throw "Extra file not found: $p" }
+        $sourceFiles += Get-Item -LiteralPath $p
+    }
+    if ($sourceFiles.Count -eq 0) { throw "No files to copy in $SourceDir (expected *.pdf files, or pass -Files)." }
+    Write-Host "Files to push ($($sourceFiles.Count)):"
+    foreach ($f in $sourceFiles) {
+        $hash = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+        Write-Host ('  {0,-42} {1,12:N0} bytes  sha256:{2}...' -f $f.Name, $f.Length, $hash.Substring(0, 16))
+    }
+    Write-Host ''
+
+    # --- Guard: clean working tree ------------------------------------------
+    git fetch origin $BaseBranch | Out-Null
+    $dirty = git status --porcelain
+    if ($dirty) {
+        throw "Working tree is dirty — commit or stash first so unrelated changes are not swept in:`n$dirty"
+    }
+
+    # --- Branch ----------------------------------------------------------------
+    Invoke-Step "git checkout -B $BranchName origin/$BaseBranch" {
+        $existing = git branch --list $BranchName
+        if ($existing) {
+            git checkout $BranchName | Out-Null
+            Write-Host "Switched to existing local branch $BranchName"
+        } else {
+            git checkout -b $BranchName "origin/$BaseBranch" | Out-Null
+            Write-Host "Created branch $BranchName from origin/$BaseBranch"
+        }
+    }
+
+    # --- Copy into bundle -------------------------------------------------------
+    $targetDir = Join-Path $RepoRoot $BundleDir
+    Invoke-Step "New-Item -ItemType Directory -Force $targetDir; copy $($sourceFiles.Count) file(s)" {
+        New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
+        foreach ($f in $sourceFiles) {
+            Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $targetDir $f.Name) -Force
+        }
+        Write-Host "Copied $($sourceFiles.Count) file(s) to $BundleDir"
+    }
+
+    # --- Stage + commit ---------------------------------------------------------
+    Invoke-Step "git add $BundleDir; git commit" {
+        git add -- $BundleDir
+        $staged = git diff --cached --name-only
+        if (-not $staged) {
+            Write-Host 'Nothing new to commit (bundle already up to date on this branch).'
+        } else {
+            git commit -m $CommitMessage | Out-Null
+            Write-Host "Committed:"
+            git log -1 --oneline
+        }
+    }
+
+    # --- Push ---------------------------------------------------------------------
+    Invoke-Step "git push -u origin $BranchName" {
+        git push -u origin $BranchName
+    }
+
+    # --- Optional PR (prepared only, never merged) --------------------------------
+    if ($CreatePR) {
+        Invoke-Step "gh pr create --base $BaseBranch --head $BranchName" {
+            $url = gh pr create --base $BaseBranch --head $BranchName --title $PRTitle `
+                --body 'Operator-supplied raw filing PDFs for the evidence bundle (hash-bound in the bundle corpus manifest). Prepared per PA instruction; not for merge yet.'
+            Write-Host "PR prepared (NOT merged): $url"
+        }
+    }
+
+    Write-Host ''
+    Write-Host 'Done. Branch pushed (not merged). Next: verify hashes against the bundle manifest on that branch.'
+}
+finally {
+    Pop-Location
+}
