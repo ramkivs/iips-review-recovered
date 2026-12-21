@@ -1,8 +1,8 @@
 {
   "specId": "W11-EV-INSNL-INTAKE-001",
-  "status": "DRAFT_PROPOSED_SLATE_AWAITING_PA_CONFIRMATION",
+  "status": "CONFIRMED_BY_PA_OPERATOR_DOWNLOAD_AUTHORIZED",
   "prepared": "2026-12-21",
-  "authorityContext": "PA-W11-VER-01 Gate Rev 7: sector.insurance (IES-007) registered v3.0.0 PENDING_VERIFICATION. Wave-3 corpus spec v0.5.0 requires for this engine EV-2 (IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22, non-life NL-30 forms) and E-06 (frozen real-filing corpus IM-001..IM-008, CONSOLIDATED scope). Life legs frozen SS16.569 (LIC, fingerprint 042493c8...). Outstanding: the non-life issuer leg (EV-2 NL-30 + E-06) recorded in the LIC freeze. PA selected this leg as the next step 2026-12-21 (tracker SS16.579). This draft prepares intake evidence structure ONLY: it authorises no download, qualification, freeze, or registry movement. Corpus spec and registry are NOT mutated by this intake. Downloads gated on PA slate confirmation + explicit authorisation (Energy SS16.575 pattern).",
+  "authorityContext": "PA-W11-VER-01 Gate Rev 7: sector.insurance (IES-007) registered v3.0.0 PENDING_VERIFICATION. Wave-3 corpus spec v0.5.0 requires for this engine EV-2 (IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22, non-life NL-30 forms) and E-06 (frozen real-filing corpus IM-001..IM-008, CONSOLIDATED scope). Life legs frozen SS16.569 (LIC, fingerprint 042493c8...). Outstanding: the non-life issuer leg (EV-2 NL-30 + E-06) recorded in the LIC freeze. PA selected this leg as the next step 2026-12-21 (tracker SS16.579). This draft prepares intake evidence structure ONLY: it authorises no download, qualification, freeze, or registry movement. Corpus spec and registry are NOT mutated by this intake. Downloads gated on PA slate confirmation + explicit authorisation (Energy SS16.575 pattern). PA slate CONFIRMED 2026-12-21 (SS16.580): ICICI Lombard Leg 1 Primary FY24-FY26; NIACL Leg 1 Backup INACTIVE (activate only if primary prints fail fail-closed checks); Star Health + GIC Re remain QUARANTINED_PENDING_PA_DECISION with zero slots; HDFC Ergo EXCLUDED_UNLISTED. Downloads authorised for primary to operator-side raw; operator pushes to evidence branch evidence/insurance-nonlife-intake-raw; agent custody re-hash before any extraction.",
   "issuerSelection": {
     "engineId": "sector.insurance",
     "ies": "IES-007",
@@ -30,7 +30,9 @@
         "subsector": "general",
         "archetype": "GENERAL_INSURER",
         "rationale": "Largest private-sector listed general insurer; annual reports publish IRDAI-format revenue account / profit & loss / balance sheet, solvency disclosure, and combined-ratio reporting — exercises IM-001/IM-002/IM-007 on filed figures.",
-        "confirmedByPA": false
+        "confirmedByPA": true,
+        "confirmedAt": "2026-12-21",
+        "downloadAuthorised": true
       },
       {
         "legPriority": "Leg 1 (Backup)",
@@ -39,7 +41,9 @@
         "subsector": "general",
         "archetype": "GENERAL_INSURER",
         "rationale": "PSU general insurer; fallback only if primary prints fail fail-closed checks. Slots drafted, NOT authorised.",
-        "confirmedByPA": false
+        "confirmedByPA": true,
+        "confirmedAt": "2026-12-21",
+        "downloadAuthorised": false
       }
     ],
     "excludedPendingPADecision": [
@@ -137,14 +141,15 @@
     "Scope: E-06 insurance leg is CONSOLIDATED per corpus spec; segmental revenue-account sub-tables are context components only."
   ],
   "authAndSourceModes": {
-    "downloads": "NOT AUTHORISED in this draft. On PA confirmation: operator downloads AR PDFs (+ NL-30 return if posted) to operator-side raw dir and pushes to evidence branch evidence/insurance-nonlife-intake-raw (new branch off current arena HEAD); agent re-hashes from origin objects before any extraction (F1/custody pattern SS16.576).",
+    "downloads": "AUTHORISED (SS16.580) for Leg 1 Primary ICICI Lombard FY24-FY26 annual reports only. Backup NIACL NOT authorised (inactive). Operator pushes PDFs to evidence branch evidence/insurance-nonlife-intake-raw; agent re-hashes from origin objects before extraction (F1/custody pattern SS16.576). NL-30 standalone return: include only if publicly posted by insurer/IRDAI and record URL; absence fail-closed at extraction.",
     "filenameConvention": "Proposed slot filenames INSNL-* (canonical = operator-pushed names at custody; mapping recorded in addendum, NRG/ENR precedent).",
     "urlProvenance": "Operator to record source URLs at push (Energy SS16.576 lesson: hashes recorded, URLs not — non-blocking but requested)."
   },
   "operatorInstructions": [
-    "Await PA slate confirmation + download authorisation (this draft).",
-    "On authorisation: download FY24/FY25/FY26 annual reports for confirmed primary (backup only if directed); record URL, bytes, SHA-256, pages per file.",
-    "Push to evidence/insurance-nonlife-intake-raw; do not rename to slot IDs (canonical pushed names preserved)."
+    "DONE: awaits PA confirmation — superseded SS16.580 (slate confirmed, downloads authorised for primary).",
+    "Download ICICI Lombard annual reports FY24, FY25, FY26 (+ insurer-published NL-30 return PDF if publicly posted; record URL either way).",
+    "Record per file: source URL, bytes, SHA-256, page count. Push to new branch evidence/insurance-nonlife-intake-raw off arena HEAD 8921fc2; keep operator filenames (canonical at custody).",
+    "Do NOT download NIACL (backup inactive), Star Health, or GIC Re (quarantined, zero slots)."
   ],
   "boundaries": "Spec v0.5.0 untouched (top NOT_ASSEMBLED, frozenAt null); registry untouched (sector.insurance PENDING_VERIFICATION); LIC freeze 042493c8.../SS16.569, Utilities c073fadb.../SS16.573, HDFCAMC bfa80c02.../SS16.565, Energy 9f3ebbe0.../SS16.578 and custody addenda SS16.571/SS16.576 byte-untouched; PR #876 unmerged."
 }

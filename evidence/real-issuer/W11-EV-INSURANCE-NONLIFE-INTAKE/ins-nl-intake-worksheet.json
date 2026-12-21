@@ -1,6 +1,6 @@
 {
   "worksheetId": "INSNL-INTAKE-WORKSHEET-001",
-  "status": "DRAFT_PROPOSED_NOT_AUTHORIZED",
+  "status": "CONFIRMED_BY_PA_OPERATOR_DOWNLOAD_AUTHORIZED_PRIMARY_ONLY",
   "prepared": "2026-12-21",
   "specRef": "ins-nl-intake-spec.json (W11-EV-INSNL-INTAKE-001)",
   "slots": [
@@ -13,7 +13,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY24",
       "slotClass": "CORE_EV2_E06",
-      "status": "PROPOSED_NOT_AUTHORIZED",
+      "status": "CONFIRMED_BY_PA",
       "bytes": null,
       "pages": null,
       "sha256": null,
@@ -21,7 +21,8 @@
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+        "DOWNLOADS_AUTHORIZED_SS16580",
+        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
       ]
     },
     {
@@ -33,7 +34,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY25",
       "slotClass": "CORE_EV2_E06",
-      "status": "PROPOSED_NOT_AUTHORIZED",
+      "status": "CONFIRMED_BY_PA",
       "bytes": null,
       "pages": null,
       "sha256": null,
@@ -41,7 +42,8 @@
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+        "DOWNLOADS_AUTHORIZED_SS16580",
+        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
       ]
     },
     {
@@ -53,7 +55,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY26",
       "slotClass": "CORE_EV2_E06",
-      "status": "PROPOSED_NOT_AUTHORIZED",
+      "status": "CONFIRMED_BY_PA",
       "bytes": null,
       "pages": null,
       "sha256": null,
@@ -61,7 +63,8 @@
       "http_status": null,
       "dedupOfSlot": null,
       "caveats": [
-        "AWAITING_PA_SLATE_CONFIRMATION_SS16579"
+        "DOWNLOADS_AUTHORIZED_SS16580",
+        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
       ]
     },
     {
