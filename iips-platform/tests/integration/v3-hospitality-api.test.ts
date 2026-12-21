@@ -39,7 +39,7 @@ const FULL_INPUT: Record<string, unknown> = {
   roic: 12,
 };
 
-test('W-R2 posture: hospitality VERIFIED, consumer/healthcare PENDING, nothing CERTIFIED or routable', () => {
+test('W-R2 posture: hospitality + consumer VERIFIED, healthcare PENDING, nothing CERTIFIED or routable', () => {
   const hospitality = getEngineEntryV3('sector.hospitality');
   assert.ok(hospitality, 'sector.hospitality must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(hospitality.verificationStatus, 'VERIFIED', 'VR v4 registry eligibility is realised as VERIFIED');
@@ -48,11 +48,17 @@ test('W-R2 posture: hospitality VERIFIED, consumer/healthcare PENDING, nothing C
   assert.equal(hospitality.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
   assert.equal(hospitality.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
 
-  for (const engineId of ['sector.consumer', 'sector.healthcare']) {
-    const entry = getEngineEntryV3(engineId);
-    assert.ok(entry, `${engineId} must remain registered`);
-    assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION', `${engineId} is not part of this promotion`);
-  }
+  const consumer = getEngineEntryV3('sector.consumer');
+  assert.ok(consumer, 'sector.consumer must be registered in CERTIFIED_ENGINES_V3');
+  assert.equal(consumer.verificationStatus, 'VERIFIED', 'VR v2 registry eligibility is realised as VERIFIED');
+  assert.match(consumer.readinessCertificate, /VERIFIED WITH LIMITATIONS/, 'the bounded-waiver posture travels with the entry');
+  assert.match(consumer.readinessCertificate, /LIM-V08-COHORT/, 'the carried cohort limitation stays visible');
+  assert.equal(consumer.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
+  assert.equal(consumer.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+
+  const healthcare = getEngineEntryV3('sector.healthcare');
+  assert.ok(healthcare, 'sector.healthcare must remain registered');
+  assert.equal(healthcare.verificationStatus, 'PENDING_VERIFICATION', 'sector.healthcare is not part of this promotion');
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 7, 'three original v3 entries + four Wave-3 entries (order 5–8)');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
@@ -69,7 +75,7 @@ test("listEngines('3.0') returns the seven registered v3 entries with registry p
   assert.equal(hospitality.calibrationVersion, '3.1.0');
   assert.equal(hospitality.verificationStatus, 'VERIFIED');
   const consumer = list.engines.find((e) => e.engineId === 'sector.consumer');
-  assert.equal(consumer?.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(consumer?.verificationStatus, 'VERIFIED');
   assert.equal(list.provenance.certifiedCount, 7);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
 });

@@ -1173,7 +1173,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
     // PA-W11-VER-01 Rev 5 / Manifest Rev 14: hospitality (Rev 14 / VR v2 ref), consumer (ENTERED, Rev 14), healthcare (Rev 14) v3 metadata updated (was 8bdf67b712834f3c17c203546d68d3447ca8fff1).
     // Wave 3 (orders 5-8): insurance/utilities/capital-markets/energy v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification); Wave 4 (order 9): adapter guard-honesty note for sector.industrials. Posture unchanged: zero CERTIFIED, zero routable.
-    approvedBlob: '605d1f1663aba4f54c8d7a162fc3d4f814734f64',
+    // Wave 1C: sector.consumer flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried); liveQualificationAllowed/routingEligible stay false.
+    approvedBlob: '983768a8dbd7f77884474445ccc5b7044f4fbdab',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
