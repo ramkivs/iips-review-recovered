@@ -4,6 +4,8 @@
 
 Values are reported percentages; changes are **Q2 minus Q1 in percentage points**, calculated from displayed rounded values. They are not relative percentage changes. No ratio is silently annualised or recalculated from underlying financials.
 
+The fixed, local, holding-free JSON comparison can be reproduced from the repository root with `iips-platform/node_modules/.bin/tsx handoff/banking-historical-quarter-review-2026-12-13/compare-reported-ratios.ts`. It reads the existing Q2 constants without modifying them and emits no composite. Focused checks: `iips-platform/node_modules/.bin/tsx --test handoff/banking-historical-quarter-review-2026-12-13/test_compare_reported_ratios.ts`.
+
 ## HDFC Bank
 
 | Reported measure | Q1 | Q2 snapshot | Change (pp) |
