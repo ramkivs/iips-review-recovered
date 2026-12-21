@@ -438,7 +438,7 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 7, 'seven v3 entries exist (3 + Wave-3 four)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 14, '8 v2 + 6 v3 (hospitality VERIFIED; Wave-3 four PENDING)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 13, '8 v2 + 5 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; Wave-3 four PENDING)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
@@ -1354,7 +1354,7 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });
 
-test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + consumer v1 NOT VERIFIED; v4 VERIFIED WITH LIMITATIONS)', () => {
+test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + consumer v1 NOT VERIFIED; hospitality v4 + consumer v2 VERIFIED WITH LIMITATIONS)', () => {
   const template = buildVerificationRecordTemplate();
   const templateKeys = Object.keys(template).sort();
   const verifyRecord = (path: string, expectedDigest: string, expectedEngineId: string) => {
@@ -1453,6 +1453,34 @@ test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + 
   assert.deepEqual(
     cv1.exit.filter((c: any) => c.status === 'INSUFFICIENT_DATA').map((c: any) => c.id),
     ['V-10'],
+  );
+
+  /* Consumer v2 (2026-12-20, Rev 6, Wave 1C bounded-waiver dispositions + recorded PA sign-off,
+   * candidate e761b819) — VERIFIED WITH LIMITATIONS; VR v1 stays preserved byte-identical. */
+  const cv2 = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-consumer-2026-12-20-v2.json'));
+  assert.deepEqual(Object.keys(cv2).sort(), templateKeys, 'consumer VR v2 top-level keys must match template');
+  const { digest: cv2Digest, ...cv2Body } = cv2;
+  assert.equal(cv2Digest, 'da70a31522e89678dd29ecaa202655afa5aeac9e60959cea8e91293bbb172fcf');
+  assert.equal(digestOf(cv2Body), cv2Digest, 'consumer VR v2 canonical digest must reproduce');
+  assert.equal(cv2.gateId, GATE_ID);
+  assert.equal(cv2.gateRevision, 6); /* frozen Rev 6 record; the live gate is Rev 7 */
+  assert.equal(cv2.engineId, 'sector.consumer');
+  assert.equal(cv2.candidate.sha, 'e761b8193858ea4220ecdcd51fdb45cea1c63304');
+  assert.equal(cv2.candidate.acceptanceDigest, frozenRev9Acceptance.digest);
+  assert.equal(cv2.candidate.manifestDigest, frozenRev9Manifest.digest);
+  assert.equal(cv2.candidate.ladderDigest, frozenRev9Ladder.digest);
+  assert.equal(cv2.observations.realIssuerObservations, 14);
+  assert.equal(cv2.observations.datasetDigest, 'c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703');
+  assert.equal(cv2.entry.length, 8);
+  assert.equal(cv2.entry.every((e: any) => e.satisfied === true), true);
+  assert.equal(cv2.exit.length, 13);
+  assert.equal(cv2.exit.every((c: any) => c.status === 'SATISFIED'), true, 'every exit criterion is SATISFIED under the recorded Wave 1C dispositions');
+  assert.equal(cv2.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(cv2.outcome.registryEligible, true);
+  assert.equal(cv2.limitations.length, 5);
+  assert.deepEqual(
+    cv2.limitations.map((l: any) => l.id),
+    ['LIM-V08-COHORT', 'LIM-V09-SINGLE-SIDED', 'LIM-V10-REALSOURCE', 'LIM-W10-CONSUMER-04', 'LIM-V13-CANDIDATE-ERA'],
   );
 
   /* Hospitality v4 (2026-12-17, Rev 6, Path 1 bounded RD-02 waiver, candidate 289d7b19) — VERIFIED WITH LIMITATIONS. */

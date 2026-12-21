@@ -55,7 +55,7 @@ const CONSUMER_CAL_V1_PATH = 'iips-platform/src/sector-engines/consumer/consumer
 const CONSUMER_GOLDEN_PATH = 'iips-platform/src/sector-engines/consumer/consumer-golden-reference-1.0.0.json';
 const CONSUMER_ADM_PATH = 'handoff/consumer-e06-2026-12-13/CONSUMER-E06-ADM-2026-12-16.md';
 const CONSUMER_TIMING_PATH = 'handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md';
-const APPROVED_ENGINE_REGISTRY_BLOB = '605d1f1663aba4f54c8d7a162fc3d4f814734f64';
+const APPROVED_ENGINE_REGISTRY_BLOB = '983768a8dbd7f77884474445ccc5b7044f4fbdab';
 
 type BandRule = readonly [string, number, number] | readonly [string, number, number, number];
 
@@ -817,7 +817,12 @@ function main(): void {
       consumerTimingDoc: { path: CONSUMER_TIMING_PATH, ...sha256File(CONSUMER_TIMING_PATH) },
       frozenDataset: { path: CONSUMER_DATASET_PATH, ...sha256File(CONSUMER_DATASET_PATH) },
       evidenceCommit: ds.candidate.evidenceCommit,
-      note: '30 consumer source PDFs are archived on remote branch origin/evidence/consumer-e06-2026-12-13 (not checked out in main); PDF byte identity cannot be re-hashed locally without fetching that branch.',
+      sourceArchive: {
+        path: 'evidence/consumer-e06-source-archive',
+        checkedOutOnDisk: existsSync(resolve(REPO, 'evidence/consumer-e06-source-archive')),
+        rehashCommand: 'PYTHONPATH="$PWD/scripts:$PWD/.cache/consumer-pymupdf" python3 scripts/consumer_freeze_e06.py',
+      },
+      note: 'Wave 1C (V-13) landed the 30 consumer source PDFs to main at evidence/consumer-e06-source-archive (from origin/evidence/consumer-e06-2026-12-13 @ b7359b0b); scripts/consumer_freeze_e06.py re-hashes all 30 against the locked ledgers (exit 0, READY_NOT_WRITTEN, datasetSha256 c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703).',
     },
   };
 

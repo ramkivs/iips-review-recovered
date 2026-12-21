@@ -125,8 +125,8 @@ check(
 );
 check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-W11-EU totals 67 / 37 / 12',
-  /\| \*\*116\*\* \| \*\*67\*\* \| \*\*37\*\* \| \*\*12\*\* \|/.test(recon),
+  'reconciliation publishes the post-Wave-1C totals 68 / 36 / 12',
+  /\| \*\*116\*\* \| \*\*68\*\* \| \*\*36\*\* \| \*\*12\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
@@ -162,14 +162,15 @@ check('tracker records that no row moved', /zero rows move|no row moved|No row m
 check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
 const registry = read(REGISTRY);
-/* W11-DL / PA-W11-DK-01 D-2: the registry now carries three v3.0.0 entries. The absence assertion
- * is replaced by a stronger presence-and-posture assertion: they exist, and none is qualified. */
+/* W11-DL / PA-W11-DK-01 D-2: the registry now carries seven v3.0.0 entries (three original + Wave-3 four).
+ * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and none is certified or routable. */
 check('registry carries exactly seven v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 check('the seven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7 && /EngineRegistryEntryV3/.test(registry));
 check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. W-R2 flipped
- * sector.hospitality to VERIFIED (VR v4), so ten entries remain PENDING (8 v2 + consumer/healthcare). */
-check('fourteen entries remain PENDING_VERIFICATION (8 v2 + 6 v3)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 14);
+ * sector.hospitality to VERIFIED (VR v4) and Wave 1C flipped sector.consumer to VERIFIED (VR v2),
+ * so thirteen entries remain PENDING (8 v2 + healthcare + Wave-3 four). */
+check('thirteen entries remain PENDING_VERIFICATION (8 v2 + 5 v3)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 13);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 

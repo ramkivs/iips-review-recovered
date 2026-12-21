@@ -311,7 +311,7 @@ const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly seven v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('fourteen registry entries remain PENDING_VERIFICATION (8 v2 + 6 v3; hospitality VERIFIED via VR v4)', pendingFields === 14, String(pendingFields));
+check('thirteen registry entries remain PENDING_VERIFICATION (8 v2 + 5 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2)', pendingFields === 13, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 7);

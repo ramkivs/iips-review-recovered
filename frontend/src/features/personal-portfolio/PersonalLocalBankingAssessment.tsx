@@ -4,6 +4,7 @@
 import hdfc from './localHdfcAssessment.generated.json';
 import icici from './localIciciAssessment.generated.json';
 import sensitivity from './localBankingSensitivity.generated.json';
+import quarterComparison from './localBankingQuarterComparison.generated.json';
 import type { UserPortfolioHolding } from '../../api/userPortfolios';
 
 function matchesIsin(holding: UserPortfolioHolding, isin: string): boolean {
@@ -34,6 +35,25 @@ function SensitivityDetails({ isin, label, baseline }: { readonly isin: string; 
       </table>
     </div>
     <p>Growth, operating efficiency and valuation remain neutral 50 rather than measured. ICICI customer-assets NPA basis limits comparability with advances-based peer ratios.</p>
+  </details>;
+}
+
+function QuarterComparison() {
+  return <details>
+    <summary>Independent Q1–Q2 reported-ratio review</summary>
+    <p>This is a two-bank source review, independent of the portfolio above. It does not establish historical holdings or identity and is not a Q1 score, recommendation or backtest. Q1 values are review leads, not admitted scoring inputs; historical availability is not established for every field.</p>
+    <p>Q1 ended 30 June 2026; its working historical review cutoff is 12 September 2026 EOD IST. Q2 ended 30 September 2026; its existing snapshot cutoff is 13 December 2026 EOD IST. These are calendar dates, not trading-session claims. Changes are Q2 minus Q1 in percentage points, based on displayed values; no added annualisation.</p>
+    {quarterComparison.banks.map(bank => <div key={bank.bank} style={{ overflowX: 'auto' }}>
+      <h4>{bank.bank === 'HDFC' ? 'HDFC Bank' : 'ICICI Bank'}</h4>
+      <table aria-label={`${bank.bank} historical reported-ratio review`}>
+        <thead><tr><th scope="col">Ratio</th><th scope="col">Q1 %</th><th scope="col">Q2 %</th><th scope="col">Change (pp)</th><th scope="col">Basis and limitations</th></tr></thead>
+        <tbody>{bank.rows.map(row => <tr key={row.id}>
+          <th scope="row">{row.label}</th><td>{row.q1Percent}</td><td>{row.q2Percent}</td><td>{row.changePercentagePoints > 0 ? '+' : ''}{row.changePercentagePoints}</td><td>{row.caveat}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>)}
+    <p>ICICI issuer context from its later Q2 release: Q1 NIM excluding tax-refund interest was {quarterComparison.iciciNimContext.q1ExTaxRefundPercent}%, versus Q2 headline {quarterComparison.iciciNimContext.q2HeadlinePercent}%, a displayed difference of {quarterComparison.iciciNimContext.differencePercentagePoints} pp. Q2's refund benefit was described as negligible, not zero; this is not an exact adjusted change or an input to either score. The later release cannot establish Q1 cutoff availability.</p>
+    <p>Quarterly bands have not been validated; growth, operating efficiency and valuation remain neutral 50 in the existing Q2 scores. The Q1 ICICI NIM denominator is unverified. Customer-assets NPA and advances-based NPA ratios are not directly comparable. No W10/W11 historical safety is established.</p>
   </details>;
 }
 
@@ -80,6 +100,7 @@ export function PersonalLocalBankingAssessment({ holdings, enabled }: {
       </details> : null}
       {hasHdfc ? <SensitivityDetails isin={hdfc.isin} label="HDFC" baseline={hdfc.composite} /> : null}
       {hasIcici ? <SensitivityDetails isin={icici.isin} label="ICICI" baseline={icici.composite} /> : null}
+      <QuarterComparison />
     </section>
   );
 }
