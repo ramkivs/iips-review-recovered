@@ -1,7 +1,7 @@
 {
   "deltaId": "WI8-KEC-INDUSTRIALS-V2-DELTA",
   "specRef": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/delta-intake-v2-spec.json",
-  "status": "RULED_TREATMENTS_IMPLEMENTED_AWAITING_QUALIFICATION_ACT",
+  "status": "QUALIFIED_WITH_WAIVER_LIVE_PER_PA_ACT_SS16.563",
   "prepared": "2026-12-21",
   "issuerId": "IN:CIN:L45200MH2005PLC152061",
   "securityId": "IN:ISIN:INE389H01022",
@@ -448,7 +448,7 @@
       "blocks": [
         "evEbitda / fcfYield — unblocked on price; probe re-run 2026-12-21 resolves both (see fixtureProbe.rerun)"
       ],
-      "note": "Closes verified in-repo from raw BhavCopy files (hashes + KEC rows match; see item verificationNote). Residue is anchoring only: implemented R-6 wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
+      "note": "Closes verified in-repo from raw BhavCopy files (hashes + KEC rows match; see item verificationNote). Residue is anchoring only: implemented R-6 wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time). PA Qualification Act (§16.563): live assessments must refresh BhavCopy within the 7-day window; the archived ₹511.30 close is superseded as a live anchor (retained as probe evidence)."
     },
     {
       "item": "Order-intake basis — RULED KEC-3 ACCEPT_WITH_CAVEAT (effective on record)",
@@ -462,7 +462,7 @@
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
-      "note": "Governance waiver registry (GOV-WAIVER-01): WAIVED_BOUNDED resolution, intra-quality scorer renorm, tuple+expiry isolation; 19 regression tests. Ruled probe: 14/14 accounted, QUALIFIED with waivers. liveQualificationAllowed still false."
+      "note": "Governance waiver registry (GOV-WAIVER-01): WAIVED_BOUNDED resolution, intra-quality scorer renorm, tuple+expiry isolation; 19 regression tests. Ruled probe: 14/14 accounted, QUALIFIED with waivers. liveQualificationAllowed still false. Qualification live per PA Act §16.563 (QUALIFIED_WITH_WAIVER) while GOV-WAIVER-01 is unexpired."
     },
     {
       "item": "L-036 associates/JV — RULED KEC-4 CONFIRMED_OUTSIDE_L036 (effective on record)",
@@ -472,7 +472,7 @@
       "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
     },
     {
-      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL — IMPLEMENTED SS16.558 (93400ae)",
+      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL — IMPLEMENTED SS16.560 (93400ae)",
       "blocks": [
         "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
       ],
@@ -542,5 +542,18 @@
       "effect": "Ind AS 111 joint-operation treatment confirmed; L-036 stays 0.0 cr FY23-FY26.",
       "implementationStatus": "EFFECTIVE_ON_RECORD — no change (already the treated position)."
     }
-  ]
+  ],
+  "qualificationAct": {
+    "ref": "§16.563 (commit recorded with this update)",
+    "record": "../qualification-act.json",
+    "status": "QUALIFIED_WITH_WAIVER",
+    "liveQualificationEffect": "liveQualificationAllowed: true (issuer-level); engine registry flag unchanged (false, PA-W11-VER-01 posture — see qualification-act.json)",
+    "activeWaiver": "GOV-WAIVER-01 (proxyUsed:false, expires 2027-12-21, rulingRef Tracker §16.559/eda6fe4)",
+    "carriedCaveats": [
+      "KEC-3 intake basis (accept-with-caveat)",
+      "KEC-4 JV outside L-036",
+      "H1 FY27 NWC/net-debt drift ~Rs 7,793 cr (PA-stated; carried for live reassessment)"
+    ],
+    "priceAnchor": "Refresh BhavCopy within 7-day assessment window for live assessments; archived 511.30 @2026-03-30 superseded as live anchor (retained as probe evidence)."
+  }
 }

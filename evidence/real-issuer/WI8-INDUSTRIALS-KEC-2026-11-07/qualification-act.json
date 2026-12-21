@@ -1,0 +1,51 @@
+{
+  "act": "PA-QUALIFICATION-ACT",
+  "recordedAt": "2026-12-21",
+  "issuer": "KEC International Limited",
+  "issuerId": "IN:CIN:L45200MH2005PLC152061",
+  "engineId": "sector.industrials",
+  "engineVersion": "2.0.0",
+  "baseCommit": "9399125",
+  "trackerRef": "§16.563",
+  "qualificationStatus": "QUALIFIED_WITH_WAIVER",
+  "liveQualificationEffect": "liveQualificationAllowed: true (issuer-level effect of this act)",
+  "engineRegistryFlag": {
+    "liveQualificationAllowed": false,
+    "note": "The engine-level registry flag under PA-W11-VER-01 is unchanged by this issuer act — as with VERIFIED hospitality, which also carries false, and as asserted by w11-dc-check/w11-dd-check (15 falses). This act makes KEC's qualification live-effective; engine live capability is a separate gate act."
+  },
+  "activeWaiver": {
+    "waiverId": "GOV-WAIVER-01",
+    "proxyUsed": false,
+    "expiresOn": "2027-12-21",
+    "rulingRef": "Tracker §16.559 (commit eda6fe4)"
+  },
+  "ruledChecks": {
+    "requiredInputs": 14,
+    "requiredResolved": 13,
+    "waived": 1,
+    "evidenceRef": "delta-v2.json fixtureProbe.rerun; ruled-treatment probe §16.562 (evEbitda RESOLVED via KEC-2 bound-nil cash side, netDebt 4966.5 cr)"
+  },
+  "carriedCaveats": [
+    {
+      "id": "KEC-3",
+      "text": "Order-intake basis accepted with caveat (PA-PH-A-11): asserted order intake accepted for IN_ORDER_GROWTH_YOY_PCT with written caveat; basis unproven in the AR corpus (§16.560 numbering upstream)."
+    },
+    {
+      "id": "KEC-4",
+      "text": "Al-Sharif JV (51.10%) treated as Ind AS 111 joint operation outside L-036; L-036 = 0.0 cr stands."
+    },
+    {
+      "id": "H1-FY27-DRIFT",
+      "text": "H1 FY27 NWC/net-debt drift ~₹7,793 cr (PA-stated in this act; not evidenced in this bundle). The qualification rests on FY26 evidenced inputs (net debt 4,966.5 cr); the drift is carried as a caveat for any live reassessment and does not alter the FY26 ruled checks."
+    }
+  ],
+  "priceAnchor": {
+    "instruction": "Refresh BhavCopy within the 7-day assessment window for any live assessment (R-6 anchoring: price on/after filing knowledge, within 7 days before asOf).",
+    "supersededArchive": "Archived NSE close ₹511.30 @2026-03-30 (BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip in ingest-input/) is retained as probe evidence only and is superseded as a live price anchor."
+  },
+  "downstreamIsolation": [
+    "HDFCAMC remains unassembled (AMC-3 deferral unchanged; no freeze act taken)",
+    "Insurance intake is independent of this act (no dependency either way)"
+  ],
+  "gatePosture": "PA-B4-QUAL-01 and the PA-W11-VER-01 Rev 7 gate are unchanged by this issuer act (issuer qualification ≠ gate passage); engine registry posture (PENDING_VERIFICATION, liveQualificationAllowed: false) unchanged."
+}

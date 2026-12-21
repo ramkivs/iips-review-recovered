@@ -3403,7 +3403,9 @@ function profileV2(
  * described the certified `v1.0.0` contract only. This profile describes the contract
  * the v2 scorer actually reads. It is a readiness statement only — passing it does not
  * clear `PA-B4-QUAL-01` (recorded NOT PASSED) and `liveQualificationAllowed` stays
- * `false` in the engine registry.
+ * `false` in the engine registry (an engine-level PA-W11-VER-01 posture; an issuer-level
+ * PA qualification act — e.g. KEC `QUALIFIED_WITH_WAIVER`, tracker §16.563 — makes that
+ * issuer's qualification live-effective without changing the registry flag).
  */
 export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] = Object.freeze([
   profileV2('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V2),
