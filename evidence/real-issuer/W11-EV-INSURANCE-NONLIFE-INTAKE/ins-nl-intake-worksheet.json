@@ -13,7 +13,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY24",
       "slotClass": "CORE_EV2_E06",
-      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
       "bytes": 12384288,
       "pages": 351,
       "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
@@ -22,7 +22,8 @@
       "dedupOfSlot": null,
       "caveats": [
         "CUSTODY_VERIFIED_SS16582",
-        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
       ],
       "operator_file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
       "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
@@ -36,7 +37,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY25",
       "slotClass": "CORE_EV2_E06",
-      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
       "bytes": 12030687,
       "pages": 360,
       "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
@@ -45,7 +46,8 @@
       "dedupOfSlot": null,
       "caveats": [
         "CUSTODY_VERIFIED_SS16582",
-        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
       ],
       "operator_file": "annual-report-fy2025.pdf",
       "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf"
@@ -59,7 +61,7 @@
       "archetype": "GENERAL_INSURER",
       "vintage": "FY26",
       "slotClass": "CORE_EV2_E06",
-      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
       "bytes": 27611504,
       "pages": 366,
       "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
@@ -68,7 +70,8 @@
       "dedupOfSlot": null,
       "caveats": [
         "CUSTODY_VERIFIED_SS16582",
-        "NL30_PRESENCE_VERIFIED_AT_EXTRACTION"
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
       ],
       "operator_file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
       "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
