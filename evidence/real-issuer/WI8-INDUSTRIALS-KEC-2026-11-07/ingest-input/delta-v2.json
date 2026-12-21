@@ -458,7 +458,7 @@
       "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
     },
     {
-      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED — IMPLEMENTED SS16.562",
+      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED — IMPLEMENTED SS16.566",
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
@@ -508,7 +508,7 @@
     ],
     "rerun": {
       "date": "2026-12-21",
-      "label": "RULED-TREATMENT FINAL (KEC-1 waiver mechanism implemented + KEC-2; SS16.562)",
+      "label": "RULED-TREATMENT FINAL (KEC-1 waiver mechanism implemented + KEC-2; SS16.566)",
       "setup": "KEC-shaped V6 dataset (bundle FY25/FY26 values, bound nils as evidenced, BhavCopy close 511.30 @2026-03-30, asOf 2026-03-31; probe-only filedAt/observedAt anchoring + injected derived EBITDA/EBIT).",
       "result": "14/14 required accounted: 13 RESOLVED + aftermarketShare WAIVED (FIELD_WAIVED_BY_GOVERNANCE, GOV-WAIVER-01, proxyUsed:false). Engine state QUALIFIED with waivers surfaced (requiredInputs 14, requiredResolved 13); summary.fieldsWaived=1; limitation published. evEbitda RESOLVED (netDebt 4966.5cr; raw 82483737.526 fixture artefact = 11.26x unit-consistent). prepareEngineExecution PREPARED with waivedFields=[aftermarketShare]; adapter apiVersion 2.0 COMPLETED composite 56.4, quality pillar intra-renormalised, waivedFields echoed. liveQualificationAllowed remains false — qualification is a separate PA act."
     }

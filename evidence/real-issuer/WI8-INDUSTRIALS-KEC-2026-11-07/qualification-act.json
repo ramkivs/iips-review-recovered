@@ -23,7 +23,7 @@
     "requiredInputs": 14,
     "requiredResolved": 13,
     "waived": 1,
-    "evidenceRef": "delta-v2.json fixtureProbe.rerun; ruled-treatment probe §16.562 (evEbitda RESOLVED via KEC-2 bound-nil cash side, netDebt 4966.5 cr)"
+    "evidenceRef": "delta-v2.json fixtureProbe.rerun; ruled-treatment probe §16.566 (evEbitda RESOLVED via KEC-2 bound-nil cash side, netDebt 4966.5 cr)"
   },
   "carriedCaveats": [
     {
