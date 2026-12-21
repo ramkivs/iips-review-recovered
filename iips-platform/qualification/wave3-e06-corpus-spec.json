@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.4.0",
+  "specVersion": "0.5.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -294,7 +294,115 @@
       "requiredCorpora": [
         {
           "kind": "E-06",
-          "description": "Frozen E-06 corpus over the 10 EM fields, including the heavier operating disclosures: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted."
+          "description": "Frozen E-06 corpus over the 10 EM fields, including the heavier operating disclosures: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerIds": [
+              "ONGC",
+              "OIL",
+              "IOC"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-corpus-manifest.json",
+            "fingerprintSha256": "9f3ebbe0d1ffcdd5c11555da91153b0bdbc579efe801d7bbff1e271beca2fd7f",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.578 (seal prep SS16.577; custody SS16.576)",
+            "documentBinding": {
+              "NRG-L1-ONG-FY24": {
+                "file": "NRG-L1-ONG-FY24.pdf",
+                "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+                "pages": 712
+              },
+              "NRG-L1-ONG-FY25": {
+                "file": "NRG-L1-ONG-FY25.pdf",
+                "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+                "pages": 684
+              },
+              "NRG-L1-ONG-FY26": {
+                "file": "NRG-L1-ONG-FY26.pdf",
+                "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+                "pages": 684
+              },
+              "NRG-L1B-OIL-FY24": {
+                "file": "NRG-L1B-OIL-FY24.pdf",
+                "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+                "pages": 474
+              },
+              "NRG-L1B-OIL-FY25": {
+                "file": "NRG-L1B-OIL-FY25.pdf",
+                "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+                "pages": 472
+              },
+              "NRG-L1B-OIL-FY26": {
+                "file": "NRG-L1B-OIL-FY26.pdf",
+                "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+                "pages": 572
+              },
+              "NRG-L2A-IOC-FY24": {
+                "file": "NRG-L2A-IOC-FY24.pdf",
+                "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+                "pages": 454
+              },
+              "NRG-L2A-IOC-FY25": {
+                "file": "NRG-L2A-IOC-FY25.pdf",
+                "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+                "pages": 473
+              },
+              "NRG-L2A-IOC-FY26": {
+                "file": "NRG-L2A-IOC-FY26.pdf",
+                "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+                "pages": 448
+              },
+              "NRG-BRSR-ONG-FY25": {
+                "file": "NRG-BRSR-ONG-FY25.pdf",
+                "sha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+                "pages": 55,
+                "note": "BRSR sidecar; zero EM numerics (F8)"
+              },
+              "NRG-AGM-ONG-FY25": {
+                "file": "NRG-AGM-ONG-FY25.pdf",
+                "sha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+                "pages": 24,
+                "note": "AGM notice sidecar; zero EM numerics (F8)"
+              },
+              "NRG-AGM-ONG-FY26": {
+                "file": "NRG-AGM-ONG-FY26.pdf",
+                "sha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+                "pages": 12,
+                "note": "AGM notice sidecar; zero EM numerics (F8)"
+              }
+            },
+            "fieldsFrozen": [
+              "ebitdaMargin",
+              "revenueGrowth",
+              "debtEbitda",
+              "roce",
+              "reserveReplacement"
+            ],
+            "canonicalBasis": "Canonical mapping derivations on standalone-primary statements (PA D01 SS16.575; ONGC INR million converted x0.1 to Rs crore); EBITDA/ROCE pre-exceptional canonical (post-exceptional sensitivities carried); reserveReplacement as printed per vintage basis; ROCE PA 037 closing form at D01 scope (scope flag carried).",
+            "locks": [
+              "liftingCost MISSING upstream x6 (PA 019; no USD/boe print, no FX conversion, never 0); IOC NOT_APPLICABLE_DOWNSTREAM",
+              "reserveReplacement OIL-FY25 NOT_DISCLOSED_IN_VINTAGE (FY26 comparative 0.94 not promoted — PA calibration call); IOC NOT_APPLICABLE",
+              "productionGrowth + transitionMix NOT_DISCLOSED_AS_REPORTED canonical x9 (PA calibration call; IOC refining +5.44% derived sensitivity + ONGC Rs 1,006.50M renewable-capex print non-canonical context only)",
+              "NRG-BRSR-ONG-FY26 UNATTACHED_FAIL_CLOSED; attached BRSR/AGM sidecars zero EM numerics (F8)"
+            ],
+            "carriedCaveats": [
+              "D01 standalone-primary vs PA 037 consolidated ROCE evidence text — scope flag for calibration owner at PA-W11-VER-01",
+              "OIL-FY24/IOC-FY25 exceptional items below canonical pre-exceptional EBITDA (post-exceptional sensitivities carried)",
+              "Coal India REFUSED_FAIL_CLOSED (no mining enum); Reliance/GAIL PENDING_PA_DECISION — zero slots, outside core fingerprint",
+              "Source URLs unrecorded by operator — content bound by SHA-256 custody chain (SS16.576/SS16.577)"
+            ],
+            "outstandingLegs": [
+              "E-06 quarantined issuers: Coal India REFUSED_FAIL_CLOSED (no enum governance); Reliance (integrated?) + GAIL (midstream?) PENDING_PA_DECISION — no slots created",
+              "BRSR-FY26 sidecar cure (push+verify) or carry UNATTACHED_FAIL_CLOSED (zero numerics either way, F8)",
+              "liftingCost print source (upstream USD/boe) — no attached filing prints it; future canonical record is a PA 018/019 calibration decision",
+              "productionGrowth derived-from-levels promotion question (PA 018) — held NOT_DISCLOSED at freeze"
+            ]
+          }
         }
       ]
     }
