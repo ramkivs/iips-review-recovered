@@ -21,6 +21,7 @@ export {
 } from './mapping';
 export { FieldResolver, fieldQualification, normaliseClassification, type Resolution } from './resolve';
 export { IssuerQualificationError, qualifyIssuerToEngines } from './qualify';
+export { GOVERNANCE_WAIVERS, matchGovernanceWaiver, type GovernanceWaiver, type WaiverQuery } from './waivers';
 export {
   MATRIX_BEGIN,
   MATRIX_END,

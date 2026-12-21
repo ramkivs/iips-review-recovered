@@ -4,6 +4,10 @@
  * - Closed 6-segment enum ONLY (distributor / logistics / trading remain FIELD_SELECTOR_UNRESOLVED / fail closed).
  * - archetype (5-enum) strictly isolated from subsegment and never authorizes backlog NOT_APPLICABLE.
  * - Eliminates v1.0.0 NaN composite poisoning on omitted backlog by passing null into renorm().
+ * - Governance waiver (separate instrument, not NOT_APPLICABLE): a field declared waived must carry no
+ *   value, and the scorer renormalises strictly inside the affected pillar — for `aftermarketShare`, the
+ *   quality pillar over its remaining components. The waiver decision itself is taken at the qualification
+ *   layer under the governance waiver registry; this scorer only enforces the declared shape.
  */
 import type { IndustrialsInput } from '../metrics/IndustrialsMetrics';
 import type { IndustrialsCalibrationProfileV2 } from '../calibration/IndustrialsCalibrationV2';
@@ -26,8 +30,14 @@ function normaliseClassificationLocal(raw: string | null): string | null {
   return normalised === '' ? null : normalised;
 }
 
-export interface IndustrialsInputV2 extends Omit<IndustrialsInput, 'backlog'> {
+export interface IndustrialsInputV2 extends Omit<IndustrialsInput, 'backlog' | 'aftermarketShare'> {
   backlog?: number;
+  /**
+   * Fields declared WAIVED_BOUNDED under the governance waiver registry (qualification-layer decision).
+   * A waived field must carry no value here; the scorer renormalises strictly inside its pillar.
+   */
+  waivedFields?: readonly string[];
+  aftermarketShare?: number;
   readonly [key: string]: unknown;
 }
 
@@ -44,6 +54,8 @@ export interface IndustrialsScoreResultV2 {
   pillars: IndustrialsPillarsV2;
   composite: number;
   notApplicableFields: readonly string[];
+  /** Fields scored under a declared governance waiver (renormalised intra-pillar); echoed for audit. */
+  waivedFields: readonly string[];
   omittedPillars: readonly string[];
 }
 
@@ -51,12 +63,15 @@ export interface IndustrialsGuardContextV2 {
   readonly subsegment?: string | null;
   readonly archetype?: string | null;
   readonly notApplicableFields?: readonly string[];
+  readonly waivedFields?: readonly string[];
 }
 
 const APPLICABLE_SUBSECTORS = new Set(['capital-goods', 'aero-defense', 'eandc', 'electrical-equipment', 'diversified']);
 const NA_SUBSECTORS = new Set(['transportation']);
 const ALL_ARCHETYPES = new Set(['oem', 'aftermarket', 'epc', 'distributor', 'diversified']);
 const ALLOWED_NA_FIELDS = new Set(['backlog']);
+/** Fields waivable under a declared governance waiver. Distinct from the NOT_APPLICABLE whitelist above. */
+const ALLOWED_WAIVED_FIELDS = new Set(['aftermarketShare']);
 const REQUIRED_NUMERIC_ALWAYS = [
   'ebitdaMargin',
   'revenueGrowth',
@@ -64,7 +79,6 @@ const REQUIRED_NUMERIC_ALWAYS = [
   'evEbitda',
   'roce',
   'bookToBill',
-  'aftermarketShare',
   'fcfYield',
   'orderGrowth',
   'operatingMargin',
@@ -88,8 +102,9 @@ export class IndustrialsScoreEngineV2 {
 
   score(input: IndustrialsInputV2, guard?: IndustrialsGuardContextV2): IndustrialsScoreResultV2 {
     const raw = input as Record<string, unknown>;
-    const { subsegment, archetype, notApplicableFields } = this.validateGuard(raw, guard);
+    const { subsegment, archetype, notApplicableFields, waivedFields } = this.validateGuard(raw, guard);
     const backlogNa = notApplicableFields.includes('backlog');
+    const aftermarketWaived = waivedFields.includes('aftermarketShare');
 
     const nums: Record<string, number> = {};
     for (const field of REQUIRED_NUMERIC_ALWAYS) {
@@ -112,6 +127,20 @@ export class IndustrialsScoreEngineV2 {
       nums.backlog = bl;
     }
 
+    // Governance waiver channel (mirrors the backlog NA channel, separate instrument): a waived field
+    // must carry no value; unwaived, aftermarketShare stays required with its original refusal message.
+    if (aftermarketWaived) {
+      if (raw.aftermarketShare !== undefined) {
+        throw new Error('waived-field-value-contradiction: aftermarketShare declared WAIVED_BOUNDED but value was supplied');
+      }
+    } else {
+      const am = raw.aftermarketShare;
+      if (typeof am !== 'number' || !Number.isFinite(am)) {
+        throw new Error('missing-or-invalid required field aftermarketShare: must be finite number');
+      }
+      nums.aftermarketShare = am;
+    }
+
     const im001 = this.band('IM-001', nums.ebitdaMargin);
     const im002 = this.band('IM-002', nums.revenueGrowth);
     const im003 = this.band('IM-003', nums.debtEbitda);
@@ -119,14 +148,17 @@ export class IndustrialsScoreEngineV2 {
     const im005 = this.band('IM-005', nums.roce);
     const im006: number | null = backlogNa ? null : this.band('IM-006', nums.backlog);
     this.band('IM-007', nums.bookToBill); // validated declared metric
-    const im008 = this.band('IM-008', nums.aftermarketShare);
+    const im008: number | null = aftermarketWaived ? null : this.band('IM-008', nums.aftermarketShare);
     const im009 = this.band('IM-009', nums.fcfYield);
     const im010 = this.band('IM-010', nums.orderGrowth);
     const im011 = this.band('IM-011', nums.operatingMargin);
     const im012 = this.band('IM-012', nums.projectRiskExposure);
 
     const execution = (im001 + im011) / 2;
-    const quality = im008 * 0.4 + im011 * 0.35 + execution * 0.25;
+    // Quality: IM-008*0.40 + IM-011*0.35 + Execution*0.25. Under a declared waiver IM-008 is null and the
+    // pillar renormalises over 0.60 — strictly intra-quality; no other pillar or weight is touched. With
+    // IM-008 present the renormalisation divides by 1.0, i.e. the formula is numerically unchanged.
+    const quality = renorm(pair(im008, 0.4), [im011, 0.35], [execution, 0.25]);
     // PA-B4-NA-04: use null (never NaN) when backlog is authorized NA, renormalizing IM-010 (0.35) + IM-002 (0.25) over 0.60.
     const growth = renorm(pair(im006, 0.4), [im010, 0.35], [im002, 0.25]);
     const risk = im003 * 0.7 + im012 * 0.3;
@@ -161,6 +193,7 @@ export class IndustrialsScoreEngineV2 {
       pillars,
       composite,
       notApplicableFields: Object.freeze(notApplicableFields),
+      waivedFields: Object.freeze(waivedFields),
       omittedPillars: Object.freeze([]),
     };
   }
@@ -168,7 +201,7 @@ export class IndustrialsScoreEngineV2 {
   private validateGuard(
     raw: Record<string, unknown>,
     guard?: IndustrialsGuardContextV2,
-  ): { subsegment: string; archetype: string; notApplicableFields: string[] } {
+  ): { subsegment: string; archetype: string; notApplicableFields: string[]; waivedFields: string[] } {
     const rawGuard = raw.__naGuard as {
       schemaVersion?: unknown;
       subSegment?: unknown;
@@ -272,7 +305,31 @@ export class IndustrialsScoreEngineV2 {
       }
     }
 
-    return { subsegment, archetype, notApplicableFields: effectiveNa };
+    // Governance waiver channel: declared waivers only (guard context or direct input), closed allowlist.
+    // A field cannot be both NOT_APPLICABLE and WAIVED — the two instruments are disjoint by construction.
+    let waivedFields: string[] = [];
+    const rawWaived = guard?.waivedFields ?? raw.waivedFields;
+    if (rawWaived !== undefined) {
+      if (!Array.isArray(rawWaived)) throw new Error('waivedFields must be an array');
+      const seen = new Set<string>();
+      for (const item of rawWaived as unknown[]) {
+        if (typeof item !== 'string' || item.trim() === '') throw new Error('invalid waivedFields entry');
+        if (seen.has(item)) throw new Error(`duplicate waivedFields entry: ${item}`);
+        seen.add(item);
+        waivedFields.push(item);
+      }
+    }
+    waivedFields = [...new Set(waivedFields)].sort();
+    for (const field of waivedFields) {
+      if (!ALLOWED_WAIVED_FIELDS.has(field)) {
+        throw new Error(`unauthorized-waived-field: ${field} is not waivable on sector.industrials`);
+      }
+      if (effectiveNa.includes(field)) {
+        throw new Error(`waived-field-also-not-applicable: ${field} cannot be both WAIVED_BOUNDED and NOT_APPLICABLE`);
+      }
+    }
+
+    return { subsegment, archetype, notApplicableFields: effectiveNa, waivedFields };
   }
 }
 

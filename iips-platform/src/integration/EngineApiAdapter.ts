@@ -833,6 +833,8 @@ export interface EngineApiRequest {
   readonly subSegment?: string;
   readonly archetype?: string;
   readonly notApplicableFields?: readonly string[];
+  /** Fields declared WAIVED_BOUNDED under the governance waiver registry (qualification-layer decision). */
+  readonly waivedFields?: readonly string[];
 }
 
 export interface EngineApiMixedRequest {
@@ -842,6 +844,8 @@ export interface EngineApiMixedRequest {
   readonly subSegment?: string;
   readonly archetype?: string;
   readonly notApplicableFields?: readonly string[];
+  /** Fields declared WAIVED_BOUNDED under the governance waiver registry (qualification-layer decision). */
+  readonly waivedFields?: readonly string[];
   readonly engineVersionMode?: MixedVersionMode;
   readonly executionScope?: 'TEST_HARNESS_VERIFICATION' | 'LIVE_QUALIFICATION';
 }
@@ -860,6 +864,8 @@ export interface EngineApiResponse {
   readonly evidenceId?: string;
   readonly pillars?: Readonly<Record<string, number | null>>;
   readonly notApplicableFields?: readonly string[];
+  /** Fields scored under a declared governance waiver (WAIVED_BOUNDED); echoed from engine metadata. */
+  readonly waivedFields?: readonly string[];
   readonly omittedPillars?: readonly string[];
   readonly warnings?: readonly string[];
   readonly verificationStatus?: EngineV2VerificationStatus | 'CERTIFIED';
@@ -925,6 +931,8 @@ function normaliseClassification(raw: string | null): string | null {
 interface NaGuardRuleSpec {
   readonly selectorName: 'subSegment' | 'segment' | 'subsegment';
   readonly allowedNaFields: ReadonlySet<string>;
+  /** Fields waivable under a declared governance waiver on this engine. Absent = nothing waivable. */
+  readonly allowedWaivedFields?: ReadonlySet<string>;
   readonly pairedAllOrNone?: ReadonlySet<string>;
   readonly fieldRules: Readonly<Record<string, { readonly applicable: ReadonlySet<string>; readonly naAllowed: ReadonlySet<string> }>>;
   readonly validSubsectors?: ReadonlySet<string>;
@@ -983,6 +991,9 @@ const PA_B4_NA_GUARD_RULES: Readonly<Record<string, NaGuardRuleSpec>> = {
     selectorName: 'subsegment',
     // Strictly ['backlog'] only — aftermarketShare excluded in v2.0.0 per Part C §B.4.3.
     allowedNaFields: new Set(['backlog']),
+    // Governance waiver channel (separate instrument from NOT_APPLICABLE): aftermarketShare may be
+    // declared WAIVED_BOUNDED — value must be absent; the scorer renormalises intra-quality only.
+    allowedWaivedFields: new Set(['aftermarketShare']),
     validSubsectors: new Set([
       'capital-goods', 'aero-defense', 'transportation', 'eandc', 'electrical-equipment', 'diversified',
     ]),
@@ -1057,6 +1068,12 @@ export interface ValidatedNaGuard {
   readonly subSegment: string | null;
   readonly archetype: string | null;
   readonly notApplicableFields: readonly string[];
+  /**
+   * Declared governance waivers validated alongside the NA guard. Carried on this return value for the
+   * dispatch injection (as the direct `waivedFields` input key); the `__naGuard` envelope is unchanged
+   * in schema — the scorer reads waivers from the direct channel only.
+   */
+  readonly waivedFields: readonly string[];
 }
 
 export class ApiValidationError extends Error {
@@ -1200,11 +1217,40 @@ function validateAndBuildV2Guard(req: EngineApiRequest): ValidatedNaGuard {
     }
   }
 
+  // Governance waiver channel: same merge/agreement discipline as notApplicableFields, its own closed
+  // allowlist, and a value-contradiction guard. The waiver *decision* (issuer/period scope) is taken at
+  // the qualification layer under the registry; this guard enforces only the declared shape.
+  let topWaived: string[] | undefined;
+  let bodyWaived: string[] | undefined;
+  if (req.waivedFields !== undefined) topWaived = normalizeList(req.waivedFields, 'waivedFields');
+  if (inputs.waivedFields !== undefined) bodyWaived = normalizeList(inputs.waivedFields, 'inputs.waivedFields');
+  if (topWaived !== undefined && bodyWaived !== undefined) {
+    const a = [...topWaived].sort();
+    const b = [...bodyWaived].sort();
+    if (a.length !== b.length || a.some((x, idx) => x !== b[idx])) {
+      throw new ApiValidationError(422, 'waived-guard-contradiction: request waivedFields disagrees with inputs.waivedFields');
+    }
+  }
+  const effectiveWaived = [...new Set(topWaived ?? bodyWaived ?? [])].sort();
+  const allowedWaived = spec.allowedWaivedFields ?? new Set<string>();
+  for (const field of effectiveWaived) {
+    if (!allowedWaived.has(field)) {
+      throw new ApiValidationError(422, `unauthorized-waived-field: ${field} is not waivable on ${req.engineId}`);
+    }
+    if (Object.prototype.hasOwnProperty.call(inputs, field) && inputs[field] !== undefined) {
+      throw new ApiValidationError(422, `waived-field-value-contradiction: ${field} declared WAIVED_BOUNDED but value was supplied`);
+    }
+    if (effectiveNa.includes(field)) {
+      throw new ApiValidationError(422, `waived-field-also-not-applicable: ${field} cannot be both WAIVED_BOUNDED and NOT_APPLICABLE`);
+    }
+  }
+
   return {
     schemaVersion: 'b4-na-guard/2.0.0',
     subSegment: resolvedSub,
     archetype: resolvedArch,
     notApplicableFields: effectiveNa,
+    waivedFields: effectiveWaived,
   };
 }
 
@@ -1236,9 +1282,11 @@ function validateRequest(req: EngineApiRequest): { apiVersion: '1.0' | '2.0' | '
   if (req.apiVersion === '1.0') {
     if (
       req.notApplicableFields !== undefined ||
+      req.waivedFields !== undefined ||
       req.subSegment !== undefined ||
       req.archetype !== undefined ||
       Object.prototype.hasOwnProperty.call(req.inputs, 'notApplicableFields') ||
+      Object.prototype.hasOwnProperty.call(req.inputs, 'waivedFields') ||
       Object.prototype.hasOwnProperty.call(req.inputs, 'subSegment') ||
       Object.prototype.hasOwnProperty.call(req.inputs, '__naGuard')
     ) {
@@ -1424,6 +1472,9 @@ export class EngineApiAdapter {
       dispatchInputs = {
         ...req.inputs,
         __naGuard: guard,
+        // Declared governance waivers travel on the direct channel the scorer reads (never inside the
+        // frozen __naGuard envelope schema): present only when a waiver was actually declared.
+        ...(guard.waivedFields.length > 0 ? { waivedFields: guard.waivedFields } : {}),
       };
     }
     if (apiVersion === '3.0') {
@@ -1570,6 +1621,7 @@ export class EngineApiAdapter {
     const composite = typeof md.composite === 'number' ? md.composite : (md.composite as number | undefined);
     const pillars = (md.pillars && typeof md.pillars === 'object' ? md.pillars : undefined) as Readonly<Record<string, number | null>> | undefined;
     const notApplicableFields = Array.isArray(md.notApplicableFields) ? (md.notApplicableFields as string[]) : undefined;
+    const waivedFields = Array.isArray(md.waivedFields) ? (md.waivedFields as string[]) : undefined;
     const omittedPillars = Array.isArray(md.omittedPillars) ? (md.omittedPillars as string[]) : undefined;
     const warnings = Array.isArray(md.warnings) ? (md.warnings as string[]) : undefined;
 
@@ -1603,6 +1655,7 @@ export class EngineApiAdapter {
             verificationStatus,
             ...(pillars ? { pillars } : {}),
             ...(notApplicableFields ? { notApplicableFields } : {}),
+            ...(waivedFields ? { waivedFields } : {}),
             ...(omittedPillars ? { omittedPillars } : {}),
             ...(warnings && warnings.length > 0 ? { warnings } : {}),
           }
@@ -1662,6 +1715,7 @@ export class EngineApiAdapter {
             ...(req.subSegment !== undefined ? { subSegment: req.subSegment } : {}),
             ...(req.archetype !== undefined ? { archetype: req.archetype } : {}),
             ...(req.notApplicableFields !== undefined ? { notApplicableFields: req.notApplicableFields } : {}),
+            ...(req.waivedFields !== undefined ? { waivedFields: req.waivedFields } : {}),
           }
         : {}),
     });

@@ -427,7 +427,7 @@ function defaultTransformation(source: FieldSource, status: MappingStatus, reaso
   return 'case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match';
 }
 
-function materialize(engineId: string, declaration: FieldDeclaration): FieldMapping {
+function materialize(engineId: string, engineVersion: string, declaration: FieldDeclaration): FieldMapping {
   const reason = declaration.source.kind === 'NONE' ? declaration.source.reason : '';
   const balanceSheetDerivations: readonly DerivationId[] = [
     'GROSS_DEBT_TO_EBITDA_X',
@@ -479,6 +479,7 @@ function materialize(engineId: string, declaration: FieldDeclaration): FieldMapp
           : 'None: no governed source exists for this input.');
   return Object.freeze({
     engineId,
+    engineVersion,
     field: declaration.field,
     label: declaration.label,
     declaredType: declaration.type,
@@ -3340,7 +3341,7 @@ function profile(
     calibrationVersion: entry.calibrationProfile,
     declaredIn,
     hasIndexSignature,
-    fields: Object.freeze(fields.map((declaration) => materialize(engineId, declaration))),
+    fields: Object.freeze(fields.map((declaration) => materialize(engineId, entry.engineVersion, declaration))),
   });
 }
 
@@ -3390,7 +3391,7 @@ function profileV2(
     calibrationVersion: entry.calibrationProfile,
     declaredIn,
     hasIndexSignature,
-    fields: Object.freeze(fields.map((declaration) => materialize(engineId, declaration))),
+    fields: Object.freeze(fields.map((declaration) => materialize(engineId, entry.engineVersion, declaration))),
   });
 }
 
@@ -3402,7 +3403,9 @@ function profileV2(
  * described the certified `v1.0.0` contract only. This profile describes the contract
  * the v2 scorer actually reads. It is a readiness statement only — passing it does not
  * clear `PA-B4-QUAL-01` (recorded NOT PASSED) and `liveQualificationAllowed` stays
- * `false` in the engine registry.
+ * `false` in the engine registry (an engine-level PA-W11-VER-01 posture; an issuer-level
+ * PA qualification act — e.g. KEC `QUALIFIED_WITH_WAIVER`, tracker §16.563 — makes that
+ * issuer's qualification live-effective without changing the registry flag).
  */
 export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] = Object.freeze([
   profileV2('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V2),

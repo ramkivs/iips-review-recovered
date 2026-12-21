@@ -80,7 +80,9 @@ function inputLine(field: FieldQualification): EngineInputLine {
 
 function isBlockingField(field: FieldQualification): boolean {
   if (field.requirement === 'REQUIRED') {
-    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE';
+    // WAIVED is satisfied-with-disclosure at qualification (governance registry); execution preparation
+    // mirrors that rule and carries the field to the scorer as a declared waiver, never as a value.
+    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE' && field.outcome !== 'WAIVED';
   }
   if (field.requirement === 'CONDITIONAL') {
     return (
@@ -268,6 +270,9 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     inputLineage.push(inputLine(field));
   }
 
+  const waivedFields = engine.fields
+    .filter((field) => field.outcome === 'WAIVED')
+    .map((field) => field.field);
   const omittedInputs: OmittedInput[] = engine.fields
     .filter((field) => field.outcome !== 'RESOLVED')
     .map((field) =>
@@ -288,6 +293,9 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
       periodEnd: report.periodEnd,
       statementScope: report.statementScope,
       inputs,
+      // A waived preparation is a different execution than an identical-valued unwaived one; the digest
+      // says so. Absent when nothing was waived, keeping unwaived digests byte-identical.
+      ...(waivedFields.length === 0 ? {} : { waivedFields }),
     }),
   )}`;
 
@@ -310,6 +318,7 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     inputs: Object.freeze(inputs),
     inputLineage: Object.freeze(inputLineage),
     omittedInputs: Object.freeze(omittedInputs),
+    ...(waivedFields.length === 0 ? {} : { waivedFields: Object.freeze(waivedFields) }),
   });
 }
 

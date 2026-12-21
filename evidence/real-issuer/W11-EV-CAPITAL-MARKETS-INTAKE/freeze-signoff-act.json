@@ -1,0 +1,28 @@
+{
+  "act": "AMC-3 FINAL SIGN-OFF",
+  "recordedAt": "2026-12-21",
+  "issuerId": "HDFCAMC",
+  "engineId": "sector.capital-markets",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-freeze-manifest.json",
+  "approvedFingerprintSha256": "bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e",
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the frozen evidence set.",
+  "baseCommit": "5a86975",
+  "trackerRef": "§16.565 (assembly §16.564)",
+  "decisions": {
+    "status": "APPROVED — HDFC AMC FY24-FY26 freeze signed off against fingerprint bfa80c02…",
+    "canonicalBasis": "AMC-2 EX_DA_PRIMARY locked: CM-004 = 24.10% / 20.13% / 19.94% (FY24/FY25/FY26). Incl-D&A, ex-ESOP and combined variants retained as non-canonical sensitivities only.",
+    "cm008": "NOT_DISCLOSED FY24-FY26, proxyUsed: false (AMC-1 fail-closed; no AMFI estimates or placeholders).",
+    "cm006FY24": "Stays ABSENT/unmanufactured (issuer-stated share FY25 11.5% / FY26 11.4% only).",
+    "carriedCaveats": [
+      "CM-001 basis observation: mapping calibration cites FY-end QAAuM (PA-PH-A-08) ladder basis vs closing-AUM field source; corpus carries closing as CM-001, annual-average labelled NONCONTRACT; no substitution.",
+      "CM-005 numerator definition (MF fees only vs incl. PMS/AIF) remains a calibration-owner read; frozen values identical at 2dp either way."
+    ]
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.capital-markets].requiredCorpora[E-06] records the signed-off HDFCAMC FY24-FY26 freeze (manifest + fingerprint + carried gaps) with corpus status FROZEN_PARTIAL — AMC leg frozen; brokerage/wealth mixed-disclosure leg and EV-3 boundary corpus still outstanding. Top-level spec status remains NOT_ASSEMBLED (4-engine spec; Insurance/Utilities/Energy untouched) and frozenAt remains null.",
+    "specVersion": "0.1.0 -> 0.2.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 posture untouched (no registry entry moves; sector.capital-markets remains PENDING_VERIFICATION, liveQualificationAllowed: false). KEC QUALIFIED_WITH_WAIVER state untouched. No engine-wide flags changed."
+}

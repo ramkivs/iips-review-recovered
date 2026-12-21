@@ -279,5 +279,11 @@ export type EngineExecutionPlan =
       readonly inputs: Readonly<Record<string, number | string | boolean>>;
       readonly inputLineage: readonly EngineInputLine[];
       readonly omittedInputs: readonly OmittedInput[];
+      /**
+       * Required fields waived under the governance waiver registry (outcome `WAIVED`): no value reaches
+       * the engine for these; the caller declares them waived to the scorer, which renormalises strictly
+       * inside the affected pillar. Present only when at least one waiver applied.
+       */
+      readonly waivedFields?: readonly string[];
     }
   | { readonly kind: 'REFUSED'; readonly refusal: ExecutionRefusal };
