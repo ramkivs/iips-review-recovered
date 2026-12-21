@@ -1,0 +1,502 @@
+{
+  "extractionId": "ENR-W11-EV-ENERGY-INTAKE-EXTRACT-001",
+  "status": "COMPLETE_ATTACHMENT_EXTRACTED_FAIL_CLOSED_AWAITING_PA_FREEZE_DECISION",
+  "prepared": "2026-12-21",
+  "scope": "Standalone-primary statements per PA D01 decision SS16.575 (consolidated excluded from primary; HPCL bleed-through excluded from ONGC upstream leg). ONGC standalone statements are printed in INR million — components converted /10 to INR crore (exact scaling, recorded per locator). Oil India and IOC standalone statements printed in INR crore.",
+  "derivationBasis": "Canonical mapping derivations: EBITDA = PBT(pre-exceptional where exceptional item printed) + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION; EBITDA margin = 100*EBITDA/REVENUE_FROM_OPERATIONS; revenue growth YoY; gross debt = borrowings (NC + current incl. current maturities as printed lines) + lease liabilities; debt/EBITDA canonical; ROCE_CLOSING_PCT = 100*EBIT/(TOTAL_EQUITY + GROSS_DEBT), EBIT = PBT(pre-exceptional) + FINANCE_COSTS (mapping.ts PA 037 closing-balance form, D01 standalone scope by PA decision). Printed-field rules per PA 018/019: liftingCost USD/boe AS PRINTED upstream only (absent = MISSING never 0; no INR FX conversion); reserveReplacement as printed; productionGrowth/transitionMix printed values only (no derived canonicals manufactured).",
+  "items": [
+    {
+      "inputId": "EM_LIFTING_COST_USD_BOE",
+      "field": "liftingCost",
+      "archetypeRule": "UPSTREAM_EP REQUIRED_PRINT (ONGC, Oil India); DOWNSTREAM_RM NOT_APPLICABLE (IOC)",
+      "disposition": "MISSING upstream all 6 vintages (REQUIRED_PRINT unprinted); IOC NOT_APPLICABLE by archetype lock",
+      "verificationNote": "Full-text boe/lifting sweeps all vintages: ONGC hits are global-industry prose only (FY24 PDF p.181 finding-cost trend; FY26 PDF pp.237/240 M&A valuation/finding-cost prose) — no ONGC lifting-cost USD/boe print exists. Oil India: ZERO boe mentions all vintages. Per PA 019 an absent upstream observation is MISSING, never 0; INR cost prints (if any) are not FX-converted (no unverified rate). IOC NOT_APPLICABLE (DOWNSTREAM_RM lock)."
+    },
+    {
+      "inputId": "EM_RESERVE_REPLACEMENT_RATIO",
+      "field": "reserveReplacement",
+      "archetypeRule": "UPSTREAM_EP REQUIRED_PRINT; DOWNSTREAM_RM NOT_APPLICABLE (PA-confirmed slate SS16.575)",
+      "values": {
+        "ONG-FY24": 1.15,
+        "ONG-FY25": 1.01,
+        "ONG-FY26": 1.17,
+        "OIL-FY24": 0.97,
+        "OIL-FY26": 1.02
+      },
+      "bases": {
+        "ONG-FY24": "2P reserves, domestic fields excl. JV share",
+        "ONG-FY25": "1P reserves, domestic fields (as printed p.104)",
+        "ONG-FY26": "2P reserves, domestic fields",
+        "OIL-FY24": "2P category",
+        "OIL-FY26": "as printed (basis unstated, chairman letter)"
+      },
+      "disposition": "PRESENT as printed ONG-FY24/25/26, OIL-FY24, OIL-FY26. OIL-FY25 NOT_DISCLOSED_IN_VINTAGE (zero hits in FY25 AR; value 0.94 printed only as comparative in FY26 AR p.10 — recorded as context, NOT promoted: vintage-citation discipline, no blended series). IOC NOT_APPLICABLE x3.",
+      "locators": [
+        {
+          "issuer": "ONG-FY24",
+          "pdfPage": 9,
+          "source": "Chairman/Board letter: RRR (2P) 1.15, accretion 45.20 MMTOE; repeated MD&A p.68"
+        },
+        {
+          "issuer": "ONG-FY25",
+          "pdfPage": 104,
+          "source": "1P accretion 38.19 MMTOE; RRR (1P) 1.01, reserves position 1 Apr 2025"
+        },
+        {
+          "issuer": "ONG-FY26",
+          "pdfPage": 98,
+          "source": "2P accretion 44.01 MMTOE; RRR 1.17 (also p.9)"
+        },
+        {
+          "issuer": "OIL-FY24",
+          "pdfPage": 44,
+          "source": "RRR 0.97 under 2P category"
+        },
+        {
+          "issuer": "OIL-FY26",
+          "pdfPage": 10,
+          "source": "RRR improved to 1.02, up from 0.94 in FY25 (comparative context for OIL-FY25)"
+        }
+      ]
+    },
+    {
+      "inputId": "EM_PRODUCTION_GROWTH_PCT",
+      "field": "productionGrowth",
+      "archetypeRule": "REQUIRED_PRINT segment-specific (PA 018); streams never equated",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED canonical all 9 vintages — no headline single-year production-growth % printed (prints are levels, multi-year spans, or segment-partial). Context prints recorded, none promoted.",
+      "componentsContext": {
+        "ONG-FY25": {
+          "crudeOilMMT": 18.558,
+          "gasBCM": 19.654,
+          "source": "BRSR-basis activity table AR p.140 (crude excl. condensate 1.04 MMT)"
+        },
+        "IOC-FY26": {
+          "refineryThroughputMMT": 75.45,
+          "refineryThroughputPY_MMT": 71.56,
+          "derivedSensitivityPct": 5.436,
+          "source": "MD&A p.102 levels (75.45 vs 71.56 MMT) — derived % labeled DERIVED_FROM_PRINTED_LEVELS, NON-canonical"
+        }
+      },
+      "verificationNote": "Rejected-as-canonical prints: ONGC foreign operated assets GPOC/SPOC +16% YoY (FY25 AR p.107, OVL South Sudan) and MECL +17% YoY (FY26 AR p.100) — subsidiary-asset prints, not issuer headline production; Oil India multi-year growth (oil +14.9%, gas +6.6% over 2021-22 to 2024-25, FY25 AR p.53) — 3-year span, not single-year YoY; IOC pipeline throughput +3% YoY (FY25 AR p.58) — segment-partial vs refining headline. Levels recorded; canonical promotion of derived-from-levels % is a PA/calibration decision (open item), not asserted here."
+    },
+    {
+      "inputId": "EM_TRANSITION_MIX_PCT",
+      "field": "transitionMix",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all vintages (no quantified qualifying low-carbon revenue/capex SHARE printed; ordinary gas/LNG excluded per mapping definition)",
+      "verificationNote": "ONG-FY26 AR p.53 prints absolute \"CAPEX on Acquiring Renewable Energy Rs 1,006.50 million\" — an absolute, not a share; manufacturing a % requires a governed denominator (PPE-only vs PPE+drilling capex) — recorded as context component only. BRSR sidecar sweep: zero transition-share prints."
+    },
+    {
+      "inputId": "EBITDA_MARGIN_PCT",
+      "field": "ebitdaMargin",
+      "basis": "DERIVED canonical (PBT pre-exceptional + FIN + D&A)/revenue-from-operations, standalone-primary (D01)",
+      "valuesPct": {
+        "ONG-FY24": 56.06361219972834,
+        "ONG-FY25": 54.92801365927222,
+        "ONG-FY26": 54.39513012242509,
+        "OIL-FY24": 52.613694029631546,
+        "OIL-FY25": 48.089000335485196,
+        "OIL-FY26": 41.00423780822021,
+        "IOC-FY24": 8.562589668337587,
+        "IOC-FY25": 4.501417193529497,
+        "IOC-FY26": 8.318237363829777
+      },
+      "componentsINRcr": {
+        "ONG-FY24": {
+          "pbtPreExceptional": 53016.212,
+          "financeCosts": 4081.312,
+          "da": 20495.71,
+          "ebitdaDerived": 77593.234,
+          "revenue": 138402.131
+        },
+        "ONG-FY25": {
+          "pbtPreExceptional": 46759.82,
+          "financeCosts": 4603.97,
+          "da": 24352.439,
+          "ebitdaDerived": 75716.22899999999,
+          "revenue": 137846.29
+        },
+        "ONG-FY26": {
+          "pbtPreExceptional": 42414.889,
+          "financeCosts": 4529.261,
+          "da": 25133.823,
+          "ebitdaDerived": 72077.973,
+          "revenue": 132508.136
+        },
+        "OIL-FY24": {
+          "pbtPreExceptional": 9108.12,
+          "financeCosts": 760.08,
+          "da": 1775.1,
+          "ebitdaDerived": 11643.300000000001,
+          "revenue": 22129.79,
+          "exceptionalItemExpensePositive": 2362.72,
+          "ebitdaPostExceptional": 9280.580000000002
+        },
+        "OIL-FY25": {
+          "pbtPreExceptional": 7850.95,
+          "financeCosts": 866.32,
+          "da": 1918.68,
+          "ebitdaDerived": 10635.95,
+          "revenue": 22117.22
+        },
+        "OIL-FY26": {
+          "pbtPreExceptional": 5419.86,
+          "financeCosts": 966.08,
+          "da": 2366.8,
+          "ebitdaDerived": 8752.74,
+          "revenue": 21345.94
+        },
+        "IOC-FY24": {
+          "pbtPreExceptional": 52344.21,
+          "financeCosts": 7327.79,
+          "da": 14509.6,
+          "ebitdaDerived": 74181.6,
+          "revenue": 866345.38
+        },
+        "IOC-FY25": {
+          "pbtPreExceptional": 14044.32,
+          "financeCosts": 8731.59,
+          "da": 15284.14,
+          "ebitdaDerived": 38060.05,
+          "revenue": 845512.61,
+          "exceptionalItemExpensePositive": -1838.02,
+          "ebitdaPostExceptional": 39898.07
+        },
+        "IOC-FY26": {
+          "pbtPreExceptional": 48784.41,
+          "financeCosts": 7969.02,
+          "da": 16964.82,
+          "ebitdaDerived": 73718.25,
+          "revenue": 886224.41
+        }
+      },
+      "locators": [
+        {
+          "issuer": "ONG-FY24",
+          "pdfPage": 247,
+          "source": "Standalone P&L PDF p.247 (BS p.245, CF p.250); amounts INR million /10"
+        },
+        {
+          "issuer": "ONG-FY25",
+          "pdfPage": 273,
+          "source": "Standalone P&L PDF p.273 (BS p.271, CF p.276); amounts INR million /10"
+        },
+        {
+          "issuer": "ONG-FY26",
+          "pdfPage": 297,
+          "source": "Standalone P&L PDF p.297 (BS p.295, CF p.300); amounts INR million /10"
+        },
+        {
+          "issuer": "OIL-FY24",
+          "pdfPage": 152,
+          "source": "Standalone P&L PDF p.152 (BS p.149, CF p.155)"
+        },
+        {
+          "issuer": "OIL-FY25",
+          "pdfPage": 171,
+          "source": "Standalone P&L PDF p.171 (BS p.169, CF p.174)"
+        },
+        {
+          "issuer": "OIL-FY26",
+          "pdfPage": 237,
+          "source": "Standalone P&L PDF p.237 (BS p.234, CF p.240)"
+        },
+        {
+          "issuer": "IOC-FY24",
+          "pdfPage": 212,
+          "source": "Standalone P&L PDF p.212 (BS p.210, CF p.214)"
+        },
+        {
+          "issuer": "IOC-FY25",
+          "pdfPage": 209,
+          "source": "Standalone P&L PDF p.209 (BS p.207, CF p.211)"
+        },
+        {
+          "issuer": "IOC-FY26",
+          "pdfPage": 204,
+          "source": "Standalone P&L PDF p.204 (BS p.202, CF p.206)"
+        }
+      ],
+      "verificationNote": "Exceptional-item basis: OIL-FY24 exceptional expense 2,362.72 cr and IOC-FY25 exceptional income 1,838.02 cr sit BELOW canonical pre-exceptional PBT (JSW SS16.572 precedent) — post-exceptional margins recorded in components (OIL-FY24 41.92%, IOC-FY25 4.72%). ONGC values converted INR million to crore (x0.1 exact)."
+    },
+    {
+      "inputId": "REVENUE_GROWTH_YOY_PCT",
+      "field": "revenueGrowth",
+      "basis": "DERIVED YoY on revenue from operations (standalone-primary)",
+      "valuesPct": {
+        "ONG-FY24": -11.005323748034106,
+        "ONG-FY25": -0.4016130358570749,
+        "ONG-FY26": -3.872540929465718,
+        "OIL-FY24": -4.857433121191627,
+        "OIL-FY25": -0.056801262009263116,
+        "OIL-FY26": -3.487237546129226,
+        "IOC-FY24": -7.338048538200857,
+        "IOC-FY25": -2.404672602975042,
+        "IOC-FY26": 4.815043503609018
+      }
+    },
+    {
+      "inputId": "GROSS_DEBT_TO_EBITDA_X",
+      "field": "grossDebtToEbitda",
+      "basis": "DERIVED W07 gross debt (printed borrowings NC+current incl. current maturities + lease liabilities) / canonical EBITDA",
+      "valuesX": {
+        "ONG-FY24": 0.45286757863449795,
+        "ONG-FY25": 0.49985298396199845,
+        "ONG-FY26": 0.4667889731027814,
+        "OIL-FY24": 1.0057406405400529,
+        "OIL-FY25": 1.2115466883541197,
+        "OIL-FY26": 1.6848381192632251,
+        "IOC-FY24": 1.6967371962858715,
+        "IOC-FY25": 3.793158443039355,
+        "IOC-FY26": 1.663124124623143
+      },
+      "verificationNote": "ONGC leases are material (Ind AS 116 fleet) and included per W07 aggregate; ONGC cash side sits mostly in other bank balances (deposits) — gross basis never nets them."
+    },
+    {
+      "inputId": "ROCE_CLOSING_PCT",
+      "field": "roce",
+      "basis": "DERIVED closing-balance form PA 037: 100*EBIT/(TOTAL_EQUITY+GROSS_DEBT), EBIT = PBT(pre-exceptional)+FINANCE_COSTS",
+      "valuesPct": {
+        "ONG-FY24": 16.738449291961032,
+        "ONG-FY25": 14.504195853642228,
+        "ONG-FY26": 12.846781712626354,
+        "OIL-FY24": 17.674623369612625,
+        "OIL-FY25": 14.94709010585408,
+        "OIL-FY26": 10.092674571246954,
+        "IOC-FY24": 19.655996347078407,
+        "IOC-FY25": 7.050390493995473,
+        "IOC-FY26": 17.347993534648378
+      },
+      "componentsINRcr": {
+        "ONG-FY24": {
+          "ebit": 57097.524,
+          "totalEquity": 305976.512,
+          "grossDebt": 35139.46
+        },
+        "ONG-FY25": {
+          "ebit": 51363.79,
+          "totalEquity": 316283.577,
+          "grossDebt": 37846.983
+        },
+        "ONG-FY26": {
+          "ebit": 46944.15,
+          "totalEquity": 331770.44,
+          "grossDebt": 33645.203
+        },
+        "OIL-FY24": {
+          "ebit": 9868.2,
+          "totalEquity": 44122.45,
+          "grossDebt": 11710.14
+        },
+        "OIL-FY25": {
+          "ebit": 8717.27,
+          "totalEquity": 45434.9,
+          "grossDebt": 12885.95
+        },
+        "OIL-FY26": {
+          "ebit": 6385.94,
+          "totalEquity": 48526.07,
+          "grossDebt": 14746.95
+        },
+        "IOC-FY24": {
+          "ebit": 59672.0,
+          "totalEquity": 177714.98,
+          "grossDebt": 125866.68000000001
+        },
+        "IOC-FY25": {
+          "ebit": 22775.91,
+          "totalEquity": 178676.86,
+          "grossDebt": 144367.80000000002
+        },
+        "IOC-FY26": {
+          "ebit": 56753.43000000001,
+          "totalEquity": 204544.34,
+          "grossDebt": 122602.6
+        }
+      },
+      "verificationNote": "SCOPE FLAG: mapping evidence text states ROCE_CLOSING_PCT at CONSOLIDATED scope (PA 037); PA D01 decision SS16.575 mandates standalone-primary for this corpus — PA decision governs extraction; calibration owner to confirm scope at PA-W11-VER-01. Post-exceptional ROCE sensitivities in components where exceptional items exist (OIL-FY24, IOC-FY25)."
+    },
+    {
+      "inputId": "FINANCIAL_COMPONENTS",
+      "printedLabel": "FCF/EV downstream component pins (standalone, INR crore): PAT, other income, CFO net, capex lines as printed, cash lines",
+      "values": {
+        "ONG-FY24": {
+          "pat": 40525.97,
+          "revenueFromOperations": 138402.131,
+          "otherIncome": 10778.188,
+          "cfoNet": 65335.523,
+          "capexLines": {
+            "ppePayments": 24212.821,
+            "drillingExploration": 13551.224
+          },
+          "cashAndEquivalentsBS": 34.548,
+          "otherBankBalances": 29996.752,
+          "totalEquity": 305976.512
+        },
+        "ONG-FY25": {
+          "pat": 35610.324,
+          "revenueFromOperations": 137846.29,
+          "otherIncome": 10479.436,
+          "cfoNet": 73010.243,
+          "capexLines": {
+            "ppePayments": 27215.771,
+            "drillingExploration": 14105.772
+          },
+          "cashAndEquivalentsBS": 10.081,
+          "otherBankBalances": 15485.553,
+          "totalEquity": 316283.577
+        },
+        "ONG-FY26": {
+          "pat": 32894.022,
+          "revenueFromOperations": 132508.136,
+          "otherIncome": 10355.762,
+          "cfoNet": 69272.391,
+          "capexLines": {
+            "ppePayments": 27506.653,
+            "drillingExploration": 11976.085
+          },
+          "cashAndEquivalentsBS": 83.511,
+          "otherBankBalances": 28576.74,
+          "totalEquity": 331770.44
+        },
+        "OIL-FY24": {
+          "pat": 5551.85,
+          "revenueFromOperations": 22129.79,
+          "otherIncome": 2384.49,
+          "cfoNet": 7715.12,
+          "capexLines": {
+            "acquisitionExplorationDevelopment": 3206.27,
+            "otherCapex": 710.08
+          },
+          "cashAndEquivalentsBS": 241.9,
+          "otherBankBalances": 2828.27,
+          "totalEquity": 44122.45
+        },
+        "OIL-FY25": {
+          "pat": 6114.19,
+          "revenueFromOperations": 22117.22,
+          "otherIncome": 1869.85,
+          "cfoNet": 8171.38,
+          "capexLines": {
+            "acquisitionExplorationDevelopment": 3401.25,
+            "otherCapex": 1113.85
+          },
+          "cashAndEquivalentsBS": 398.42,
+          "otherBankBalances": 3751.73,
+          "totalEquity": 45434.9
+        },
+        "OIL-FY26": {
+          "pat": null,
+          "revenueFromOperations": 21345.94,
+          "otherIncome": 2692.64,
+          "cfoNet": 7575.84,
+          "capexLines": {
+            "acquisitionExplorationDevelopment": 4614.98,
+            "otherCapex": 951.56
+          },
+          "cashAndEquivalentsBS": 567.66,
+          "otherBankBalances": 2689.17,
+          "totalEquity": 48526.07
+        },
+        "IOC-FY24": {
+          "pat": 39618.84,
+          "revenueFromOperations": 866345.38,
+          "otherIncome": 4780.82,
+          "cfoNet": 68096.6,
+          "capexLines": {
+            "ppePurchase": 4284.68
+          },
+          "cashAndEquivalentsBS": 464.28,
+          "otherBankBalances": null,
+          "totalEquity": 177714.98
+        },
+        "IOC-FY25": {
+          "pat": 12961.57,
+          "revenueFromOperations": 845512.61,
+          "otherIncome": 4963.84,
+          "cfoNet": 33170.46,
+          "capexLines": {
+            "ppePurchase": 4398.93
+          },
+          "cashAndEquivalentsBS": 263.17,
+          "otherBankBalances": null,
+          "totalEquity": 178676.86
+        },
+        "IOC-FY26": {
+          "pat": 36802.42,
+          "revenueFromOperations": 886224.41,
+          "otherIncome": 4988.31,
+          "cfoNet": 71398.57,
+          "capexLines": {
+            "ppePurchase": 3148.96
+          },
+          "cashAndEquivalentsBS": 281.41,
+          "otherBankBalances": null,
+          "totalEquity": 204544.34
+        }
+      },
+      "verificationNote": "fcfYield = (CFO - CAPEX)/market-cap and evEbitda are computed registry-side with price observations (not filings) — corpus pins the printed components only. Capex definitions differ by issuer presentation (ONGC PPE payments + exploratory/development drilling; Oil India acquisition/E&D cost + other capex; IOC PPE/intangibles purchase) — recorded verbatim, downstream governs aggregation."
+    },
+    {
+      "inputId": "BRSR_SIDECAR",
+      "printedLabel": "ONGC BRSR FY25 (NRG-BRSR-ONG-FY25, 55pp); FY26 slot UNATTACHED_FAIL_CLOSED",
+      "disposition": "EXTRACTED_SIDECAR_CONTEXT — zero EM numeric fields (lifting 0 hits, RRR 0 hits; production-% hits are %-of-turnover activity shares)",
+      "verificationNote": "BRSR-FY26 (NRG-BRSR-ONG-FY26) not pushed by operator — UNATTACHED_FAIL_CLOSED, ring-fenced, contributes nothing (SS16.576)."
+    },
+    {
+      "inputId": "AGM_SIDECAR",
+      "printedLabel": "ONGC AGM notices FY25 (24pp) + FY26 (12pp)",
+      "disposition": "EXTRACTED_SIDECAR_CONTEXT — standalone notice PDFs (not AR aliases); zero EM numeric fields"
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Custody re-hash vs operator console (SS16.576)",
+        "result": "PASS 12/12 exact (bytes/SHA-256/%PDF) from evidence/energy-intake-raw origin objects"
+      },
+      {
+        "check": "Comparative ties across vintages",
+        "result": "PASS revenue/PBT/finance/D&A/BS-debt/equity primaries tie to next-vintage comparatives (ONGC restated other-income/expense lines FY24 noted; OIL FY25 CFO via FY26 comparative; IOC FY26 BS comparative total restated +450 cr — P&L components tie)"
+      },
+      {
+        "check": "Lifting-cost USD/boe sweep (PA 019)",
+        "result": "CONFIRMED ABSENT as issuer prints upstream (ONGC industry prose only; Oil India zero boe) -> MISSING never 0"
+      },
+      {
+        "check": "RRR vintage discipline",
+        "result": "ONGC 1.15/1.01/1.17 + OIL 0.97/1.02 canonical as printed; OIL-FY25 0.94 comparative-only NOT promoted"
+      },
+      {
+        "check": "D01 scope enforcement",
+        "result": "Standalone statements only for all canonicals; consolidated MD&A aggregates context only (HPCL excluded from ONGC leg)"
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "Complete-attachment seal SS16.577 only — NOT a freeze. Corpus spec untouched (top-level NOT_ASSEMBLED, v0.4.0); spec leg flip + sign-off act await PA (SS16.573 pattern)."
+    },
+    {
+      "item": "OIL-FY25 RRR promotion question",
+      "note": "0.94 printed as FY25 comparative inside FY26 AR (p.10). Canonical extraction holds NOT_DISCLOSED_IN_VINTAGE; PA/calibration may promote comparative print at freeze."
+    },
+    {
+      "item": "productionGrowth derived-vs-printed question",
+      "note": "Canonical held NOT_DISCLOSED (no headline single-year % prints). Derived-from-levels sensitivities recorded (e.g. IOC refining +5.44%); PA 018 V5 canonical-record promotion is a calibration decision."
+    },
+    {
+      "item": "D01 standalone vs PA 037 consolidated (ROCE evidence text)",
+      "note": "Extraction follows PA D01 (standalone-primary SS16.575); mapping ROCE evidence states consolidated scope. Flagged for calibration owner at PA-W11-VER-01 — no silent override either way."
+    },
+    {
+      "item": "BRSR-FY26 sidecar unattached",
+      "note": "NRG-BRSR-ONG-FY26 not pushed (SS16.576) — UNATTACHED_FAIL_CLOSED; push+verify to cure, else carried fail-closed at freeze."
+    },
+    {
+      "item": "URL provenance",
+      "note": "Operator console recorded hashes, not BSE URLs. Content hash-bound; URLs may be supplied for the record (non-blocking)."
+    }
+  ]
+}
