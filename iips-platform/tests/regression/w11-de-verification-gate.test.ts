@@ -1386,7 +1386,7 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });
 
-test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + consumer v1 NOT VERIFIED; hospitality v4 + consumer v2 VERIFIED WITH LIMITATIONS)', () => {
+test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + consumer v1 NOT VERIFIED; hospitality v4 + consumer v2 + healthcare v1 VERIFIED WITH LIMITATIONS)', () => {
   const template = buildVerificationRecordTemplate();
   const templateKeys = Object.keys(template).sort();
   const verifyRecord = (path: string, expectedDigest: string, expectedEngineId: string) => {
@@ -1540,4 +1540,38 @@ test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + 
   assert.equal(v4.limitations.length, 1);
   assert.equal(v4.limitations[0].id, 'LIM-RD02-HM010');
   assert.equal(v4.limitations[0].bound, 15);
+
+  /* Healthcare v1 (2026-12-21, Rev 7, candidate 08854272) — VERIFIED WITH LIMITATIONS;
+   * HC-R1 bound 90 and HC-R2 bound 25 travel with the record. */
+  const hv = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-healthcare-2026-12-21.json'));
+  assert.deepEqual(Object.keys(hv).sort(), templateKeys, 'healthcare VR top-level keys must match template');
+  const { digest: hvDigest, ...hvBody } = hv;
+  assert.equal(hvDigest, '22f04c3d3fb5ad2c6ac24da5f97ffc464bdb1ff58943f3943c993c79df3ad59f');
+  assert.equal(digestOf(hvBody), hvDigest, 'healthcare VR canonical digest must reproduce');
+  assert.equal(hv.gateId, GATE_ID);
+  assert.equal(hv.gateRevision, 7);
+  assert.equal(hv.engineId, 'sector.healthcare');
+  assert.equal(hv.candidate.sha, '088542728959d563c6a4b6a8e85a17beb777040b');
+  assert.equal(hv.candidate.acceptanceDigest, '57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c');
+  assert.equal(hv.candidate.ladderDigest, '2e51256484e8524642988e302f33fb02f4d69abf6b7d8a2b26f211f64b5d5244');
+  assert.equal(hv.candidate.manifestDigest, 'ff818db0026a0675cd280a09052893b62e1108f46ecdc2e07e34016127abdc62');
+  assert.equal(hv.entry.length, 8);
+  assert.equal(hv.entry.every((e: any) => e.satisfied === true), true);
+  assert.equal(hv.exit.length, 13);
+  assert.equal(hv.exit.every((c: any) => c.status === 'SATISFIED'), true);
+  assert.deepEqual(
+    hv.exit.map((c: any) => c.id),
+    ['V-01', 'V-02', 'V-03', 'V-04', 'V-05', 'V-06', 'V-07', 'V-08', 'V-09', 'V-10', 'V-11', 'V-12', 'V-13'],
+  );
+  assert.equal(hv.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(hv.outcome.registryEligible, true);
+  assert.deepEqual(hv.limitations.map((l: any) => l.id), ['LIM-HCR1-CLINICAL-QUALITY', 'LIM-HCR2-DATASET-DEPENDENCE']);
+  assert.equal(hv.limitations[0].bound, 90);
+  assert.equal(hv.limitations[1].bound, 25);
+  assert.equal(hv.observations.realIssuerObservations, 8);
+  assert.equal(hv.observations.datasetDigest, 'ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174');
+  assert.equal(hv.observations.auditSamplePercent, 100);
+  assert.equal(hv.observations.auditAgreementPercent, 100);
+  assert.deepEqual(hv.observations.rejectedObservations, []);
+  assert.ok(String(hv.verifier.name).startsWith('NOT_APPLICABLE'));
 });

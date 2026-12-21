@@ -1,0 +1,209 @@
+{
+  "templateId": "PA-W11-VER-01-VR",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 7,
+  "engineId": "sector.healthcare",
+  "candidate": {
+    "sha": "088542728959d563c6a4b6a8e85a17beb777040b",
+    "acceptanceDigest": "57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c",
+    "ladderDigest": "2e51256484e8524642988e302f33fb02f4d69abf6b7d8a2b26f211f64b5d5244",
+    "manifestDigest": "ff818db0026a0675cd280a09052893b62e1108f46ecdc2e07e34016127abdc62",
+    "frozenAt": "2026-12-21",
+    "frozenBy": "Principal / Program Authority (Ramki)"
+  },
+  "entry": [
+    {
+      "id": "E-01",
+      "satisfied": true,
+      "criterion": "Acceptance evidence rev10, deterministic, 33/33 machine-checked, digest recorded",
+      "finding": "PA-W11-VER-01 acceptance evidence Revision 10: 33/33 checks pass; digest 57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c reproduces from its body.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/w11-dc-v3-engine-acceptance-evidence-2026-12-21.json"
+    },
+    {
+      "id": "E-02",
+      "satisfied": true,
+      "criterion": "A13 manifest rev14, 25/25 pins, registry pin matches approvedBlob",
+      "finding": "A13 manifest Revision 14: 25/25 pins pass - EngineRegistry approvedBlob d3a5e0cfe6f543498c91468c43896c3741059f5e equals the live W-R2 flip; KEC-1 stale repairs re-pinned; EngineApiAdapter c274e4be..., Industrials 8f264bcf.../8f862b90... all match; digest ff818db0026a0675cd280a09052893b62e1108f46ecdc2e07e34016127abdc62.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-a13-v3-manifest-2026-12-21/w11-dc-a13-manifest-evidence-2026-12-21.json"
+    },
+    {
+      "id": "E-03",
+      "satisfied": true,
+      "criterion": "Score ladder rev10, single instrument, ratified == emittable for healthcare",
+      "finding": "Score ladder Revision 10: single instrument PA-W11-SCORE-01, four engines plus retired set; healthcare ratifiedScores [35,40,60,70,75,90] equal the calibration-emittable set; digest 2e51256484e8524642988e302f33fb02f4d69abf6b7d8a2b26f211f64b5d5244.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-score-ladder-2026-12-21/w11-dc-score-ladder-evidence-2026-12-21.json"
+    },
+    {
+      "id": "E-04",
+      "satisfied": true,
+      "criterion": "Verification state Rev 7 records this candidate, corpus block and residuals",
+      "finding": "State Revision 7: healthcare block 8 observations with datasetDigest ecc6c7cc..., evidencePath corpus dir, 8 grounded clinicalStandings (6 PASS + 2 FAIL), 8 genuine NOT_APPLICABLE entries, hc007Path 6, hc012NaPath 2; candidate sha 088542728959d563c6a4b6a8e85a17beb777040b; residual dispositions HC-R1 and HC-R2 recorded as signed BOUNDED with computed bounds 90 and 25.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-05",
+      "satisfied": true,
+      "criterion": "Version resolutions recorded, no fabricated versions, no new engines",
+      "finding": "verification-state.json resolutions: 29 correct versions including the healthcare entry; no fabricated versions; zero new engines introduced by this act.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-06",
+      "satisfied": true,
+      "criterion": "Frozen dataset admitted with floors, audit and deterministic regeneration",
+      "finding": "Frozen dataset (consumer-style shape) with 8 sealed observations; floors 8/2/4/2, hc007Path 6, hc012NaPath 2, estimatedObservations 0, businessModels [hospital, pharma, diagnostics]; audit 100% sample at 100% agreement (44/44 + 11/11); corpus script regenerates byte-identically in two runs; datasetDigest ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json"
+    },
+    {
+      "id": "E-07",
+      "satisfied": true,
+      "criterion": "HC-R1 and HC-R2 recomputed, bounds carried",
+      "finding": "HC-R1 bound 90 (tri-state clinical-quality standing delta) and HC-R2 bound 25 (band-edge delta on MISSING cells) computed in-build, recomputed independently by the replay (90 and 25, matching), dispositioned as BOUNDED with signed bounds and evidencePath; no residual left OPEN or boundless.",
+      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json"
+    },
+    {
+      "id": "E-08",
+      "satisfied": true,
+      "criterion": "Gate spec Revision 7 regenerated and frozen; template digests reproduce",
+      "finding": "Gate spec Revision 7 digest 41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261, exit criteria V-01..V-13, sector.healthcare ENTERED 8/8 with blocking []; record template digest b55cee74f266b9d783d5a34bb0594b46a7d20426d1d955a7d0cfd97afcf85951 and instructions reproduce.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    }
+  ],
+  "exit": [
+    {
+      "id": "V-01",
+      "criterion": "Composite and every pillar are finite and inside [0, 100]; both runs are identical; the calibration file hash equals the value pinned in the manifest.",
+      "finding": "Read-only two-run replay: byte-identical outputs; every composite and pillar finite within 0..100; sealed outputs reproduce exactly (composite plus five pillars per observation); response carries engine 3.0.0 / calibration 3.0.0; calibration git blob matches the np12 A13 pin b71f4db8cb23ac5012f0953c49e4387ea866a340. determinismDigest 932a30f537d7ea11867061ee24bae4a773f10b6cb190ce5cdb348c6de48500d3; two separate Node processes byte-identical (stdout sha256 bdabb4675ea2b5540bdb85adf1bcd387b8015f1ed5cd8a9979ccbf595fbf3aa4).",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-02",
+      "criterion": "Every declared threshold is rediscovered within 1e-6; every declared band is reachable; no switch point exists that the calibration does not declare.",
+      "finding": "Every declared threshold re-derived by bisection against the running engine within 1e-6 (11/11 cuts across HC-001-utilization, HC-004-profitability, HC-007-efficiency, HC-012-revenue-quality); a midpoint scan of each interval shows a constant rung, so there is no undeclared switch point; every ratified rung is reachable by an exact probe value.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-03",
+      "criterion": "No off-by-one rung, no rung outside the ratified ladder, no plateau where the calibration declares a step.",
+      "finding": "11/11 probes at cut-1e-6 / cut / cut+1e-6: the rung changes exactly on the declared inclusive side of each cut, no off-ladder rung is ever emitted, and direction is respected on both sides.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-04",
+      "criterion": "NA is explicit, no zero-substitution, composite equals the hand computation to 1e-9, and the weight sum renormalises.",
+      "finding": "Real NOT_APPLICABLE inputs report NA and never zero - revenue-quality on Apollo, Max, Cipla x2 and Lal FY25-26; efficiency on Lal FY25-26; utilization on both DReddy records - and the composite renormalises over the remaining weights (Apollo sum 0.65), matching the hand computation to 1e-9 (Apollo 69.2 = 69.2, Max 85.3 = 85.3, all 8 records).",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-05",
+      "criterion": "`PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`, `routingEligible: false`; any `EngineRegistryEntryV3` in `CERTIFIED_ENGINES_V3` authorised under `PA-W11-DK-01` D-2 remains `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `routingEligible: false`, on `PA-W11-VER-01`, with `calibrationProfile`/`calibrationVersion` matching the engine's active calibration (zero `CERTIFIED` entries).",
+      "finding": "Posture at adjudication: registry status VERIFIED through this record, liveQualificationAllowed false, routingEligible false, isCertifiedV3Engine false; zero CERTIFIED engines and no CERTIFIED_ENGINES_V3.ts; calibration governance remains PENDING_VERIFICATION / certified false; readiness certificate cites this record and both carried bounds (HC-R1 90, HC-R2 25).",
+      "status": "SATISFIED",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "V-06",
+      "criterion": "Every profile sums to 1 within 1e-9 and every declared model/segment is selectable.",
+      "finding": "The engine exposes a single fixed five-pillar profile whose weights sum to 1 within 1e-12 (0.25/0.20/0.20/0.20/0.15); it declares no model or segment selector - the corpus businessModels (hospital, pharma, diagnostics) are observation metadata only and drive no engine path.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-07",
+      "criterion": "The corrected values hold; no scenario recovers the pre-correction (higher) score by a different path.",
+      "finding": "All 8 observations exercise the v1 neutral-default or HC-007-to-revenue-quality substitution path; in the 4 scenarios where the pre-correction score was higher (both DReddy records and both Cipla records) the corrected v3 value stays strictly below it - recovery blocked; the substitution is closed on real data (HC-012-absent records report revenue-quality NA under v3); at least two real observations, at least two inflation scenarios.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-08",
+      "criterion": "No emitted score lies outside the ladder; the ladder and the emitted set are equal as sets.",
+      "finding": "Real emitted rungs {35,40,60,75,90} are a subset of the ratified ladder [35,40,60,70,75,90]; the HC-012 50..70 probe emits 70, so probe union real equals the ladder as sets; ratifiedScores equal the calibration-emittable set (laddersMatchEmitted true). Both clauses hold simultaneously.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-09",
+      "criterion": "Issuer floor met, fiscal-year span met, every unwaived band family exercised on both sides of at least one threshold (for sector.hospitality: (a) the PA-W11-VER-01 Revision 2 waiver excluding HM-008 gopMargin — which is universally undisclosed in Indian hotel filings — applies equally here; (b) under the PA-authorised Revision 6 bounded RD-02 waiver, HM-010-fee-mix stays scored using strictly CONSOLIDATED fee-mix inputs while the unexercised > 15 % consolidated fee-mix region (15–30 / 30–50 / > 50 %; max full-coverage composite effect 0.30 × (90 − 40) = 15.0 pts on franchised, 12.5 asset-light, 7.5 managed, 2.5 owned/leased, 50.0 degenerate single-pillar, 0.0 realized on cohorts with all observations < 15 %) is carried forward as an explicit bounded limitation on the verification record and yields VERIFIED WITH LIMITATIONS rather than unconditional VERIFIED until a qualifying audited consolidated filing > 15 % is admitted — resolve.ts continues to enforce CONSOLIDATED scope and refuse STANDALONE parent-only ratios with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH; and (c) all other band families remain strictly unwaived, and any further band-family waiver requires an explicit PA instrument), 100 % of re-derived inputs agree, and zero estimated or synthetic observations. For the 2026-12-17 sector.hospitality E-06 re-freeze, a targeted historical-stress window (asOf 2026-12-17, windowStart 2020-04-01, maxStalenessMonths 72) governs LTHL FY2020-21 (periodEnd 2021-03-31) strictly for E-06 / V-08–V-10 verification without altering live valuation freshness, and a verified primary-filing CIN plus exchange identifiers satisfies the \"LEI or equivalent\" rule for an issuer confirmed absent from GLEIF (Sinclairs Hotels Limited, CIN L55101WB1971PLC028152, 0 GLEIF matches on 2026-12-17).",
+      "finding": "All floors hold: 8 real observations, 2 fiscal years, 4 band families, 2 distinct clinical standings, hc007Path 6, hc012NaPath 2, estimatedObservations 0; audit at 100% sample with 100% agreement (44/44 page/quote/identity checks plus 11/11 in-build derived recompute); every band family straddles at least one declared threshold on real issuer values; standings are genuine (inferred: false, evidence cites the issuer filing).",
+      "status": "SATISFIED",
+      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt"
+    },
+    {
+      "id": "V-10",
+      "criterion": "Every refusal is loud, named and typed; nothing is silently imputed, filled forward or scored as zero.",
+      "finding": "A non-finite input fails loudly (FAILED, 'invalid numeric field HC-001: must be a finite number'); unavailable inputs become NA with weight renormalisation and are never scored as a neutral default (genuine NA on 6 records for the hospital rule, MISSING on 3); healthcare declares no ROIC/PBT or NIL-period refusal because no such metric exists in HC-001..HC-012, so no refusal path can fire.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-11",
+      "criterion": "Each disposition is either \"closed\" and demonstrably so (including structural-zero closure of a retired or decommissioned metric, provably out of the scored path), or \"bounded\" with a recomputed, reproducible maximum effect (W11-DM retired the separate Gate Owner countersignature requirement in favour of a reproducible numeric bound).",
+      "finding": "Both residual bounds recomputed independently of the corpus script: HC-R1 = 90 (maximum PASS/FAIL/null composite delta, LAL-FY2026 thin record) and HC-R2 = 25 (maximum band-edge delta across the 6 MISSING cells, genuine NOT_APPLICABLE excluded, mirroring the corpus rule) - each equals the state's signed bound; no residual remains OPEN or boundless.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-12",
+      "criterion": "The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).",
+      "finding": "26/26 populated non-retired paired cells: the v3 band equals the v1.0.0 band, zero inflated cells, and zero v1 throw cases on this cohort - the neutral-default defect cannot be reintroduced through an inflated reading.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    },
+    {
+      "id": "V-13",
+      "criterion": "Every hash reproduces, every command succeeds, and the verifier's statement names what was and was not examined.",
+      "finding": "Gate spec digest 41fad3cf..., record template digest b55cee74... and acceptance-rev10 digest 57b5c1aa... reproduce from their builders; ladder-rev10 and manifest-rev14 digests reproduce; all 8 observation files, the frozen dataset, corpus summary, audit transcript and corpus script are hashed in the replay; registry blob d3a5e0cf... and adapter blob c274e4be... match the np12 approvedBlob literals.",
+      "status": "SATISFIED",
+      "evidencePath": "handoff/healthcare-e06-2026-12-21/healthcare-verification-replay-2026-12-21.json"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-HCR1-CLINICAL-QUALITY",
+      "subject": "HC-R1 clinical-quality standing tri-state (PASS / FAIL / null) per PA-W11-DM residual treatment",
+      "bound": 90,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-21",
+      "note": "Composite may move by up to 90 points if a clinical standing changes (maximum observed on the LAL-FY2026 thin record where only the quality pillar is present). Six records carry a page-cited PASS standing with 100% official-action absence scans; two records carry a page-cited FAIL standing on continuing PA-010 action (Dr. Reddy's NMPA import/sale suspension and Violation List listing). The bound travels with the record until a governed quality source supersedes the human adjudication."
+    },
+    {
+      "id": "LIM-HCR2-DATASET-DEPENDENCE",
+      "subject": "HC-007 / HC-012 presence caps on the staged source set (efficiency 6/8, revenue-quality 3/8 observed, 2/8 genuine NA, 3/8 MISSING)",
+      "bound": 25,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-21",
+      "note": "The composite may move by up to 25 points if a currently-MISSING banded input is later supplied at its worst band edge (maximum observed on LAL-FY2026 HC-012 at 40 vs the NA-renormalised 90). Genuine NOT_APPLICABLE cells (hospital HC-012 on Apollo and Max) are excluded from the bound by the corpus rule; supplying them would be a method change requiring PA-010 governance, not a data fill."
+    }
+  ],
+  "observations": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 2,
+    "bandFamiliesExercised": 4,
+    "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+    "auditSamplePercent": 100,
+    "auditAgreementPercent": 100,
+    "rejectedObservations": []
+  },
+  "outcome": {
+    "approvedAt": "2026-12-21",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Eight sealed real-issuer observations were admitted through the PA-W11-VER-01 Revision-7 entry criteria (E-01..E-08, all satisfied): acceptance rev10 33/33, A13 rev14 25/25 with the W-R2 registry flip pinned as approvedBlob d3a5e0cf..., ladder rev10 with ratifiedScores equal to the calibration-emittable set, state Rev 7 carrying the corpus block and both signed bounds, frozen dataset with floors 8/2/4/2 and hc007Path 6 / hc012NaPath 2, HC-R1/HC-R2 recomputed (90 and 25) and carried as signed BOUNDED dispositions, and gate spec 41fad3cf... with sector.healthcare ENTERED 8/8. Exit criteria V-01..V-13 are SATISFIED per the read-only replay (determinismDigest 932a30f5..., two processes byte-identical): thresholds re-derived within 1e-6, boundary probes exact, real NOT_APPLICABLE inputs renormalise instead of defaulting, the neutral-default and HC-007-substitution defects stay closed on real data (4 inflation scenarios blocked), the ladder union equals [35,40,60,70,75,90], the v1/v3 paired comparison is 26/26 equal with zero inflated cells, and non-finite input fails loudly. Clinical quality was adjudicated from the filings themselves: six records carry a page-cited PASS standing backed by 100% official-action absence scans, and two records (Dr. Reddy's FY2024-25 and FY2025-26) carry a page-cited FAIL standing on continuing PA-010 action. The verdict is VERIFIED WITH LIMITATIONS: HC-R1 bound 90 and HC-R2 bound 25 travel with the record; no certification, routing, calibration governance change, or version promotion is granted by this record.",
+    "registryEligible": true,
+    "verdict": "VERIFIED WITH LIMITATIONS"
+  },
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+  },
+  "instructions": "If any finding, limitation, or observation below is not understood, pause and ask the Principal before proceeding. This record records what was verified, not what was assumed; re-verification must start from the primary documents, never from this record.",
+  "attestation": {
+    "signedAt": "2026-12-21",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "On 2026-12-21 I examined the eight sealed real-issuer observations in docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2 across FY2024-25 and FY2025-26), the frozen dataset, the corpus generator and its audit transcript (44/44 page-quote-identity checks, 11/11 derived recompute, 100% sample at 100% agreement), verification-state.json Revision 7 with both signed residual bounds, the Revision-7 gate specification with sector.healthcare ENTERED 8/8, the A13 manifest evidence with the registry flip pinned as approvedBlob, the acceptance and score-ladder evidence, and the read-only verification replay whose outputs were byte-identical across two processes. I found every entry criterion satisfied and every exit criterion V-01..V-13 satisfied, and I found no certification, routing, calibration governance change, or version promotion granted anywhere in the record chain. I signed this record; I am accountable for what it says."
+  },
+  "digest": "22f04c3d3fb5ad2c6ac24da5f97ffc464bdb1ff58943f3943c993c79df3ad59f"
+}

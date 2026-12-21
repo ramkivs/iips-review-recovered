@@ -862,7 +862,7 @@
     {
       "engineId": "sector.healthcare",
       "id": "E-06",
-      "reason": "8 observations frozen under 2ce17aba",
+      "reason": "8 observations frozen under ecc6c7cc",
       "satisfied": true,
       "scope": "engine"
     },
