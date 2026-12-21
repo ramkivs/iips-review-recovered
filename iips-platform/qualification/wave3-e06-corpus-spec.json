@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.5.0",
+  "specVersion": "0.6.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -66,6 +66,63 @@
               "EV-2 non-life issuer leg (NL-30)",
               "E-06 non-life issuer leg"
             ]
+          },
+          "freezeNonLife": {
+            "issuerId": "ICICIGI",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+            "fingerprintSha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.584 (seal prep SS16.583; custody SS16.582)",
+            "documentBinding": {
+              "INSNL-L1-ICICIGI-FY24": {
+                "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+                "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+                "pages": 351,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY25": {
+                "file": "annual-report-fy2025.pdf",
+                "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+                "pages": 360,
+                "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY26": {
+                "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+                "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+                "pages": 366,
+                "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-001",
+              "IM-002",
+              "IM-007"
+            ],
+            "canonicalBasis": "DISCLOSED_AS_REPORTED entity regulatory prints (FORM B-RA + analytical annexures; FY24 Rs 000s, FY25/26 Rs lakhs); IM-001 headline basis per vintage (1/n from FY25); IM-007 printed EoM/GDPI direct-commission definition (LIC precedent).",
+            "locks": [
+              "IM-003 APE + IM-004 VNB NOT_APPLICABLE x3 (PA 001/002 archetype locks; never fabricated)",
+              "IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps; never substituted)",
+              "IM-001 combined locked as-reported 103.3/102.8/103.4 (1/n headlines FY25/26); n-basis + CAT-excl sensitivities non-canonical (PA call)",
+              "IM-007 printed EoM/GDPI 30/30.8/32 locked; FY24 29.8 comparative NOT promoted; net-basis derived non-canonical (PA call)",
+              "NL-30 form absence carried fail-closed; EV-2 interim evidence on AR FORM B-RA + annexures (PA call)"
+            ],
+            "carriedCaveats": [
+              "FY24 OpEx regroup delta Rs 8.12cr vs FY25-book comparative -- own-vintage governs (PA call)",
+              "E-06 insurance scope states CONSOLIDATED; canonicals are entity regulatory prints (only filed basis) -- scope flag for calibration owner",
+              "NIACL backup inactive unpushed; Star Health/GIC Re quarantined zero slots outside core fingerprint",
+              "IM-008 investment yield context-only (unmapped); FY25 8% 5-yr print pinned, others not located"
+            ],
+            "outstandingLegs": [
+              "NL-30 standalone return cure (operator push if publicly posted + verify) or carry fail-closed gap",
+              "Star Health (health) + GIC Re (reinsurance) archetype governance decisions -- no slots created",
+              "IM-007 derived-canonical question (gross/direct-commission components) -- held printed-canonical at freeze",
+              "Combined-ratio 1/n-vs-n canonical question -- held headline-as-reported at freeze"
+            ]
           }
         },
         {
@@ -121,6 +178,63 @@
             "outstandingLegs": [
               "EV-2 non-life issuer leg (NL-30)",
               "E-06 non-life issuer leg"
+            ]
+          },
+          "freezeNonLife": {
+            "issuerId": "ICICIGI",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+            "fingerprintSha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.584 (seal prep SS16.583; custody SS16.582)",
+            "documentBinding": {
+              "INSNL-L1-ICICIGI-FY24": {
+                "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+                "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+                "pages": 351,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY25": {
+                "file": "annual-report-fy2025.pdf",
+                "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+                "pages": 360,
+                "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY26": {
+                "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+                "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+                "pages": 366,
+                "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-001",
+              "IM-002",
+              "IM-007"
+            ],
+            "canonicalBasis": "DISCLOSED_AS_REPORTED entity regulatory prints (FORM B-RA + analytical annexures; FY24 Rs 000s, FY25/26 Rs lakhs); IM-001 headline basis per vintage (1/n from FY25); IM-007 printed EoM/GDPI direct-commission definition (LIC precedent).",
+            "locks": [
+              "IM-003 APE + IM-004 VNB NOT_APPLICABLE x3 (PA 001/002 archetype locks; never fabricated)",
+              "IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps; never substituted)",
+              "IM-001 combined locked as-reported 103.3/102.8/103.4 (1/n headlines FY25/26); n-basis + CAT-excl sensitivities non-canonical (PA call)",
+              "IM-007 printed EoM/GDPI 30/30.8/32 locked; FY24 29.8 comparative NOT promoted; net-basis derived non-canonical (PA call)",
+              "NL-30 form absence carried fail-closed; EV-2 interim evidence on AR FORM B-RA + annexures (PA call)"
+            ],
+            "carriedCaveats": [
+              "FY24 OpEx regroup delta Rs 8.12cr vs FY25-book comparative -- own-vintage governs (PA call)",
+              "E-06 insurance scope states CONSOLIDATED; canonicals are entity regulatory prints (only filed basis) -- scope flag for calibration owner",
+              "NIACL backup inactive unpushed; Star Health/GIC Re quarantined zero slots outside core fingerprint",
+              "IM-008 investment yield context-only (unmapped); FY25 8% 5-yr print pinned, others not located"
+            ],
+            "outstandingLegs": [
+              "NL-30 standalone return cure (operator push if publicly posted + verify) or carry fail-closed gap",
+              "Star Health (health) + GIC Re (reinsurance) archetype governance decisions -- no slots created",
+              "IM-007 derived-canonical question (gross/direct-commission components) -- held printed-canonical at freeze",
+              "Combined-ratio 1/n-vs-n canonical question -- held headline-as-reported at freeze"
             ]
           }
         }
