@@ -14,8 +14,9 @@
   be reused for any intake (healthcare, next utilities leg, energy, ...): change
   -SourceDir, -BundleDir, -BranchName and -CommitMessage only.
 
-  Safety: aborts if the working tree is dirty (so unrelated local changes are
-  never swept into the evidence commit). Supports -WhatIf for a dry run.
+  Safety: stages ONLY the bundle folder, and aborts only if tracked files
+  are modified (those can block the branch switch). Untracked files are
+  left untouched. Supports -WhatIf for a dry run.
 
 .EXAMPLE
   # Utilities (defaults as above):
@@ -64,6 +65,10 @@ param(
     # Optional extra files (by name, from SourceDir) to copy alongside PDFs,
     # e.g. -ExtraFiles 'utilities_manifest.json'.
     [string[]]$ExtraFiles = @(),
+
+    # Optional exclusion list (file names) applied to the *.pdf sweep,
+    # e.g. -ExcludeFiles 'UTL-L2B-TAT-FY24.pdf' for refused-archetype files.
+    [string[]]$ExcludeFiles = @(),
 
     [string]$CommitMessage = 'Utilities intake: raw filing PDFs (operator-supplied, hash-bound in bundle corpus manifest)',
 
@@ -132,11 +137,25 @@ try {
     }
     Write-Host ''
 
-    # --- Guard: clean working tree ------------------------------------------
+    if ($ExcludeFiles.Count -gt 0) {
+        $before = $sourceFiles.Count
+        $sourceFiles = @($sourceFiles | Where-Object { $ExcludeFiles -notcontains $_.Name })
+        if ($sourceFiles.Count -ne $before) { Write-Host "Excluded $($before - $sourceFiles.Count) file(s) via -ExcludeFiles." }
+        if ($sourceFiles.Count -eq 0) { throw 'No files left after exclusions.' }
+    }
+
+    # --- Guard: tracked modifications block the branch switch ------------------
+    # Untracked files are fine (they are left untouched; only $BundleDir is
+    # ever staged). Tracked modifications can block `git checkout`, so stop.
     git fetch origin $BaseBranch | Out-Null
-    $dirty = git status --porcelain
-    if ($dirty) {
-        throw "Working tree is dirty - commit or stash first so unrelated changes are not swept in:`n$dirty"
+    $statusLines = @(git status --porcelain)
+    $trackedMods = @($statusLines | Where-Object { $_ -notmatch '^\?\?' })
+    $untracked = @($statusLines | Where-Object { $_ -match '^\?\?' })
+    if ($trackedMods.Count -gt 0) {
+        throw "Tracked files are modified - commit or stash those first:`n$($trackedMods -join "`n")"
+    }
+    if ($untracked.Count -gt 0) {
+        Write-Host "Note: $($untracked.Count) untracked item(s) present - left untouched (only $BundleDir is staged)."
     }
 
     # --- Branch ----------------------------------------------------------------
