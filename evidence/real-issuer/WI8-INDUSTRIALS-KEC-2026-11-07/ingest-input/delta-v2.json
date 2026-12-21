@@ -1,7 +1,7 @@
 {
   "deltaId": "WI8-KEC-INDUSTRIALS-V2-DELTA",
   "specRef": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/delta-intake-v2-spec.json",
-  "status": "PARTIALLY_EXTRACTED_FAIL_CLOSED",
+  "status": "RULED_PENDING_IMPLEMENTATION_KEC1_KEC2",
   "prepared": "2026-12-21",
   "issuerId": "IN:CIN:L45200MH2005PLC152061",
   "securityId": "IN:ISIN:INE389H01022",
@@ -451,32 +451,32 @@
       "note": "Closes verified in-repo from raw BhavCopy files (hashes + KEC rows match; see item verificationNote). Residue is anchoring only: implemented R-6 wants price >= filedAt within 7 days of asOf, so a real post-filing assessment needs a then-current close (one-line pull at assessment time)."
     },
     {
-      "item": "Order-intake basis proof (net of cancellations, PA-PH-A-11)",
+      "item": "Order-intake basis — RULED KEC-3 ACCEPT_WITH_CAVEAT (effective on record)",
       "blocks": [
         "orderGrowth evidentiary standing (IN_ORDER_GROWTH_YOY_PCT derivation basis)"
       ],
-      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence. Proposed disposition: PA Decision Brief item 3 (accept as-is with written caveat after optional 1x investor-deck check) — pending PA act."
+      "note": "AR corpus exhausted 2026-12-21 (kec_intake_basis_scan.txt: 12 cancel hits, all boilerplate). One bounded check remains available: an earnings-release/investor-presentation PDF if the operator holds one. If that is also silent, accepting asserted intake for IN_ORDER_GROWTH_YOY_PCT becomes a PA bounded-residual decision. Until then orderGrowth is computable arithmetic on asserted intake, not governed evidence."
     },
     {
-      "item": "Aftermarket share — NOT_DISCLOSED (proven); PA ruling input",
+      "item": "Aftermarket share — RULED KEC-1 WAIVER_GRANTED (implementation pending)",
       "blocks": [
         "aftermarketShare (IN_AFTERMARKET_SHARE_PCT) — ALWAYS required under v2.0.0, no NA path; absent PA ruling KEC does not qualify under v2.0.0"
       ],
-      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture. Proposed disposition: PA Decision Brief item 1 (bounded waiver; fallback fail-closed) — pending PA act."
+      "note": "Resolved as evidence 2026-12-21: all 21 indexed hit pages snippet-verified operator-side — stores/spares inventory/consumption lines only, no revenue-share split disclosed FY24-FY26. This closes the intake question; it does NOT close the qualification question. Options sit with the PA (bounded treatment decision), mirroring the PA-B4-QUAL-01 packet posture."
     },
     {
-      "item": "L-036 associates/JV — RESOLVED as evidenced nil (Note 10); Ind AS 111 joint-operation EV-bridge treatment = PA confirmation",
+      "item": "L-036 associates/JV — RULED KEC-4 CONFIRMED_OUTSIDE_L036 (effective on record)",
       "blocks": [
         "evEbitda (L-036 leg) — no longer an intake blocker; PA to confirm JO treatment in EV bridge"
       ],
-      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed. Proposed disposition: PA Decision Brief item 4 (confirm Ind AS 111 JO outside L-036; L-036 stays 0.0) — pending PA act."
+      "note": "Values 0.0 crore FY23-FY26 logged (new item INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES). Open residue is purely classificatory: Al-Sharif and project JVs are joint operations proportionately consolidated; their debt/cash share already sits in consolidated borrowings/cash lines, so no separate L-036 deduction applies — PA confirmation requested, no further pages owed."
     },
     {
-      "item": "W07 cash-side PRESENT rule (CURRENT_INVESTMENTS) — contract/PA question",
+      "item": "W07 cash-side — RULED KEC-2 A_BOUND_NIL (implementation pending)",
       "blocks": [
         "evEbitda — blocked in evidenced state even with price present (DERIVATION_BLOCKED)"
       ],
-      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around. Proposed disposition: PA Decision Brief item 2 (schema exception / cash-line mapping for no-line issuers; zero-fill prohibited unless explicitly mapped) — pending PA act."
+      "note": "Bundle evidence: consolidated BS presents NO current investments line (current assets listed exhaustively; Note 10's single non-current investment is '*' = less than rounding norms, a sub-rounding positive, not nil). W07 cash side (Option B, owner decision 2026-11-08) requires PRESENT for cash and current investments; a declared nil counts as zero on the DEBT side but blocks on the CASH side. KEC's other liquid balances sit in 'bank balances other than cash and cash equivalents' / 'other financial assets', which the W07 component definition excludes. Intake cannot cure this: options are (a) PA contract decision on no-line filers, or (b) accept evEbitda unresolvable for such issuers. Flagged, not worked around."
     }
   ],
   "fixtureProbe": {
@@ -513,5 +513,35 @@
       "r6Anchoring": "R-6 as implemented (selectPrice) requires price.asOf >= period filedAt AND within 7 days of asOf. The supplied closes are period-end closes (last trading day of each FY); they anchor period-end assessments only where dataset filedAt <= close date. A real governed run assessed after filing (FY26 AR filed ~Jul-2026) needs a then-current close — a bounded one-line BhavCopy pull at assessment time. No corporate actions in window per operator assertion (adjustment null accepted).",
       "unitCaveat": "Line items fed in crore numbers (bundle scale) vs price x shares in INR: fcfYield prints ~-1e-6 (true -5.46% after x10^7 conversion: (OCF -414.12 - capex 328.68) cr / (511.30 x 266.2m = 13,611.2 cr mcap)); evEbitda variant prints 8.25e7 (true ~11.26x: EV ~ (13,611.2 + netDebt ~4,966.5) cr / EBITDA 1,650.12 cr). Outcomes/resolution unaffected; magnitudes need the conversion in any real build."
     }
-  }
+  },
+  "rulings": [
+    {
+      "id": "KEC-1",
+      "gate": "IN_AFTERMARKET_SHARE_PCT",
+      "selection": "WAIVER_GRANTED",
+      "effect": "Bounded waiver stands in place of the missing field at qualification layer; raw evidence unchanged (NOT_DISCLOSED). Waiver terms (pillar treatment, scope, expiry) to be stated in the PA instrument.",
+      "implementationStatus": "RULED_PENDING_IMPLEMENTATION — scorer/profile waiver mechanism is follow-on engineering (RD-02-style bounded treatment); KEC does not qualify until implemented + tested."
+    },
+    {
+      "id": "KEC-2",
+      "gate": "W07 cash-side CURRENT_INVESTMENTS",
+      "selection": "A_BOUND_NIL",
+      "effect": "Bound NIL_BY_DISCLOSURE (correct BS class, filer presents no such line) counts as zero on the cash side for no-line issuers; zero-fill otherwise remains prohibited.",
+      "implementationStatus": "RULED_PENDING_IMPLEMENTATION — capitalStructure Option B amendment + tests required; probe variant B already demonstrates the arithmetic (EV/EBITDA ~11.26x converted)."
+    },
+    {
+      "id": "KEC-3",
+      "gate": "PA-PH-A-11 intake basis",
+      "selection": "ACCEPT_WITH_CAVEAT",
+      "effect": "Asserted order intake accepted for IN_ORDER_GROWTH_YOY_PCT with written caveat (basis unproven in AR corpus; optional investor-deck check may still be filed).",
+      "implementationStatus": "EFFECTIVE_ON_RECORD — no code change; caveat carried in this file."
+    },
+    {
+      "id": "KEC-4",
+      "gate": "L-036 / EV bridge (Al-Sharif JV)",
+      "selection": "CONFIRMED_OUTSIDE_L036",
+      "effect": "Ind AS 111 joint-operation treatment confirmed; L-036 stays 0.0 cr FY23-FY26.",
+      "implementationStatus": "EFFECTIVE_ON_RECORD — no change (already the treated position)."
+    }
+  ]
 }

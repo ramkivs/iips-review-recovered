@@ -389,16 +389,39 @@
   },
   "openItems": [
     {
-      "item": "Company net inflows (CM-008) — NOT DISCLOSED in full FY26 AR (sweep-proven)",
-      "note": "Closed as intake-negative 2026-12-21. PA decision: accept AMFI-derived net flows as an evidence class, accept corpus without CM-008 coverage, or select supplemental issuer(s) for flow coverage. Proposed disposition: PA Decision Brief item 5 (reject AMFI substitution; NAM India parallel option) — status remains fail-closed pending PA act."
-    },
-    {
-      "item": "Cost-to-income issuer definition — NOT STATED anywhere in FY26 AR (full-PDF sweep)",
-      "note": "Computed values retained with formula + sensitivities (incl/excl D&A, ex-ESOP). PA/calibration owner to confirm intended CM-004 definition; no further pages can cure — issuer simply does not publish this ratio. Proposed disposition: PA Decision Brief item 6 (lock ex-D&A formula, ESOP/CSR as reported) — pending calibration-owner sign-off."
-    },
-    {
       "item": "CM-005 numerator definition confirmation",
       "note": "MF-fees-only vs incl. PMS/AIF recurring advisory — calibration-owner read; numbers recorded either way."
+    },
+    {
+      "item": "CM-008 coverage gap (AMC-1 fail-closed)",
+      "note": "Corpus has no net-flows observation by ruling; any future freeze proposal must carry this explicitly."
+    },
+    {
+      "item": "Freeze deferred (AMC-3)",
+      "note": "Requires fresh PA act after AMC-1/AMC-2 application; not requested yet."
+    }
+  ],
+  "rulings": [
+    {
+      "id": "AMC-1",
+      "gate": "CM_NET_FLOWS (CM-008)",
+      "selection": "FAIL_CLOSED_NO_AMFI_PROXY",
+      "effect": "AMFI-derived substitution rejected; CM-008 remains unresolved for this corpus. No NAM India parallel track opened.",
+      "implementationStatus": "EFFECTIVE_ON_RECORD — CM_NET_FLOWS stays NOT_DISCLOSED_FULL_CORPUS."
+    },
+    {
+      "id": "AMC-2",
+      "gate": "CM_COST_TO_INCOME_PCT (CM-004)",
+      "selection": "EX_DA_PRIMARY",
+      "effect": "Canonical formula locked: 100 x (employee benefits + other expenses + fees & commission) / revenue from operations; ESOP/PSU + CSR included as reported. Canonical values FY24 24.10% / FY25 20.13% / FY26 19.94% (already the extraction values); incl-D&A and ex-ESOP sensitivities retained as non-canonical.",
+      "implementationStatus": "EFFECTIVE_ON_RECORD."
+    },
+    {
+      "id": "AMC-3",
+      "gate": "HDFC AMC corpus freeze (PA-W11-VER-01 E-06)",
+      "selection": "DEFER_UNTIL_AMC_1_2",
+      "effect": "Freeze NOT approved at this time. AMC-1/AMC-2 rulings now recorded; freeze requires a fresh subsequent PA act (with CM-008 gap carried explicitly). Corpus remains NOT_ASSEMBLED; gate status for sector.capital-markets unchanged (NOT ENTERED, E-06/E-07).",
+      "implementationStatus": "DEFERRED."
     }
   ]
 }

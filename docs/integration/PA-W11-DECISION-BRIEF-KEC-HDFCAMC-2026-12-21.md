@@ -52,3 +52,19 @@ Each item states the gate/field, the recommended ruling, why, and the fallback i
 1. Rule on items 1–4 (KEC) and 5–6 (HDFC AMC) above; record instrument numbers and any bounds/expiries.
 2. On ruling, the affected evidence records (`delta-v2.json`, `hdfcamc-extraction.json`) will be re-pointed at the instruments and the fail-closed postures lifted field-by-field — nothing moves before that.
 3. Corpus freeze for HDFC AMC remains a separate subsequent act under PA-W11-VER-01 Gate Rev 7.
+
+---
+
+## Rulings recorded 2026-12-21 (operator-transmitted PA selections)
+
+| Item | Selection | Effect |
+|---|---|---|
+| KEC-1 (aftermarket) | **WAIVER_GRANTED** | Bounded waiver at qualification layer; raw evidence unchanged. Implementation (waiver mechanism in profile/scorer + tests) is follow-on engineering — KEC does not qualify until implemented. |
+| KEC-2 (cash-side) | **A_BOUND_NIL** | Bound nil (correct BS class) counts as zero on W07 cash side for no-line issuers; zero-fill otherwise prohibited. Requires capitalStructure Option B amendment. |
+| KEC-3 (intake basis) | **ACCEPT_WITH_CAVEAT** | Asserted intake accepted for `IN_ORDER_GROWTH_YOY_PCT` with written caveat. Effective on record. |
+| KEC-4 (Al-Sharif JV) | **CONFIRMED_OUTSIDE_L036** | Ind AS 111 joint-operation treatment confirmed; L-036 stays 0.0. Effective on record. |
+| AMC-1 (net inflows) | **FAIL_CLOSED_NO_AMFI_PROXY** | AMFI substitution rejected; no NAM India parallel track; CM-008 unresolved for this corpus. Effective on record. |
+| AMC-2 (cost-to-income) | **EX_DA_PRIMARY** | Formula locked ex-D&A, ESOP/CSR as reported. Canonical: FY24 24.10% / FY25 20.13% / FY26 19.94%. Effective on record. |
+| AMC-3 (HDFC AMC freeze) | **DEFER_UNTIL_AMC_1_2** | Freeze not approved now; requires fresh subsequent PA act with the CM-008 gap carried explicitly. Corpus remains NOT_ASSEMBLED. |
+
+Evidence records re-pointed (`delta-v2.json` status `RULED_PENDING_IMPLEMENTATION_KEC1_KEC2`; `hdfcamc-extraction.json` rulings block). Instrument numbering to be assigned by the PA secretariat if required.
