@@ -1,0 +1,748 @@
+{
+  "datasetId": "insurance-e06-staged-dataset",
+  "status": "STAGED_AT_FLOOR",
+  "sealedAt": "2026-12-22",
+  "engineId": "sector.insurance",
+  "calibrationVersion": "3.0.0",
+  "authority": "INSURANCE-E06-ACT-2026-12-22 (R1 life IM-001 NOT_APPLICABLE; R2 non-life IM-005 NOT_APPLICABLE with paired IM-003/IM-004; R3 IN-R1 BOUNDED 0 + IN-R2 BOUNDED 5.4; R4 FY23 comparatives admitted from custodied FY24 books) + SS16.637 audit/probes (insurance-na-probes-2026-12-22) + LIC freeze SS16.569 (fp 042493c8…) + ICICIGI freezeNonLife SS16.584 (fp 3c4d4f10…); tracker SS16.638",
+  "floors": {
+    "required": {
+      "observations": 8,
+      "fiscalYears": 2,
+      "families": 6,
+      "lines": [
+        "life",
+        "non-life"
+      ]
+    },
+    "actual": {
+      "observations": 8,
+      "fiscalYears": [
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "familiesExercised": 6,
+      "subSegments": [
+        "life",
+        "general"
+      ],
+      "genuineNotApplicableRecords": 8,
+      "genuineNotApplicableFieldInstances": 16
+    },
+    "blockers": []
+  },
+  "records": [
+    {
+      "recordId": "LIC-FY23",
+      "issuer": "LIC",
+      "fiscalYear": "FY23",
+      "subSegmentDeclared": "life",
+      "notApplicableFields": [
+        "IM-001"
+      ],
+      "inputs": {
+        "IM-002": 1.87,
+        "IM-003": 56682,
+        "IM-004": 9156,
+        "IM-005": 77.09,
+        "IM-007": 15.53
+      },
+      "pillars": {
+        "underwriting": 75,
+        "solvency": 75,
+        "growth": 80,
+        "persistency": 60,
+        "profitability": 60
+      },
+      "composite": 71.5,
+      "provenance": {
+        "source": "LICI FY24 book comparative column (custodied FY24 extract; R4 comparative admission)",
+        "document": {
+          "file": "LICI_FY24_NSE.pdf",
+          "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+          "bytes": 10640975,
+          "pages": 792
+        },
+        "derivedFromComparative": true,
+        "fields": {
+          "IM-002": {
+            "value": 1.87,
+            "locator": "FY24 book: 'increased from 1.87 as at March 31st 2023 to 1.98' (Directors' Report); solvency table 1.98/1.87",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-003": {
+            "value": 56682,
+            "locator": "FY24 book MD&A (xii): 'total APE increased by 0.51% from 56,682 crore'; annex table 56,970.00/56,682.00",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-004": {
+            "value": 9156,
+            "locator": "FY24 book: 'VNB stands at 9,583 Crores compared to 9,156 Crores the previous year'; 'VoNB for FY 2023 were 9,156 crore and 16.2%'",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-005": {
+            "value": 77.09,
+            "locator": "FY24 book MD&A (xi) persistency table, FY2023 row 77.09 (13th month, premium basis); highlights 77.66%/77.09%",
+            "basis": "premium-basis 13th month (canonical; policy basis non-canonical)"
+          },
+          "IM-007": {
+            "value": 15.53,
+            "locator": "FY24 book: 'increased from 15.53% in FY 2023 to 15.57% in FY 2024'; EoM/GDPI ratio 15.57%/15.53%",
+            "basis": "DISCLOSED_AS_REPORTED"
+          }
+        },
+        "notApplicable": {
+          "IM-001": "NOT_DISCLOSED / N_A_LIFE_INSURER — no combined-ratio print exists for a life insurer; freeze lock (no proxy). Scored under R1 (IN-R3)."
+        },
+        "contextUnscored": {
+          "IM-006": null,
+          "IM-008": null
+        }
+      }
+    },
+    {
+      "recordId": "LIC-FY24",
+      "issuer": "LIC",
+      "fiscalYear": "FY24",
+      "subSegmentDeclared": "life",
+      "notApplicableFields": [
+        "IM-001"
+      ],
+      "inputs": {
+        "IM-002": 1.98,
+        "IM-003": 56970,
+        "IM-004": 9583,
+        "IM-005": 77.66,
+        "IM-007": 15.57
+      },
+      "pillars": {
+        "underwriting": 75,
+        "solvency": 75,
+        "growth": 80,
+        "persistency": 60,
+        "profitability": 60
+      },
+      "composite": 71.5,
+      "provenance": {
+        "source": "LICI FY24 book (sealed extraction, LIC freeze SS16.569)",
+        "document": {
+          "file": "LICI_FY24_NSE.pdf",
+          "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+          "bytes": 10640975,
+          "pages": 792
+        },
+        "fields": {
+          "IM-002": {
+            "value": 1.98,
+            "locator": "Directors' Report highlights, Other Key Parameters (before proposed final dividend) (PDF p.196, printed p.194)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-003": {
+            "value": 56970,
+            "locator": "IEV/VNB results annex APE table; MD&A (xii) PDF p.190 (PDF p.784, printed p.782)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-004": {
+            "value": 9583,
+            "locator": "IEV/VNB annex; MD&A (xiii) PDF p.190: VNB 9,583, margin 16.8% (PDF p.784, printed p.782)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-005": {
+            "value": 77.66,
+            "locator": "MD&A (xi) Persistency table (both bases, 13th-61st curve) (PDF p.190, printed p.188)",
+            "basis": "premium-basis 13th month (canonical; policy basis non-canonical)"
+          },
+          "IM-007": {
+            "value": 15.57,
+            "locator": "Annexure ratio table item 6 (standalone + consolidated repeats PDF p.729) (PDF p.459)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          }
+        },
+        "notApplicable": {
+          "IM-001": "NOT_DISCLOSED / N_A_LIFE_INSURER — no combined-ratio print exists for a life insurer; freeze lock (no proxy). Scored under R1 (IN-R3)."
+        },
+        "contextUnscored": {
+          "IM-006": {
+            "valueINRcr": 727344,
+            "locator": "Highlights table; IEV annex PDF p.784; MD&A (xiv) PDF p.190 (VIF 6,57,902 + ANW 69,443) (PDF p.196, printed p.194)",
+            "note": "embedded value; unscored in every generation (IN-R1)"
+          },
+          "IM-008": {
+            "note": "investment yield context-only (unmapped); unscored (IN-R1/IN-R2)"
+          }
+        }
+      }
+    },
+    {
+      "recordId": "LIC-FY25",
+      "issuer": "LIC",
+      "fiscalYear": "FY25",
+      "subSegmentDeclared": "life",
+      "notApplicableFields": [
+        "IM-001"
+      ],
+      "inputs": {
+        "IM-002": 2.11,
+        "IM-003": 56828,
+        "IM-004": 10011,
+        "IM-005": 74.84,
+        "IM-007": 12.42
+      },
+      "pillars": {
+        "underwriting": 90,
+        "solvency": 90,
+        "growth": 80,
+        "persistency": 60,
+        "profitability": 60
+      },
+      "composite": 79,
+      "provenance": {
+        "source": "LICI FY25 book (sealed extraction, LIC freeze SS16.569)",
+        "document": {
+          "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+          "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+          "bytes": 8835857,
+          "pages": 804
+        },
+        "fields": {
+          "IM-002": {
+            "value": 2.11,
+            "locator": "same table; comparative FY24 1.98 ties (PDF p.205, printed p.203)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-003": {
+            "value": 56828,
+            "locator": "IEV/VNB annex; MD&A (xii) PDF p.198 (PDF p.794, printed p.792)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-004": {
+            "value": 10011,
+            "locator": "IEV/VNB annex (VNB 10,011; margin 17.6%) (PDF p.794, printed p.792)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-005": {
+            "value": 74.84,
+            "locator": "MD&A (xi) Persistency (table); FY25 values also as FY26 comparatives PDF p.248-249 (PDF p.198, printed p.196)",
+            "basis": "premium-basis 13th month (canonical; policy basis non-canonical)"
+          },
+          "IM-007": {
+            "value": 12.42,
+            "locator": "same table item 6; FY24 comparative 15.57 ties (PDF p.471)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          }
+        },
+        "notApplicable": {
+          "IM-001": "NOT_DISCLOSED / N_A_LIFE_INSURER — no combined-ratio print exists for a life insurer; freeze lock (no proxy). Scored under R1 (IN-R3)."
+        },
+        "contextUnscored": {
+          "IM-006": {
+            "valueINRcr": 776876,
+            "locator": "Highlights; IEV annex PDF p.794 (PDF p.205, printed p.203)",
+            "note": "embedded value; unscored in every generation (IN-R1)"
+          },
+          "IM-008": {
+            "note": "investment yield context-only (unmapped); unscored (IN-R1/IN-R2)"
+          }
+        }
+      }
+    },
+    {
+      "recordId": "LIC-FY26",
+      "issuer": "LIC",
+      "fiscalYear": "FY26",
+      "subSegmentDeclared": "life",
+      "notApplicableFields": [
+        "IM-001"
+      ],
+      "inputs": {
+        "IM-002": 2.35,
+        "IM-003": 66961,
+        "IM-004": 14179,
+        "IM-005": 74.64,
+        "IM-007": 11.91
+      },
+      "pillars": {
+        "underwriting": 90,
+        "solvency": 90,
+        "growth": 90,
+        "persistency": 60,
+        "profitability": 60
+      },
+      "composite": 81,
+      "provenance": {
+        "source": "LICI FY26 book (sealed extraction, LIC freeze SS16.569)",
+        "document": {
+          "file": "FY26_dhan_lodr_candidate.pdf",
+          "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+          "bytes": 11549718,
+          "pages": 974
+        },
+        "fields": {
+          "IM-002": {
+            "value": 2.35,
+            "locator": "same table (within India business; before proposed final dividend); MD&A PDF p.248: increased 2.11 -> 2.35 (PDF p.254, printed p.214)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-003": {
+            "value": 66961,
+            "locator": "IEV/VNB annex; MD&A (xii) PDF p.249 (PDF p.960, printed p.920)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-004": {
+            "value": 14179,
+            "locator": "IEV/VNB annex (VNB 14,179; margin 21.2%) (PDF p.960, printed p.920)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          },
+          "IM-005": {
+            "value": 74.64,
+            "locator": "MD&A (xi) prose: premium-basis 13th 74.64% / 61st 59.31%; policy-basis PDF p.249 (PDF p.248, printed p.208)",
+            "basis": "premium-basis 13th month (canonical; policy basis non-canonical)"
+          },
+          "IM-007": {
+            "value": 11.91,
+            "locator": "same table item 6; FY25 comparative 12.42 ties (PDF p.593)",
+            "basis": "DISCLOSED_AS_REPORTED"
+          }
+        },
+        "notApplicable": {
+          "IM-001": "NOT_DISCLOSED / N_A_LIFE_INSURER — no combined-ratio print exists for a life insurer; freeze lock (no proxy). Scored under R1 (IN-R3)."
+        },
+        "contextUnscored": {
+          "IM-006": {
+            "valueINRcr": 789185,
+            "locator": "Highlights; IEV annex PDF p.960 (PDF p.254, printed p.214)",
+            "note": "embedded value; unscored in every generation (IN-R1)"
+          },
+          "IM-008": {
+            "note": "investment yield context-only (unmapped); unscored (IN-R1/IN-R2)"
+          }
+        }
+      }
+    },
+    {
+      "recordId": "ICICIGI-FY23",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY23",
+      "subSegmentDeclared": "general",
+      "notApplicableFields": [
+        "IM-003",
+        "IM-004",
+        "IM-005"
+      ],
+      "inputs": {
+        "IM-001": 104.5,
+        "IM-002": 2.51,
+        "IM-007": 30
+      },
+      "pillars": {
+        "underwriting": 43,
+        "solvency": 90,
+        "growth": null,
+        "persistency": null,
+        "profitability": 60
+      },
+      "composite": 61.4,
+      "provenance": {
+        "source": "ICICIGI FY24 book comparative column (custodied FY24 extract; R4 comparative admission)",
+        "document": {
+          "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+          "bytes": 12384288
+        },
+        "derivedFromComparative": true,
+        "fields": {
+          "IM-001": {
+            "value": 104.5,
+            "locator": "FY24 book MD&A p.73: 'Combined ratio stood at 103.3% for FY2024, compared to 104.5% for FY2023'",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-002": {
+            "value": 2.51,
+            "locator": "FY24 book p.314: solvency ratio actual (B/A) 2.62 (FY24) / 2.51 (FY23)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-007": {
+            "value": 30,
+            "locator": "FY24 book analytical ratios p.244: Expenses of Management to Gross Direct Premium Ratio 30% 30% (FY24/FY23)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          }
+        },
+        "notApplicable": {
+          "IM-003": "NOT_APPLICABLE — APE is a life-only construct (PA 001/002 archetype lock; never fabricated)",
+          "IM-004": "NOT_APPLICABLE — VNB is a life-only construct (paired with IM-003)",
+          "IM-005": "NOT_DISCLOSED x4 vintages (zero-hit sweeps; never substituted). Scored under R2 (IN-R4)."
+        },
+        "contextUnscored": {
+          "IM-006": null,
+          "IM-008": null
+        }
+      }
+    },
+    {
+      "recordId": "ICICIGI-FY24",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY24",
+      "subSegmentDeclared": "general",
+      "notApplicableFields": [
+        "IM-003",
+        "IM-004",
+        "IM-005"
+      ],
+      "inputs": {
+        "IM-001": 103.3,
+        "IM-002": 2.62,
+        "IM-007": 30
+      },
+      "pillars": {
+        "underwriting": 43,
+        "solvency": 90,
+        "growth": null,
+        "persistency": null,
+        "profitability": 60
+      },
+      "composite": 61.4,
+      "provenance": {
+        "source": "ICICIGI FY24 annual report (sealed extraction, freezeNonLife SS16.584)",
+        "document": {
+          "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+          "bytes": 12384288
+        },
+        "fields": {
+          "IM-001": {
+            "value": 103.3,
+            "locator": "MD&A text: \"Combined ratio stood at 103.3% for FY2024, compared to 104.5% for FY2023\" (also pp.62/87/147) (PDF p.73)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-002": {
+            "value": 2.62,
+            "locator": "\"solvency ratio of 2.62x for FY24\" (also pp.60/87/93; Annexure row 16 p.330 = 2.62; SEBI ratio table p.244) (PDF p.69)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-007": {
+            "value": 30,
+            "locator": "Annexure 1A Analytical Ratios Total EoM/GDPI 30% (SEBI table p.244 same); RA FORM B-RA pp.269-270 (Rs 000s) (PDF p.330)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          }
+        },
+        "notApplicable": {
+          "IM-003": "NOT_APPLICABLE — APE is a life-only construct (PA 001/002 archetype lock; never fabricated)",
+          "IM-004": "NOT_APPLICABLE — VNB is a life-only construct (paired with IM-003)",
+          "IM-005": "NOT_DISCLOSED x4 vintages (zero-hit sweeps; never substituted). Scored under R2 (IN-R4)."
+        },
+        "contextUnscored": {
+          "IM-006": null,
+          "IM-008": null
+        }
+      }
+    },
+    {
+      "recordId": "ICICIGI-FY25",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY25",
+      "subSegmentDeclared": "general",
+      "notApplicableFields": [
+        "IM-003",
+        "IM-004",
+        "IM-005"
+      ],
+      "inputs": {
+        "IM-001": 102.8,
+        "IM-002": 2.69,
+        "IM-007": 30.8
+      },
+      "pillars": {
+        "underwriting": 43,
+        "solvency": 90,
+        "growth": null,
+        "persistency": null,
+        "profitability": 60
+      },
+      "composite": 61.4,
+      "provenance": {
+        "source": "ICICIGI FY25 annual report (sealed extraction, freezeNonLife SS16.584)",
+        "document": {
+          "file": "annual-report-fy2025.pdf",
+          "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+          "bytes": 12030687
+        },
+        "fields": {
+          "IM-001": {
+            "value": 102.8,
+            "locator": "MD&A text: combined ratio 102.8% FY2025 vs 103.3% FY2024 (also pp.10/12/32; Annexure-1a p.339 Total 102.8%) (PDF p.21)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-002": {
+            "value": 2.69,
+            "locator": "Outcomes table \"2.69 times\" (also p.41 \"Solvency ratio as at March 31, 2025 2.69x\") (PDF p.32)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-007": {
+            "value": 30.8,
+            "locator": "Annexure-1a row 6 Total EoM/GDPI 30.8% + basis note p.338; RA p.274 (Rs lakhs) (PDF p.339)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          }
+        },
+        "notApplicable": {
+          "IM-003": "NOT_APPLICABLE — APE is a life-only construct (PA 001/002 archetype lock; never fabricated)",
+          "IM-004": "NOT_APPLICABLE — VNB is a life-only construct (paired with IM-003)",
+          "IM-005": "NOT_DISCLOSED x4 vintages (zero-hit sweeps; never substituted). Scored under R2 (IN-R4)."
+        },
+        "contextUnscored": {
+          "IM-006": null,
+          "IM-008": null
+        }
+      }
+    },
+    {
+      "recordId": "ICICIGI-FY26",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY26",
+      "subSegmentDeclared": "general",
+      "notApplicableFields": [
+        "IM-003",
+        "IM-004",
+        "IM-005"
+      ],
+      "inputs": {
+        "IM-001": 103.4,
+        "IM-002": 2.67,
+        "IM-007": 32
+      },
+      "pillars": {
+        "underwriting": 43,
+        "solvency": 90,
+        "growth": null,
+        "persistency": null,
+        "profitability": 60
+      },
+      "composite": 61.4,
+      "provenance": {
+        "source": "ICICIGI FY26 annual report (sealed extraction, freezeNonLife SS16.584)",
+        "document": {
+          "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+          "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+          "bytes": 27611504
+        },
+        "fields": {
+          "IM-001": {
+            "value": 103.4,
+            "locator": "MD&A text: 1/n 103.4% FY2026 vs 102.8% FY2025; n-basis 102.4%/102.6% (also pp.65/87) (PDF p.73)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-002": {
+            "value": 2.67,
+            "locator": "\"Solvency Ratio 2.67 times\" (also p.63; SEBI table p.262 FY25 2.69/FY26 2.67) (PDF p.87)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          },
+          "IM-007": {
+            "value": 32,
+            "locator": "Analytical Ratios row 6 Total EoM/GDPI 32% (SEBI table p.262 same); RA p.286 (Rs lakhs) (PDF p.348)",
+            "basis": "DISCLOSED_AS_REPORTED entity regulatory print (FORM B-RA + annexures)"
+          }
+        },
+        "notApplicable": {
+          "IM-003": "NOT_APPLICABLE — APE is a life-only construct (PA 001/002 archetype lock; never fabricated)",
+          "IM-004": "NOT_APPLICABLE — VNB is a life-only construct (paired with IM-003)",
+          "IM-005": "NOT_DISCLOSED x4 vintages (zero-hit sweeps; never substituted). Scored under R2 (IN-R4)."
+        },
+        "contextUnscored": {
+          "IM-006": null,
+          "IM-008": null
+        }
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "issuer": "NIACL",
+      "disposition": "EXCLUDED_QUARANTINED",
+      "detail": "Backup carrier inactive/unpushed (SS16.584); zero slots outside the core fingerprint — not counted toward the floor."
+    },
+    {
+      "issuer": "Star Health / GIC Re",
+      "disposition": "EXCLUDED_QUARANTINED",
+      "detail": "Quarantined zero slots outside the core fingerprint (SS16.584) — not counted toward the floor."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "NL30-FORM-ABSENCE",
+      "detail": "NL-30 standalone return not publicly posted; carried fail-closed. EV-2 interim evidence rests on AR FORM B-RA + analytical annexures (PA call, SS16.584) — the NL-30 leg remains outstanding for the spec, not for this E-06 set."
+    },
+    {
+      "id": "ENTITY-VS-CONSOLIDATED",
+      "detail": "E-06 insurance scope states CONSOLIDATED; canonicals are entity regulatory prints (the only filed basis) — scope flag carried for the calibration owner (SS16.584). No consolidated print was substituted."
+    },
+    {
+      "id": "IM001-HEADLINE-BASIS",
+      "detail": "ICICIGI IM-001 canonical = vintage headline as reported (1/n basis from FY25 under the IRDAI long-term mandate); n-basis and CAT-excl sensitivities frozen non-canonical in the extraction — no blending."
+    },
+    {
+      "id": "FY23-COMPARATIVE-SINGLE-VINTAGE",
+      "detail": "FY23 records are read from the comparative columns of the custodied FY24 books (R4): each FY23 print is single-vintage (no FY23-book custody) and is asserted against the FY24 extract text at generation."
+    }
+  ],
+  "residuals": {
+    "IN-R1": {
+      "disposition": "BOUNDED",
+      "bound": 0,
+      "boundBasis": {
+        "treatment": "IM-006/IM-008 are unscored in every generation; corpus observations record them only as unscored context",
+        "recomputedCombos": 72,
+        "maxPillarDelta": 0
+      }
+    },
+    "IN-R2": {
+      "disposition": "BOUNDED",
+      "bound": 5.4,
+      "boundBasis": {
+        "treatment": "profitability reads the constant bandRoe(9)=60; IM-008 never reaches the pillar",
+        "formula": "0.6 x ROE-band score range (90-30=60) x 0.15 profitability weight",
+        "empiricalVsConstantMaximum": 2.7,
+        "empiricalSource": "insurance-na-probes-2026-12-22 (IN-R1/IN-R2 sweep, 18 combos, max pillar delta 0)"
+      }
+    },
+    "IN-R3": {
+      "disposition": "BOUNDED",
+      "bound": 13.5,
+      "boundBasis": {
+        "treatment": "R1 life: IM-001 NOT_APPLICABLE renormalisation (underwriting = expense band alone in place of 0.6*combined + 0.4*expense)",
+        "formula": "0.30 x 0.6 x |combined rung - expense rung|",
+        "licExpenseRungs": [
+          75,
+          75,
+          90,
+          90
+        ],
+        "empiricalMaxDeltaComposite": 13.5,
+        "structuralMaxDeltaComposite": 13.5
+      }
+    },
+    "IN-R4": {
+      "disposition": "BOUNDED",
+      "bound": 7.6,
+      "boundBasis": {
+        "treatment": "R2 non-life: IM-005 NOT_APPLICABLE renormalisation (persistency pillar omitted; profitability = bandRoe(9) alone; composite over 0.65)",
+        "perRecordPersistRungDelta": [
+          {
+            "record": "ICICIGI-FY23",
+            "persistRung": 40,
+            "fullComposite": 55.9,
+            "naComposite": 61.4,
+            "delta": 5.5
+          },
+          {
+            "record": "ICICIGI-FY23",
+            "persistRung": 60,
+            "fullComposite": 61.1,
+            "naComposite": 61.4,
+            "delta": 0.3
+          },
+          {
+            "record": "ICICIGI-FY23",
+            "persistRung": 75,
+            "fullComposite": 65.1,
+            "naComposite": 61.4,
+            "delta": 3.7
+          },
+          {
+            "record": "ICICIGI-FY23",
+            "persistRung": 90,
+            "fullComposite": 69,
+            "naComposite": 61.4,
+            "delta": 7.6
+          },
+          {
+            "record": "ICICIGI-FY24",
+            "persistRung": 40,
+            "fullComposite": 55.9,
+            "naComposite": 61.4,
+            "delta": 5.5
+          },
+          {
+            "record": "ICICIGI-FY24",
+            "persistRung": 60,
+            "fullComposite": 61.1,
+            "naComposite": 61.4,
+            "delta": 0.3
+          },
+          {
+            "record": "ICICIGI-FY24",
+            "persistRung": 75,
+            "fullComposite": 65.1,
+            "naComposite": 61.4,
+            "delta": 3.7
+          },
+          {
+            "record": "ICICIGI-FY24",
+            "persistRung": 90,
+            "fullComposite": 69,
+            "naComposite": 61.4,
+            "delta": 7.6
+          },
+          {
+            "record": "ICICIGI-FY25",
+            "persistRung": 40,
+            "fullComposite": 55.9,
+            "naComposite": 61.4,
+            "delta": 5.5
+          },
+          {
+            "record": "ICICIGI-FY25",
+            "persistRung": 60,
+            "fullComposite": 61.1,
+            "naComposite": 61.4,
+            "delta": 0.3
+          },
+          {
+            "record": "ICICIGI-FY25",
+            "persistRung": 75,
+            "fullComposite": 65.1,
+            "naComposite": 61.4,
+            "delta": 3.7
+          },
+          {
+            "record": "ICICIGI-FY25",
+            "persistRung": 90,
+            "fullComposite": 69,
+            "naComposite": 61.4,
+            "delta": 7.6
+          },
+          {
+            "record": "ICICIGI-FY26",
+            "persistRung": 40,
+            "fullComposite": 55.9,
+            "naComposite": 61.4,
+            "delta": 5.5
+          },
+          {
+            "record": "ICICIGI-FY26",
+            "persistRung": 60,
+            "fullComposite": 61.1,
+            "naComposite": 61.4,
+            "delta": 0.3
+          },
+          {
+            "record": "ICICIGI-FY26",
+            "persistRung": 75,
+            "fullComposite": 65.1,
+            "naComposite": 61.4,
+            "delta": 3.7
+          },
+          {
+            "record": "ICICIGI-FY26",
+            "persistRung": 90,
+            "fullComposite": 69,
+            "naComposite": 61.4,
+            "delta": 7.6
+          }
+        ]
+      }
+    }
+  },
+  "boundaries": "Sealed extractions untouched (LIC fp 042493c8…, ICICIGI fp 3c4d4f10…); corpus spec IES-007 untouched by this generator (status flips only via the verification record act); raw PDF custody on the evidence branch untouched; FY23 comparatives admitted from custodied FY24 books under R4 — no new custody and no operator push.",
+  "digest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198"
+}

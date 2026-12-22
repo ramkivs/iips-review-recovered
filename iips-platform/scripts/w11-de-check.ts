@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV14, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV15, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -96,7 +96,7 @@ check('eight entry criteria', gate.entryCriteria.length === 8, String(gate.entry
 check('thirteen exit criteria', gate.exitCriteria.length === 13, String(gate.exitCriteria.length));
 check('four named role slots', gate.roles.length === 4, String(gate.roles.length));
 check('seven observation floors', gate.observationFloors.length === 7, String(gate.observationFloors.length));
-check('eleven residual treatments', gate.residualTreatments.length === 11, String(gate.residualTreatments.length));
+check('thirteen residual treatments', gate.residualTreatments.length === 13, String(gate.residualTreatments.length));
 
 const acceptance = buildAcceptanceEvidence();
 const acceptanceIds = acceptance.engines[0].criteria.map((criterion) => criterion.id);
@@ -120,7 +120,7 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports every criterion passing with 0 open / 0 fail', gate.basis.acceptance.pass === gate.basis.acceptance.criteria && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV14();
+const manifest = buildPinManifestCurrentV15();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
 check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 7);
 
@@ -131,12 +131,13 @@ const consumerObs = state.observations.find((entry: any) => entry.engineId === '
 const healthcareObs = state.observations.find((entry: any) => entry.engineId === 'sector.healthcare');
 const capitalMarketsObs = state.observations.find((entry: any) => entry.engineId === 'sector.capital-markets');
 const energyObs = state.observations.find((entry: any) => entry.engineId === 'sector.energy');
+const insuranceObs = state.observations.find((entry: any) => entry.engineId === 'sector.insurance');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets and energy',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy and insurance',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -152,8 +153,11 @@ check(
     energyObs?.realIssuerObservations === 13 &&
     energyObs?.datasetDigest === state.energyE06Entry?.datasetDigest &&
     state.energyE06Entry?.status === 'ENTERED' &&
+    insuranceObs?.realIssuerObservations === 8 &&
+    insuranceObs?.datasetDigest === state.insuranceE06Entry?.datasetDigest &&
+    state.insuranceE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -170,8 +174,8 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets and thirteen energy records, and nothing else',
-  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 5 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy and eight insurance records, and nothing else',
+  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 6 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
@@ -185,7 +189,11 @@ check(
     energyObs?.realIssuerObservations === 13 &&
     energyObs?.estimatedObservations === 0 &&
     energyObs?.auditSamplePercent === 100 &&
-    energyObs?.auditAgreementPercent === 100,
+    energyObs?.auditAgreementPercent === 100 &&
+    insuranceObs?.realIssuerObservations === 8 &&
+    insuranceObs?.estimatedObservations === 0 &&
+    insuranceObs?.auditSamplePercent === 100 &&
+    insuranceObs?.auditAgreementPercent === 100,
 );
 /*
  * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
@@ -200,10 +208,10 @@ const _unsigned = _disp.filter((d) => d.signed !== true);
 /* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
  * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
  * structural zero as well. Re-pin the exact posture rather than relaxing to a count threshold. */
-check('exactly eight dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15, CMK-R1 by the capital-markets E-06 corpus act 2026-12-22, EN-R1 by the SS16.635 PA ratification 2026-12-22)',
-  _closed.length === 8 &&
+check('exactly twelve dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15, CMK-R1 by the capital-markets E-06 corpus act 2026-12-22, EN-R1 by the SS16.635 PA ratification 2026-12-22, IN-R1..IN-R4 by the SS16.638 insurance E-06 act 2026-12-22)',
+  _closed.length === 12 &&
   _closed.filter((d) => d.disposition === 'CLOSED').map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3,HM-R2' &&
-  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'CMK-R1,EN-R1,HC-R1,HC-R2',
+  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'CMK-R1,EN-R1,HC-R1,HC-R2,IN-R1,IN-R2,IN-R3,IN-R4',
   _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
 check('the decommissioned/retired residuals carry structural-zero bounds, not computed-range bounds',
   (() => {
@@ -241,6 +249,18 @@ check('CMK-R1 is signed BOUNDED with the computed bound 3.0 from the capital-mar
       typeof d.reproduction === 'string' && d.reproduction.length > 0;
   })(),
   _disp.map((d) => `${d.id}:${d.disposition}:${d.signed}`).join(' '));
+check('IN-R1..IN-R4 are signed BOUNDED with the computed bounds 0 / 5.4 / 13.5 / 7.6 from the insurance corpus (SS16.638)',
+  (() => {
+    const expected: Record<string, number> = { 'IN-R1': 0, 'IN-R2': 5.4, 'IN-R3': 13.5, 'IN-R4': 7.6 };
+    return Object.entries(expected).every(([id, bound]) => {
+      const d = _disp.find((candidate) => candidate.id === id);
+      return d && d.disposition === 'BOUNDED' && d.signed === true && d.bound === bound &&
+        typeof d.acceptedBy === 'string' && d.acceptedBy.includes('SS16.638') &&
+        typeof d.evidencePath === 'string' && d.evidencePath.includes('insurance-e06-staged-dataset') &&
+        typeof d.reproduction === 'string' && d.reproduction.length > 0;
+    });
+  })(),
+  _disp.map((d) => `${d.id}:${d.disposition}:${d.signed}`).join(' '));
 check('no BOUNDED disposition is signed without a countersignature',
   _disp.filter((d) => d.signed === true).every((d) => typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0));
 /* The note records the hospitality E-06 freeze (Revision-2 waiver, immutable Revision-1 parent),
@@ -265,17 +285,17 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly five engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets and sector.energy',
-  gate.enginesEntered === 5 &&
+  'exactly six engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy and sector.insurance',
+  gate.enginesEntered === 6 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
 check(
-  'all five entered engines satisfy every entry criterion and await adjudication',
+  'all six entered engines satisfy every entry criterion and await adjudication',
   enteredEngineIds.every((id) => {
     const engine = gate.engines.find((candidate: any) => candidate.engineId === id);
     return engine?.entryCriteriaSatisfied === '8 / 8' && /ENTERED/.test(engine?.outcome ?? '');
@@ -283,15 +303,15 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the two unentered engines (insurance, utilities) each record a blocking criterion',
-  unenteredEngines.length === 2 &&
+  'the one unentered engine (utilities) records a blocking criterion',
+  unenteredEngines.length === 1 &&
     unenteredEngines.every((e: any) => e.engineId !== 'sector.healthcare' && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
-  /* Gate Rev 7/8/9: the two remaining Wave-3 engines (insurance, utilities) are blocked by
-   * E-06 + E-07 (declared residuals with no dispositions yet) — evidence acquisition, never paperwork. */
+  /* Gate Rev 7/8/9/10: the remaining Wave-3 engine (utilities, since Rev 10) is blocked by
+   * E-06 + E-07 (declared residual UT-R1 with no disposition yet) — evidence acquisition, never paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
@@ -302,7 +322,7 @@ check(
     gate.registryEligible === 0 && gate.routingEligible === 0,
 );
 check(
-  'exit criteria are not adjudicated for either entered engine',
+  'exit criteria are not adjudicated for any entered engine',
   enteredEngineIds.every((id) =>
     gate.engines
       .find((engine: any) => engine.engineId === id)
@@ -356,7 +376,7 @@ const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly seven v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('ten registry entries remain PENDING_VERIFICATION (8 v2 + 2 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635)', pendingFields === 10, String(pendingFields));
+check('nine registry entries remain PENDING_VERIFICATION (8 v2 + 1 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638)', pendingFields === 9, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 7);
@@ -392,5 +412,5 @@ if (failures.length > 0) {
 console.log(
   `PASS — ${total} checks: ${GATE_ID} rev ${GATE_REVISION} reproduced, ${gate.exitCriteria.length} exit criteria covering ${gate.acceptanceCoverage.coveredByExitCriteria}/11 ` +
     `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, ${gate.enginesEntered} of ${gate.engines.length} engines entered ` +
-    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06), nothing certified.`,
+    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06, sector.energy under W11-EV-ENERGY-E06, sector.insurance under W11-EV-INSURANCE-E06), nothing certified.`,
 );

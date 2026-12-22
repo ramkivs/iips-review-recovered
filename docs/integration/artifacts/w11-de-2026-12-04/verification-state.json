@@ -70,7 +70,16 @@
   "observationCount": 8,
   "status": "ENTERED"
  },
- "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare E-06 entered 2026-12-15 under the grounded quality decision (8/8 entry criteria; dataset digest ecc6c7cc\u2026; HC-R1/HC-R2 signed BOUNDED). Gate Revision 5 (e826bf06\u2026, 2026-12-17) supersedes Revision 4 (cc895e26\u2026, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded\u2026) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479\u2026). Gate Revision 6 (168a741b\u2026, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06\u2026, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06\u2026, superseding archived 12-observation v1 9c8d3610\u2026 at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged \u2014 the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly. Healthcare E-06 entered 2026-12-15: 8 sealed real-issuer observations across FY2024-25 and FY2025-26 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2), 4/4 band families, 2 distinct clinical standings (6 PASS / 2 FAIL \u2014 Dr. Reddy's NMPA own-action), HC-007 path on 6, HC-012 NA path on 2 hospitals; dataset docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json. capital-markets E-06 entered 2026-12-22: 8 sealed real-issuer observations across FY2024/FY2025/FY2026 (NIPPONINDIA x3, ABSLAMC x2, HDFCAMC x2, MOTILALOFS x1), 5/5 band families, 2 sub-segments (asset-management, brokerage), genuine NOT_APPLICABLE on MOTILALOFS FY26 (CM-001/CM-002, PA-B4-NA-02); dataset docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json (digest 7be288aa\u2026); CMK-R1 signed BOUNDED 3.0. Revision 9 (SS16.630, 2026-12-22): sector.energy entered E-06 \u2014 13 observations frozen under dataset 2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9; EN-R1 carried OPEN with computed proposed bound 5.3 pending PA signature on the SS16.630 provenance declarations; energy two-segment floor element removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618). SS16.635 (2026-12-22): EN-R1 signed BOUNDED at 5.3 under PA ratification (single-user proportionality act SS16.627); sector.energy verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-energy-2026-12-22.json).",
+ "insuranceE06Entry": {
+  "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
+  "engineId": "sector.insurance",
+  "enteredAt": "2026-12-22",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-INSURANCE-E06 dataset freeze (SS16.638, 2026-12-22)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json",
+  "observationCount": 8,
+  "status": "ENTERED"
+ },
+ "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare E-06 entered 2026-12-15 under the grounded quality decision (8/8 entry criteria; dataset digest ecc6c7cc\u2026; HC-R1/HC-R2 signed BOUNDED). Gate Revision 5 (e826bf06\u2026, 2026-12-17) supersedes Revision 4 (cc895e26\u2026, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded\u2026) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479\u2026). Gate Revision 6 (168a741b\u2026, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06\u2026, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06\u2026, superseding archived 12-observation v1 9c8d3610\u2026 at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged \u2014 the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly. Healthcare E-06 entered 2026-12-15: 8 sealed real-issuer observations across FY2024-25 and FY2025-26 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2), 4/4 band families, 2 distinct clinical standings (6 PASS / 2 FAIL \u2014 Dr. Reddy's NMPA own-action), HC-007 path on 6, HC-012 NA path on 2 hospitals; dataset docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json. capital-markets E-06 entered 2026-12-22: 8 sealed real-issuer observations across FY2024/FY2025/FY2026 (NIPPONINDIA x3, ABSLAMC x2, HDFCAMC x2, MOTILALOFS x1), 5/5 band families, 2 sub-segments (asset-management, brokerage), genuine NOT_APPLICABLE on MOTILALOFS FY26 (CM-001/CM-002, PA-B4-NA-02); dataset docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json (digest 7be288aa\u2026); CMK-R1 signed BOUNDED 3.0. Revision 9 (SS16.630, 2026-12-22): sector.energy entered E-06 \u2014 13 observations frozen under dataset 2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9; EN-R1 carried OPEN with computed proposed bound 5.3 pending PA signature on the SS16.630 provenance declarations; energy two-segment floor element removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618). SS16.635 (2026-12-22): EN-R1 signed BOUNDED at 5.3 under PA ratification (single-user proportionality act SS16.627); sector.energy verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-energy-2026-12-22.json). SS16.638 (2026-12-22): sector.insurance entered E-06 \u2014 8 observations frozen under dataset aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198; IN-R1 signed BOUNDED 0 and IN-R2 signed BOUNDED 5.4 (SS16.637 probes), new IN-R3 signed BOUNDED 13.5 and IN-R4 signed BOUNDED 7.6 (R1/R2 governed renormalisations); sector.insurance verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-insurance-2026-12-22.json). Gate Revision 10.",
  "observations": [
   {
    "auditAgreementPercent": 100,
@@ -601,6 +610,135 @@
    "segmentsExercised": [
     "integrated"
    ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 6,
+   "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
+   "engineId": "sector.insurance",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22",
+   "fiscalYears": 4,
+   "notApplicableObservations": [
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY23"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY24"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY25"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY26"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY26"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY26"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY26"
+    }
+   ],
+   "realIssuerObservations": 8,
+   "subSegmentsExercised": [
+    "life",
+    "general"
+   ]
   }
  ],
  "residualDispositions": [
@@ -711,9 +849,61 @@
    "outstanding": "",
    "reproduction": "cd iips-platform && ./node_modules/.bin/tsx scripts/w11-ev-energy-corpus.ts (summary.enR1.bound reproduces; two runs byte-identical)",
    "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 0,
+   "boundBasis": "Structural zero: IM-006 (embedded value) and IM-008 (investment yield) are unscored inputs in every generation \u2014 no band family governs either and no pillar expression reads them (profitability reads the constant bandRoe(9)). Recomputed over the 8 frozen observations: 72 scorings varying IM-006 {0, 776876, 2000000} x IM-008 {0, 9, 25} on each sealed record, max pillar delta 0 (dataset residuals.IN-R1; SS16.637 probes, 18 combos, likewise). Corpus records carry IM-006/IM-008 only as unscored context.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
+   "id": "IN-R1",
+   "note": "IN-R1 (IM-006/IM-008 \u2014 no governed band in any generation; unscored inputs): proven outside the scored path on the frozen set; bound is the computed maximum composite effect, zero.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 5.4,
+   "boundBasis": "Computed bound (treatment formula): profitability reads the constant bandRoe(9)=60 while IM-008 never reaches the pillar \u2014 maximum suppressed composite effect = 0.6 x ROE-band score range (90-30=60) x 0.15 profitability weight = 5.4 (SS16.637 probes formulaBound). Empirical-vs-constant maximum is 2.7. Every insurer\u2019s profitability read is partly a constant.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
+   "id": "IN-R2",
+   "note": "IN-R2 (profitability pillar reads a constant ROE bandRoe(9) inherited unchanged from v2.0.0): distortion reproduced and bounded on the frozen set; bound is the formula maximum.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 13.5,
+   "boundBasis": "Computed over the 4 frozen LIC observations: R1 renormalisation delta = 0.30 x 0.6 x |combined rung \u2212 expense rung|; LIC expense rungs on the sealed prints (15.53/15.57/12.42/11.91) are 75/75/90/90 against combined rungs {15,45,65,75,90} \u2192 empirical max 13.5; structural max over the full expense family is also 13.5 \u2014 empirical equals structural (dataset residuals.IN-R3). Every life insurer\u2019s underwriting read omits the combined-ratio leg.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
+   "id": "IN-R3",
+   "note": "IN-R3 (R1 life IM-001 NOT_APPLICABLE renormalisation): NA path proven on all 4 LIC records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 7.6,
+   "boundBasis": "Computed over the 4 frozen ICICIGI observations: R2 renormalisation (persistency pillar omitted, profitability = bandRoe(9)=60 alone, composite over 0.65) versus full-form pair-only scoring with persistency representatives at every rung {40:65, 60:75, 75:85, 90:95} \u2014 maximum |delta composite| = 7.6 over the 16 record x rung cells (dataset residuals.IN-R4 per-cell detail; SS16.637 probes reference formula ties). Every non-life insurer\u2019s composite carries no persistency leg.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
+   "id": "IN-R4",
+   "note": "IN-R4 (R2 non-life IM-005 NOT_APPLICABLE renormalisation): NA path proven on all 4 ICICIGI records (genuine, per-record); bound is the worst-case composite effect of the renormalisation on this set.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
   }
  ],
- "revision": 9,
+ "revision": 10,
  "roles": [
   {
    "applicability": "FILLED",
@@ -748,7 +938,7 @@
    "title": "Sector Reviewer"
   }
  ],
- "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets and sector.energy (E-06) frozen and returned",
+ "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy and sector.insurance (E-06) frozen and returned",
  "updatedAt": "2026-12-22",
- "updatedBy": "Principal / Program Authority (Ramki) \u2014 capital-markets E-06 corpus freeze (8 sealed observations, dataset 7be288aa\u2026) + CMK-R1 computed bound 3.0; Rev-8 gate entry"
+ "updatedBy": "Principal / Program Authority (Ramki) \u2014 insurance E-06 corpus freeze + NA-governance act (SS16.638, 2026-12-22)"
 }
