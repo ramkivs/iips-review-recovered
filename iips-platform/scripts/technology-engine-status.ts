@@ -49,8 +49,16 @@ function read(relFromRepo: string): string {
   return readFileSync(resolve(REPO, relFromRepo), 'utf8');
 }
 function run(label: string, args: string[]): void {
+  // Windows: npx resolves to npx.cmd, which execFileSync cannot spawn without a shell (ENOENT).
+  const isWin = process.platform === 'win32';
   try {
-    execFileSync('npx', args, { cwd: PKG, encoding: 'utf8', stdio: 'pipe', timeout: 180_000 });
+    execFileSync(isWin ? 'npx.cmd' : 'npx', args, {
+      cwd: PKG,
+      encoding: 'utf8',
+      stdio: 'pipe',
+      timeout: 180_000,
+      ...(isWin ? { shell: true } : {}),
+    });
     check(label, true);
   } catch (err) {
     const e = err as { stdout?: string; stderr?: string; message?: string };
