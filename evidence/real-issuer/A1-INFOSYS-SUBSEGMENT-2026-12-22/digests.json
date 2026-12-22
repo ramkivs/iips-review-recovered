@@ -41,11 +41,11 @@
       "derivedFrom": "A1 roster + issuer.archetype \"managed-services\" (closed 9-enum technology-calibration-1.0.0 vocabulary; operator delegated the framework definition; revenueMixPct absent -> no cross-check)"
     },
     "ingest-input-refresh-2026-12-22/periods.csv": {
-      "sha256": "9b06e01437b351f5e0d2ba2650788b50b11c81c8d61c42be814277ab17589ab5",
+      "sha256": "efbde0ec7ef6006a374d54dc08fa23161a3ba36e100c287cba986521ab0b3801",
       "derivedFrom": "A1 periods + FY25/FY26 bound-nil borrowings (operator [B] p.25/p.1) + LEASE_LIABILITIES FY25/FY26 (not borrowings) + RD_EXPENSE_RECOGNISED FY25/FY26 ([B] p.14, INR crore; RD_DEVELOPMENT_CAPITALISED left empty = owed) + Q2 FY27 DISCRETE quarter row (IFRS [A]: revenue 49,244 crore, SHARES_OUTSTANDING 4,050,360,983 @2026-09-30; filed_at owed)"
     },
     "ingest-input-refresh-2026-12-22/operating-metrics.csv": {
-      "sha256": "cb84e5f359d682f21360c78f35db8cec73c57a85414d1aec705228f87651bc37",
+      "sha256": "6c6bc35ae2e4437ccf7a404b7a4f6003c05d0f942dad2a730c38596634abcccc",
       "derivedFrom": "TM_TOP10_CUSTOMER_PCT 20.5 @2026-03-31 ([B] p.25) + 19.8 @2026-09-30 ([C]); TM_GROSS_MARGIN_PCT 31.07 @2026-09-30 ([A] p.2, COMPUTED_FROM_STATEMENTS from reported gross profit/revenue); observed_at = capture 2026-12-22 (never backdated)"
     },
     "ingest-input-refresh-2026-12-22/prices.json": {
