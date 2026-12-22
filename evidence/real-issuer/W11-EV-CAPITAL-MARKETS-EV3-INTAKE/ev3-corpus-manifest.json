@@ -1,0 +1,534 @@
+{
+  "manifestId": "EV3-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-22",
+  "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-22",
+  "actRef": "User proceed instruction 2026-12-22 (single-user non-prod pattern); intake SS16.591, source lookup SS16.592, manifest/pin SS16.593, custody SS16.594, extraction/seal SS16.595. Complete-attachment sealing ONLY -- not a freeze; corpus spec untouched (v0.7.0, top-level NOT_ASSEMBLED) pending PA freeze decision.",
+  "custodyChain": {
+    "evidenceBranch": "evidence/capital-markets-ev3-raw",
+    "branchTip": "3290e0ce",
+    "arenaBaseCommit": "591be1b3",
+    "note": "15 PDFs bound by evidence-branch origin re-hash (SS16.594): SHA-256 + bytes + %PDF + pypdf page counts exact vs operator manifest."
+  },
+  "documentBindingAttachedVerified": [
+    {
+      "slotId": "EV3-AXISAMC-FY24",
+      "file": "AXISAMC_FY24.pdf",
+      "bytes": 2145467,
+      "pages": 103,
+      "sha256": "62d1452675a616f403ff9d6c5e92d0675a528d91cf92c041ef2f061282aee7d5",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY25",
+      "file": "AXISAMC_FY25.pdf",
+      "bytes": 5538498,
+      "pages": 102,
+      "sha256": "2707a5d16490f2f63864f13e6bdc97f04f5a73ca167f979845a52044dea2c2a6",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY26",
+      "file": "AXISAMC_FY26.pdf",
+      "bytes": 18149793,
+      "pages": 954,
+      "sha256": "72cfc102d689496e7ab52e441c410dd1b921aed804b2951b6c6ac3c99a37e1fb",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY24",
+      "file": "BARODABNP_FY24.pdf",
+      "bytes": 4310917,
+      "pages": 57,
+      "sha256": "56f260c5eea65b92e76656cf0dcfdc4d57182b89d46bfd42d37452886f27bc8b",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY25",
+      "file": "BARODABNP_FY25.pdf",
+      "bytes": 19872522,
+      "pages": 59,
+      "sha256": "5de9ef0333a8df8daa3741f72bd4e381a8f5a41aa3127010990df78b0a4e119f",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY26",
+      "file": "BARODABNP_FY26.pdf",
+      "bytes": 22315850,
+      "pages": 70,
+      "sha256": "fe2de0e2ad6a8f2aec2132b2a16454b0fc28bcbcbe1f37631b6817d5afbfde7f",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY24",
+      "file": "KOTAKAMC_FY24.pdf",
+      "bytes": 713298,
+      "pages": 107,
+      "sha256": "305cacdd7e1d1eb1ac9079bbbc4a426d99efae8e894444ed413dc3c0c69829b2",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY25",
+      "file": "KOTAKAMC_FY25.pdf",
+      "bytes": 740862,
+      "pages": 105,
+      "sha256": "7ce0a08ec5883ddbe046b0e8ce063f6c95dd97dd1dc7e2655cb204ff206940a7",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY26",
+      "file": "KOTAKAMC_FY26.pdf",
+      "bytes": 11729303,
+      "pages": 260,
+      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY24",
+      "file": "SUNDARAMAMC_FY24.pdf",
+      "bytes": 776899,
+      "pages": 136,
+      "sha256": "33e91cf150ea4b4e99066481fe6f2d4a0249b9465bc6a05ea7e56993258a1658",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY25",
+      "file": "SUNDARAMAMC_FY25.pdf",
+      "bytes": 776025,
+      "pages": 132,
+      "sha256": "15c70162b28aa7dd069eed42d5bec350b2cbbf49276e3900e971ea7fcb8d0e95",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY26",
+      "file": "SUNDARAMAMC_FY26.pdf",
+      "bytes": 944460,
+      "pages": 128,
+      "sha256": "e3fce46c6dc3b18d10c2b46209b3ed8f91f320ef2d4a5695bd87440f254e2500",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY24",
+      "file": "TATAAMC_FY24.pdf",
+      "bytes": 5142361,
+      "pages": 60,
+      "sha256": "ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY25",
+      "file": "TATAAMC_FY25.pdf",
+      "bytes": 4694812,
+      "pages": 63,
+      "sha256": "031f53ab0e080dfba8b8bc8df4fdcfe86af0afb17f41bdd2efc4d19fc2a4eae9",
+      "verified": true
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY26",
+      "file": "TATAAMC_FY26.pdf",
+      "bytes": 52887894,
+      "pages": 148,
+      "sha256": "d966ae5e206b4adb7302ab4543dde0ae27f6380225059eddce4cc2ffa19985ad",
+      "verified": true
+    }
+  ],
+  "slotMatrix15": [
+    {
+      "slotId": "EV3-AXISAMC-FY24",
+      "issuer": "Axis Asset Management Company Ltd",
+      "issuerId": "AXISAMC",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 2145467,
+      "pages": 103,
+      "sha256": "62d1452675a616f403ff9d6c5e92d0675a528d91cf92c041ef2f061282aee7d5",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY24.pdf"
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY25",
+      "issuer": "Axis Asset Management Company Ltd",
+      "issuerId": "AXISAMC",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 5538498,
+      "pages": 102,
+      "sha256": "2707a5d16490f2f63864f13e6bdc97f04f5a73ca167f979845a52044dea2c2a6",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY25.pdf"
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY26",
+      "issuer": "Axis Asset Management Company Ltd",
+      "issuerId": "AXISAMC",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 18149793,
+      "pages": 954,
+      "sha256": "72cfc102d689496e7ab52e441c410dd1b921aed804b2951b6c6ac3c99a37e1fb",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY26.pdf"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY24",
+      "issuer": "Baroda BNP Paribas Asset Management India Pvt Ltd",
+      "issuerId": "BARODABNP",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 4310917,
+      "pages": 57,
+      "sha256": "56f260c5eea65b92e76656cf0dcfdc4d57182b89d46bfd42d37452886f27bc8b",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY24.pdf"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY25",
+      "issuer": "Baroda BNP Paribas Asset Management India Pvt Ltd",
+      "issuerId": "BARODABNP",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 19872522,
+      "pages": 59,
+      "sha256": "5de9ef0333a8df8daa3741f72bd4e381a8f5a41aa3127010990df78b0a4e119f",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY25.pdf"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY26",
+      "issuer": "Baroda BNP Paribas Asset Management India Pvt Ltd",
+      "issuerId": "BARODABNP",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 22315850,
+      "pages": 70,
+      "sha256": "fe2de0e2ad6a8f2aec2132b2a16454b0fc28bcbcbe1f37631b6817d5afbfde7f",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY26.pdf"
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY24",
+      "issuer": "Kotak Mahindra Asset Management Company Ltd",
+      "issuerId": "KOTAKAMC",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 713298,
+      "pages": 107,
+      "sha256": "305cacdd7e1d1eb1ac9079bbbc4a426d99efae8e894444ed413dc3c0c69829b2",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY24.pdf"
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY25",
+      "issuer": "Kotak Mahindra Asset Management Company Ltd",
+      "issuerId": "KOTAKAMC",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 740862,
+      "pages": 105,
+      "sha256": "7ce0a08ec5883ddbe046b0e8ce063f6c95dd97dd1dc7e2655cb204ff206940a7",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY25.pdf"
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY26",
+      "issuer": "Kotak Mahindra Asset Management Company Ltd",
+      "issuerId": "KOTAKAMC",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 11729303,
+      "pages": 260,
+      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY26.pdf"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY24",
+      "issuer": "Sundaram Asset Management Company Ltd",
+      "issuerId": "SUNDARAMAMC",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 776899,
+      "pages": 136,
+      "sha256": "33e91cf150ea4b4e99066481fe6f2d4a0249b9465bc6a05ea7e56993258a1658",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY24.pdf"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY25",
+      "issuer": "Sundaram Asset Management Company Ltd",
+      "issuerId": "SUNDARAMAMC",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 776025,
+      "pages": 132,
+      "sha256": "15c70162b28aa7dd069eed42d5bec350b2cbbf49276e3900e971ea7fcb8d0e95",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY25.pdf"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY26",
+      "issuer": "Sundaram Asset Management Company Ltd",
+      "issuerId": "SUNDARAMAMC",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 944460,
+      "pages": 128,
+      "sha256": "e3fce46c6dc3b18d10c2b46209b3ed8f91f320ef2d4a5695bd87440f254e2500",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY26.pdf"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY24",
+      "issuer": "Tata Asset Management Private Ltd",
+      "issuerId": "TATAAMC",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 5142361,
+      "pages": 60,
+      "sha256": "ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY24.pdf"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY25",
+      "issuer": "Tata Asset Management Private Ltd",
+      "issuerId": "TATAAMC",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 4694812,
+      "pages": 63,
+      "sha256": "031f53ab0e080dfba8b8bc8df4fdcfe86af0afb17f41bdd2efc4d19fc2a4eae9",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY25.pdf"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY26",
+      "issuer": "Tata Asset Management Private Ltd",
+      "issuerId": "TATAAMC",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV3_BOUNDARY_AMC",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 52887894,
+      "pages": 148,
+      "sha256": "d966ae5e206b4adb7302ab4543dde0ae27f6380225059eddce4cc2ffa19985ad",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY26.pdf"
+    }
+  ],
+  "extractionSummary": {
+    "EV3-AXISAMC-FY24": {
+      "q4QAAuM_INRcr": 275166,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": 75,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-AXISAMC-FY25": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": 306990,
+      "bandOnQ4": null,
+      "bandOnAAUM": null,
+      "bandOnClosing": 75
+    },
+    "EV3-AXISAMC-FY26": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 359741.54,
+      "closing_INRcr": 323683.72,
+      "bandOnQ4": null,
+      "bandOnAAUM": 75,
+      "bandOnClosing": 75
+    },
+    "EV3-BARODABNP-FY24": {
+      "q4QAAuM_INRcr": 35646,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": 40,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-BARODABNP-FY25": {
+      "q4QAAuM_INRcr": 45541,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": 40,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-BARODABNP-FY26": {
+      "q4QAAuM_INRcr": 54608,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": 60,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-KOTAKAMC-FY24": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 346000,
+      "closing_INRcr": null,
+      "bandOnQ4": null,
+      "bandOnAAUM": 75,
+      "bandOnClosing": null
+    },
+    "EV3-KOTAKAMC-FY25": {
+      "q4QAAuM_INRcr": 487000,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": 75,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-KOTAKAMC-FY26": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": null,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-SUNDARAMAMC-FY24": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 57334.33,
+      "closing_INRcr": 55654.65,
+      "bandOnQ4": null,
+      "bandOnAAUM": 60,
+      "bandOnClosing": 60
+    },
+    "EV3-SUNDARAMAMC-FY25": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 64746.18,
+      "closing_INRcr": 63217.14,
+      "bandOnQ4": null,
+      "bandOnAAUM": 60,
+      "bandOnClosing": 60
+    },
+    "EV3-SUNDARAMAMC-FY26": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 72312.38,
+      "closing_INRcr": 66135.06,
+      "bandOnQ4": null,
+      "bandOnAAUM": 60,
+      "bandOnClosing": 60
+    },
+    "EV3-TATAAMC-FY24": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": null,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-TATAAMC-FY25": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": null,
+      "closing_INRcr": null,
+      "bandOnQ4": null,
+      "bandOnAAUM": null,
+      "bandOnClosing": null
+    },
+    "EV3-TATAAMC-FY26": {
+      "q4QAAuM_INRcr": null,
+      "aaumFY_INRcr": 217692.18,
+      "closing_INRcr": null,
+      "bandOnQ4": null,
+      "bandOnAAUM": 75,
+      "bandOnClosing": null
+    }
+  },
+  "quarantinedExcludedSlots": [],
+  "caveatsCarried": [
+    "Filed bases recorded separately (Q4-QAAuM / full-year AAUM / closing) -- never blended; canonical CM-001 basis selection is the PA freeze call (closing-gloss vs Q4-QAAuM tension flagged).",
+    "NOT_DISCLOSED vintages in captured docs: Kotak FY26 (MF abridged, no aggregate print), Tata FY24/FY25 (FS-only bundles) -- doc-class recaptures recommended (AMC AR FY26 Kotak; directors ARs Tata FY24/FY25).",
+    "Edge crossings on filed bases: Baroda BNP crosses 50000 above in FY26 (54608); Tata crosses 200000 above in FY26 on AAUM basis (217692.18 vs FY25 comparative 177082.19 below).",
+    "Kotak FY25 QAAUM print lakh-rounded (487000 +-500) -- still below 500000 edge on any rounding. Sundaram FY24 dual AAUM prints (57424 rounded p.5 vs 57334.33 p.6) -- precise governs.",
+    "Baroda FY24 scan narrative/table variant (35464 vs 35646) -- table governs; both below 50000 edge. Offshore advisory AAUM excluded from MF canonicals (context).",
+    "AMFI values context only (PA-PH-A-08 prohibition); no amfiindia.com canonical source. Ladder itself approved SS16.473 -- this corpus verifies edges, sets no bands."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-extraction.json",
+      "sha256": "4bb8a64da45216e15dc7d608166bd557f568c24fe80a9752e3c4f3458bb8760f"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-intake-spec.json",
+      "sha256": "85050369beb70067cea8a82fec71a3cb72767cbf56105036a3ce8b2f0c303cd4"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-intake-worksheet.json",
+      "sha256": "c66d87edf5bb5cb06e23a57577984c051846a43f89091f7dec9f41284659cc90"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-operator-manifest.json",
+      "sha256": "636bd4a07492d97e8b37eaac1a3dd884e267d54baec79bf9cc80961c7cfc568f"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_axisamc_fy24_extracts.txt",
+      "sha256": "49f1cafb68c5e5993b9ff57a64ccaee9d66bbeb09703cdb6e23b171718bf255f"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_axisamc_fy25_extracts.txt",
+      "sha256": "5b6381f85962fb571941ec1e803065dff9ab70f2a31a24c24590772483e3802b"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_axisamc_fy26_extracts.txt",
+      "sha256": "761808b08d4c37df81690579ec971260c8261b7f8002496cab9b95738edc7a19"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_barodabnp_fy24_extracts.txt",
+      "sha256": "12a4811127ac78a22d46592aeca09f6cb4b4cfd81fce534a588a060213a23cc4"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_barodabnp_fy25_extracts.txt",
+      "sha256": "d3c91db31c39f85f14507f80d1e58d8ce808396f2ef848548ee6a20b82ad59cf"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_barodabnp_fy26_extracts.txt",
+      "sha256": "354507d1117088e8ef736b0219ec83d5143a1b0e8ccb75b1b3ef6f36aa361364"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_kotakamc_fy24_extracts.txt",
+      "sha256": "8c0ea6f18095168d1e14e796ecc33f93052e66efd91c8bda9e549e5c172789ad"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_kotakamc_fy25_extracts.txt",
+      "sha256": "946c9a0b1dcd7f38995fd063bbef0e282267666c9d444aad51cd78c449a176b8"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_kotakamc_fy26_extracts.txt",
+      "sha256": "92201a579c3d09f5e1110e5344e3e3f3264c15a2e2f89b1bac5d26e2d27baa9a"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_sundaramamc_fy24_extracts.txt",
+      "sha256": "5b16c7fcb4517d7ae94cb230c95819a19a6d7c18493ef9544fa7c9cab41cf9b3"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_sundaramamc_fy25_extracts.txt",
+      "sha256": "00f3d35d7db8aa80f2802a535757bd15fa520415fa5f0803a5118e568a09266e"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_sundaramamc_fy26_extracts.txt",
+      "sha256": "1cbd58a17b2233d9a0e09fb1d264a89e9c90fd060eaf9fbf3a29b1e2b612b421"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_tataamc_fy24_extracts.txt",
+      "sha256": "bbd1dc05da23095bace22bc931d93ec1e4917dd67080c8e744ca98a3bfce8700"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_tataamc_fy25_extracts.txt",
+      "sha256": "e6a2388a06b1007df536d9acfaaee51bba05af0f4c122e363ede0edbb366fec7"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_tataamc_fy26_extracts.txt",
+      "sha256": "5317e8a3bb617eb24998d71012fbd92ff608a47d47afd6eea3ff04b1da4a0a76"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw-push-addendum.json",
+      "sha256": "6757e071c73d34a2a7b54f8d3640a39c909b9e8d5f646f168947641b4e968d31"
+    }
+  ],
+  "fingerprint": {
+    "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. quarantinedExcludedSlots and fingerprint object",
+    "sha256": "b0bf98b466fe72609a6eafa64d52faa702d6cb2a1ab11c10a77cf7a907da2239",
+    "scopeNote": "Complete 15-slot matrix + extraction summary + caveats + evidence files + custody chain (evidence tip 3290e0ce; arena seal base SS16.595)."
+  }
+}
