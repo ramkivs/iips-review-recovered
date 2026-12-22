@@ -1,20 +1,23 @@
 {
   "screenId": "W11-EV-CAPITAL-MARKETS-CM006-SCREEN-2026-12-22",
   "type": "PA_AUTHORISED_SCREEN_FIRST_CAPTURE_LEG",
-  "status": "P0_WEB_SCREEN_COMPLETE_AWAITING_PA_BASIS_RULING_P1",
+  "status": "P1_RULING_COMPLETE_READY_FOR_OPERATOR_P2",
   "date": "2026-12-22",
   "authorisedBy": "Principal / Program Authority (Ramki) - session decisions 2026-12-22: cm_path=screened_captures, screening=screen_first (tracker SS16.603 fork, SS16.604 record)",
   "purpose": "Capture AMC annual reports that print an entity market-share % (CM-006) so the capital-markets E-06 floor (8 observations) can be met. Admissible base = 3 (HDFCAMC FY25/FY26 + MOTILALOFS FY26 promoted per cm006-promotion-act). Need >= 5 scored records from this leg.",
   "targetArithmetic": "NIPPONINDIA x3 + ABSLAMC x3 = 6 potential slots (need 5). ICICIPRUAMC and UTIAMC are reserve candidates if any primary slot fails print/closing-series checks at custody-screen.",
   "basisGate": {
-    "status": "PA_RULING_REQUIRED_BEFORE_CUSTODY_PHASE_P2",
+    "status": "RULED_ACCEPT_STATED_BASIS_2026-12-22",
     "question": "The only sealed CM-006 canon instance is HDFCAMC closing-AUM-basis (11.5%/11.4% with AMFI closing denominator). All four screen candidates print entity share on QAAUM basis (quarterly average); Nippon additionally prints MAAUM (monthly average) basis. Is an issuer-printed entity total-MF market share on a stated average-AUM basis acceptable as CM-006 canonical-for-gate (basis recorded verbatim per record, never blended, bandShare applied to the printed %)?",
     "options": [
       "ACCEPT_STATED_BASIS - printed entity share accepted on its stated basis, recorded per record (EV-3 CM-001 precedent accepted labelled bases without blending)",
       "CLOSING_ONLY - screen fails all four candidates on basis; capital-markets entry returns to PA floor-act/hold fork",
       "CUSTODY_ANYWAY_PENDING_RULING - capture and seal prints as labelled contexts now; no gate reliance until ruled"
     ],
-    "screeningNote": "Screen-first (P0/P2) verifies print EXISTENCE only; the basis ruling decides gate admissibility. Web snippets are never evidence - only custodied AR PDFs are."
+    "screeningNote": "Screen-first (P0/P2) verifies print EXISTENCE only; the basis ruling decides gate admissibility. Web snippets are never evidence - only custodied AR PDFs are.",
+    "rulingAct": "cm006-basis-ruling-act.json (tracker SS16.605)",
+    "custodyScope": "proven_two_first: NIPPONINDIA + ABSLAMC primary (6 slots); ICICIPRUAMC/UTIAMC reserves on primary screen-failure only",
+    "cm002Note": "CM-002 remains closing-basis canon under this ruling; average-basis growths stay labelled sensitivities. Nippon End-of-Period closing levels printed (feasible); ABSL closing-level prints are the Phase-2 screen checkpoint."
   },
   "passCriteria": {
     "CM-006": "Entity total-MF market-share % printed in the annual report (Directors Report / MD&A / KPI tables), basis recorded verbatim. FAIL: segment-only shares (equity/ETF/institutional), investor-count (RTA) shares, SIP-flow shares, qualitative mentions without %.",
@@ -26,50 +29,82 @@
     {
       "issuerId": "NIPPONINDIA",
       "name": "Nippon Life India Asset Management Limited (NAM India)",
-      "slots": ["FY24", "FY25", "FY26"],
+      "slots": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
       "webScreenVerdict": "PASS_PROVEN_AR_PRINT",
       "evidence": [
         "FY25 AR Performance Highlights/KPI (fetched 2026-12-22): Market Share (%) by Asset Category - Total 7.97% (Mar-24) -> 8.26% (Mar-25), basis MF QAAUM as of Q4 (table footnote); EoP closing levels MF AUM Rs 5,54,467 cr Mar-25 +29% (closing CM-002 series feasible)",
         "Second print same book: Market Share by Investor Type - Total 8.04% -> 8.34% on MAAUM basis (data as of last month of FY; MAAUM levels printed Rs 5,56,530 cr Mar-25)",
         "FY25 AR direct PDF: https://mf.nipponindiaim.com/AboutUs/FinancialReports/FinancialReports/Nippon-Life-India-Asset-Management-Limited-Annual-Report-2024-2025.pdf"
       ],
-      "urls": {"FY25": "known_direct (above)", "FY24": "OPERATOR_CONFIRM from mf.nipponindiaim.com FinancialReports listing", "FY26": "OPERATOR_CONFIRM from mf.nipponindiaim.com FinancialReports listing"}
+      "urls": {
+        "FY25": "known_direct (above)",
+        "FY24": "OPERATOR_CONFIRM from mf.nipponindiaim.com FinancialReports listing",
+        "FY26": "OPERATOR_CONFIRM from mf.nipponindiaim.com FinancialReports listing"
+      }
     },
     {
       "issuerId": "ABSLAMC",
       "name": "Aditya Birla Sun Life Asset Management Company Limited",
-      "slots": ["FY24", "FY25", "FY26"],
+      "slots": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
       "webScreenVerdict": "PASS_PROVEN_DIRECTORS_REPORT_PRINT",
       "evidence": [
         "Directors Report print (FY25, via search-indexed AR text): MF QAAUM Q4 FY25 Rs 3,81,724 Crore with market share (excluding ETF) 6.30%",
         "Directors Report print (FY26, 32nd AR via IIFL mirror fetched 2026-12-22): QAAUM as on 31 Mar 2026 Rs 4,35,866 Crore with market share 6.02% (excluding ETF) - scope flag: ex-ETF basis recorded",
         "Annual reports listing: https://mutualfund.adityabirlacapital.com/shareholders/annual-reports"
       ],
-      "urls": {"FY24": "OPERATOR_CONFIRM from ABSL annual-reports listing", "FY25": "OPERATOR_CONFIRM from ABSL annual-reports listing", "FY26": "OPERATOR_CONFIRM from ABSL annual-reports listing"}
+      "urls": {
+        "FY24": "OPERATOR_CONFIRM from ABSL annual-reports listing",
+        "FY25": "OPERATOR_CONFIRM from ABSL annual-reports listing",
+        "FY26": "OPERATOR_CONFIRM from ABSL annual-reports listing"
+      }
     },
     {
       "issuerId": "ICICIPRUAMC",
       "name": "ICICI Prudential Asset Management Company Limited",
-      "slots": ["FY24", "FY25", "FY26"],
+      "slots": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
       "webScreenVerdict": "PROBABLE_VERIFY_AT_CUSTODY_SCREEN",
       "evidence": [
         "Print culture proven outside AR: total MF QAAUM market share 13.3% (Mar-25 QAAUM Rs 8,79,410 cr per CRISIL/RHP coverage; earnings presentations Dec-25: 13.3% on QAAUM Rs 10,763.80 bn)",
         "FY26 AR exists (33rd AGM notice, BSE filing Jun-2026); listing: https://www.icicipruamc.com/investor-relations/annual-reports",
         "AR Directors Report/MD&A share print NOT yet verified - custody-screen (Phase 2) decides; pre-listing ARs FY24/FY25 also exist as company annual reports"
       ],
-      "urls": {"FY24": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing", "FY25": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing", "FY26": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing"}
+      "urls": {
+        "FY24": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing",
+        "FY25": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing",
+        "FY26": "OPERATOR_CONFIRM from ICICI Pru annual-reports listing"
+      }
     },
     {
       "issuerId": "UTIAMC",
       "name": "UTI Asset Management Company Limited",
-      "slots": ["FY24", "FY25", "FY26"],
+      "slots": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
       "webScreenVerdict": "PROBABLE_WEAK_VERIFY_AT_CUSTODY_SCREEN",
       "evidence": [
         "Investor presentations print Total MF QAAUM market share 5.14-5.17% (Dec-24/Sep-24, AMFI-sourced)",
         "AR Directors Report FY25 (ET mirror snippet): QAAUM levels table printed (UTI MF QAAUM 3,39,750 Mar-25 vs 2,90,881 Mar-24) - share % not visible in snippet; custody-screen decides",
         "URLs OPERATOR_CONFIRM (UTI AMC investor relations / BSE filing of AR)"
       ],
-      "urls": {"FY24": "OPERATOR_CONFIRM", "FY25": "OPERATOR_CONFIRM", "FY26": "OPERATOR_CONFIRM"}
+      "urls": {
+        "FY24": "OPERATOR_CONFIRM",
+        "FY25": "OPERATOR_CONFIRM",
+        "FY26": "OPERATOR_CONFIRM"
+      }
     }
   ],
   "phases": [

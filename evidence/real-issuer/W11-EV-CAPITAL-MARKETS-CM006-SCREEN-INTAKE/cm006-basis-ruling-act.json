@@ -1,0 +1,16 @@
+{
+  "actId": "CM006-BASIS-RULING-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decisions 2026-12-22: basis_ruling=accept_stated_basis, custody_scope=proven_two_first (tracker SS16.605)",
+  "ruling": "ACCEPT_STATED_BASIS for CM-006: an issuer-printed entity total-MF market-share % is acceptable on its stated basis (QAAUM / MAAUM / closing-AUM), with the basis recorded verbatim per record, never blended across bases, and no derived/computed shares (PA-007). The calibration bandShare ladder bands the printed % as printed.",
+  "precedentCited": "EV-3 seal (SS16.598) accepted labelled bases for CM-001 (Q4-average / AAUM / closing recorded separately, ladder applied per stated basis with flags); HDFCAMC CM-006 remains the closing-basis instance of the same field. Basis plurality is recorded, never homogenised.",
+  "custodyScope": "NIPPONINDIA + ABSLAMC primary slots (FY24-FY26 each, 6 slots). ICICIPRUAMC / UTIAMC reserves enter custody-screen only if a primary slot fails Phase-2 print/closing checks.",
+  "doesNotExtendTo": [
+    "CM-002 remains closing-basis canon: average-basis (QAAUM/MAAUM) growth series stay labelled sensitivities unless PA separately rules otherwise. Nippon End-of-Period closing levels are printed (feasible); ABSL closing-level prints are a Phase-2 screen checkpoint.",
+    "Segment shares (equity/ETF/institutional), investor-count (RTA) shares, SIP-flow shares and qualitative mentions remain FAIL contexts, never CM-006.",
+    "No other field, floor, or sector rule is amended by this ruling."
+  ],
+  "checkpoints": "Phase-2 screen verdicts per slot: CM-006 print + basis + pdfPage; CM-002 closing pair printable Y/N; standalone P&L present Y/N. Yield < 5 scored records after extraction returns to PA (reserve trigger or CM-002 basis question) - no silent extension.",
+  "boundaries": "cm006-screen-intake-spec.json basisGate discharged by this act; wave3-e06-corpus-spec.json v0.8.0 and all seven fingerprints untouched; rev-7 gate artifacts untouched."
+}
