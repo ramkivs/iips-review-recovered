@@ -129,12 +129,13 @@ const state = JSON.parse(read(STATE_ARTIFACT));
 const hospitalityObs = state.observations.find((entry: any) => entry.engineId === 'sector.hospitality');
 const consumerObs = state.observations.find((entry: any) => entry.engineId === 'sector.consumer');
 const healthcareObs = state.observations.find((entry: any) => entry.engineId === 'sector.healthcare');
+const capitalMarketsObs = state.observations.find((entry: any) => entry.engineId === 'sector.capital-markets');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer and healthcare',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare and capital-markets',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -144,8 +145,11 @@ check(
     healthcareObs?.realIssuerObservations === 8 &&
     healthcareObs?.datasetDigest === state.healthcareE06Entry?.datasetDigest &&
     state.healthcareE06Entry?.status === 'ENTERED' &&
+    capitalMarketsObs?.realIssuerObservations === 8 &&
+    capitalMarketsObs?.datasetDigest === state.capitalMarketsE06Entry?.datasetDigest &&
+    state.capitalMarketsE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -162,14 +166,18 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer and eight healthcare records, and nothing else',
-  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 3 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare and eight capital-markets records, and nothing else',
+  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 4 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
     healthcareObs?.estimatedObservations === 0 &&
     healthcareObs?.auditSamplePercent === 100 &&
-    healthcareObs?.auditAgreementPercent === 100,
+    healthcareObs?.auditAgreementPercent === 100 &&
+    capitalMarketsObs?.realIssuerObservations === 8 &&
+    capitalMarketsObs?.estimatedObservations === 0 &&
+    capitalMarketsObs?.auditSamplePercent === 100 &&
+    capitalMarketsObs?.auditAgreementPercent === 100,
 );
 /*
  * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
@@ -184,10 +192,10 @@ const _unsigned = _disp.filter((d) => d.signed !== true);
 /* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
  * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
  * structural zero as well. Re-pin the exact posture rather than relaxing to a count threshold. */
-check('exactly six dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15)',
-  _closed.length === 6 &&
+check('exactly seven dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15, CMK-R1 by the capital-markets E-06 corpus act 2026-12-22)',
+  _closed.length === 7 &&
   _closed.filter((d) => d.disposition === 'CLOSED').map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3,HM-R2' &&
-  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'HC-R1,HC-R2',
+  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'CMK-R1,HC-R1,HC-R2',
   _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
 check('the decommissioned/retired residuals carry structural-zero bounds, not computed-range bounds',
   (() => {
@@ -209,6 +217,15 @@ check('HC-R1 and HC-R2 are signed BOUNDED with computed bounds from the healthca
       typeof d.evidencePath === 'string' && d.evidencePath.includes('w11-ev-healthcare-e06') &&
       typeof d.reproduction === 'string' && d.reproduction.length > 0;
   }),
+  _disp.map((d) => `${d.id}:${d.disposition}:${d.signed}`).join(' '));
+check('CMK-R1 is signed BOUNDED with the computed bound 3.0 from the capital-markets corpus',
+  (() => {
+    const d = _disp.find((candidate) => candidate.id === 'CMK-R1');
+    return d && d.disposition === 'BOUNDED' && d.signed === true && d.bound === 3 &&
+      typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0 &&
+      typeof d.evidencePath === 'string' && d.evidencePath.includes('w11-ev-capital-markets-e06') &&
+      typeof d.reproduction === 'string' && d.reproduction.length > 0;
+  })(),
   _disp.map((d) => `${d.id}:${d.disposition}:${d.signed}`).join(' '));
 check('no BOUNDED disposition is signed without a countersignature',
   _disp.filter((d) => d.signed === true).every((d) => typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0));
@@ -234,12 +251,12 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly three engines are entered: sector.hospitality, sector.consumer and sector.healthcare',
-  gate.enginesEntered === 3 &&
+  'exactly four engines are entered: sector.hospitality, sector.consumer, sector.healthcare and sector.capital-markets',
+  gate.enginesEntered === 4 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
@@ -252,15 +269,15 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the four unentered engines (Wave-3 four) each record a blocking criterion',
-  unenteredEngines.length === 4 &&
+  'the three unentered engines (insurance, utilities, energy) each record a blocking criterion',
+  unenteredEngines.length === 3 &&
     unenteredEngines.every((e: any) => e.engineId !== 'sector.healthcare' && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
-  /* Gate Rev 7: healthcare is blocked by E-06 alone; the Wave-3 four by E-06 + E-07 (declared
-   * residuals with no dispositions yet) — both are evidence acquisition, never paperwork. */
+  /* Gate Rev 7/8: the three remaining Wave-3 engines (insurance, utilities, energy) are blocked by
+   * E-06 + E-07 (declared residuals with no dispositions yet) — evidence acquisition, never paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
@@ -325,7 +342,7 @@ const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly seven v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('twelve registry entries remain PENDING_VERIFICATION (8 v2 + 4 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21)', pendingFields === 12, String(pendingFields));
+check('eleven registry entries remain PENDING_VERIFICATION (8 v2 + 3 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22)', pendingFields === 11, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 7);
@@ -361,5 +378,5 @@ if (failures.length > 0) {
 console.log(
   `PASS — ${total} checks: ${GATE_ID} rev ${GATE_REVISION} reproduced, ${gate.exitCriteria.length} exit criteria covering ${gate.acceptanceCoverage.coveredByExitCriteria}/11 ` +
     `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, ${gate.enginesEntered} of ${gate.engines.length} engines entered ` +
-    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16), nothing certified.`,
+    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06), nothing certified.`,
 );

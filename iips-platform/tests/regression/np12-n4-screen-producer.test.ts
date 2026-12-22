@@ -1175,7 +1175,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 3 (orders 5-8): insurance/utilities/capital-markets/energy v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification); Wave 4 (order 9): adapter guard-honesty note for sector.industrials. Posture unchanged: zero CERTIFIED, zero routable.
     // Wave 1C: sector.consumer flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried); liveQualificationAllowed/routingEligible stay false.
     // Healthcare E-06 (W11-EV-HEALTHCARE-E06, 2026-12-21): sector.healthcare flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR healthcare-2026-12-21 (VERIFIED WITH LIMITATIONS; HC-R1 bound 90 / HC-R2 bound 25 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: 'd3a5e0cfe6f543498c91468c43896c3741059f5e',
+    // Capital-markets E-06 (W11-EV-CAPITAL-MARKETS-E06, 2026-12-22, PA-W11-VER-01 Rev 8): sector.capital-markets flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR capital-markets-2026-12-22 (VERIFIED WITH LIMITATIONS; CMK-R1 bound 3.0 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: '3b1cb32d519aa586b0894d9afd3efc86f540257f',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
