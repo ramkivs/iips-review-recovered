@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrentV15 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV16 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -109,10 +109,10 @@ test('W11-DE — the gate consumes all 77 acceptance criteria (11 x 7 engines)',
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis: the gate binds `buildPinManifestCurrentV15()`, so the test asks the same question the gate
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV16()`, so the test asks the same question the gate
    * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
    * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
-  const manifest = buildPinManifestCurrentV15();
+  const manifest = buildPinManifestCurrentV16();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 77); /* Gate Rev 7: 11 x 7 engines, derived */
@@ -557,7 +557,7 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 7, 'seven v3 entries exist (3 + Wave-3 four)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 9, '8 v2 + 1 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; one Wave-3 PENDING)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 8, '8 v2 + 0 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640 — all seven v3 entries VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',

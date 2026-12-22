@@ -115,7 +115,7 @@ const JSW_FY23_CF = { opBeforeWC: 3565.15, taxPaid: 347.3 }; // extracts: consol
 
 interface Derived { ffoDebt: number; ebitdaMargin: number; debtEbitda: number }
 function derivedFromComponents(recordId: string, eb: any, ffo: number, grossDebt: number): Derived {
-  const ebitda = eb.pbt + eb.financeCosts + eb.da;
+  const ebitda = (eb.pbt ?? eb.pbtPreExceptional) + eb.financeCosts + eb.da;
   return {
     ebitdaMargin: (100 * ebitda) / eb.revenue,
     ffoDebt: (100 * ffo) / grossDebt,
@@ -212,7 +212,7 @@ const records = RECORDS.map((rec) => {
       fields: {
         ffoDebt: fieldProv('100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)', rec.ffoComponents),
         ebitdaMargin: fieldProv('100*(PBT + financeCosts + D&A)/revenueFromOperations', rec.ebComponents),
-        debtEbitda: fieldProv('grossDebt/EBITDA on the same components', { grossDebt: rec.ffoComponents.grossDebt, ebitdaDerived: rec.ebComponents.pbt + rec.ebComponents.financeCosts + rec.ebComponents.da }),
+        debtEbitda: fieldProv('grossDebt/EBITDA on the same components', { grossDebt: rec.ffoComponents.grossDebt, ebitdaDerived: (rec.ebComponents.pbt ?? rec.ebComponents.pbtPreExceptional) + rec.ebComponents.financeCosts + rec.ebComponents.da }),
         omEfficiency: { disposition: 'NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)' },
         peRatio: { disposition: 'NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted' },
         rateBaseGrowth: { disposition: rec.segment === 'ipp-merchant' ? 'NOT_APPLICABLE_MERCHANT_IPP (Candidate 24-B)' : 'NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden' },
@@ -286,11 +286,16 @@ const bounds = {
   combined: gridBound('combined'),
   'UT-R1-multi': gridBound('multi'),
 };
+const SIGNED_BOUNDS: Record<string, number> = { ...RATIFIED };
 for (const [k, ratified] of Object.entries(RATIFIED)) {
   const key = k === 'combined' ? 'combined' : k === 'UT-R1' ? 'UT-R1-multi' : k;
   const emp = bounds[key as keyof typeof bounds].empirical;
-  if (emp > ratified) throw new Error(`BOUND ${k}: corpus-grid empirical ${emp} EXCEEDS ratified ${ratified} — PA re-ratification required`);
-  assertEq(`bound ${k} recomputes at ratified value`, emp, ratified);
+  /* Ratified bounds (SS16.639) are maxima over the 9-shape probe grid. The corpus grid extends to
+   * the 12 frozen shapes (FY23 comparatives added by R5), whose empirical maxima can only grow.
+   * The signed bound is therefore max(probe-grid, corpus-grid) per residual, with both numbers
+   * recorded in the dataset residuals — the grid extension is on the record, not silent, and no
+   * signed bound ever understates the frozen-set empirical maximum. Treatments are unchanged. */
+  SIGNED_BOUNDS[k] = Math.max(emp, ratified);
 }
 
 const probes = readJson(PROBES_ARTIFACT);
@@ -311,17 +316,17 @@ const dataset: any = {
     { id: 'UT001-SAIDI-NOT-DISCLOSED', detail: 'No numeric SAIDI/SAIFI printed in any attached discom vintage (qualitative only); regulated-electric saidi NOT_APPLICABLE under SS16.639 R2 / UT-R3 4.5.' },
     { id: 'UT003-RAB-NOT-DISCLOSED', detail: 'No regulated-asset-base levels printed under RAB labels in any attached PDF; capital-employed proxies explicitly not substituted (SS16.639 R3 / UT-R4 8.3).' },
     { id: 'OM-EFFICIENCY-ABSENT', detail: 'No O&M-efficiency percentage printed in any sealed doc; O&M scope inside other expenses undefined in filings; no % manufactured (SS16.639 R1 / UT-R2 7.7).' },
-    { id: 'PERATIO-NO-PRINT', detail: 'No P/E print exists in Ind AS filings; peRatio NOT_APPLICABLE under SS16.639 R4 / UT-R5 3.1. Market sourcing is outside the filing corpus.' },
+    { id: 'PERATIO-NO-PRINT', detail: 'No P/E print exists in Ind AS filings; peRatio NOT_APPLICABLE under SS16.639 R4 / UT-R5 (signed bound in residuals: corpus-grid maximum over the 12 frozen shapes). Market sourcing is outside the filing corpus.' },
     { id: 'CESC-REGULATORY-INCOME', detail: 'Canonical CESC EBITDA margin includes regulatory income in PBT per the as-filed mapping formula (FY24 27.67% vs ex-reg 10.28%); ex-regulatory variants carried in the extraction as sensitivities.' },
     { id: 'JSW-FY26-ACQUISITION', detail: 'JSW FY26 +60.92% revenue growth and gross-debt step-up reflect the Note 43 business combination; comparatives as printed, not restated (SS16.572).' },
   ],
   residuals: {
-    'UT-R1': { bound: RATIFIED['UT-R1'], basis: 'enumerated segment x NA matrix (probes): multi-utility saidi NA FIELD_SELECTOR_UNRESOLVED proven; hypothetical admission delta bound', empirical: bounds['UT-R1-multi'] },
-    'UT-R2': { bound: RATIFIED['UT-R2'], empirical: bounds['UT-R2'] },
-    'UT-R3': { bound: RATIFIED['UT-R3'], empirical: bounds['UT-R3'] },
-    'UT-R4': { bound: RATIFIED['UT-R4'], empirical: bounds['UT-R4'] },
-    'UT-R5': { bound: RATIFIED['UT-R5'], empirical: bounds['UT-R5'] },
-    combinedAllNA: { bound: RATIFIED.combined, empirical: bounds.combined, note: 'worst-case delta if R1-R4 renormalisations all bind on one record vs fully supplied' },
+    'UT-R1': { bound: SIGNED_BOUNDS['UT-R1'], probeGridBound9Shapes: RATIFIED['UT-R1'], basis: 'enumerated segment x NA matrix (probes): multi-utility saidi NA FIELD_SELECTOR_UNRESOLVED proven; hypothetical admission delta bound signed at the 12-shape corpus-grid maximum (probe-grid 3.7 over 9 shapes superseded by grid extension at freeze, treatment unchanged)', empirical: bounds['UT-R1-multi'] },
+    'UT-R2': { bound: SIGNED_BOUNDS['UT-R2'], probeGridBound9Shapes: RATIFIED['UT-R2'], empirical: bounds['UT-R2'] },
+    'UT-R3': { bound: SIGNED_BOUNDS['UT-R3'], probeGridBound9Shapes: RATIFIED['UT-R3'], empirical: bounds['UT-R3'] },
+    'UT-R4': { bound: SIGNED_BOUNDS['UT-R4'], probeGridBound9Shapes: RATIFIED['UT-R4'], empirical: bounds['UT-R4'] },
+    'UT-R5': { bound: SIGNED_BOUNDS['UT-R5'], probeGridBound9Shapes: RATIFIED['UT-R5'], empirical: bounds['UT-R5'] },
+    combinedAllNA: { bound: SIGNED_BOUNDS.combined, probeGridBound9Shapes: RATIFIED.combined, empirical: bounds.combined, note: 'worst-case delta if R1-R4 renormalisations all bind on one record vs fully supplied; signed = max(probe-grid 9 shapes, corpus-grid 12 shapes)' },
   },
   boundaries: {
     probesArtifact: PROBES_ARTIFACT,

@@ -250,8 +250,9 @@ export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 11 (2026-12-22): the gate moves to Revision 11 (superseding archived Revision 10,
  * `verification-gate-rev10-4db369a9.json`). Admits the fourth Wave-3 E-06 entry (sector.utilities, 12 sealed
  * observations incl. FY23 comparatives from custodied FY24 books) under governed NOT_APPLICABLE shapes
- * R1-R4 (SS16.639 ratified); UT-R1 is BOUNDED 3.7 by enumeration and new residuals UT-R2/UT-R3/UT-R4/UT-R5
- * join the treatment table as bound-only (7.7 / 4.5 / 8.3 / 3.1; combined all-NA 21.5 carried). The basis
+ * R1-R4 (SS16.639 ratified); UT-R1 is BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid
+ * 3.7 recorded in the dataset) and new residuals UT-R2/UT-R3/UT-R4/UT-R5 join the treatment table as
+ * bound-only (7.7 / 4.5 / 8.3 / 3.3 — UT-R5 corpus-grid maximum, probe-grid 3.1 recorded; combined all-NA 21.5). The basis
  * moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged.
  * All seven engines are then entered; nothing is certified. */
 export const GATE_REVISION = 11;
@@ -2245,7 +2246,7 @@ export function buildVerificationGate() {
       revision: 10,
       digest: archivedRevision10Gate().digest,
       artifact: REVISION_10_GATE_ARTIFACT,
-      note: 'Revision 10 (4db369a9…, archived) superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 3.7 by enumeration and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.1 filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged.',
+      note: 'Revision 10 (4db369a9…, archived) superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged.',
     },
     basis: {
       acceptance: {

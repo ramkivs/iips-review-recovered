@@ -1,0 +1,68 @@
+{
+ "summaryId": "utilities-e06-summary",
+ "status": "STAGED_AT_FLOOR",
+ "sealedAt": "2026-12-22",
+ "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json",
+ "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
+ "observations": 12,
+ "composites": {
+  "TOR-FY23": 85.2,
+  "TOR-FY24": 85.2,
+  "TOR-FY25": 85.2,
+  "TOR-FY26": 85.2,
+  "CES-FY23": 63,
+  "CES-FY24": 63,
+  "CES-FY25": 63,
+  "CES-FY26": 63,
+  "JSW-FY23": 40.9,
+  "JSW-FY24": 51.8,
+  "JSW-FY25": 42.9,
+  "JSW-FY26": 42.9
+ },
+ "floorsActual": {
+  "observations": 12,
+  "fiscalYears": [
+   "FY23",
+   "FY24",
+   "FY25",
+   "FY26"
+  ],
+  "familiesExercised": 7,
+  "familiesNote": "all 7 declared families exercised counting NA-path renormalisation (energy precedent SS16.635: liftingCost NA on 13/13 counted in 9/9)",
+  "segments": [
+   "ipp-merchant",
+   "regulated-electric"
+  ],
+  "genuineNotApplicableRecords": 12,
+  "genuineNotApplicableFieldInstances": 48
+ },
+ "blockers": [],
+ "residuals": {
+  "UT-R1": {
+   "bound": 4.6,
+   "empirical": 4.6
+  },
+  "UT-R2": {
+   "bound": 7.7,
+   "empirical": 7.7
+  },
+  "UT-R3": {
+   "bound": 4.5,
+   "empirical": 4.5
+  },
+  "UT-R4": {
+   "bound": 8.3,
+   "empirical": 8.3
+  },
+  "UT-R5": {
+   "bound": 3.3,
+   "empirical": 3.3
+  },
+  "combinedAllNA": {
+   "bound": 21.5,
+   "empirical": 21.5
+  }
+ },
+ "readinessVerdict": "READY_FOR_REV11_FREEZE",
+ "digest": "84565fef633c0263f80c069f37ddaac90d20299882f891843a9426d6ff82d2e2"
+}

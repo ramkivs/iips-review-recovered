@@ -31,7 +31,7 @@ import { resolve } from 'node:path';
 import { digestOf, livePinManifest, livePinManifestArtifact, livePinManifestRevision, readPinManifestRevision } from '../../scripts/lib/w11dcEvidence';
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV15,
+  buildPinManifestCurrentV16,
   buildPinManifestRev5,
   buildScoreLadder,
   buildValidationEvidence,
@@ -152,7 +152,7 @@ const fresh = buildAcceptanceEvidence();
  * reproduction nor the live manifest, and six assertions it fed could not hold. That name is now RETIRED.
  * Revision 5 has its own historical builder, `buildPinManifestRev5()`, whose membership is frozen; the
  * first test in the `W11-DS` block below asserts that it reproduces the ratified artifact exactly. */
-const freshPinsLive = buildPinManifestCurrentV15();     // the live generation the gate binds to
+const freshPinsLive = buildPinManifestCurrentV16();     // the live generation the gate binds to
 const freshLadder = buildScoreLadder();
 /** The frozen Revision 5 pin manifest, as ratified and written to disk by W11-DS. */
 const frozenPinsV5: {
@@ -497,7 +497,7 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
     assert.equal(frozenPinsV5.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
     /* The frozen artifact must still be reproducible from the live files it pins: those 15 files have
      * not changed, so a mismatch would mean a pinned file was edited after ratification. */
-    const livePinned = new Set((buildPinManifestCurrentV15().entries ?? []).map((entry) => entry.path));
+    const livePinned = new Set((buildPinManifestCurrentV16().entries ?? []).map((entry) => entry.path));
     const superseded: string[] = [];
     for (const entry of frozenPinsV5.entries) {
       if (entry.sha256 === sha256(entry.path)) continue;
@@ -648,7 +648,7 @@ describe('W11-DD — layering and non-invasiveness', () => {
     assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
     assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 9, '8 v2 + 1 v3 (sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); utilities enrolled PENDING)');
+    assert.equal(pending, 8, '8 v2 + 0 v3 (sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640) — all seven v3 entries VERIFIED)');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {
