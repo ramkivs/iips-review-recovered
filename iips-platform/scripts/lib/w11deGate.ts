@@ -31,7 +31,7 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV15,
+  buildPinManifestCurrentV16,
   buildScoreLadder,
   livePinManifestArtifact,
   SCORE_INSTRUMENT,
@@ -60,6 +60,7 @@ export const ARTIFACTS_W11DE_REV5 = 'docs/integration/artifacts/w11-de-pa-w11-ve
  * The A13 manifest stays at Rev 14 in the Rev5 directory — its builder and digest are unchanged. */
 export const ARTIFACTS_W11DE_REV7 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21';
 export const ARTIFACTS_W11DE_REV10 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22';
+export const ARTIFACTS_W11DE_REV11 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
@@ -70,6 +71,7 @@ export const REVISION_6_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-re
 export const REVISION_7_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev7-41fad3cf.json`;
 export const REVISION_8_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev8-915c2eee.json`;
 export const REVISION_9_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev9-12ef09b0.json`;
+export const REVISION_10_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev10-4db369a9.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -188,6 +190,17 @@ export function archivedRevision9Gate(): { readonly revision: number; readonly d
   return { revision: 9, digest: archived.digest };
 }
 
+export function archivedRevision10Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_10_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 10 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_10_GATE_ARTIFACT} is not a Revision 10 gate artifact`);
+  }
+  return { revision: 10, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
  * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
@@ -234,7 +247,14 @@ export const GATE_ID = 'PA-W11-VER-01';
  * bounds in the state of record and new residuals IN-R3/IN-R4 join the treatment table as bound-only.
  * The basis moves to Acceptance Revision 11 / Manifest Revision 15; the score ladder (Revision 10) is
  * unchanged. Utilities remains the sole unentered engine. */
-export const GATE_REVISION = 10;
+/* PA-W11-VER-01 Rev 11 (2026-12-22): the gate moves to Revision 11 (superseding archived Revision 10,
+ * `verification-gate-rev10-4db369a9.json`). Admits the fourth Wave-3 E-06 entry (sector.utilities, 12 sealed
+ * observations incl. FY23 comparatives from custodied FY24 books) under governed NOT_APPLICABLE shapes
+ * R1-R4 (SS16.639 ratified); UT-R1 is BOUNDED 3.7 by enumeration and new residuals UT-R2/UT-R3/UT-R4/UT-R5
+ * join the treatment table as bound-only (7.7 / 4.5 / 8.3 / 3.1; combined all-NA 21.5 carried). The basis
+ * moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged.
+ * All seven engines are then entered; nothing is certified. */
+export const GATE_REVISION = 11;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -362,16 +382,16 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     scope: 'common',
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
-      'The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3) and is 77 for seven (11 x 7). Basis: Acceptance Revision 11 (Gate Revision 10); earlier generations remain frozen as history.',
-    evidenceRequired: `${ARTIFACTS_W11DE_REV10}/v3-acceptance-evidence-rev11.json plus a rebuild log.`,
+      'The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3) and is 77 for seven (11 x 7). Basis: Acceptance Revision 12 (Gate Revision 11); earlier generations remain frozen as history.',
+    evidenceRequired: `${ARTIFACTS_W11DE_REV11}/v3-acceptance-evidence-rev12.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
     scope: 'common',
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
-      'The pin manifest rebuilds to its digest, carries exactly the A13 guard\'s pinned entry count with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 15 (Gate Revision 10 — the insurance NA-guard extension moved one blob; the Wave-3 paths were admitted at Rev 14).',
-    evidenceRequired: `${ARTIFACTS_W11DE_REV10}/v3-a13-pin-manifest-rev15.json plus the guard run.`,
+      'The pin manifest rebuilds to its digest, carries exactly the A13 guard\'s pinned entry count with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 16 (Gate Revision 11 — the utilities NA-guard extension moved one blob; the Wave-3 paths were admitted at Rev 14).',
+    evidenceRequired: `${ARTIFACTS_W11DE_REV11}/v3-a13-pin-manifest-rev16.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -930,6 +950,48 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
     acceptableDisposition: 'CLOSED (a genuine upstream carrier exercising EM-007 enters the corpus) or BOUNDED (renormalisation bound computed on the frozen set).',
     entryTreatment: 'bound-only',
   },
+  /* Gate Revision 11 (SS16.639): utilities NA-governance residuals. All bound-only — each blocks
+   * E-07 entry until the frozen set carries a computed, reproducible bound. */
+  {
+    id: 'UT-R2',
+    engineId: 'sector.utilities',
+    subject: 'R1 `omEfficiency` NOT_APPLICABLE renormalisation (all segments) — quality reads `(0.30·sSaidi + 0.30·sFfo)/0.60` with saidi supplied, `sFfo` alone with saidi also omitted; no O&M percentage is manufactured from filings',
+    kind: 'KNOWN_DISTORTION',
+    verificationTreatment:
+      'Verify on the frozen set that each record declares `omEfficiency` NOT_APPLICABLE with no value supplied and scores quality over the surviving reads; compute the maximum composite effect versus supplying UM-009 representatives at every rung, over the sealed shapes (empirical grid bound, SS16.639 probes). The verifier states plainly that no utilities quality read on this set carries an O&M-efficiency leg.',
+    acceptableDisposition: 'CLOSED (a governed O&M-efficiency print enters the corpus) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).',
+    entryTreatment: 'bound-only',
+  },
+  {
+    id: 'UT-R3',
+    engineId: 'sector.utilities',
+    subject: 'R2 regulated-electric `saidi` NOT_APPLICABLE renormalisation (UT-001 NOT_DISCLOSED lock) — quality reads `(0.40·sOm + 0.30·sFfo)/0.70`',
+    kind: 'KNOWN_DISTORTION',
+    verificationTreatment:
+      'Verify on the frozen set that each regulated-electric record declares `saidi` NOT_APPLICABLE with no value supplied (qualitative-only disclosure, no numeric proxy) and scores quality under the existing NA formula; compute the maximum composite effect versus supplying UM-011 representatives at every rung. The verifier states plainly that no regulated-electric record on this set carries a measured SAIDI leg; regulator tariff-order actuals remain the natural source and are unfetched (404 slots).',
+    acceptableDisposition: 'CLOSED (numeric SAIDI disclosed and scored for the regulated-electric set) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).',
+    entryTreatment: 'bound-only',
+  },
+  {
+    id: 'UT-R4',
+    engineId: 'sector.utilities',
+    subject: 'R3 regulated-electric `rateBaseGrowth` NOT_APPLICABLE renormalisation (UT-003 NOT_DISCLOSED lock) — growth pillar omitted, composite renormalised over the remaining pillars (Candidate 24-B pattern)',
+    kind: 'KNOWN_DISTORTION',
+    verificationTreatment:
+      'Verify on the frozen set that each regulated-electric record declares `rateBaseGrowth` NOT_APPLICABLE with no value supplied (no RAB levels printed; capital-employed proxies forbidden) and omits the growth pillar; compute the maximum composite effect versus supplying UM-006 representatives at every rung. The verifier states plainly that no regulated-electric composite on this set carries a rate-base growth leg.',
+    acceptableDisposition: 'CLOSED (RAB levels disclosed and scored for the regulated-electric set) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).',
+    entryTreatment: 'bound-only',
+  },
+  {
+    id: 'UT-R5',
+    engineId: 'sector.utilities',
+    subject: 'R4 `peRatio` NOT_APPLICABLE renormalisation (all segments) — valuation pillar omitted, composite renormalised ÷ `(1 − w.valuation)`; no Ind AS filing prints a P/E',
+    kind: 'KNOWN_DISTORTION',
+    verificationTreatment:
+      'Verify on the frozen set that each record declares `peRatio` NOT_APPLICABLE with no value supplied and omits the valuation pillar; compute the maximum composite effect versus supplying UM-PE-RATIO representatives at every rung. The verifier states plainly that no utilities composite on this set carries a market-valuation leg.',
+    acceptableDisposition: 'CLOSED (a governed market P/E source enters the corpus) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).',
+    entryTreatment: 'bound-only',
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -979,7 +1041,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   try {
     /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
      * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DE_REV10}/v3-acceptance-evidence-rev11.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DE_REV11}/v3-acceptance-evidence-rev12.json`));
     const fresh = buildAcceptanceEvidence();
     /* Derived, not typed (Gate Revision 7): the count was 11 x 3 = 33 for three engines and is
      * 11 x 7 = 77 for seven; a typed constant here would silently desync the moment an eighth
@@ -1010,7 +1072,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
      * Revisions 9 through 12 stay frozen in their own directories. */
     const live = livePinManifestArtifact();
     const committed = JSON.parse(JSON.stringify(live.artifact));
-    const fresh = buildPinManifestCurrentV15();
+    const fresh = buildPinManifestCurrentV16();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -2129,7 +2191,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV15();
+  const manifest = buildPinManifestCurrentV16();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -2177,17 +2239,17 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 10 supersedes the archived Revision 9 specification. Both fields are read from the
+    /* Revision 11 supersedes the archived Revision 10 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 9,
-      digest: archivedRevision9Gate().digest,
-      artifact: REVISION_9_GATE_ARTIFACT,
-      note: 'Revision 9 (12ef09b0…, archived) superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 10 (2026-12-22) admits the third Wave-3 E-06 entry: sector.insurance entered with 8 sealed real-issuer observations (dataset aa3cedcd…) under the PA-governed NOT_APPLICABLE shapes R1/R2 (engine guard extension, Manifest Revision 15), with IN-R1 BOUNDED 0, IN-R2 BOUNDED 5.4 and new residuals IN-R3 BOUNDED 13.5 / IN-R4 BOUNDED 7.6 filed bound-only. The basis moves to Acceptance Revision 11 / Manifest Revision 15; the score ladder (Revision 10) is unchanged. Utilities remains the sole unentered engine. All other Revision 9 semantics are carried forward unchanged.',
+      revision: 10,
+      digest: archivedRevision10Gate().digest,
+      artifact: REVISION_10_GATE_ARTIFACT,
+      note: 'Revision 10 (4db369a9…, archived) superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 3.7 by enumeration and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.1 filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged.',
     },
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DE_REV10}/v3-acceptance-evidence-rev11.json`,
+        artifact: `${ARTIFACTS_W11DE_REV11}/v3-acceptance-evidence-rev12.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,
