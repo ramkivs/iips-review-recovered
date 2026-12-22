@@ -1,6 +1,6 @@
 {
   "requestId": "PA046-GROSSMARGIN-VALUE-PATH-PROOF",
-  "status": "AWAITING_OPERATOR_INPUT",
+  "status": "ANSWERED_ABSENT",
   "created": "2026-12-22",
   "authority": [
     "W10-62-PA-W11-D3-2026-12-21.md (Persistent primary / HCL backup nomination, 2026-12-21)",
@@ -40,5 +40,21 @@
     "any derived substitute for an undisclosed gross margin",
     "any number staged before the operator supplies and digests the source"
   ],
-  "onArrival": "ingest as a new evidence bundle (never edit this one), then re-run qualifyIssuerToEngines and attach the run to this request"
+  "onArrival": "ingest as a new evidence bundle (never edit this one), then re-run qualifyIssuerToEngines and attach the run to this request",
+  "operatorAnswer": {
+    "received": "2026-12-22",
+    "verdict": "ABSENT",
+    "outcome": "MISSING with FIELD_METRIC_ABSENT (absence path — acceptableOutcome[1])",
+    "answer": "NEITHER a direct cost line nor a gross profit line: the Ind AS consolidated statement of profit and loss presents expenses by nature.",
+    "grossMarginPct": null,
+    "basis": "consolidated, Ind AS, year ended 31 March 2026, INR million",
+    "file": "https://www.persistent.com/wp-content/uploads/2026/04/Consolidated-Financial-Statements-FY2025-26.pdf",
+    "page": "Consolidated Statement of Profit and Loss (about PDF p.13; counted, not confirmed: verify)",
+    "copyRead": "retrieved 2026-12-21 13:24 UTC (stored copy)",
+    "sourceDigest": null,
+    "sourceDigestNote": "not supplied; operator read a stored copy, URL + page cited",
+    "reportedLinesStaged": "operator-answer.md (verbatim captions + values as presented; no derived figure)",
+    "backupNomination": "HCL Technologies — same by-nature verdict; backup path closed, no second extract owed",
+    "escalation": "PA decision whether by-nature Ind AS issuers get an explicit NOT_REPORTED/NA applicability rule for grossMargin instead of a permanent MISSING blocker (recorded, not ruled)"
+  }
 }

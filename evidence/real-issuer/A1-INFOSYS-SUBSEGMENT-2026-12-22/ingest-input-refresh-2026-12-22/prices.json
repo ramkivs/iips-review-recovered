@@ -1,0 +1,12 @@
+[
+  {
+    "securityId": "IN:ISIN:INE009A01021",
+    "value": 1115.0,
+    "currency": "INR",
+    "asOf": "2026-12-21",
+    "kind": "CLOSE",
+    "source": "DATASET_EOD",
+    "sourceRef": "Trendlyne INFY close 2026-12-21 (operator-supplied third-party; verify on NSE)",
+    "adjustment": null
+  }
+]

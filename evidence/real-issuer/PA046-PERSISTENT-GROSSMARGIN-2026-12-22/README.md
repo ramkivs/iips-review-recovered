@@ -67,3 +67,18 @@ never anything in between.
 No corpus staging, no calibration change (`technology-calibration-*` untouched), no v3 engine/corpus
 work, no Schedule III guessing, no numbers in this bundle, nothing installed, REL-1 and S4-R2/S4-R3
 unmodified. HCLTECH remains the backup nomination only until the operator picks the filing.
+
+## 6. Operator answer received — ABSENT verdict (2026-12-22)
+
+The operator performed the §2 inspection against the stored copy of Persistent's FY25-26 audited
+consolidated Ind AS statement: **NEITHER caption exists** — expenses are presented by nature, with no
+cost of revenue/services line and no gross profit line. `intake-request.json` is now
+`ANSWERED_ABSENT`; the extract as supplied (verbatim lines, no derived figure, page caveat carried)
+is recorded in `operator-answer.md`. This is `acceptableOutcomes[1]` — the absence path — so **no new
+evidence bundle and no qualification re-run are owed**: nothing was ingested, and `grossMargin`
+correctly remains `MISSING` (`FIELD_METRIC_ABSENT`) for by-nature presentations. The backup
+(HCL Technologies) was inspected too and answers the same way; the backup path is closed.
+
+Open item (PA decision, recorded in `operator-answer.md` §Consequences): whether by-nature Ind AS
+issuers should carry an explicit NOT_REPORTED/NA applicability rule for `grossMargin` instead of a
+permanent `MISSING` blocker. Not ruled in this bundle.

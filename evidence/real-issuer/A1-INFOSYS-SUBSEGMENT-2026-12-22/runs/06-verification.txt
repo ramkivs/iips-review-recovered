@@ -19,17 +19,47 @@ PASS — PA046 grossMargin guard (01-before-rel1-2024-06-30): outcome=MISSING va
 PASS — PA046 grossMargin guard (02-after-a1-c1-fy24-2024-06-30): outcome=MISSING value=null codes=[FIELD_METRIC_ABSENT]
 PASS — PA046 grossMargin guard (03-after-refresh-fy26-2026-06-30): outcome=MISSING value=null codes=[FIELD_METRIC_ABSENT]
 PASS — PA046 grossMargin guard (04-s4r6-clock-2026-11-18): outcome=STALE value=null codes=[FIELD_STALE]
+PASS — D1 capture clock is window-closed (run07): blocking=13 subsegment=STALE codes=[FIELD_STALE]
+PASS — D1 refresh subsegment (run08): outcome=RESOLVED value=it-services codes=[]
+PASS — D1 refresh archetype (run08): outcome=RESOLVED value=managed-services codes=[]
+PASS — D1 B1 nrr NA (run08): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — D1 B1 recurringRevenuePct NA (run08): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — D1 metrics are point-in-time (run08 customerConcentration): outcome=INVALID codes=[FIELD_OBSERVED_IN_FUTURE]
+PASS — PA046 grossMargin guard (07-refresh-capture-2026-12-22): outcome=STALE value=null codes=[FIELD_STALE]
+PASS — PA046 grossMargin guard (08-refresh-last-fresh-2026-10-17): outcome=PERIOD_MISMATCH value=null codes=[FIELD_PERIOD_MISMATCH]
+PASS — D1 debtEbitda borrowings staged, EBITDA D&A still owed (run08): outcome=DERIVATION_BLOCKED codes=[FIELD_DERIVATION_INPUT_MISSING]
+PASS — D1 rdIntensity RD staged, RD_DEVELOPMENT_CAPITALISED still owed (run08): outcome=DERIVATION_BLOCKED codes=[FIELD_DERIVATION_INPUT_MISSING]
+PASS — D1 refresh denominator (run08): requiredInputs=13
+PASS — PA049 flip non-blocking (07-refresh-capture-2026-12-22): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
+PASS — PA049 flip non-blocking (08-refresh-last-fresh-2026-10-17): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
 
 D1 staleness census at the S4-R6 clock (2026-11-18, FY26 periodEnd 2026-03-31 = 232 days):
   STALE fields (13): subsegment, archetype, hybridDominant, ebitdaMargin, revenueGrowth, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration, capexIntensity
   debtEbitda at the S4-R6 clock: outcome=DERIVATION_BLOCKED codes=[FIELD_DERIVATION_INPUT_MISSING]
   Refresh boundaries: freshness reads periodEnd (resolve.ts stalenessRefusal), not observed_at;
-  this dataset carries no observed_at-bearing records (operatingMetrics and prices are empty), so
-  there is nothing to re-stamp. Clearing the 200-day P&L window at this clock needs a statement
-  with periodEnd >= 2026-05-02 (Q1 FY27) and an in-window R-6 price — operator-owed inputs.
-  No backdating was performed (S4-R6 adoption rule).
+  runs 01-04 carry no observed_at-bearing records (operatingMetrics and prices are empty), so there
+  is nothing to re-stamp there. The qualification target is ANNUAL-only (qualify.ts selectSeries),
+  so a quarter row cannot clear the window — only an annual periodEnd can, and none ends between
+  2026-05-02 and 2027-03-31. No backdating was performed (S4-R6 adoption rule).
+
+D1 refresh capture (operator inputs gathered 2026-12-22, staged in ingest-input-refresh-2026-12-22/):
+  run07 @2026-12-22 (capture clock): blocking=13/13 — the FY26 annual target leaves the
+    200-day P&L window on 2026-10-17 and the 250-day BS window on 2026-12-06, so no December clock keeps the
+    statement windows open while the 2026-12-21 close and the 2026-12-22 capture are in-window (structural).
+  run08 @2026-10-17 (last P&L-fresh clock): subsegment + archetype RESOLVED, B1 NA holds; metric-backed
+    fields refuse point-in-time (observed_at 2026-12-22 is after that clock); grossMargin has no FY26 record
+    (PA 046 verdict: by-nature Ind AS presentations do not report it); debtEbitda/rdIntensity block on the
+    still-owed FY26 D&A and RD_DEVELOPMENT_CAPITALISED.
+  Remaining owed: FY26 DEPRECIATION_AND_AMORTISATION; RD_DEVELOPMENT_CAPITALISED (or its disclosed bound nil);
+    FY26 OCF + capex (fcfYield/capexIntensity); FY26 cash (evRevenue); Q2 filed_at; NSE verification of the
+    2026-12-21 close; and a PA-level choice for binding shares/price/Q2 data — quarterly/TTM target support
+    (qualification target is annual-only today) versus waiting for the FY27 annual (periodEnd 2027-03-31).
+  No backdating: observed_at = capture date (2026-12-22) for every staged metric; past-clock runs refuse
+    rather than evaluate observations that did not yet exist.
 
 Run summaries: before required=13 blocking=[subsegment, archetype, debtEbitda, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration]
                 fy24   required=13 blocking=[archetype, evRevenue, fcfYield, grossMargin, rdIntensity, customerConcentration]
                 fresh26 required=13 blocking=[archetype, ebitdaMargin, debtEbitda, evRevenue, fcfYield, grossMargin, rdIntensity, customerConcentration, capexIntensity]
                 s4r6   required=13 blocking=[subsegment, archetype, ebitdaMargin, revenueGrowth, debtEbitda, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration, capexIntensity]
+                capture required=13 blocking=[subsegment, archetype, ebitdaMargin, revenueGrowth, debtEbitda, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration, capexIntensity]
+                lastFresh required=13 blocking=[ebitdaMargin, debtEbitda, evRevenue, fcfYield, grossMargin, rdIntensity, customerConcentration, capexIntensity]

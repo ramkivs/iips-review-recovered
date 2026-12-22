@@ -101,7 +101,41 @@ value-path proof itself (Persistent Systems Ltd) is staged separately at
 
 ```bash
 cd iips-platform
-npx tsx scripts/w11-phase0-it-services-qualification.ts   # rewrites runs/ (18 checks, exit 1 on FAIL)
+npx tsx scripts/w11-phase0-it-services-qualification.ts   # rewrites runs/ (31 checks, exit 1 on FAIL)
 npx tsx scripts/w10-reconciliation-check.ts               # registry ↔ CSV ↔ doc gate (PASS)
 npx tsx --test tests/investment/w10-reconciliation-negative-control.test.ts
 ```
+
+## 7. D1 refresh capture — operator inputs staged (2026-12-22)
+
+The operator supplied the D1 owed-list in one pass (`D1-infosys-inputs.md`, gathered 2026-12-22);
+everything is staged under `ingest-input-refresh-2026-12-22/` (digests in `digests.json`) and
+evaluated by runs **07** (capture clock) and **08** (last P&L-fresh clock) in `runs/` — **31/31
+checks** in `06-verification.txt`. The original inputs (`ingest-input/`) and runs 01–05 are
+byte-unchanged.
+
+| Staged | Where | Notes |
+| :--- | :--- | :--- |
+| `archetype: managed-services` | refresh roster | closed 9-enum technology vocabulary; operator delegated the framework definition; no revenueMixPct → no cross-check |
+| FY25/FY26 borrowings = nil | refresh periods (bound NIL, `[B]` p.25/p.1) | lease liabilities 8,227/9,176 staged separately — **not** borrowings |
+| `RD_EXPENSE_RECOGNISED` 1,296/1,832 | refresh periods FY25/FY26 (V5) | `RD_DEVELOPMENT_CAPITALISED` left empty = owed, never coerced to zero |
+| Q2 FY27 row (2026-09-30, DISCRETE) | refresh periods (IFRS, `[A]`) | revenue 49,244 cr + `SHARES_OUTSTANDING` 4,050,360,983 (net of treasury); `filed_at` owed; cost/gross-profit lines have **no** schema columns (PA 046 finding) |
+| `TM_TOP10_CUSTOMER_PCT` 20.5 @FY26, 19.8 @Q2 | refresh operating-metrics | `[B]` p.25 / `[C]` |
+| `TM_GROSS_MARGIN_PCT` 31.07 @Q2 | refresh operating-metrics | computed by the operator from reported IFRS lines (`[A]` p.2); **no** FY26 Ind AS figure exists (PA 046 verdict) |
+| CLOSE 1,115.00 @2026-12-21 | refresh prices | third-party (Trendlyne), NSE-verify caveat carried; replaces empty REL-1 prices for refresh builds only |
+
+**What the runs show.** `07 @2026-12-22`: 13/13 blocked — the FY26 annual target leaves the 200-day
+P&L window on **2026-10-17** and the 250-day balance-sheet window on **2026-12-06**, so no December
+clock keeps the statement windows open while the fresh close and capture are in-window (the
+qualification target is annual-only; a quarter row cannot clear the window). `08 @2026-10-17`:
+`subsegment` + `archetype` **RESOLVED**, B1 NA holds, metrics refuse **point-in-time**
+(`observed_at` 2026-12-22 is after that clock — correct, no re-stamping), `grossMargin` has no FY26
+record (`PERIOD_MISMATCH`, never derived), and `debtEbitda`/`rdIntensity` block on the halves still
+owed (FY26 D&A; `RD_DEVELOPMENT_CAPITALISED`).
+
+**Still owed:** FY26 `DEPRECIATION_AND_AMORTISATION`; `RD_DEVELOPMENT_CAPITALISED` (or its disclosed
+bound nil); FY26 OCF + capex (fcfYield/capexIntensity); FY26 cash (evRevenue); Q2 `filed_at`; NSE
+verification of the 2026-12-21 close; and a **PA-level choice** for binding shares/price/Q2 data —
+quarterly/TTM target support (code) versus waiting for the FY27 annual (periodEnd 2027-03-31).
+Dataset schema for refresh builds is `IIPS_INVESTMENT_FUNDAMENTALS_V5` (explicit act: V5 items,
+V5 metrics, V5 issuer archetype).

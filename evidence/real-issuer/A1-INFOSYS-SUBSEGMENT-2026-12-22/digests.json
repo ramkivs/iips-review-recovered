@@ -1,5 +1,5 @@
 {
-  "note": "A1/C1/D1 input digests (2026-12-22). REL-1 is untouched; these are new files in this bundle.",
+  "note": "A1/C1/D1 input digests (2026-12-22). REL-1 is untouched; these are new files in this bundle. D1 refresh inputs (ingest-input-refresh-2026-12-22/, operator capture 2026-12-22) added same day; runs 07/08 build with datasetSchema IIPS_INVESTMENT_FUNDAMENTALS_V5 (explicit act).",
   "files": {
     "ingest-input/roster.json": {
       "sha256": "0753bb86036226f45688ea38f0ae4ab24aaef795b569d4065edfe8fb0dfc8bce",
@@ -35,6 +35,22 @@
           "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
         }
       ]
+    },
+    "ingest-input-refresh-2026-12-22/roster.json": {
+      "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c",
+      "derivedFrom": "A1 roster + issuer.archetype \"managed-services\" (closed 9-enum technology-calibration-1.0.0 vocabulary; operator delegated the framework definition; revenueMixPct absent -> no cross-check)"
+    },
+    "ingest-input-refresh-2026-12-22/periods.csv": {
+      "sha256": "9b06e01437b351f5e0d2ba2650788b50b11c81c8d61c42be814277ab17589ab5",
+      "derivedFrom": "A1 periods + FY25/FY26 bound-nil borrowings (operator [B] p.25/p.1) + LEASE_LIABILITIES FY25/FY26 (not borrowings) + RD_EXPENSE_RECOGNISED FY25/FY26 ([B] p.14, INR crore; RD_DEVELOPMENT_CAPITALISED left empty = owed) + Q2 FY27 DISCRETE quarter row (IFRS [A]: revenue 49,244 crore, SHARES_OUTSTANDING 4,050,360,983 @2026-09-30; filed_at owed)"
+    },
+    "ingest-input-refresh-2026-12-22/operating-metrics.csv": {
+      "sha256": "cb84e5f359d682f21360c78f35db8cec73c57a85414d1aec705228f87651bc37",
+      "derivedFrom": "TM_TOP10_CUSTOMER_PCT 20.5 @2026-03-31 ([B] p.25) + 19.8 @2026-09-30 ([C]); TM_GROSS_MARGIN_PCT 31.07 @2026-09-30 ([A] p.2, COMPUTED_FROM_STATEMENTS from reported gross profit/revenue); observed_at = capture 2026-12-22 (never backdated)"
+    },
+    "ingest-input-refresh-2026-12-22/prices.json": {
+      "sha256": "03b0cbe8df32d053bed14ece420f5cc360c73d396e107cb8d767bf21f9192f21",
+      "derivedFrom": "one CLOSE 1115.00 INR @2026-12-21 (operator third-party Trendlyne; verify on NSE caveat carried in sourceRef); replaces the empty REL-1 prices for refresh builds only"
     }
   },
   "rel1Untouched": {
