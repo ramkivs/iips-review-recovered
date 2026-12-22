@@ -1,0 +1,169 @@
+{
+ "probeId": "insurance-na-probes-2026-12-22",
+ "engine": "InsuranceScoreEngineV3 (insurance-calibration-3.0.0), frozen v3.0.0 as-is",
+ "inR1": {
+  "subject": "IM-006/IM-008 unscored in every generation",
+  "combosProbed": 18,
+  "maxPillarDelta": 0,
+  "bound": 0
+ },
+ "inR2": {
+  "subject": "profitability reads constant bandRoe(9); IM-008 never reaches the pillar",
+  "combosProbed": 18,
+  "maxPillarDelta": 0,
+  "formulaBound": 5.4,
+  "formula": "0.6 x ROE-band score range (90-30=60) x 0.15 profitability weight = 5.4 (gate treatment SS16.637 draft R3); empirical-vs-constant maximum is 2.7",
+  "bound": 5.4
+ },
+ "refusalProofs": {
+  "lifeIM001": "missing-or-invalid required field IM-001: must be finite number",
+  "nonLifeIM005": "missing-or-invalid required field IM-005: must be finite number"
+ },
+ "inR3Draft": {
+  "subject": "proposed life IM-001 NOT_APPLICABLE renormalisation (underwriting = expense band alone)",
+  "licExpenseValuesPct": [
+   15.53,
+   15.57,
+   12.42,
+   11.91
+  ],
+  "licExpenseRungs": [
+   75,
+   75,
+   90,
+   90
+  ],
+  "expenseFamilyRungs": [
+   40,
+   60,
+   75,
+   90
+  ],
+  "empiricalMaxDeltaComposite": 13.5,
+  "structuralMaxDeltaComposite": 13.5
+ },
+ "inR4Draft": {
+  "subject": "proposed non-life IM-005 NOT_APPLICABLE renormalisation (persistency omitted; profitability = bandRoe(9); denominator 0.65)",
+  "empiricalMaxDeltaComposite": 7.6,
+  "detail": [
+   {
+    "record": "ICICIGI-FY23",
+    "persistRung": 40,
+    "fullComposite": 55.9,
+    "naComposite": 61.4,
+    "delta": 5.5
+   },
+   {
+    "record": "ICICIGI-FY23",
+    "persistRung": 60,
+    "fullComposite": 61.1,
+    "naComposite": 61.4,
+    "delta": 0.3
+   },
+   {
+    "record": "ICICIGI-FY23",
+    "persistRung": 75,
+    "fullComposite": 65.1,
+    "naComposite": 61.4,
+    "delta": 3.7
+   },
+   {
+    "record": "ICICIGI-FY23",
+    "persistRung": 90,
+    "fullComposite": 69,
+    "naComposite": 61.4,
+    "delta": 7.6
+   },
+   {
+    "record": "ICICIGI-FY24",
+    "persistRung": 40,
+    "fullComposite": 55.9,
+    "naComposite": 61.4,
+    "delta": 5.5
+   },
+   {
+    "record": "ICICIGI-FY24",
+    "persistRung": 60,
+    "fullComposite": 61.1,
+    "naComposite": 61.4,
+    "delta": 0.3
+   },
+   {
+    "record": "ICICIGI-FY24",
+    "persistRung": 75,
+    "fullComposite": 65.1,
+    "naComposite": 61.4,
+    "delta": 3.7
+   },
+   {
+    "record": "ICICIGI-FY24",
+    "persistRung": 90,
+    "fullComposite": 69,
+    "naComposite": 61.4,
+    "delta": 7.6
+   },
+   {
+    "record": "ICICIGI-FY25",
+    "persistRung": 40,
+    "fullComposite": 55.9,
+    "naComposite": 61.4,
+    "delta": 5.5
+   },
+   {
+    "record": "ICICIGI-FY25",
+    "persistRung": 60,
+    "fullComposite": 61.1,
+    "naComposite": 61.4,
+    "delta": 0.3
+   },
+   {
+    "record": "ICICIGI-FY25",
+    "persistRung": 75,
+    "fullComposite": 65.1,
+    "naComposite": 61.4,
+    "delta": 3.7
+   },
+   {
+    "record": "ICICIGI-FY25",
+    "persistRung": 90,
+    "fullComposite": 69,
+    "naComposite": 61.4,
+    "delta": 7.6
+   },
+   {
+    "record": "ICICIGI-FY26",
+    "persistRung": 40,
+    "fullComposite": 55.9,
+    "naComposite": 61.4,
+    "delta": 5.5
+   },
+   {
+    "record": "ICICIGI-FY26",
+    "persistRung": 60,
+    "fullComposite": 61.1,
+    "naComposite": 61.4,
+    "delta": 0.3
+   },
+   {
+    "record": "ICICIGI-FY26",
+    "persistRung": 75,
+    "fullComposite": 65.1,
+    "naComposite": 61.4,
+    "delta": 3.7
+   },
+   {
+    "record": "ICICIGI-FY26",
+    "persistRung": 90,
+    "fullComposite": 69,
+    "naComposite": 61.4,
+    "delta": 7.6
+   }
+  ]
+ },
+ "sealedCorpusShapes": {
+  "life": "LICI FY23-FY26 (FY23 comparative faces in custodied FY24 book extracts)",
+  "nonLife": "ICICIGI FY23-FY26 (FY23 comparative faces in custodied FY24 book extracts)",
+  "floors": "8 observations / 2 fiscal years / 6 band families / life+non-life / genuine NA — met exactly at 8 records"
+ },
+ "digest": "64fb8a081ad69fe19b9ab44ddd02b6ce33dadcf67a7d01e3d300b9d16fd9b7dd"
+}
