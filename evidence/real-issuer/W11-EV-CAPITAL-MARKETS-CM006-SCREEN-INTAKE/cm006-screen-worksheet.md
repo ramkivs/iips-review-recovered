@@ -50,3 +50,12 @@ are primary (6 slots); ICICI Pru / UTI slots enter custody only if a primary slo
 - Do NOT push FAIL slots or screen downloads folder (only PASS PDFs enter custody).
 - Keep filenames: `<ISSUERID>_FY<YY>.pdf` (e.g. `NIPPONINDIA_FY25.pdf`).
 - If a listing-page URL moved, correct the `$Urls` table in the script header and note it in verdicts.
+
+## Addendum 2026-12-22 (SS16.607) — ABSL FY26 custody
+
+PA rulings: CM-002 stated-basis extension (computed-from-levels) + this addendum.
+Operator: download ABSLAMC FY26 annual report (ABSL annual-reports listing) to
+`ABSLAMC_FY26.pdf`, note the HOLD reason from the first screen round, append the file +
+manifest entry (slotId/file/bytes/sha256/basis/cm002 check) to branch
+`evidence/capital-markets-ev3-raw`, and push. Arena extracts on receipt (expected:
+Directors' Report share print + QAAUM levels with FY25 comparative in-book).

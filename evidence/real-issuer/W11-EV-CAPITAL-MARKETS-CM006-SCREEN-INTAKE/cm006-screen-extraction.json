@@ -269,7 +269,7 @@
    "CM-002": {
     "disposition": "NOT_DISCLOSED",
     "valuePct": null,
-    "reason": "Closing-basis canon: no closing total-MF AUM levels printed (all levels QAAUM; only closing footnote is Passive-segment ETFs/FoFs/Index). Average-basis growth stays sensitivity under current ruling (SS16.605 CM-002 scope limit).",
+    "reason": "Closing-basis canon: no closing levels. Under CM-002 extension (SS16.607, computed-from-levels scope): FY23 MF QAAUM level not cleanly printed (pdfp38 component table text-layer jumbled) -> remains NOT_DISCLOSED. Printed +21% growth NOT accepted (printed percentages alone excluded by ruling scope).",
     "sensitivityQAAUM": {
      "printedGrowthPct": 21.0,
      "note": "Directors Report/MD&A print MF QAAUM \"growing by 21% year on year\" (pdfp38/pdfp46); FY23 MF QAAUM level not cleanly printed (component table jumbled in text layer)"
@@ -338,16 +338,13 @@
     }
    },
    "CM-002": {
-    "disposition": "NOT_DISCLOSED",
-    "valuePct": null,
-    "reason": "No closing total-MF levels (see FY24).",
-    "sensitivityQAAUM": {
-     "valuePct": 15.078,
-     "note": "QAAUM-basis growth from printed levels (+15% printed in Directors Report/MD&A)"
-    },
+    "disposition": "COMPUTED_FROM_PRINTED_LEVELS_STATED_BASIS",
+    "valuePct": 15.078,
+    "basis": "MF QAAUM-basis growth from printed levels: 381,724 (FY25 book pdfp48 Directors Report) / 331,709 (FY24 book pdfp46) - consecutive custodied books, same stated basis, never blended. Printed \"+15%\" corroborates. Was NOT_DISCLOSED under closing canon (SS16.606); canonical-for-gate under cm002-basis-extension-act (SS16.607).",
+    "rulingRef": "cm002-basis-extension-act.json",
     "locator": {
      "pdfPage": 48,
-     "source": "Directors Report"
+     "source": "Directors Report FY25 book (prior-year level per FY24 book pdfp46)"
     }
    },
    "CM-004": {
@@ -404,13 +401,14 @@
   ],
   "blockedSlots": {
    "CM006-ABSLAMC-FY24": "CM-002 NOT_DISCLOSED (closing canon; QAAUM-basis +21% printed growth exists as sensitivity)",
-   "CM006-ABSLAMC-FY25": "CM-002 NOT_DISCLOSED (closing canon; QAAUM-basis growth +15.07% computable from printed levels as sensitivity)"
+   "CM006-ABSLAMC-FY25": "RESOLVED SS16.607: CM-002 canonical under stated-basis extension (QAAUM levels) - scored"
   },
-  "admissibleTotalWithPrior": "3 base (HDFCAMC FY25/FY26 + MOTILALOFS FY26) + 3 Nippon = 6 of floor 8 (shortfall 2) — replay proof in tracker SS16.606",
-  "abslFy26": "HOLD in operator manifest (reason unrecorded); Directors Report FY26 print exists in public mirror (6.02% excl-ETF) — custody addendum available if PA directs"
+  "admissibleTotalWithPrior": "3 base (HDFCAMC FY25/FY26 + MOTILALOFS FY26) + 3 Nippon + 1 ABSL FY25 = 7 of floor 8 (shortfall 1); ABSL FY26 addendum pending (replay proof SS16.607)",
+  "abslFy26": "ADDENDUM REQUESTED SS16.607 (operator custody + HOLD reason); Directors Report FY26 print publicly mirrored (6.02% excl-ETF)"
  },
  "fingerprint": {
   "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. fingerprint object",
-  "sha256": "2bfdd80f8d8978acd15077ba597981764fcb0766a04491f5a6bb5423d7abff86"
+  "sha256": "c26a5bcf72e0c2c05f702ed2d41bba298fe7903846d7cdd0f35d6a7ce307b51d",
+  "supersedes": "2bfdd80f8d8978acd15077ba597981764fcb0766a04491f5a6bb5423d7abff86 (SS16.606 seal; amended under cm002-basis-extension-act SS16.607)"
  }
 }
