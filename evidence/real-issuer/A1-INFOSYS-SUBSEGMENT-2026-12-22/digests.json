@@ -1,0 +1,46 @@
+{
+  "note": "A1/C1/D1 input digests (2026-12-22). REL-1 is untouched; these are new files in this bundle.",
+  "files": {
+    "ingest-input/roster.json": {
+      "sha256": "0753bb86036226f45688ea38f0ae4ab24aaef795b569d4065edfe8fb0dfc8bce",
+      "derivedFrom": "S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/roster.json (sha256 426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4) with subSegment null -> \"it-services\" (PA-W11-D3 A1)",
+      "sourceRosterSha256": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4"
+    },
+    "ingest-input/periods.csv": {
+      "sha256": "b93f9d03c3acb52a2bb07ab62fde6e00bb92ab8aef98ed7df434fb2127764638",
+      "derivedFrom": "S4-R3 rows (5 periods) + S4-R2 borrowings columns for FY22-FY24",
+      "s4r3PeriodsSha256": "87728ec81892ec08cc707a651a9d00861ef7a0993f65f0db7346da9c55f2b8dd",
+      "s4r2PeriodsSha256": "97d7cf7ca366a049832756b59c6c5396f5166b10ed6ba5f54e88fe2f5260fc83",
+      "perPeriod": [
+        {
+          "periodEnd": "2024-03-31",
+          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+        },
+        {
+          "periodEnd": "2022-03-31",
+          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "borrowingsFrom": null,
+          "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "borrowingsFrom": null,
+          "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
+        }
+      ]
+    }
+  },
+  "rel1Untouched": {
+    "ingest-input/roster.json": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4",
+    "ingest-input/periods.csv": "e2cdba2042a55fc3352e85b8384e014f669e1472deb9011e7be2babd4fbc745c",
+    "dataset-v1/issuers.json": "a5c964c83a3c74b482165000fa0f5d4d5aaa6ee186beba4f27d0d581fa82fa34",
+    "dataset-v1/periods.json": "14f3ee41ae65fa385d70fc2094aee69c397c87c5018181ee98ebee85c56c0346"
+  }
+}

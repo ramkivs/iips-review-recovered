@@ -2584,7 +2584,7 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     optional: true,
     requirement: 'REQUIRED',
     status: 'MAPPED',
-    meaning: 'Subsegment selecting frozen weights (software-saas | it-services | semiconductors | electronics-hardware | digital-platforms | internet-consumer-tech | cybersecurity | data-infrastructure).',
+    meaning: 'Subsegment selecting frozen weights (software-saas | it-services | semiconductors | electronics-hardware | digital-platforms | internet-consumer-tech | cybersecurity | data-infrastructure | tech-enabled-services).',
     engineUnit: 'ENUM',
     currency: null,
     scale: 'exact enum literal; selects composite weights',
@@ -2597,9 +2597,15 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
       'semiconductors',
       'electronics-hardware',
       'digital-platforms',
+      // `tech-enabled-services` was missing from this vocabulary even though the engine's own
+      // subsegment enum carries it (W10-62-PA-W11-D3-2026-12-21 §"tech-enabled-services enum fix",
+      // executed 2026-12-22): an issuer classified with the engine's literal was refused by the
+      // selector's vocabulary — a registry/engine mismatch, closed here without touching any
+      // engine formula, band or weight.
       'internet-consumer-tech',
       'cybersecurity',
       'data-infrastructure',
+      'tech-enabled-services',
     ]),
     period: 'Issuer classification at the evaluation date',
     freshness: 'Classification change is a dataset version change',
@@ -2799,6 +2805,26 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     scale: '1 = one percentage point; frozen bands <30 / 30–50 / 50–75 / ≥75',
     sourceUnit: 'PERCENT; canonical TM_RECURRING_REVENUE_PCT range 0–100',
     calibration: 'Profitability pillar component. Percent thresholds match the canonical metric.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      // The ruling cuts the other way from evRevenue: these metrics are NOT APPLICABLE to the
+      // it-services family (PA-W11-D3 B1) and remain required everywhere else, fail-closed.
+      applicableSubsectors: [
+        'software-saas',
+        'digital-platforms',
+        'internet-consumer-tech',
+        'semiconductors',
+        'electronics-hardware',
+        'cybersecurity',
+        'data-infrastructure',
+        'tech-enabled-services',
+      ],
+      notApplicableSubsectors: ['it-services', 'it-services-export', 'software-services', 'technology-services'],
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      naOnlyWhenAbsent: true,
+      rationale:
+        'B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): recurring revenue is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_RECURRING_REVENUE_PCT is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the profitability pillar on absence, so the omission is safe.',
+    },
     source: metric('TM_RECURRING_REVENUE_PCT'),
   },
   {
@@ -2814,6 +2840,26 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     scale: '1 = one percentage point; frozen bands <95 / 95–105 / 105–115 / ≥115',
     sourceUnit: 'PERCENT; canonical TM_NRR range 0–300',
     calibration: 'Growth pillar component. Percent thresholds match the canonical metric.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      // The ruling cuts the other way from evRevenue: these metrics are NOT APPLICABLE to the
+      // it-services family (PA-W11-D3 B1) and remain required everywhere else, fail-closed.
+      applicableSubsectors: [
+        'software-saas',
+        'digital-platforms',
+        'internet-consumer-tech',
+        'semiconductors',
+        'electronics-hardware',
+        'cybersecurity',
+        'data-infrastructure',
+        'tech-enabled-services',
+      ],
+      notApplicableSubsectors: ['it-services', 'it-services-export', 'software-services', 'technology-services'],
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      naOnlyWhenAbsent: true,
+      rationale:
+        'B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): net revenue retention is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_NRR is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the growth pillar on absence, so the omission is safe.',
+    },
     source: metric('TM_NRR'),
   },
   {
@@ -2891,7 +2937,13 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     label: 'Usage growth',
     type: 'number',
     optional: true,
-    requirement: 'REQUIRED',
+    // PA 049 Option A (W10-62-INPUT-PA-DECISION-ADDENDUM-PA049-USAGEGROWTH-2026-12-21, approved
+    // 2026-12-21; contract flip executed 2026-12-22): "Usage growth is conditional only where
+    // meaningful and disclosed. It must not block ordinary IT-services companies." The v1.0.0
+    // growth pillar already renorms on absence (TM-012 unchanged), so the input is evaluated and
+    // published but never blocks; `status` stays UNMAPPED because there is still no canonical
+    // usage-growth metric — Option B reopens only with an authorized source plus PA-PH-A-21.
+    requirement: 'OPTIONAL',
     status: 'UNMAPPED',
     meaning: 'Growth in usage/consumption volume.',
     engineUnit: 'PERCENT',

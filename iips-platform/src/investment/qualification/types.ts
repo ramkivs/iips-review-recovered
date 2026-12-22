@@ -75,7 +75,13 @@ export type MappingStatus = 'MAPPED' | 'DERIVED' | 'UNMAPPED' | 'CONFLICT';
  * - `DECLARED_UNUSED` — declared in the frozen interface, but not read by the scoring or decision path.
  *   Published for auditability only.
  */
-export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'DECISION_FLAG' | 'DECLARED_UNUSED';
+/**
+ * `OPTIONAL` (PA 049 Option A contract flip, executed 2026-12-22): the input is evaluated and
+ * published on the report but never blocks qualification — `isBlockingField` treats it exactly as
+ * the name says. `REQUIRED`/`CONDITIONAL` keep their blocking semantics; `DECISION_FLAG` and
+ * `DECLARED_UNUSED` are non-blocking governance classes.
+ */
+export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'OPTIONAL' | 'DECISION_FLAG' | 'DECLARED_UNUSED';
 
 /** Terminal state of one field for one issuer. */
 export type FieldOutcome =
@@ -216,6 +222,16 @@ export interface SubsectorApplicabilityRule {
    * NaN arithmetic, or throwing). When unsafe, W11 refuses v1.0.0 execution until governed v2.0.0 handling exists.
    */
   readonly engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' | 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT';
+  /**
+   * NA-by-disclosed-absence (PA-W11-D3 / CR-5, ruling B1, 2026-12-21). When `true`, the
+   * NOT_APPLICABLE ruling applies only while the field's own source is genuinely absent for the
+   * evaluated period: a disclosed value resolves normally (populate-where-disclosed stays valid).
+   * Absent means the source refusal is `FIELD_METRIC_ABSENT`; every other refusal (stale,
+   * invalid, mis-perioded …) is left to the normal dispatch so it keeps its own single code.
+   * Defaults to `false`, so every pre-existing rule (evRevenue, PA 044) keeps its
+   * value-independent behaviour.
+   */
+  readonly naOnlyWhenAbsent?: boolean;
   readonly rationale: string;
 }
 

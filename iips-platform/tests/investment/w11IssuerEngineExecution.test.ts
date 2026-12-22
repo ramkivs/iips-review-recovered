@@ -149,7 +149,11 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
 
     // The exact structural blockers and unresolved inputs W10 published, on actual data.
     const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    assert.equal(blockers.get('usageGrowth')?.outcome, 'UNSUPPORTED', 'usageGrowth remains unsupported');
+    // PA 049 Option A contract flip (executed 2026-12-22): usageGrowth is OPTIONAL, so it never
+    // appears among the blocking field refusals. It is still UNSUPPORTED — there is no canonical
+    // usage-growth source — and the growth pillar renorms over its absence, so the refusal above
+    // is unchanged in kind; what changed is that this input no longer contributes a blocker.
+    assert.ok(!blockers.has('usageGrowth'), 'usageGrowth is OPTIONAL after the PA 049 flip and must not block');
     // W11-DB (PA 044) wires evRevenue to EV_TO_TRAILING_EBITDA_X, gated by a closed subsegment selector so
     // that only it-services is scored on an EBITDA multiple. This V1 Infosys dataset declares no governed
     // subsegment (`subsegment` is SELECTOR_UNRESOLVED below), so the row refuses at the selector instead of
@@ -168,8 +172,15 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     assert.equal(blockers.get('customerConcentration')?.outcome, 'MISSING', 'PA 048 maps customerConcentration to TM_TOP10_CUSTOMER_PCT; real Infosys dataset lacks top-10 disclosure');
     assert.deepEqual(blockers.get('customerConcentration')?.codes, ['FIELD_METRIC_ABSENT']);
     assert.equal(blockers.get('subsegment')?.outcome, 'SELECTOR_UNRESOLVED');
-    assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'MISSING');
-    assert.equal(refusal.fieldRefusals.length, 11);
+    // B1 (PA-W11-D3, 2026-12-21): recurringRevenuePct/nrr carry the closed it-services-family
+    // applicability rule. On this V1 dataset the roster declares no subSegment, so the rule fails
+    // closed at the selector BEFORE the source is probed (identity first) — the outcome moves from
+    // MISSING to SELECTOR_UNRESOLVED, still blocking, still with no value fabricated. With a
+    // governed it-services subSegment the same fields resolve to NOT_APPLICABLE instead.
+    assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'SELECTOR_UNRESOLVED');
+    assert.ok((blockers.get('recurringRevenuePct')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
+    // 11 -> 10: PA 049 Option A removed usageGrowth (OPTIONAL) from the blocking set.
+    assert.equal(refusal.fieldRefusals.length, 10);
 
     // The actual dataset provenance is preserved in the report.
     assert.match(report.contentDigest, /^sha256:[0-9a-f]{64}$/);
@@ -562,7 +573,8 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
     // 13 (6 UNMAPPED + 7 CONFLICT).
     // W11-EU moved consumer peRatio to DERIVED, so the published limitation is now 12, not 13.
-    assert.ok(report.limitations.some((line) => /12 required inputs lack authorised sources/.test(line)));
+    // PA 049 Option A (2026-12-22) moved usageGrowth out of the REQUIRED set: 12 -> 11.
+    assert.ok(report.limitations.some((line) => /11 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

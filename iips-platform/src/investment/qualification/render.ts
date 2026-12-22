@@ -19,6 +19,8 @@ function requirementLabel(field: FieldMapping): string {
       return 'REQUIRED';
     case 'CONDITIONAL':
       return 'CONDITIONAL';
+    case 'OPTIONAL':
+      return 'OPTIONAL (never blocks)';
     case 'DECISION_FLAG':
       return 'DECISION_FLAG';
     case 'DECLARED_UNUSED':
@@ -55,7 +57,7 @@ export function renderMappingMatrixMarkdown(profiles: readonly EngineQualificati
         `- Closed subsector applicability: ${subsectorScoped
           .map((field) => {
             const rule = field.applicability as Extract<FieldApplicability, { kind: 'SUBSECTOR' }>;
-            return `\`${field.field}\` applicable to [${rule.applicableSubsectors.join(', ')}], \`NOT_APPLICABLE\` for [${rule.notApplicableSubsectors.join(', ')}] (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`)`;
+            return `\`${field.field}\` applicable to [${rule.applicableSubsectors.join(', ')}], \`NOT_APPLICABLE\` for [${rule.notApplicableSubsectors.join(', ')}] (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`${rule.naOnlyWhenAbsent === true ? '; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)' : ''})`;
           })
           .join('; ')}.`,
       );

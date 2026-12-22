@@ -1,0 +1,44 @@
+{
+  "requestId": "PA046-GROSSMARGIN-VALUE-PATH-PROOF",
+  "status": "AWAITING_OPERATOR_INPUT",
+  "created": "2026-12-22",
+  "authority": [
+    "W10-62-PA-W11-D3-2026-12-21.md (Persistent primary / HCL backup nomination, 2026-12-21)",
+    "technology-calibration-1.0.0.json (TM_GROSS_MARGIN_PCT bands, PERCENT)",
+    "mapping.ts grossMargin dataQuality (validation=VALID, sourceClass >= OPERATOR_ENTERED)"
+  ],
+  "primaryNomination": {
+    "legalName": "Persistent Systems Ltd",
+    "bse": "533179",
+    "nse": "PERSISTENT"
+  },
+  "backupNomination": {
+    "legalName": "HCL Technologies",
+    "nse": "HCLTECH",
+    "note": "confirm BSE code at intake"
+  },
+  "proofQuestion": "Does the issuer's own audited Ind AS presentation carry a direct cost line (COST_OF_REVENUE / COST_OF_SERVICES or exact caption) or a gross-profit figure from which TM_GROSS_MARGIN_PCT can be computed AS DISCLOSED?",
+  "requiredExtract": {
+    "issuerIdentity": "CIN, ISIN, BSE/NSE codes matched to the admitted roster",
+    "period": "periodStart, periodEnd, ANNUAL, CONSOLIDATED, AS_FILED",
+    "filing": "filingRef, filedAt, auditor, audit opinion",
+    "verbatimCaptions": [
+      "revenue caption + value as presented (scale noted)",
+      "direct cost line caption(s) OR gross-profit caption + value as presented",
+      "note/page reference for each caption"
+    ],
+    "sourceDigest": "sha256 of the source extract",
+    "arithmetic": "explicit TM_GROSS_MARGIN_PCT computation (numerator, denominator, rounding) or explicit ABSENT verdict with reason"
+  },
+  "acceptableOutcomes": [
+    "RESOLVED with unit PERCENT (value path — the proof this bundle exists for)",
+    "MISSING with FIELD_METRIC_ABSENT (absence path — a valid, non-blocking-the-record outcome)"
+  ],
+  "explicitlyForbidden": [
+    "Schedule III nature-of-expense grouping used as a functional COGS proxy",
+    "functional-cost reclassification not presented by the issuer",
+    "any derived substitute for an undisclosed gross margin",
+    "any number staged before the operator supplies and digests the source"
+  ],
+  "onArrival": "ingest as a new evidence bundle (never edit this one), then re-run qualifyIssuerToEngines and attach the run to this request"
+}

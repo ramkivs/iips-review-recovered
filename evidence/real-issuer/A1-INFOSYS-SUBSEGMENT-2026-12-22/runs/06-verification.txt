@@ -1,0 +1,35 @@
+A1 / B1 / C1 / D1 / PA 049 flip — qualification verification (2026-12-22)
+Readiness only: no score, verdict, recommendation or engine execution.
+
+PASS — A1 subsegment: outcome=RESOLVED value=it-services codes=[]
+PASS — B1 nrr NA (02-after-a1-c1-fy24-2024-06-30): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — B1 recurringRevenuePct NA (02-after-a1-c1-fy24-2024-06-30): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — B1 nrr NA (03-after-refresh-fy26-2026-06-30): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — B1 recurringRevenuePct NA (03-after-refresh-fy26-2026-06-30): outcome=NOT_APPLICABLE codes=[FIELD_SUBSECTOR_NOT_APPLICABLE]
+PASS — B1 pre-A1 identity-first refusal: outcome=SELECTOR_UNRESOLVED codes=[FIELD_SELECTOR_UNRESOLVED]
+PASS — PA049 flip non-blocking (01-before-rel1-2024-06-30): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
+PASS — PA049 flip non-blocking (02-after-a1-c1-fy24-2024-06-30): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
+PASS — PA049 flip non-blocking (03-after-refresh-fy26-2026-06-30): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
+PASS — PA049 flip non-blocking (04-s4r6-clock-2026-11-18): requirement=OPTIONAL outcome=UNSUPPORTED blocking=false
+PASS — PA049 denominator: requiredInputs=13
+PASS — C1 debtEbitda (merged input, FY24-pinned): outcome=RESOLVED codes=[]
+PASS — C1 debtEbitda (S4-R2 input, FY24-pinned): outcome=RESOLVED codes=[]
+PASS — C1 before-state (REL-1, borrowings absent): outcome=DERIVATION_BLOCKED codes=[FIELD_DERIVATION_INPUT_MISSING]
+PASS — PA046 grossMargin guard (01-before-rel1-2024-06-30): outcome=MISSING value=null codes=[FIELD_METRIC_ABSENT]
+PASS — PA046 grossMargin guard (02-after-a1-c1-fy24-2024-06-30): outcome=MISSING value=null codes=[FIELD_METRIC_ABSENT]
+PASS — PA046 grossMargin guard (03-after-refresh-fy26-2026-06-30): outcome=MISSING value=null codes=[FIELD_METRIC_ABSENT]
+PASS — PA046 grossMargin guard (04-s4r6-clock-2026-11-18): outcome=STALE value=null codes=[FIELD_STALE]
+
+D1 staleness census at the S4-R6 clock (2026-11-18, FY26 periodEnd 2026-03-31 = 232 days):
+  STALE fields (13): subsegment, archetype, hybridDominant, ebitdaMargin, revenueGrowth, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration, capexIntensity
+  debtEbitda at the S4-R6 clock: outcome=DERIVATION_BLOCKED codes=[FIELD_DERIVATION_INPUT_MISSING]
+  Refresh boundaries: freshness reads periodEnd (resolve.ts stalenessRefusal), not observed_at;
+  this dataset carries no observed_at-bearing records (operatingMetrics and prices are empty), so
+  there is nothing to re-stamp. Clearing the 200-day P&L window at this clock needs a statement
+  with periodEnd >= 2026-05-02 (Q1 FY27) and an in-window R-6 price — operator-owed inputs.
+  No backdating was performed (S4-R6 adoption rule).
+
+Run summaries: before required=13 blocking=[subsegment, archetype, debtEbitda, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration]
+                fy24   required=13 blocking=[archetype, evRevenue, fcfYield, grossMargin, rdIntensity, customerConcentration]
+                fresh26 required=13 blocking=[archetype, ebitdaMargin, debtEbitda, evRevenue, fcfYield, grossMargin, rdIntensity, customerConcentration, capexIntensity]
+                s4r6   required=13 blocking=[subsegment, archetype, ebitdaMargin, revenueGrowth, debtEbitda, evRevenue, fcfYield, recurringRevenuePct, nrr, grossMargin, rdIntensity, customerConcentration, capexIntensity]

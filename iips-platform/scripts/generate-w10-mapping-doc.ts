@@ -93,7 +93,7 @@ function render(): string {
   lines.push(row(['---', '---', '---', '---:', '---:', '---:', '---:', '---:', '---:', '---:']));
   for (const profile of profiles) lines.push(row(counts(profile)));
   lines.push('');
-  lines.push('A structural blocker is a **required** input whose mapping status is `CONFLICT` or `UNMAPPED`. An engine with any structural blocker can never be qualified from any dataset, and the qualification reports `NOT_QUALIFIED` with `ENGINE_REQUIRED_INPUT_UNRESOLVED` regardless of the evidence supplied. Only Banking has none — and even Banking is qualified by default policy only when its two closing-balance ratios are permitted, because `BM-001`/`BM-002` are declared deviations (§6).');
+  lines.push('A structural blocker is a **required** input whose mapping status is `CONFLICT` or `UNMAPPED`. An engine with any structural blocker can never be qualified from any dataset, and the qualification reports `NOT_QUALIFIED` with `ENGINE_REQUIRED_INPUT_UNRESOLVED` regardless of the evidence supplied. Only Banking and Technology have none: Banking is qualified by default policy only when its two closing-balance ratios are permitted, because `BM-001`/`BM-002` are declared deviations (§6), and Technology lost its `usageGrowth` blocker when PA 049 Option A flipped that input from `REQUIRED` to `OPTIONAL` (contract flip executed 2026-12-22; `status` stays `UNMAPPED` because no canonical usage-growth metric exists).');
   lines.push('');
   lines.push('## 4. Structural blockers (required inputs with no authorized source)');
   lines.push('');

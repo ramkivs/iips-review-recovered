@@ -196,6 +196,13 @@ export class FieldResolver {
           note: `No governed source exists for this conditional input (${mapping.evidenceSource}); the frozen engine’s documented fallback applies and the limitation is recorded.`,
         };
       }
+      if (requirement === 'OPTIONAL') {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `No governed source exists for this optional input (${mapping.evidenceSource}); PA 049 Option A keeps it non-blocking and the frozen engine renormalises over the pillar it belongs to.`,
+        );
+      }
       return refuse('UNSUPPORTED', 'FIELD_SOURCE_UNSUPPORTED', `No governed source exists for this required input: ${mapping.evidenceSource}.`);
     }
 
@@ -252,6 +259,18 @@ export class FieldResolver {
       );
     }
     if (rule.notApplicableSubsectors.includes(normalised)) {
+      // NA-by-disclosed-absence (PA-W11-D3 ruling B1, `naOnlyWhenAbsent`): probe the field's own
+      // source before ruling. A disclosed value must still resolve (populate-where-disclosed), and
+      // any non-absence refusal (stale, invalid, mis-perioded …) must keep its own single code
+      // from the normal dispatch — only a genuine `FIELD_METRIC_ABSENT` earns NOT_APPLICABLE here.
+      if (rule.naOnlyWhenAbsent === true && mapping.source.kind === 'OPERATING_METRIC') {
+        const probe = this.resolveOperatingMetricForPeriod(mapping.source.metricId, this.target as FinancialPeriodView, {
+          requiredScope: this.context.policy.requiredStatementScope,
+          freshnessWindowDays: null,
+        });
+        const absent = !probe.ok && probe.resolution.codes.includes('FIELD_METRIC_ABSENT');
+        if (!absent) return null;
+      }
       return {
         outcome: 'NOT_APPLICABLE',
         value: null,

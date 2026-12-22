@@ -1,0 +1,864 @@
+{
+  "note": "Readiness only: no score, verdict or recommendation; no engine executed.",
+  "run": "04-s4r6-clock-2026-11-18",
+  "asOf": "2026-11-18",
+  "periodEnd": null,
+  "inputs": {
+    "roster": {
+      "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input/roster.json",
+      "sha256": "0753bb86036226f45688ea38f0ae4ab24aaef795b569d4065edfe8fb0dfc8bce"
+    },
+    "periods": {
+      "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input/periods.csv",
+      "sha256": "b93f9d03c3acb52a2bb07ab62fde6e00bb92ab8aef98ed7df434fb2127764638"
+    }
+  },
+  "requiredInputs": 13,
+  "requiredResolved": 0,
+  "blockingRequiredFields": [
+    "subsegment",
+    "archetype",
+    "ebitdaMargin",
+    "revenueGrowth",
+    "debtEbitda",
+    "evRevenue",
+    "fcfYield",
+    "recurringRevenuePct",
+    "nrr",
+    "grossMargin",
+    "rdIntensity",
+    "customerConcentration",
+    "capexIntensity"
+  ],
+  "fields": {
+    "subsegment": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "subsegments": {
+      "requirement": "CONDITIONAL",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+      ]
+    },
+    "subsegmentDominant": {
+      "requirement": "CONDITIONAL",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+      ]
+    },
+    "archetype": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "hybridDominant": {
+      "requirement": "CONDITIONAL",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "ebitdaMargin": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "revenueGrowth": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "debtEbitda": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "evRevenue": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "fcfYield": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "recurringRevenuePct": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "nrr": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "grossMargin": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "rdIntensity": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "customerConcentration": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "capexIntensity": {
+      "requirement": "REQUIRED",
+      "outcome": "STALE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    "usageGrowth": {
+      "requirement": "OPTIONAL",
+      "outcome": "UNSUPPORTED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_SOURCE_UNSUPPORTED"
+      ]
+    },
+    "governance": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "disruption": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "churnCollapse": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "customerLoss": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "capexOverrun": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "marginCompression": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    }
+  },
+  "summary": {
+    "enginesEvaluated": 1,
+    "enginesApplicable": 1,
+    "enginesQualified": 0,
+    "enginesNotQualified": 1,
+    "enginesNotApplicable": 0,
+    "fieldsEvaluated": 23,
+    "fieldsResolved": 0,
+    "fieldsUnsupported": 1,
+    "fieldsConflicting": 0,
+    "fieldsMissing": 0,
+    "fieldsStale": 13,
+    "fieldsInvalid": 1,
+    "fieldsNotApplicable": 0,
+    "fieldsNotEvaluated": 0,
+    "fieldsOptionalAbsent": 8
+  },
+  "report": {
+    "schemaVersion": 1,
+    "mappingVersion": "issuer-engine-mapping/1.0.0",
+    "policyVersion": "issuer-engine-qualification/1.0.0",
+    "mappingDigest": "217c009cea9b8e57b7b9bcecba558cc19b6cc341dde60b920da11aff0348346e",
+    "issuerId": "IN:CIN:L85110KA1981PLC013115",
+    "legalName": "Infosys Limited",
+    "sector": "Technology",
+    "asOf": "2026-11-18",
+    "datasetVersion": null,
+    "periodEnd": "2026-03-31",
+    "statementScope": "CONSOLIDATED",
+    "engines": [
+      {
+        "engineId": "sector.technology",
+        "ies": "IES-015",
+        "sectorFamily": "Technology",
+        "engineVersion": "1.0.0",
+        "calibrationVersion": "technology-calibration-1.0.0",
+        "sectorApplicable": true,
+        "state": "NOT_QUALIFIED",
+        "codes": [
+          "ENGINE_REQUIRED_INPUT_UNRESOLVED"
+        ],
+        "requiredInputs": 13,
+        "requiredResolved": 0,
+        "fields": [
+          {
+            "engineId": "sector.technology",
+            "field": "subsegment",
+            "label": "Technology subsegment",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (Classification change is a dataset version change)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "subsegments",
+            "label": "Declared subsegments",
+            "requirement": "CONDITIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract carries one classification string per issuer)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this conditional input (none established — the dataset contract carries one classification string per issuer); the frozen engine’s documented fallback applies and the limitation is recorded."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "subsegmentDominant",
+            "label": "Dominant subsegment",
+            "requirement": "CONDITIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (no multi-subsegment representation in the dataset contract)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this conditional input (none established — no multi-subsegment representation in the dataset contract); the frozen engine’s documented fallback applies and the limitation is recorded."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "archetype",
+            "label": "Technology archetype",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid)",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "hybridDominant",
+            "label": "Dominant archetype for a hybrid",
+            "requirement": "CONDITIONAL",
+            "status": "MAPPED",
+            "transformation": "resolved only when Technology archetype = hybrid: case/separator normalisation of hybridDominant against closed 8-enum atomic archetype vocabulary; OPTIONAL_ABSENT when non-hybrid",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "ebitdaMargin",
+            "label": "EBITDA margin",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × EBITDA ÷ REVENUE_FROM_OPERATIONS, EBITDA = PROFIT_BEFORE_TAX + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION (the canonical EBITDA derivation)",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "revenueGrowth",
+            "label": "Revenue growth",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (REVENUE_FROM_OPERATIONS_t − REVENUE_FROM_OPERATIONS_t−1) ÷ REVENUE_FROM_OPERATIONS_t−1",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "debtEbitda",
+            "label": "Debt / EBITDA",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "GROSS_DEBT ÷ EBITDA, where GROSS_DEBT is the W07 `capital-structure/1.0.0` aggregate (short-term borrowings + current maturities of long-term debt + long-term borrowings + lease liabilities at one instant)",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "GROSS_DEBT_TO_EBITDA_X cannot run: EBITDA is not present as a number in 2026-03-31."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "evRevenue",
+            "label": "EV / revenue",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "((price × SHARES_OUTSTANDING) + netDebt + NON_CONTROLLING_INTEREST + PREFERENCE_CAPITAL − associatesAndJV) ÷ EBITDA at one pinned consolidated period end",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": null,
+            "note": "Trailing consolidated EBITDA period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "fcfYield",
+            "label": "Free-cash-flow yield",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 closing price × SHARES_OUTSTANDING), closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted, PA 036), signed free cash flow preserved (PA-PH-A-03)",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "recurringRevenuePct",
+            "label": "Recurring revenue share",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "nrr",
+            "label": "Net revenue retention",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "grossMargin",
+            "label": "Gross margin",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "rdIntensity",
+            "label": "R&D intensity",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse)",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "customerConcentration",
+            "label": "Customer concentration",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "capexIntensity",
+            "label": "Capex intensity",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × CAPITAL_EXPENDITURE ÷ REVENUE_FROM_OPERATIONS",
+            "outcome": "STALE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_STALE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-03-31",
+              "periodStart": "2025-04-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "MISSING",
+              "reason": "PERIOD_NOT_COVERED",
+              "source": null,
+              "filingRef": "INFY-INDAS-CONSOL-FY26",
+              "filedAt": "2026-04-23",
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "The latest period end 2026-03-31 is 232 days before 2026-11-18; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "usageGrowth",
+            "label": "Usage growth",
+            "requirement": "OPTIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (no canonical usage-growth metric)",
+            "outcome": "UNSUPPORTED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_SOURCE_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this optional input (none established — no canonical usage-growth metric); PA 049 Option A keeps it non-blocking and the frozen engine renormalises over the pillar it belongs to."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "governance",
+            "label": "Governance flag",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "disruption",
+            "label": "Disruption",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "churnCollapse",
+            "label": "Churn collapse",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "customerLoss",
+            "label": "Customer loss",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "capexOverrun",
+            "label": "Capex overrun",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "marginCompression",
+            "label": "Margin compression",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "enginesEvaluated": 1,
+      "enginesApplicable": 1,
+      "enginesQualified": 0,
+      "enginesNotQualified": 1,
+      "enginesNotApplicable": 0,
+      "fieldsEvaluated": 23,
+      "fieldsResolved": 0,
+      "fieldsUnsupported": 1,
+      "fieldsConflicting": 0,
+      "fieldsMissing": 0,
+      "fieldsStale": 13,
+      "fieldsInvalid": 1,
+      "fieldsNotApplicable": 0,
+      "fieldsNotEvaluated": 0,
+      "fieldsOptionalAbsent": 8
+    },
+    "limitations": [
+      "Qualification is a readiness statement about inputs only. It is not an investment decision, a score, a verdict or a recommendation, and this module never executes a sector engine.",
+      "Decision override flags (governance, adverse events) have no governed dataset field. Their absence is published as FIELD_DECISION_FLAG_UNSUPPORTED and is never read as evidence that no adverse event occurred, so no qualification certifies the absence of one.",
+      "Statement-derived ratios carry basis=DERIVED. The frozen engine bands were calibrated on as-reported metrics; each derivation’s formula and declared deviation are published on the field that uses it.",
+      "Closing-balance ROA/ROE derivations are DISABLED by policy: a required ROA/ROE input therefore refuses with FIELD_DERIVATION_NOT_PERMITTED rather than substituting a period-end denominator.",
+      "W07 capital-structure safeguards are consumed unchanged: gross debt comes from capital-structure/1.0.0, net debt is never substituted, and a missing CURRENT_INVESTMENTS (KEC L-039) or PREFERENCE_CAPITAL (Marico L-038) blocks exactly what W07 blocks.",
+      "No evaluated engine declares an index signature."
+    ],
+    "note": "Readiness only: this report states whether each certified engine’s declared inputs are resolvable from governed IID evidence at the evaluated period. It publishes no score, verdict or recommendation, and it does not execute any engine."
+  }
+}

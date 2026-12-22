@@ -22,7 +22,7 @@ Derived ratios are computed by the qualification itself (23 declared derivations
 
 ## 3. Field-level determination
 
-13 engines · 192 declared inputs · 116 required · 57 mapped · 57 derived · 72 unmapped · 6 conflict. Of the 116 required inputs, 104 have an authorized source and 12 do not. 7 of 13 engines have no structural blocker in the registry.
+13 engines · 192 declared inputs · 115 required · 57 mapped · 57 derived · 72 unmapped · 6 conflict. Of the 115 required inputs, 104 have an authorized source and 11 do not. 8 of 13 engines have no structural blocker in the registry.
 
 | Engine | IES | Sector | Declared | Required | Mapped | Derived | Unmapped | Conflict | Structural blockers |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -35,12 +35,12 @@ Derived ratios are computed by the qualification itself (23 declared derivations
 | sector.utilities | IES-012 | Utilities | 19 | 8 | 4 | 7 | 8 | 0 | 0 |
 | sector.consumer | IES-013 | Consumer | 19 | 10 | 2 | 6 | 10 | 1 | 2 |
 | sector.industrials | IES-014 | Industrials | 19 | 14 | 4 | 10 | 5 | 0 | 0 |
-| sector.technology | IES-015 | Technology | 23 | 14 | 7 | 7 | 9 | 0 | 1 |
+| sector.technology | IES-015 | Technology | 23 | 13 | 7 | 7 | 9 | 0 | 0 |
 | sector.telecom | IES-016 | Telecom | 11 | 8 | 1 | 3 | 5 | 2 | 4 |
 | sector.auto | IES-017 | Auto | 11 | 8 | 2 | 4 | 4 | 1 | 2 |
 | sector.materials | IES-020 | Materials | 13 | 10 | 4 | 4 | 3 | 2 | 2 |
 
-A structural blocker is a **required** input whose mapping status is `CONFLICT` or `UNMAPPED`. An engine with any structural blocker can never be qualified from any dataset, and the qualification reports `NOT_QUALIFIED` with `ENGINE_REQUIRED_INPUT_UNRESOLVED` regardless of the evidence supplied. Only Banking has none — and even Banking is qualified by default policy only when its two closing-balance ratios are permitted, because `BM-001`/`BM-002` are declared deviations (§6).
+A structural blocker is a **required** input whose mapping status is `CONFLICT` or `UNMAPPED`. An engine with any structural blocker can never be qualified from any dataset, and the qualification reports `NOT_QUALIFIED` with `ENGINE_REQUIRED_INPUT_UNRESOLVED` regardless of the evidence supplied. Only Banking and Technology have none: Banking is qualified by default policy only when its two closing-balance ratios are permitted, because `BM-001`/`BM-002` are declared deviations (§6), and Technology lost its `usageGrowth` blocker when PA 049 Option A flipped that input from `REQUIRED` to `OPTIONAL` (contract flip executed 2026-12-22; `status` stays `UNMAPPED` because no canonical usage-growth metric exists).
 
 ## 4. Structural blockers (required inputs with no authorized source)
 
@@ -49,7 +49,6 @@ A structural blocker is a **required** input whose mapping status is `CONFLICT` 
 | sector.hospitality | `demandQualityMix` | Demand-quality mix | UNMAPPED | Weight 0.3 of the demand/RevPAR pillar. No canonical metric exists. |
 | sector.consumer | `brandLoyalty` | Brand loyalty | UNMAPPED | v1.0.0: weight 0.3 of the quality pillar through `CM-007-brand-loyalty`; a survey-style brand measure with no canonical metric. v3.0.0: DECOMMISSIONED under PA-W11-DW-01 — the family is removed from `bandScores` and the band call is deleted, so the field is not declared, not banded and not scored, and the quality pillar renormalises over `CM-006` (0.4) and `CM-008` (0.3). |
 | sector.consumer | `fcfYield` | Free-cash-flow yield | CONFLICT | The frozen scoring bands this field with `CM-002-revenue-growth` (thresholds 2/5/10), so a genuine FCF yield of 6% would be scored as 6% revenue growth. No free-cash-flow-yield derivation is authorized while the band family belongs to another metric. |
-| sector.technology | `usageGrowth` | Usage growth | UNMAPPED | Growth pillar component. Usage volume is not a statement item. |
 | sector.telecom | `TL-002` | Subscribers | CONFLICT | The frozen bands (1,000 / 3,000 / 6,000) only make sense in an undeclared multiple (thousands or lakhs) of the reported subscriber count. The canonical metric is an unscaled count, so any delivered value would be mis-scaled by orders of magnitude. The scale must be established before a mapping can exist. |
 | sector.telecom | `TL-005` | Debt / EBITDA | CONFLICT | The frozen bands reward higher leverage: 1× scores 40 and 9× scores 90, while the sector’s own `leverageAlert` is 9 and the decision engine treats debt/EBITDA as a risk input. Feeding a correct leverage ratio would invert the risk pillar. This is a semantic conflict in the calibration, not a source gap. |
 | sector.telecom | `TL-006` | Free-cash-flow yield | UNMAPPED | Weight 0.5 of profitability and the whole capital-efficiency pillar. A yield needs a value denominator; no canonical yield metric exists. |
@@ -546,14 +545,14 @@ The rows above describe the certified `1.0.0` contract and remain true of it. Th
 
 ### Technology — `sector.technology` (IES-015, engine 1.0.0, calibration technology-calibration-1.0.0)
 
-- Declared inputs: 23 total · 7 mapped · 7 derived · 9 unmapped · 0 conflict; **required inputs: 14 total · 6 mapped · 7 derived · 1 unmapped · 0 conflict**.
-- structurally blocked by 1 required input(s) with no authorized source.
+- Declared inputs: 23 total · 7 mapped · 7 derived · 9 unmapped · 0 conflict; **required inputs: 13 total · 6 mapped · 7 derived · 0 unmapped · 0 conflict**.
+- no structural blocker in the registry (all required inputs have an authorized source).
 - Declared in `iips-platform/src/sector-engines/technology/metrics/TechnologyMetrics.ts`.
-- Closed subsector applicability: `evRevenue` applicable to [it-services, it-services-export, software-services, technology-services], `NOT_APPLICABLE` for [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services] (v1.0.0 omission safety: `UNSAFE_THROWS_OR_NEUTRAL_DEFAULT`).
+- Closed subsector applicability: `evRevenue` applicable to [it-services, it-services-export, software-services, technology-services], `NOT_APPLICABLE` for [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services] (v1.0.0 omission safety: `UNSAFE_THROWS_OR_NEUTRAL_DEFAULT`); `recurringRevenuePct` applicable to [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services], `NOT_APPLICABLE` for [it-services, it-services-export, software-services, technology-services] (v1.0.0 omission safety: `SAFE_RENORM_OR_IGNORED`; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)); `nrr` applicable to [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services], `NOT_APPLICABLE` for [it-services, it-services-export, software-services, technology-services] (v1.0.0 omission safety: `SAFE_RENORM_OR_IGNORED`; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)).
 
 | Field | Label | Requirement | Mapping status | Meaning | Evidence source | Transformation |
 |---|---|---|---|---|---|---|
-| `subsegment` | Technology subsegment | REQUIRED | **MAPPED** | Subsegment selecting frozen weights (software-saas \| it-services \| semiconductors \| electronics-hardware \| digital-platforms \| internet-consumer-tech \| cybersecurity \| data-infrastructure). | dataset roster issuer.subSegment (governed classification field), matched against a closed vocabulary | case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match |
+| `subsegment` | Technology subsegment | REQUIRED | **MAPPED** | Subsegment selecting frozen weights (software-saas \| it-services \| semiconductors \| electronics-hardware \| digital-platforms \| internet-consumer-tech \| cybersecurity \| data-infrastructure \| tech-enabled-services). | dataset roster issuer.subSegment (governed classification field), matched against a closed vocabulary | case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match |
 | `subsegments` | Declared subsegments | CONDITIONAL | **UNMAPPED** | Multi-subsegment declaration used by the frozen resolver. | none established — the dataset contract carries one classification string per issuer | none — no mapping authorized (the dataset contract carries one classification string per issuer) |
 | `subsegmentDominant` | Dominant subsegment | CONDITIONAL | **UNMAPPED** | Dominant subsegment when several are declared. | none established — no multi-subsegment representation in the dataset contract | none — no mapping authorized (no multi-subsegment representation in the dataset contract) |
 | `archetype` | Technology archetype | REQUIRED | **MAPPED** | Archetype selecting the risk multiplier (license \| subscription \| usage-based \| transaction-platform \| hardware \| foundry-manufacturing \| services-project \| managed-services \| hybrid). | dataset roster issuer.archetype and optional revenueMixPct (governed V5 archetype field) | case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid) |
@@ -569,7 +568,7 @@ The rows above describe the certified `1.0.0` contract and remain true of it. Th
 | `rdIntensity` | R&D intensity | REQUIRED | **DERIVED** | R&D spend (recognised expense + capitalised development expenditure) as a share of revenue. | dataset schema V5 CONSOLIDATED annual period: RD_EXPENSE_RECOGNISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=PNL, class=EXPENSES) plus RD_DEVELOPMENT_CAPITALISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=CF, class=CASH_FLOW) divided by REVENUE_FROM_OPERATIONS > 0 at one periodEnd within P&L freshness window (PA 047 / 056) | 100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse) |
 | `customerConcentration` | Customer concentration | REQUIRED | **MAPPED** | Share of consolidated revenue from top-ten customers combined (never substitute single-customer Ind AS 108.34 disclosure). | IID operating metric 'TM_TOP10_CUSTOMER_PCT' in operatingMetrics.csv | identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation |
 | `capexIntensity` | Capex intensity | REQUIRED | **DERIVED** | Capital expenditure as a share of revenue. | normalized annual period: as-filed capital expenditure (cash-flow statement) and revenue from operations; a missing capital expenditure blocks the field rather than being treated as nil | 100 × CAPITAL_EXPENDITURE ÷ REVENUE_FROM_OPERATIONS |
-| `usageGrowth` | Usage growth | REQUIRED | **UNMAPPED** | Growth in usage/consumption volume. | none established — no canonical usage-growth metric | none — no mapping authorized (no canonical usage-growth metric) |
+| `usageGrowth` | Usage growth | OPTIONAL (never blocks) | **UNMAPPED** | Growth in usage/consumption volume. | none established — no canonical usage-growth metric | none — no mapping authorized (no canonical usage-growth metric) |
 | `governance` | Governance flag | DECISION_FLAG | **UNMAPPED** | Adverse-event / governance override flag read by the frozen decision engine (Technology decision `governance` override). | none established — the dataset contract has no adverse-event / governance declaration field | none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field) |
 | `disruption` | Disruption | DECISION_FLAG | **UNMAPPED** | Adverse-event / governance override flag read by the frozen decision engine (Technology decision `disruption` override). | none established — the dataset contract has no adverse-event / governance declaration field | none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field) |
 | `churnCollapse` | Churn collapse | DECISION_FLAG | **UNMAPPED** | Adverse-event / governance override flag read by the frozen decision engine (Technology decision `churnCollapse` override). | none established — the dataset contract has no adverse-event / governance declaration field | none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field) |
@@ -768,6 +767,7 @@ Codes and their severities:
 | `FIELD_SELECTOR_UNRESOLVED` | BLOCKING |
 | `FIELD_SUBSECTOR_NOT_APPLICABLE` | LIMITATION |
 | `FIELD_DECISION_FLAG_UNSUPPORTED` | LIMITATION |
+| `FIELD_WAIVED_BY_GOVERNANCE` | LIMITATION |
 | `FIELD_CONDITIONAL_INPUT_DEFAULTED` | LIMITATION |
 
 Engine state is derived, never assumed: an engine whose sector does not match the issuer is `NOT_APPLICABLE`; an applicable engine with any `REQUIRED` input whose outcome is neither `RESOLVED` nor `NOT_APPLICABLE`, with any active `CONDITIONAL` input that failed to resolve (for example Technology `hybridDominant` when `archetype = hybrid`), or with any blocking engine code, is `NOT_QUALIFIED`; otherwise it is `QUALIFIED`. Cross-field contradictions stated in the canonical contracts (NNPA ≤ GNPA, CET1 ≤ CAR, RevPAR = ADR × occupancy) fail both participating fields and the engine.

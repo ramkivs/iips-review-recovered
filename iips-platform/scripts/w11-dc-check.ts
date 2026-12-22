@@ -123,10 +123,13 @@ check(
   'reconciliation preserves the W11-DC progression row at 116 / 95 / 21',
   /`W11-DC`\*\* acceptance evidence \(0 rows move\) \| tracker §16\.444 \| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\*/.test(recon),
 );
-check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
+/* The live totals row tracks the registry: 116 | 68 | 36 | 12 at Wave-1C; b9415743 (Phase-0)
+ * moved archetype + rdIntensity A -> G (70 / 34 / 12); the PA 049 Option A flip of 2026-12-22
+ * retired the usageGrowth required row (115 | 70 | 34 | 11, blocked 12 -> 11). */
+check('reconciliation still publishes 115 required', /\*\*Total\*\* \| \| \*\*115\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-Wave-1C totals 68 / 36 / 12',
-  /\| \*\*116\*\* \| \*\*68\*\* \| \*\*36\*\* \| \*\*12\*\* \|/.test(recon),
+  'reconciliation publishes the post-PA-049 totals 115 / 70 / 34 / 11',
+  /\| \*\*115\*\* \| \*\*70\*\* \| \*\*34\*\* \| \*\*11\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
