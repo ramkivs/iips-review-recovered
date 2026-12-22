@@ -1,0 +1,32 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (completion: Nuvama FY25/FY26 attachments -- evidence-branch push in progress via updated script)",
+  "recordedAt": "2026-12-22",
+  "trackerRef": "SS16.588 (partial custody SS16.586; intake SS16.585)",
+  "branch": "evidence/capital-markets-e06-raw",
+  "files": [
+    {
+      "slotId": "CME06-L2-NUVAMA-FY25",
+      "file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+      "bytes": 7989852,
+      "pages": 354,
+      "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
+      "is_pdf_header": true,
+      "verifiedInSession": true,
+      "source_url": "https://www.nuvama.com/wp-content/uploads/2025/08/Nuvama-Annual-Report-FY-24-25-1.pdf",
+      "source_mode": "MANUAL_BROWSER_IR_ATTACHMENT"
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY26",
+      "file": "SEAnnualReport.pdf",
+      "bytes": 10223359,
+      "pages": 225,
+      "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
+      "is_pdf_header": true,
+      "verifiedInSession": true,
+      "source_url": "https://www.nuvama.com/wp-content/uploads/2026/09/SEAnnualReport.pdf",
+      "source_mode": "MANUAL_BROWSER_IR_ATTACHMENT"
+    }
+  ],
+  "verifiedBy": "Agent in-session verification of user-attached files (2026-12-22): SHA-256 + bytes + %PDF exact as recorded, pypdf page counts, identity confirmed (FY25 AR 354pp year-ended 31-Mar-2025; FY26 AR 2025-26 225pp), consolidated P&L comparatives tie to sealed values. Evidence-branch completion: updated scripts/push-cm-e06-intake.ps1 (9-file pinned manifest) -- operator rerun pushes identical-hash files; custody closes by origin re-hash on push confirmation (hashes above are the binding values).",
+  "boundariesHeld": "Spec v0.6.0 untouched; prior freezes + addenda SS16.571/SS16.576/SS16.582/SS16.586 byte-untouched; PR #876 open unmerged."
+}

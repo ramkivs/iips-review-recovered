@@ -1,8 +1,8 @@
 {
-  "manifestId": "CME06-CORPUS-BINDING-PARTIAL-ATTACHMENT-2026-12-21",
-  "status": "SEALED_PARTIAL_ATTACHMENT_AWAITING_NUVAMA_CAPTURE_AND_PA_FREEZE_DECISION",
-  "sealedAt": "2026-12-21",
-  "actRef": "PA instruction 2026-12-21 (single-user non-prod; proceed without separate governance decision); intake SS16.585, custody SS16.586, this seal SS16.587. Partial-attachment sealing ONLY (7/9 attached) -- not a freeze; corpus spec untouched (v0.6.0, top-level NOT_ASSEMBLED) pending PA freeze decision.",
+  "manifestId": "CME06-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-22",
+  "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-22",
+  "actRef": "PA instruction 2026-12-21/22 (single-user non-prod; proceed without separate governance decision); intake SS16.585, custody SS16.586, partial seal SS16.587 superseded by this COMPLETE seal SS16.588 on Nuvama attachment completion. Complete-attachment sealing ONLY -- not a freeze; corpus spec untouched (v0.6.0, top-level NOT_ASSEMBLED) pending PA freeze decision.",
   "custodyChain": {
     "evidenceBranch": "evidence/capital-markets-e06-raw",
     "baseCommit": "0561e94e (origin/arena at push)",
@@ -10,8 +10,8 @@
       "push": "17f54259"
     },
     "custodyAddendum": "raw-push-addendum.json (SS16.586)",
-    "arenaBaseCommit": "3560c6c1",
-    "note": "Files bound by re-hash from origin objects SS16.586; this seal chains that custody record."
+    "arenaBaseCommit": "0b1eacca",
+    "note": "7 files bound by evidence-branch origin re-hash (SS16.586, tip 17f54259); Nuvama FY25/FY26 bound by in-session attachment verification (SS16.588, raw-push-addendum-nuvama-completion.json) with evidence-branch push issued via updated scripts/push-cm-e06-intake.ps1 (identical hashes; origin re-hash closes chain on push confirmation)."
   },
   "boundariesHeld": "PA-W11-VER-01 untouched; HDFCAMC bfa80c02... (SS16.565) untouched; LICI 042493c8... untouched; ICICIGI 3c4d4f10... untouched; Utilities c073fadb... untouched; Energy 9f3ebbe0... untouched. No registry flags changed; wave3 corpus spec not edited; EV-3 leg untouched. Custody addenda SS16.571/SS16.576/SS16.582/SS16.586 byte-untouched.",
   "operatorManifest": {
@@ -44,14 +44,6 @@
       "verified": true
     },
     {
-      "slotId": "CME06-L2-NUVAMA-FY24",
-      "file": "NUVAMA_FY24.pdf",
-      "bytes": 14121215,
-      "pages": 411,
-      "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
-      "verified": true
-    },
-    {
       "slotId": "CME06-L2-MOTILAL-FY24",
       "file": "MOTILALOFS_FY24.pdf",
       "bytes": 17504678,
@@ -74,6 +66,32 @@
       "pages": 476,
       "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
       "verified": true
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY24",
+      "file": "NUVAMA_FY24.pdf",
+      "bytes": 14121215,
+      "pages": 411,
+      "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY25",
+      "file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+      "bytes": 7989852,
+      "pages": 354,
+      "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
+      "verified": true,
+      "custody": "ATTACHMENT_VERIFIED_SS16588_PUSH_ISSUED"
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY26",
+      "file": "SEAnnualReport.pdf",
+      "bytes": 10223359,
+      "pages": 225,
+      "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
+      "verified": true,
+      "custody": "ATTACHMENT_VERIFIED_SS16588_PUSH_ISSUED"
     }
   ],
   "slotMatrixCore9": [
@@ -182,16 +200,12 @@
       "subsectorPin": "wealth-management",
       "vintage": "Y25",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "UNATTACHED_FAIL_CLOSED",
-      "bytes": null,
-      "pages": null,
-      "sha256": null,
-      "caveats": [
-        "DOWNLOAD_ERROR_IR_403",
-        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
-      ],
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 7989852,
+      "pages": 354,
+      "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
       "url": null,
-      "evidenceBranchPath": null
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/Nuvama-Annual-Report-FY-24-25-1.pdf"
     },
     {
       "slotId": "CME06-L2-NUVAMA-FY26",
@@ -200,16 +214,12 @@
       "subsectorPin": "wealth-management",
       "vintage": "Y26",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "UNATTACHED_FAIL_CLOSED",
-      "bytes": null,
-      "pages": null,
-      "sha256": null,
-      "caveats": [
-        "DOWNLOAD_ERROR_IR_403",
-        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
-      ],
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 10223359,
+      "pages": 225,
+      "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
       "url": null,
-      "evidenceBranchPath": null
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/SEAnnualReport.pdf"
     }
   ],
   "extractionSummary": {
@@ -299,10 +309,46 @@
       }
     },
     "NUVAMA-FY25": {
-      "status": "NOT_ATTACHED_FAIL_CLOSED"
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 55.0,
+      "CM-004_basis": "PRINTED_ISSUER_DEFINITION",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": "NOT_DISCLOSED",
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 4158.27,
+        "feesAndCommissionIncomeCr": 2139.54,
+        "interestIncomeCr": 1718.02,
+        "fvGainCr": 300.33,
+        "financeCostsCr": 821.96,
+        "feesAndCommissionExpenseCr": 294.2,
+        "employeeBenefitsCr": 1165.97,
+        "depreciationCr": 94.37,
+        "otherExpensesCr": 463.47,
+        "patCr": 985.06
+      }
     },
     "NUVAMA-FY26": {
-      "status": "NOT_ATTACHED_FAIL_CLOSED"
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 56.0,
+      "CM-004_basis": "PRINTED_ISSUER_DEFINITION",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": "NOT_DISCLOSED",
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 4630.69,
+        "feesAndCommissionIncomeCr": 2283.52,
+        "interestIncomeCr": 1967.8,
+        "fvGainCr": 377.62,
+        "financeCostsCr": 976.67,
+        "feesAndCommissionExpenseCr": 358.99,
+        "employeeBenefitsCr": 1261.82,
+        "depreciationCr": 112.51,
+        "otherExpensesCr": 555.84,
+        "patCr": 1040.26
+      }
     },
     "MOTILAL-FY24": {
       "CM-001_AUM": "NOT_APPLICABLE",
@@ -370,11 +416,11 @@
     "note": "CM-005 fees-share + CM-004 incl-D&A/ex-commodity sensitivities in extraction (non-canonical). CM-006 Motilal FY26 derived-delta 8.5% non-canonical."
   },
   "caveatsCarried": [
-    "PARTIAL attachment (7/9): NUVAMA FY25/FY26 DOWNLOAD_ERROR_FAIL_CLOSED (IR 403) bound in preimage as UNATTACHED_FAIL_CLOSED rows -- intake lock incomplete until captured + re-hashed.",
-    "CM-001/CM-002 NOT_APPLICABLE x7 attached (renormalisation to CM-006 evidenced on brokerage/wealth filers); AMC-arm AUMs segment-context only, never blended with HDFCAMC.",
-    "CM-001 lock is calibration-prose (PA-B4-NA-02) without machine-readable applicability block -- flagged for calibration owner.",
-    "SEBI F&O regime shift + treasury FV gains tagged non-canonical sensitivities; Motilal FY26 commodity sale/purchase gross-up isolated (ex-gross-up sensitivities frozen).",
-    "Comparative regroups recorded (Motilal FY24 in FY25 book; Angel D&A 0.51Mn) -- own-vintage prints govern all canonicals.",
+    "COMPLETE 9/9: Nuvama FY25/FY26 attachment-verified SS16.588 (hashes bound); evidence-branch push issued via updated script -- origin re-hash closes custody chain mechanically.",
+    "CM-001/CM-002 NOT_APPLICABLE x9 (renormalisation to CM-006 evidenced on brokerage/wealth filers); AMC-arm AUMs segment-context only, never blended with HDFCAMC. CM-001 applicability-block gap flagged.",
+    "Nuvama CM-004 canonical = PRINTED issuer ratio (Net Revenue basis; FY24 62/FY25 55/FY26 56); gross computed sensitivities labeled DEFINITION_MISMATCH.",
+    "SEBI F&O regime shift + treasury FV gains tagged non-canonical sensitivities; Motilal FY26 commodity gross-up isolated (ex-gross-up sensitivities frozen).",
+    "Comparative regroups recorded (Nuvama FY24 fees-expense split in FY25 book; Motilal FY24 in FY25 book; Angel D&A 0.51Mn) -- own-vintage prints govern.",
     "Groww INACTIVE_BACKUP + 360ONE QUARANTINED_PENDING_OVERLAP_AUDIT: zero slots/downloads, excluded from core preimage."
   ],
   "evidenceFilesNote": "SHA-256 of every bundle file except this manifest. Attached PDFs bound by documentBindingAttachedVerified hashes (evidence-branch custody per raw-push-addendum.json SS16.586).",
@@ -395,13 +441,13 @@
   ],
   "fingerprint": {
     "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest EXCLUDING quarantinedExcludedSlots (Groww inactive-backup + 360ONE quarantined SS16.585) and the fingerprint object itself",
-    "sha256": "30531700f5a3da887d5eb125a26410d42372cd8f2dcabaa065796bc3069197e2",
-    "scopeNote": "Core fingerprint binds 9-slot matrix (7 attached-verified + 2 UNATTACHED_FAIL_CLOSED Nuvama rows) + extraction summary + caveats + evidence files + custody chain (evidence branch 17f54259, arena base 3560c6c1). First CM brokerage seal -- no predecessor fingerprint."
+    "sha256": "6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+    "scopeNote": "Core fingerprint binds 9-slot complete matrix (7 evidence-branch verified + 2 attachment-verified Nuvama) + extraction summary + caveats + evidence files + custody chain (evidence branch 17f54259, arena base 0b1eacca; completion SS16.588). Supersedes partial fingerprint 30531700... (SS16.587)."
   },
   "evidenceFiles": [
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-extraction.json",
-      "sha256": "c005be2b291169d6f0dcc4512066b564fa6ba0b37b9f761a212de86e3c6d65e5"
+      "sha256": "2b71b6115dd2b3d9e94d7250c4cb8979521468c94a850fdefd6988a36ca1788f"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-intake-spec.json",
@@ -409,7 +455,7 @@
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-intake-worksheet.json",
-      "sha256": "e5d7981f799192819c422303c881412cf70caf946dfaf71a2b6477a4087c98df"
+      "sha256": "f6411e82a1dfb39e0186f99a02e2ab5456bb59f6fc50e2e4c88f6b0408dc4597"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-operator-manifest.json",
@@ -440,8 +486,20 @@
       "sha256": "0cdac6e00fe19e5dc95fe130213ffaf830f99b5a69f99c675a72cc396d61fe28"
     },
     {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_nuvama_25_extracts.txt",
+      "sha256": "0c8690a5d286d4aeaefddec151c90bc847009d79563c463da6e1bd159de491f3"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_nuvama_26_extracts.txt",
+      "sha256": "ac2eb357b1b6c13cae1849c5032ab877396fd38acfb0314163fbe8f12a364cd8"
+    },
+    {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_nuvama_fy24_extracts.txt",
       "sha256": "671daed9c2fab6561715bf2472f9a7dd9fb228e89ece608fd980be3a2388e1f7"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw-push-addendum-nuvama-completion.json",
+      "sha256": "e6c9d503bb1777af3d747b414be337ed058ee3899265070ab78b724ad68dcb01"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw-push-addendum.json",

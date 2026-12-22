@@ -1,6 +1,6 @@
 {
   "worksheetId": "CME06-INTAKE-WORKSHEET-001",
-  "status": "CUSTODY_VERIFIED_7_OF_9_NUVAMA_FY25_FY26_FAIL_CLOSED",
+  "status": "COMPLETE_9_OF_9_EXTRACTED_AWAITING_FREEZE_DECISION",
   "prepared": "2026-12-21",
   "specRef": "cm-e06-intake-spec.json (CM-E06-INTAKE-V060)",
   "slots": [
@@ -104,17 +104,19 @@
       "archetype": "WEALTH_BROKING_HYBRID",
       "vintage": "Y25",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "DOWNLOAD_ERROR_FAIL_CLOSED",
-      "operator_file": "NUVAMA_FY25.pdf",
-      "bytes": null,
-      "sha256": null,
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
+      "operator_file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+      "bytes": 7989852,
+      "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
       "is_pdf_header": false,
       "url": "https://www.nuvama.com/wp-content/uploads/2025/08/Nuvama-Annual-Report-FY-24-25-1.pdf",
       "source_mode": "CANDIDATE_IR",
-      "error": "Response status code does not indicate success: 403 (Forbidden).",
+      "error": null,
       "caveats": [
-        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
-      ]
+        "ATTACHMENT_VERIFIED_SS16588",
+        "EVIDENCE_PUSH_VIA_UPDATED_SCRIPT"
+      ],
+      "pages": 354
     },
     {
       "slotId": "CME06-L2-NUVAMA-FY26",
@@ -124,17 +126,19 @@
       "archetype": "WEALTH_BROKING_HYBRID",
       "vintage": "Y26",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "DOWNLOAD_ERROR_FAIL_CLOSED",
-      "operator_file": "NUVAMA_FY26.pdf",
-      "bytes": null,
-      "sha256": null,
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
+      "operator_file": "SEAnnualReport.pdf",
+      "bytes": 10223359,
+      "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
       "is_pdf_header": false,
       "url": "https://www.nuvama.com/wp-content/uploads/2026/09/SEAnnualReport.pdf",
       "source_mode": "CANDIDATE_IR",
-      "error": "Response status code does not indicate success: 403 (Forbidden).",
+      "error": null,
       "caveats": [
-        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
-      ]
+        "ATTACHMENT_VERIFIED_SS16588",
+        "EVIDENCE_PUSH_VIA_UPDATED_SCRIPT"
+      ],
+      "pages": 225
     },
     {
       "slotId": "CME06-L2-MOTILAL-FY24",

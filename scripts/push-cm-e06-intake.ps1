@@ -23,7 +23,7 @@ param(
     [string]$BundleDir = 'evidence\real-issuer\W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE\raw',
     [string]$BranchName = 'evidence/capital-markets-e06-raw',
     [string]$BaseBranch = 'arena/47606b7c-iips-review-recovered',
-    [string]$CommitMessage = 'Capital-Markets E-06 intake: raw filing PDFs pushed (operator-supplied) - Angel One/Nuvama/Motilal Oswal FY24-FY26 (7 of 9; Nuvama FY25/26 fail-closed pending capture)',
+    [string]$CommitMessage = 'Capital-Markets E-06 intake: raw filing PDFs pushed (operator-supplied) - Angel One/Nuvama/Motilal Oswal FY24-FY26 (9 of 9 complete SS16.588)',
     [string]$RepoRoot = ''
 )
 Set-StrictMode -Version Latest
@@ -79,6 +79,22 @@ $Manifest = @(
         SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf'
     },
     [pscustomobject]@{
+        SlotId     = 'CME06-L2-NUVAMA-FY25'
+        File       = 'Nuvama-Annual-Report-FY-24-25-1.pdf'
+        Bytes      = 7989852
+        Sha256     = '8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046'
+        SourceMode = 'MANUAL_BROWSER_IR'
+        SourceUrl  = 'https://www.nuvama.com/wp-content/uploads/2025/08/Nuvama-Annual-Report-FY-24-25-1.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L2-NUVAMA-FY26'
+        File       = 'SEAnnualReport.pdf'
+        Bytes      = 10223359
+        Sha256     = 'fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135'
+        SourceMode = 'MANUAL_BROWSER_IR'
+        SourceUrl  = 'https://www.nuvama.com/wp-content/uploads/2026/09/SEAnnualReport.pdf'
+    },
+    [pscustomobject]@{
         SlotId     = 'CME06-L2-MOTILAL-FY26'
         File       = 'MOTILALOFS_FY26.pdf'
         Bytes      = 8195250
@@ -87,7 +103,7 @@ $Manifest = @(
         SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf'
     }
 )
-$MissingFailClosed = @('CME06-L2-NUVAMA-FY25 (NUVAMA_FY25.pdf)', 'CME06-L2-NUVAMA-FY26 (NUVAMA_FY26.pdf)')
+$MissingFailClosed = @()  # complete 9/9 since SS16.588 (Nuvama attachments hash-pinned above)
 
 function Invoke-Step {
     param([string]$What, [scriptblock]$Body)
