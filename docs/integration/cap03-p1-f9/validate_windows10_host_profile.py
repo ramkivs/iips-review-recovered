@@ -506,8 +506,20 @@ require(separate_direct_p1_paths.issubset(set(changed_pr_paths)),
         "Direct P1/P1-F reconciliation artifacts are missing from the reviewed main history")
 require(separate_direct_p1_paths.isdisjoint(review_artifact_paths),
         "Direct P1 artifacts must remain outside the P1-F runtime freshness allowlist")
+
+# The W11-EV energy OCR page dumps merged on main via the §16.625–§16.630 staging commits
+# (evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/.../p100.txt … p199.txt) trip the P-1
+# token classifier on their page-number token exactly like the PR #852 handoff extracts above,
+# but they are admitted OCR evidence pages, not P-1 governance records. Recorded as an exact
+# namespace rule (energy intake ocr_blobs only, page-dump filename only) so every other new
+# path still fails closed, and so main's own push runs of this validator are green again.
+def is_energy_ocr_evidence_path(path: str) -> bool:
+    return (path.startswith("evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/")
+            and re.search(r"(^|/)p\d+\.txt$", path) is not None)
+
 unlisted_p1_paths = [path for path in changed_pr_paths if is_p1_artifact_path(path)
-                     and path not in review_artifact_paths and path not in separate_direct_p1_paths]
+                     and path not in review_artifact_paths and path not in separate_direct_p1_paths
+                     and not is_energy_ocr_evidence_path(path)]
 require(not unlisted_p1_paths,
         "PR adds P-1-named paths missing from the freshness allowlist: " + ", ".join(unlisted_p1_paths))
 for artifact in (

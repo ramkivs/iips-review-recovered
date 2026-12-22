@@ -14,6 +14,9 @@ function = next(n for n in module.body if isinstance(n, ast.FunctionDef) and n.n
 namespace = {'re': re}
 exec(compile(ast.Module(body=[function], type_ignores=[]), str(SOURCE), 'exec'), namespace)
 classify = namespace['is_p1_artifact_path']
+helper = next(n for n in module.body if isinstance(n, ast.FunctionDef)
+              and n.name == 'is_energy_ocr_evidence_path')
+exec(compile(ast.Module(body=[helper], type_ignores=[]), str(SOURCE), 'exec'), namespace)
 
 class ArtifactClassification(unittest.TestCase):
     def test_exact_iid_artifact_and_authoritative_provenance(self):
@@ -61,6 +64,15 @@ class ArtifactClassification(unittest.TestCase):
             ns = dict(namespace, changed_pr_paths=[path], review_artifact_paths=set(),
                       separate_direct_p1_paths=set(), require=require)
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'freshness allowlist'):
+                exec(compile(ast.Module(body=[assignment,guard],type_ignores=[]),str(SOURCE),'exec'),ns)
+        # The W11-EV energy OCR page dumps trip the classifier but are admitted by the
+        # exact namespace rule; the gate must stay silent for them.
+        for path in ['evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/OIL-FY21/pages/p100.txt',
+                     'evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/ONG-FY21_probe/p155.txt']:
+            self.assertTrue(classify(path))
+            ns = dict(namespace, changed_pr_paths=[path], review_artifact_paths=set(),
+                      separate_direct_p1_paths=set(), require=require)
+            with self.subTest(admitted=path):
                 exec(compile(ast.Module(body=[assignment,guard],type_ignores=[]),str(SOURCE),'exec'),ns)
 
     def test_entire_existing_history_only_reported_false_positive_changes(self):
