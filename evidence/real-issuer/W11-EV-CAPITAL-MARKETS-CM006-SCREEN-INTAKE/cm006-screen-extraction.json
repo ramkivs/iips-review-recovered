@@ -2,12 +2,12 @@
  "extractionId": "W11-EV-CAPITAL-MARKETS-CM006-SCREEN-2026-12-22",
  "status": "SEALED_SUPPLEMENTARY",
  "prepared": "2026-12-22",
- "mandateRef": "cm006-screen-intake-spec.json + cm006-basis-ruling-act.json (PA accept_stated_basis, proven_two_first; tracker SS16.604-SS16.605)",
+ "mandateRef": "cm006-screen-intake-spec.json + cm006-basis-ruling-act.json (PA accept_stated_basis, proven_two_first) + cm002-basis-extension-act.json (SS16.607) + ABSL FY26 custody addendum (evidence tip 771f14e8); tracker SS16.604-SS16.608",
  "custody": {
   "branch": "evidence/capital-markets-ev3-raw",
-  "tip": "b9053e5acde17855e7bee6cd1341d1de436cbfbd",
-  "operatorManifest": "evidence/capital-markets-cm006screen-raw/cm006_pass_manifest.json (5 PASS slots; ABSLAMC-FY26 HOLD — reason not recorded in manifest, flagged SS16.606)",
-  "arenaRehash": "all 5 PDFs SHA-256 re-verified MATCH vs operator pins 2026-12-22 (bytes + hash)",
+  "tip": "771f14e85c7832497de8f3bb43e6424c8a0648d6",
+  "operatorManifest": "evidence/capital-markets-cm006screen-raw/cm006_pass_manifest.json (5 PASS slots) + absl_fy26_custody_addendum.json (ABSLAMC-FY26 addendum SS16.607: HOLD reason recorded - original Phase-1 screen closing=0 on CM-002; supersedes evidence tip b9053e5a)",
+  "arenaRehash": "all 5 original PDFs SHA-256 re-verified MATCH vs operator pins 2026-12-22; ABSLAMC_FY26.pdf SHA-256 re-verified MATCH vs addendum pin (bytes 8053616) at evidence tip 771f14e8",
   "pins": {
    "NAMINDIA_FY24.pdf": {
     "bytes": 12597675,
@@ -28,6 +28,10 @@
    "ABSLAMC_FY25.pdf": {
     "bytes": 9321085,
     "sha256": "27a25c094fea2f1adc061da1c4ffd87bf42cac177af496e35bf8a6d58af19749"
+   },
+   "ABSLAMC_FY26.pdf": {
+    "bytes": 8053616,
+    "sha256": "0d2b8c284ef5caf8783aef5fbc8b4275de29871c02cf78df05ed07884597c298"
    }
   }
  },
@@ -391,24 +395,97 @@
      "source": "Directors Report Key Highlights"
     }
    }
+  },
+  {
+   "slotId": "CM006-ABSLAMC-FY26",
+   "issuerId": "ABSLAMC",
+   "vintage": "FY26",
+   "sourceFile": "ABSLAMC_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 435866,
+    "basis": "MF QAAUM as on 31 Mar 2026 (stated basis; no closing total-MF level printed in book)",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report Key Highlights (QAAUM of ABSLMF as on 31st March, 2026 was INR 4,35,866 Crore)"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_LEVELS_STATED_BASIS",
+    "valuePct": 14.1835,
+    "basis": "MF QAAUM-basis growth from printed levels: 435,866 (FY26 book pdfp52 Board's Report) / 381,724 (FY25 book pdfp48) - consecutive custodied books, same stated basis, never blended. Printed \"+14%\" corroborates (pdfp45/pdfp52). Canonical-for-gate under cm002-basis-extension-act (SS16.607).",
+    "rulingRef": "cm002-basis-extension-act.json",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report FY26 book (prior-year level per FY25 book pdfp48)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 39.0735,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 380.43,
+     "otherExpenses": 275.49,
+     "feesAndCommissionExpense": 59.41,
+     "depreciationExcluded": 44.51,
+     "revenueFromOperations": 1830.73,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fees and Commission Expense line",
+    "sensitivityInclDA": {
+     "valuePct": 41.5048
+    },
+    "locator": {
+     "pdfPage": 151,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column FY 2025-26)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 100.0,
+    "basis": "Fees and Commission income = Total Revenue from Operations (single-line presentation on P&L face; Note 17 total) - 100.00% by construction (same series construction as FY24/FY25). Note 17 split recorded in components; AM-fees-only sensitivity does not change series definition.",
+    "components": {
+     "feeIncomeNumerator": 1830.73,
+     "numeratorLabel": "Fees and Commission income (Note 17 total: Asset Management and Advisory Fees 1,715.34 + Management Fees from Portfolio Management and Other Services 115.39)",
+     "revenueFromOperations": 1830.73
+    },
+    "sensitivityAMOnly": {
+     "valuePct": 93.697,
+     "note": "AM & Advisory fees only / revops (context; canonical series = Note 17 total fee income per FY24/FY25 construction)"
+    },
+    "locator": {
+     "pdfPage": 151,
+     "source": "Standalone Statement of Profit and Loss FY 2025-26 (Note 17 at pdfp178)"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 6.02,
+    "basis": "MF QAAUM market share (excluding ETF) 6.02% Q4 FY26 - Board's Report print (statutory). Context: MD&A prints 5.3% (pdfp44) - scopes recorded separately, not blended; Board's Report (excl-ETF) is the canonical series (FY24 6.9%, FY25 6.30% same scope). Scope flag: excl-ETF.",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report Key Highlights (market share of 6.02% (excluding ETF))"
+    }
+   }
   }
  ],
  "yield": {
   "scoredSlots": [
    "CM006-NAMINDIA-FY24",
    "CM006-NAMINDIA-FY25",
-   "CM006-NAMINDIA-FY26"
+   "CM006-NAMINDIA-FY26",
+   "CM006-ABSLAMC-FY25",
+   "CM006-ABSLAMC-FY26"
   ],
   "blockedSlots": {
-   "CM006-ABSLAMC-FY24": "CM-002 NOT_DISCLOSED (closing canon; QAAUM-basis +21% printed growth exists as sensitivity)",
-   "CM006-ABSLAMC-FY25": "RESOLVED SS16.607: CM-002 canonical under stated-basis extension (QAAUM levels) - scored"
+   "CM006-ABSLAMC-FY24": "CM-002 NOT_DISCLOSED (FY23 MF QAAUM level not cleanly printed; printed +21% excluded by computed-from-levels scope SS16.607) - fail-closed, not counted"
   },
-  "admissibleTotalWithPrior": "3 base (HDFCAMC FY25/FY26 + MOTILALOFS FY26) + 3 Nippon + 1 ABSL FY25 = 7 of floor 8 (shortfall 1); ABSL FY26 addendum pending (replay proof SS16.607)",
-  "abslFy26": "ADDENDUM REQUESTED SS16.607 (operator custody + HOLD reason); Directors Report FY26 print publicly mirrored (6.02% excl-ETF)"
+  "admissibleTotalWithPrior": "3 base (HDFCAMC FY25/FY26 + MOTILALOFS FY26) + 3 Nippon + ABSL FY25 + ABSL FY26 = 8 of floor 8 (count met; replay proof SS16.608)",
+  "abslFy26": "CUSTODIED SS16.608: ABSLAMC_FY26.pdf at evidence tip 771f14e8 (addendum json; HOLD reason recorded); extracted from custodied PDF (Board Report pdfp52; Standalone P&L pdfp151)"
  },
  "fingerprint": {
   "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. fingerprint object",
-  "sha256": "c26a5bcf72e0c2c05f702ed2d41bba298fe7903846d7cdd0f35d6a7ce307b51d",
-  "supersedes": "2bfdd80f8d8978acd15077ba597981764fcb0766a04491f5a6bb5423d7abff86 (SS16.606 seal; amended under cm002-basis-extension-act SS16.607)"
+  "sha256": "59581396a1d1be20db95404dc52059761b71aa8cb383b0e5663676c9a472287b",
+  "supersedes": "c26a5bcf72e0c2c05f702ed2d41bba298fe7903846d7cdd0f35d6a7ce307b51d (SS16.607 seal; ABSL FY26 record appended SS16.608)"
  }
 }

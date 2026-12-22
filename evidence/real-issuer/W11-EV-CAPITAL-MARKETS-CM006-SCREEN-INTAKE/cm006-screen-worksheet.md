@@ -59,3 +59,9 @@ Operator: download ABSLAMC FY26 annual report (ABSL annual-reports listing) to
 manifest entry (slotId/file/bytes/sha256/basis/cm002 check) to branch
 `evidence/capital-markets-ev3-raw`, and push. Arena extracts on receipt (expected:
 Directors' Report share print + QAAUM levels with FY25 comparative in-book).
+
+## Addendum SS16.608 - ABSLAMC FY26 custody landed and extracted
+
+- Evidence tip `771f14e8` (successor to `b9053e5a`): `ABSLAMC_FY26.pdf` (8,053,616 B, sha256 `0d2b8c28…298`) + `absl_fy26_custody_addendum.json` (HOLD reason: Phase-1 screen closing=0 on CM-002). Arena rehash MATCH.
+- Extracted from custodied PDF: CM-001 435,866 (Board Report pdfp52); CM-002 +14.1835% computed from printed QAAUM levels (extension act SS16.607); CM-004 39.0735 standalone P&L pdfp151; CM-005 100.0 Note 17 total; CM-006 6.02% excl-ETF pdfp52 (MD&A 5.3% context).
+- Reseal fp `59581396…`; replay: ABSL FY26 PASS 78.6 → admissible 8/8. P5 arc next (generator/dataset/CMK-R1/rev-8/gate/record/registry).
