@@ -1,0 +1,18 @@
+OnGC
+SNAPSHOT
+2020-21
+ONGC'S PRODUCTION
+Total Oil &Gasproduction including JV:45.350 MMTOE
+(Oil:22.533MMT,Gas:22.816BCM)
+ValueAddedProducts:3120KT
+EXPLORATION
+a.Discoveries made-1o (3-onshore,7-offshore)
+b.Discoveriesmonetized-12
+c.2DDataAcquired:1,478LKM
+d.3DDataAcquired:7,138SKM
+DRILLING
+Wellsdrilled:480
+FINANCIALHIGHLIGHTS
+aRevenue:R681,411Millon
+b.PAT:R112,464Millon
+C.Capex:R268,593Millon

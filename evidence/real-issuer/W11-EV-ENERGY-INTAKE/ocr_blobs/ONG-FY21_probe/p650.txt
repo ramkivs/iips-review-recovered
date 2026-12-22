@@ -1,0 +1,113 @@
+THEUNSTOPPABLE
+ENERGYSOLDIERS
+Particulars
+Less than
+Weighted
+1month-1
+1year-3
+Morethan
+Total
+average
+1month
+year
+years
+3years
+effective
+interestrate
+VariableRate
+Borrowing:
+Termloanfrombank
+3MSLibor+
+74.649.72
+74,649.72
+(US$ 1,000 million
+95bps
+Facility)
+Term Loan from Bank
+3MSLibor+
+37.475.82
+37,475.82
+(US$500Million
+76bps
+Facility)
+Term Loan from Bank
+3MSLibor+
+57.757.71
+57,757.71
+(US$ 1,775 Million
+95bps
+Facility)
+TermLoanfromBank
+3MSLibor+
+14,755.24
+14,755.24
+(US$500Million
+76bps
+Facility)
+Term Loan from
+3MJPYLibor
+8.823.60
+17.524.56
+26,348.16
+OnGC
+Bank (JPY38 Billion
++47bps
+Facility)
+Derivative financial
+(43.50)
+(43.50)
+liabilities
+Interestrate swaps
+Commoditycontracts
+604.40
+604.40
+(net settled)
+Others financials
+liabilities:
+Lease Liabilities#
+1,31,700.83
+109,796.19
+120,086.71
+TradePayable
+2,29,882.90
+Payable tooperators
+6,380.64
+6,380.64
+Bonus payable
+1,031.56
+3.898.30
+4,929.86
+648
+forextension of
+Production sharing
+agreement
+Deposit from
+2.715.58
+586.96
+3.297.11
+2.81
+6,602.46
+suppliers/vendors
+Compulsory
+74.769.96
+74,769.96
+Convertible
+Debenture*
+499.65
+Interestaccrued
+3,598.45
+4,098.10
+Others *
+152,344.14
+51,637.03
+159,586.15
+485.88
+364,053.20
+Total
+273,706.88
+681,531.57
+210,734.19
+725,983.21
+2,023,656.68
+*Restatedfigures
+#For Maturity Analysis of Lease Liabilities please refer Note No.48.2 and refer Note No.29 Borrowings.

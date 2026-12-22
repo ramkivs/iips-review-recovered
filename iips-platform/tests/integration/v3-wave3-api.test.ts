@@ -3,9 +3,11 @@
  * sector.insurance / sector.utilities / sector.capital-markets / sector.energy.
  *
  * Verifies the four clean G-3 v3 generations end to end through the governed adapter:
- *   - W-R2 registry posture: four new CERTIFIED_ENGINES_V3 entries at
- *     PENDING_VERIFICATION on PA-W11-VER-01, zero CERTIFIED among them, every v3
- *     entry non-routable and non-live-qualifiable; sector.hospitality keeps its
+ *   - W-R2 registry posture: four new CERTIFIED_ENGINES_V3 entries on
+ *     PA-W11-VER-01 — sector.capital-markets entered VERIFIED at Revision 8
+ *     (VR capital-markets-2026-12-22), the other three remain
+ *     PENDING_VERIFICATION; zero CERTIFIED among them, every v3 entry
+ *     non-routable and non-live-qualifiable; sector.hospitality keeps its
  *     VERIFIED (VR v4) posture untouched.
  *   - listEngines('3.0') lists the seven registered v3 entries.
  *   - execute apiVersion '3.0' on each Wave-3 engine: COMPLETED from the pinned
@@ -35,10 +37,10 @@ import {
 const adapter = new EngineApiAdapter();
 
 const WAVE3 = [
-  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0' },
-  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0' },
-  { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0' },
-  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0' },
+  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
+  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
+  { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const },
+  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
 ] as const;
 
 const INS_LIFE: Record<string, unknown> = {
@@ -63,7 +65,7 @@ const EN_UPSTREAM: Record<string, unknown> = {
   roce: 15, evEbitda: 9,
 };
 
-test('Wave-3 registry posture: four PENDING_VERIFICATION entries on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
+test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), three PENDING_VERIFICATION entries on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
   for (const expected of WAVE3) {
     const entry = getEngineEntryV3(expected.engineId);
     assert.ok(entry, `${expected.engineId} must be registered in CERTIFIED_ENGINES_V3`);
@@ -71,9 +73,15 @@ test('Wave-3 registry posture: four PENDING_VERIFICATION entries on PA-W11-VER-0
     assert.equal(entry.engineVersion, '3.0.0');
     assert.equal(entry.calibrationProfile, expected.calibrationProfile);
     assert.equal(entry.calibrationVersion, '3.0.0');
-    assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION', `${expected.engineId} is not verified — E-06 corpus outstanding`);
+    assert.equal(
+      entry.verificationStatus,
+      expected.status,
+      expected.status === 'VERIFIED'
+        ? `${expected.engineId} entered VERIFIED via its VR (Rev 8)`
+        : `${expected.engineId} is not verified — E-06 corpus outstanding`,
+    );
     assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-    assert.equal(entry.liveQualificationAllowed, false, 'PENDING_VERIFICATION never live-qualifies');
+    assert.equal(entry.liveQualificationAllowed, false, 'live qualification stays false through VERIFIED');
     assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
     assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
     assert.equal(getEngineEntryByVersion(expected.engineId, '3.0.0')?.engineId, expected.engineId);
@@ -99,7 +107,7 @@ test("listEngines('3.0') returns the seven registered v3 entries with registry p
     assert.ok(listed, `${expected.engineId} listed`);
     assert.equal(listed.engineVersion, '3.0.0');
     assert.equal(listed.calibrationProfile, expected.calibrationProfile);
-    assert.equal(listed.verificationStatus, 'PENDING_VERIFICATION');
+    assert.equal(listed.verificationStatus, expected.status);
   }
 });
 

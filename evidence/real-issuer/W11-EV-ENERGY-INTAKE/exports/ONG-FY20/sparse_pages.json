@@ -1,0 +1,92 @@
+{
+  "source_sha256": "483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17",
+  "total_pages": 642,
+  "sparse_count": 17,
+  "pages": [
+    {
+      "pdf_page": 13,
+      "char_count": 1,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 14,
+      "char_count": 3,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 15,
+      "char_count": 3,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 16,
+      "char_count": 3,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 22,
+      "char_count": 2,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 23,
+      "char_count": 5,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 24,
+      "char_count": 5,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 25,
+      "char_count": 11,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 32,
+      "char_count": 47,
+      "alpha_words": 7
+    },
+    {
+      "pdf_page": 33,
+      "char_count": 8,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 36,
+      "char_count": 11,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 51,
+      "char_count": 5,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 122,
+      "char_count": 7,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 179,
+      "char_count": 7,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 350,
+      "char_count": 7,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 641,
+      "char_count": 1,
+      "alpha_words": 0
+    },
+    {
+      "pdf_page": 642,
+      "char_count": 1,
+      "alpha_words": 0
+    }
+  ]
+}

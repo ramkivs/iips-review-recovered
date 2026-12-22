@@ -1,0 +1,38 @@
+Dividend
+(inMillion)
+84,699
+88,062
+77,641
+62,901
+45,289
+FY17
+FY18
+FY19
+FY20
+FY21
+Capex
+(R in Million)
+729.016
+294.498
+280,064
+295,385
+268,593
+FY17
+FY18
+FY19
+FY20
+FY21
+NoteInFY18, Capex includes acquisiion cost of HPCLand
+GSPCblock
+NetWorth
+( in Million)
+2,045,586
+2,017,896
+1,933,847
+1,930,948
+1,855,384
+FY17
+FY18
+FY19
+FY20
+FY21

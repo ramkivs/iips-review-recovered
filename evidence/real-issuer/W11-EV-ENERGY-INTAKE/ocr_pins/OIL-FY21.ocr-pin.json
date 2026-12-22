@@ -1,0 +1,4208 @@
+{
+  "schema": "w11-ev.ocr-pin-manifest.v2",
+  "gate": "W11-EV-ENERGY-INTAKE-REV9-D2",
+  "slot_id": "OIL-FY21",
+  "coverage_scope": "FULL_DOC_WITH_NATIVE_PRECEDENCE",
+  "generated_at_utc": "2026-12-22T12:47:03.494077+00:00",
+  "source_binding": {
+    "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\W11-EV-ENERGY-INTAKE\\raw\\NRG-L1B-OIL-FY21.pdf",
+    "size_bytes": 10209904,
+    "sha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54"
+  },
+  "ocr_tool": {
+    "tool_name": "RapidOCR",
+    "package": "rapidocr_onnxruntime",
+    "tool_version": "unknown",
+    "dpi": 200,
+    "python": "3.14.3"
+  },
+  "bundle_hash_formula": "sha256(concat_utf8(f'{rel_posix}:{size_bytes}:{sha256}\\n' for rel_posix, size_bytes, sha256 sorted by rel_posix))",
+  "artifact_bundle_sha256": "900727871b3aa9bdd71bfe85aea12a6607db25a30a43e83907a4934876614279",
+  "artifact_count": 381,
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "size_bytes": 45105,
+      "sha256": "1a294ab2c525d681842542b9eece59e3608756ccd3d32da859af185ffe900c9c"
+    },
+    {
+      "path": "merged_full.txt",
+      "size_bytes": 1958510,
+      "sha256": "5fdcf4b0a9c4ca82dd5f6cbda969c67b8085693366168a24aefd61d224766798"
+    },
+    {
+      "path": "native_full.txt",
+      "size_bytes": 1957858,
+      "sha256": "a5c647102aeba5c05dd651fb859495fcae1c01aed2d93b17f0bb7ab445d8af31"
+    },
+    {
+      "path": "pages/p001.txt",
+      "size_bytes": 1425,
+      "sha256": "d2ecb19447ae5b219951676850e2069890da0c6008a7b079b9918a3c2cda6293"
+    },
+    {
+      "path": "pages/p002.txt",
+      "size_bytes": 528,
+      "sha256": "03faa9866c9c5ab21e4bd83c811e37c0d152706eaa0bd069723d44cd8908b375"
+    },
+    {
+      "path": "pages/p003.txt",
+      "size_bytes": 102,
+      "sha256": "61acbe392a0c5d78a3eae6964b1be7a833f41f71660508b870297098ca25145f"
+    },
+    {
+      "path": "pages/p004.txt",
+      "size_bytes": 332,
+      "sha256": "6157e00a9623ce5767dd2017bf4eec52c993e1f5b6c9c3e22908e5684a39450d"
+    },
+    {
+      "path": "pages/p005.txt",
+      "size_bytes": 789,
+      "sha256": "5c24c30b6f16e4b9133031ac51e2c1f907590f60569b3b8f120fd387512f6ccd"
+    },
+    {
+      "path": "pages/p006.txt",
+      "size_bytes": 1168,
+      "sha256": "30941cacad1f2736afebdd0722d007a00d3a35b8fe57bec470f6e7dcc47f7e4d"
+    },
+    {
+      "path": "pages/p007.txt",
+      "size_bytes": 10038,
+      "sha256": "9ae3b10ce284236020f64669a93f1f37b8a95606e40aa5c500cc5c5ac53f2a84"
+    },
+    {
+      "path": "pages/p008.txt",
+      "size_bytes": 1285,
+      "sha256": "59cfc26a9968f19f61f3a7a39fcd03091961db7b019d93d285b82cae89f49134"
+    },
+    {
+      "path": "pages/p009.txt",
+      "size_bytes": 3180,
+      "sha256": "a37edf9482aa0b5b431e0b12f37838ce39f086a6619ad30d15dc9cd99b8b8958"
+    },
+    {
+      "path": "pages/p010.txt",
+      "size_bytes": 4124,
+      "sha256": "3b2d2f3db8877b7d4e68cd2edc5bfb4113260ea5d7fd1bf3a220fec2bd4b762a"
+    },
+    {
+      "path": "pages/p011.txt",
+      "size_bytes": 3977,
+      "sha256": "fc2982d37b4d442473f801b13d0c73eb17fca8f8908fa0d8eee10e462cc8fd95"
+    },
+    {
+      "path": "pages/p012.txt",
+      "size_bytes": 3933,
+      "sha256": "0d099a6e5bdaa1fd017cf44395b8e3ff3116ffdc129fafe274ac022ed3f5706c"
+    },
+    {
+      "path": "pages/p013.txt",
+      "size_bytes": 18,
+      "sha256": "9cdcd9aa90ee95a93314b1894610484d6dc405cf74cd0bb7973e7b319a53176c"
+    },
+    {
+      "path": "pages/p014.txt",
+      "size_bytes": 4304,
+      "sha256": "ddafbc1e97cfea6a247bb6349d3ba09b185f24a59cd19a21c460226529b40e5b"
+    },
+    {
+      "path": "pages/p015.txt",
+      "size_bytes": 3603,
+      "sha256": "a92f955cc138cfdbb8e761dd0d7ce19cf440f493d2947774c825e0364c03d989"
+    },
+    {
+      "path": "pages/p016.txt",
+      "size_bytes": 4144,
+      "sha256": "b9e30cf0878d541c05c3b625a853cf657e0f5b0c3d36f846db8cd6aec96c79fa"
+    },
+    {
+      "path": "pages/p017.txt",
+      "size_bytes": 8680,
+      "sha256": "b1c17ffae621280dabc67836dcd78d181cb708bf76d5d675c641ec3b37e40851"
+    },
+    {
+      "path": "pages/p018.txt",
+      "size_bytes": 915,
+      "sha256": "f57a7b9c936e452e17ba3f80584eaeae5f79e712f964b0cb93a435e5704bfaef"
+    },
+    {
+      "path": "pages/p019.txt",
+      "size_bytes": 762,
+      "sha256": "4d1ed1b0a60a12082037f8d34b6f183b1c3b2579503bdd70bc9c9d6af25dd00f"
+    },
+    {
+      "path": "pages/p020.txt",
+      "size_bytes": 5320,
+      "sha256": "6b9f0f8cae63c22d57a26e810ce5a9f1bc324a4c0bf0e071dbf3047927d632df"
+    },
+    {
+      "path": "pages/p021.txt",
+      "size_bytes": 2610,
+      "sha256": "b443b4ad36591de746862cd7b7980202c6be2c216db8cd0dc4224963d94e2c20"
+    },
+    {
+      "path": "pages/p022.txt",
+      "size_bytes": 2041,
+      "sha256": "0458e6ce8dfff5791e0d71d99e0ca47a1871261e4e2f3ddb320014b4584ca867"
+    },
+    {
+      "path": "pages/p023.txt",
+      "size_bytes": 2685,
+      "sha256": "cc67862242a3d95ac22a790af0450047c006194c4e25873f50619e43e2419746"
+    },
+    {
+      "path": "pages/p024.txt",
+      "size_bytes": 474,
+      "sha256": "ca36f1378e89cdc58eb1fc0ee5291254b241e048f59f838860041fe286ed9d8f"
+    },
+    {
+      "path": "pages/p025.txt",
+      "size_bytes": 4848,
+      "sha256": "b8b29ad1180402a9e9c8a85d4dba57f4e6bafe87beb13ba407854a5a31488bbd"
+    },
+    {
+      "path": "pages/p026.txt",
+      "size_bytes": 6797,
+      "sha256": "f2186e016011b1641fbbeee0e59c7efbb437f4df48c23db35dc6409597d91ecf"
+    },
+    {
+      "path": "pages/p027.txt",
+      "size_bytes": 3424,
+      "sha256": "440e445ffbb79279d8a423e08d38c4aef8ced60edf063f5f2cf4415d739d9ed5"
+    },
+    {
+      "path": "pages/p028.txt",
+      "size_bytes": 3433,
+      "sha256": "3ab54412867576481450271ca943e73bcf451e2d34ab110318fc890f4f41ccad"
+    },
+    {
+      "path": "pages/p029.txt",
+      "size_bytes": 5178,
+      "sha256": "fde13c96de9208a1dc892900f739b5ebad894fb05c66149f48e0ce1d2614eec2"
+    },
+    {
+      "path": "pages/p030.txt",
+      "size_bytes": 1703,
+      "sha256": "5c0167894ecb2118d5c3f8a7a2cc0ad052b6da3476cac6892adfbf39042f4f4c"
+    },
+    {
+      "path": "pages/p031.txt",
+      "size_bytes": 2064,
+      "sha256": "b8c3b82a43955cf07cc6d8f09aa0ee96c11783660046381a9cf2d41dd8914425"
+    },
+    {
+      "path": "pages/p032.txt",
+      "size_bytes": 2954,
+      "sha256": "72ef2c6a4c2cbe8d3e83b196de5b156b5ee7aa1957fa2e04a0c64b4e9453dabb"
+    },
+    {
+      "path": "pages/p033.txt",
+      "size_bytes": 4038,
+      "sha256": "63d86c4a09419370b648ecd2a1e4966062a4cf91bc5e9677971e2132bcfbcce5"
+    },
+    {
+      "path": "pages/p034.txt",
+      "size_bytes": 3471,
+      "sha256": "7e8297e284697f9e2931e30d2b12a5699e9d32e195f83066eac69dfb3cb7d560"
+    },
+    {
+      "path": "pages/p035.txt",
+      "size_bytes": 2747,
+      "sha256": "773824a5441ef4846489e8d76504ac896462fe1749912d97c266d79db10b1933"
+    },
+    {
+      "path": "pages/p036.txt",
+      "size_bytes": 8841,
+      "sha256": "137b0dd1158f76a6873f04108acd4cb8cad52de2822c876a2ea7c5907ef412d9"
+    },
+    {
+      "path": "pages/p037.txt",
+      "size_bytes": 5725,
+      "sha256": "9ba6d36c3fca7aba12d05abaa81f5f7661074531fd705064c7d1d96f72115630"
+    },
+    {
+      "path": "pages/p038.txt",
+      "size_bytes": 1203,
+      "sha256": "6fb1e4ac75085311d7e980ba1f3a1757623c2953daae4df2b9308acb91ebb400"
+    },
+    {
+      "path": "pages/p039.txt",
+      "size_bytes": 3928,
+      "sha256": "fe639bedbca43aa8d3447148061e35391b30cc9e83a66a8b634281962dc7e8f0"
+    },
+    {
+      "path": "pages/p040.txt",
+      "size_bytes": 1282,
+      "sha256": "8c518a35d85ff9108bb031cb2adac936103735c9247478182f93e18abff60afb"
+    },
+    {
+      "path": "pages/p041.txt",
+      "size_bytes": 1258,
+      "sha256": "eef32d8e16c2b3478e5d3388ac2a09805c031e4b9e0321b40d665fd25f6363e8"
+    },
+    {
+      "path": "pages/p042.txt",
+      "size_bytes": 2732,
+      "sha256": "5d661f10861ca03ed204b828568587caa17dcf335aced573baec37b3e9bd7b7d"
+    },
+    {
+      "path": "pages/p043.txt",
+      "size_bytes": 2761,
+      "sha256": "e8d33dc5f6804e158f8251f6074f5665e1b7b86e1305ea121805314023cbdcc3"
+    },
+    {
+      "path": "pages/p044.txt",
+      "size_bytes": 4831,
+      "sha256": "1c1d4dc7170c339caf058e4b09a74eef50d0d8db81aca18e9864b919c8a1e08d"
+    },
+    {
+      "path": "pages/p045.txt",
+      "size_bytes": 9109,
+      "sha256": "434756faf027d5f6028c3c263277fb04b4598c0b90870df7986d2a9821b7f0e9"
+    },
+    {
+      "path": "pages/p046.txt",
+      "size_bytes": 8808,
+      "sha256": "f8c5f5fd0f6a7cbe4ce93aa4d5380cf0f36acfced1c3fee5fef689ab50944711"
+    },
+    {
+      "path": "pages/p047.txt",
+      "size_bytes": 1996,
+      "sha256": "3d710934d0de70fb90f8419351177187ae9810e21949f098cf7f35178ba54eb0"
+    },
+    {
+      "path": "pages/p048.txt",
+      "size_bytes": 4407,
+      "sha256": "e0da8c6e75381ab54d8086107fa2381625b88d81bb43b816071d12fca48e07ef"
+    },
+    {
+      "path": "pages/p049.txt",
+      "size_bytes": 10360,
+      "sha256": "cbb77214159293313328b1417ac3b07a305bf96b6a57a27bc40118d65dde4bdc"
+    },
+    {
+      "path": "pages/p050.txt",
+      "size_bytes": 6851,
+      "sha256": "c0c03c9240991a9b51566b2c5404c58b58c294651904b4e093c4daf9d9041a2a"
+    },
+    {
+      "path": "pages/p051.txt",
+      "size_bytes": 1609,
+      "sha256": "8c8a3b32d7172c607d89477dfed152c78094bb21fee180b321a70d3a17178bae"
+    },
+    {
+      "path": "pages/p052.txt",
+      "size_bytes": 5686,
+      "sha256": "3c797e2668d38b5cac916beb4330988539cc141296224cf017fbebb8a445789d"
+    },
+    {
+      "path": "pages/p053.txt",
+      "size_bytes": 6369,
+      "sha256": "37f22ebd324af2566de9c6cb1403ccfc7ee4c97fe5669cfaee5ed6c78f4a610d"
+    },
+    {
+      "path": "pages/p054.txt",
+      "size_bytes": 7709,
+      "sha256": "c602bb32f850e95df595dd83467351e8e0ba33f03187d3813aac56ddaa7afa11"
+    },
+    {
+      "path": "pages/p055.txt",
+      "size_bytes": 3661,
+      "sha256": "a6478a49ae599a5786db08de2bb757516a6fa6270a684a4350b2631592c467ae"
+    },
+    {
+      "path": "pages/p056.txt",
+      "size_bytes": 2085,
+      "sha256": "09c0012de5cb8a46f94b4dcfe63e846de9d42f5ea312095a3169a25840eaaca2"
+    },
+    {
+      "path": "pages/p057.txt",
+      "size_bytes": 2870,
+      "sha256": "2132f7257b985ec85c7c674c1675b4df1f2ffb6116dc4c1ef3a408ceb6ce8f40"
+    },
+    {
+      "path": "pages/p058.txt",
+      "size_bytes": 3776,
+      "sha256": "138bc3b9da9716c63e20b8690541f6c9fbd30137393450d59670082ae15a600a"
+    },
+    {
+      "path": "pages/p059.txt",
+      "size_bytes": 6880,
+      "sha256": "37094953f9e5936d0580cbf2317f253692e4bf8cbb0819186d15cd918b3c1a69"
+    },
+    {
+      "path": "pages/p060.txt",
+      "size_bytes": 9083,
+      "sha256": "a703c47d1fb89dabce5e1b7ab81c815cb687719692700d70806f7fb66852439c"
+    },
+    {
+      "path": "pages/p061.txt",
+      "size_bytes": 2427,
+      "sha256": "82f6c174bd5fc1436d5aa7e5c46750186956adaa7b3b93950dfdf5e547e77081"
+    },
+    {
+      "path": "pages/p062.txt",
+      "size_bytes": 4933,
+      "sha256": "c3d24422e527549e39e8d5b9f57911cdf2bd70146e33d8908de020fd3874931d"
+    },
+    {
+      "path": "pages/p063.txt",
+      "size_bytes": 9555,
+      "sha256": "e4d7d89801978e9b12e2625e653ddf13db31687df8845db125a5d84bc8f25e53"
+    },
+    {
+      "path": "pages/p064.txt",
+      "size_bytes": 9915,
+      "sha256": "146c2ec3fd931c7bc5c43e44dc58c99e26746189515ff8b623df9d5b59d6708c"
+    },
+    {
+      "path": "pages/p065.txt",
+      "size_bytes": 7341,
+      "sha256": "45bea99e66576c27b19f2bad6a142d5fefffd25e6b912cba08fcd961ba5d3fbb"
+    },
+    {
+      "path": "pages/p066.txt",
+      "size_bytes": 6939,
+      "sha256": "ba20c55d6f1c34298fcedfc1d6ac668bcbc113b5aa48a53549ad395cf9bf162a"
+    },
+    {
+      "path": "pages/p067.txt",
+      "size_bytes": 6631,
+      "sha256": "0ebc4b4ee12e0af47595326e0780d4c6dba3aded5a5bce4eaa50a1e942e6950c"
+    },
+    {
+      "path": "pages/p068.txt",
+      "size_bytes": 9365,
+      "sha256": "7ca129c513e048f8f69ecd497f97aaaa0e8679d4daa6f47a553aa44133138abc"
+    },
+    {
+      "path": "pages/p069.txt",
+      "size_bytes": 6295,
+      "sha256": "8324cb42b9721ea4a9a1df0c761d630484391515d9b05094c932b50ab5469fc8"
+    },
+    {
+      "path": "pages/p070.txt",
+      "size_bytes": 4090,
+      "sha256": "068c8edbbb41c42d4497c4572a74a1c34c21ce11dc3fdf49d9f665b167a69069"
+    },
+    {
+      "path": "pages/p071.txt",
+      "size_bytes": 3139,
+      "sha256": "8ee6d9f9697056e94396fd9a268867b34ae5195aeb83d6425f6886c2b240bec6"
+    },
+    {
+      "path": "pages/p072.txt",
+      "size_bytes": 78,
+      "sha256": "afbbc6decf76d6208f9e2f1d32418890c324755cf1f988b3064374ad47959668"
+    },
+    {
+      "path": "pages/p073.txt",
+      "size_bytes": 4706,
+      "sha256": "ea8051ce9c5b84e67e031b2cd85d753dea0c9deba7d4a1861e4ff2a175f4156e"
+    },
+    {
+      "path": "pages/p074.txt",
+      "size_bytes": 4338,
+      "sha256": "9cbbc6d9a5860238fd9be4b669671465e29cf782840c5dd3c6355da44de01e77"
+    },
+    {
+      "path": "pages/p075.txt",
+      "size_bytes": 6618,
+      "sha256": "7d00cb2dc6ff16927e3b10d1a31f0eb43be7d4d28a1d732614a48c4bc208e21f"
+    },
+    {
+      "path": "pages/p076.txt",
+      "size_bytes": 6673,
+      "sha256": "d884c4d9ef9e342bb1d04cdb0ece1301824c4539b9c236affb42ca66500993be"
+    },
+    {
+      "path": "pages/p077.txt",
+      "size_bytes": 6819,
+      "sha256": "17c36564168d3cd4ea2339e1fb1d2346ce6eba4d92bfe3441e89a4185e3f0465"
+    },
+    {
+      "path": "pages/p078.txt",
+      "size_bytes": 7770,
+      "sha256": "8dddd2a3c29ff8765ca565fcbf85d99540f188a52d2b217caf7c01dd95ad202d"
+    },
+    {
+      "path": "pages/p079.txt",
+      "size_bytes": 4289,
+      "sha256": "41fcfa4afcdd0a90a7ce6d6ab14a090fd10a2ea47521fb0c6e8a12434806d7af"
+    },
+    {
+      "path": "pages/p080.txt",
+      "size_bytes": 7331,
+      "sha256": "6e59824739f9a5b2d05bbb462110981711d54a770499ee02769eb07716d5613d"
+    },
+    {
+      "path": "pages/p081.txt",
+      "size_bytes": 6071,
+      "sha256": "45c6d114d1982a26fed8d4d2a9a218a326a04ddcb51ce705c5ea132592898310"
+    },
+    {
+      "path": "pages/p082.txt",
+      "size_bytes": 8826,
+      "sha256": "35f83f563156a3da3bd0169f958664514fbf8251fc784d37c5eae3dc202a0fbf"
+    },
+    {
+      "path": "pages/p083.txt",
+      "size_bytes": 9748,
+      "sha256": "857130b9222f1227015ba7e74a1fdad66a1dd739c81f7c5a8b0f772e1e048fc1"
+    },
+    {
+      "path": "pages/p084.txt",
+      "size_bytes": 5515,
+      "sha256": "482228105315a5f8790c57974afff5a077d32532a745f6636bf207cd5189e296"
+    },
+    {
+      "path": "pages/p085.txt",
+      "size_bytes": 5947,
+      "sha256": "08260d320d7254e8142ca3a303656fb6a959304b1c27e3562c338dccb14cd796"
+    },
+    {
+      "path": "pages/p086.txt",
+      "size_bytes": 7646,
+      "sha256": "51fc19c0f006df2f97161b0f4ebb4203f37b954da9a34887e116cd9a95daa4d3"
+    },
+    {
+      "path": "pages/p087.txt",
+      "size_bytes": 7866,
+      "sha256": "9a2c0f3ca115da94ef5edd0bb6db8cfd544a760e6f7c3bdb2e22ebbf7213f227"
+    },
+    {
+      "path": "pages/p088.txt",
+      "size_bytes": 6495,
+      "sha256": "79951fd9ee56920ff85b65d021688cfd2b5e48f581b31dc03f108cd6e1370317"
+    },
+    {
+      "path": "pages/p089.txt",
+      "size_bytes": 9254,
+      "sha256": "49da1a13582882f47ea04dab46d4741ecef8310459e08bdbe51aa6a2bc113c73"
+    },
+    {
+      "path": "pages/p090.txt",
+      "size_bytes": 6317,
+      "sha256": "ccc76b387c91acb75a75820586cad9ac8e825d182174380493271293788a092f"
+    },
+    {
+      "path": "pages/p091.txt",
+      "size_bytes": 4368,
+      "sha256": "e5945d01cc73e1cdaf94cabb7751d500407a54880423c3912b2f51c98878649e"
+    },
+    {
+      "path": "pages/p092.txt",
+      "size_bytes": 3717,
+      "sha256": "0d3346b721657b95ab94b64b86f670666905c1fbb12da0e4b642bf4f2ff9f34a"
+    },
+    {
+      "path": "pages/p093.txt",
+      "size_bytes": 2020,
+      "sha256": "cd31a6994042c6cdb007ae85b60395e3c243499838d656b447430b9c33daafae"
+    },
+    {
+      "path": "pages/p094.txt",
+      "size_bytes": 7199,
+      "sha256": "d139d737c39be662b1bf224aea05205136a89b65c1aad613daf9cb810ce386af"
+    },
+    {
+      "path": "pages/p095.txt",
+      "size_bytes": 6703,
+      "sha256": "60351f54a6a50416675ea6b5e223b1d654067ec92432d1725cfd3916e2141c92"
+    },
+    {
+      "path": "pages/p096.txt",
+      "size_bytes": 3644,
+      "sha256": "3a15460b34790266019a1323bce1f2c836bf445022628676ff5459612643ed74"
+    },
+    {
+      "path": "pages/p097.txt",
+      "size_bytes": 4937,
+      "sha256": "a53552ec65aa73c3da9cc47d78b2b9c5ffdb285b19a32048291b1fbabe2ba17f"
+    },
+    {
+      "path": "pages/p098.txt",
+      "size_bytes": 4750,
+      "sha256": "3b2db294debebe4105189105388f8737231312702f3ecc929d416e036dadeacb"
+    },
+    {
+      "path": "pages/p099.txt",
+      "size_bytes": 11345,
+      "sha256": "fe5700570963cdbb7880f97fcf0409e1757efa182f3e5589be193e1680270a89"
+    },
+    {
+      "path": "pages/p100.txt",
+      "size_bytes": 10015,
+      "sha256": "196cd8e96f408ad7307705423adebfbb69251a0111e9c883fa52677bbe5b97ff"
+    },
+    {
+      "path": "pages/p101.txt",
+      "size_bytes": 7698,
+      "sha256": "c3d8dd7f8781082833372ab1394607816fa655f7593a01be42f2b01c6f3480eb"
+    },
+    {
+      "path": "pages/p102.txt",
+      "size_bytes": 9707,
+      "sha256": "f5f4d0a44217a997ae560ddb2431ad883624d2ded4e4a5ea839a03d3a0dfb28e"
+    },
+    {
+      "path": "pages/p103.txt",
+      "size_bytes": 10401,
+      "sha256": "02e0bf313e1f4ac2b7777d83cc65d5d512a36ddaf19eb4b252ebaea7fc53157a"
+    },
+    {
+      "path": "pages/p104.txt",
+      "size_bytes": 8346,
+      "sha256": "d74fac909034cf31defad91cfc56ef027310ed7a20f346cf7664d9555af835da"
+    },
+    {
+      "path": "pages/p105.txt",
+      "size_bytes": 9363,
+      "sha256": "02f92fc1da2c9319737b866af15a1420eff9f6e73cb76217954ffcc696a7ca93"
+    },
+    {
+      "path": "pages/p106.txt",
+      "size_bytes": 9867,
+      "sha256": "24081b7421420bce9f0a7373f68f663f8c16e9cfd91f92fec1970f704263f974"
+    },
+    {
+      "path": "pages/p107.txt",
+      "size_bytes": 5814,
+      "sha256": "11cc2d571c5583a3981774bb50ed8c54ec40790dcb2e8a40fafcff9703ab91b7"
+    },
+    {
+      "path": "pages/p108.txt",
+      "size_bytes": 7503,
+      "sha256": "671b52d853e161fccfbb4934b9b7c5957508385f1996a297027ba0a29a2fa82f"
+    },
+    {
+      "path": "pages/p109.txt",
+      "size_bytes": 36,
+      "sha256": "a0507930debb0155b5f948ce9c155b310065561a7703713ef304438358de0d97"
+    },
+    {
+      "path": "pages/p110.txt",
+      "size_bytes": 7692,
+      "sha256": "9012d04eb2af674377e34c5989c8dec39950363a6de3a9d98b302d8361e849ec"
+    },
+    {
+      "path": "pages/p111.txt",
+      "size_bytes": 8674,
+      "sha256": "7f5f089fdb977b472fefbed6377ce6f198d4ab6711edff0120363b649b903b8c"
+    },
+    {
+      "path": "pages/p112.txt",
+      "size_bytes": 4847,
+      "sha256": "41f6a9186916ab8edb9c6c105610760f7f436d401a5f16717a4b9dad8a21cf1d"
+    },
+    {
+      "path": "pages/p113.txt",
+      "size_bytes": 5206,
+      "sha256": "7fa75d0703270807700760b16582155372a69a868f8ff3a5fe2c8e50d0a2ef26"
+    },
+    {
+      "path": "pages/p114.txt",
+      "size_bytes": 7713,
+      "sha256": "bdb89e4db11372a1b2530dbc5e709436974061279ea24855e4f13d6c8d282a52"
+    },
+    {
+      "path": "pages/p115.txt",
+      "size_bytes": 5376,
+      "sha256": "1c5afc98a32392f903916862d0e79589bcad255cf3adffc35623fbddb51f9fa6"
+    },
+    {
+      "path": "pages/p116.txt",
+      "size_bytes": 7142,
+      "sha256": "b5497bc2ee7b0329a0e5c85c10157885bbcdb4a7c83b2e81720bb994a52cedc7"
+    },
+    {
+      "path": "pages/p117.txt",
+      "size_bytes": 3110,
+      "sha256": "54c084812dd6badd4f32bf45b3ed83bb03df72ec2cfef7c88bd582b83a576387"
+    },
+    {
+      "path": "pages/p118.txt",
+      "size_bytes": 2989,
+      "sha256": "0925f0622b250c27c2cd0af8ee0b573fa3cc8637df2641078945ff2a64784d42"
+    },
+    {
+      "path": "pages/p119.txt",
+      "size_bytes": 2436,
+      "sha256": "1673491c31fd1891dc87f46f18df3d74fa222c8e546395e9001d213fb6e8a4ba"
+    },
+    {
+      "path": "pages/p120.txt",
+      "size_bytes": 2836,
+      "sha256": "f1a01ddde7d95cafa20568e025fef127e0d1bdfa2e0f1900e408a9316b68d904"
+    },
+    {
+      "path": "pages/p121.txt",
+      "size_bytes": 3306,
+      "sha256": "10d60f4f89942be17f671867ce28deb532c5c33707b3f66943d09810b418b7a1"
+    },
+    {
+      "path": "pages/p122.txt",
+      "size_bytes": 3175,
+      "sha256": "a843fe6c961a877938b9b2a19b082dd9b6e6b4b5f54596fc2a07b082914c1926"
+    },
+    {
+      "path": "pages/p123.txt",
+      "size_bytes": 3701,
+      "sha256": "b00edc9e33dd9898cb6597ff0b877355a59e65cc6773c2e8c9f9a23f7e7e6145"
+    },
+    {
+      "path": "pages/p124.txt",
+      "size_bytes": 2827,
+      "sha256": "cc2e695daa3cfcfc9e1267cecfaecab74417d45e66c0c1ec0506e880f8b7aa34"
+    },
+    {
+      "path": "pages/p125.txt",
+      "size_bytes": 6335,
+      "sha256": "bd18827d4f060bfb36bfd76943c0e4bff9f2de67ffb72aa74ecfc65927f57039"
+    },
+    {
+      "path": "pages/p126.txt",
+      "size_bytes": 6498,
+      "sha256": "a0bef8938578dbbb69eaedb78f2bee5e3976413ae92916663840683b579a0846"
+    },
+    {
+      "path": "pages/p127.txt",
+      "size_bytes": 7078,
+      "sha256": "c10c28ae790c39749b67db9c6a088ed5548a2f6424049f8b28a79f7f635d8fb7"
+    },
+    {
+      "path": "pages/p128.txt",
+      "size_bytes": 5365,
+      "sha256": "74fdd3bfae2e69c235e8fc75ae4c656caab4fe54e68493bbf0baedd926699436"
+    },
+    {
+      "path": "pages/p129.txt",
+      "size_bytes": 9101,
+      "sha256": "28df68606f2b7a04c7a4ab821e7f0bba2cc75561316042b651b396683fae66be"
+    },
+    {
+      "path": "pages/p130.txt",
+      "size_bytes": 6956,
+      "sha256": "0b00cffca7840b6eca6c065e801d61ae3132f20478e41a0a8d390eeeb3a4e834"
+    },
+    {
+      "path": "pages/p131.txt",
+      "size_bytes": 9353,
+      "sha256": "2d8aa3b1b24fe11d383715d8048034e4394d0e949ec79bcf7c9d1b3ee1712865"
+    },
+    {
+      "path": "pages/p132.txt",
+      "size_bytes": 9624,
+      "sha256": "8c282fb597d4c40cf7d2b821aa6f89a1e1e783f347b563e76df28c2d93ab63c2"
+    },
+    {
+      "path": "pages/p133.txt",
+      "size_bytes": 9654,
+      "sha256": "c3630c081fbb4cebe75e8e0f4a889fa9d090891c1b23e2991aa6b7822f869b30"
+    },
+    {
+      "path": "pages/p134.txt",
+      "size_bytes": 6785,
+      "sha256": "da6d57f70ed61f5aaa5a0c39127ff1ca8cf07279067c660fdb198ea24b82b7cd"
+    },
+    {
+      "path": "pages/p135.txt",
+      "size_bytes": 2196,
+      "sha256": "d475fb223589f588431fdf083a16bcff37dca30deee037b008a0d3397884d4b4"
+    },
+    {
+      "path": "pages/p136.txt",
+      "size_bytes": 3107,
+      "sha256": "df37b11fd7206d2a8309986d4ee47aee6bb346520b26d4fef4cb3a34c93683e0"
+    },
+    {
+      "path": "pages/p137.txt",
+      "size_bytes": 4011,
+      "sha256": "546edb1195be5772d4d7c488c709c655004fed7821b044d5ba792c8b71d9184d"
+    },
+    {
+      "path": "pages/p138.txt",
+      "size_bytes": 5484,
+      "sha256": "a7b9f82cc76a9e1e6f7dadb3ba8ab8ba709f4d13730da4eceaa0858d7c4a81b0"
+    },
+    {
+      "path": "pages/p139.txt",
+      "size_bytes": 4859,
+      "sha256": "7f0e37dfd10a66355b340466265b865f620fdd4f53cef4d17a5444dc228f6935"
+    },
+    {
+      "path": "pages/p140.txt",
+      "size_bytes": 4757,
+      "sha256": "c198345d26cd4598ae72e5bf5558997edd9ff16ffa16cef37ddad16df7fd34e4"
+    },
+    {
+      "path": "pages/p141.txt",
+      "size_bytes": 5256,
+      "sha256": "7ad22d4fc78c074380f9814d379d9fd7d5dde7b15804ad5cd6831bb793de9850"
+    },
+    {
+      "path": "pages/p142.txt",
+      "size_bytes": 4317,
+      "sha256": "529f792582526fd9bb20902e3595807f18ebb3453f3d4074482d2fd034195819"
+    },
+    {
+      "path": "pages/p143.txt",
+      "size_bytes": 6795,
+      "sha256": "e11f0add12400bf45c27ae31927f4b4749ca140322f480948cae60b0fcb0f8fb"
+    },
+    {
+      "path": "pages/p144.txt",
+      "size_bytes": 4373,
+      "sha256": "399714ccbd149158beea1c59d98a060c27aad752349b00c09ce8f50425ec7647"
+    },
+    {
+      "path": "pages/p145.txt",
+      "size_bytes": 2140,
+      "sha256": "90d001d55dd9d91b69a67660798c14d51fce3c146cf839c391b5ecda532fc627"
+    },
+    {
+      "path": "pages/p146.txt",
+      "size_bytes": 4963,
+      "sha256": "d85fa15e6de7676a6126a67dec2e7b4880d1a52fdf4043733dc971fc43299017"
+    },
+    {
+      "path": "pages/p147.txt",
+      "size_bytes": 3982,
+      "sha256": "335b5b62919e0976c7bf5d48eae22d6bf93667b9ef6215818210f287f1791370"
+    },
+    {
+      "path": "pages/p148.txt",
+      "size_bytes": 6140,
+      "sha256": "49464ba3e2a5a954d6427b1a84be40debbbc829fea2dd89081a9aade80398c93"
+    },
+    {
+      "path": "pages/p149.txt",
+      "size_bytes": 7626,
+      "sha256": "2edf5e9b315a1dd51ebcf24d6b3272d64ceea2bb320339270e59dc88264521e1"
+    },
+    {
+      "path": "pages/p150.txt",
+      "size_bytes": 5960,
+      "sha256": "0c83fa9124e5103afacf117e381a84dca79a1c3dadb1202af20476cd2b79fff0"
+    },
+    {
+      "path": "pages/p151.txt",
+      "size_bytes": 3944,
+      "sha256": "9aded161d42ac0728206d0cc45ddb938c9ce6f77590fceb57d59d622543a7011"
+    },
+    {
+      "path": "pages/p152.txt",
+      "size_bytes": 5683,
+      "sha256": "4a7fd9c4ed3359114266ffcc78e15066de434f8a10950bed0b41a59b94362f67"
+    },
+    {
+      "path": "pages/p153.txt",
+      "size_bytes": 2799,
+      "sha256": "2890dcf6459c1a462083dc2f660133f551216c1106c3ac8d40d7e6ce4fdca3b4"
+    },
+    {
+      "path": "pages/p154.txt",
+      "size_bytes": 5236,
+      "sha256": "65f95df0f0261580d85b64dbf8dc7c82169bb61d8262415d8fd0aababb76d9de"
+    },
+    {
+      "path": "pages/p155.txt",
+      "size_bytes": 7878,
+      "sha256": "6baffe687538dfde3c720a489c55e58147129c05ba45f67a1ccce3e7dbefa2d8"
+    },
+    {
+      "path": "pages/p156.txt",
+      "size_bytes": 6927,
+      "sha256": "5f4c502adf2cfab35d02379eb106f3a7a89b62831d97e08a3db5ecbe7a79ec54"
+    },
+    {
+      "path": "pages/p157.txt",
+      "size_bytes": 5483,
+      "sha256": "330077579519e8aa27a401c2712ad880d21ab135e64a118f952317bc9058ec47"
+    },
+    {
+      "path": "pages/p158.txt",
+      "size_bytes": 7239,
+      "sha256": "8168cda34bb9c8e15d27d2c90abf88030fc372845b18dbf42ac8148c2f5f220e"
+    },
+    {
+      "path": "pages/p159.txt",
+      "size_bytes": 9281,
+      "sha256": "ba1000a23b0811f205688f0ee2152a28bcabd178b5abb6a1ecf56c8f6797a573"
+    },
+    {
+      "path": "pages/p160.txt",
+      "size_bytes": 8479,
+      "sha256": "718813dab68d3521cd8eeb7d1d86eadedec4d4a6e05b36a5ba52fa89ef69062b"
+    },
+    {
+      "path": "pages/p161.txt",
+      "size_bytes": 2348,
+      "sha256": "1181dee3b590c3034e551fe76a2314e136d81b1f64fb3fd3d59bacf94337e4eb"
+    },
+    {
+      "path": "pages/p162.txt",
+      "size_bytes": 3633,
+      "sha256": "dafc35db7dacbb0fd84f9eba4763c5b99282dcabfc20ae67123b43fc7300e4d4"
+    },
+    {
+      "path": "pages/p163.txt",
+      "size_bytes": 2817,
+      "sha256": "f1de2caab7006a93a694594ff416449527429faa11311d72b10739fe15555ddd"
+    },
+    {
+      "path": "pages/p164.txt",
+      "size_bytes": 7588,
+      "sha256": "96874190525a0a7fc13bbc444f7f1ea86200e86a684f68560497fa546d1bf101"
+    },
+    {
+      "path": "pages/p165.txt",
+      "size_bytes": 4581,
+      "sha256": "c2d174f61699feb69b21f5884b994641a892536e6b3f4ac6d59d17a6397be7f3"
+    },
+    {
+      "path": "pages/p166.txt",
+      "size_bytes": 2962,
+      "sha256": "a3a626aab1a25d6c1672eb9fd615b9d9ccd321d64c2a2e539da3925687b8ba30"
+    },
+    {
+      "path": "pages/p167.txt",
+      "size_bytes": 9099,
+      "sha256": "38b1283259ea16f48ee29e0a802d4bf68b2147c7162560432fffe93332824b68"
+    },
+    {
+      "path": "pages/p168.txt",
+      "size_bytes": 2946,
+      "sha256": "b4f0ab6e713a91a74962a7bb7807dcb57ec901e2364c77c9244a751a0631db40"
+    },
+    {
+      "path": "pages/p169.txt",
+      "size_bytes": 3218,
+      "sha256": "130e468d20475a67ed2a38e095c854695cdbc2892fbd3e10d4b80734ba84e2b0"
+    },
+    {
+      "path": "pages/p170.txt",
+      "size_bytes": 3044,
+      "sha256": "f316ab68a83b984d47397dbf1c6483629495efe320c977b259537ac9a86cce80"
+    },
+    {
+      "path": "pages/p171.txt",
+      "size_bytes": 2893,
+      "sha256": "911834bb36ac79626be7d0ed877497186d0ce5b04d274ba4f4ba36918c886f98"
+    },
+    {
+      "path": "pages/p172.txt",
+      "size_bytes": 4047,
+      "sha256": "e45a6f3cc623ac1bc9c1629869f3f15b6e88a453a7e7df99362924d10aacde7c"
+    },
+    {
+      "path": "pages/p173.txt",
+      "size_bytes": 2350,
+      "sha256": "868bc6885fe0d3de83ddbfca288c953801729bcf6b8dc8a0089b67eee6c11181"
+    },
+    {
+      "path": "pages/p174.txt",
+      "size_bytes": 4285,
+      "sha256": "f40dd2c6b2e05d74f834bdf759dd5bc3539d22b376b28e30728903254797d2aa"
+    },
+    {
+      "path": "pages/p175.txt",
+      "size_bytes": 3815,
+      "sha256": "fa614f7cd5e23f77d7f09960e3ff8c8294446802271d18ee62fd24843b0c5118"
+    },
+    {
+      "path": "pages/p176.txt",
+      "size_bytes": 2170,
+      "sha256": "f3148710b5f44549c41f2156a2beabbee72d81a466d5a61ffe9557f1ae8919a4"
+    },
+    {
+      "path": "pages/p177.txt",
+      "size_bytes": 6722,
+      "sha256": "0686393ad73d62b5230eae7d17f070edca4fbc1c5cbb517bdf7a1cb6ec4c2810"
+    },
+    {
+      "path": "pages/p178.txt",
+      "size_bytes": 7634,
+      "sha256": "3b1b8472e01307b036b6a618bcedaefaa4b528decea637bafd7b48064faa995a"
+    },
+    {
+      "path": "pages/p179.txt",
+      "size_bytes": 8947,
+      "sha256": "3cec89340a195c7379c4ff9ce62da7a9ae6c92f48762e0941c83d90865bfece4"
+    },
+    {
+      "path": "pages/p180.txt",
+      "size_bytes": 8343,
+      "sha256": "7ce848c2325b43f6742e0fcd7046230aac548122e2af97680cf97c47ec147845"
+    },
+    {
+      "path": "pages/p181.txt",
+      "size_bytes": 7991,
+      "sha256": "a03e4e735bca19f118ae270799e2b38bcc618bc0c887927cedf7050d030f60d7"
+    },
+    {
+      "path": "pages/p182.txt",
+      "size_bytes": 7935,
+      "sha256": "f02498b0701d2446996936834a429ae5a4e250f83a354a225c5b2bd248d374c0"
+    },
+    {
+      "path": "pages/p183.txt",
+      "size_bytes": 8485,
+      "sha256": "8e803a667eb6f7b9242fd563c9885d8a598cb54bb60d5a03a798b2f6f060aa5a"
+    },
+    {
+      "path": "pages/p184.txt",
+      "size_bytes": 8001,
+      "sha256": "fd9876d41c1587eed7a6bba04d121d7a3070a7c293b39653a6b880b9545c084f"
+    },
+    {
+      "path": "pages/p185.txt",
+      "size_bytes": 8314,
+      "sha256": "84432b7b34800b812690bbc5b07e3b4700c01c6f09e5ca96531e94ce9472bd34"
+    },
+    {
+      "path": "pages/p186.txt",
+      "size_bytes": 7942,
+      "sha256": "4644fcaf5daebd9972795d5b9681f91db2e5bbcf626b28912c9bea565d81741a"
+    },
+    {
+      "path": "pages/p187.txt",
+      "size_bytes": 8703,
+      "sha256": "36da28af6e23a32ec57146391dc4c90d4f3232cc86db2dbc47a291a07b9ce591"
+    },
+    {
+      "path": "pages/p188.txt",
+      "size_bytes": 8010,
+      "sha256": "62c4f3aa596fef4797fc62e4905fddcb5d23e05377c63368c2ab6b3ec0cad7f2"
+    },
+    {
+      "path": "pages/p189.txt",
+      "size_bytes": 7895,
+      "sha256": "2e0d2f22d91ea888ba4af1e88a8363d425d0879d4ec5f19f5dd52e324dfdac77"
+    },
+    {
+      "path": "pages/p190.txt",
+      "size_bytes": 7607,
+      "sha256": "2cf11cf1d98abef053495081946a62bc77d2b8e0657eba912539fd95fc38f53e"
+    },
+    {
+      "path": "pages/p191.txt",
+      "size_bytes": 7810,
+      "sha256": "42a1adfe50e1434df81e27df3503ef79d5cc5cc249aa656a9fc21791cab0038f"
+    },
+    {
+      "path": "pages/p192.txt",
+      "size_bytes": 7382,
+      "sha256": "5ce33c88ca52527e275632e0a2998410007f678e51be8859191e1c5803807920"
+    },
+    {
+      "path": "pages/p193.txt",
+      "size_bytes": 5027,
+      "sha256": "427bdcc27eb2ee39287ff641b865bfddc6d14a3aedf6589e67b9c2979520c9cd"
+    },
+    {
+      "path": "pages/p194.txt",
+      "size_bytes": 4452,
+      "sha256": "4c26416e0cb4627a5cdb6b59b2823b23c5106378cd76143c94b7460f654d51f1"
+    },
+    {
+      "path": "pages/p195.txt",
+      "size_bytes": 5341,
+      "sha256": "bc4b3e86af541383e320f0133995bb787d0b7aa6b22ddfc6acda04d40240bc3f"
+    },
+    {
+      "path": "pages/p196.txt",
+      "size_bytes": 7106,
+      "sha256": "4f619793ab1bbb29ca3e365a3da3228f64ddb39d0becd37435a856a7712460c1"
+    },
+    {
+      "path": "pages/p197.txt",
+      "size_bytes": 3719,
+      "sha256": "e0a89ba58fea84b061d83a5667c6f060b3737635abd0330c590daf34a71853db"
+    },
+    {
+      "path": "pages/p198.txt",
+      "size_bytes": 3976,
+      "sha256": "f147782fedae05f7439e0463f6739565a2f23bf2b8db46420562c221efc349ee"
+    },
+    {
+      "path": "pages/p199.txt",
+      "size_bytes": 3273,
+      "sha256": "5adc77c62817798bf490b5a6200199b142b45688de0d27f29a341a4f66afb2b1"
+    },
+    {
+      "path": "pages/p200.txt",
+      "size_bytes": 3574,
+      "sha256": "433d2b09c7a17a2e1d3b5a1494b6cecb7bc4c2e7f0fbfeab0344b92e6ca84df3"
+    },
+    {
+      "path": "pages/p201.txt",
+      "size_bytes": 3169,
+      "sha256": "1d8b1814ba3f98038bb92e560fed8e4aac7bda9f5d8a41d004ea4d113968bf97"
+    },
+    {
+      "path": "pages/p202.txt",
+      "size_bytes": 3324,
+      "sha256": "d9c18eaf7c5b036f1adcda9ad5d7a93e083a2f00d63294d5519067bbd0255cd4"
+    },
+    {
+      "path": "pages/p203.txt",
+      "size_bytes": 3823,
+      "sha256": "dc1d87323cb790b606e9e3469b466b9a837245c42a718c9d46b423ac1619cb24"
+    },
+    {
+      "path": "pages/p204.txt",
+      "size_bytes": 5376,
+      "sha256": "9dd2109b76620bacf50b82bcf2fec6ccfd973760102d281c129ca8c0cc6bf84c"
+    },
+    {
+      "path": "pages/p205.txt",
+      "size_bytes": 4197,
+      "sha256": "4cdbf011a7af9277e35a7e87d6aade177b155b17ba77d3234b6de2988fd015f8"
+    },
+    {
+      "path": "pages/p206.txt",
+      "size_bytes": 4353,
+      "sha256": "e3a2cf0ebaef763a4706d4b2689a08eb1857b2e059300444c76dc5747d17c8d7"
+    },
+    {
+      "path": "pages/p207.txt",
+      "size_bytes": 2741,
+      "sha256": "fee2f8777657884fcb45b6e70dbc19f31ecd6861de63377c6f770511699cf140"
+    },
+    {
+      "path": "pages/p208.txt",
+      "size_bytes": 2688,
+      "sha256": "ce1ec31de22fdbee60ea0f74f95b967b7a9cd4045d5c6c900eb33929c1cedf11"
+    },
+    {
+      "path": "pages/p209.txt",
+      "size_bytes": 2928,
+      "sha256": "d457d265bce64028e87578f74043dc933ffca2ed09456c273c2aa5318368bfbf"
+    },
+    {
+      "path": "pages/p210.txt",
+      "size_bytes": 4108,
+      "sha256": "a23889289af2c38b04642de3acf56b1824eb9a1354d88d7d1536718721b31164"
+    },
+    {
+      "path": "pages/p211.txt",
+      "size_bytes": 2974,
+      "sha256": "cbb8039524b6ac679d8017a5d25de02709e418e1971fc2a3a1b7dcfaec4855c7"
+    },
+    {
+      "path": "pages/p212.txt",
+      "size_bytes": 3508,
+      "sha256": "3c0bf8d4144de986fcdd044fa492c4b765dd3392afd913d375d16440c111cfd0"
+    },
+    {
+      "path": "pages/p213.txt",
+      "size_bytes": 3331,
+      "sha256": "d62d5410885ce030528e3b6aca863653ac309bead8be30db8697cc435312a886"
+    },
+    {
+      "path": "pages/p214.txt",
+      "size_bytes": 3463,
+      "sha256": "c90b5adf908009f352e56495515047ee477ebc39d4b843dadb23328aaff9d3cc"
+    },
+    {
+      "path": "pages/p215.txt",
+      "size_bytes": 4762,
+      "sha256": "6c1d66c6ecca0cf1d9ec58569594562ab836b6cd7b8e2c5aaa66bf8edf646c6c"
+    },
+    {
+      "path": "pages/p216.txt",
+      "size_bytes": 3507,
+      "sha256": "952d5e497ef12f47d523a6fdad29a5b4fe92476e69ee6fec8954d7eb82c3df62"
+    },
+    {
+      "path": "pages/p217.txt",
+      "size_bytes": 4527,
+      "sha256": "34aa0f038f40848b0281c1af6aa7b7b950e140a6a561281cd7d5b9a9a632b1d8"
+    },
+    {
+      "path": "pages/p218.txt",
+      "size_bytes": 5900,
+      "sha256": "edeb3120cb6a57d160892a2de9ae8f2dea59d7774718eb0f03c2964eed0aa44e"
+    },
+    {
+      "path": "pages/p219.txt",
+      "size_bytes": 6056,
+      "sha256": "18f155bd6026bfd3072bf662e17a1414de187a585ed527834b0771564be53fd8"
+    },
+    {
+      "path": "pages/p220.txt",
+      "size_bytes": 5403,
+      "sha256": "4fc5f6228b84cf7bb51647e34b516373301808a954e33b7b82a85c9b2405306d"
+    },
+    {
+      "path": "pages/p221.txt",
+      "size_bytes": 4615,
+      "sha256": "b7227900da261261dbceafd95c9d39da43fdc87771ea07c2319d45b08a312b7c"
+    },
+    {
+      "path": "pages/p222.txt",
+      "size_bytes": 6543,
+      "sha256": "74d9d81a8eb5df4a918ccd296b62565a33b3a892b95f4b01cc9ed6598964f613"
+    },
+    {
+      "path": "pages/p223.txt",
+      "size_bytes": 5436,
+      "sha256": "99b4533d58bb0246d05f735baaa1ad52c6860152a599edd90d4e83e7f61f1d3d"
+    },
+    {
+      "path": "pages/p224.txt",
+      "size_bytes": 6643,
+      "sha256": "87c543e9b6f204a0a79bd52eeb520f8af0df8382c714e9c7d8d0943ebd5e661d"
+    },
+    {
+      "path": "pages/p225.txt",
+      "size_bytes": 6009,
+      "sha256": "369dd80167a25954c02ecca7342527a99341077c80013dc96a21c13850a8723a"
+    },
+    {
+      "path": "pages/p226.txt",
+      "size_bytes": 4091,
+      "sha256": "0c9a3bdfc41d3c50378d23dde0d81c8b6cc8d15d2f7587e264cc7c7482cb29ed"
+    },
+    {
+      "path": "pages/p227.txt",
+      "size_bytes": 3905,
+      "sha256": "ead7e838b37d1f588bb7a7f660b4b822dc24c3448da89b249a9305e26256cb6e"
+    },
+    {
+      "path": "pages/p228.txt",
+      "size_bytes": 2852,
+      "sha256": "3bb888a0439a345c77d9bb3b19a7af9a00c7c341a8957d4a4ea144699dc5bf44"
+    },
+    {
+      "path": "pages/p229.txt",
+      "size_bytes": 3586,
+      "sha256": "0609c2743aec6714ccfbe60d09cad01f1a96f6dc25dd153bd44e97bf8d4d6ab1"
+    },
+    {
+      "path": "pages/p230.txt",
+      "size_bytes": 3825,
+      "sha256": "f5550fba3eda86ff9ff659ace2486fc31439a513e340b3194261a51882b4c5ae"
+    },
+    {
+      "path": "pages/p231.txt",
+      "size_bytes": 5366,
+      "sha256": "2758701808bab7a265a715965eb04d59dd1900abb7014cec985c6811737a95b7"
+    },
+    {
+      "path": "pages/p232.txt",
+      "size_bytes": 3553,
+      "sha256": "d276a9aa003f388cee35991bf62d2912242b5efbda9d7af8309c0a8a6a11ae11"
+    },
+    {
+      "path": "pages/p233.txt",
+      "size_bytes": 4550,
+      "sha256": "25896a74572b38705ab63e0c4f47f7d3ce90dd98081c5f33e9c7a32e6acd6773"
+    },
+    {
+      "path": "pages/p234.txt",
+      "size_bytes": 5857,
+      "sha256": "7e3aed795d7dbb19acc343e41364f01a565172b30f4351d2136957412a933363"
+    },
+    {
+      "path": "pages/p235.txt",
+      "size_bytes": 4372,
+      "sha256": "ad69d0507745ea3afde08ee229c59fc2e7af532533afd3fd76d7245143b13f78"
+    },
+    {
+      "path": "pages/p236.txt",
+      "size_bytes": 3920,
+      "sha256": "5ae84f14aed673163141da1785c0707bd946e338a49ee9995ea99ef7d62f3b95"
+    },
+    {
+      "path": "pages/p237.txt",
+      "size_bytes": 4214,
+      "sha256": "f990470be79198d23b2b53f17887010e2f2ddeb8f64f79ff6182f7fc07c56427"
+    },
+    {
+      "path": "pages/p238.txt",
+      "size_bytes": 4115,
+      "sha256": "3f1b264e417eba5f2473cb1e1df984e23bc688311fcf62e9d53bb89c59db362b"
+    },
+    {
+      "path": "pages/p239.txt",
+      "size_bytes": 3406,
+      "sha256": "32b9a70eb9f448e9729f8e829d52d627e7720ec9841f5ff11efcac394115730f"
+    },
+    {
+      "path": "pages/p240.txt",
+      "size_bytes": 3293,
+      "sha256": "a5915288cd8347815ef4bfec0ca1ec33b6dc3f1cf6aec00ceea46b4ce8eb96fb"
+    },
+    {
+      "path": "pages/p241.txt",
+      "size_bytes": 3797,
+      "sha256": "d64fbc44632a659687a4b48689a11bebf5ff74334c6e14745079540eee900cf7"
+    },
+    {
+      "path": "pages/p242.txt",
+      "size_bytes": 6992,
+      "sha256": "45e8e67cefae430ad31a3aac83868f3dcd9d02b832c580d811dcec82d46c02ae"
+    },
+    {
+      "path": "pages/p243.txt",
+      "size_bytes": 3586,
+      "sha256": "29c28ef08c4b22c88d917a8ed2acda54657d4e8d874d7c367ec193b41447ea81"
+    },
+    {
+      "path": "pages/p244.txt",
+      "size_bytes": 3969,
+      "sha256": "bab897a3bfb480a7e5e6e0f438e8104dc2bb9b44861d42e5b292e5b7f4698f06"
+    },
+    {
+      "path": "pages/p245.txt",
+      "size_bytes": 5624,
+      "sha256": "d86013d064138309dc5690b8f78757084dd7d46ce24990efe931c95969abd81b"
+    },
+    {
+      "path": "pages/p246.txt",
+      "size_bytes": 4023,
+      "sha256": "1d6eaf1800b8f04e0a78e74216841bc9080aa6da5ec917275b762cc5c5e68b4b"
+    },
+    {
+      "path": "pages/p247.txt",
+      "size_bytes": 3347,
+      "sha256": "caf8013e9f0a5c23ba0e1cdb32726f98fc947cd6b916123f2ce3d479fce93999"
+    },
+    {
+      "path": "pages/p248.txt",
+      "size_bytes": 3566,
+      "sha256": "e5edd7e6f411c8c84632a067a908c6c51aa73cd6b6eba309f1d28d40e9a73c7b"
+    },
+    {
+      "path": "pages/p249.txt",
+      "size_bytes": 4158,
+      "sha256": "8cb6814bc56b483714eda013927c9319fd3eeb6713f6e984cf091f1eb29de7f4"
+    },
+    {
+      "path": "pages/p250.txt",
+      "size_bytes": 3937,
+      "sha256": "034b315a907f56190153ea8ecf1102593b0d62c90e7332953df4b66282fd55b7"
+    },
+    {
+      "path": "pages/p251.txt",
+      "size_bytes": 5018,
+      "sha256": "b8c507a9d1fd4c089766b4c30bb52869452cc1e5a829ef4e7a53116d8e046683"
+    },
+    {
+      "path": "pages/p252.txt",
+      "size_bytes": 5185,
+      "sha256": "22c035ca330f4ca57e1be58c3b78b3d6c7c12233837de9d559b57d0b8f93e8fd"
+    },
+    {
+      "path": "pages/p253.txt",
+      "size_bytes": 9007,
+      "sha256": "1e311887d1d272b9ff2eb26568d0a1be4b7b11b44b1e0708ed1762bb8a2434d8"
+    },
+    {
+      "path": "pages/p254.txt",
+      "size_bytes": 9823,
+      "sha256": "1ae9660f83f3541c372ed466f8024e3e1a7ce2ac837e32532f3ddd135ceecb07"
+    },
+    {
+      "path": "pages/p255.txt",
+      "size_bytes": 9715,
+      "sha256": "816d4b6d64139fd5efa4fe7b18b8650c70f89fea7a9a4ab9519bb473e8cfd434"
+    },
+    {
+      "path": "pages/p256.txt",
+      "size_bytes": 4204,
+      "sha256": "dd108bb664026ccc35a6aa37d1f92fdca07385b281e23e82e3e8fa712fc6a4ec"
+    },
+    {
+      "path": "pages/p257.txt",
+      "size_bytes": 2825,
+      "sha256": "b2f55f5caa94c3125bcf24e6ff4d38670ca7ea2dd15c2239558861b62350cb6f"
+    },
+    {
+      "path": "pages/p258.txt",
+      "size_bytes": 5754,
+      "sha256": "53d6e15fc592a761cb5ee48497dc749f9876ac210ea6986a607ac67a1634492a"
+    },
+    {
+      "path": "pages/p259.txt",
+      "size_bytes": 5232,
+      "sha256": "9b80a8481015e5e87d64a1808d46fe3964181dfebe26bfcb1c2d3902d3506b4d"
+    },
+    {
+      "path": "pages/p260.txt",
+      "size_bytes": 7418,
+      "sha256": "01fd31aa8c2943ecf6a280ec5eb1b20746b7e36ea62ef4d452ed7b3ef148ae6b"
+    },
+    {
+      "path": "pages/p261.txt",
+      "size_bytes": 8274,
+      "sha256": "b6bd9422e0d08485a750180ea524eda8ebf00d10b73712b0dd729ecc79abede3"
+    },
+    {
+      "path": "pages/p262.txt",
+      "size_bytes": 7753,
+      "sha256": "79acc352f2592f46cefa4142f2cbc27fbf10033b973fd2fbe02cb13d07f1fc91"
+    },
+    {
+      "path": "pages/p263.txt",
+      "size_bytes": 6498,
+      "sha256": "c69f28ed1b3fda91d61c13f25c4835a24b2b9e53b17531057a0fa313278b18ea"
+    },
+    {
+      "path": "pages/p264.txt",
+      "size_bytes": 5622,
+      "sha256": "67107605c08f91b0f6cb4ae10792cfee5e44f56af0f3b8c647941f5150794c19"
+    },
+    {
+      "path": "pages/p265.txt",
+      "size_bytes": 6083,
+      "sha256": "416de2fe147be9f0027b2ac706ca6166c28898eb218eec82148e7d19e184ca50"
+    },
+    {
+      "path": "pages/p266.txt",
+      "size_bytes": 9445,
+      "sha256": "6c14bc89e4f98991d0174ebf8bfe1484cf321e074351b58e3971170a60140395"
+    },
+    {
+      "path": "pages/p267.txt",
+      "size_bytes": 8969,
+      "sha256": "c81d6a5e8a6a24a3fd9281452821c2ebcdd50f3fca4961f69657a6d1fa3fcf1a"
+    },
+    {
+      "path": "pages/p268.txt",
+      "size_bytes": 4971,
+      "sha256": "1f7ae5f0da4682a4c818f3a60837ae63d46216c086fdfcf5313d0e489feeff38"
+    },
+    {
+      "path": "pages/p269.txt",
+      "size_bytes": 8603,
+      "sha256": "d9fe88dafcb013223cc7400144421d4d25ab813067f7e85e7de5f4bc4e2abc80"
+    },
+    {
+      "path": "pages/p270.txt",
+      "size_bytes": 5068,
+      "sha256": "cc692c767410e153a7a3cf4aa065078f9c7ebebf6ee1946a370b4a34ccdfe436"
+    },
+    {
+      "path": "pages/p271.txt",
+      "size_bytes": 4899,
+      "sha256": "bc6433ce23284a77bb5111d05f394c9d1f316ec3a27f0031efec5a4faa15d720"
+    },
+    {
+      "path": "pages/p272.txt",
+      "size_bytes": 1887,
+      "sha256": "0db79faa8f21aa04eb972865105c28ef2d4f5b98d5b9e41d910accd54305b22c"
+    },
+    {
+      "path": "pages/p273.txt",
+      "size_bytes": 1167,
+      "sha256": "20060899d4779e12793f7d5c543294b047e7e646f0b5dbaaf42c76ecf25a1ada"
+    },
+    {
+      "path": "pages/p274.txt",
+      "size_bytes": 3502,
+      "sha256": "01dab2e285385af88cec0ad7307e9d1540550479a0de447c148e036d50458be3"
+    },
+    {
+      "path": "pages/p275.txt",
+      "size_bytes": 3355,
+      "sha256": "600bdad1665753b1261f4befa5134e49737b97470a7c8a36df68504f59e986d1"
+    },
+    {
+      "path": "pages/p276.txt",
+      "size_bytes": 4430,
+      "sha256": "61fa560e0fdc1124c338b4e80e074f1046f2a19e251a8567f5ba2ed8eb6b4612"
+    },
+    {
+      "path": "pages/p277.txt",
+      "size_bytes": 4000,
+      "sha256": "f1499107322d0182a21896d88be8d5b7b8fad8a61dec3fa207bb13f29ddfb92d"
+    },
+    {
+      "path": "pages/p278.txt",
+      "size_bytes": 4016,
+      "sha256": "17466219dfefc755555c798f93c246098c8f7e50b55693e473ebccfa577b8751"
+    },
+    {
+      "path": "pages/p279.txt",
+      "size_bytes": 4026,
+      "sha256": "4ee4c873ac170958c741ce9639d8899e8fda2cb4214f8cff010c4896e9caf127"
+    },
+    {
+      "path": "pages/p280.txt",
+      "size_bytes": 2375,
+      "sha256": "a4cfc4354b1ce2e301087b646602b106cb0f08b5364b2d52a971e4bf9ffffdcb"
+    },
+    {
+      "path": "pages/p281.txt",
+      "size_bytes": 10886,
+      "sha256": "525a3cdfc533106b3ffb731c13617e062aae4c4e1b11faf931a98b1995b38e97"
+    },
+    {
+      "path": "pages/p282.txt",
+      "size_bytes": 7825,
+      "sha256": "1e5eec8f1a4f2247870b5ac93297180a708314cc577cfff09620df1493605501"
+    },
+    {
+      "path": "pages/p283.txt",
+      "size_bytes": 8598,
+      "sha256": "f3d0c951521fcc07dae3c051f55fab8f9c7a7a76cecbb5ee794308481429c602"
+    },
+    {
+      "path": "pages/p284.txt",
+      "size_bytes": 9633,
+      "sha256": "b33e4d39324018a74d425eff4ae5f15d2c2593cee6407f5c3dbe445588accc1a"
+    },
+    {
+      "path": "pages/p285.txt",
+      "size_bytes": 9261,
+      "sha256": "3354947fc2e046a86c7cf2dde5aa90695d3f63c3871e2d89a9e0d1d5751b9fc4"
+    },
+    {
+      "path": "pages/p286.txt",
+      "size_bytes": 9018,
+      "sha256": "fbfcf6c242d15959c1f869a04c801b3a58eae3e80c2aef15f0452972262986d1"
+    },
+    {
+      "path": "pages/p287.txt",
+      "size_bytes": 8560,
+      "sha256": "e5b7680615fff277c3007ece0d3648be5d2c0f641831b961237c9a9d05e111a2"
+    },
+    {
+      "path": "pages/p288.txt",
+      "size_bytes": 8188,
+      "sha256": "07c55546230dc93f1b4ba34c0bfe291b852d048e08749cbab66fbeadac37d9df"
+    },
+    {
+      "path": "pages/p289.txt",
+      "size_bytes": 7884,
+      "sha256": "521112c65f4fba48c9d612a6e2084c013f5d7d44828887d4c916b058d02bee26"
+    },
+    {
+      "path": "pages/p290.txt",
+      "size_bytes": 7659,
+      "sha256": "267f67162e92eb43eff970a3516bf06a36216c8128945debc13a7fa29edaa82e"
+    },
+    {
+      "path": "pages/p291.txt",
+      "size_bytes": 8276,
+      "sha256": "b4c94b8348b84c9ce32bcd86c083b0be9f1b8e1d96a779f910b74a6fcda90886"
+    },
+    {
+      "path": "pages/p292.txt",
+      "size_bytes": 7700,
+      "sha256": "9157a8fb0b8083cf272a77d4158e7a91d6ee4e6de1a14a8cf5f29d84892c1f1e"
+    },
+    {
+      "path": "pages/p293.txt",
+      "size_bytes": 7800,
+      "sha256": "58ec3d4e7b45c1cb454075e010a914b1539473b9d4f576d9235e3ce99fb1c3d0"
+    },
+    {
+      "path": "pages/p294.txt",
+      "size_bytes": 8557,
+      "sha256": "65f7454afee9a8730c17e777307b68a0a77ae6793dab611a20d7dde247cc936c"
+    },
+    {
+      "path": "pages/p295.txt",
+      "size_bytes": 8292,
+      "sha256": "1afc7e50cd9937534aa689da3306c8a6300646dea2fd0e73b3a780bf1e7a0a98"
+    },
+    {
+      "path": "pages/p296.txt",
+      "size_bytes": 8351,
+      "sha256": "1eba1f0018d64d189257736528b015950445b29bd6970afa7731472ccb94cfbc"
+    },
+    {
+      "path": "pages/p297.txt",
+      "size_bytes": 7538,
+      "sha256": "5c9d4e5601c8feaaceb4c8e3c224327fc6be624e92b9cae1c577690487bcc3be"
+    },
+    {
+      "path": "pages/p298.txt",
+      "size_bytes": 7785,
+      "sha256": "e3ab915030ab425fa2966634d0db52303f03713f2a13a3e2d91c9ba44f99e7ae"
+    },
+    {
+      "path": "pages/p299.txt",
+      "size_bytes": 7915,
+      "sha256": "567baf647f8c974d977c6d327941cd3ebc01b71e6278cfe8f5fbebb8532cd58c"
+    },
+    {
+      "path": "pages/p300.txt",
+      "size_bytes": 6052,
+      "sha256": "0ee1233b4a587e44c8fa799b2ab3ef79264412905b2744248beeea6400694519"
+    },
+    {
+      "path": "pages/p301.txt",
+      "size_bytes": 4366,
+      "sha256": "c2464180b722393a7c7b658fa53288633e5488220d8b25b29275fbcb865373c8"
+    },
+    {
+      "path": "pages/p302.txt",
+      "size_bytes": 5935,
+      "sha256": "ca84f06641abad80aa63b0566bb03f73319e777e6b04810475d3ecac52898cd0"
+    },
+    {
+      "path": "pages/p303.txt",
+      "size_bytes": 6495,
+      "sha256": "751bd009be5b8ae03d406a334651df3a4ceeb10ff88b196e85a9e475b31a1065"
+    },
+    {
+      "path": "pages/p304.txt",
+      "size_bytes": 3614,
+      "sha256": "02665f66df2675b1c7ed72e8ead822310ce72d5e3e80bfed5838de3e2f7a71c8"
+    },
+    {
+      "path": "pages/p305.txt",
+      "size_bytes": 3713,
+      "sha256": "f091d426177f4ac53d7f8ff5700100605072d6291d6b31325d94e01425de299e"
+    },
+    {
+      "path": "pages/p306.txt",
+      "size_bytes": 2819,
+      "sha256": "539a63736624064dfec154309153801db69425111a9524e2dcc1435a9a8b44ed"
+    },
+    {
+      "path": "pages/p307.txt",
+      "size_bytes": 4795,
+      "sha256": "52478b3549740e6c083f86f2695ed66d3e3d2f2024199d7e98988a6958ae2335"
+    },
+    {
+      "path": "pages/p308.txt",
+      "size_bytes": 6804,
+      "sha256": "33568bfc053af4a26fd592ea2af7d98a1e422683c6b792f3e5aa86060c51e7c0"
+    },
+    {
+      "path": "pages/p309.txt",
+      "size_bytes": 6056,
+      "sha256": "9ded80db17fcfa1234c75390fc8b37512c012886fd198e13b766caf444988ad0"
+    },
+    {
+      "path": "pages/p310.txt",
+      "size_bytes": 3240,
+      "sha256": "91e9acd8424a135e81c5b5f7fbf71beee8733bbfc0d99d2bf43c7d81e0a6248d"
+    },
+    {
+      "path": "pages/p311.txt",
+      "size_bytes": 3943,
+      "sha256": "1e91de08cb05c777cc1673feea69ff4c5fb1c9f172634a411855a450dab7172d"
+    },
+    {
+      "path": "pages/p312.txt",
+      "size_bytes": 3724,
+      "sha256": "36d9b3e78928f73d4a22e04694f56e736a6fda9bd08e42107897ec629b3029eb"
+    },
+    {
+      "path": "pages/p313.txt",
+      "size_bytes": 4874,
+      "sha256": "ed76ac722028a1fca307bc035f204116e7eead63345dc38130680adc3cbccf1f"
+    },
+    {
+      "path": "pages/p314.txt",
+      "size_bytes": 4283,
+      "sha256": "a44a48d2a4fe2d1c85c1957a86ed4d9feda4635908b7ee9ab6db63f6a3fa0aad"
+    },
+    {
+      "path": "pages/p315.txt",
+      "size_bytes": 3655,
+      "sha256": "f7fe4318531a840b065486878999eab4f78c365a44aacb738fde29303b105de3"
+    },
+    {
+      "path": "pages/p316.txt",
+      "size_bytes": 4382,
+      "sha256": "05e66d7c4a8fb95469e11e1104dd7535996891b2566c7d1028bc10971738df59"
+    },
+    {
+      "path": "pages/p317.txt",
+      "size_bytes": 4194,
+      "sha256": "dc012b85987aa7c751064dbd3647e8c2694c7cbd5b12e305be3a0cc3d74b8d07"
+    },
+    {
+      "path": "pages/p318.txt",
+      "size_bytes": 4489,
+      "sha256": "c0fa9f61a5716bac7c0d5afb9fc4d10d695a680b3c3d58e504afafbf9419934d"
+    },
+    {
+      "path": "pages/p319.txt",
+      "size_bytes": 6201,
+      "sha256": "b2d292e6204998ef52f4abe4d9b70763b6137945249c20f9c85c8d3a7810d4b1"
+    },
+    {
+      "path": "pages/p320.txt",
+      "size_bytes": 2972,
+      "sha256": "4686f7b12bb2836b9f99abf18ce6af6f52dcff59f3b2c1cbd818cfacf728ebbe"
+    },
+    {
+      "path": "pages/p321.txt",
+      "size_bytes": 3933,
+      "sha256": "99ddf908916c47bb60ed180a3f76779a9ef8ae48d79fe7beb57ed59edc1b8a1b"
+    },
+    {
+      "path": "pages/p322.txt",
+      "size_bytes": 3162,
+      "sha256": "880bd320f0bb69dc07f8ec59a886dd015475257dc6f19935e8c98cc0f84d4f99"
+    },
+    {
+      "path": "pages/p323.txt",
+      "size_bytes": 2693,
+      "sha256": "ea2586c5d893511216dff321885d37f36108b0bb4484475d55ec31b085488b88"
+    },
+    {
+      "path": "pages/p324.txt",
+      "size_bytes": 4790,
+      "sha256": "ace97f58143f6ef1036baeac7aac28d0215d18ba8ac90fee16d2e31fdce94071"
+    },
+    {
+      "path": "pages/p325.txt",
+      "size_bytes": 4808,
+      "sha256": "cc026639ef838a8f71f8b43985598b8e636b6f4875a3e0f345a45a4a3bfed5fa"
+    },
+    {
+      "path": "pages/p326.txt",
+      "size_bytes": 2307,
+      "sha256": "afe51aa258c0ff54c4326f56bcb82a16d5249584e18c564f9e5c0b05daa56da0"
+    },
+    {
+      "path": "pages/p327.txt",
+      "size_bytes": 4004,
+      "sha256": "d6adc775de99df3efd455e6710b77f131ad03d85c571a2e75d7e2fd9cdd9f8af"
+    },
+    {
+      "path": "pages/p328.txt",
+      "size_bytes": 3283,
+      "sha256": "22ac5486d4a6aa7e76a177d86123adfa83a0a1309f5efc52a62470638a9ddbb5"
+    },
+    {
+      "path": "pages/p329.txt",
+      "size_bytes": 2784,
+      "sha256": "8a7ac267671e54fd4a1a5f3e42b7c0c93c8883ef968569a16b35aa241f409e8c"
+    },
+    {
+      "path": "pages/p330.txt",
+      "size_bytes": 4589,
+      "sha256": "435deaf0403cfa3b1fb75cccfeb7c35da9066836c1856123a8ddbd78cebc699e"
+    },
+    {
+      "path": "pages/p331.txt",
+      "size_bytes": 4891,
+      "sha256": "2196e7db79ff0521e4363d35742ff2491a4df5f7c0dbcc88609c2cfe6849cdc9"
+    },
+    {
+      "path": "pages/p332.txt",
+      "size_bytes": 4553,
+      "sha256": "41eda8f8619960646dd9d94081e0ded091414548ed3eb84d4bfa7173634d02a8"
+    },
+    {
+      "path": "pages/p333.txt",
+      "size_bytes": 4743,
+      "sha256": "e96108fcdc031733acff6e155dc70d8175cf2ac67df0b1ec74276eb559ff24b0"
+    },
+    {
+      "path": "pages/p334.txt",
+      "size_bytes": 6565,
+      "sha256": "0d66d094b6340ef5453a1f8714c384c4bcec88b956d1f1f5b172959dfd302d3a"
+    },
+    {
+      "path": "pages/p335.txt",
+      "size_bytes": 5892,
+      "sha256": "822eb0dd8950c20bb8f9db86fffdbac3b3a711df700ac40313e1b40de5087dd1"
+    },
+    {
+      "path": "pages/p336.txt",
+      "size_bytes": 4470,
+      "sha256": "90c992caaccd000206509d416d09ef73ea58e8ddc76bd011c4e9fa52bf44c61c"
+    },
+    {
+      "path": "pages/p337.txt",
+      "size_bytes": 4401,
+      "sha256": "1fb25d0475ba1d5b9698ce51e374d03d14bc552f54b6fa56ee7c9ff94a96e393"
+    },
+    {
+      "path": "pages/p338.txt",
+      "size_bytes": 3590,
+      "sha256": "f5e423a4502519f2507ce9cbef82dfe9d99b0794667c93f8ea5a0907dc4f93c1"
+    },
+    {
+      "path": "pages/p339.txt",
+      "size_bytes": 4934,
+      "sha256": "076c2d07043f34e81524949aee83012daf9f0a4b94db99d8e0502dfd04b46a51"
+    },
+    {
+      "path": "pages/p340.txt",
+      "size_bytes": 5465,
+      "sha256": "ef13fea902e1cb0109074193de02f7177f3c7b7139f1e3dbe9f32980d4963a73"
+    },
+    {
+      "path": "pages/p341.txt",
+      "size_bytes": 3206,
+      "sha256": "14de00efda24a318fd749a9bb2e6c1945def974de6851b1591ecffc63432da8f"
+    },
+    {
+      "path": "pages/p342.txt",
+      "size_bytes": 5249,
+      "sha256": "1a36a079f594ffd82f0a0c44e7f94fdee24aa7e99aca72b03b0dd89c2a3ffb77"
+    },
+    {
+      "path": "pages/p343.txt",
+      "size_bytes": 7275,
+      "sha256": "c0954f4488912bfd9047475ffc59e485dc776fc1355b51d6c2fb0018c26ddca7"
+    },
+    {
+      "path": "pages/p344.txt",
+      "size_bytes": 2317,
+      "sha256": "cea7918e979125964e7dbfcd6a7671cd68c5d0d73c4350b2da94db6be36aa3f1"
+    },
+    {
+      "path": "pages/p345.txt",
+      "size_bytes": 2170,
+      "sha256": "8da104b82049e0c6d1b41093df1b30c69fce797682e7d5d5ce2973385acce882"
+    },
+    {
+      "path": "pages/p346.txt",
+      "size_bytes": 2036,
+      "sha256": "82d1720ecc8fa0e7e9b8b3c3d18902698a2ea0ee4bc97e38f996e5a0073cdaae"
+    },
+    {
+      "path": "pages/p347.txt",
+      "size_bytes": 2418,
+      "sha256": "a26df6520b4f60d526c8a249fbb7a05e4ad9f4046d828c3794fc5c8e0c44d60b"
+    },
+    {
+      "path": "pages/p348.txt",
+      "size_bytes": 6585,
+      "sha256": "d70d533ccd30b814486eb4265c550af44a6f5d797eb25e3f2b5150b68ddf7d7b"
+    },
+    {
+      "path": "pages/p349.txt",
+      "size_bytes": 2969,
+      "sha256": "c416d621567696bba64272e8581cc54a8601218e5af3ab0573c69f5aa46cf6f9"
+    },
+    {
+      "path": "pages/p350.txt",
+      "size_bytes": 3036,
+      "sha256": "383839e9e7c6d80d51f0971b853a0563562f0deb45b8307724f78f31eb9964a5"
+    },
+    {
+      "path": "pages/p351.txt",
+      "size_bytes": 3365,
+      "sha256": "061c58e7fcbddab34f58a743589032c69ef7942298d84f53291f1e1199aded75"
+    },
+    {
+      "path": "pages/p352.txt",
+      "size_bytes": 2876,
+      "sha256": "ab3dcdc8a630043b8e2e652a33061f3a0cfef5e64ad263c4084360b5d1f99885"
+    },
+    {
+      "path": "pages/p353.txt",
+      "size_bytes": 3602,
+      "sha256": "c446f5762029a6c0cb715ac9ab31fa60c5f87fbb7ef5e40380313d2df8370688"
+    },
+    {
+      "path": "pages/p354.txt",
+      "size_bytes": 3060,
+      "sha256": "51e4729abd13171bcecfddf5cd2f186507f5f376dff40497cdaf432b9e1773b0"
+    },
+    {
+      "path": "pages/p355.txt",
+      "size_bytes": 3620,
+      "sha256": "31699556a775e63045011c41d5972c3b7e58fa44b06c4e8996c119e3c09f24a2"
+    },
+    {
+      "path": "pages/p356.txt",
+      "size_bytes": 3146,
+      "sha256": "e5193c3d90722cacea6560c8b74c464ea1bf169764db08056949c8480c5509a7"
+    },
+    {
+      "path": "pages/p357.txt",
+      "size_bytes": 3383,
+      "sha256": "5d4502d6d5fb5b25be872b60474310f1b5bed0e5305171d3e3cee716658af984"
+    },
+    {
+      "path": "pages/p358.txt",
+      "size_bytes": 3086,
+      "sha256": "cce0d8760e2bc343594a174ea379cef3cd24b47de34c973b9256c69eda3a9bce"
+    },
+    {
+      "path": "pages/p359.txt",
+      "size_bytes": 2901,
+      "sha256": "eed79fdfe8af5c4cb04ec2968f5e8682b241544ae232877f638157a4d6979a60"
+    },
+    {
+      "path": "pages/p360.txt",
+      "size_bytes": 6122,
+      "sha256": "30e175c0fa66f808f9d3e8e64614ecad0f5f4444647cc0d98c844db50ac12dd8"
+    },
+    {
+      "path": "pages/p361.txt",
+      "size_bytes": 3988,
+      "sha256": "8fa93ea0aeea049522431dd67079adc6c8a9529e2eb7bf1f74834ae502cd1be1"
+    },
+    {
+      "path": "pages/p362.txt",
+      "size_bytes": 3647,
+      "sha256": "2e2569f2b513c7a68ae7e39ee4aace7f0286ff3c6b7a7ebd78c4ad1724eafb4f"
+    },
+    {
+      "path": "pages/p363.txt",
+      "size_bytes": 5403,
+      "sha256": "1f2bd25f757cf69c17e2bb7c3be57eb25caddcc7f39ad548b944ba5e0a3721b5"
+    },
+    {
+      "path": "pages/p364.txt",
+      "size_bytes": 4392,
+      "sha256": "5501a7e1f1a179704637c0044854fe9d30df4e80fde01d38d70d6d8e274faacb"
+    },
+    {
+      "path": "pages/p365.txt",
+      "size_bytes": 7603,
+      "sha256": "34dd15ee909ed803bbcfa6170e6098ca6b16cb756222d76782e41aa695e00536"
+    },
+    {
+      "path": "pages/p366.txt",
+      "size_bytes": 9893,
+      "sha256": "e239069d968404c7cf41bc6f4895a8c76791222f804e0594a9ab935c9408e7c7"
+    },
+    {
+      "path": "pages/p367.txt",
+      "size_bytes": 10069,
+      "sha256": "cd0edc8cb10d6ab4e44aabddeaaa84f11902b4d116e70149c4ad07c29651b9e6"
+    },
+    {
+      "path": "pages/p368.txt",
+      "size_bytes": 4462,
+      "sha256": "4a48eecde778f26f93315931918c46030f3b7f5a3cd75ef7aeba9633464d0862"
+    },
+    {
+      "path": "pages/p369.txt",
+      "size_bytes": 5142,
+      "sha256": "8b2d362e40d2fc087bd7ecc644fa4de02b1d2f27160b19d20571f4251c79e3fa"
+    },
+    {
+      "path": "pages/p370.txt",
+      "size_bytes": 2676,
+      "sha256": "7072d792034e327bbbd7ef8ae503f335c29300bcbf12bb616dd07d0c8bce96dc"
+    },
+    {
+      "path": "pages/p371.txt",
+      "size_bytes": 5629,
+      "sha256": "243a910320f18db2bcca2d87753e54968b82ad8bf70f84a13a88024e08a6b008"
+    },
+    {
+      "path": "pages/p372.txt",
+      "size_bytes": 9201,
+      "sha256": "7b907bf410ddc94e57471b3b2d59902e1824f74ed66c8a5b51c137f049425869"
+    },
+    {
+      "path": "pages/p373.txt",
+      "size_bytes": 8754,
+      "sha256": "d3d30959246251bee23c4c4cc7bc98f00d4c72efc9a65f4ea82efc087596a4e2"
+    },
+    {
+      "path": "pages/p374.txt",
+      "size_bytes": 1966,
+      "sha256": "0757b593890ccfe32ab94b0eae539ca28e5a6ee7df8c9e2c553f96000a1cb9c7"
+    },
+    {
+      "path": "pages/p375.txt",
+      "size_bytes": 941,
+      "sha256": "d9513cd7edecaefe4a8c275a17030ba8e2f732d1e03eb135fe2d068e513da979"
+    },
+    {
+      "path": "pages/p376.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pages/p377.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pages/p378.txt",
+      "size_bytes": 168,
+      "sha256": "052341910dafc52d8550ca75820bf8081058ec6c23a365a12674906e068ed7f0"
+    }
+  ],
+  "condition_6_native_legibility": {
+    "criterion": "pdf_page <= 30 with >=25 3+ letter ASCII words and no replacement/CID glyphs -> LEGIBLE_NATIVE; non-empty garbled/custom-font pages -> GARBLED_GLYPH; empty -> NO_NATIVE_TEXT (override manually if any later page is verified legible)",
+    "total_pages": 378,
+    "counts": {
+      "LEGIBLE_NATIVE": 4,
+      "GARBLED_GLYPH": 372,
+      "NO_NATIVE_TEXT": 2
+    },
+    "pages": [
+      {
+        "pdf_page": 1,
+        "class": "LEGIBLE_NATIVE",
+        "chars": 1420,
+        "alpha_words_3plus": 160
+      },
+      {
+        "pdf_page": 2,
+        "class": "LEGIBLE_NATIVE",
+        "chars": 527,
+        "alpha_words_3plus": 47
+      },
+      {
+        "pdf_page": 3,
+        "class": "GARBLED_GLYPH",
+        "chars": 72,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 4,
+        "class": "GARBLED_GLYPH",
+        "chars": 186,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 5,
+        "class": "GARBLED_GLYPH",
+        "chars": 424,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 6,
+        "class": "GARBLED_GLYPH",
+        "chars": 678,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 7,
+        "class": "GARBLED_GLYPH",
+        "chars": 5483,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 8,
+        "class": "LEGIBLE_NATIVE",
+        "chars": 1246,
+        "alpha_words_3plus": 119
+      },
+      {
+        "pdf_page": 9,
+        "class": "GARBLED_GLYPH",
+        "chars": 1764,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 10,
+        "class": "GARBLED_GLYPH",
+        "chars": 2287,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 11,
+        "class": "GARBLED_GLYPH",
+        "chars": 2226,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 12,
+        "class": "GARBLED_GLYPH",
+        "chars": 2237,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 13,
+        "class": "GARBLED_GLYPH",
+        "chars": 17,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 14,
+        "class": "GARBLED_GLYPH",
+        "chars": 2372,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 15,
+        "class": "GARBLED_GLYPH",
+        "chars": 2001,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 16,
+        "class": "GARBLED_GLYPH",
+        "chars": 2274,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 17,
+        "class": "GARBLED_GLYPH",
+        "chars": 4879,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 18,
+        "class": "GARBLED_GLYPH",
+        "chars": 543,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 19,
+        "class": "GARBLED_GLYPH",
+        "chars": 458,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 20,
+        "class": "GARBLED_GLYPH",
+        "chars": 3000,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 21,
+        "class": "LEGIBLE_NATIVE",
+        "chars": 2524,
+        "alpha_words_3plus": 261
+      },
+      {
+        "pdf_page": 22,
+        "class": "GARBLED_GLYPH",
+        "chars": 1137,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 23,
+        "class": "GARBLED_GLYPH",
+        "chars": 1492,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 24,
+        "class": "GARBLED_GLYPH",
+        "chars": 294,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 25,
+        "class": "GARBLED_GLYPH",
+        "chars": 2649,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 26,
+        "class": "GARBLED_GLYPH",
+        "chars": 3687,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 27,
+        "class": "GARBLED_GLYPH",
+        "chars": 1854,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 28,
+        "class": "GARBLED_GLYPH",
+        "chars": 1930,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 29,
+        "class": "GARBLED_GLYPH",
+        "chars": 2887,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 30,
+        "class": "GARBLED_GLYPH",
+        "chars": 963,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 31,
+        "class": "GARBLED_GLYPH",
+        "chars": 1171,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 32,
+        "class": "GARBLED_GLYPH",
+        "chars": 1628,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 33,
+        "class": "GARBLED_GLYPH",
+        "chars": 2180,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 34,
+        "class": "GARBLED_GLYPH",
+        "chars": 2023,
+        "alpha_words_3plus": 31
+      },
+      {
+        "pdf_page": 35,
+        "class": "GARBLED_GLYPH",
+        "chars": 1591,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 36,
+        "class": "GARBLED_GLYPH",
+        "chars": 4910,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 37,
+        "class": "GARBLED_GLYPH",
+        "chars": 3129,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 38,
+        "class": "GARBLED_GLYPH",
+        "chars": 779,
+        "alpha_words_3plus": 28
+      },
+      {
+        "pdf_page": 39,
+        "class": "GARBLED_GLYPH",
+        "chars": 2246,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 40,
+        "class": "GARBLED_GLYPH",
+        "chars": 733,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 41,
+        "class": "GARBLED_GLYPH",
+        "chars": 733,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 42,
+        "class": "GARBLED_GLYPH",
+        "chars": 1492,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 43,
+        "class": "GARBLED_GLYPH",
+        "chars": 1655,
+        "alpha_words_3plus": 30
+      },
+      {
+        "pdf_page": 44,
+        "class": "GARBLED_GLYPH",
+        "chars": 2695,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 45,
+        "class": "GARBLED_GLYPH",
+        "chars": 4976,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 46,
+        "class": "GARBLED_GLYPH",
+        "chars": 4827,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 47,
+        "class": "GARBLED_GLYPH",
+        "chars": 1155,
+        "alpha_words_3plus": 13
+      },
+      {
+        "pdf_page": 48,
+        "class": "GARBLED_GLYPH",
+        "chars": 2439,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 49,
+        "class": "GARBLED_GLYPH",
+        "chars": 5695,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 50,
+        "class": "GARBLED_GLYPH",
+        "chars": 3803,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 51,
+        "class": "GARBLED_GLYPH",
+        "chars": 1061,
+        "alpha_words_3plus": 45
+      },
+      {
+        "pdf_page": 52,
+        "class": "GARBLED_GLYPH",
+        "chars": 3192,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 53,
+        "class": "GARBLED_GLYPH",
+        "chars": 3483,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 54,
+        "class": "GARBLED_GLYPH",
+        "chars": 4236,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 55,
+        "class": "GARBLED_GLYPH",
+        "chars": 2249,
+        "alpha_words_3plus": 52
+      },
+      {
+        "pdf_page": 56,
+        "class": "GARBLED_GLYPH",
+        "chars": 1229,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 57,
+        "class": "GARBLED_GLYPH",
+        "chars": 1578,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 58,
+        "class": "GARBLED_GLYPH",
+        "chars": 2057,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 59,
+        "class": "GARBLED_GLYPH",
+        "chars": 3781,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 60,
+        "class": "GARBLED_GLYPH",
+        "chars": 5027,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 61,
+        "class": "GARBLED_GLYPH",
+        "chars": 1313,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 62,
+        "class": "GARBLED_GLYPH",
+        "chars": 2760,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 63,
+        "class": "GARBLED_GLYPH",
+        "chars": 5254,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 64,
+        "class": "GARBLED_GLYPH",
+        "chars": 5460,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 65,
+        "class": "GARBLED_GLYPH",
+        "chars": 4028,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 66,
+        "class": "GARBLED_GLYPH",
+        "chars": 3735,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 67,
+        "class": "GARBLED_GLYPH",
+        "chars": 3589,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 68,
+        "class": "GARBLED_GLYPH",
+        "chars": 5118,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 69,
+        "class": "GARBLED_GLYPH",
+        "chars": 3510,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 70,
+        "class": "GARBLED_GLYPH",
+        "chars": 2238,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 71,
+        "class": "GARBLED_GLYPH",
+        "chars": 1785,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 72,
+        "class": "GARBLED_GLYPH",
+        "chars": 60,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 73,
+        "class": "GARBLED_GLYPH",
+        "chars": 2587,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 74,
+        "class": "GARBLED_GLYPH",
+        "chars": 2403,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 75,
+        "class": "GARBLED_GLYPH",
+        "chars": 3691,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 76,
+        "class": "GARBLED_GLYPH",
+        "chars": 3728,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 77,
+        "class": "GARBLED_GLYPH",
+        "chars": 3821,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 78,
+        "class": "GARBLED_GLYPH",
+        "chars": 4453,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 79,
+        "class": "GARBLED_GLYPH",
+        "chars": 2428,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 80,
+        "class": "GARBLED_GLYPH",
+        "chars": 4013,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 81,
+        "class": "GARBLED_GLYPH",
+        "chars": 3399,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 82,
+        "class": "GARBLED_GLYPH",
+        "chars": 4940,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 83,
+        "class": "GARBLED_GLYPH",
+        "chars": 5500,
+        "alpha_words_3plus": 5
+      },
+      {
+        "pdf_page": 84,
+        "class": "GARBLED_GLYPH",
+        "chars": 3103,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 85,
+        "class": "GARBLED_GLYPH",
+        "chars": 3303,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 86,
+        "class": "GARBLED_GLYPH",
+        "chars": 4290,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 87,
+        "class": "GARBLED_GLYPH",
+        "chars": 4354,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 88,
+        "class": "GARBLED_GLYPH",
+        "chars": 3558,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 89,
+        "class": "GARBLED_GLYPH",
+        "chars": 5010,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 90,
+        "class": "GARBLED_GLYPH",
+        "chars": 3425,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 91,
+        "class": "GARBLED_GLYPH",
+        "chars": 2461,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 92,
+        "class": "GARBLED_GLYPH",
+        "chars": 2042,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 93,
+        "class": "GARBLED_GLYPH",
+        "chars": 1139,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 94,
+        "class": "GARBLED_GLYPH",
+        "chars": 4002,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 95,
+        "class": "GARBLED_GLYPH",
+        "chars": 3696,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 96,
+        "class": "GARBLED_GLYPH",
+        "chars": 1964,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 97,
+        "class": "GARBLED_GLYPH",
+        "chars": 2722,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 98,
+        "class": "GARBLED_GLYPH",
+        "chars": 2544,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 99,
+        "class": "GARBLED_GLYPH",
+        "chars": 6121,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 100,
+        "class": "GARBLED_GLYPH",
+        "chars": 5523,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 101,
+        "class": "GARBLED_GLYPH",
+        "chars": 4247,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 102,
+        "class": "GARBLED_GLYPH",
+        "chars": 5306,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 103,
+        "class": "GARBLED_GLYPH",
+        "chars": 5710,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 104,
+        "class": "GARBLED_GLYPH",
+        "chars": 4723,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 105,
+        "class": "GARBLED_GLYPH",
+        "chars": 5217,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 106,
+        "class": "GARBLED_GLYPH",
+        "chars": 5395,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 107,
+        "class": "GARBLED_GLYPH",
+        "chars": 3262,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 108,
+        "class": "GARBLED_GLYPH",
+        "chars": 4197,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 109,
+        "class": "GARBLED_GLYPH",
+        "chars": 32,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 110,
+        "class": "GARBLED_GLYPH",
+        "chars": 4261,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 111,
+        "class": "GARBLED_GLYPH",
+        "chars": 4761,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 112,
+        "class": "GARBLED_GLYPH",
+        "chars": 2673,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 113,
+        "class": "GARBLED_GLYPH",
+        "chars": 2890,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 114,
+        "class": "GARBLED_GLYPH",
+        "chars": 4244,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 115,
+        "class": "GARBLED_GLYPH",
+        "chars": 3001,
+        "alpha_words_3plus": 5
+      },
+      {
+        "pdf_page": 116,
+        "class": "GARBLED_GLYPH",
+        "chars": 3949,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 117,
+        "class": "GARBLED_GLYPH",
+        "chars": 1722,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 118,
+        "class": "GARBLED_GLYPH",
+        "chars": 1801,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 119,
+        "class": "GARBLED_GLYPH",
+        "chars": 1468,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 120,
+        "class": "GARBLED_GLYPH",
+        "chars": 1759,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 121,
+        "class": "GARBLED_GLYPH",
+        "chars": 2031,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 122,
+        "class": "GARBLED_GLYPH",
+        "chars": 1964,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 123,
+        "class": "GARBLED_GLYPH",
+        "chars": 2141,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 124,
+        "class": "GARBLED_GLYPH",
+        "chars": 1576,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 125,
+        "class": "GARBLED_GLYPH",
+        "chars": 3567,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 126,
+        "class": "GARBLED_GLYPH",
+        "chars": 3663,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 127,
+        "class": "GARBLED_GLYPH",
+        "chars": 3957,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 128,
+        "class": "GARBLED_GLYPH",
+        "chars": 2983,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 129,
+        "class": "GARBLED_GLYPH",
+        "chars": 5011,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 130,
+        "class": "GARBLED_GLYPH",
+        "chars": 3829,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 131,
+        "class": "GARBLED_GLYPH",
+        "chars": 5159,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 132,
+        "class": "GARBLED_GLYPH",
+        "chars": 5305,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 133,
+        "class": "GARBLED_GLYPH",
+        "chars": 5255,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 134,
+        "class": "GARBLED_GLYPH",
+        "chars": 3757,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 135,
+        "class": "GARBLED_GLYPH",
+        "chars": 1244,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 136,
+        "class": "GARBLED_GLYPH",
+        "chars": 1797,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 137,
+        "class": "GARBLED_GLYPH",
+        "chars": 2254,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 138,
+        "class": "GARBLED_GLYPH",
+        "chars": 3029,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 139,
+        "class": "GARBLED_GLYPH",
+        "chars": 2685,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 140,
+        "class": "GARBLED_GLYPH",
+        "chars": 2600,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 141,
+        "class": "GARBLED_GLYPH",
+        "chars": 2868,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 142,
+        "class": "GARBLED_GLYPH",
+        "chars": 2386,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 143,
+        "class": "GARBLED_GLYPH",
+        "chars": 3750,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 144,
+        "class": "GARBLED_GLYPH",
+        "chars": 2438,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 145,
+        "class": "GARBLED_GLYPH",
+        "chars": 1254,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 146,
+        "class": "GARBLED_GLYPH",
+        "chars": 2689,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 147,
+        "class": "GARBLED_GLYPH",
+        "chars": 2223,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 148,
+        "class": "GARBLED_GLYPH",
+        "chars": 3355,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 149,
+        "class": "GARBLED_GLYPH",
+        "chars": 4130,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 150,
+        "class": "GARBLED_GLYPH",
+        "chars": 3288,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 151,
+        "class": "GARBLED_GLYPH",
+        "chars": 2291,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 152,
+        "class": "GARBLED_GLYPH",
+        "chars": 3128,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 153,
+        "class": "GARBLED_GLYPH",
+        "chars": 1549,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 154,
+        "class": "GARBLED_GLYPH",
+        "chars": 2822,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 155,
+        "class": "GARBLED_GLYPH",
+        "chars": 4438,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 156,
+        "class": "GARBLED_GLYPH",
+        "chars": 3784,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 157,
+        "class": "GARBLED_GLYPH",
+        "chars": 3016,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 158,
+        "class": "GARBLED_GLYPH",
+        "chars": 3971,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 159,
+        "class": "GARBLED_GLYPH",
+        "chars": 5060,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 160,
+        "class": "GARBLED_GLYPH",
+        "chars": 4646,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 161,
+        "class": "GARBLED_GLYPH",
+        "chars": 1343,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 162,
+        "class": "GARBLED_GLYPH",
+        "chars": 2034,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 163,
+        "class": "GARBLED_GLYPH",
+        "chars": 1595,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 164,
+        "class": "GARBLED_GLYPH",
+        "chars": 4157,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 165,
+        "class": "GARBLED_GLYPH",
+        "chars": 2600,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 166,
+        "class": "GARBLED_GLYPH",
+        "chars": 1647,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 167,
+        "class": "GARBLED_GLYPH",
+        "chars": 5015,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 168,
+        "class": "GARBLED_GLYPH",
+        "chars": 1643,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 169,
+        "class": "GARBLED_GLYPH",
+        "chars": 1811,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 170,
+        "class": "GARBLED_GLYPH",
+        "chars": 1761,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 171,
+        "class": "GARBLED_GLYPH",
+        "chars": 1683,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 172,
+        "class": "GARBLED_GLYPH",
+        "chars": 2271,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 173,
+        "class": "GARBLED_GLYPH",
+        "chars": 1348,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 174,
+        "class": "GARBLED_GLYPH",
+        "chars": 2410,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 175,
+        "class": "GARBLED_GLYPH",
+        "chars": 2139,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 176,
+        "class": "GARBLED_GLYPH",
+        "chars": 1233,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 177,
+        "class": "GARBLED_GLYPH",
+        "chars": 3715,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 178,
+        "class": "GARBLED_GLYPH",
+        "chars": 4232,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 179,
+        "class": "GARBLED_GLYPH",
+        "chars": 4857,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 180,
+        "class": "GARBLED_GLYPH",
+        "chars": 4531,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 181,
+        "class": "GARBLED_GLYPH",
+        "chars": 4318,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 182,
+        "class": "GARBLED_GLYPH",
+        "chars": 4297,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 183,
+        "class": "GARBLED_GLYPH",
+        "chars": 4611,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 184,
+        "class": "GARBLED_GLYPH",
+        "chars": 4373,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 185,
+        "class": "GARBLED_GLYPH",
+        "chars": 4540,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 186,
+        "class": "GARBLED_GLYPH",
+        "chars": 4311,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 187,
+        "class": "GARBLED_GLYPH",
+        "chars": 4737,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 188,
+        "class": "GARBLED_GLYPH",
+        "chars": 4342,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 189,
+        "class": "GARBLED_GLYPH",
+        "chars": 4292,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 190,
+        "class": "GARBLED_GLYPH",
+        "chars": 4134,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 191,
+        "class": "GARBLED_GLYPH",
+        "chars": 4269,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 192,
+        "class": "GARBLED_GLYPH",
+        "chars": 4045,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 193,
+        "class": "GARBLED_GLYPH",
+        "chars": 2757,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 194,
+        "class": "GARBLED_GLYPH",
+        "chars": 2513,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 195,
+        "class": "GARBLED_GLYPH",
+        "chars": 3033,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 196,
+        "class": "GARBLED_GLYPH",
+        "chars": 3919,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 197,
+        "class": "GARBLED_GLYPH",
+        "chars": 2102,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 198,
+        "class": "GARBLED_GLYPH",
+        "chars": 2187,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 199,
+        "class": "GARBLED_GLYPH",
+        "chars": 1874,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 200,
+        "class": "GARBLED_GLYPH",
+        "chars": 1998,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 201,
+        "class": "GARBLED_GLYPH",
+        "chars": 1795,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 202,
+        "class": "GARBLED_GLYPH",
+        "chars": 1910,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 203,
+        "class": "GARBLED_GLYPH",
+        "chars": 2137,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 204,
+        "class": "GARBLED_GLYPH",
+        "chars": 2945,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 205,
+        "class": "GARBLED_GLYPH",
+        "chars": 2352,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 206,
+        "class": "GARBLED_GLYPH",
+        "chars": 2398,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 207,
+        "class": "GARBLED_GLYPH",
+        "chars": 1594,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 208,
+        "class": "GARBLED_GLYPH",
+        "chars": 1568,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 209,
+        "class": "GARBLED_GLYPH",
+        "chars": 1699,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 210,
+        "class": "GARBLED_GLYPH",
+        "chars": 2283,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 211,
+        "class": "GARBLED_GLYPH",
+        "chars": 1701,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 212,
+        "class": "GARBLED_GLYPH",
+        "chars": 1966,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 213,
+        "class": "GARBLED_GLYPH",
+        "chars": 1860,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 214,
+        "class": "GARBLED_GLYPH",
+        "chars": 1934,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 215,
+        "class": "GARBLED_GLYPH",
+        "chars": 2648,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 216,
+        "class": "GARBLED_GLYPH",
+        "chars": 1962,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 217,
+        "class": "GARBLED_GLYPH",
+        "chars": 2476,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 218,
+        "class": "GARBLED_GLYPH",
+        "chars": 3174,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 219,
+        "class": "GARBLED_GLYPH",
+        "chars": 3274,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 220,
+        "class": "GARBLED_GLYPH",
+        "chars": 2989,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 221,
+        "class": "GARBLED_GLYPH",
+        "chars": 2565,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 222,
+        "class": "GARBLED_GLYPH",
+        "chars": 3612,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 223,
+        "class": "GARBLED_GLYPH",
+        "chars": 3000,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 224,
+        "class": "GARBLED_GLYPH",
+        "chars": 3656,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 225,
+        "class": "GARBLED_GLYPH",
+        "chars": 3264,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 226,
+        "class": "GARBLED_GLYPH",
+        "chars": 2337,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 227,
+        "class": "GARBLED_GLYPH",
+        "chars": 2215,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 228,
+        "class": "GARBLED_GLYPH",
+        "chars": 1641,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 229,
+        "class": "GARBLED_GLYPH",
+        "chars": 2046,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 230,
+        "class": "GARBLED_GLYPH",
+        "chars": 2112,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 231,
+        "class": "GARBLED_GLYPH",
+        "chars": 2928,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 232,
+        "class": "GARBLED_GLYPH",
+        "chars": 2007,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 233,
+        "class": "GARBLED_GLYPH",
+        "chars": 2504,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 234,
+        "class": "GARBLED_GLYPH",
+        "chars": 3212,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 235,
+        "class": "GARBLED_GLYPH",
+        "chars": 2454,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 236,
+        "class": "GARBLED_GLYPH",
+        "chars": 2239,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 237,
+        "class": "GARBLED_GLYPH",
+        "chars": 2415,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 238,
+        "class": "GARBLED_GLYPH",
+        "chars": 2351,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 239,
+        "class": "GARBLED_GLYPH",
+        "chars": 1931,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 240,
+        "class": "GARBLED_GLYPH",
+        "chars": 1868,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 241,
+        "class": "GARBLED_GLYPH",
+        "chars": 2353,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 242,
+        "class": "GARBLED_GLYPH",
+        "chars": 3795,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 243,
+        "class": "GARBLED_GLYPH",
+        "chars": 2078,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 244,
+        "class": "GARBLED_GLYPH",
+        "chars": 2252,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 245,
+        "class": "GARBLED_GLYPH",
+        "chars": 3063,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 246,
+        "class": "GARBLED_GLYPH",
+        "chars": 2186,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 247,
+        "class": "GARBLED_GLYPH",
+        "chars": 1903,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 248,
+        "class": "GARBLED_GLYPH",
+        "chars": 1952,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 249,
+        "class": "GARBLED_GLYPH",
+        "chars": 2308,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 250,
+        "class": "GARBLED_GLYPH",
+        "chars": 2170,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 251,
+        "class": "GARBLED_GLYPH",
+        "chars": 2822,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 252,
+        "class": "GARBLED_GLYPH",
+        "chars": 2898,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 253,
+        "class": "GARBLED_GLYPH",
+        "chars": 5030,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 254,
+        "class": "GARBLED_GLYPH",
+        "chars": 5398,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 255,
+        "class": "GARBLED_GLYPH",
+        "chars": 5378,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 256,
+        "class": "GARBLED_GLYPH",
+        "chars": 2339,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 257,
+        "class": "GARBLED_GLYPH",
+        "chars": 1591,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 258,
+        "class": "GARBLED_GLYPH",
+        "chars": 3203,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 259,
+        "class": "GARBLED_GLYPH",
+        "chars": 2942,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 260,
+        "class": "GARBLED_GLYPH",
+        "chars": 4153,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 261,
+        "class": "GARBLED_GLYPH",
+        "chars": 4586,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 262,
+        "class": "GARBLED_GLYPH",
+        "chars": 4331,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 263,
+        "class": "GARBLED_GLYPH",
+        "chars": 3561,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 264,
+        "class": "GARBLED_GLYPH",
+        "chars": 3094,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 265,
+        "class": "GARBLED_GLYPH",
+        "chars": 3384,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 266,
+        "class": "GARBLED_GLYPH",
+        "chars": 5153,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 267,
+        "class": "GARBLED_GLYPH",
+        "chars": 4960,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 268,
+        "class": "GARBLED_GLYPH",
+        "chars": 2777,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 269,
+        "class": "GARBLED_GLYPH",
+        "chars": 4827,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 270,
+        "class": "GARBLED_GLYPH",
+        "chars": 2848,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 271,
+        "class": "GARBLED_GLYPH",
+        "chars": 2717,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 272,
+        "class": "GARBLED_GLYPH",
+        "chars": 1106,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 273,
+        "class": "GARBLED_GLYPH",
+        "chars": 685,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 274,
+        "class": "GARBLED_GLYPH",
+        "chars": 1993,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 275,
+        "class": "GARBLED_GLYPH",
+        "chars": 1931,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 276,
+        "class": "GARBLED_GLYPH",
+        "chars": 2468,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 277,
+        "class": "GARBLED_GLYPH",
+        "chars": 2241,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 278,
+        "class": "GARBLED_GLYPH",
+        "chars": 2236,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 279,
+        "class": "GARBLED_GLYPH",
+        "chars": 2228,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 280,
+        "class": "GARBLED_GLYPH",
+        "chars": 1346,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 281,
+        "class": "GARBLED_GLYPH",
+        "chars": 5954,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 282,
+        "class": "GARBLED_GLYPH",
+        "chars": 4429,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 283,
+        "class": "GARBLED_GLYPH",
+        "chars": 4651,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 284,
+        "class": "GARBLED_GLYPH",
+        "chars": 5192,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 285,
+        "class": "GARBLED_GLYPH",
+        "chars": 5015,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 286,
+        "class": "GARBLED_GLYPH",
+        "chars": 4918,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 287,
+        "class": "GARBLED_GLYPH",
+        "chars": 4725,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 288,
+        "class": "GARBLED_GLYPH",
+        "chars": 4461,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 289,
+        "class": "GARBLED_GLYPH",
+        "chars": 4312,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 290,
+        "class": "GARBLED_GLYPH",
+        "chars": 4225,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 291,
+        "class": "GARBLED_GLYPH",
+        "chars": 4554,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 292,
+        "class": "GARBLED_GLYPH",
+        "chars": 4275,
+        "alpha_words_3plus": 5
+      },
+      {
+        "pdf_page": 293,
+        "class": "GARBLED_GLYPH",
+        "chars": 4306,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 294,
+        "class": "GARBLED_GLYPH",
+        "chars": 4650,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 295,
+        "class": "GARBLED_GLYPH",
+        "chars": 4543,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 296,
+        "class": "GARBLED_GLYPH",
+        "chars": 4567,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 297,
+        "class": "GARBLED_GLYPH",
+        "chars": 4190,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 298,
+        "class": "GARBLED_GLYPH",
+        "chars": 4303,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 299,
+        "class": "GARBLED_GLYPH",
+        "chars": 4386,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 300,
+        "class": "GARBLED_GLYPH",
+        "chars": 3320,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 301,
+        "class": "GARBLED_GLYPH",
+        "chars": 2483,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 302,
+        "class": "GARBLED_GLYPH",
+        "chars": 3249,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 303,
+        "class": "GARBLED_GLYPH",
+        "chars": 3523,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 304,
+        "class": "GARBLED_GLYPH",
+        "chars": 1959,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 305,
+        "class": "GARBLED_GLYPH",
+        "chars": 2050,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 306,
+        "class": "GARBLED_GLYPH",
+        "chars": 1561,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 307,
+        "class": "GARBLED_GLYPH",
+        "chars": 2644,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 308,
+        "class": "GARBLED_GLYPH",
+        "chars": 3850,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 309,
+        "class": "GARBLED_GLYPH",
+        "chars": 3367,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 310,
+        "class": "GARBLED_GLYPH",
+        "chars": 1834,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 311,
+        "class": "GARBLED_GLYPH",
+        "chars": 2186,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 312,
+        "class": "GARBLED_GLYPH",
+        "chars": 2100,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 313,
+        "class": "GARBLED_GLYPH",
+        "chars": 2727,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 314,
+        "class": "GARBLED_GLYPH",
+        "chars": 2442,
+        "alpha_words_3plus": 5
+      },
+      {
+        "pdf_page": 315,
+        "class": "GARBLED_GLYPH",
+        "chars": 2078,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 316,
+        "class": "GARBLED_GLYPH",
+        "chars": 2461,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 317,
+        "class": "GARBLED_GLYPH",
+        "chars": 2333,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 318,
+        "class": "GARBLED_GLYPH",
+        "chars": 2503,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 319,
+        "class": "GARBLED_GLYPH",
+        "chars": 3386,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 320,
+        "class": "GARBLED_GLYPH",
+        "chars": 1695,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 321,
+        "class": "GARBLED_GLYPH",
+        "chars": 2241,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 322,
+        "class": "GARBLED_GLYPH",
+        "chars": 1839,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 323,
+        "class": "GARBLED_GLYPH",
+        "chars": 1558,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 324,
+        "class": "GARBLED_GLYPH",
+        "chars": 2707,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 325,
+        "class": "GARBLED_GLYPH",
+        "chars": 2667,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 326,
+        "class": "GARBLED_GLYPH",
+        "chars": 1345,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 327,
+        "class": "GARBLED_GLYPH",
+        "chars": 2250,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 328,
+        "class": "GARBLED_GLYPH",
+        "chars": 1856,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 329,
+        "class": "GARBLED_GLYPH",
+        "chars": 1564,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 330,
+        "class": "GARBLED_GLYPH",
+        "chars": 2518,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 331,
+        "class": "GARBLED_GLYPH",
+        "chars": 2757,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 332,
+        "class": "GARBLED_GLYPH",
+        "chars": 2566,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 333,
+        "class": "GARBLED_GLYPH",
+        "chars": 2581,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 334,
+        "class": "GARBLED_GLYPH",
+        "chars": 3516,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 335,
+        "class": "GARBLED_GLYPH",
+        "chars": 3220,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 336,
+        "class": "GARBLED_GLYPH",
+        "chars": 2471,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 337,
+        "class": "GARBLED_GLYPH",
+        "chars": 2450,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 338,
+        "class": "GARBLED_GLYPH",
+        "chars": 1990,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 339,
+        "class": "GARBLED_GLYPH",
+        "chars": 2732,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 340,
+        "class": "GARBLED_GLYPH",
+        "chars": 3000,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 341,
+        "class": "GARBLED_GLYPH",
+        "chars": 1827,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 342,
+        "class": "GARBLED_GLYPH",
+        "chars": 2868,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 343,
+        "class": "GARBLED_GLYPH",
+        "chars": 4016,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 344,
+        "class": "GARBLED_GLYPH",
+        "chars": 1309,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 345,
+        "class": "GARBLED_GLYPH",
+        "chars": 1236,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 346,
+        "class": "GARBLED_GLYPH",
+        "chars": 1147,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 347,
+        "class": "GARBLED_GLYPH",
+        "chars": 1361,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 348,
+        "class": "GARBLED_GLYPH",
+        "chars": 3596,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 349,
+        "class": "GARBLED_GLYPH",
+        "chars": 1632,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 350,
+        "class": "GARBLED_GLYPH",
+        "chars": 1660,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 351,
+        "class": "GARBLED_GLYPH",
+        "chars": 1850,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 352,
+        "class": "GARBLED_GLYPH",
+        "chars": 1577,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 353,
+        "class": "GARBLED_GLYPH",
+        "chars": 1975,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 354,
+        "class": "GARBLED_GLYPH",
+        "chars": 1668,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 355,
+        "class": "GARBLED_GLYPH",
+        "chars": 1985,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 356,
+        "class": "GARBLED_GLYPH",
+        "chars": 1715,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 357,
+        "class": "GARBLED_GLYPH",
+        "chars": 1860,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 358,
+        "class": "GARBLED_GLYPH",
+        "chars": 1740,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 359,
+        "class": "GARBLED_GLYPH",
+        "chars": 1647,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 360,
+        "class": "GARBLED_GLYPH",
+        "chars": 3289,
+        "alpha_words_3plus": 4
+      },
+      {
+        "pdf_page": 361,
+        "class": "GARBLED_GLYPH",
+        "chars": 2203,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 362,
+        "class": "GARBLED_GLYPH",
+        "chars": 2012,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 363,
+        "class": "GARBLED_GLYPH",
+        "chars": 3013,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 364,
+        "class": "GARBLED_GLYPH",
+        "chars": 2496,
+        "alpha_words_3plus": 3
+      },
+      {
+        "pdf_page": 365,
+        "class": "GARBLED_GLYPH",
+        "chars": 4270,
+        "alpha_words_3plus": 2
+      },
+      {
+        "pdf_page": 366,
+        "class": "GARBLED_GLYPH",
+        "chars": 5432,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 367,
+        "class": "GARBLED_GLYPH",
+        "chars": 5553,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 368,
+        "class": "GARBLED_GLYPH",
+        "chars": 2507,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 369,
+        "class": "GARBLED_GLYPH",
+        "chars": 2867,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 370,
+        "class": "GARBLED_GLYPH",
+        "chars": 1505,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 371,
+        "class": "GARBLED_GLYPH",
+        "chars": 3156,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 372,
+        "class": "GARBLED_GLYPH",
+        "chars": 4994,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 373,
+        "class": "GARBLED_GLYPH",
+        "chars": 4721,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 374,
+        "class": "GARBLED_GLYPH",
+        "chars": 1163,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 375,
+        "class": "GARBLED_GLYPH",
+        "chars": 567,
+        "alpha_words_3plus": 1
+      },
+      {
+        "pdf_page": 376,
+        "class": "NO_NATIVE_TEXT",
+        "chars": 0,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 377,
+        "class": "NO_NATIVE_TEXT",
+        "chars": 0,
+        "alpha_words_3plus": 0
+      },
+      {
+        "pdf_page": 378,
+        "class": "GARBLED_GLYPH",
+        "chars": 91,
+        "alpha_words_3plus": 0
+      }
+    ]
+  }
+}
