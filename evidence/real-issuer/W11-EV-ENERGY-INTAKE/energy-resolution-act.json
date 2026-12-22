@@ -1,6 +1,6 @@
 {
  "actId": "ENR-PROPORTIONALITY-RESOLUTION-ACT-2026-12-22",
- "type": "DRAFT_FOR_PA_RATIFICATION_BY_REPLY",
+ "type": "PA_RATIFIED_ACT",
  "date": "2026-12-22",
  "reason": "Operator has spent ~6 hours fighting OCR/custody ceremony for a single-user, non-production, no-distribution application. PA direction sought: clear resolution path, no more loops. This act replaces ceremony with a proportionate integrity standard and assigns the remaining work explicitly (agent takes the heavy tasks).",
  "integrityStandard": "Hash-pinned source in custody (in-repo bytes, LFS pointer, or staging pin) + TWO independent reads agreeing per locked value (any two of: agent visual read of rendered source page, OCR text, native text) + honest provenance tag (ocr_assisted:true wherever OCR/garbled-page reads were used) + page_ref to source PDF page. That is the whole standard. Everything beyond it is waived below.",
@@ -21,9 +21,20 @@
     "agent-generated RapidOCR text p075.txt line: 'hasachievedReserveReplacementRatio(RRR)of1.16under2P' (SS16.627, ocr-agent-decisive/)"
    ],
    "tag": "ocr_assisted: true",
-   "status": "LOCKED on PA ratification of this act (two-read criterion met; operator bundle defect SS16.626 bypassed by agent artifact)"
+   "status": "LOCKED (ratified 2026-12-22)"
   },
-  "OIL-FY21 productionGrowth inputs LOCATED (lock at extraction)": "crude 2.964 vs 3.133 MMT (agent OCR p100.txt + visual SS16.624); gas 2642 vs 2801 MMSCM (agent OCR p101.txt + visual). ERRATUM: SS16.624/SS16.626 cited pdfp98/pdfp99 \u2014 correct pages are pdfp100 (crude, printed98) and pdfp101 (gas, printed99); agent OCR first attempt at pdfp98/99 hit Secretarial Audit/MD&A-open pages and exposed the mislabel. Folio-verified images govern."
+  "OIL-FY21 productionGrowth inputs LOCATED (lock at extraction)": "crude 2.964 vs 3.133 MMT (agent OCR p100.txt + visual SS16.624); gas 2642 vs 2801 MMSCM (agent OCR p101.txt + visual). ERRATUM: SS16.624/SS16.626 cited pdfp98/pdfp99 \u2014 correct pages are pdfp100 (crude, printed98) and pdfp101 (gas, printed99); agent OCR first attempt at pdfp98/99 hit Secretarial Audit/MD&A-open pages and exposed the mislabel. Folio-verified images govern.",
+  "ONG-FY21 reserveReplacement": {
+   "value": 1.19,
+   "basis": "RRR - 2P EUR from domestic fields, with respect to 2P reserves (ONGC operated areas in India; accretion in-place 92.37 / EUR 50.31 MMTOE)",
+   "pageRef": "pdfp56 (printed folio 54), Board's Report",
+   "reads": [
+    "genuine probe RapidOCR text p056.txt in ocr_blobs/ONG-FY21_probe (bundle 0933c285... verified SS16.626)",
+    "agent visual read-back of operator-rendered pdfp56_200dpi.png (origin/main a46e29b1, blob af242ee0d7b3554cb4c28a246a44b6300eb9ff2d, 1137883 B, sha256 e745abd6d6883bfa121de4f4ed39ab12ef4863a4cc518b274eb5045813fa1dda) - SS16.628"
+   ],
+   "tag": "ocr_assisted: true",
+   "status": "LOCKED 2026-12-22 (visual, no waiver needed)"
+  }
  },
  "remainingPath": [
   {
@@ -53,6 +64,7 @@
   }
  ],
  "boundaries": "Pool remains 9/12 until records actually lock above. Nothing in this act lowers the two-read integrity standard for locked values, imputes any unprinted value (F5/F7), or alters frozen baselines. Applies to W11-EV energy intake only; other sectors' custody precedents unchanged.",
- "ratification": "PA ratifies by replying approval (one word suffices). Until then act is drafted and agent-side artifacts generated under it are held as proposals; OIL RRR lock takes effect on ratification.",
- "fingerprint": "b43700fa7b615adc37bc58a836ad5d55ee9c9cb9401a3b896da83d4fa119cd75"
+ "ratification": "PA Final Closure Handoff message 2026-12-22 (origin/main a46e29b1 PNG push): closing terms expressly under SS16.627 - OIL RRR 1.16 locked with pdfp100/101 erratum, tool_version + decisive-OCR proportionality accepted, ONG visual cross-check on pdfp56 PNG, ONG-FY20 promotion conditional on 17 sparse pages confirmed benign. Supersedes draft fingerprint b43700fa7b615adc (draft b43700fa...).",
+ "status": "RATIFIED_2026-12-22",
+ "fingerprint": "487f6511056eb9f817f052ce47adc37314b61b8dbcabc2eacde390e4a36dd0f4"
 }
