@@ -1,0 +1,42 @@
+[
+    {
+        "slotId":  "CM006-NAMINDIA-FY24",
+        "file":  "NAMINDIA_FY24.pdf",
+        "bytes":  12597675,
+        "sha256":  "4f6d70c887505451038aad232ff48d724ffd0d6706e4f68274ddfe10c5398bda",
+        "basis":  "QAAUM_STATED",
+        "cm002_closing_check":  "EOP_PRESENT_3_HITS"
+    },
+    {
+        "slotId":  "CM006-NAMINDIA-FY25",
+        "file":  "NAMINDIA_FY25.pdf",
+        "bytes":  11752816,
+        "sha256":  "90db89d3d7bad7421ad2923b46be4a5755fc4848aea707a494633d2516e9303c",
+        "basis":  "QAAUM_STATED",
+        "cm002_closing_check":  "EOP_PRESENT_3_HITS"
+    },
+    {
+        "slotId":  "CM006-NAMINDIA-FY26",
+        "file":  "NAMINDIA_FY26.pdf",
+        "bytes":  15362316,
+        "sha256":  "ae91638dc4c513389ee1bcce27d631208ec1980c093e4f142d9399c736a43c0f",
+        "basis":  "QAAUM_STATED",
+        "cm002_closing_check":  "EOP_PRESENT_4_HITS"
+    },
+    {
+        "slotId":  "CM006-ABSLAMC-FY24",
+        "file":  "ABSLAMC_FY24.pdf",
+        "bytes":  4168981,
+        "sha256":  "c836bc8c4b0ecc5ff9a44475705969fa11948b696920b014f7f84662486f6c8b",
+        "basis":  "QAAUM_STATED",
+        "cm002_closing_check":  "CONFIRM_ABSL_CLOSING_2"
+    },
+    {
+        "slotId":  "CM006-ABSLAMC-FY25",
+        "file":  "ABSLAMC_FY25.pdf",
+        "bytes":  9321085,
+        "sha256":  "27a25c094fea2f1adc061da1c4ffd87bf42cac177af496e35bf8a6d58af19749",
+        "basis":  "QAAUM_STATED",
+        "cm002_closing_check":  "CONFIRM_ABSL_CLOSING_2"
+    }
+]
