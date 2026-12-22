@@ -4,7 +4,7 @@
   "sealedAt": "2026-12-22",
   "engineId": "sector.energy",
   "calibrationVersion": "3.0.0",
-  "authority": "ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only); tracker SS16.612-SS16.617",
+  "authority": "ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only) + ENR-SEGMENT-FLOOR-ACT-2026-12-22 (segments element removed, SS16.618) + ENR-PG-BASIS-ACT-2026-12-22 (AO6 ratified SS16.619, lineage attached); tracker SS16.612-SS16.619",
   "floors": {
     "required": {
       "observations": 12,
@@ -39,8 +39,7 @@
       "genuineNotApplicableObservations": 9
     },
     "blockers": [
-      "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act)",
-      "D3 AO6 PA ratification pending (ONG PG basis heterogeneity, forced by prints)"
+      "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act); D3 does not waive D2"
     ]
   },
   "records": [
@@ -99,7 +98,19 @@
         },
         "grossDebtInclLeasesCrore": 11894.13,
         "closePrice": 238.4,
-        "closeDate": "2022-03-31"
+        "closeDate": "2022-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "cd01458af40aebd3220ac1ef94e33d5ac1efed02165067681a6a046970fd32dd",
+          "page_ref": "NRG-L1B-OIL-FY22.pdf pdfp86",
+          "levels": {
+            "FY22": 3.01,
+            "FY21": 2.964
+          },
+          "canonicalPct": 1.552,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -157,7 +168,19 @@
         },
         "grossDebtInclLeasesCrore": 11437.36,
         "closePrice": 251.65,
-        "closeDate": "2023-03-31"
+        "closeDate": "2023-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "c3ed786f5b1921997feaf3273d74e0938c1636e64e2e57caea65e6a0cca3cc33",
+          "page_ref": "NRG-L1B-OIL-FY23.pdf pdfp38/pdfp69 (3.176); pdfp39 (gas)",
+          "levels": {
+            "FY23": 3.176,
+            "FY22": 3.01
+          },
+          "canonicalPct": 5.515,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -214,7 +237,19 @@
         "grossDebtCrore": 11710.14,
         "cashAndEquivalentsCrore": 241.9,
         "otherBankBalancesCrore": 2828.27,
-        "sharesOutstandingMillions": 1084.405194
+        "sharesOutstandingMillions": 1084.405194,
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+          "page_ref": "NRG-L1B-OIL-FY24.pdf pdfp41 (issuer also prints +5.76% corroboration on same page)",
+          "levels": {
+            "FY24": 3.359,
+            "FY23": 3.176
+          },
+          "canonicalPct": 5.762,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -270,7 +305,19 @@
         "grossDebtCrore": 12885.95,
         "cashAndEquivalentsCrore": 398.42,
         "otherBankBalancesCrore": 3751.73,
-        "sharesOutstandingMillions": 1626.607791
+        "sharesOutstandingMillions": 1626.607791,
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_OplusOEG_printed",
+          "jv_inclusion": true,
+          "source_sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+          "page_ref": "NRG-L1B-OIL-FY25.pdf pdfp96 + pdfp10; FY24 level NRG-L1B-OIL-FY24.pdf pdfp42",
+          "levels": {
+            "FY25": 6.71,
+            "FY24": 6.541
+          },
+          "canonicalPct": 2.5837,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -326,7 +373,19 @@
         "grossDebtCrore": 14746.95,
         "cashAndEquivalentsCrore": 567.66,
         "otherBankBalancesCrore": 2689.17,
-        "sharesOutstandingMillions": 1626.607791
+        "sharesOutstandingMillions": 1626.607791,
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_OplusOEG_printed",
+          "jv_inclusion": true,
+          "source_sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+          "page_ref": "NRG-L1B-OIL-FY26.pdf pdfp99 (6.64 as printed, 2dp)",
+          "levels": {
+            "FY26": 6.64,
+            "FY25": 6.71
+          },
+          "canonicalPct": -1.0432,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -388,7 +447,23 @@
         },
         "grossDebtInclLeasesCrore": 16412.548,
         "closePrice": 163.9,
-        "closeDate": "2022-03-31"
+        "closeDate": "2022-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "bb65e0c746f492e932c759d63d339af39a4ea9d2e7c8f9e52111292a18370379",
+          "page_ref": "NRG-L1-ONG-FY22.pdf pdfp43 (43.387) + pdfp58 (FY21 streams)",
+          "levels": {
+            "FY22": 43.387,
+            "FY21": 45.349,
+            "streamsFY21": {
+              "crudeMMT": 22.533,
+              "gasBCM": 22.816
+            }
+          },
+          "canonicalPct": -4.3264,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -467,6 +542,18 @@
           "bs": "pdfp236-237",
           "cf": "pdfp241-242",
           "shares": "pdfp312"
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "fa0649cda5c52e48bb164e84d3f794613b88fe992c4669bd6d786e257917c424",
+          "page_ref": "NRG-L1-ONG-FY23.pdf pdfp8",
+          "levels": {
+            "FY23": 42.836,
+            "FY22": 43.387
+          },
+          "canonicalPct": -1.27,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
         }
       }
     },
@@ -524,7 +611,19 @@
         "grossDebtCrore": 35139.46,
         "cashAndEquivalentsCrore": 34.548,
         "otherBankBalancesCrore": 29996.752,
-        "sharesOutstandingMillions": 12580.28
+        "sharesOutstandingMillions": 12580.28,
+        "productionGrowthLineage": {
+          "basis_scope": "group_oil_gas_incl_overseas_headline",
+          "jv_inclusion": true,
+          "source_sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+          "page_ref": "NRG-L1-ONG-FY24.pdf pdfp188",
+          "levels": {
+            "FY24": 52.3,
+            "FY23": 53
+          },
+          "canonicalPct": -1.3208,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     },
     {
@@ -581,7 +680,19 @@
         "grossDebtCrore": 33645.203,
         "cashAndEquivalentsCrore": 83.511,
         "otherBankBalancesCrore": 28576.74,
-        "sharesOutstandingMillions": 12580.28
+        "sharesOutstandingMillions": 12580.28,
+        "productionGrowthLineage": {
+          "basis_scope": "group_oil_gas_incl_overseas_headline",
+          "jv_inclusion": true,
+          "source_sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+          "page_ref": "NRG-L1-ONG-FY26.pdf pdfp243",
+          "levels": {
+            "FY26": 50.14,
+            "FY25": 51.36
+          },
+          "canonicalPct": -2.3754,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
       }
     }
   ],
@@ -620,6 +731,16 @@
       "recordId": "IOC-FY24/FY25/FY26",
       "disposition": "HELD_UNSCORED",
       "detail": "Sealed IOC records held as evidence per ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only); reserveReplacement THROWs upstream anyway."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "AO6-PG-BASIS-HETEROGENEITY",
+      "detail": "productionGrowth basis differs by vintage as printed: ONG-FY22/FY23 domestic incl-JV combined (own-book prints) vs ONG-FY24/FY26 group incl-overseas headlines; OIL crude single-stream fallback FY22-FY24 vs printed O+OEG combined FY25-FY26. Heterogeneity is print-forced (FY23 book prints no group total) and RATIFIED by ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3); per-record lineage tags (basis_scope/jv_inclusion/source_sha256/page_ref) attached in provenance. No sealed record re-scoped."
+    },
+    {
+      "id": "EM-007-UNEXERCISED",
+      "detail": "liftingCost family unexercised by the entry corpus (integrated NA-path per R3; genuine-upstream carrier exhausted — ENR-SEGMENT-FLOOR-ACT-2026-12-22 SS16.618). Declared limitation for the Rev-9 verification record."
     }
   ],
   "residuals": {
@@ -691,10 +812,10 @@
       },
       "conditions": [
         "Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).",
-        "Conditional on PA decisions D2/D3 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22); transcription into verification-state at gate entry only."
+        "Conditional on PA decision D2 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22; D3 AO6 basis ratified ENR-PG-BASIS-ACT-2026-12-22 SS16.619 — D3 does not waive D2); transcription into verification-state at gate entry only."
       ]
     }
   },
   "boundaries": "Sealed extractions untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); corpus spec v0.8.0 untouched; rev-8 gate untouched; frozen baselines (EV-3, CM-E06, CM-006 acts, PR #876) untouched.",
-  "digest": "f7afe6039b0c3d743be4511a2b53accea8c497d8cc449c2892c18d468f30669a"
+  "digest": "5cf0cfe7124ebe02c6f5750d6898788b8a041498dae40d4e51a0ddec49c42c44"
 }

@@ -3,7 +3,7 @@
   "status": "STAGED_BELOW_FLOOR",
   "sealedAt": "2026-12-22",
   "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
-  "datasetDigest": "f7afe6039b0c3d743be4511a2b53accea8c497d8cc449c2892c18d468f30669a",
+  "datasetDigest": "5cf0cfe7124ebe02c6f5750d6898788b8a041498dae40d4e51a0ddec49c42c44",
   "observations": 9,
   "composites": {
     "OIL-FY22": 74.7,
@@ -32,8 +32,7 @@
     "genuineNotApplicableObservations": 9
   },
   "blockers": [
-    "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act)",
-    "D3 AO6 PA ratification pending (ONG PG basis heterogeneity, forced by prints)"
+    "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act); D3 does not waive D2"
   ],
   "enR1": {
     "bound": 5.3,

@@ -72,13 +72,14 @@
  "signedAt": "2026-12-22",
  "signedBy": "W11-EV-ENERGY-E06 staged corpus build (SS16.617) \u2014 generator iips-platform/scripts/w11-ev-energy-corpus.ts",
  "datasetRef": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
- "datasetDigest": "f7afe6039b0c3d743be4511a2b53accea8c497d8cc449c2892c18d468f30669a",
+ "datasetDigest": "5cf0cfe7124ebe02c6f5750d6898788b8a041498dae40d4e51a0ddec49c42c44",
  "conditions": [
   "Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).",
-  "Conditional on PA decisions D2/D3 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22); transcription into verification-state at gate entry only.",
-  "Gate-entry transcription into verification-state.json occurs only at Rev-9 freeze after PA decisions D2/D3; this sign-off does not certify, route, or enter energy."
+  "Conditional on PA decision D2 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22; D3 AO6 basis ratified ENR-PG-BASIS-ACT-2026-12-22 SS16.619 \u2014 D3 does not waive D2); transcription into verification-state at gate entry only.",
+  "Gate-entry transcription into verification-state.json occurs only at Rev-9 freeze after PA decision D2; this sign-off does not certify, route, or enter energy."
  ],
  "boundaries": "Sealed artifacts untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48, enr-topup-sweep fp 79dbb6fe as history with AO7 erratum in enr-topup-sweep-2 fp 164dc49a); corpus spec v0.8.0 untouched; rev-8 gate untouched; frozen baselines (EV-3, CM-E06, CM-006 acts SS16.605-607, PR #876) untouched.",
  "segmentFloorAct": "ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618): segments floor element removed; bound unaffected (depends only on integrated renormalisation over unchanged composition).",
- "fingerprint": "aba195216a28cf7c399bc402230bcca07b405fc96e7044e25983aa572a00ee52"
+ "pgBasisAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3): AO6 heterogeneity ratified; D3 does not waive D2.",
+ "fingerprint": "ac15b0839659339babf440e7f004f61f0b027fe9118e9401992771f7f00cd426"
 }
