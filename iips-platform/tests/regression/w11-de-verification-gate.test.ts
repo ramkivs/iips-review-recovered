@@ -303,7 +303,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets and Energy a
   assert.deepEqual(
     RESIDUAL_TREATMENTS.filter((t) => !state.residualDispositions.some((d: any) => d.id === t.id)).map((t) => t.id).sort(),
     ['IN-R1', 'IN-R2', 'UT-R1'],
-    'Remaining Wave-3 residuals (insurance, utilities) must remain undispositioned until their corpora exist (CMK-R1 dispositioned at capital-markets entry Rev 8; EN-R1 dispositioned OPEN/proposed at energy entry Rev 9, signature outstanding)',
+    'Remaining Wave-3 residuals (insurance, utilities) must remain undispositioned until their corpora exist (CMK-R1 dispositioned at capital-markets entry Rev 8; EN-R1 signed BOUNDED at energy verification SS16.635)',
   );
   /*
    * W11-DL / PA-W11-DK-01: the PA closed CM-R1 and CM-R2 by decision (D-3 removal from the
@@ -316,7 +316,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets and Energy a
    * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
    * structural zero. The exact posture is re-pinned, not loosened. */
   const signedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed === true);
-  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3', 'CMK-R1', 'HC-R1', 'HC-R2', 'HM-R2']);
+  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3', 'CMK-R1', 'EN-R1', 'HC-R1', 'HC-R2', 'HM-R2']);
   assert.ok(signedDispositions.every((d: { disposition: string }) => d.disposition === 'CLOSED' || d.disposition === 'BOUNDED'));
   const decommissioned = state.residualDispositions.find((d: { id: string }) => d.id === 'CM-R3');
   assert.equal(decommissioned.bound, 0, 'a decommissioned input cannot move the composite by anything but zero');
@@ -328,11 +328,11 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets and Energy a
   assert.equal(retiredHm.paApproved, 'PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)');
   assert.ok(typeof retiredHm.reproduction === 'string' && retiredHm.reproduction.length > 0);
   const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
-  assert.equal(unsignedDispositions.length, 1, 'EN-R1 is the sole unsigned disposition at Rev 9 (OPEN with computed proposed bound; PA signature outstanding)');
+  assert.equal(unsignedDispositions.length, 0, 'no unsigned dispositions remain at Rev 9 (EN-R1 signed BOUNDED under the SS16.635 PA ratification; IN-R1/IN-R2/UT-R1 carry no disposition until their corpora exist)');
   const enR1 = state.residualDispositions.find((d: { id: string }) => d.id === 'EN-R1');
-  assert.equal(enR1.disposition, 'OPEN');
-  assert.equal(enR1.signed, false);
-  assert.equal(enR1.proposedBound, 5.3, 'EN-R1 proposed bound = liftingCost renormalisation effect recomputed at SS16.630');
+  assert.equal(enR1.disposition, 'BOUNDED');
+  assert.equal(enR1.signed, true);
+  assert.equal(enR1.bound, 5.3, 'EN-R1 signed bound = liftingCost renormalisation effect recomputed at SS16.630, ratified SS16.635');
   assert.match(String(enR1.evidencePath), /energy-e06-staged-dataset/);
   /* Healthcare E-06 (2026-12-21): HC-R1/HC-R2 signed BOUNDED with computed bounds from the corpus. */
   const hcR1 = state.residualDispositions.find((d: { id: string }) => d.id === 'HC-R1');
@@ -519,7 +519,7 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 7, 'seven v3 entries exist (3 + Wave-3 four)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 11, '8 v2 + 3 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; three Wave-3 PENDING)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 10, '8 v2 + 2 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; two Wave-3 PENDING)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',

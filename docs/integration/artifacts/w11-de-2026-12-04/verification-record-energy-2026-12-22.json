@@ -1,0 +1,187 @@
+{
+  "templateId": "PA-W11-VER-01-VR",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 9,
+  "engineId": "sector.energy",
+  "candidate": {
+    "sha": "a48ac3eaf1930c906a94f5135522f72d3bf3e6f5",
+    "acceptanceDigest": "57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c",
+    "ladderDigest": "2e5125649cec4fe47d6158788fc2dfcc20dab5d7129a7d361d33389a93bbf7e5",
+    "manifestDigest": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "frozenAt": "2026-12-22",
+    "frozenBy": "Principal / Program Authority (Ramki)"
+  },
+  "entry": [
+    {
+      "id": "E-01",
+      "satisfied": true,
+      "criterion": "Acceptance evidence rev10, deterministic, 77/77 machine-checked",
+      "finding": "Acceptance Revision 10 rebuilds deterministically: 77 criteria (11 x 7 engines), 77 pass, 0 open, 0 fail; gate basis acceptance digest 57b5c1aa… is the live builder digest (checker section 3; checker PASS 116/116 at Rev-9 on the merged tree in the SS16.635 session).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/v3-acceptance-evidence-rev10.json"
+    },
+    {
+      "id": "E-02",
+      "satisfied": true,
+      "criterion": "A13 manifest reproduces and the pins hold",
+      "finding": "PA-W11-A13-V3-MANIFEST Revision 14 rebuilds to digest ff818db0… (25 paths, 0 barrels); every pinned content hash and blob still matches the working tree (checker section 3, A13 guard). The Rev-9 energy entry altered no manifest basis file.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json"
+    },
+    {
+      "id": "E-03",
+      "satisfied": true,
+      "criterion": "Scores stand under a cited per-engine instrument",
+      "finding": "EnergyCalibrationV3 authorities cite PA-W11-SCORE-05 (EM-ROCE, EM-EV-EBITDA dedicated families) and PA-PH-A-03 (EM-FCF-YIELD); ladder rev10 per-engine instrument for sector.energy is PA-W11-SCORE-05 with laddersMatchEmitted true — the declared ladder is exactly the set the engine can emit (ratified-score-ladder-rev10.json).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/ratified-score-ladder-rev10.json"
+    },
+    {
+      "id": "E-04",
+      "satisfied": true,
+      "criterion": "Candidate is a recorded commit whose artifacts reproduce",
+      "finding": "State candidate block records commit 289d7b19e90895a816a3ece372ae1b127efb0e47 with frozen=true; this record pins a48ac3eaf1930c906a94f5135522f72d3bf3e6f5 (SS16.630 corpus-freeze commit) whose dataset digest 2d002fc2… rebuilds byte-identical (generator double-run, hash-compared, SS16.635 session; checker sections 1 and 3).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-05",
+      "satisfied": true,
+      "criterion": "Version union resolves safely and fails loudly",
+      "finding": "Every declared engine version resolves to its own registry entry through the live registry; an unrecognised version throws (checker D-1 assertion and registry getters getEngineEntryV3 / isRegisteredEngineV3).",
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts"
+    },
+    {
+      "id": "E-06",
+      "satisfied": true,
+      "criterion": "Frozen dataset admitted with floors, audit and deterministic regeneration",
+      "finding": "Frozen dataset (Rev-7 healthcare shape) with 13 sealed observations; floors 13 observations / 7 fiscal years (FY20-FY26) / 9 band families / 1 segment (integrated x13; the two-segment element removed by ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22, SS16.618) / genuine NOT_APPLICABLE liftingCost on all 13 records, estimatedObservations 0; the generator asserts every derived recomputation at build (throw-on-mismatch, never partial) and two runs are byte-identical; verification probes replicate the running engine on 104/104 corpus cells and 81/81 boundary probes with 0 mismatches (energy-verification-probes-2026-12-22.json).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json"
+    },
+    {
+      "id": "E-07",
+      "satisfied": true,
+      "criterion": "Every residual carries a computed, reproducible bound",
+      "finding": "EN-R1 is the sole energy residual: OPEN with computed proposed bound 5.3 at Rev-9 entry (SS16.630), signed BOUNDED at 5.3 by the SS16.635 PA ratification (this act) with boundBasis, evidencePath and reproduction command in the state of record; bound recomputed at corpus build (empirical max 5.3; structural formula 5.25 pre-rounding; signed bound = max).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-08",
+      "satisfied": true,
+      "criterion": "Gate specification published and reproducible",
+      "finding": "Gate Revision 9 specification digest 12ef09b0… reproduces from scripts/lib/w11deGate.ts; template digest a9e73a49… and gate document present and in agreement (checker sections 1 and 6). The SS16.635 signature flip is state-only: specification and template digests are unchanged by it.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    }
+  ],
+  "exit": [
+    {
+      "id": "V-01",
+      "criterion": "Contract and determinism re-demonstrated from the frozen candidate",
+      "finding": "Read-only two-run replay of the corpus generator: byte-identical outputs across runs (hash-compared, SS16.635 session on the merged tree); every composite and pillar finite within 0..100; sealed outputs reproduce exactly (composites: OIL-FY20 70.6, OIL-FY21 56.2, OIL-FY22 74.7, OIL-FY23 81.7, OIL-FY24 73.3, OIL-FY25 71.7, OIL-FY26 67.2, ONG-FY20 77.1, ONG-FY21 73.5, ONG-FY22 77.1, ONG-FY23 78.0, ONG-FY24 77.1, ONG-FY26 74.8); outputs carry calibration 3.0.0."
+    },
+    {
+      "id": "V-02",
+      "criterion": "Thresholds re-derived independently",
+      "finding": "Every declared threshold of all 9 v3.0.0 band families re-derived against the running EnergyScoreEngineV3 by boundary probes at cut-1e-6 / cut / cut+1e-6 (81 probes, 0 mismatches against an independent replication of the band semantics, 0 throws; energy-verification-probes-2026-12-22.json digest 7b9b80a1…)."
+    },
+    {
+      "id": "V-03",
+      "criterion": "Boundary adjudication at every threshold",
+      "finding": "81/81 probes: the rung changes exactly on the declared side of each cut under Energy v3.0.0 closed-range semantics (range bands close on their upper bound; gt opens strictly above — the documented v2.0.0-retained convention in the engine scorer, deliberately not the half-open convention of other engines; no probed value falls through a band)."
+    },
+    {
+      "id": "V-04",
+      "criterion": "NOT_APPLICABLE and renormalisation on real data",
+      "finding": "Real NOT_APPLICABLE on all 13 integrated records: liftingCost declared genuine NOT_APPLICABLE per record (notApplicableObservations in the frozen dataset); quality renormalises to the reserve-replacement read alone (r1h2e(sRr) in place of r1h2e(0.6*sEM007 + 0.4*sRr)) with every composite/pillar recomputation asserted at generator build; per-record renormalisation deltas are sealed in dataset residuals.EN-R1."
+    },
+    {
+      "id": "V-05",
+      "criterion": "Posture verified at adjudication time",
+      "finding": "Posture at adjudication: registry status VERIFIED through this record (W-R2 flip in the same act), liveQualificationAllowed false, routingEligible false, isCertifiedV3Engine false; zero CERTIFIED engines; calibration governance remains PENDING_VERIFICATION / liveQualificationAllowed false / certified false in energy-calibration-3.0.0.json (frozen baseline, unchanged — the identical posture carried by every verified sibling calibration)."
+    },
+    {
+      "id": "V-06",
+      "criterion": "Weight and segment tables verified",
+      "finding": "Single integrated segment profile weights (quality 0.25, growth 0.15, risk 0.15, profitability 0.20, capital-efficiency 0.10, valuation 0.15) summing to 1.0 exactly in the enrolled calibration; declared sub-sectors: applicable {upstream}, NOT_APPLICABLE-admissible {integrated, midstream, downstream, renewables, utility} for liftingCost only (engine guard sets); the frozen corpus exercises the integrated profile exclusively per the ratified SS16.618 segment-floor amendment."
+    },
+    {
+      "id": "V-07",
+      "criterion": "Defect closure re-measured on real observations",
+      "finding": "The PA-W11-SCORE-05 cross-wiring defects are closed by construction and on real data: ROCE, FCF yield and EV/EBITDA each band under their dedicated v3.0.0 families (EM-ROCE, EM-FCF-YIELD, EM-EV-EBITDA) instead of the production-growth/leverage ladders, on all 13 records (39 cells banded under the dedicated families in the verification probes; EnergyScoreEngineV3.score binds each field to its dedicated family)."
+    },
+    {
+      "id": "V-08",
+      "criterion": "Ratified-ladder conformance on real data",
+      "finding": "Real emitted band rungs {30, 40, 55, 60, 75, 90} are a subset of the ratified ladder [30, 40, 55, 60, 75, 90]; boundary probes emit the remaining rungs so probe union corpus equals the ladder as sets; ratifiedScores equal the calibration-emittable set (laddersMatchEmitted true, checker section 3)."
+    },
+    {
+      "id": "V-09",
+      "criterion": "W-R4 observation audit",
+      "finding": "All floors hold: 13 real observations, 7 fiscal years, 9 band families, 1 segment (integrated), genuine NOT_APPLICABLE path on 13 records (liftingCost), estimatedObservations 0; audit at 100% sample with 100% agreement (the generator recomputes and asserts every derived input from sealed faces at build — throw-on-mismatch on all 13 records — and the verification probes replicate every band output on 104/104 corpus cells with 0 mismatches; decisive prints carry two independent reads under the SS16.627 proportionality standard: hash-pinned source plus an independent visual/OCR second read per locked value, sparse-page census closed benign at SS16.630). Single-rung families on this cohort: EM-011-transition-mix (carried as LIM-V09-SINGLE-SIDED)."
+    },
+    {
+      "id": "V-10",
+      "criterion": "Refusal and NIL behaviour exercised on real data",
+      "finding": "Refusals are loud and fail-closed on real inputs: the engine throws missing-or-invalid required field on any absent required numeric and na-field-value-contradiction when a NOT_APPLICABLE field carries a value; HOEC-FY26 was excluded EXCLUDED_PRINT_ABSENT (custody complete, no required upstream print — dataset exclusions) rather than imputed, and the truncated non-identical ONG-FY21 intake copy (sha256 dafc7b3a…, SS16.630) was rejected against the custodied LFS object — nothing imputed anywhere in the frozen set."
+    },
+    {
+      "id": "V-11",
+      "criterion": "Residual dispositions verified as bounded",
+      "finding": "EN-R1 recomputed in the corpus build and re-asserted at verification: empirical max |delta composite| over EM-007 band representatives {10,25,40,60} = 5.3 across the 13 records (per-record deltas sealed in dataset residuals.EN-R1), structural formula 0.6 x 0.25 x max|sRr-a| = 5.25 pre-rounding, signed bound = max = 5.3 — equal to the state signed bound under the SS16.635 PA ratification; reproduction: tsx scripts/w11-ev-energy-corpus.ts (two runs byte-identical)."
+    },
+    {
+      "id": "V-12",
+      "criterion": "No score inflation against v1.0.0",
+      "finding": "65/65 populated paired legacy cells (13 records x EM-001/003/006/008/011): zero inflated cells — every cell emits the identical band under v3.0.0 and the enrolled v1.0.0 tables on the identical input (energy-verification-probes-2026-12-22.json); the 39 cells of the three v3-only dedicated families have no v1 pair and are counted separately; liftingCost carries no populated cell (genuine NOT_APPLICABLE on all 13)."
+    },
+    {
+      "id": "V-13",
+      "criterion": "Evidence bundle complete and reproducible",
+      "finding": "Gate spec digest 12ef09b0… and template digest a9e73a49… reproduce from their builders; acceptance-rev10 digest 57b5c1aa…, ladder-rev10 digest 2e512564… and manifest-rev14 digest ff818db0… reproduce; the frozen dataset (2d002fc2…), corpus summary, final sweep (enr-final-sweep.json), verification probes (7b9b80a1…) and state Rev-9 all reproduce from the sealed inputs by the recorded commands (checker PASS 116/116, SS16.635 session)."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-ENR1-LIFTING-NA",
+      "subject": "EN-R1 liftingCost NOT_APPLICABLE renormalisation for integrated records (EM-007-UNEXERCISED)",
+      "bound": 5.3,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 5.3 points if a lifting-cost read were supplied for an integrated record in place of the renormalised quality pillar (empirical max |delta composite| 5.3 over EM-007 band representatives {10,25,40,60}; structural formula bound 5.25 pre-rounding; signed bound = max). The NA path is proven on all 13 integrated records; the lifting-cost family remains unexercised on the frozen set (genuine-upstream carrier route exhausted, SS16.618). The bound travels with the record until a governed upstream lifting-cost source supersedes the renormalisation."
+    },
+    {
+      "id": "LIM-V09-SINGLE-SIDED",
+      "subject": "V-09 single-rung families on the frozen cohort: EM-011-transition-mix",
+      "bound": 1,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Every other exercised family emits at least two rungs on real issuer values; the listed families emit a single rung across all 13 observations. Every switch is proven against the running engine (V-02/V-03 boundary probes) and ladder conformance holds (V-08). Carried until a frozen observation exercises a second rung on each listed family."
+    }
+  ],
+  "observations": {
+    "realIssuerObservations": 13,
+    "fiscalYears": 7,
+    "bandFamiliesExercised": 9,
+    "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+    "auditSamplePercent": 100,
+    "auditAgreementPercent": 100,
+    "rejectedObservations": [
+      "HOEC-FY26 — EXCLUDED_PRINT_ABSENT fail-closed (custody complete; custodied AR prints no numeric RRR and no per-unit lifting cost; dataset exclusions)",
+      "NRG-L1-ONG-FY21.pdf local intake copy — rejected as truncated/non-identical (sha256 dafc7b3a… vs custodied LFS oid de63e1d3…; SS16.630)",
+      "OIL-FY21 operator OCR bundle (ocr_blobs/OIL-FY21) — rejected as defective native glyph dumps (SS16.626); decisive values locked visually + agent RapidOCR instead"
+    ]
+  },
+  "outcome": {
+    "approvedAt": "2026-12-22",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Thirteen sealed real-issuer observations were admitted through the PA-W11-VER-01 Revision-9 entry criteria (E-01..E-08, all satisfied): acceptance rev10 77/77, A13 manifest rev14 (25 paths) with pins current, ladder rev10 with ratifiedScores equal to the calibration-emittable set and PA-W11-SCORE-05 cited as the energy instrument, state Rev 9 carrying the corpus block and EN-R1 signed BOUNDED at 5.3 by the SS16.635 PA ratification, frozen dataset with floors 13/7/9 and the integrated segment per the ratified SS16.618 amendment, and gate spec 12ef09b0… with sector.energy ENTERED 8/8. Exit criteria V-01..V-13 were adjudicated against the running V3 engine and the sealed corpus: two-run determinism, 81 boundary probes exact under closed-range semantics, lifting-cost NOT_APPLICABLE renormalisation proven on all 13 integrated records, the PA-W11-SCORE-05 dedicated-family closures (EM-ROCE / EM-FCF-YIELD / EM-EV-EBITDA) in force on every record, refusal and exclusion behaviour exercised fail-closed on real inputs (HOEC-FY26 print-absent; truncated intake copy rejected), and zero inflated paired cells against v1.0.0 (65/65). The verdict is VERIFIED WITH LIMITATIONS: EN-R1 bound 5.3, the V-09 single-rung limitation bound 1 (EM-011-transition-mix single-rung on this cohort), AO6 production-growth basis heterogeneity (print-forced, ratified by ENR-PG-BASIS-ACT-2026-12-22) and the SS16.630 provenance declarations — ratified by the SS16.635 PA signature under the SS16.627 single-user proportionality act, deviation (2) having been discharged at SS16.631 on byte-identical official NSE zip custody — travel with the record; no certification, routing, calibration governance change, or version promotion is granted by this record.",
+    "registryEligible": true,
+    "verdict": "VERIFIED WITH LIMITATIONS"
+  },
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+  },
+  "instructions": "If any finding, limitation, or observation below is not understood, pause and ask the Principal before proceeding. This record records what was verified, not what was assumed; re-verification must start from the primary documents, never from this record.",
+  "attestation": {
+    "signedAt": "2026-12-22",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "On 2026-12-22 I examined the thirteen sealed real-issuer observations (ONGC x6, OIL x7 across FY20-FY26 — HOEC-FY26 excluded fail-closed, print absent) in evidence/real-issuer/W11-EV-ENERGY-INTAKE (enr-final-sweep.json with two-read locks under the SS16.627 proportionality standard), the frozen dataset, the corpus generator and its asserted recomputations, verification-state.json Revision 9 with EN-R1 signed BOUNDED at 5.3 by my SS16.635 ratification (provenance declarations (1) and (3) ratified, (2) discharged at SS16.631 on byte-identical official NSE zip custody), the Revision-9 gate specification with sector.energy ENTERED 8/8, the A13 manifest and acceptance/score-ladder evidence, and the verification probes (81 boundary probes, 65 paired v1.0.0 cells, 104 corpus-cell replications, all recorded in the exit findings). I found every entry criterion satisfied and every exit criterion V-01..V-13 satisfied (V-09 with the single-rung limitation carried as recorded), and I found no certification, routing, calibration governance change, or version promotion granted anywhere in the record chain. I signed this record; I am accountable for what it says."
+  },
+  "digest": "c592d60e762d564349557d738e27c53c4847930aa7f4302545445d8f4c769e42"
+}

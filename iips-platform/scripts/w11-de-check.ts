@@ -200,10 +200,10 @@ const _unsigned = _disp.filter((d) => d.signed !== true);
 /* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
  * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
  * structural zero as well. Re-pin the exact posture rather than relaxing to a count threshold. */
-check('exactly seven dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15, CMK-R1 by the capital-markets E-06 corpus act 2026-12-22)',
-  _closed.length === 7 &&
+check('exactly eight dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure, HC-R1/HC-R2 by the healthcare E-06 corpus act 2026-12-15, CMK-R1 by the capital-markets E-06 corpus act 2026-12-22, EN-R1 by the SS16.635 PA ratification 2026-12-22)',
+  _closed.length === 8 &&
   _closed.filter((d) => d.disposition === 'CLOSED').map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3,HM-R2' &&
-  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'CMK-R1,HC-R1,HC-R2',
+  _closed.filter((d) => d.disposition === 'BOUNDED').map((d) => d.id).sort().join(',') === 'CMK-R1,EN-R1,HC-R1,HC-R2',
   _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
 check('the decommissioned/retired residuals carry structural-zero bounds, not computed-range bounds',
   (() => {
@@ -217,10 +217,13 @@ check('the decommissioned/retired residuals carry structural-zero bounds, not co
   })());
 check('every unsigned disposition is OPEN with no committed bound (Gate Owner countersignature outstanding)',
   _unsigned.every((d) => d.disposition === 'OPEN' && (d.bound === null || d.bound === undefined)));
-check('HC-R1 and HC-R2 are signed BOUNDED with computed bounds from the healthcare corpus; EN-R1 is the sole unsigned disposition (OPEN with computed proposed bound 5.3, signature outstanding)',
-  _unsigned.length === 1 && _unsigned[0].id === 'EN-R1' && _unsigned[0].disposition === 'OPEN' && _unsigned[0].proposedBound === 5.3 &&
-  typeof _unsigned[0].evidencePath === 'string' && _unsigned[0].evidencePath.includes('energy-e06-staged-dataset') &&
-  typeof _unsigned[0].reproduction === 'string' && _unsigned[0].reproduction.length > 0 &&
+check('HC-R1 and HC-R2 are signed BOUNDED with computed bounds from the healthcare corpus; EN-R1 is signed BOUNDED at the computed bound 5.3 (SS16.635 PA ratification; no unsigned dispositions remain)',
+  _unsigned.length === 0 &&
+  (() => { const d = _disp.find((candidate) => candidate.id === 'EN-R1');
+    return d && d.disposition === 'BOUNDED' && d.signed === true && d.bound === 5.3 &&
+      typeof d.evidencePath === 'string' && d.evidencePath.includes('energy-e06-staged-dataset') &&
+      typeof d.reproduction === 'string' && d.reproduction.length > 0 &&
+      typeof d.acceptedBy === 'string' && d.acceptedBy.includes('SS16.635'); })() &&
   ['HC-R1', 'HC-R2'].every((id) => {
     const d = _disp.find((candidate) => candidate.id === id);
     return d && d.disposition === 'BOUNDED' && d.signed === true && typeof d.bound === 'number' && d.bound > 0 &&
@@ -353,7 +356,7 @@ const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly seven v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('eleven registry entries remain PENDING_VERIFICATION (8 v2 + 3 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22)', pendingFields === 11, String(pendingFields));
+check('ten registry entries remain PENDING_VERIFICATION (8 v2 + 2 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635)', pendingFields === 10, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 7);
