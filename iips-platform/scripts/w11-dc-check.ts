@@ -170,7 +170,7 @@ check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. W-R2 flipped
  * sector.hospitality to VERIFIED (VR v4) and Wave 1C flipped sector.consumer to VERIFIED (VR v2),
  * so thirteen entries remain PENDING (8 v2 + healthcare + Wave-3 four). */
-check('thirteen entries remain PENDING_VERIFICATION (8 v2 + 5 v3)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 13);
+check('twelve entries remain PENDING_VERIFICATION (8 v2 + 4 v3; healthcare VERIFIED via VR healthcare-2026-12-21)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 12);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 

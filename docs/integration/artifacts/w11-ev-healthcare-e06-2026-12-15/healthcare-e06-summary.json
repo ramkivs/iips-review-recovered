@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-15",
+  "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+  "observationFiles": [
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/apollo_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/max_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/dreddy_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/dreddy_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/cipla_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/cipla_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/lal_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/lal_fy2026_observation_01.json"
+  ],
+  "floors": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 2,
+    "bandFamiliesExercised": 4,
+    "distinctClinicalStandings": 2,
+    "hc007PathObservations": 6,
+    "hc012NaPathObservations": 2,
+    "estimatedObservations": 0,
+    "businessModels": [
+      "hospital",
+      "pharma",
+      "diagnostics"
+    ]
+  },
+  "clinicalStandings": [
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "APOLLO-FY2026-OBSERVATION-01"
+    },
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "MAX-FY2026-OBSERVATION-01"
+    },
+    {
+      "standing": "FAIL",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "DREDDY-FY2025-OBSERVATION-01"
+    },
+    {
+      "standing": "FAIL",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "DREDDY-FY2026-OBSERVATION-01"
+    },
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "CIPLA-FY2025-OBSERVATION-01"
+    },
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "CIPLA-FY2026-OBSERVATION-01"
+    },
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "LAL-FY2025-OBSERVATION-01"
+    },
+    {
+      "standing": "PASS",
+      "genuine": true,
+      "inferred": false,
+      "recordId": "LAL-FY2026-OBSERVATION-01"
+    }
+  ],
+  "genuineNotApplicable": [
+    {
+      "recordId": "APOLLO-FY2026-OBSERVATION-01",
+      "field": "HC-012",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "MAX-FY2026-OBSERVATION-01",
+      "field": "HC-012",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "DREDDY-FY2025-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "DREDDY-FY2026-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "CIPLA-FY2025-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "CIPLA-FY2026-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "LAL-FY2025-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    },
+    {
+      "recordId": "LAL-FY2026-OBSERVATION-01",
+      "field": "HC-001",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+    }
+  ],
+  "hcR1": {
+    "bound": 90,
+    "detail": [
+      "APOLLO-FY2026-OBSERVATION-01: PASS=69.2 FAIL=41.5 null=60 maxDelta=27.7",
+      "MAX-FY2026-OBSERVATION-01: PASS=85.3 FAIL=62.8 null=83.8 maxDelta=22.5",
+      "DREDDY-FY2025-OBSERVATION-01: PASS=65.7 FAIL=41.7 null=56.8 maxDelta=24",
+      "DREDDY-FY2026-OBSERVATION-01: PASS=61.7 FAIL=37.7 null=51.4 maxDelta=24",
+      "CIPLA-FY2025-OBSERVATION-01: PASS=75 FAIL=42.3 null=66.4 maxDelta=32.7",
+      "CIPLA-FY2026-OBSERVATION-01: PASS=69.5 FAIL=36.8 null=57.9 maxDelta=32.7",
+      "LAL-FY2025-OBSERVATION-01: PASS=90 FAIL=66 null=90 maxDelta=24",
+      "LAL-FY2026-OBSERVATION-01: PASS=90 FAIL=0 null=0 maxDelta=90"
+    ]
+  },
+  "hcR2": {
+    "bound": 25,
+    "detail": [
+      "APOLLO-FY2026-OBSERVATION-01 HC-007@0: 69.2 -> 73.1 (delta 3.9)",
+      "APOLLO-FY2026-OBSERVATION-01 HC-007@1000: 69.2 -> 62.8 (delta 6.4)",
+      "CIPLA-FY2025-OBSERVATION-01 HC-012@0: 75 -> 65.7 (delta 9.3)",
+      "CIPLA-FY2025-OBSERVATION-01 HC-012@100: 75 -> 79 (delta 4)",
+      "CIPLA-FY2026-OBSERVATION-01 HC-012@0: 69.5 -> 61.7 (delta 7.8)",
+      "CIPLA-FY2026-OBSERVATION-01 HC-012@100: 69.5 -> 75 (delta 5.5)",
+      "LAL-FY2026-OBSERVATION-01 HC-004@0: 90 -> 65 (delta 25)",
+      "LAL-FY2026-OBSERVATION-01 HC-004@100: 90 -> 90 (delta 0)",
+      "LAL-FY2026-OBSERVATION-01 HC-007@0: 90 -> 90 (delta 0)",
+      "LAL-FY2026-OBSERVATION-01 HC-007@1000: 90 -> 66.4 (delta 23.6)",
+      "LAL-FY2026-OBSERVATION-01 HC-012@0: 90 -> 65 (delta 25)",
+      "LAL-FY2026-OBSERVATION-01 HC-012@100: 90 -> 90 (delta 0)"
+    ]
+  },
+  "composites": [
+    {
+      "recordId": "APOLLO-FY2026-OBSERVATION-01",
+      "composite": 69.2,
+      "na": [
+        "revenue-quality",
+        "efficiency"
+      ]
+    },
+    {
+      "recordId": "MAX-FY2026-OBSERVATION-01",
+      "composite": 85.3,
+      "na": [
+        "revenue-quality"
+      ]
+    },
+    {
+      "recordId": "DREDDY-FY2025-OBSERVATION-01",
+      "composite": 41.7,
+      "na": [
+        "utilization"
+      ]
+    },
+    {
+      "recordId": "DREDDY-FY2026-OBSERVATION-01",
+      "composite": 37.7,
+      "na": [
+        "utilization"
+      ]
+    },
+    {
+      "recordId": "CIPLA-FY2025-OBSERVATION-01",
+      "composite": 75,
+      "na": [
+        "utilization",
+        "revenue-quality"
+      ]
+    },
+    {
+      "recordId": "CIPLA-FY2026-OBSERVATION-01",
+      "composite": 69.5,
+      "na": [
+        "utilization",
+        "revenue-quality"
+      ]
+    },
+    {
+      "recordId": "LAL-FY2025-OBSERVATION-01",
+      "composite": 90,
+      "na": [
+        "utilization"
+      ]
+    },
+    {
+      "recordId": "LAL-FY2026-OBSERVATION-01",
+      "composite": 90,
+      "na": [
+        "utilization",
+        "revenue-quality",
+        "profitability",
+        "efficiency"
+      ]
+    }
+  ],
+  "derivationsRecomputed": 11,
+  "directValues": 7,
+  "totalExtractions": 18
+}

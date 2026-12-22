@@ -1,0 +1,165 @@
+{
+  "recordId": "APOLLO-FY2026-OBSERVATION-01",
+  "workItem": "W11-EV-HEALTHCARE-E06",
+  "date": "2026-12-15",
+  "document": {
+    "docId": "APOLLO-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Apollo Hospitals Enterprise Limited Annual Report 2025-26",
+    "publisher": "Apollo Hospitals Enterprise Limited",
+    "publishedAt": null,
+    "publishedAtNote": "staged copy carries no machine-verifiable publication date; fiscal period end recorded separately",
+    "retrievedAt": "2026-12-11",
+    "archivePath": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+    "sha256": "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f",
+    "bytes": 3801088,
+    "locator": "Corporate overview dashboard PDF p.11 (printed p.17) and KPI page PDF p.13"
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+      "sha256": "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f",
+      "bytes": 3801088
+    }
+  ],
+  "protocol": "unmodified W11-EV intake PDFs (manifest-sealed 2026-12-11), calibration healthcare-calibration-3.0.0, engine 3.0.0 HealthcareScoreEngineV3, subsector rules per PA W11-P1-009 + W11-DA-B5 closed rule",
+  "issuer": {
+    "name": "Apollo Hospitals Enterprise Limited",
+    "identifier": "L85110TN1979PLC008035",
+    "identifierKind": "CIN",
+    "bindingPage": 1,
+    "bindingNote": "CIN printed at PDF p.1 of the primary document (LEI-or-equivalent binding under OBSERVATION_RULES[0]; no GLEIF record was staged — the filing's own registration identity is used)"
+  },
+  "fiscalYear": 2026,
+  "fiscalYearLabel": "FY2025-26",
+  "periodEnd": "2026-03-31",
+  "perimeter": {
+    "subsector": "hospital",
+    "rules": [
+      "Consolidated figures as printed on the dashboard; EBITDA basis stated by the issuer as Post-Ind AS 116.",
+      "HC-007 not extracted: audited financial-statement pages carry no machine-readable text layer in the staged PDF (zero text hits for balance sheet / trade receivables); no OCR estimate permitted.",
+      "Quality PASS grounded under PA-010 by documented absence: full text of the staged AR contains 0 occurrences of \"warning letter\", \"import alert\", \"Official Action\", \"Form 483\"."
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "APOLLO-01-HC001",
+      "field": "HC-001",
+      "method": "DIRECT",
+      "value": 67,
+      "unit": "%",
+      "page": 11,
+      "quote": "67% Occupancy"
+    },
+    {
+      "extractionId": "APOLLO-02-HC004",
+      "field": "HC-004",
+      "method": "DIRECT",
+      "value": 14.9,
+      "unit": "%",
+      "page": 11,
+      "quote": "14.9% EBITDA Margin",
+      "derivation": "issuer-stated on the financial dashboard; cross-checks to 37,693 / 252,285 = 14.94%"
+    }
+  ],
+  "decisions": [
+    {
+      "field": "HC-001",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-004",
+      "presence": "PRESENT"
+    },
+    {
+      "field": "HC-007",
+      "presence": "MISSING",
+      "reason": "AUDITED_FS_RASTER_ONLY",
+      "note": "Consolidated balance-sheet pages have no machine-readable text in the staged PDF; deriving an estimate from another basis is not permitted (estimated observations void the set)."
+    },
+    {
+      "field": "HC-012",
+      "presence": "NOT_APPLICABLE",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed."
+    }
+  ],
+  "businessModel": "hospital",
+  "clinicalStanding": {
+    "standing": "PASS",
+    "genuine": true,
+    "inferred": false,
+    "basis": "No adverse official regulatory action disclosed; documented full-text absence of PA-010 classes (warning letter / import alert / OAI / consent decree / critical GMP observation) in the staged AR.",
+    "evidencePage": 11,
+    "evidenceDoc": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+    "quote": "full-text scan of apollo_hospitals_enterprise_fy202526_ar.pdf: warning letter=0, import alert=0, Official Action=0, Form 483=0 (corporate overview and KPI pages p.11-p.13 reviewed directly)",
+    "pa010Class": "no adverse official action in period (inspection observations with response, VAI/EIR closure, or documented absence)"
+  },
+  "input": {
+    "HC-001": 67,
+    "HC-004": 14.9,
+    "qualityFlag": "PASS"
+  },
+  "outputs": {
+    "engineId": "sector.healthcare",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "utilization": 60,
+      "revenue-quality": 0,
+      "profitability": 60,
+      "clinical-quality": 90,
+      "efficiency": 0
+    },
+    "composite": 69.2,
+    "clinicalQualityFail": false,
+    "notApplicable": [
+      "revenue-quality",
+      "efficiency"
+    ],
+    "coverage": {
+      "present": 3,
+      "required": 5,
+      "ratio": 0.6,
+      "missingFields": [
+        "HC-007",
+        "HC-012"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "HC-OBS-SEAL-V1",
+      "recordId": "APOLLO-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-15",
+      "sealedBy": "W11-EV-HEALTHCARE-E06 — operator extraction against archived intake PDFs, reviewed page by page; quality standings grounded under PA-010 by user decision 2026-12-15 (grounded FAIL where evidence proves it)",
+      "documentSetDigest": "23367352093db891791b9fe82302a3a8d37016100ffe9b943996369233edeaf9",
+      "extractionSetDigest": "85cdc9dd870a17f34db8ca8be61b42cb3af059a035bbbedc14eb8c2016f74da5",
+      "recordDigest": "0577bc4b411f5008cebd83f8d9a36355b82c528816055d0f299da3a42cc297e1",
+      "provenanceDigest": "d5b9935633860162b10f58d4e2ff58f87816064176ec78b22dfe254883c404fa",
+      "extractions": 2,
+      "derived": 0,
+      "direct": 2,
+      "decisions": 4
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 0,
+    "note": "DERIVED values are recomputed from their stated audited inputs at build time; DIRECT values and quotes are re-verified page by page by scripts/w11-ev-healthcare-audit (transcript: healthcare-e06-audit-transcript-2026-12-15.txt)."
+  },
+  "digest": "cedb8f31a3508d52c4eafd194d6144f0016384d80d4d62353101e849815baecb"
+}
