@@ -29501,3 +29501,11 @@ Executed **Path 1** end-to-end per PA authorisation (`2026-12-17`), with **zero 
 **Lookup observations (non-canonical, pre-custody):** Baroda BNP abridged FY25 prints QAAUM ₹45,541cr = AMFI reference exact; Kotak AMC FY25 directors’ report prints KMMF QAAUM ₹4.87L cr (full-year wording) vs AMFI Q4 ₹4,82,537cr; Axis AMC FY25 closing AUM ₹3,06,990cr; Sundaram FY25 average AUM ₹64,746.18cr; Tata MF audited closing AUM ₹1,76,971.04cr (31-Mar-2025). Filed bases differ by document -- extraction will pin each print with locators.
 
 **Boundaries:** corpus spec v0.7.0 untouched; no capture yet (bytes/sha/pages pending operator downloads). **Next: operator capture 15 filings from the wired sources + return verified manifest (slotIds per worksheet, document class recorded). Next free line: SS16.593.**
+
+## 16.593 Capital-Markets EV-3 — operator manifest received 15/15; push script pinned (2026-12-22)
+
+**Manifest:** `capital_markets_ev3_arena_manifest.json` received and recorded as `ev3-operator-manifest.json` — all 15 slots (5 AMCs x FY24–FY26) with file/bytes/SHA-256/pages/docClass. Worksheet updated to `CAPTURED_15_OF_15_AWAITING_CUSTODY`. Doc classes: AMC_ENTITY_AR x10 (Kotak x2 + FY26 MF abridged alternate, Axis FY24/FY25, Sundaram x3, Baroda BNP x3); MF_FULL_AR x4 (Axis FY26 954pp — matches trustee index; Tata x3); MF_ABRIDGED_AR x1 (Kotak FY26). Nine entries carry `source_url: null` in the operator manifest — worksheet listing URLs (SS16.592) recorded as lookup sources in the push script; custody binds by hash regardless.
+
+**Push script:** `scripts/push-ev3-intake.ps1` generated from the CM E-06 template (all operator-run fixes carried), 15 entries hash-pinned, branch `evidence/capital-markets-ev3-raw`, default SourceDir `G:\W05_Filings\CAPITAL_MARKETS_EV3\raw`. **Extraction watch-items (verify at custody/extraction):** Tata `MF_FULL_AR` labels on 60–148pp files (identity/class confirm on title pages); Baroda BNP AMC_ENTITY_AR files are large scans (19–22 MB, 57–70pp) — QAAuM print may sit in MF abridged reports instead of AMC financials (fail-closed if absent).
+
+**Boundaries:** corpus spec v0.7.0 untouched; prior freezes + addenda byte-untouched; PR #876 open unmerged. **Next: operator runs pin script (`git pull` first) + reports tip; then custody verification, extraction, seal, PA freeze decision. Next free line: SS16.594.**
