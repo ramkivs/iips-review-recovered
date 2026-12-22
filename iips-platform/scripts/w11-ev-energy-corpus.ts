@@ -5,13 +5,13 @@
  * under one dataset digest, and computes the reproducible bound for residual EN-R1
  * (liftingCost renormalisation under ENR-BASIS-ACT R3).
  *
- * STATUS: STAGED_BELOW_FLOOR — the corpus holds 9/12 observations and 1/2 segments against the
- * energy E-06 floor (12 obs / 2 FY / 9 families / >=2 segments). The genuine-upstream carrier
- * route is exhausted on custody/print evidence (VOGL-FY26 custody impossible; HOEC FY25/FY26
- * ARs print neither reserveReplacement nor liftingCost — see enr-topup-sweep-2.json exclusions
- * and replay-probe THROW controls). This generator therefore emits a staged dataset with the
- * shortfall declared in-band; it does NOT assert floor passage. Rev-9 gate entry awaits PA
- * decisions D1 (carrier) / D2 (count) / D3 (AO6 ratification) per SS16.617.
+ * STATUS: STAGED_BELOW_FLOOR — the corpus holds 9/12 observations against the energy E-06 floor
+ * (12 obs / 2 FY / 9 families; segments element removed by ENR-SEGMENT-FLOOR-ACT-2026-12-22,
+ * SS16.618 — genuine-upstream carrier route exhausted: VOGL-FY26 custody impossible; HOEC
+ * FY25/FY26 ARs print neither reserveReplacement nor liftingCost — see enr-topup-sweep-2.json
+ * exclusions and replay-probe THROW controls). This generator emits a staged dataset with the
+ * count shortfall declared in-band; it does NOT assert floor passage. Rev-9 gate entry awaits
+ * D2 (count) and D3 (AO6 ratification) per SS16.617/SS16.618.
  *
  * Records (9, all segment `integrated`, liftingCost NOT_APPLICABLE per R3):
  *   sealed sweep SS16.613 (enr-basis-sweep.json + enr-extraction.json derived families):
@@ -252,7 +252,12 @@ const datasetBody = {
   calibrationVersion: '3.0.0',
   authority: 'ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only); tracker SS16.612-SS16.617',
   floors: {
-    required: { observations: 12, fiscalYears: 2, families: 9, segments: 2 },
+    required: { observations: 12, fiscalYears: 2, families: 9, segments: 1 },
+    amendment: {
+      act: 'ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618, PA D1 ratified)',
+      amendedElement: 'segments >=2 removed — single-segment (integrated) corpora admissible; carrier exhaustion evidence in enr-topup-sweep-2.json',
+      unamended: ['observations 12', 'fiscalYears 2', 'families 9', 'engine NA rules', 'corpus spec v0.8.0 (untouched)'],
+    },
     actual: {
       observations: records.length,
       fiscalYears: [...new Set(records.map((r) => r.fy))].sort(),
@@ -261,8 +266,7 @@ const datasetBody = {
       genuineNotApplicableObservations: records.length,
     },
     blockers: [
-      'observations 9/12 FAIL',
-      'segments 1/2 FAIL (integrated only; genuine-upstream carrier exhausted: VOGL custody impossible, HOEC ARs print-absent)',
+      'observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act)',
       'D3 AO6 PA ratification pending (ONG PG basis heterogeneity, forced by prints)',
     ],
   },
@@ -292,7 +296,7 @@ const datasetBody = {
       },
       conditions: [
         'Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).',
-        'Conditional on PA decisions D1/D2/D3 (SS16.617); transcription into verification-state at gate entry only.',
+        'Conditional on PA decisions D2/D3 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22); transcription into verification-state at gate entry only.',
       ],
     },
   },

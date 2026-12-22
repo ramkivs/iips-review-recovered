@@ -10,7 +10,18 @@
       "observations": 12,
       "fiscalYears": 2,
       "families": 9,
-      "segments": 2
+      "segments": 1
+    },
+    "amendment": {
+      "act": "ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618, PA D1 ratified)",
+      "amendedElement": "segments >=2 removed — single-segment (integrated) corpora admissible; carrier exhaustion evidence in enr-topup-sweep-2.json",
+      "unamended": [
+        "observations 12",
+        "fiscalYears 2",
+        "families 9",
+        "engine NA rules",
+        "corpus spec v0.8.0 (untouched)"
+      ]
     },
     "actual": {
       "observations": 9,
@@ -28,8 +39,7 @@
       "genuineNotApplicableObservations": 9
     },
     "blockers": [
-      "observations 9/12 FAIL",
-      "segments 1/2 FAIL (integrated only; genuine-upstream carrier exhausted: VOGL custody impossible, HOEC ARs print-absent)",
+      "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act)",
       "D3 AO6 PA ratification pending (ONG PG basis heterogeneity, forced by prints)"
     ]
   },
@@ -681,10 +691,10 @@
       },
       "conditions": [
         "Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).",
-        "Conditional on PA decisions D1/D2/D3 (SS16.617); transcription into verification-state at gate entry only."
+        "Conditional on PA decisions D2/D3 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22); transcription into verification-state at gate entry only."
       ]
     }
   },
   "boundaries": "Sealed extractions untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); corpus spec v0.8.0 untouched; rev-8 gate untouched; frozen baselines (EV-3, CM-E06, CM-006 acts, PR #876) untouched.",
-  "digest": "33270b72430eaeb552b06f004726ec22565a14ed49a1429411bc454be125fc6f"
+  "digest": "f7afe6039b0c3d743be4511a2b53accea8c497d8cc449c2892c18d468f30669a"
 }
