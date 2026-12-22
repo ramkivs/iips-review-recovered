@@ -1,0 +1,15 @@
+{
+  "actId": "ENR-DOWNSTREAM-SCOPE-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decision 2026-12-22: downstream_scope=upstream_only (tracker SS16.614)",
+  "ruling": "UPSTREAM_ONLY entry corpus for the sector.energy PA-W11-VER-01 gate entry: the frozen entry corpus comprises upstream-segment and integrated-segment issuers only. The three sealed IOC downstream records (IOC-FY24/FY25/FY26) are HELD as sealed evidence, not observations: they are not scored, do not count toward any floor, and do not enter the frozen dataset. No engine NOT_APPLICABLE extension for reserveReplacement is authorised by this act; branch (ii) would require its own score-contract act under PA-W11-SCORE-05 authority.",
+  "closesOpenRuling": "Closes R6 in energy-basis-act.json (ENR-BASIS-ACT-2026-12-22): branch (i) selected. No IOC sweep is performed under the entry mandates; IOC PDFs remain on evidence/energy-intake-raw custody, untouched by this entry.",
+  "consequences": [
+    "Entry pool on the SS16.613 sweep: 5 records INCLUDED_PENDING_PRICE (ONG-FY24, ONG-FY26, OIL-FY24, OIL-FY25, OIL-FY26) + ONG-FY25 excluded under R5/J1 = 5 candidates against the 12-observation floor; >=7 further scored top-up captures required (screen-first, SS16.604 shape).",
+    "Segment-coverage floor (>=2 distinct segments) is NOT met by the current pool alone (ONGC/Oil India both declared integrated per R3): captures must include >=1 upstream-declared issuer with a printed liftingCost (which also exercises the EM-007 family), or another distinct governed segment with rationale recorded per issuer.",
+    "Genuine-NOT_APPLICABLE floor is satisfied by the liftingCost NA path on the integrated records.",
+    "FY23 (and earlier) vintages of ONGC/Oil India are eligible top-up captures under the same R1-R5 basis discipline, subject to vintage-book custody; comparative prints inside later books do not substitute for the vintage book except where an act expressly promotes them (R2 precedent, single-record scope)."
+  ],
+  "boundaries": "Sealed bytes unchanged (enr-extraction.json fp 9f3ebbe0..., enr-basis-sweep.json fp a0127a48..., energy-basis-act.json); corpus spec v0.8.0 and six other fingerprints untouched; rev-8 gate artifacts untouched; energy engine/calibration code untouched. sector.energy remains NOT ENTERED (E-06+E-07) until corpus frozen, EN residuals dispositioned, gate rev bumped."
+}

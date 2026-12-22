@@ -1,0 +1,311 @@
+{
+  "sweepId": "ENR-BASIS-SWEEP-2026-12-22",
+  "actRef": "ENR-BASIS-ACT-2026-12-22 (tracker SS16.612 rulings R1-R5; R6 downstream scope pending PA)",
+  "status": "SWEEP_COMPLETE__PRICE_OBSERVATIONS_PENDING",
+  "date": "2026-12-22",
+  "custodyVerified": {
+    "branch": "evidence/energy-intake-raw @ 21ef05dd",
+    "method": "SHA-256 of fetched PDFs == energy-intake-worksheet.json slots[0..5] pins (F1 re-hash)",
+    "files": {
+      "NRG-L1-ONG-FY24.pdf": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+      "NRG-L1-ONG-FY25.pdf": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "NRG-L1-ONG-FY26.pdf": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+      "NRG-L1B-OIL-FY24.pdf": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+      "NRG-L1B-OIL-FY25.pdf": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+      "NRG-L1B-OIL-FY26.pdf": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651"
+    }
+  },
+  "records": [
+    {
+      "recordId": "ONG-FY24",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": -1.3208,
+        "basis": "ONGC Group oil & gas production including PSC-JVs and overseas assets (MMTOE), MD&A performance headline as printed",
+        "levels": {
+          "FY24": 52.3,
+          "FY23": 53.0
+        },
+        "locator": "NRG-L1-ONG-FY24.pdf pdfp188"
+      },
+      "reserveReplacement": {
+        "value": 1.15,
+        "basis": "sealed print (enr-extraction EM_RESERVE_REPLACEMENT_RATIO)"
+      },
+      "transitionMix": {
+        "disposition": "COMPUTED",
+        "basis": "capex limb R5: printed solar-plant investment amounts / (PPE+E&D capex cash lines)",
+        "numeratorCrore": 27.79,
+        "numeratorDetail": "Cambay 2MW solar Rs175.3m + Kakinada 1MW solar Rs102.6m = Rs277.9m",
+        "denominatorCrore": 37764.045,
+        "computedPct": 0.0736,
+        "locator": "NRG-L1-ONG-FY24.pdf pdfp103"
+      },
+      "sharesOutstandingMillions": 12580.28,
+      "fcfCrore": 27571.478,
+      "capexCrore": 37764.045,
+      "ebitdaCrore": 77593.234,
+      "grossDebtCrore": 35139.46,
+      "cashAndEquivalentsCrore": 34.548,
+      "otherBankBalancesCrore": 29996.752,
+      "entryDisposition": "INCLUDED_PENDING_PRICE",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "standalone operated-blocks crude oil (MMT), Chairman letter",
+          "levels": {
+            "FY24": 19.471,
+            "FY23": 19.584
+          },
+          "computedPct": -0.577,
+          "locator": "pdfp9"
+        }
+      ]
+    },
+    {
+      "recordId": "ONG-FY25",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": -1.7973,
+        "basis": "ONGC Group oil & gas production including PSC-JVs and overseas assets (MMTOE), MD&A performance headline as printed",
+        "levels": {
+          "FY25": 51.36,
+          "FY24": 52.3
+        },
+        "locator": "NRG-L1-ONG-FY25.pdf pdfp222 (51.4) + pdfp10 (51.36 precision)"
+      },
+      "reserveReplacement": {
+        "value": 1.01,
+        "basis": "sealed print"
+      },
+      "transitionMix": {
+        "disposition": "NOT_DISCLOSED",
+        "basis": "no qualifying capex-caption amount and no printed share in vintage book; Rs4,600cr OG-Green equity investment to acquire PTC Energy + Ayana Renewables (pdfp66) recorded as CONTEXT only - subsidiary-acquisition equity outflow, not a capex-caption amount (ONGC own FY26 capex table separates the captions: pdfp53 vs pdfp60)",
+        "contextNumerators": [
+          {
+            "amountCrore": 4600,
+            "detail": "invested in subsidiary ONGC Green Ltd to acquire PTC Energy and Ayana Renewables",
+            "locator": "NRG-L1-ONG-FY25.pdf pdfp66",
+            "wouldBePctOnCapexDenominator": 11.13
+          }
+        ]
+      },
+      "sharesOutstandingMillions": 12580.28,
+      "fcfCrore": 31688.7,
+      "capexCrore": 41321.543,
+      "ebitdaCrore": 75716.229,
+      "grossDebtCrore": 37846.983,
+      "cashAndEquivalentsCrore": 10.081,
+      "otherBankBalancesCrore": 15485.553,
+      "entryDisposition": "EXCLUDED_R5_NOT_DISCLOSED",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "standalone operated-blocks crude oil (MMT), Chairman letter",
+          "levels": {
+            "FY25": 19.598,
+            "FY24": 19.471
+          },
+          "computedPct": 0.6523,
+          "locator": "pdfp10"
+        }
+      ],
+      "exclusionReason": "transitionMix NOT_DISCLOSED under R5 scope (see judgmentsFlagged J1); record otherwise complete"
+    },
+    {
+      "recordId": "ONG-FY26",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": -2.3754,
+        "basis": "ONGC Group oil & gas production including PSC-JVs and overseas assets (MMTOE), MD&A performance headline as printed",
+        "levels": {
+          "FY26": 50.14,
+          "FY25": 51.36
+        },
+        "locator": "NRG-L1-ONG-FY26.pdf pdfp243"
+      },
+      "reserveReplacement": {
+        "value": 1.17,
+        "basis": "sealed print"
+      },
+      "transitionMix": {
+        "disposition": "COMPUTED",
+        "basis": "capex limb R5: CAPEX on Acquiring Renewable Energy (MD&A capex table caption) / (PPE+E&D capex cash lines)",
+        "numeratorCrore": 100.65,
+        "numeratorDetail": "Rs1,006.50 million as printed",
+        "denominatorCrore": 39482.738,
+        "computedPct": 0.2549,
+        "locator": "NRG-L1-ONG-FY26.pdf pdfp53"
+      },
+      "sharesOutstandingMillions": 12580.28,
+      "fcfCrore": 29789.653,
+      "capexCrore": 39482.738,
+      "ebitdaCrore": 72077.973,
+      "grossDebtCrore": 33645.203,
+      "cashAndEquivalentsCrore": 83.511,
+      "otherBankBalancesCrore": 28576.74,
+      "entryDisposition": "INCLUDED_PENDING_PRICE",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "operated+JV-share crude (MMT), Chairman letter - BASIS DIFFERS from FY25 operated-blocks series; levels recorded, growth NOT computed across the basis change",
+          "levels": {
+            "FY26": 20.501
+          },
+          "locator": "pdfp9"
+        }
+      ]
+    },
+    {
+      "recordId": "OIL-FY24",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": 5.762,
+        "basis": "crude oil production (MMT), MD&A operations - R1 fallback (combined O+OEG comparative for FY23 not printed in vintage book)",
+        "levels": {
+          "FY24": 3.359,
+          "FY23": 3.176
+        },
+        "locator": "NRG-L1B-OIL-FY24.pdf pdfp41 (issuer also prints +5.76% corroboration on same page)"
+      },
+      "reserveReplacement": {
+        "value": 0.97,
+        "basis": "sealed print"
+      },
+      "transitionMix": {
+        "disposition": "COMPUTED",
+        "basis": "revenue limb (EM-011 definition share of revenue): printed sale-of-renewable-energy amount / revenue from operations",
+        "numeratorCrore": 0.0,
+        "numeratorDetail": "printed Nil (previous year Rs2.00 crore) - explicit Nil disclosure in revenue note",
+        "denominatorCrore": 22129.79,
+        "computedPct": 0.0,
+        "locator": "NRG-L1B-OIL-FY24.pdf pdfp212 (also pdfp373)"
+      },
+      "sharesOutstandingMillions": 1084.405194,
+      "fcfCrore": 3798.77,
+      "capexCrore": 3916.35,
+      "ebitdaCrore": 11643.3,
+      "grossDebtCrore": 11710.14,
+      "cashAndEquivalentsCrore": 241.9,
+      "otherBankBalancesCrore": 2828.27,
+      "entryDisposition": "INCLUDED_PENDING_PRICE",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "natural gas production (MMSCM)",
+          "levels": {
+            "FY24": 3182,
+            "FY23": 3180
+          },
+          "computedPct": 0.0629,
+          "locator": "pdfp41"
+        }
+      ]
+    },
+    {
+      "recordId": "OIL-FY25",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": 2.5837,
+        "basis": "total oil & gas production O+OEG (MMTOE) as printed, MD&A",
+        "levels": {
+          "FY25": 6.71,
+          "FY24": 6.541
+        },
+        "locator": "NRG-L1B-OIL-FY25.pdf pdfp96 + pdfp10; FY24 level NRG-L1B-OIL-FY24.pdf pdfp42"
+      },
+      "reserveReplacement": {
+        "value": 0.94,
+        "basis": "R2 COMPARATIVE PROMOTION: printed as FY25 comparative in FY26 AR (validate-act R2) - NRG-L1B-OIL-FY26.pdf pdfp35 (Reserve Replacement Ratio >1 vs 0.94 in FY2025) and pdfp10"
+      },
+      "transitionMix": {
+        "disposition": "COMPUTED",
+        "basis": "revenue limb (EM-011): sale of renewable (solar) power amount / revenue from operations",
+        "numeratorCrore": 6.56,
+        "denominatorCrore": 22117.22,
+        "computedPct": 0.0297,
+        "locator": "NRG-L1B-OIL-FY25.pdf pdfp296"
+      },
+      "sharesOutstandingMillions": 1626.607791,
+      "fcfCrore": 3656.28,
+      "capexCrore": 4515.1,
+      "ebitdaCrore": 10635.95,
+      "grossDebtCrore": 12885.95,
+      "cashAndEquivalentsCrore": 398.42,
+      "otherBankBalancesCrore": 3751.73,
+      "entryDisposition": "INCLUDED_PENDING_PRICE",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "crude oil production (MMT)",
+          "levels": {
+            "FY25": 3.458,
+            "FY24": 3.359
+          },
+          "computedPct": 2.9473,
+          "locator": "NRG-L1B-OIL-FY25.pdf pdfp[11, 52, 53, 95] (issuer prints +2.95% corroboration)"
+        }
+      ]
+    },
+    {
+      "recordId": "OIL-FY26",
+      "segmentDeclared": "integrated",
+      "productionGrowth": {
+        "canonicalPct": -1.0432,
+        "basis": "total oil & gas production O+OEG (MMTOE) as printed, MD&A",
+        "levels": {
+          "FY26": 6.64,
+          "FY25": 6.71
+        },
+        "locator": "NRG-L1B-OIL-FY26.pdf pdfp99 (6.64 as printed, 2dp)"
+      },
+      "reserveReplacement": {
+        "value": 1.02,
+        "basis": "sealed print"
+      },
+      "transitionMix": {
+        "disposition": "COMPUTED",
+        "basis": "revenue limb (EM-011): sale of renewable (solar) power amount / revenue from operations",
+        "numeratorCrore": 6.92,
+        "denominatorCrore": 21345.94,
+        "computedPct": 0.0324,
+        "locator": "NRG-L1B-OIL-FY26.pdf pdfp377"
+      },
+      "sharesOutstandingMillions": 1626.607791,
+      "fcfCrore": 2009.3,
+      "capexCrore": 5566.54,
+      "ebitdaCrore": 8752.74,
+      "grossDebtCrore": 14746.95,
+      "cashAndEquivalentsCrore": 567.66,
+      "otherBankBalancesCrore": 2689.17,
+      "entryDisposition": "INCLUDED_PENDING_PRICE",
+      "productionGrowthSensitivities": [
+        {
+          "basis": "crude oil production (MMT)",
+          "levels": {
+            "FY26": 3.45,
+            "FY25": 3.458
+          },
+          "computedPct": -0.2313,
+          "locator": "pdfp99"
+        }
+      ]
+    }
+  ],
+  "priceObservationsPending": {
+    "convention": "R4: marketCap = exchange closing price on last trading day of FY x sharesOutstandingMillions (crore = close x shares_millions / 100); fcfYield = 100*FCF/marketCap; evEbitda = (marketCap + grossDebt - cash - bankBalances)/EBITDA",
+    "datesNeeded": {
+      "FY24": "28 Mar 2024 (last trading day; 29 Mar Good Friday, 30-31 weekend)",
+      "FY25": "31 Mar 2025",
+      "FY26": "31 Mar 2026"
+    },
+    "issuersNeeded": [
+      "ONGC (NSE: ONGC)",
+      "OIL (NSE: OIL)"
+    ],
+    "disposition": "PENDING operator custody of exchange bhavcopy closes (registry observation per intake-spec EM_FCF_YIELD_COMPONENTS design). Sandbox fetch channels returned only recent-window tables; no approximated prices are recorded."
+  },
+  "judgmentsFlagged": [
+    "J1 ONG-FY25 transitionMix: Rs4,600cr OG-Green equity-acquisition investment (pdfp66) NOT taken as R5 numerator (subsidiary-acquisition equity outflow; ONGC FY26 book separates CAPEX-caption Rs100.65cr pdfp53 from acquisition investments pdfp60). Record excluded fail-closed. PA may rule otherwise by act - would-be share 11.13% (EM-011 band 40 at <10? no - 11.13% would band 60; recorded for visibility).",
+    "J2 OIL transitionMix on REVENUE limb of EM-011 definition (share of revenue/capex): printed sale-of-renewable-energy amounts / revenue from operations. R5 text emphasised the capex limb; revenue limb follows the mapping definition wording. All three OIL shares <0.05% (bottom EM-011 rung <10) under any limb.",
+    "J3 ONGC productionGrowth canonical basis = MD&A combined group MMTOE (incl PSC-JVs + overseas) per R1 combined-as-printed hierarchy, recorded verbatim; standalone operated-crude sensitivities recorded (FY25 sensitivity +0.6525% would band EM-006 60 vs canonical -1.7976% band 40 - basis plurality disclosed, canonical follows R1 hierarchy).",
+    "J4 OIL-FY24 productionGrowth on crude-stream fallback (combined FY23 comparative not printed in vintage book); issuer-printed +5.76% corroborates computed +5.7629%. Same EM-006 band (75) as any plausible combined figure."
+  ],
+  "boundaries": "Sealed enr-extraction.json + fingerprint 9f3ebbe0... untouched (this sweep is a new act-governed bundle at dataset layer); corpus spec v0.8.0 + six other fingerprints untouched; rev-8 gate untouched; IOC records untouched pending R6; nothing scored is certified - replay probe results recorded in tracker SS16.613.",
+  "fingerprint": "a0127a4802f2433d4c386bbb6fbae854d2cc7160abb667fb0e01933c5c2f79d3"
+}

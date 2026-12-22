@@ -67,6 +67,7 @@ export const REVISION_4_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-re
 export const REVISION_5_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev5-e826bf06.json`;
 export const REVISION_6_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev6-168a741b.json`;
 export const REVISION_7_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev7-41fad3cf.json`;
+export const REVISION_8_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev8-915c2eee.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -163,6 +164,17 @@ export function archivedRevision7Gate(): { readonly revision: number; readonly d
   return { revision: 7, digest: archived.digest };
 }
 
+export function archivedRevision8Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_8_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 8 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_8_GATE_ARTIFACT} is not a Revision 8 gate artifact`);
+  }
+  return { revision: 8, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
  * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
@@ -192,7 +204,18 @@ export const GATE_ID = 'PA-W11-VER-01';
  * E-03 per-engine instruments, basis (Acceptance Rev 10 / Manifest Rev 14) and every criterion
  * semantic are carried forward byte-identical from Revision 7. Insurance, utilities and energy
  * remain unentered, failing E-06/E-07 until their frozen corpora and bounded residuals exist. */
-export const GATE_REVISION = 8;
+/* PA-W11-VER-01 Rev 9 (2026-12-22, energy E-06 entry): the gate moves to Revision 9
+ * (superseding archived Revision 8, `verification-gate-rev8-915c2eee.json`). Sector.energy
+ * becomes the second Wave-3 engine entered: 13 sealed real-issuer observations frozen under
+ * dataset digest 2d002fc2... with EN-R1 carried OPEN at a computed proposed bound of 5.3
+ * (signature outstanding on the SS16.630 provenance declarations). Two spec amendments ride
+ * this revision, both ratified before it: the energy two-segment floor element is removed per
+ * ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618 — single-segment corpora admissible; the genuine
+ * upstream carrier route is exhausted), and the EN-R1 treatment is restated from its original
+ * EM-FCF-YIELD citation-chain subject to the renormalisation subject the corpus actually
+ * carries (ENR-BASIS-ACT R3, SS16.619/SS16.630). Insurance and utilities remain unentered,
+ * failing E-06/E-07 until their frozen corpora and bounded residuals exist. */
+export const GATE_REVISION = 9;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -563,8 +586,7 @@ export type SectorSpecificRuleId =
   | 'healthcare-path-coverage'
   | 'insurance-line-coverage'
   | 'utilities-segment-coverage'
-  | 'capital-markets-subsegment-coverage'
-  | 'energy-segment-coverage';
+  | 'capital-markets-subsegment-coverage';
 
 export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
   {
@@ -677,10 +699,6 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
     minimumFiscalYears: 2,
     minimumBandFamiliesExercised: 9,
     sectorSpecific: [
-      {
-        id: 'energy-segment-coverage',
-        statement: 'At least two distinct segments represented.',
-      },
       {
         id: 'genuine-not-applicable',
         statement:
@@ -866,11 +884,11 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
   {
     id: 'EN-R1',
     engineId: 'sector.energy',
-    subject: '`EM-FCF-YIELD` band scores are enumerated by `PA-PH-A-03 §9.1(7)` itself, not a separate score decision; `§9.2` withholds implementation authority (supplied by `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`)',
-    kind: 'AUTHORITY_FORM',
+    subject: '`liftingCost` NOT_APPLICABLE renormalisation for integrated records (ENR-BASIS-ACT R3): engine quality = r1h2e(sRr) in place of r1h2e(0.6·EM-007 + 0.4·sRr); the genuine-upstream carrier route is exhausted (ENR-SEGMENT-FLOOR-ACT, SS16.618)',
+    kind: 'DATASET_DEPENDENCE',
     verificationTreatment:
-      'Verify the citation chain on the frozen set’s evidence record: PA-PH-A-03 §9.1(7) enumerates the scores, §9.2 withholds implementation, and the PHASEA-IMPL grant supplies it. The verifier confirms no runtime path reads scores from anywhere but the enrolled calibration.',
-    acceptableDisposition: 'CLOSED (separate score decision ratifies EM-FCF-YIELD) or BOUNDED (citation chain recorded, bound = 0 structural — the scores in force are exactly the enrolled ones).',
+      'Verify on the frozen set that every record is integrated with liftingCost NOT_APPLICABLE, and recompute the renormalisation bound over the corpus: max(empirical rescore delta across EM-007 band representatives, 0.6 · w_quality · max|sRr − a|). Recompute on any composition change.',
+    acceptableDisposition: 'CLOSED (a genuine upstream carrier exercising EM-007 enters the corpus) or BOUNDED (renormalisation bound computed on the frozen set).',
     entryTreatment: 'bound-only',
   },
 ];
@@ -1965,12 +1983,6 @@ const sectorRules: Record<SectorSpecificRuleId, SectorRuleExecutor> = {
     return distinct < 2 ? `${distinct} distinct sub-segment(s) represented; floor 2` : null;
   },
 
-  'energy-segment-coverage': (observations, arr) => {
-    const distinct = new Set(
-      arr(observations?.segmentsExercised).filter((entry: unknown) => typeof entry === 'string' && entry.length > 0),
-    ).size;
-    return distinct < 2 ? `${distinct} distinct segment(s) represented; floor 2` : null;
-  },
 };
 
 export const SECTOR_SPECIFIC_EXECUTORS: Readonly<Record<SectorSpecificRuleId, SectorRuleExecutor>> = sectorRules;
@@ -2126,13 +2138,13 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 8 supersedes the archived Revision 7 specification. Both fields are read from the
+    /* Revision 9 supersedes the archived Revision 8 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 7,
-      digest: archivedRevision7Gate().digest,
-      artifact: REVISION_7_GATE_ARTIFACT,
-      note: 'Revision 7 (41fad3cf…, archived) superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 8 (2026-12-22) admits the first Wave-3 E-06 entry: sector.capital-markets entered with 8 sealed real-issuer observations (dataset 7be288aa…) and CMK-R1 signed BOUNDED at 3.0; observation floors, the five bound-only Wave-3 residuals, per-engine E-03 and all other Revision 7 semantics are carried forward unchanged. Admission is not verification for the remaining Wave-3 engines: insurance, utilities and energy still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.',
+      revision: 8,
+      digest: archivedRevision8Gate().digest,
+      artifact: REVISION_8_GATE_ARTIFACT,
+      note: 'Revision 8 (915c2eee…, archived) superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 9 (2026-12-22) admits the second Wave-3 E-06 entry: sector.energy entered with 13 sealed real-issuer observations (dataset 2d002fc2…) and EN-R1 carried OPEN at a computed proposed bound of 5.3 pending PA signature on the SS16.630 provenance declarations; the energy two-segment floor element is removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618) and the EN-R1 treatment is restated to its renormalisation subject. All other Revision 8 semantics are carried forward unchanged. Insurance and utilities still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.',
     },
     basis: {
       acceptance: {

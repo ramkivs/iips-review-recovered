@@ -1,0 +1,1231 @@
+{
+  "datasetId": "energy-e06-staged-dataset",
+  "status": "STAGED_AT_FLOOR",
+  "sealedAt": "2026-12-22",
+  "engineId": "sector.energy",
+  "calibrationVersion": "3.0.0",
+  "authority": "ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only) + ENR-SEGMENT-FLOOR-ACT-2026-12-22 (segments element removed, SS16.618) + ENR-PG-BASIS-ACT-2026-12-22 (AO6 ratified SS16.619, lineage attached); tracker SS16.612-SS16.619 + SS16.630 (enr-final-sweep.json; 13 records; floors met)",
+  "floors": {
+    "required": {
+      "observations": 12,
+      "fiscalYears": 2,
+      "families": 9,
+      "segments": 1
+    },
+    "amendment": {
+      "act": "ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618, PA D1 ratified)",
+      "amendedElement": "segments >=2 removed — single-segment (integrated) corpora admissible; carrier exhaustion evidence in enr-topup-sweep-2.json",
+      "unamended": [
+        "observations 12",
+        "fiscalYears 2",
+        "families 9",
+        "engine NA rules",
+        "corpus spec v0.8.0 (untouched)"
+      ]
+    },
+    "actual": {
+      "observations": 13,
+      "fiscalYears": [
+        "FY20",
+        "FY21",
+        "FY22",
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "familiesExercised": 9,
+      "segments": [
+        "integrated"
+      ],
+      "genuineNotApplicableObservations": 13
+    },
+    "blockers": []
+  },
+  "records": [
+    {
+      "recordId": "OIL-FY20",
+      "issuer": "OIL",
+      "fiscalYear": "FY20",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -5.6325,
+        "reserveReplacement": 1.15,
+        "ebitdaMargin": 33.8931,
+        "debtEbitda": 2.1615,
+        "roce": 7.8712,
+        "transitionMix": 1.1375,
+        "fcfYield": 28.1912,
+        "evEbitda": 3.4716
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 75,
+        "profitability": 64.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 70.6,
+      "provenance": {
+        "source": "enr-final-sweep.json (SS16.630); yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -5.632530120481922,
+          "levels": {
+            "FY20": 3.133,
+            "FY19": 3.32
+          },
+          "locator": "FY20 crude 3.133: FY21-book MD&A pdfp100 comparative + NSE AGM press release; FY19 crude 3.32: FY22-book 5-year physical indicators (pdfp84/printed82)",
+          "basisDetail": "crude single-stream fallback (sibling FY22-FY24 basis); FY19 level at 2dp print precision - declared"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb: printed Renewable Energy 126.90 + Renewable Energy-Others 11.06 = 137.96 / revenue from operations 12128.52",
+          "numeratorCrore": 137.96,
+          "numeratorDetail": "FY21-book Note-32 FY20 comparative column visual (pdfp210/printed208: 126.90 + 11.06); segment note FY20 column 137.96 (RapidOCR pdfp231); NSE press release 'Total revenue of Rs 138 Crores' 2019-20 corroboration",
+          "denominatorCrore": 12128.52,
+          "denominatorDetail": "Revenue from operations FY20 comparative (FY21 P&L face pdfp172 FY20 column, visual)",
+          "computedPct": 1.137484210769327
+        },
+        "reserveReplacement": {
+          "value": 1.15,
+          "locator": "NSE Reg-30 AGM press release 29-Sep-2020 (exchange-filed): 'reserve replenishment ratio (RRR) recorded for the year at 1.15' - DECLARED single-print basis pending OIL-FY20 book custody (screen enr-fy20-screen.json PASS_TO_CUSTODY)"
+        },
+        "financialsCrore": {
+          "revenueFromOperations": 12128.52,
+          "ebitda": 4110.73,
+          "ebitdaConstruction": "PBT pre-exceptional 2120.10 + DDA 1491.83 + finance costs 498.80 = 4110.73 (Rs crore, FY21-book FY20 comparative column visual)",
+          "ebit": 2618.9,
+          "totalEquity": 24386.67,
+          "grossDebtInclLeases": 8885.14,
+          "debtComponents": {
+            "ncBorrowingsBSFace": 8885.14,
+            "currentBorrowingsBSFace": 0,
+            "leaseNC": 0,
+            "leaseCurrent": 0,
+            "note": "DECLARED DEVIATION: Ind-AS-116 lease liabilities not separately presented in custodied vintage reads (carried in Other Financial Liabilities); debt = borrowings only. Band-invariance asserted at build (proxy leases 304.08 = FY21 closing flips no band)."
+          },
+          "cashAndEquivalents": 507.1,
+          "otherBankBalances": 3069.83,
+          "cfo": 5303.77,
+          "capexCash": 2777.09,
+          "fcf": 2526.68
+        },
+        "closePrice": 82.65,
+        "closeDate": "2020-03-31",
+        "sharesOutstandingMillions": 1084.41,
+        "locators": {
+          "faces": "OIL-FY21 book FY20 comparative columns visual: BS pdfp170-171, P&L pdfp172, CF pdfp174 (capex 2247.93+529.16)",
+          "pressRelease": "NSE Reg-30 filing OIL_29092020173921_PressreleaseforAGM201920.pdf (fetched read 2026-12-22): RRR 1.15, crude 3.133/gas 2801, renewables revenue Rs138cr, revenue Rs13,649cr, PAT Rs2,584cr - all tie to comparative faces"
+        },
+        "custody": {
+          "sha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+          "grade": "DECLARED MIXED-SOURCE: no OIL-FY20 book in custody; prints located in custodied OIL-FY21 book comparatives (sha above) + FY22-book 5yr table (cd01458a...) + exchange-filed press release. OIL-FY20 AR custody tasked (handoff). Lineage sha = OIL-FY21 book (primary locus)."
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+          "page_ref": "FY20 crude 3.133: FY21-book MD&A pdfp100 comparative + NSE AGM press release; FY19 crude 3.32: FY22-book 5-year physical indicators (pdfp84/printed82)",
+          "levels": {
+            "FY20": 3.133,
+            "FY19": 3.32
+          },
+          "canonicalPct": -5.632530120481922,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY21",
+      "issuer": "OIL",
+      "fiscalYear": "FY21",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -5.3942,
+        "reserveReplacement": 1.16,
+        "ebitdaMargin": 37.2285,
+        "debtEbitda": 4.9937,
+        "roce": 3.9562,
+        "transitionMix": 1.4281,
+        "fcfYield": -5.5551,
+        "evEbitda": 8.8116
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 30,
+        "profitability": 64.5,
+        "capitalEfficiency": 57.5,
+        "valuation": 55
+      },
+      "composite": 56.2,
+      "provenance": {
+        "source": "enr-final-sweep.json (SS16.630); yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -5.394190871369297,
+          "levels": {
+            "FY21": 2.964,
+            "FY20": 3.133
+          },
+          "locator": "MD&A pdfp100/printed98 (SS16.627 erratum: pdfp100 not 98; agent OCR + SS16.624 visual lineage)",
+          "basisDetail": "crude single-stream fallback (sibling FY22-FY24 basis)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb: printed Renewable Energy 120.57 + Renewable Energy-Others 2.51 = 123.08 / revenue from operations 8618.38",
+          "numeratorCrore": 123.08,
+          "numeratorDetail": "Note-32 lines via FY22-book comparative (pdfp226: 120.57 + 2.51); segment note FY22-book pdfp252 Renewable Energy 123.08; MD&A print pdfp75 visual 'revenue of Rs. 123.08 crore from renewable energy projects'",
+          "denominatorCrore": 8618.38,
+          "denominatorDetail": "Revenue from operations own-book P&L face pdfp172",
+          "computedPct": 1.4281106193971491
+        },
+        "reserveReplacement": {
+          "value": 1.16,
+          "locator": "pdfp75/printed73 VISUAL LOCK SS16.624 + MD&A status-of-reserves accretion pdfp108/printed106 (2P O+OEG accretion 6.0280 MMTOE)"
+        },
+        "financialsCrore": {
+          "revenueFromOperations": 8618.38,
+          "ebitda": 3208.49,
+          "ebitdaConstruction": "PBT pre-exceptional 1172.10 + DDA 1537.68 + finance costs 498.71 = 3208.49 (Rs crore, P&L face pdfp172 visual)",
+          "ebit": 1670.81,
+          "totalEquity": 26210.64,
+          "grossDebtInclLeases": 16022.11,
+          "debtComponents": {
+            "ncBorrowingsBSFace": 11418.03,
+            "currentBorrowingsBSFace": 4300,
+            "leaseNC": 129.26,
+            "leaseCurrent": 174.82,
+            "note": "lease split from FY22-book BS comparative (pdfp177) + lease movement note (opening 1-Apr-2021 total 304.08); FY21 book presents leases within Other Financial Liabilities Notes 24/29 (252.10/1841.23 totals)"
+          },
+          "cashAndEquivalents": 1058.07,
+          "otherBankBalances": 8.75,
+          "cfo": 1801.32,
+          "capexCash": 2541.07,
+          "fcf": -739.75
+        },
+        "closePrice": 122.8,
+        "closeDate": "2021-03-31",
+        "sharesOutstandingMillions": 1084.41,
+        "locators": {
+          "BS": "pdfp170-171/printed168-169 visual",
+          "PL": "pdfp172/printed170 visual",
+          "CF": "pdfp174/printed172 visual (CFO 1801.32 face governs; SS16.629 locational 8241.45 was erroneous - erratum)",
+          "capexDetail": "Acquisition,Exploration&Development Cost 2022.00 + Other Capital Expenditure 519.07 (CF face)"
+        },
+        "custody": {
+          "sha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+          "grade": "full sha in intake manifest (NRG-L1B-OIL-FY21.pdf 10,209,904 B); image-only PDF - agent visual renders + RapidOCR locational reads per ratified act"
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+          "page_ref": "MD&A pdfp100/printed98 (SS16.627 erratum: pdfp100 not 98; agent OCR + SS16.624 visual lineage)",
+          "levels": {
+            "FY21": 2.964,
+            "FY20": 3.133
+          },
+          "canonicalPct": -5.394190871369297,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY22",
+      "issuer": "OIL",
+      "fiscalYear": "FY22",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": 1.552,
+        "reserveReplacement": 1.11,
+        "ebitdaMargin": 50.0089,
+        "debtEbitda": 1.6369,
+        "roce": 13.8079,
+        "transitionMix": 0.9066,
+        "fcfYield": 12.5173,
+        "evEbitda": 5.1043
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 54,
+        "risk": 75,
+        "profitability": 85.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 75
+      },
+      "composite": 74.7,
+      "provenance": {
+        "source": "enr-topup-sweep.json (SS16.616 prints) as corrected by enr-topup-sweep-2.json AO7 (leases-incl debt; yields recomputed at build)",
+        "productionGrowth": {
+          "canonicalPct": 1.552,
+          "basis": "R1 fallback (issuer prints no combined O+OEG total for FY22): crude oil production 3.010 MMT vs 2.964 MMT FY21 comparative",
+          "levels": {
+            "FY22": 3.01,
+            "FY21": 2.964
+          },
+          "locator": "NRG-L1B-OIL-FY22.pdf pdfp86"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb (EM-011): printed Sale of Renewable Energy (products) 128.81 + Renewable Energy-Others 2.92 = 131.73 (MD&A-corroborated) / revenue from operations 14530.18",
+          "numeratorCrore": 131.73,
+          "numeratorDetail": "Note-33 lines: Renewable Energy 128.81 + Renewable Energy-Others 2.92",
+          "denominatorCrore": 14530.18,
+          "computedPct": 0.9066,
+          "locator": "NRG-L1B-OIL-FY22.pdf pdfp226 (Note-33); MD&A pdfp86"
+        },
+        "debtComponentsCrore": {
+          "ncBorrowings": 11635.64,
+          "currentBorrowings": 0,
+          "leaseNC": 104.77,
+          "leaseCurrent": 153.72
+        },
+        "grossDebtInclLeasesCrore": 11894.13,
+        "closePrice": 238.4,
+        "closeDate": "2022-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "cd01458af40aebd3220ac1ef94e33d5ac1efed02165067681a6a046970fd32dd",
+          "page_ref": "NRG-L1B-OIL-FY22.pdf pdfp86",
+          "levels": {
+            "FY22": 3.01,
+            "FY21": 2.964
+          },
+          "canonicalPct": 1.552,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY23",
+      "issuer": "OIL",
+      "fiscalYear": "FY23",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": 5.515,
+        "reserveReplacement": 1.01,
+        "ebitdaMargin": 48.0226,
+        "debtEbitda": 1.0234,
+        "roce": 20.9185,
+        "transitionMix": 0.5241,
+        "fcfYield": 15.5619,
+        "evEbitda": 3.3442
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 64.5,
+        "risk": 90,
+        "profitability": 90,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 81.7,
+      "provenance": {
+        "source": "enr-topup-sweep.json (SS16.616 prints) as corrected by enr-topup-sweep-2.json AO7 (leases-incl debt; yields recomputed at build)",
+        "productionGrowth": {
+          "canonicalPct": 5.515,
+          "basis": "R1 fallback (no combined print): crude oil production 3.176 MMT vs 3.010 MMT FY22",
+          "levels": {
+            "FY23": 3.176,
+            "FY22": 3.01
+          },
+          "locator": "NRG-L1B-OIL-FY23.pdf pdfp38/pdfp69 (3.176); pdfp39 (gas)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb (EM-011): printed Renewable Energy 119.96 + Renewable Energy-Others 2.00 = 121.96 / revenue from operations 23272.57",
+          "numeratorCrore": 121.96,
+          "numeratorDetail": "Note-32: Renewable Energy 119.96 + Renewable Energy-Others 2.00",
+          "denominatorCrore": 23272.57,
+          "computedPct": 0.5241,
+          "locator": "NRG-L1B-OIL-FY23.pdf pdfp188 (Note-32)"
+        },
+        "debtComponentsCrore": {
+          "ncBorrowings": 11161.33,
+          "currentBorrowings": 0,
+          "leaseNC": 142.03,
+          "leaseCurrent": 134
+        },
+        "grossDebtInclLeasesCrore": 11437.36,
+        "closePrice": 251.65,
+        "closeDate": "2023-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "c3ed786f5b1921997feaf3273d74e0938c1636e64e2e57caea65e6a0cca3cc33",
+          "page_ref": "NRG-L1B-OIL-FY23.pdf pdfp38/pdfp69 (3.176); pdfp39 (gas)",
+          "levels": {
+            "FY23": 3.176,
+            "FY22": 3.01
+          },
+          "canonicalPct": 5.515,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY24",
+      "issuer": "OIL",
+      "fiscalYear": "FY24",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": 5.762,
+        "reserveReplacement": 0.97,
+        "ebitdaMargin": 52.6137,
+        "debtEbitda": 1.0057,
+        "roce": 17.6746,
+        "transitionMix": 0,
+        "fcfYield": 5.8361,
+        "evEbitda": 6.3325
+      },
+      "pillars": {
+        "quality": 60,
+        "growth": 64.5,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 67.5,
+        "valuation": 75
+      },
+      "composite": 73.3,
+      "provenance": {
+        "source": "enr-basis-sweep.json (SS16.613) + enr-extraction.json derived families; yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": 5.762,
+          "basis": "crude oil production (MMT), MD&A operations - R1 fallback (combined O+OEG comparative for FY23 not printed in vintage book)",
+          "levels": {
+            "FY24": 3.359,
+            "FY23": 3.176
+          },
+          "locator": "NRG-L1B-OIL-FY24.pdf pdfp41 (issuer also prints +5.76% corroboration on same page)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb (EM-011 definition share of revenue): printed sale-of-renewable-energy amount / revenue from operations",
+          "numeratorCrore": 0,
+          "numeratorDetail": "printed Nil (previous year Rs2.00 crore) - explicit Nil disclosure in revenue note",
+          "denominatorCrore": 22129.79,
+          "computedPct": 0,
+          "locator": "NRG-L1B-OIL-FY24.pdf pdfp212 (also pdfp373)"
+        },
+        "closePrice": 600.25,
+        "closeDate": "2024-03-28",
+        "fcfCrore": 3798.77,
+        "ebitdaCrore": 11643.3,
+        "grossDebtCrore": 11710.14,
+        "cashAndEquivalentsCrore": 241.9,
+        "otherBankBalancesCrore": 2828.27,
+        "sharesOutstandingMillions": 1084.405194,
+        "productionGrowthLineage": {
+          "basis_scope": "crude_oil_single_stream_fallback",
+          "jv_inclusion": true,
+          "source_sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+          "page_ref": "NRG-L1B-OIL-FY24.pdf pdfp41 (issuer also prints +5.76% corroboration on same page)",
+          "levels": {
+            "FY24": 3.359,
+            "FY23": 3.176
+          },
+          "canonicalPct": 5.762,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY25",
+      "issuer": "OIL",
+      "fiscalYear": "FY25",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": 2.5837,
+        "reserveReplacement": 0.94,
+        "ebitdaMargin": 48.089,
+        "debtEbitda": 1.2115,
+        "roce": 14.9471,
+        "transitionMix": 0.0297,
+        "fcfYield": 5.812,
+        "evEbitda": 6.7361
+      },
+      "pillars": {
+        "quality": 60,
+        "growth": 54,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 67.5,
+        "valuation": 75
+      },
+      "composite": 71.7,
+      "provenance": {
+        "source": "enr-basis-sweep.json (SS16.613) + enr-extraction.json derived families; yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": 2.5837,
+          "basis": "total oil & gas production O+OEG (MMTOE) as printed, MD&A",
+          "levels": {
+            "FY25": 6.71,
+            "FY24": 6.541
+          },
+          "locator": "NRG-L1B-OIL-FY25.pdf pdfp96 + pdfp10; FY24 level NRG-L1B-OIL-FY24.pdf pdfp42"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb (EM-011): sale of renewable (solar) power amount / revenue from operations",
+          "numeratorCrore": 6.56,
+          "denominatorCrore": 22117.22,
+          "computedPct": 0.0297,
+          "locator": "NRG-L1B-OIL-FY25.pdf pdfp296"
+        },
+        "closePrice": 386.75,
+        "closeDate": "2025-03-28",
+        "fcfCrore": 3656.28,
+        "ebitdaCrore": 10635.95,
+        "grossDebtCrore": 12885.95,
+        "cashAndEquivalentsCrore": 398.42,
+        "otherBankBalancesCrore": 3751.73,
+        "sharesOutstandingMillions": 1626.607791,
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_OplusOEG_printed",
+          "jv_inclusion": true,
+          "source_sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+          "page_ref": "NRG-L1B-OIL-FY25.pdf pdfp96 + pdfp10; FY24 level NRG-L1B-OIL-FY24.pdf pdfp42",
+          "levels": {
+            "FY25": 6.71,
+            "FY24": 6.541
+          },
+          "canonicalPct": 2.5837,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "OIL-FY26",
+      "issuer": "OIL",
+      "fiscalYear": "FY26",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -1.0432,
+        "reserveReplacement": 1.02,
+        "ebitdaMargin": 41.0042,
+        "debtEbitda": 1.6848,
+        "roce": 10.0927,
+        "transitionMix": 0.0324,
+        "fcfYield": 2.5981,
+        "evEbitda": 10.1485
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 75,
+        "profitability": 81,
+        "capitalEfficiency": 67.5,
+        "valuation": 55
+      },
+      "composite": 67.2,
+      "provenance": {
+        "source": "enr-basis-sweep.json (SS16.613) + enr-extraction.json derived families; yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -1.0432,
+          "basis": "total oil & gas production O+OEG (MMTOE) as printed, MD&A",
+          "levels": {
+            "FY26": 6.64,
+            "FY25": 6.71
+          },
+          "locator": "NRG-L1B-OIL-FY26.pdf pdfp99 (6.64 as printed, 2dp)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "revenue limb (EM-011): sale of renewable (solar) power amount / revenue from operations",
+          "numeratorCrore": 6.92,
+          "denominatorCrore": 21345.94,
+          "computedPct": 0.0324,
+          "locator": "NRG-L1B-OIL-FY26.pdf pdfp377"
+        },
+        "closePrice": 475.45,
+        "closeDate": "2026-03-30",
+        "fcfCrore": 2009.3,
+        "ebitdaCrore": 8752.74,
+        "grossDebtCrore": 14746.95,
+        "cashAndEquivalentsCrore": 567.66,
+        "otherBankBalancesCrore": 2689.17,
+        "sharesOutstandingMillions": 1626.607791,
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_OplusOEG_printed",
+          "jv_inclusion": true,
+          "source_sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+          "page_ref": "NRG-L1B-OIL-FY26.pdf pdfp99 (6.64 as printed, 2dp)",
+          "levels": {
+            "FY26": 6.64,
+            "FY25": 6.71
+          },
+          "canonicalPct": -1.0432,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY20",
+      "issuer": "ONGC",
+      "fiscalYear": "FY20",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -3.5771,
+        "reserveReplacement": 1.19,
+        "ebitdaMargin": 48.5464,
+        "debtEbitda": 0.509,
+        "roce": 12.8792,
+        "transitionMix": 0.013,
+        "fcfYield": 28.0748,
+        "evEbitda": 2.3279
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 77.1,
+      "provenance": {
+        "source": "enr-final-sweep.json (SS16.630); yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -3.5771382893685035,
+          "levels": {
+            "FY20": 48.25,
+            "FY19": 50.04
+          },
+          "locator": "MD&A pdfp53/printed44 (dump lines 3857/3859); corroborated visual chart pdfp24/printed12 (crude 23.35 + gas 24.90 = 48.25; FY19 24.23+25.81=50.04)",
+          "basisDetail": "combined oil+gas incl JV domestic (sibling FY22/FY23 basis)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: printed solar commissioning capex / (PPE+E&D capex cash lines)",
+          "numeratorCrore": 4.383,
+          "numeratorDetail": "Energy Conservation annexure (c)1 (pdfp111/printed102): capex on solar-based power plants commissioned 2019-20 Rs43.83m (Assam RTS 1.645MW Rs38.08m + Tripura RTS 0.25MW Rs5.75m)",
+          "denominatorCrore": 33662.438,
+          "denominatorDetail": "PPE payments 232,785.48 + Exploratory&Development Drilling 103,838.90 (Rs million, CF face)",
+          "computedPct": 0.013020447300935243
+        },
+        "reserveReplacement": {
+          "value": 1.19,
+          "locator": "Board's Report highlights (f) pdfp54/printed45 (dump ll.3928-3932): 'RRR from domestic fields was 1.19 with respect to 2P reserves... 14th consecutive year'; corroborated Chairman's speech pdfp19 (53.21 MMTOE 2P accretion, RRR 1.19) + visual accretion chart pdfp24 (53.21 FY20)"
+        },
+        "financialsCrore": {
+          "revenueFromOperations": 96213.609,
+          "ebitda": 46708.27,
+          "ebitdaConstruction": "PBT pre-exceptional 252,677.36 + DDA 186,168.58 + finance costs 28,236.76 = 467,082.70 (Rs million) - sealed item[4] basis as SS16.617",
+          "ebit": 28091.412,
+          "totalEquity": 194338.09,
+          "grossDebtInclLeases": 23775.685,
+          "debtComponents": {
+            "ncBorrowingsBSFace": 2245.097,
+            "currentBorrowingsBSFace": 11704.013,
+            "leaseNC": 5052.187,
+            "leaseCurrent": 4774.388
+          },
+          "cashAndEquivalents": 96.025,
+          "otherBankBalances": 872.201,
+          "cfo": 57785.25,
+          "capexCash": 33662.438,
+          "fcf": 24122.812
+        },
+        "closePrice": 68.3,
+        "closeDate": "2020-03-31",
+        "sharesOutstandingMillions": 12580.28,
+        "locators": {
+          "BS": "pdfp224-225/printed217-218 (dump PAGE223-224; pdfp=dumpPAGE+1)",
+          "PL": "pdfp226/printed219",
+          "CF": "pdfp229-230/printed222-223",
+          "units": "Rs million in book; crore = /10"
+        },
+        "custody": {
+          "sha256": "483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17",
+          "bytes": 17337753,
+          "pages": 642,
+          "grade": "LFS pointer oid exact (SS16.629); byte re-hash pending capable checkout; extraction from operator native dump exports/ONG-FY20/ONG-FY20_extracts.txt (origin/main 484cdb29) + 17 sparse-page PNG census (all benign photo/divider/chart pages; charts corroborate)"
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17",
+          "page_ref": "MD&A pdfp53/printed44 (dump lines 3857/3859); corroborated visual chart pdfp24/printed12 (crude 23.35 + gas 24.90 = 48.25; FY19 24.23+25.81=50.04)",
+          "levels": {
+            "FY20": 48.25,
+            "FY19": 50.04
+          },
+          "canonicalPct": -3.5771382893685035,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY21",
+      "issuer": "ONGC",
+      "fiscalYear": "FY21",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -6.0065,
+        "reserveReplacement": 1.19,
+        "ebitdaMargin": 49.265,
+        "debtEbitda": 0.7579,
+        "roce": 7.4966,
+        "transitionMix": 0.1242,
+        "fcfYield": 2.347,
+        "evEbitda": 4.577
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 75,
+        "capitalEfficiency": 67.5,
+        "valuation": 90
+      },
+      "composite": 73.5,
+      "provenance": {
+        "source": "enr-final-sweep.json (SS16.630); yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -6.006466589288667,
+          "levels": {
+            "FY21": 45.35,
+            "FY20": 48.248
+          },
+          "locator": "pdfp56/printed54 same-page prints (SS16.628 visual lock): total incl JV 45.350 vs 48.248 MMTOE",
+          "basisDetail": "combined oil+gas incl JV domestic (sibling FY22/FY23 basis)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: printed solar commissioning capex / (PPE+E&D capex cash lines)",
+          "numeratorCrore": 30.62,
+          "numeratorDetail": "Energy Conservation annexure (probe OCR p105, operator OCR of custodied file): total capex on solar-based power plants commissioned 2020-21 Rs306.2m (Rajamundry GM 5.0MW Rs249.9m + Assam GM 1.09MW Rs56.3m)",
+          "denominatorCrore": 24649.073,
+          "denominatorDetail": "PPE payments 152,537.96 + Exploratory&development drilling 93,952.77 (Rs million, FY22-book CF comparative column)",
+          "computedPct": 0.1242237385560098
+        },
+        "reserveReplacement": {
+          "value": 1.19,
+          "locator": "pdfp56/printed54 VISUALLY LOCKED SS16.628 (PNG blob af242ee0, origin/main a46e29b1): RRR 2P EUR domestic fields 1.19, accretion 92.37/50.31 MMTOE, >1 for 15th consecutive year"
+        },
+        "financialsCrore": {
+          "revenueFromOperations": 68141.09,
+          "ebitda": 33569.674,
+          "ebitdaConstruction": "PBT pre-exceptional 150,277.56 + DDA 163,273.77 + finance costs 22,145.41 = 335,696.74 (Rs million) - sealed item[4] basis. Faces = FY22-book comparative FY21 columns",
+          "ebit": 17242.297,
+          "totalEquity": 204558.566,
+          "grossDebtInclLeases": 25443.747,
+          "debtComponents": {
+            "ncBorrowingsBSFace": 6327.521,
+            "currentBorrowingsBSFace": 8695.143,
+            "leaseNC": 6308.423,
+            "leaseCurrent": 4112.66
+          },
+          "cashAndEquivalents": 120.014,
+          "otherBankBalances": 182.537,
+          "cfo": 27665.094,
+          "capexCash": 24649.073,
+          "fcf": 3016.021
+        },
+        "closePrice": 102.15,
+        "closeDate": "2021-03-31",
+        "sharesOutstandingMillions": 12580.28,
+        "locators": {
+          "BS": "ONG-FY22 book (bb65e0c7) pdfp180-181/printed178-179 FY21 comparative column",
+          "PL": "ONG-FY22 book pdfp182/printed180 FY21 comparative",
+          "CF": "ONG-FY22 book pdfp185-186/printed183-184 FY21 comparative (opening cash 960.25M ties FY20 BS cash chain)",
+          "crossReads": "FY21 MD&A probe OCR (operator, 157pp) renewables/financial narrative cross-read; faces single-custodied-book comparative pending FY21 face renders (handoff)"
+        },
+        "custody": {
+          "sha256": "de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d",
+          "bytes": 256637068,
+          "pages": 728,
+          "grade": "LFS pointer oid exact vs custody pin (SS16.622); local intake copy dafc7b3a (7,695,753 B) is a truncated non-identical file - NOT used; byte re-hash pending capable checkout"
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d",
+          "page_ref": "pdfp56/printed54 same-page prints (SS16.628 visual lock): total incl JV 45.350 vs 48.248 MMTOE",
+          "levels": {
+            "FY21": 45.35,
+            "FY20": 48.248
+          },
+          "canonicalPct": -6.006466589288667,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY22",
+      "issuer": "ONGC",
+      "fiscalYear": "FY22",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -4.3264,
+        "reserveReplacement": 1.01,
+        "ebitdaMargin": 55.2316,
+        "debtEbitda": 0.2693,
+        "roce": 17.1162,
+        "transitionMix": 0.0092,
+        "fcfYield": 10.6013,
+        "evEbitda": 3.6486
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 77.1,
+      "provenance": {
+        "source": "enr-topup-sweep.json (SS16.616 prints) as corrected by enr-topup-sweep-2.json AO7 (leases-incl debt; yields recomputed at build)",
+        "productionGrowth": {
+          "canonicalPct": -4.3264,
+          "basis": "R1 combined incl-JV total: FY22 printed 43.387 MMTOE (Key Highlights, income-energy-basis) vs FY21 combined printed stream levels 22.533 MMT crude + 22.816 BCM gas incl-JV sum = 45.349 (the issuer own combined print sums the same streams; no stream equating across products beyond issuer combined presentation). AO1 declared.",
+          "levels": {
+            "FY22": 43.387,
+            "FY21": 45.349,
+            "streamsFY21": {
+              "crudeMMT": 22.533,
+              "gasBCM": 22.816
+            }
+          },
+          "locator": "NRG-L1-ONG-FY22.pdf pdfp43 (43.387) + pdfp58 (FY21 streams)"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: printed solar commissioning capex Rs25.3m / (PPE+E&D capex cash lines, Rs million)",
+          "numeratorCrore": 2.53,
+          "numeratorDetail": "Roof-top solar replacement 0.3MW Rs13.5m + ground-mounted 0.2MW Karaikal Rs11.8m = Rs25.3m",
+          "denominatorCrore": 27442.549,
+          "computedPct": 0.00922,
+          "locator": "NRG-L1-ONG-FY22.pdf pdfp78 (numerator); pdfp185 (denominator)"
+        },
+        "debtComponentsCrore": {
+          "ncBorrowings": 6396.902,
+          "currentBorrowings": 0,
+          "leaseNC": 5464.975,
+          "leaseCurrent": 4550.671
+        },
+        "grossDebtInclLeasesCrore": 16412.548,
+        "closePrice": 163.9,
+        "closeDate": "2022-03-31",
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "bb65e0c746f492e932c759d63d339af39a4ea9d2e7c8f9e52111292a18370379",
+          "page_ref": "NRG-L1-ONG-FY22.pdf pdfp43 (43.387) + pdfp58 (FY21 streams)",
+          "levels": {
+            "FY22": 43.387,
+            "FY21": 45.349,
+            "streamsFY21": {
+              "crudeMMT": 22.533,
+              "gasBCM": 22.816
+            }
+          },
+          "canonicalPct": -4.3264,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY23",
+      "issuer": "ONGC",
+      "fiscalYear": "FY23",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -1.27,
+        "reserveReplacement": 1.01,
+        "ebitdaMargin": 50.8787,
+        "debtEbitda": 0.2035,
+        "roce": 22.7525,
+        "transitionMix": 0.0706,
+        "fcfYield": 22.184,
+        "evEbitda": 2.3317
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 90,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 78,
+      "provenance": {
+        "source": "enr-topup-sweep-2.json newRecord (SS16.617, repaired custody d47f7713)",
+        "productionGrowth": {
+          "canonicalPct": -1.27,
+          "basis": "R1 combined incl-JV total as printed (Chairman letter): FY23 42.836 MMTOE vs FY22 43.387 MMTOE — AO6 basis note (domestic incl-JV; sealed FY24-26 use group incl-overseas headlines; FY23 book prints no group total)",
+          "levels": {
+            "FY23": 42.836,
+            "FY22": 43.387
+          },
+          "locator": "NRG-L1-ONG-FY23.pdf pdfp8"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: printed solar commissioning capex / (PPE+E&D capex cash lines)",
+          "numeratorCrore": 26.09,
+          "numeratorDetail": "Hazira 5MW Rs248m + Jodhpur 0.16MW Rs9.3m + Noida 0.06MW Rs3.6m = Rs260.9m",
+          "denominatorCrore": 36965.864,
+          "denominatorDetail": "PPE payments Rs252,755.41m + E&D drilling Rs116,903.23m = Rs369,658.64m (CF pdfp241)",
+          "computedPct": 0.0706,
+          "locator": "NRG-L1-ONG-FY23.pdf pdfp97 (numerator); pdfp241 (denominator)"
+        },
+        "financialsCrore": {
+          "revenueFromOperations": 155517.315,
+          "ebitda": 79125.193,
+          "ebitdaConstruction": "PBT pre-exceptional 596,304.37 + DDA 167,951.55 + finance costs 26,996.01 = 791,251.93 (Rs million) — sealed item[4] basis; note FY24-book comparative restates FY23 PBT/DDA (613,240.25/168,195.52), own-vintage book governs",
+          "ebit": 62330.038,
+          "totalEquity": 257845.841,
+          "grossDebtInclLeases": 16101.756,
+          "debtComponents": {
+            "ncBorrowingsBSFace": 3949.932,
+            "currentBorrowingsBSFace": 3268.947,
+            "borrowingsTotal": 7218.879,
+            "leaseNC": 4639.214,
+            "leaseCurrent": 4243.663,
+            "note": "BS-face split differs from CF recon (NC 6,589.880 + current 628.999 crore) by current-maturities reclass Rs26,399.48m; totals identical"
+          },
+          "cashAndEquivalents": 77.194,
+          "otherBankBalances": 21556.852,
+          "cfo": 79120.988,
+          "capexCash": 36965.864,
+          "fcf": 42155.124
+        },
+        "closePrice": 151.05,
+        "closeDate": "2023-03-31",
+        "locators": {
+          "pl": "NRG-L1-ONG-FY23.pdf pdfp238",
+          "bs": "pdfp236-237",
+          "cf": "pdfp241-242",
+          "shares": "pdfp312"
+        },
+        "productionGrowthLineage": {
+          "basis_scope": "combined_oil_gas_incl_jv_domestic",
+          "jv_inclusion": true,
+          "source_sha256": "fa0649cda5c52e48bb164e84d3f794613b88fe992c4669bd6d786e257917c424",
+          "page_ref": "NRG-L1-ONG-FY23.pdf pdfp8",
+          "levels": {
+            "FY23": 42.836,
+            "FY22": 43.387
+          },
+          "canonicalPct": -1.27,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY24",
+      "issuer": "ONGC",
+      "fiscalYear": "FY24",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -1.3208,
+        "reserveReplacement": 1.15,
+        "ebitdaMargin": 56.0636,
+        "debtEbitda": 0.4529,
+        "roce": 16.7384,
+        "transitionMix": 0.0736,
+        "fcfYield": 8.1762,
+        "evEbitda": 4.4118
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 90
+      },
+      "composite": 77.1,
+      "provenance": {
+        "source": "enr-basis-sweep.json (SS16.613) + enr-extraction.json derived families; yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -1.3208,
+          "basis": "ONGC Group oil & gas production including PSC-JVs and overseas assets (MMTOE), MD&A performance headline as printed",
+          "levels": {
+            "FY24": 52.3,
+            "FY23": 53
+          },
+          "locator": "NRG-L1-ONG-FY24.pdf pdfp188"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: printed solar-plant investment amounts / (PPE+E&D capex cash lines)",
+          "numeratorCrore": 27.79,
+          "numeratorDetail": "Cambay 2MW solar Rs175.3m + Kakinada 1MW solar Rs102.6m = Rs277.9m",
+          "denominatorCrore": 37764.045,
+          "computedPct": 0.0736,
+          "locator": "NRG-L1-ONG-FY24.pdf pdfp103"
+        },
+        "closePrice": 268.05,
+        "closeDate": "2024-03-28",
+        "fcfCrore": 27571.478,
+        "ebitdaCrore": 77593.234,
+        "grossDebtCrore": 35139.46,
+        "cashAndEquivalentsCrore": 34.548,
+        "otherBankBalancesCrore": 29996.752,
+        "sharesOutstandingMillions": 12580.28,
+        "productionGrowthLineage": {
+          "basis_scope": "group_oil_gas_incl_overseas_headline",
+          "jv_inclusion": true,
+          "source_sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+          "page_ref": "NRG-L1-ONG-FY24.pdf pdfp188",
+          "levels": {
+            "FY24": 52.3,
+            "FY23": 53
+          },
+          "canonicalPct": -1.3208,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    },
+    {
+      "recordId": "ONG-FY26",
+      "issuer": "ONGC",
+      "fiscalYear": "FY26",
+      "segmentDeclared": "integrated",
+      "notApplicableFields": [
+        "liftingCost"
+      ],
+      "inputs": {
+        "productionGrowth": -2.3754,
+        "reserveReplacement": 1.17,
+        "ebitdaMargin": 54.3951,
+        "debtEbitda": 0.4668,
+        "roce": 12.8468,
+        "transitionMix": 0.2549,
+        "fcfYield": 8.3189,
+        "evEbitda": 5.0374
+      },
+      "pillars": {
+        "quality": 75,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 85.5,
+        "capitalEfficiency": 82.5,
+        "valuation": 75
+      },
+      "composite": 74.8,
+      "provenance": {
+        "source": "enr-basis-sweep.json (SS16.613) + enr-extraction.json derived families; yields computed at build (R4)",
+        "productionGrowth": {
+          "canonicalPct": -2.3754,
+          "basis": "ONGC Group oil & gas production including PSC-JVs and overseas assets (MMTOE), MD&A performance headline as printed",
+          "levels": {
+            "FY26": 50.14,
+            "FY25": 51.36
+          },
+          "locator": "NRG-L1-ONG-FY26.pdf pdfp243"
+        },
+        "transitionMix": {
+          "disposition": "COMPUTED",
+          "basis": "capex limb R5: CAPEX on Acquiring Renewable Energy (MD&A capex table caption) / (PPE+E&D capex cash lines)",
+          "numeratorCrore": 100.65,
+          "numeratorDetail": "Rs1,006.50 million as printed",
+          "denominatorCrore": 39482.738,
+          "computedPct": 0.2549,
+          "locator": "NRG-L1-ONG-FY26.pdf pdfp53"
+        },
+        "closePrice": 284.65,
+        "closeDate": "2026-03-30",
+        "fcfCrore": 29789.653,
+        "ebitdaCrore": 72077.973,
+        "grossDebtCrore": 33645.203,
+        "cashAndEquivalentsCrore": 83.511,
+        "otherBankBalancesCrore": 28576.74,
+        "sharesOutstandingMillions": 12580.28,
+        "productionGrowthLineage": {
+          "basis_scope": "group_oil_gas_incl_overseas_headline",
+          "jv_inclusion": true,
+          "source_sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+          "page_ref": "NRG-L1-ONG-FY26.pdf pdfp243",
+          "levels": {
+            "FY26": 50.14,
+            "FY25": 51.36
+          },
+          "canonicalPct": -2.3754,
+          "ratifiedByAct": "ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3)"
+        }
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "recordId": "HOEC-FY26",
+      "disposition": "EXCLUDED_PRINT_ABSENT",
+      "detail": "Custody complete but custodied AR prints none of the required upstream fields: reserveReplacement — no numeric RRR print anywhere (sole hit pdfp41 s4.8 strategy narrative \"Reserve replacement is fundamental...\"); liftingCost — no per-unit print (\"lifting\" sole joined hit pdfp10 crude-evacuation narrative; \"per barrel\" = USD10 charter-hire term pdfp25; \"unit cost\" strategic pdfp37); transitionMix — no qualifying amount (solar lamps pdfp19, 355 solar street lights pdfp20, no Rs print; BRSR renewable-energy-consumed nil pdfp74 excluded per F8 sidecar rule). Screen SS16.615 USD28.4/bbl evidence was results-presentation coverage, not an AR print — custody decides, print absent. Replay controls HOEC-A/B/C all THROW (reserveReplacement / liftingCost)."
+    },
+    {
+      "recordId": "HOEC-FY25",
+      "disposition": "EXCLUDED_PRINT_ABSENT",
+      "detail": "Reserve R2 fails identically: \"reserve replacement\" sole hit pdfp35 strategy bullet (no numeric RRR); \"lifting cost\" 0 hits (216/226pp readable text); renewable narrative pdfp17 only. Print-absence is an issuer-pattern, not a vintage accident."
+    },
+    {
+      "recordId": "ONG-FY25",
+      "disposition": "EXCLUDED_R5 (SS16.613 standing)",
+      "detail": "transitionMix ND: no printed qualifying share or capex amount in FY25 book (judgment J1). Stands."
+    },
+    {
+      "recordId": "VOGL-FY26",
+      "disposition": "FAIL_CUSTODY_HOLD (standing)",
+      "detail": "Demerger effective 2026-05-01, listed 2026-06-15: no FY26 AR as listed entity, no 2026-03-31 close. Cannot custody."
+    },
+    {
+      "recordId": "IOC-FY24/FY25/FY26",
+      "disposition": "HELD_UNSCORED",
+      "detail": "Sealed IOC records held as evidence per ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only); reserveReplacement THROWs upstream anyway."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "AO6-PG-BASIS-HETEROGENEITY",
+      "detail": "productionGrowth basis differs by vintage as printed: ONG-FY22/FY23 domestic incl-JV combined (own-book prints) vs ONG-FY24/FY26 group incl-overseas headlines; OIL crude single-stream fallback FY22-FY24 vs printed O+OEG combined FY25-FY26. Heterogeneity is print-forced (FY23 book prints no group total) and RATIFIED by ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3); per-record lineage tags (basis_scope/jv_inclusion/source_sha256/page_ref) attached in provenance. SS16.630 vintages follow the same tags (ONG-FY20/FY21 combined incl-JV domestic; OIL-FY20/FY21 crude single-stream fallback). No sealed record re-scoped."
+    },
+    {
+      "id": "EM-007-UNEXERCISED",
+      "detail": "liftingCost family unexercised by the entry corpus (integrated NA-path per R3; genuine-upstream carrier exhausted — ENR-SEGMENT-FLOOR-ACT-2026-12-22 SS16.618). Declared limitation for the Rev-9 verification record."
+    },
+    {
+      "id": "SS16.630-PROVENANCE-DECLARATIONS",
+      "detail": "Declared deviations pending PA ratification: (1) OIL-FY20 RRR 1.15 print = exchange-filed AGM press release (NSE Reg-30, 29-Sep-2020), own-book folio pin pending OIL-FY20 AR custody; OIL-FY20 debt borrowings-only (Ind-AS-116 split not separately presented in custodied vintage reads; band-invariance asserted at build under 304.08cr lease proxy). (2) FY20 closes (ONGC 68.3 / OIL 82.65, 31-Mar-2020): declared mirror custody (GitHub nse-equity-bhavcopy-archive zip sha256 4c0db14d6cf4fe218dff20074d086886d93ba85a8c3ad803412fb1275a8b891b in raw/); NSE-official zip custody tasked. (3) ONG-FY21 faces via FY22-book comparative columns (custodied) + FY21 probe-OCR cross-reads; LFS byte re-hashes (ONG-FY20/FY21) pending capable checkout; truncated local intake copy dafc7b3a NOT used."
+    }
+  ],
+  "residuals": {
+    "EN-R1": {
+      "disposition": "BOUNDED",
+      "bound": 5.3,
+      "structuralResidual": 0,
+      "boundBasis": {
+        "treatment": "liftingCost NOT_APPLICABLE renormalisation for integrated records (engine quality = r1h2e(sRr) in place of r1h2e(0.6*EM-007 + 0.4*sRr))",
+        "formula": "0.6 * w_quality(integrated)=0.25 * max|sRr-a| = 5.25 pre-rounding (sRr over corpus, a over EM-007 band scores 40/60/75/90)",
+        "empiricalMaxDeltaComposite": 5.3,
+        "perRecordDeltaComposite": {
+          "OIL-FY20": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.2,
+            "lc60": 5.2
+          },
+          "OIL-FY21": {
+            "lc10": 2.2,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "OIL-FY22": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "OIL-FY23": {
+            "lc10": 2.2,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "OIL-FY24": {
+            "lc10": 4.5,
+            "lc25": 2.2,
+            "lc40": 0,
+            "lc60": 3
+          },
+          "OIL-FY25": {
+            "lc10": 4.5,
+            "lc25": 2.3,
+            "lc40": 0,
+            "lc60": 3
+          },
+          "OIL-FY26": {
+            "lc10": 2.2,
+            "lc25": 0,
+            "lc40": 2.2,
+            "lc60": 5.2
+          },
+          "ONG-FY20": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "ONG-FY21": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "ONG-FY22": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "ONG-FY23": {
+            "lc10": 2.2,
+            "lc25": 0,
+            "lc40": 2.2,
+            "lc60": 5.2
+          },
+          "ONG-FY24": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.3,
+            "lc60": 5.3
+          },
+          "ONG-FY26": {
+            "lc10": 2.3,
+            "lc25": 0,
+            "lc40": 2.2,
+            "lc60": 5.2
+          }
+        },
+        "signedAt": "empirical max (covers formula bound after r1h2e composite rounding)"
+      },
+      "conditions": [
+        "Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).",
+        "Recomputed at SS16.630 over the 13-record corpus (9-record SS16.617 probe superseded per composition-change trigger); transcription into verification-state at Rev-9 gate entry only, pending PA ratification of SS16.630 declarations."
+      ]
+    }
+  },
+  "boundaries": "Sealed extractions untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); corpus spec v0.8.0 untouched; rev-8 gate untouched; SS16.630 declared deviations pending PA ratification (see limitations). Frozen baselines (EV-3, CM-E06, CM-006 acts, PR #876) untouched.",
+  "digest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9"
+}

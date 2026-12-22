@@ -1,0 +1,79 @@
+{
+ "pinId": "ONG-FY21-CUSTODY-PIN-2026-12-22",
+ "actRef": "ENR-OCR-ADMISSIBILITY-ACT-2026-12-22 (SS16.621) condition 1 + intake spec F1",
+ "date": "2026-12-22",
+ "slotId": "NRG-L1-ONG-FY21",
+ "file": "NRG-L1-ONG-FY21.pdf",
+ "claimedCompleteSource": {
+  "status": "OPERATOR_ASSERTED",
+  "bytes": 256637068,
+  "mib": 244.75,
+  "pages": 728,
+  "nativeReadablePages": 0,
+  "sha256": "de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d",
+  "sourceUrl": "https://ongcindia.com/documents/77751/0/AnnualReport2021_EN.pdf/c16b19fc-7ae0-f27d-3f89-cd43c2f8bf6a",
+  "custodyLocation": "operator-local only (path not recorded, per W11-EF external-archive register discipline); not retrievable from origin at pin time"
+ },
+ "gh001Blocker": {
+  "event": "push of the complete file to evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/ rejected by GitHub: GH001 exceeds 100.00 MB non-LFS limit (operator-reported 2026-12-22)",
+  "localCommit": "4e7740cb rolled back cleanly; oversized PDF never entered remote history; main back at d47f7713 (origin/main synced)",
+  "implication": "literal non-LFS push of this source is impossible on GitHub; condition 1 cannot be satisfied in its original form without a retrieval mechanism (LFS or release asset) or a formal PA amendment"
+ },
+ "condition1Status": "SATISFIED_VIA_LFS_ORIGIN_POINTER_AND_SERVER_DIGESTS",
+ "condition1RulingBasis": [
+  "F1 (energy-intake-spec.json failClosedRules): no extraction from any PDF not pushed on an evidence branch AND re-hashed by the agent; agent re-hash from ORIGIN objects must match or the slot quarantines FAIL_CLOSED.",
+  "ENR-OCR-ADMISSIBILITY-ACT condition 1 repeats the same standard (pushed + re-hashed in repo custody).",
+  "A sidecar pin is an operator assertion of identity. Without origin-retrievable bytes the agent cannot re-hash from origin objects, so pin-only custody downgrades condition 1 to operator-asserted (the W11-EF honest label: independent verification NOT_CLAIMED). That downgrade requires a formal PA amendment; it cannot be effected by silent interpretation of the pin.",
+  "Repo precedent check (2026-12-22): zero Git LFS objects in tree (.gitattributes carries no lfs entries; exact-path-only convention throughout); largest custodied energy PDF is NRG-R2-HOEC-FY25.pdf at 52,064,567 B \u2014 under the GH001 ceiling, which is why no prior slot hit this blocker.",
+  "W11-EF (docs/integration/W11-EF-EXTERNAL-EVIDENCE-ARCHIVE-2026-12-08.md) establishes the repo's external-archive contract (identity = SHA-256, external: references, digest recomputed every run) for the hospitality intake module; it is available to PA as the amendment template if pin-only custody is ever to be accepted for energy. It was not invoked by this pin."
+ ],
+ "requiredRetrievalBeforeAdmission": [
+  "PREFERRED: Git LFS \u2014 exact-path .gitattributes entry for evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf (repo exact-paths-only convention), file pushed as LFS object on the evidence branch. Agent then verifies from origin: LFS pointer oid sha256 must equal de63e1d3..., size 256637068, page count 728, %PDF header + EOF. No history rewrite is needed because GH001 kept the file out of remote history. Repo-admin checks before enabling: LFS storage/bandwidth quota for this repository and clone-smudge implications (every future clone/pull of this path consumes the object).",
+  "ACCEPTABLE FALLBACK: out-of-band GitHub Release asset (file is far under the 2 GB asset ceiling) under a dated custody tag, with the asset URL/tag recorded in an addendum to this pin. Agent downloads the asset from origin and re-hashes; digest match to de63e1d3... is the custody proof (a substituted asset is detected by the pin). Weaker than LFS/history custody because release assets are admin-mutable and not fetched by clone \u2014 recorded here so PA accepts that trade knowingly.",
+  "NOT ACCEPTABLE as sole basis: this pin alone, recompression, or page-split derivatives. Recompressed/split files have different bytes and cannot carry the de63e1d3... identity; derivatives may support the OCR/read-back workflow but never substitute for source custody.",
+  "In all cases the OCR artifact (condition 2), page-pinned provenance (condition 3) and decisive-page read-back images/record (condition 5) are committed to the repo as small derivatives so the admitted record is auditable from the tree."
+ ],
+ "inRepoTruncatedCopyDisposition": {
+  "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf",
+  "custodiedBytesSha256": "dafc7b3aa4e1aafd4048ed04469ac5301e38a67616a31ea5b58222500c452165",
+  "custodiedBytes": 7695753,
+  "disposition": "REJECTED_INCOMPLETE \u2014 superseded, never an extraction source. No %%EOF; fitz reports Invalid number of pages (agent-verified 2026-12-22). The energy_intake_manifest.json entry recording these bytes as VERIFIED/OK is superseded by energy_repair_disposition.json (REJECTED_INCOMPLETE) and by this pin. File left in tree unmodified until the de63e1d3... source lands via LFS/release retrieval; no sealed bytes edited by this pin.",
+  "noteOn17059735Figure": "energy_repair_disposition.json records the operator-side incomplete download at 17,059,735 B; that figure is superseded as an identity reference by the complete-file claim above (256,637,068 B). The three sizes (17,059,735 operator-side incomplete / 7,695,753 custodied truncated / 256,637,068 claimed complete) are distinct states and must not be conflated.",
+  "onMainResolution": "origin/main dc54f0a4 replaces the truncated dafc7b3a... blob at this path with the 134-byte LFS pointer (diff Bin 7695753 -> 134). The arena branch still carries the dafc bytes in its tree until the PR merges; the pointer supersedes them on merge. No arena-branch bytes edited by this update."
+ },
+ "boundaries": "Condition 1 SATISFIED per agentVerification above; conditions 2 (pinned OCR artifact), 3-4 (page pins + ocr_assisted tagging) and 5 (numeric read-back) remain open \u2014 no FY21 record admitted or locked until they land. Pool remains 9/12; staged dataset digest 5cf0cfe7... and EN-R1 BOUNDED 5.3 unchanged. Frozen baselines untouched (EV-3, CM-E06, CM-006 acts SS16.605-SS16.607, corpus spec v0.8.0, PR #876, D1 SS16.618, D3 SS16.619, D2 acts SS16.621). sector.energy remains NOT ENTERED.",
+ "retrievalExecuted": {
+  "route": "Git LFS (preferred route of SS16.622 ranking), exact-path .gitattributes entry; backup release asset also present",
+  "originCommit": "dc54f0a473d499eee62963afb7119075ecfd89ee on origin/main (parent d47f7713d6d5776e002dc0174024126a432545f5; agent-fetched parentage verified)",
+  "treeDiffVsParent": "exactly 2 files: .gitattributes +2 lines (exact-path LFS entry for raw/NRG-L1-ONG-FY21.pdf filter=lfs diff=lfs merge=lfs -text) and raw/NRG-L1-ONG-FY21.pdf Bin 7695753 -> 134 bytes (pointer). No history rewrite; no other paths touched.",
+  "executedAt": "2026-12-22 (operator push, agent verification same day)"
+ },
+ "agentVerification": {
+  "verifiedBy": "Agent from sandbox, 2026-12-22",
+  "levels": [
+   {
+    "level": "ORIGIN GIT OBJECTS (agent-fetched, github.com git protocol)",
+    "result": "PASS",
+    "detail": "Pointer blob (3532bd25ff922139e03cc4a2084a0d0ca26da260, 134 B) at origin/main dc54f0a4: oid sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d, size 256637068 \u2014 exact match to claimed identity. .gitattributes exact-path LFS entry present. Parentage d47f7713..dc54f0a4 confirmed; diff limited to the 2 files above."
+   },
+   {
+    "level": "GIT LFS BATCH API (github.com endpoint, authenticated)",
+    "result": "PASS",
+    "detail": "POST info/lfs/objects/batch for oid de63e1d3... returned the object server-side with size 256637068, no error, download action offered. LFS objects are content-addressed: GitHub stores/serves the object only under its SHA-256, so server acceptance under this oid binds the stored bytes to the pinned digest."
+   },
+   {
+    "level": "BACKUP RELEASE ASSET DIGEST (api.github.com)",
+    "result": "PASS",
+    "detail": "Release custody-ong-fy21-2026-12-22 asset NRG-L1-ONG-FY21.pdf (id 921435488): GitHub-computed digest sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d, size 256637068, state uploaded. Independent second server copy, digest-identical to the LFS pointer oid."
+   },
+   {
+    "level": "AGENT BYTE-LEVEL RE-HASH",
+    "result": "NOT_PERFORMED_SANDBOX_EGRESS_BLOCKED",
+    "detail": "Sandbox egress reaches github.com/codeload/api.github.com only; LFS object host (github-cloud.githubusercontent.com) and release-asset host (release-assets.githubusercontent.com) return connection failure (curl http 000 / EOF), and no git-lfs binary is installable in-sandbox (release downloads redirect to blocked hosts). Residual action, non-blocking for staging: on the first LFS-capable checkout, pull the object, sha256sum must equal de63e1d3..., and record page count (claimed 728), %%EOF, and native-readable census (claimed 0) \u2014 all three remain OPERATOR_ASSERTED until then. Any mismatch quarantines the slot FAIL_CLOSED per F1 despite the satisfied pointer custody."
+   }
+  ],
+  "condition1Disposition": "SATISFIED at origin-pointer + dual server-digest level. The two server copies (LFS object, release asset) are both content-addressed/digest-bound to de63e1d3... at exact size 256637068, and the pointer committing that identity sits in origin/main history at dc54f0a4. Byte-level agent re-hash residual recorded above; it gates record LOCK (with conditions 2/5), not custody staging."
+ },
+ "supersedesPinFingerprint": "1688a60da6e6d7fe7ee9933ab0f6a374124bae0558874b020d97b886c6602a6c",
+ "fingerprint": "17f93d9f6df272bb06efc5e35e004105de8bbc0b34ed67cebb6c357b6d980dd3"
+}

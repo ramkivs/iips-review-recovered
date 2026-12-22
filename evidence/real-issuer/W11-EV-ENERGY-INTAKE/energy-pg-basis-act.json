@@ -1,0 +1,25 @@
+{
+  "actId": "ENR-PG-BASIS-ACT-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decision 2026-12-22: D3 ratify (tracker SS16.619)",
+  "ruling": "AO6 RATIFIED: the print-forced heterogeneous productionGrowth basis across ONGC vintages is ratified for the W11-EV (Energy Intake) Rev-9 replay pass — FY22-FY23 domestic including-JV combined prints vs FY24-FY26 group headline figures (incl. overseas assets). Each vintage keeps the basis its own book prints; no re-scoping, no homogenisation, no restatement. Per-vintage lineage tags (basis_scope, jv_inclusion, source_sha256, page_ref) are attached to every productionGrowth observation in the staged dataset, and the heterogeneity is surfaced in the dataset limitations block (carried into the Rev-9 verification-record limitation/audit note at gate entry).",
+  "lineageTable": [
+    {"recordId": "ONG-FY22", "basis_scope": "combined_oil_gas_incl_jv_domestic", "jv_inclusion": true, "source_file": "NRG-L1-ONG-FY22.pdf", "page_ref": "pdfp43 (43.387 MMTOE incl-JV) + pdfp58 (FY21 streams 22.533 MMT + 22.816 BCM)"},
+    {"recordId": "ONG-FY23", "basis_scope": "combined_oil_gas_incl_jv_domestic", "jv_inclusion": true, "source_file": "NRG-L1-ONG-FY23.pdf", "page_ref": "pdfp8 (42.836 vs 43.387 MMTOE)"},
+    {"recordId": "ONG-FY24", "basis_scope": "group_oil_gas_incl_overseas_headline", "jv_inclusion": true, "source_file": "NRG-L1-ONG-FY24.pdf", "page_ref": "pdfp188 (52.3 vs 53.0 MMTOE)"},
+    {"recordId": "ONG-FY26", "basis_scope": "group_oil_gas_incl_overseas_headline", "jv_inclusion": true, "source_file": "NRG-L1-ONG-FY26.pdf", "page_ref": "pdfp243 (50.14 vs 51.36 MMTOE)"},
+    {"recordId": "OIL-FY22", "basis_scope": "crude_oil_single_stream_fallback", "jv_inclusion": true, "source_file": "NRG-L1B-OIL-FY22.pdf", "page_ref": "pdfp86 (3.010 vs 2.964 MMT incl. JV share)"},
+    {"recordId": "OIL-FY23", "basis_scope": "crude_oil_single_stream_fallback", "jv_inclusion": true, "source_file": "NRG-L1B-OIL-FY23.pdf", "page_ref": "pdfp38/pdfp69 (3.176 vs 3.010 MMT)"},
+    {"recordId": "OIL-FY24", "basis_scope": "crude_oil_single_stream_fallback", "jv_inclusion": true, "source_file": "NRG-L1B-OIL-FY24.pdf", "page_ref": "pdfp41 (3.359 vs 3.176 MMT)"},
+    {"recordId": "OIL-FY25", "basis_scope": "combined_oil_gas_OplusOEG_printed", "jv_inclusion": true, "source_file": "NRG-L1B-OIL-FY25.pdf", "page_ref": "pdfp96 + pdfp10 (6.710 vs 6.541 MMTOE)"},
+    {"recordId": "OIL-FY26", "basis_scope": "combined_oil_gas_OplusOEG_printed", "jv_inclusion": true, "source_file": "NRG-L1B-OIL-FY26.pdf", "page_ref": "pdfp99 (6.64 vs 6.710 MMTOE)"}
+  ],
+  "conditions": [
+    "Raw source custody and exact print values preserved; NO re-scoped edits to sealed base-book records (enr-extraction.json, enr-basis-sweep.json, enr-topup-sweep.json bytes untouched).",
+    "Lineage tags attached at dataset layer by the corpus generator (sha256 resolved from enr-corpus-manifest.json slotMatrixCore13 for sealed vintages, raw/energy_intake_manifest.json for top-up vintages, SS16.617 custody verification for the ONG-FY23 replacement file); page_ref carried from each artifact's recorded locator.",
+    "Heterogeneity surfaced in the staged dataset limitations block (AO6) alongside the EM-007-unexercised limitation (ENR-SEGMENT-FLOOR-ACT-2026-12-22); both carried into the Rev-9 verification record at gate entry."
+  ],
+  "scopeBoundary": "Ratifying D3 does NOT waive D2: the 12-observation floor stands at 9/12, and OCR/file admissibility for ONG-FY21 / OIL-FY21 is not waived (AO5 comparative routes remain proven insufficient; own-book custody routes stand as assessed at SS16.617). ENR-SEGMENT-FLOOR-ACT-2026-12-22 (D1, SS16.618) is unaffected.",
+  "boundaries": "Frozen baselines untouched: EV-3, CM-E06, CM-006 acts (SS16.605-SS16.607), corpus spec v0.8.0, PR #876, ENR-SEGMENT-FLOOR-ACT-2026-12-22. Sealed bytes unchanged (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); rev-8 gate untouched; energy engine/calibration code untouched. sector.energy remains NOT ENTERED (E-06+E-07) pending D2."
+}

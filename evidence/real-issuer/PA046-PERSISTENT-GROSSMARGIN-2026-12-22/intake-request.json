@@ -63,7 +63,7 @@
     "implemented": "METRIC_ABSENT applicability (types.ts/resolve.ts/mapping.ts) + FIELD_METRIC_NOT_REPORTED; disclosed values keep PERCENT unit + provenance/range guards; field-reconciliation.csv A -> G (115 | 71 | 33 | 11)",
     "records": [
       "W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md",
-      "tracker §16.612",
+      "tracker §16.633",
       "A1-INFOSYS-SUBSEGMENT-2026-12-22/README.md §8"
     ]
   }

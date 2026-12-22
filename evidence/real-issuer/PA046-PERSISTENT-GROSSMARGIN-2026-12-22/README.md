@@ -90,5 +90,5 @@ metric-scoped `METRIC_ABSENT` applicability rule makes by-nature non-disclosure
 (`FIELD_METRIC_ABSENT` probe miss) resolve `NOT_APPLICABLE` with `FIELD_METRIC_NOT_REPORTED`, while
 disclosed values keep the PERCENT unit, provenance and range guards (see `operator-answer.md`
 § "Ruling received"). Evidence: `w10-pa046-grossmargin.test.ts` (6), D1 harness 32/32, real-dataset
-w11exec refusal set 10 → 9, reconciliation **A → G** (115 | 71 | 33 | 11), tracker §16.612.
+w11exec refusal set 10 → 9, reconciliation **A → G** (115 | 71 | 33 | 11), tracker §16.633.
 No ingest happened here (absence needs none); `technology-calibration-*` and REL-1 untouched.

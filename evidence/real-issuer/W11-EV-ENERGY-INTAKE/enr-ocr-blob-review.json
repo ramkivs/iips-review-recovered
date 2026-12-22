@@ -1,0 +1,62 @@
+{
+ "reviewId": "enr-ocr-blob-review-2026-12-22",
+ "actRef": "ENR-OCR-ADMISSIBILITY-ACT-2026-12-22 (SS16.621) conditions 2/5/6; blobs+pins at origin/main e47ecc50 (parent 3ff8032b... SS16.625); priors SS16.623-SS16.625",
+ "date": "2026-12-22",
+ "commitScope": "e47ecc50: 539 files \u2014 ocr_blobs/OIL-FY21 (381), ocr_blobs/ONG-FY21_probe (156 incl probe_page_map.json), both pin JSONs updated, staging/ONG-FY20.staging-pin.json added. Agent extracted origin/main tree via git archive and recomputed hashes from actual bytes.",
+ "condition2ByteRecomputation": {
+  "verdict": "PASS_BOTH_SLOTS",
+  "OIL_FY21": "381/381 per-file SHA-256+size MATCH pin listing from actual origin blobs; bundle recompute (listed set = full tree) = 900727871b... MATCH.",
+  "ONG_FY21": "155/155 per-file MATCH; bundle recompute over listed set = 0933c285... MATCH. Tree also holds probe_page_map.json (156th file) OUTSIDE the pin bundle \u2014 all-tree recompute therefore differs (862afe1a...); map is a non-artifact review aid, bundle scope = pin listing. Acceptable, recorded so no one recomputes over the wrong set."
+ },
+ "condition2ArtifactGenuineness": {
+  "OIL_FY21": {
+   "verdict": "FAIL_NOT_AN_OCR_ARTIFACT",
+   "evidence": [
+    "pages/p075.txt, p100.txt, p200.txt, p350.txt are native custom-font glyph dumps (byte-pattern identical to PyMuPDF native extraction; e.g. p075 alpha words ~1 in 3691 chars), NOT RapidOCR output.",
+    "Bundle's own manifest.json (sha in pin listing, hash-verified) self-describes the truth: summary {native_readable_pages: 184, ocr_used_pages: 0, ocr_backend: null}; per-page sources native=184 / unreadable_no_ocr_engine=194; pdfp75 source='native' (chars-threshold test).",
+    "grep over entire OIL blob tree: ZERO hits for '1.16' and ZERO for 'replacement ratio'. merged_full.txt/native_full.txt are native dumps ('--- PAGE 1 (native) ---').",
+    "Pin claims (RapidOCR, dpi200, FULL_DOC_WITH_NATIVE_PRECEDENCE reliance) are therefore unsupported by the artifact bytes. The pin's LEGIBLE/GARBLED classification map remains independently valid (agent census SS16.624/16.625) \u2014 classification science was right, artifact execution never ran OCR (engine-missing fallback bundled by mistake)."
+   ],
+   "requiredFix": "Actually run RapidOCR: render garbled pages @200dpi from custodied 5de70851... source, OCR pdfp3-378 except LEGIBLE_NATIVE [1,2,8,21] (native precedence), regenerate pages/*.txt + coherent manifest.json (backend/version/dpi, per-page source=ocr/native), re-pin (new bundle), push. Agent then hashes + greps p075 for 1.16. Transcript of operator run error ('unreadable_no_ocr_engine') confirms engine absence in that environment \u2014 install rapidocr-onnxruntime (agent sandbox did so successfully from PyPI)."
+  },
+  "ONG_FY21": {
+   "verdict": "PASS_GENUINE_OCR__METADATA_FAULTS",
+   "evidence": "Probe texts are genuine RapidOCR output on scanned pages (clean English with typical OCR spacing artifacts, e.g. p001 'THE UNSTOPPABLE ENERGYSOLDIERS', p056 readable two-column text). probe_report.json inside bundle: backend='rapidocr'.",
+   "metadataFaults": [
+    "tool_version still 'unknown' in BOTH updated pins (agent-verified on e47ecc50 pins) \u2014 operator message claimed stamped; field unchanged. rapidocr_onnxruntime.__version__ must be recorded (pin addendum suffices; pin file is outside bundle identity, bundle hashes unchanged).",
+    "DPI mismatch: ONG pin ocr_tool.dpi=200 vs bundle probe_report.json dpi=150 (report covers pdfp20-145 range, 126 probed pages; bundle slice is 154pp incl ranges 1-5/150-155/350-355/650-660 undocumented in report). Correct pin or report by addendum so metadata describes the bytes."
+   ]
+  }
+ },
+ "condition6Review": {
+  "OIL_FY21": "Classification map stands (SS16.625 accepted). Reliance basis changes with fix: regenerated OCR may be relied on ONLY for GARBLED_GLYPH (372) + NO_NATIVE_TEXT (2) pages; [1,2,8,21] stay native. Current blobs support no reliance anywhere (garbled glyphs are not evidence).",
+  "ONG_FY21": "condition_6_scanned_basis now present in pin (SCANNED_NO_NATIVE_TEXT, 0/728) + probe_page_map.json (0/728 basis, ranges, admission_requirement text). ACCEPTED as probe basis. Map gives ranges only \u2014 no section/folio labels (see Q3)."
+ },
+ "condition5CrossChecks": {
+  "OIL_FY21_RRR": {
+   "value": 1.16,
+   "vsPinnedArtifact": "FAIL \u2014 pinned p075.txt is garbled native glyphs; '1.16'/'replacement ratio' absent tree-wide. Cross-check cannot pass against this bundle.",
+   "vsSourceVisual": "PASS stands \u2014 agent 200dpi render read-back from custodied PDF (SS16.624) is independent of the defective artifact.",
+   "lockPath": "Lock (ocr_assisted:true, page_ref pdfp75) only after genuine OCR regeneration + agent hash/text cross-check of new p075.txt. Do not lock against current bundle."
+  },
+  "ONG_FY21_RRR": {
+   "status": "LOCATED_IN_GENUINE_OCR__VISUAL_READBACK_PENDING",
+   "valueCandidate": 1.19,
+   "basis": "RRR-2P EUR from domestic fields / ONGC operated areas in India, w.r.t. 2P reserves (accretion context on same page: in-place 92.37 MMTOE, EUR 50.31 MMTOE)",
+   "pageRef": "pdfp56 (printed folio 54 visible in OCR text), inside probe slice range pdfp20-145; probe_report.json independently flags p56 hits {Reserve Replacement, RRR}",
+   "ocrText": "During the year 2020-21, accretion of In-place volume and EUR (Estimated Ultimate Reserves) in 2P reserves category from ONGC operated areas in India was 92.37 MMTOE and 50.31 MMTOE respectively. Reserve Replacement Ratio (RRR - 2P EUR) from domestic fields was 1.19 with respect to 2P reserves. With this, your Company maintained Reserve Replacement Ratio (2P) of more than 1 for the 15th consecutive year. (two-column OCR interleave; numbers sequential and unambiguous)",
+   "nextStep": "Operator renders pdfp56 @>=200dpi from LFS-checkout source (de63e1d3...), pushes PNG; agent visual read-back confirms 1.19 + basis phrase character-level. Then ONG-FY21 RRR locks ocr_assisted:true page_ref pdfp56 (subject to extraction scope below)."
+  }
+ },
+ "Q3_fullRunVsDecisiveRenders": {
+  "answer": "Decisive-page path is VIABLE for RRR (print inside slice) but slice-as-is is INSUFFICIENT for extraction: PG levels, transitionMix inputs and FS faces are not proven inside ranges 1-5/20-145/150-155/350-355/650-660 (map has no section labels; FS faces likely begin near pdfp150-155 range edge, mostly outside).",
+  "options": [
+   "A (agent recommendation): full 728-page RapidOCR run at consistent dpi (200), repin as FULL_DOC artifact (~2 MB). Ends coverage argument, simplest audit story, OCR cost is operator-local compute only.",
+   "B: PA-approved decisive-page extension \u2014 operator supplies section/folio page-map for whole book, OCRs + renders every decisive page per field (RRR pdfp56 confirmed; PG/TM/FS pages to be mapped), PA approves the set before extraction. Acceptable under act only with field-to-page map recorded.",
+   "Not acceptable: extracting from current slice on assumption; or visual-only reads without pinned OCR text for the relied pages."
+  ],
+  "FY20promotion": "ONG-FY20 staging pin reviewed: schema w11-ev.staging-custody-note.v1, status STAGED_NOT_PROMOTED, promotion_blocked=true (reason: gated behind ONG-FY21 RRR read-back + D2 closure), source 67184500312.pdf sha256 483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17, 17,337,753 B, 642 pp, EOF true, native_readable 642 (operator-asserted, local path G:\\\\W05_Filings\\\\ENERGY\\\\raw\\\\). Sequencing-compliant as a blocked placeholder; counts nothing. Clarification of '67184500312.pdf' (SS16.625 undefined reference) now resolved: it is the local filename of the ONGC FY20 annual-report source. Promotion triggers only per SS16.621 sequencing after FY21 read-backs conclude (and OIL regeneration); 17.3 MB pushes plainly when triggered (no LFS needed)."
+ },
+ "boundaries": "Nothing admitted/locked: pool 9/12; dataset 5cf0cfe7...; EN-R1 5.3 unchanged. OIL artifact defect does not disturb any sealed record (OIL-FY21 never extracted). Frozen baselines untouched; sector.energy NOT ENTERED.",
+ "fingerprint": "85cd3995cbc5770fd83d3191bc8ae095d488565f2815d1b88b6ac935d74c88eb"
+}

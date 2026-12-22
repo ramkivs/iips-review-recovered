@@ -1,0 +1,21 @@
+{
+  "actId": "ENR-OCR-ADMISSIBILITY-ACT-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decision 2026-12-22: D2 conditional OCR admissibility (tracker SS16.621; pre-ruling check SS16.620)",
+  "ruling": "DATASET-LAYER OCR ADMISSIBILITY RULE for the W11-EV (Energy Intake) Rev-9 pass: rapidocr text layers are admissible extraction sources for the two custody-pinned FY21 PDFs (ONG-FY21 SHA-256 de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d; OIL-FY21 SHA-256 5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54) SOLELY under the six mandatory conditions below. Corpus spec v0.8.0 untouched (no OCR clause exists therein either way; this act governs admissibility at the extraction/dataset layer per the R2/D3 act precedent).",
+  "conditions": [
+    "1. F1 CUSTODY FIRST: source PDF pushed on the evidence branch and re-hashed in repo custody before admission (OIL-FY21 5de70851... verified custodied; ONG-FY21 de63e1d3... to be pushed and re-hashed — not yet in repo at enactment).",
+    "2. PINNED OCR ARTIFACT: the generated OCR text/JSON artifact SHA-256 pinned alongside tool/version metadata (rapidocr_onnxruntime + DPI) in the custody record.",
+    "3. SOURCE PAGE PINNING: every extracted value carries page_ref to the SOURCE pdf page (OCR pagination preserved 1:1 with source pages).",
+    "4. EXPLICIT TAGGING: every OCR-derived value carries ocr_assisted: true at the provenance layer (born-digital reads carry ocr_assisted: false).",
+    "5. NUMERIC READ-BACK: every numeric field extracted via OCR (reserveReplacement above all) visually verified against the source page image prior to lock; verification method recorded per value.",
+    "6. BORN-DIGITAL PRECEDENCE: native text used wherever legible; OCR applies only to non-readable pages/slices (per-page/slice basis recorded)."
+  ],
+  "provenanceScoringBoundary": [
+    "PRINT_ABSENT is strictly a provenance disposition (explicit absence, never imputed — F5/F7) and NOT_APPLICABLE is strictly an engine scoring path (liftingCost on integrated per R3). The two never substitute for each other.",
+    "Acknowledged binding constraint: reserveReplacement is in REQUIRED_NUMERIC_ALWAYS with no NA path (SS16.614 branch (i)); any FY21 record lacking a verified RRR print THROWs and does NOT count toward the 12/12 floor. Lifting-cost PRINT_ABSENT on integrated ONG/OIL remains admissible via the NA path. transitionMix / productionGrowth PRINT_ABSENT excludes the record (R5 / required-field fail-closed).",
+    "OCR admission is an extraction-admissibility rule, not a qualification guarantee: FY21 records count only if the custodied OCR + read-back actually surface page-pinned RRR, production levels, and transitionMix inputs."
+  ],
+  "boundaries": "Frozen baselines untouched: EV-3, CM-E06, CM-006 acts (SS16.605-SS16.607), corpus spec v0.8.0, PR #876, ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618), ENR-PG-BASIS-ACT-2026-12-22 (SS16.619). Sealed bytes unchanged; rev-8 gate untouched; dataset unchanged by this act (no FY21 record admitted until custody items 1-2 and read-back item 5 land). sector.energy remains NOT ENTERED (E-06+E-07)."
+}

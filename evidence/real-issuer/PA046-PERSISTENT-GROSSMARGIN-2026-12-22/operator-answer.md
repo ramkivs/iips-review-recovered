@@ -73,7 +73,7 @@ precedent at metric scope. Consequence 2 above is now **ruled and executed**:
   fresh clocks → NA, S4-R6 clock → STALE before the probe, disclosed FY26 30.18 → RESOLVED, and
   the real Infosys V1 dataset's refusal set drops grossMargin (NA does not block).
 - `field-reconciliation.csv` row 87 + the reconciliation matrix: **A → G** (totals 115 | 71 | 33 | 11);
-  recorded in `W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md` and tracker §16.612.
+  recorded in `W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md` and tracker §16.633.
 
 The Persistent (backup HCLTECH) **value-path nomination stands** for any future filer that does
 disclose a gross margin — the disclosed-value path and its guards are exactly what the ruling keeps

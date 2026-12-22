@@ -83,7 +83,7 @@ The §3 condition was answered two ways on 2026-12-22 and the operator then rule
 authoring; the operative state is **`A → G`** — `field-reconciliation.csv` row 87 and the
 reconciliation matrix now publish GREEN with totals **115 | 71 | 33 | 11** (§4.10 technology
 **13 | 12 | 1 | 0 | 0**), dc-check pins re-cut (96 PASS), mapping doc regenerated. Recorded in
-tracker §16.612. The Persistent value-path nomination stands for future disclosing filers.
+tracker §16.633. The Persistent value-path nomination stands for future disclosing filers.
 
 **Still not done by this act:** no `technology-calibration-*` change, no v3/corpus work, no
 Schedule III inference, no backdating; rdIntensity remains blocked until

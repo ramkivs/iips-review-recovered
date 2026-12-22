@@ -1,0 +1,68 @@
+{
+ "reviewId": "enr-ocr-review-2026-12-22",
+ "actRef": "ENR-OCR-ADMISSIBILITY-ACT-2026-12-22 (SS16.621) conditions 2/5/6; tracker SS16.622-SS16.623",
+ "date": "2026-12-22",
+ "operatorReportedBundles": {
+  "OIL-FY21": {
+   "sourceSha256": "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+   "pages": 378,
+   "operatorNativeReadableClaim": 376,
+   "bundleSha256": "36dc4f2c21eca3c4beea6ff8c38e86a7f44114abdb0ee6cf3b33c80db5179cf2",
+   "files": 381
+  },
+  "ONG-FY21": {
+   "sourceSha256": "de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d",
+   "pages": 728,
+   "operatorNativeReadableClaim": 0,
+   "bundleSha256": "0933c285975b7b3ec729383911f155a1f5bf31003d5b6abebc310d47d1385c03",
+   "files": 155,
+   "scope": "probe slice"
+  }
+ },
+ "condition2Review": {
+  "verdict": "OPEN_NOT_IN_REPO",
+  "evidence": "Agent searched origin/main (tip dc54f0a4) and origin/arena/47606b7c (tip 9c9e43b4) trees 2026-12-22: no OCR artifact files, no OCR manifest, no rapidocr metadata anywhere in either tree (only energy-ocr-act.json matches 'ocr'). Bundle hashes above are operator-reported in session only.",
+  "requiredToClose": [
+   "Push the artifact files (per-page OCR text/JSON) + manifest to the evidence branch so the pin is checkable from origin objects.",
+   "Manifest must state: bundle-hash definition (what is hashed over the 381/155 files), per-file SHA-256 list, tool name + exact version (rapidocr_onnxruntime x.y.z) and DPI, generation date, and source SHA-256 binding (5de70851... / de63e1d3...).",
+   "Agent then recomputes the bundle hash from origin blobs; mismatch = FAIL_CLOSED per F1."
+  ],
+  "ONG_FY21_gap": "155-file PROBE SLICE is not a full-book artifact. Condition 2 for admission requires either the full 728-page run or a PA-accepted decisive-page set with an explicit page map proving every extraction field's page is inside the slice. Slice contents/page map not yet in repo either."
+ },
+ "condition6Review": {
+  "verdict": "OIL basis correction required; ONG basis consistent",
+  "OIL_agentCensus": {
+   "method": "Agent PyMuPDF census on custodied in-repo PDF (5de70851..., 378 pp): per-page chars + common-English-word ratio.",
+   "result": "359/378 pp >800 chars, but only 4 pp at common-word ratio >0.05. Samples pdfp31/51/101/151/201/301 extract as custom-font glyph gibberish (repeated header glyphs, near-zero dictionary words); pdfp1/8/21 extract as legible English. Confirms SS16.616 finding.",
+   "interpretation": "Operator's '376 native-readable' = text-layer-present (chars exist), which is NOT the condition-6 test. Condition 6 turns on LEGIBILITY: garbled-glyph pages are non-readable, so OCR on them is admissible; the handful of legible pages/slices must rely on native text (born-digital precedence).",
+   "requiredBasisRecord": "Pushed manifest must carry per-page class (LEGIBLE_NATIVE vs GARBLED_GLYPH) with the legibility criterion stated; OCR reliance restricted to GARBLED_GLYPH pages/slices. With that correction, condition 6 is satisfiable for OIL-FY21 (381 files ~ full-book OCR is consistent with near-total garbling)."
+  },
+  "ONG_basis": "0 native-readable on a 728-page scanned book is consistent (no text layer to misread); OCR applies book-wide under condition 6. Byte/page census remains operator-asserted until an LFS-capable checkout (SS16.623 residual)."
+ },
+ "condition5ReadBack": {
+  "OIL_FY21_reserveReplacement": {
+   "status": "VERIFIED_VISUAL_READBACK_PENDING_ARTIFACT_CROSSCHECK",
+   "value": 1.16,
+   "basis": "2P category (as printed)",
+   "pageRef": "source pdfp75 = printed p73, Directors' Report, C. EXPLORATION HIGHLIGHTS, i. Exploration Activities and Discoveries",
+   "printedSentence": "Your Company drilled 12 (twelve) exploratory wells and 24 (twenty four) development wells during 2020-21. During the year, the Company has made 1 (one) gas discovery in Assam and has achieved Reserve Replacement Ratio (RRR) of 1.16 under 2P category.",
+   "method": "Agent locator sweep: agent-run rapidocr_onnxruntime over rendered pages (pdfp16-30 Highlights/messages, pdfp72-98 Directors' Report; 42 pp) hit 'ReserveReplacementRatio(RRR)of1.16under2P' at pdfp75, corroborated by pdfp18/printed16 highlights graphic 'Reserve Replacement Ratio >1 for last 5 years'. Agent then rendered pdfp75 at 200 dpi FROM THE CUSTODIED IN-REPO PDF and visually read the sentence (value 1.16 confirmed character-level).",
+   "tagging": "ocr_assisted: true on lock (condition 4); page_ref pdfp75",
+   "lockGate": "Value is NOT locked/admitted until the operator bundle is pushed+pinned (condition 2) and cross-checked against this read-back. No derived RRR computed (F7): MD&A accretion/production inputs exist separately (below) but the printed 1.16 is the extraction value."
+  },
+  "OIL_FY21_locationalPrintsForExtraction": [
+   "productionGrowth inputs: crude FY21 2.964 MMT incl JV shares Kharsang 0.012 + Dirok 0.015 vs FY20 3.133 MMT \u2014 MD&A pdfp98 (printed98) S3.i; gas FY21 2642 MMSCM incl Dirok JV share 162 vs FY20 2801 \u2014 pdfp99 (printed99) S3.ii. (R1 basis choice + AO6 lineage at extraction, as FY22/23.)",
+   "transitionMix inputs: renewable revenue Rs 123.08 crore FY21 + installed renewable capacity 188.10 MW (174.10 wind + 14 solar, excl captive) \u2014 pdfp75 (printed73) S(v) Renewable Energy; FS revenue-note 'Renewable Energy' line to be pinned at extraction per successor-book pattern.",
+   "financial prints located: total revenue Rs 10,561.45 crore vs Rs 13,648.71 crore FY20; PBT Rs 723.07 crore; PAT Rs 1,741.59 crore \u2014 pdfp102 (printed100) S4 Financial Performance. FS faces in standalone statements (printed168+).",
+   "reserves context (not extraction inputs): domestic incl JV (PI) 2P O+OEG 190.8397 MMTOE at 31.03.2021 \u2014 pdfp107 (printed105) S13; 2020-21 2P accretion O+OEG 6.0280 MMTOE \u2014 pdfp108 (printed106). MD&A (printed97-106) read in full agent-side: no RRR ratio there; the ratio print sits in Directors' Report pdfp75."
+  ],
+  "ONG_FY21": {
+   "status": "BLOCKED",
+   "reason": "Source bytes unreachable from sandbox (LFS object host egress-blocked, SS16.623 residual) and the 155-file probe slice is not in repo. No RRR locational hit possible agent-side this turn.",
+   "required": "Operator pushes OCR slice/full artifact + manifest (condition 2) and decisive-page images (or an LFS-capable read-back record); agent then performs page-image read-back (condition 5), RRR first."
+  }
+ },
+ "sequencingConsequence": "OIL-FY21 is VIABLE on RRR-print presence (1.16 verified visually; lock pending condition-2 artifact cross-check + full extraction incl TM/FS). Path: ONG-FY21 lands clean + OIL-FY21 extracts -> 11/12 -> ONE FY20 custody (ONG-FY20 first per SS16.621 screen) -> 12/12. If ONG-FY21 fails (RRR absent/unreadable/excluded), BOTH FY20 custodies required. FY20 custody remains sequenced after FY21 read-backs conclude (ENR-FY20-SCREEN-ACT); ONG-FY21 read-back is open, so FY20 custody is not yet triggered.",
+ "boundaries": "Nothing admitted or locked this turn: pool 9/12; staged dataset digest 5cf0cfe7... and EN-R1 BOUNDED 5.3 unchanged. Agent-generated OCR sweep was locational only (not pinned, not an extraction artifact). Frozen baselines untouched (EV-3, CM-E06, CM-006 acts SS16.605-SS16.607, spec v0.8.0, PR #876, D1 SS16.618, D3 SS16.619, D2 acts SS16.621, custody pin SS16.623). sector.energy NOT ENTERED.",
+ "fingerprint": "658c6cf08a43abbf67ef897228084edb233a21b2409fa0e9fece293309309da6"
+}

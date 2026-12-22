@@ -1,0 +1,23 @@
+[
+ {
+  "path": "p075.txt",
+  "pdf_page": 75,
+  "printed_page": 73,
+  "size_bytes": 3196,
+  "sha256": "87e0671e36c55ff85dae65dcf484130e81a46aab3e313ab8fad4790de69dc4b1"
+ },
+ {
+  "path": "p100.txt",
+  "pdf_page": 100,
+  "printed_page": 98,
+  "size_bytes": 4770,
+  "sha256": "63b0099451d493431bd00c434db0478b5143ffcf60b02e59e9f516150d91beba"
+ },
+ {
+  "path": "p101.txt",
+  "pdf_page": 101,
+  "printed_page": 99,
+  "size_bytes": 3798,
+  "sha256": "f76ca919afe4e5071a53c93256051e919b687e0fc01e90e0207a89abeb6ee526"
+ }
+]

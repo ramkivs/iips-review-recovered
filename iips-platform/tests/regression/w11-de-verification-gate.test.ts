@@ -141,17 +141,22 @@ test('W11-DE — the observation floors rise with the sector and never fall belo
   for (const floor of OBSERVATION_FLOORS) {
     assert.ok(floor.minimumRealIssuerObservations >= 8, `${floor.engineId} floor too low`);
     assert.ok(floor.minimumFiscalYears >= 2, `${floor.engineId} spans one year`);
-    assert.ok(floor.sectorSpecific.length >= 2, `${floor.engineId} has no sector requirements`);
+    /* Rev 9: energy carries one sector-specific rule — the two-segment element was removed per
+     * ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618); every other engine keeps >= 2. */
+    assert.ok(floor.engineId === 'sector.energy' ? floor.sectorSpecific.length >= 1 : floor.sectorSpecific.length >= 2, `${floor.engineId} has no sector requirements`);
   }
   const healthcare = OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.healthcare');
   assert.equal(healthcare?.minimumRealIssuerObservations, 8);
+  const energy = OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.energy');
+  assert.equal(energy?.minimumRealIssuerObservations, 12);
+  assert.ok(!energy!.sectorSpecific.some((rule) => rule.id === 'energy-segment-coverage'), 'the two-segment element was removed at Rev 9 per ENR-SEGMENT-FLOOR-ACT (SS16.618)');
 });
 
 /* ------------------------------------------------------------------ */
 /* 2. The state of record, as it stands                                */
 /* ------------------------------------------------------------------ */
 
-test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets entered; nothing is certified', () => {
+test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets and Energy entered; nothing is certified', () => {
   /*
    * W11-EV: this assertion used to pin "no engine can enter". sector.hospitality (E-06) has since been
    * frozen and entered under the Revision-2 waiver, sector.consumer followed, and W11-EV-HEALTHCARE-E06
@@ -161,7 +166,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets entered; 
    * post-entry posture, which is the stronger claim — it asserts not merely that the gate is still
    * open, but precisely which engines crossed and on what basis.
    */
-  assert.equal(gate.enginesEntered, 4);
+  assert.equal(gate.enginesEntered, 5);
   assert.equal(gate.enginesVerified, 0, 'entry is not verification');
   assert.equal(gate.registryEligible, 0);
   assert.equal(gate.routingEligible, 0);
@@ -169,7 +174,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets entered; 
   assert.match(gate.gateOutcome, /IN PROGRESS/);
 
   const entered = gate.engines.filter((engine: any) => engine.entered === true);
-  assert.deepEqual(entered.map((engine: any) => engine.engineId).sort(), ['sector.capital-markets', 'sector.consumer', 'sector.healthcare', 'sector.hospitality']);
+  assert.deepEqual(entered.map((engine: any) => engine.engineId).sort(), ['sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality']);
 
   const hospitality = gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')! as any;
   assert.equal(hospitality.entryCriteriaSatisfied, '8 / 8');
@@ -220,7 +225,6 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets entered; 
     const expectedBlocking: Record<string, string[]> = {
       'sector.insurance': ['E-06', 'E-07'],
       'sector.utilities': ['E-06', 'E-07'],
-      'sector.energy': ['E-06', 'E-07'],
     };
     assert.deepEqual(engine.blocking, expectedBlocking[engine.engineId], `${engine.engineId} is blocked by something other than evidence acquisition: ${engine.blocking.join(', ')}`);
     assert.ok(!engine.blocking.includes('E-04'), 'the candidate criterion must not block');
@@ -229,7 +233,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets entered; 
   }
 });
 
-test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets are frozen with their own datasets', () => {
+test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets and Energy are frozen with their own datasets', () => {
   /*
    * W11-EV: sector.hospitality has been frozen. The blanket "every observation block is empty"
    * assertion can no longer hold. The replacement pins the exact split: hospitality carries 14
@@ -241,7 +245,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets are froze
   /* W11-DM: the candidate is a recorded, reproducible commit. */
   assert.equal(state.candidate.frozen, true);
   assert.match(state.candidate.sha, /^[0-9a-f]{7,40}$/, 'the candidate must be a commit SHA');
-  assert.equal(state.observations.length, 4);
+  assert.equal(state.observations.length, 5);
 
   const hospitality = state.observations.find((observation: any) => observation.engineId === 'sector.hospitality');
   assert.equal(hospitality.realIssuerObservations, 14);
@@ -276,6 +280,17 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets are froze
   assert.equal(capitalMarkets.auditAgreementPercent, 100);
   assert.equal(new Set(capitalMarkets.subSegmentsExercised).size, 2, 'the >= 2 distinct sub-segments floor is met on real records');
   assert.equal(capitalMarkets.notApplicableObservations.filter((entry: any) => entry.genuine === true).length, 2, 'MOTILALOFS FY26 carries genuine CM-001 + CM-002 NOT_APPLICABLE');
+  const energy = state.observations.find((entry: any) => entry.engineId === 'sector.energy');
+  assert.equal(energy.realIssuerObservations, 13, 'the energy E-06 corpus is 13 sealed observations (SS16.630)');
+  assert.match(energy.datasetDigest, /^[0-9a-f]{64}$/, 'the frozen set must carry a dataset digest');
+  assert.equal(energy.datasetDigest, state.energyE06Entry.datasetDigest);
+  assert.equal(energy.estimatedObservations, 0, 'no estimate may be frozen');
+  assert.equal(energy.bandFamiliesExercised, 9);
+  assert.equal(energy.fiscalYears, 7);
+  assert.equal(energy.auditSamplePercent, 100);
+  assert.equal(energy.auditAgreementPercent, 100);
+  assert.equal(new Set(energy.segmentsExercised).size, 1, 'single-segment (integrated) corpus admissible since ENR-SEGMENT-FLOOR-ACT (SS16.618)');
+  assert.equal(energy.notApplicableObservations.filter((entry: any) => entry.genuine === true).length, 13, 'every integrated record carries genuine EM-007 liftingCost NOT_APPLICABLE (ENR-BASIS-ACT R3)');
   assert.equal(healthcare.clinicalStandings.length, 8, 'every observation carries a grounded clinical standing');
   assert.equal(new Set(healthcare.clinicalStandings.map((s: any) => s.standing)).size, 2, 'the >= 2 distinct standings floor is met on real records');
   /* Gate Rev 8: the state carries dispositions for the entered engines' residuals (hospitality,
@@ -283,12 +298,12 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets are froze
    * but undispositioned — pinned exactly, not waved. */
   assert.equal(
     state.residualDispositions.length,
-    RESIDUAL_TREATMENTS.filter((t) => ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets'].includes(t.engineId)).length,
+    RESIDUAL_TREATMENTS.filter((t) => ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy'].includes(t.engineId)).length,
   );
   assert.deepEqual(
     RESIDUAL_TREATMENTS.filter((t) => !state.residualDispositions.some((d: any) => d.id === t.id)).map((t) => t.id).sort(),
-    ['EN-R1', 'IN-R1', 'IN-R2', 'UT-R1'],
-    'Remaining Wave-3 residuals (insurance, utilities, energy) must remain undispositioned until their corpora exist (CMK-R1 dispositioned at capital-markets entry, PA-W11-VER-01 Rev 8)',
+    ['IN-R1', 'IN-R2', 'UT-R1'],
+    'Remaining Wave-3 residuals (insurance, utilities) must remain undispositioned until their corpora exist (CMK-R1 dispositioned at capital-markets entry Rev 8; EN-R1 dispositioned OPEN/proposed at energy entry Rev 9, signature outstanding)',
   );
   /*
    * W11-DL / PA-W11-DK-01: the PA closed CM-R1 and CM-R2 by decision (D-3 removal from the
@@ -313,7 +328,12 @@ test('W11-DE — Hospitality, Consumer, Healthcare and Capital Markets are froze
   assert.equal(retiredHm.paApproved, 'PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)');
   assert.ok(typeof retiredHm.reproduction === 'string' && retiredHm.reproduction.length > 0);
   const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
-  assert.equal(unsignedDispositions.length, 0, 'every declared residual now carries a signed disposition');
+  assert.equal(unsignedDispositions.length, 1, 'EN-R1 is the sole unsigned disposition at Rev 9 (OPEN with computed proposed bound; PA signature outstanding)');
+  const enR1 = state.residualDispositions.find((d: { id: string }) => d.id === 'EN-R1');
+  assert.equal(enR1.disposition, 'OPEN');
+  assert.equal(enR1.signed, false);
+  assert.equal(enR1.proposedBound, 5.3, 'EN-R1 proposed bound = liftingCost renormalisation effect recomputed at SS16.630');
+  assert.match(String(enR1.evidencePath), /energy-e06-staged-dataset/);
   /* Healthcare E-06 (2026-12-21): HC-R1/HC-R2 signed BOUNDED with computed bounds from the corpus. */
   const hcR1 = state.residualDispositions.find((d: { id: string }) => d.id === 'HC-R1');
   assert.equal(hcR1.disposition, 'BOUNDED');
@@ -681,17 +701,16 @@ test('E-06 — the live gate reports only evidence-acquisition blockers on every
    * (Gate Revision 8), so `enginesEntered` is 4. The invariant this test exists to protect is unchanged:
    * entry is gated by EVIDENCE ACQUISITION (E-06) alone, never by paperwork.
    */
-  assert.equal(gate.enginesEntered, 4);
+  assert.equal(gate.enginesEntered, 5);
   assert.equal(gate.certified, 0, 'entry is not certification');
 
   const unentered = gate.engines.filter((engine: any) => engine.entered === false);
-  /* Gate Rev 8: three unentered engines (insurance, utilities, energy), each blocked by
+  /* Gate Rev 9: two unentered engines (insurance, utilities), each blocked by
    * E-06 + E-07 (declared residuals, no dispositions yet). Evidence acquisition, not paperwork. */
-  assert.equal(unentered.length, 3);
+  assert.equal(unentered.length, 2);
   const expectedBlocking: Record<string, string[]> = {
     'sector.insurance': ['E-06', 'E-07'],
     'sector.utilities': ['E-06', 'E-07'],
-    'sector.energy': ['E-06', 'E-07'],
   };
   for (const engine of unentered) {
     assert.deepEqual(engine.blocking, expectedBlocking[engine.engineId], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
@@ -993,12 +1012,12 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedRev5OnDisk.supersedes.revision, 4);
   assert.equal(archivedRev5OnDisk.supersedes.digest, archivedRev4.digest);
 
-  /* The LIVE gate is Revision 8 and supersedes the archived Revision-7 specification.
+  /* The LIVE gate is Revision 9 and supersedes the archived Revision-8 specification.
    * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 8);
-  assert.equal(live.supersedes.revision, 7);
-  assert.equal(live.supersedes.digest, '41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261');
+  assert.equal(live.revision, 9);
+  assert.equal(live.supersedes.revision, 8);
+  assert.equal(live.supersedes.digest, '915c2eee8441b8e4e660823510320111dd65bcc63ccfa89d1b5eb3e161544661');
 });
 
 /* ------------------------------------------------------------------ */

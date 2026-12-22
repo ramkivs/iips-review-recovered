@@ -142,7 +142,7 @@ V5 metrics, V5 issuer archetype).
 
 ## 8. Four rulings executed (2026-12-22) — Option A, inputs a–g, NSE verification, quarterly target
 
-Supersedes the "still owed" list in §7 where noted. Full record: tracker §16.612.
+Supersedes the "still owed" list in §7 where noted. Full record: tracker §16.633.
 
 1. **PA 046 Option A implemented** (`METRIC_ABSENT` applicability + `FIELD_METRIC_NOT_REPORTED`):
    by-nature non-disclosure → `NOT_APPLICABLE`; disclosed values keep the PERCENT unit, provenance

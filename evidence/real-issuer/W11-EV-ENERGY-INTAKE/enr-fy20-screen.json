@@ -1,0 +1,81 @@
+{
+ "screenId": "enr-fy20-screen-2026-12-22",
+ "actRef": "ENR-FY20-SCREEN-ACT-2026-12-22 (SS16.621) + ENR-OCR-ADMISSIBILITY-ACT-2026-12-22",
+ "date": "2026-12-22",
+ "discipline": "Screen-first (SS16.604 shape): print-presence verified BEFORE custody spend. AR-print evidence required \u2014 results-presentation coverage alone insufficient (HOEC lesson, SS16.617). Screen counts nothing toward floors.",
+ "candidates": [
+  {
+   "recordId": "ONG-FY20",
+   "segmentDeclared": "integrated",
+   "fields": {
+    "reserveReplacement": {
+     "verdict": "PASS",
+     "evidence": "RRR FY20 = 1.19 (2P accretion 53.21 MMTOE; 14th consecutive year >1) \u2014 ONGC Chairman speech to 27th AGM (Oct 2020) reporting AR disclosures; corroborated by HDFC Securities initiating coverage (Oct 2020). Own-book page pin at custody.",
+     "sources": [
+      "https://www.marketscreener.com/quote/stock/OIL-AND-NATURAL-GAS-CORPO-9743117/news/Oil-and-Natural-Gas-Chairman-s-speech-to-shareholders-on-27th-Annual-General-Meeting-of-ONGC-31511168/",
+      "https://www.hdfcsec.com/hsl.research.pdf/ONGC%20-%20Initiating%20Coverage%20061020.pdf"
+     ]
+    },
+    "productionGrowth": {
+     "verdict": "PASS",
+     "evidence": "Standalone O+OEG FY20 44.57 MMTOE (FY19 45.9); group incl. OVL + PSC-JVs 63.23 MMTOE (FY19 64.9). In-repo corroboration: FY24 book production chart prints FY20 standalone crude 20.714 MMT + JV 2.639 MMT. Canonical basis chosen at extraction under R1, AO6 lineage tagged at build (D3).",
+     "sources": [
+      "https://www.marketscreener.com/quote/stock/OIL-AND-NATURAL-GAS-CORPO-9743117/news/Oil-and-Natural-Gas-Chairman-s-speech-to-shareholders-on-27th-Annual-General-Meeting-of-ONGC-31511168/",
+      "https://www.hdfcsec.com/hsl.research.pdf/ONGC%20-%20Initiating%20Coverage%20061020.pdf"
+     ]
+    },
+    "transitionMix": {
+     "verdict": "UNPROVEN_CUSTODY_DECIDES",
+     "evidence": "ONGC renewable capacity 178 MW at end-FY20 (press). Solar commissioning capex Rs print appears in FY22/FY23 books energy-conservation sections; FY20 book same section structure expected but Rs amount not yet evidenced. If absent in own book -> EXCLUDED_R5 honestly (ONG-FY25 precedent)."
+    },
+    "financialStatements": {
+     "verdict": "PASS",
+     "evidence": "ONGC Annual Report 2019-20 downloadable PDF on issuer IR (ongcindia.com annual-reports20, listed 15 Sep 2020). Standalone FS faces certain in vintage book."
+    },
+    "sharesAndClose": {
+     "verdict": "PASS",
+     "evidence": "Shares 12,580.28m at Rs5 face (unchanged through FY23 per custodied books). 2020-03-31 NSE bhavcopy cm31MAR2020bhav.csv.zip custody tasked (CLOSE column, operator pin)."
+    }
+   },
+   "screenVerdict": "PASS_TO_CUSTODY"
+  },
+  {
+   "recordId": "OIL-FY20",
+   "segmentDeclared": "integrated",
+   "fields": {
+    "reserveReplacement": {
+     "verdict": "PASS",
+     "evidence": "RRR FY20 = 1.15 \u2014 OIL press release for 61st AGM filed on NSE (29 Sep 2020), CMD address: 'reserve replenishment ratio (RRR) recorded for the year at 1.15'. Exchange-filed, AR-derived. Own-book page pin at custody.",
+     "sources": [
+      "https://nsearchives.nseindia.com/corporate/OIL_29092020173921_PressreleaseforAGM201920.pdf"
+     ]
+    },
+    "productionGrowth": {
+     "verdict": "PASS",
+     "evidence": "Crude FY20 3.133 MMT, gas 2801 MMSCM (NSE AGM release; matches FY22-book 5-yr table in-repo: crude 2.96/3.13 = FY21/FY20, gas 2642/2801). FY19 comparatives crude 3.32 MMT, gas 2865 MMSCM (same table). R1 crude-fallback canonical available; combined-print availability decided in own book at extraction."
+    },
+    "transitionMix": {
+     "verdict": "UNPROVEN_CUSTODY_DECIDES",
+     "evidence": "Revenue-note 'Renewable Energy' sale lines print in every successor book (FY21 120.57 + FY22 128.81 + FY23 119.96 + FY24 112.30 Rs cr \u2014 custodied prints). FY20 revenue note expected same structure; amount custody-decides. MD&A renewable-revenue sentence pattern also expected."
+    },
+    "financialStatements": {
+     "verdict": "PASS",
+     "evidence": "Oil India Annual Report 2019-20 (23.71 MB) on issuer IR financial-results page. Standalone FS faces certain. FY20 revenue Rs 13,649 cr / PAT Rs 2,584 cr per NSE release (corroboration only)."
+    },
+    "sharesAndClose": {
+     "verdict": "PASS",
+     "evidence": "Shares 1,084,405,194 pre-bonus (unchanged to FY24 bonus; FY22/FY23 books). 2020-03-31 NSE bhavcopy close custody tasked; pre-bonus basis pairs with pre-bonus count (R4 basis-matching as SS16.616)."
+    }
+   },
+   "screenVerdict": "PASS_TO_CUSTODY"
+  }
+ ],
+ "sequencing": "Custody spend AFTER FY21 OCR read-back concludes (ENR-FY20-SCREEN-ACT). If the FY21 pair lands clean (11/12), custody ONG-FY20 first (strongest RRR+PG screen), OIL-FY20 reserve. If either FY21 record fails RRR read-back, BOTH FY20 custodies are required to reach 12. Any FY20 record whose own book lacks the TM print is excluded honestly (R5) and the shortfall returns to PA \u2014 no silent substitution.",
+ "operatorCustodyTaskList": [
+  "ONG-FY21 complete file (SHA-256 de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d) pushed to evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/ with F1 re-hash verification (condition 1 of ENR-OCR-ADMISSIBILITY-ACT); replaces truncated dafc7b3a... copy.",
+  "OIL-FY21 rapidocr artifact (text/JSON) + tool/version/DPI metadata + SHA-256 pin pushed alongside custodied 5de70851... source; numeric read-back verification record (condition 5). Same artifact discipline for any ONG-FY21 pages failing born-digital legibility (condition 6).",
+  "AFTER FY21 read-back concludes: ONG Annual Report 2019-20 PDF (ongcindia.com investors annual-reports20) + Oil India Annual Report 2019-20 PDF (oil-india.com financial results, 23.71 MB), SHA-256 pinned; NSE bhavcopy cm31MAR2020bhav.csv.zip closes for ONGC + OIL (31 Mar 2020). Screen order: ONG-FY20 primary, OIL-FY20 reserve (both required if any FY21 record fails)."
+ ],
+ "boundaries": "Frozen baselines untouched: EV-3, CM-E06, CM-006 acts (SS16.605-SS16.607), corpus spec v0.8.0, PR #876, ENR-SEGMENT-FLOOR-ACT (SS16.618), ENR-PG-BASIS-ACT (SS16.619), ENR-OCR-ADMISSIBILITY-ACT (SS16.621). Screen evidence is not extraction evidence; no values taken from web sources into any record. sector.energy remains NOT ENTERED at 9/12.",
+ "fingerprint": "b5730933a635e99dd3a3f8f4c2761f600b6a28cdf2bd9f2f8dd8a93ec65e3f0c"
+}

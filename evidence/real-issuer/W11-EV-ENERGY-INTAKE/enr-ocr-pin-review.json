@@ -1,0 +1,71 @@
+{
+ "reviewId": "enr-ocr-pin-review-2026-12-22",
+ "actRef": "ENR-OCR-ADMISSIBILITY-ACT-2026-12-22 (SS16.621) conditions 2/5/6; pins at origin/main 3ff8032b (parent dc54f0a4... SS16.623); prior review SS16.624",
+ "date": "2026-12-22",
+ "pinsReviewed": {
+  "OIL-FY21": {
+   "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_pins/OIL-FY21.ocr-pin.json",
+   "blobSha1": "f4bc14214c6f945a2a3b663b2e10acf1ccda2339",
+   "bytes": 113263,
+   "schema": "w11-ev.ocr-pin-manifest.v2",
+   "coverageScope": "FULL_DOC_WITH_NATIVE_PRECEDENCE",
+   "artifactCount": 381,
+   "artifactBytesTotal": 5906393,
+   "bundleSha256": "900727871b3aa9bdd71bfe85aea12a6607db25a30a43e83907a4934876614279"
+  },
+  "ONG-FY21": {
+   "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_pins/ONG-FY21.ocr-pin.json",
+   "blobSha1": "33d30b88afc7052b72185d90f049b9242aca0ca9",
+   "bytes": 24609,
+   "schema": "w11-ev.ocr-pin-manifest.v2",
+   "coverageScope": "PROBE_SLICE",
+   "artifactCount": 155,
+   "artifactBytesTotal": 340229,
+   "bundleSha256": "0933c285975b7b3ec729383911f155a1f5bf31003d5b6abebc310d47d1385c03"
+  }
+ },
+ "commitScope": "3ff8032b adds ONLY the two pin JSONs (2 files, 5007 insertions). No ocr_oil_fy21 / ocr_ong_fy21_probe blob trees in origin/main or arena trees (agent-searched).",
+ "condition2Review": {
+  "verdict": "PARTIAL_PASS_PIN_LAYER__OPEN_BLOBS_LAYER",
+  "passItems": [
+   "Bundle-hash formula stated and RECOMPUTED by agent from each pin's per-file listing: OIL 90072787... MATCH, ONG 0933c285... MATCH (sha256 over sorted 'path:size:sha256\\n' lines). Internal arithmetic is sound.",
+   "Source binding exact: OIL size 10209904 / sha256 5de70851... matches custodied in-repo PDF (verified SS16.616); ONG size 256637068 / sha256 de63e1d3... matches LFS pointer oid + custody pin (SS16.622-16.623).",
+   "DPI recorded (200), python recorded (3.14.3), coverage scope honestly tagged (FULL_DOC_WITH_NATIVE_PRECEDENCE / PROBE_SLICE).",
+   "OIL session-reported bundle 36dc4f2c... is superseded by the formula-defined 90072787... (same 381-file count; earlier figure had no stated formula). Pin value governs."
+  ],
+  "failItems": [
+   "tool_version = 'unknown' in BOTH pins. Condition 2 requires tool/VERSION metadata; rapidocr_onnxruntime.__version__ must be recorded (addendum pin or regenerated pins).",
+   "Raw OCR blobs NOT published: a hash-list pin without retrievable bytes verifies arithmetic only \u2014 the agent cannot recompute any per-file SHA-256 from origin objects, cannot text-search the artifacts, and cannot cross-check condition-5 values against pinned OCR text. This is the same operator-asserted gap closed for the source PDF by LFS bytes at SS16.623; the artifact layer must meet the same standard (F1: re-hash from origin objects)."
+  ],
+  "requiredToClose": "Publish ocr_oil_fy21/ (5,906,393 B) and ocr_ong_fy21_probe/ (340,229 B) blob trees to the evidence branch (plain commits \u2014 far under GH001, no LFS needed), correct tool_version in both pins by addendum, then agent recomputes per-file hashes + bundle hashes from origin blobs and text-searches for condition-5 fields."
+ },
+ "condition6Review": {
+  "OIL_FY21": {
+   "verdict": "ACCEPTED",
+   "evidence": "Pin classifies LEGIBLE_NATIVE = pdfp[1,2,8,21] (4), GARBLED_GLYPH = 372, NO_NATIVE_TEXT = pdfp[376,377] (2). Agent independent census (SS16.624) found legible-English pages exactly [1,2,8,21] and zero-char pages exactly 2 \u2014 full convergence. pdfp75 (RRR page) classified GARBLED_GLYPH with alpha_words_3plus=1 of 3691 chars, so OCR reliance there is condition-6 admissible; native precedence on the 4 legible pages is declared in scope FULL_DOC_WITH_NATIVE_PRECEDENCE.",
+   "caveat": "Pin criterion bakes in a 'pdf_page <= 30' gate before the legibility test. For this book the gate happens to match the agent census (no legible page exists beyond p30), so the classification stands; the heuristic should not be reused on other books without removing the page bound."
+  },
+  "ONG_FY21": {
+   "verdict": "PROBE_SLICE_ACCEPTED_AS_PROBE__SCOPE_FOR_ADMISSION_OPEN",
+   "evidence": "Pin carries no condition_6_native_legibility block. Slice = 154 page-texts in ranges pdfp1-5, 20-145, 150-155, 350-355, 650-660 (agent-extracted from pin listing) + probe_report.json. Scanned-book basis (0 native) makes book-wide OCR condition-6 admissible in principle.",
+   "required": "Slice page-map (pdf page -> section/printed folio) proving what each range covers. Admission scope decision: full 728-page run (agent recommendation \u2014 artifact would still be only ~2 MB and removes all coverage argument) OR PA-approved decisive-page set whose map proves every extraction field (RRR, production levels, transitionMix, FS faces) sits inside the set. Until then ONG-FY21 extraction scope is OPEN."
+  }
+ },
+ "condition5CrossCheck": {
+  "OIL_FY21_RRR_1_16": {
+   "status": "VISUAL_VALUE_STANDS__MANIFEST_TEXT_CROSSCHECK_PENDING_BLOBS",
+   "pinSide": "pages/p075.txt is listed in the pin (identity: size+sha256 in listing; pdfp75 class GARBLED_GLYPH). Without the blob the agent cannot verify the listed hash nor grep the pinned OCR text for '1.16'.",
+   "agentSide": "SS16.624 visual read-back from custodied source PDF (rendered pdfp75 @200dpi, sentence read character-level: 'achieved Reserve Replacement Ratio (RRR) of 1.16 under 2P category') is independent of the OCR artifact and remains the strongest evidence for the value.",
+   "toClose": "On blob push: agent hashes pages/p075.txt (must equal pin listing), confirms OCR text carries 1.16 on pdfp75, then the value locks as ocr_assisted:true with page_ref pdfp75."
+  },
+  "ONG_FY21_readBackNextStep": [
+   "1. Push ocr_ong_fy21_probe blobs (340 KB) \u2014 agent then text-searches slice OCR for RRR/reserve-replacement hits with page refs.",
+   "2. Push slice page-map (ranges above -> sections/folios) so agent can judge whether the RRR-bearing MD&A/reserves pages are even inside the slice; if not, extend slice or run full book.",
+   "3. Operator renders candidate RRR pages @>=200dpi from the LFS-checkout source and pushes PNGs (small) \u2014 agent performs visual read-back (condition 5) against those images; derivative-fidelity caveat recorded (hash-bound PNG + probe_report provenance; source identity already LFS-pinned de63e1d3...). Alternative: operator-completed read-back record from LFS checkout, countersigned by agent image spot-check.",
+   "4. Scope decision (full run vs decisive set) per condition6Review above, recorded by PA before extraction."
+  ],
+  "undefinedReference": "Operator message cites '67184500312.pdf' for the ONG read-back next step \u2014 no such file/reference exists in either repo tree (agent-searched). Treated as undefined pending operator clarification; it does not affect the pin review. 'ONGC FY20 remains staged at 9/12' read as: FY20 screen PASS_TO_CUSTODY stands (SS16.621), custody not yet triggered (sequencing on ONG-FY21 read-back)."
+ },
+ "boundaries": "Nothing admitted/locked: pool 9/12; dataset 5cf0cfe7... and EN-R1 5.3 unchanged. Pins themselves live on origin/main (3ff8032b); this review rides the arena branch and converges on PR merge. Minor hygiene note: pin source_binding records an operator-local absolute Windows path \u2014 future pins should record repo-relative path only (W11-EF register discipline). Frozen baselines untouched; sector.energy NOT ENTERED.",
+ "fingerprint": "da3c2273d20ecdaf6c0cd05e015fe55ed733295291ea605c5b2186f41acae88e"
+}

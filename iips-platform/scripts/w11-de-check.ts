@@ -130,12 +130,13 @@ const hospitalityObs = state.observations.find((entry: any) => entry.engineId ==
 const consumerObs = state.observations.find((entry: any) => entry.engineId === 'sector.consumer');
 const healthcareObs = state.observations.find((entry: any) => entry.engineId === 'sector.healthcare');
 const capitalMarketsObs = state.observations.find((entry: any) => entry.engineId === 'sector.capital-markets');
+const energyObs = state.observations.find((entry: any) => entry.engineId === 'sector.energy');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer, healthcare and capital-markets',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets and energy',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -148,8 +149,11 @@ check(
     capitalMarketsObs?.realIssuerObservations === 8 &&
     capitalMarketsObs?.datasetDigest === state.capitalMarketsE06Entry?.datasetDigest &&
     state.capitalMarketsE06Entry?.status === 'ENTERED' &&
+    energyObs?.realIssuerObservations === 13 &&
+    energyObs?.datasetDigest === state.energyE06Entry?.datasetDigest &&
+    state.energyE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -166,8 +170,8 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare and eight capital-markets records, and nothing else',
-  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 4 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets and thirteen energy records, and nothing else',
+  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 5 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
@@ -177,7 +181,11 @@ check(
     capitalMarketsObs?.realIssuerObservations === 8 &&
     capitalMarketsObs?.estimatedObservations === 0 &&
     capitalMarketsObs?.auditSamplePercent === 100 &&
-    capitalMarketsObs?.auditAgreementPercent === 100,
+    capitalMarketsObs?.auditAgreementPercent === 100 &&
+    energyObs?.realIssuerObservations === 13 &&
+    energyObs?.estimatedObservations === 0 &&
+    energyObs?.auditSamplePercent === 100 &&
+    energyObs?.auditAgreementPercent === 100,
 );
 /*
  * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
@@ -209,8 +217,11 @@ check('the decommissioned/retired residuals carry structural-zero bounds, not co
   })());
 check('every unsigned disposition is OPEN with no committed bound (Gate Owner countersignature outstanding)',
   _unsigned.every((d) => d.disposition === 'OPEN' && (d.bound === null || d.bound === undefined)));
-check('HC-R1 and HC-R2 are signed BOUNDED with computed bounds from the healthcare corpus',
-  _unsigned.length === 0 && ['HC-R1', 'HC-R2'].every((id) => {
+check('HC-R1 and HC-R2 are signed BOUNDED with computed bounds from the healthcare corpus; EN-R1 is the sole unsigned disposition (OPEN with computed proposed bound 5.3, signature outstanding)',
+  _unsigned.length === 1 && _unsigned[0].id === 'EN-R1' && _unsigned[0].disposition === 'OPEN' && _unsigned[0].proposedBound === 5.3 &&
+  typeof _unsigned[0].evidencePath === 'string' && _unsigned[0].evidencePath.includes('energy-e06-staged-dataset') &&
+  typeof _unsigned[0].reproduction === 'string' && _unsigned[0].reproduction.length > 0 &&
+  ['HC-R1', 'HC-R2'].every((id) => {
     const d = _disp.find((candidate) => candidate.id === id);
     return d && d.disposition === 'BOUNDED' && d.signed === true && typeof d.bound === 'number' && d.bound > 0 &&
       typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0 &&
@@ -251,17 +262,17 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly four engines are entered: sector.hospitality, sector.consumer, sector.healthcare and sector.capital-markets',
-  gate.enginesEntered === 4 &&
+  'exactly five engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets and sector.energy',
+  gate.enginesEntered === 5 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
 check(
-  'all three entered engines satisfy every entry criterion and await adjudication',
+  'all five entered engines satisfy every entry criterion and await adjudication',
   enteredEngineIds.every((id) => {
     const engine = gate.engines.find((candidate: any) => candidate.engineId === id);
     return engine?.entryCriteriaSatisfied === '8 / 8' && /ENTERED/.test(engine?.outcome ?? '');
@@ -269,14 +280,14 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the three unentered engines (insurance, utilities, energy) each record a blocking criterion',
-  unenteredEngines.length === 3 &&
+  'the two unentered engines (insurance, utilities) each record a blocking criterion',
+  unenteredEngines.length === 2 &&
     unenteredEngines.every((e: any) => e.engineId !== 'sector.healthcare' && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
-  /* Gate Rev 7/8: the three remaining Wave-3 engines (insurance, utilities, energy) are blocked by
+  /* Gate Rev 7/8/9: the two remaining Wave-3 engines (insurance, utilities) are blocked by
    * E-06 + E-07 (declared residuals with no dispositions yet) — evidence acquisition, never paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
