@@ -1,0 +1,214 @@
+{
+ "bundleId": "enr-topup-custody-sweep-2026-12-22",
+ "actRef": "ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22",
+ "status": "SWEEP_COMPLETE_PARTIAL_CUSTODY",
+ "date": "2026-12-22",
+ "custodyManifestRef": "32597a10 energy_intake_manifest.json",
+ "records": [
+  {
+   "recordId": "ONG-FY22",
+   "segmentDeclared": "integrated",
+   "productionGrowth": {
+    "canonicalPct": -4.3264,
+    "basis": "R1 combined incl-JV total: FY22 printed 43.387 MMTOE (Key Highlights, income-energy-basis) vs FY21 combined printed stream levels 22.533 MMT crude + 22.816 BCM gas incl-JV sum = 45.349 (the issuer own combined print sums the same streams; no stream equating across products beyond issuer combined presentation). AO1 declared.",
+    "levels": {
+     "FY22": 43.387,
+     "FY21": 45.349,
+     "streamsFY21": {
+      "crudeMMT": 22.533,
+      "gasBCM": 22.816
+     }
+    },
+    "locator": "NRG-L1-ONG-FY22.pdf pdfp43 (43.387) + pdfp58 (FY21 streams)"
+   },
+   "reserveReplacement": {
+    "value": 1.01,
+    "basis": "printed RRR (2P EUR) domestic, Board s Report",
+    "locator": "NRG-L1-ONG-FY22.pdf pdfp58"
+   },
+   "transitionMix": {
+    "disposition": "COMPUTED",
+    "basis": "capex limb R5: printed solar commissioning capex Rs25.3m / (PPE+E&D capex cash lines, Rs million)",
+    "numeratorCrore": 2.53,
+    "numeratorDetail": "Roof-top solar replacement 0.3MW Rs13.5m + ground-mounted 0.2MW Karaikal Rs11.8m = Rs25.3m",
+    "denominatorCrore": 27442.549,
+    "computedPct": 0.00922,
+    "locator": "NRG-L1-ONG-FY22.pdf pdfp78 (numerator); pdfp185 (denominator)"
+   },
+   "sharesOutstandingMillions": 12580.28,
+   "fcfCrore": 21858.876,
+   "capexCrore": 27442.549,
+   "ebitdaCrore": 60945.549,
+   "grossDebtCrore": 6396.902,
+   "cashAndEquivalentsCrore": 50.105,
+   "otherBankBalancesCrore": 186.125,
+   "closePrice": 163.9,
+   "closeDate": "2022-03-31",
+   "closeSource": "bhavcopy_closes.json (NSE bhavcopy, operator custodied)",
+   "marketCapCrore": 20619.07892,
+   "fcfYieldPct": 106.0129,
+   "evEbitdaX": 0.4394,
+   "entryDisposition": "INCLUDED_PENDING_JUDGMENTS",
+   "productionGrowthSensitivities": [
+    {
+     "basis": "standalone operated MMTOE",
+     "levels": {
+      "FY22": 40.453,
+      "FY21": 42.369
+     },
+     "computedPct": -4.5222,
+     "locator": "pdfp58"
+    }
+   ]
+  },
+  {
+   "recordId": "OIL-FY22",
+   "segmentDeclared": "integrated",
+   "productionGrowth": {
+    "canonicalPct": 1.552,
+    "basis": "R1 fallback (issuer prints no combined O+OEG total for FY22): crude oil production 3.010 MMT vs 2.964 MMT FY21 comparative",
+    "levels": {
+     "FY22": 3.01,
+     "FY21": 2.964
+    },
+    "locator": "NRG-L1B-OIL-FY22.pdf pdfp86"
+   },
+   "reserveReplacement": {
+    "value": 1.11,
+    "basis": "printed RRR (2P)",
+    "locator": "NRG-L1B-OIL-FY22.pdf (MD&A; pdfp86 context)"
+   },
+   "transitionMix": {
+    "disposition": "COMPUTED",
+    "basis": "revenue limb (EM-011): printed Sale of Renewable Energy (products) 128.81 + Renewable Energy-Others 2.92 = 131.73 (MD&A-corroborated) / revenue from operations 14530.18",
+    "numeratorCrore": 131.73,
+    "numeratorDetail": "Note-33 lines: Renewable Energy 128.81 + Renewable Energy-Others 2.92",
+    "denominatorCrore": 14530.18,
+    "computedPct": 0.9066,
+    "locator": "NRG-L1B-OIL-FY22.pdf pdfp226 (Note-33); MD&A pdfp86"
+   },
+   "sharesOutstandingMillions": 1084.405194,
+   "fcfCrore": 3236.01,
+   "capexCrore": 2769.17,
+   "ebitdaCrore": 7266.38,
+   "grossDebtCrore": 11635.64,
+   "cashAndEquivalentsCrore": 398.95,
+   "otherBankBalancesCrore": 257.77,
+   "closePrice": 238.4,
+   "closeDate": "2022-03-31",
+   "closeSource": "bhavcopy_closes.json",
+   "marketCapCrore": 2585.221982,
+   "fcfYieldPct": 125.1734,
+   "evEbitdaX": 1.8667,
+   "entryDisposition": "INCLUDED_PENDING_JUDGMENTS",
+   "productionGrowthSensitivities": [
+    {
+     "basis": "natural gas (MMSCM incl Dirok JV)",
+     "levels": {
+      "FY22": 3045,
+      "FY21": 2642
+     },
+     "computedPct": 15.2555,
+     "locator": "pdfp86"
+    }
+   ]
+  },
+  {
+   "recordId": "OIL-FY23",
+   "segmentDeclared": "integrated",
+   "productionGrowth": {
+    "canonicalPct": 5.515,
+    "basis": "R1 fallback (no combined print): crude oil production 3.176 MMT vs 3.010 MMT FY22",
+    "levels": {
+     "FY23": 3.176,
+     "FY22": 3.01
+    },
+    "locator": "NRG-L1B-OIL-FY23.pdf pdfp38/pdfp69 (3.176); pdfp39 (gas)"
+   },
+   "reserveReplacement": {
+    "value": 1.01,
+    "basis": "printed RRR (2P)",
+    "locator": "NRG-L1B-OIL-FY23.pdf pdfp11/pdfp41"
+   },
+   "transitionMix": {
+    "disposition": "COMPUTED",
+    "basis": "revenue limb (EM-011): printed Renewable Energy 119.96 + Renewable Energy-Others 2.00 = 121.96 / revenue from operations 23272.57",
+    "numeratorCrore": 121.96,
+    "numeratorDetail": "Note-32: Renewable Energy 119.96 + Renewable Energy-Others 2.00",
+    "denominatorCrore": 23272.57,
+    "computedPct": 0.5241,
+    "locator": "NRG-L1B-OIL-FY23.pdf pdfp188 (Note-32)"
+   },
+   "sharesOutstandingMillions": 1084.405194,
+   "fcfCrore": 4246.69,
+   "capexCrore": 3413.74,
+   "ebitdaCrore": 11176.09,
+   "grossDebtCrore": 11161.33,
+   "cashAndEquivalentsCrore": 246.48,
+   "otherBankBalancesCrore": 1104.67,
+   "closePrice": 251.65,
+   "closeDate": "2023-03-31",
+   "closeSource": "bhavcopy_closes.json",
+   "marketCapCrore": 2728.905671,
+   "fcfYieldPct": 155.6188,
+   "evEbitdaX": 1.122,
+   "entryDisposition": "INCLUDED_PENDING_JUDGMENTS",
+   "productionGrowthSensitivities": [
+    {
+     "basis": "natural gas (MMSCM incl Dirok JV)",
+     "levels": {
+      "FY23": 3180,
+      "FY22": 3045
+     },
+     "computedPct": 4.4335,
+     "locator": "pdfp39"
+    }
+   ]
+  }
+ ],
+ "failedCustody": [
+  {
+   "recordId": "ONG-FY21",
+   "disposition": "FAIL_CUSTODY_TRUNCATED",
+   "detail": "custodied copy 7,695,753 B ends mid-stream (no %%EOF; fitz code=7). SHA matches manifest pin because pin was taken over the truncated download. Re-custody complete file from manifest URL + re-pin before any extraction. NO prints taken."
+  },
+  {
+   "recordId": "ONG-FY23",
+   "disposition": "FAIL_CUSTODY_TRUNCATED",
+   "detail": "custodied copy 9,343,335 B ends mid-stream (no %%EOF). Same treatment as ONG-FY21."
+  },
+  {
+   "recordId": "OIL-FY21",
+   "disposition": "FAIL_CUSTODY_GARBLED_TEXT",
+   "detail": "valid EOF, 378 pp, but text layer garbled on most pages (broken custom-font encoding); only pdfp21 readable. Requires OCR or clean re-copy with legible text layer; do not treat absence of hits as absence of prints."
+  }
+ ],
+ "areaOfJudgment": [
+  {
+   "id": "AO1",
+   "subject": "ONG-FY22 productionGrowth canonical basis",
+   "detail": "incl-JV combined (43.387 vs 45.349 = -4.3264%) chosen to match R1 lineage of sealed ONG records (MD&A group combined incl PSC-JVs + overseas); standalone sensitivity -4.5222% recorded. FY21 combined total derived by summing issuer-printed FY21 stream levels (22.533 MMT + 22.816 BCM) exactly as the issuer FY22 combined print presents oil+gas (21.707+21.680=43.387). No cross-product equating beyond issuer presentation (PA 018 honoured)."
+  },
+  {
+   "id": "AO2",
+   "subject": "OIL-FY24 EBITDA vintage inconsistency (sealed record, flagged not altered)",
+   "detail": "sealed ebitdaCrore 11643.3 = 6745.40 PBT + 1775.10 DDA + 2362.72 exceptional gain + 760.08 finance costs (grosses up a gain item). Note-37 interest-expense basis gives 9198.51. Sealed bundle untouched per boundaries; flagged for PA/regeneration. OIL-FY22/FY23 in this bundle use PBT + DDA + finance-costs (standalone face)."
+  },
+  {
+   "id": "AO3",
+   "subject": "OIL RRR printed values",
+   "detail": "FY22 1.11 and FY23 1.01 taken from issuer prints (MD&A/reserves sections); confirm at build against the reserves-statement pages."
+  },
+  {
+   "id": "AO4",
+   "subject": "ONG-FY22 transitionMix numerator limb",
+   "detail": "solar-plant commissioning capex printed Rs25.3m (2.53 crore) as qualifying-capex amount under R5 second limb; wind-generation capex not printed for FY22, excluded. Denominator = PPE payments + E&D drilling cash lines (same construction as sealed ONG-FY24/FY26)."
+  }
+ ],
+ "priceObservations": {
+  "convention": "R4: marketCap = close x shares_millions / 100 (crore); fcfYield = 100*FCF/marketCap; evEbitda = (marketCap + grossDebt - cash - bank)/EBITDA. Prices from bhavcopy_closes.json (operator-custodied NSE bhavcopy). OIL pre-2024-bonus closes paired with pre-bonus share counts (1,084.405194m); ONGC 12,580.28m all years.",
+  "unitAudit": "ONG-FY24 sealed-record cross-check: mcap 33,721.44cr; FCFy 81.76% and EVx 0.50x under the /10 reading vs 817.6% under x10 \u2014 /10 (INR-crore statement figures) is the only sane reading and matches sealed construction. New-record yields 106-156% for OIL-FY22/23 reflect pre-bonus-scale market caps against crisis-recovery earnings; recorded as printed, no smoothing."
+ },
+ "boundaries": "Sealed enr-extraction.json fp 9f3ebbe0 untouched; enr-basis-sweep.json untouched; corpus spec v0.8.0 untouched; rev-8 gate untouched; IOC records held unscored per ENR-DOWNSTREAM-SCOPE. This bundle does not score anything; dataset build + EN-R1 residual signing remain downstream steps.",
+ "fingerprint": "79dbb6fe1abf9cc9b4cf653418bbe656e0f38afc1f4eeae4a66bf9a2894ecffe"
+}
