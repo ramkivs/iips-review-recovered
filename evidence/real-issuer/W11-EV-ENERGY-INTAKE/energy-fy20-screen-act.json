@@ -1,0 +1,9 @@
+{
+  "actId": "ENR-FY20-SCREEN-ACT-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decision 2026-12-22: D2 third-capture directive (tracker SS16.621)",
+  "ruling": "FY20 SCREEN ACT: direct a screen-first capture screen (SS16.604 discipline — print-presence verified BEFORE custody spend) of the FY20 vintages ONG-FY20 and OIL-FY20 as the third candidate capture to clear the 12/12 observation floor once FY21 OCR read-back concludes. The screen must verify, per candidate vintage book, AR-print evidence (not results-presentation coverage — HOEC SS16.617 lesson) for every REQUIRED field: reserveReplacement print (decisive), productionGrowth levels (FY20 + FY19 comparative), transitionMix inputs (ONG: printed qualifying solar capex; OIL: printed renewable-energy revenue lines), standalone FS faces (P&L/BS/CF), borrowings/leases/cash/bank prints, shares outstanding. Reserves enter in screen order; a candidate failing the decisive RRR-print screen is not custodied. Custody (operator): vintage AR PDFs pushed with SHA-256 pins + 2020-03-31 NSE bhavcopy closes (ONGC/OIL) into evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/.",
+  "sequencing": "FY20 custody spend follows FY21 OCR read-back conclusion (ENR-OCR-ADMISSIBILITY-ACT-2026-12-22 conditions 1-2 pending for ONG-FY21 push and OIL-FY21 OCR artifact). Screen itself (web/print-presence) is not sequenced behind OCR and executes at enactment.",
+  "boundaries": "Frozen baselines untouched: EV-3, CM-E06, CM-006 acts (SS16.605-SS16.607), corpus spec v0.8.0, PR #876, ENR-SEGMENT-FLOOR-ACT (SS16.618), ENR-PG-BASIS-ACT (SS16.619), ENR-OCR-ADMISSIBILITY-ACT (SS16.621). Screen counts nothing toward floors; only custodied, extracted, replay-passed records enter the dataset. sector.energy remains NOT ENTERED (E-06+E-07) at 9/12."
+}
