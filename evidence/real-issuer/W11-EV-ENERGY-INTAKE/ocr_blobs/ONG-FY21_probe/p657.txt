@@ -1,0 +1,29 @@
+ANNUALREPORT
+2020-21
+52.8.1lnterestratesensitivityanalysis
+Inrespectofcompany,
+TheCompany is exposedto interestrateriskbecausetheCompanyhasborrowedfundsbenchmarkedto
+overnight MCLR, Treasury Bills,debt (capital) market, Mibor, RBI Repo and USs LIBOR.The Company's
+exposure to interestrateson financial liabilities aredetailed innote29.1.
+TheCompany investsthesurplusfundgeneratedfromoperations intermdepositswithbanksandmutual
+interest rate.Considering these bank deposits are shortterm in nature,there is no significant interest rate
+risk.Average interest earned on term deposit and a mutual fund for the year ended March 31,2021 was
+4.09% p.a. (Previous year 4.85% p.a.).
+InrespectofsubsidiarycompanyMRPL,
+The sensitivity analysesbelow havebeen determined based on the exposureto interestrates at the end
+of the reporting period.For floating rate borrowings, the analysis is prepared assuming the amount of the
+Consolidated Financial Statements
+borrowingsoutstandingattheendof thereportingperiodwasoutstandingforthewholeyear.A5obasis
+point increase or decrease is used for disclosing the sensitivity analysis.
+If interestrateshadbeen5obasispoints higher/lowerandallothervariableswereheld constant,the
+companysprofitfortheyearendedMarch31,2021woulddecrease/increaseby728.98million(for
+the year ended March31,2020:decrease/increaseby R669.11million).This is mainly attributable to the
+borrowings as at year end).
+InrespectofsubsidiarycompanyOVL,
+The sensitivityanalysesbelowhavebeendetermined basedonthe exposureto interestratesforboth
+derivatives and non-derivative instruments at the end of the reporting year. For floating rate liabilities, the
+analysis is prepared assuming the amount of the liability outstanding at the end of the reporting year was
+outstanding for the whole year.A 5o basis point increase or decrease is used when reporting interest rate
+risk internallytokey managementpersonnel and represents management's assessment ofthe reasona-
+blypossiblechangein interestrates.
+655

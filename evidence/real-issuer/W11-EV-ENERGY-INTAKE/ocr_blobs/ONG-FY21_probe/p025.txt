@@ -1,0 +1,43 @@
+NaturalGas
+Production(BCM)
+25.810
+24.610
+23.270
+24.896
+22.816
+23.853
+22.088
+22.096
+FY18
+FY17
+FY19
+FY20
+FY21
+ONGC Standalone
+JV
+Wells Drilled
+(SON)
+503
+501
+516
+500
+480
+FY17
+FY'18
+FY'19
+FY'20
+FY21
+Exploratory
+Development
+ReserveAccretion (2P)
+MMTOE
+67.83
+64.32
+63.02
+53.21
+50.31
+FY17
+FY18
+FY19
+FY20
+FY21

@@ -1,0 +1,74 @@
+ANNUALREPORT
+2020-21
+The Company's fixed rate borrowings are carried at amortised cost.They are therefore not subject to
+interest rate risk as defined in Ind As 107, since neither the carrying amount nor the future cash flows will
+fluctuatebecauseofachangeinmarketinterestrates.
+Following is the derivative financial instruments to hedge the interest rate risk as of dates:
+(R in million)
+Category
+Currency
+Instrument
+Cross
+31.03.2021
+31.03.2020
+Currency
+USS
+Hedges of floating rate foreign
+Interestrate
+18,916.30
+currencyloans-$250million
+swaps
+(31.03.2020:$250million)
+Interestrateriskexposure
+Company's interest rate risk arises mainly from borrowings.The interest rate profile of the Company's
+interest-bearing financial instruments asreportedto the management of the Company is as follows.
+Consolidated Financial Statements
+(R in million)
+Carrying amount
+31.03.2021
+31.03.2020
+Fixed-rate instruments
+56.268.10
+Financialassets
+55.140.80
+299.841.20
+Financial liabilities
+242,169.40
+Variable-rate instruments
+Financialassets
+18,702.60
+26,523.30
+106.997.20
+Financial liabilities
+1,72,911.00
+Cashflowsensitivityanalysisforvariable-rateinstruments
+Areasonablypossible change of 25 basis points in interest rates at Reporting Date would have impacted
+profit or loss [increased / (decreased)] by the amounts shown below.The indicative 25 basis point (0.25%)
+movement isdirectionalanddoesnotreflectmanagementforecastoninterestratemovement.Thisanalysis
+(@ in million)
+Profitorloss
+657
+25bpincrease
+25bp decrease
+25bpincrease
+25bpdecrease
+31.03.2021
+31.03.2020
+Floating rate borrowings
+(178.80)
+(294.70)
+178.80
+294.70
+Interestrateswaps(notional
+41.40
+principal amount)
+(41.40)
+(178.80)
+178.80
+(253.30)
+Cash flow sensitivity (net)
+253.30
+52.9CommodityRisk
+InrespectofsubsidiarycompanyHPCL,
+The Company's Profitability is exposed to the risk of fluctuation in prices of Crude Oil and Petroleum
+products in international markets. Company monitors and reduces the impactof the volatility in International

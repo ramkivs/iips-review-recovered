@@ -18,7 +18,6 @@ evidence/integration/cap03-pf11-root-safe-correction-2026-10-27/02-p1c-p1d-reado
 # `-text` (not `text eol=lf`) is required here because the canonical bytes ARE CRLF; an eol=lf
 # rule would itself destroy the evidence. Prevents core.autocrlf re-normalisation on any checkout.
 evidence/integration/cap03-p1c-p1d-evidence-reconciliation-2026-10-27/captured_root_safe_instrument.ps1 -text
-
 # `git diff --check` exemptions for byte-pinned records and captured evidence.
 #
 # The CAP-03 "Check changed-file whitespace" step runs `git diff --check`, which reports
@@ -44,7 +43,6 @@ docs/integration/W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md wh
 docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md whitespace=-blank-at-eof
 docs/integration/W10-BATCH4-V2-PA-ENGINEERING-AUTHORIZATION-AND-A13-DOCKET-2026-12-04.md whitespace=-blank-at-eof
 docs/integration/W10-PA051-TELECOM-TL005-DECISION-BRIEF-2026-12-04.md whitespace=-blank-at-eof
-
 # Raw filing extracts (verifier ingest inputs): trailing whitespace and CRLF are part of
 # the captured source document. Exact paths only (per this file's no-globs policy);
 # exempt from `git diff --check` whitespace validation without altering evidence bytes.
@@ -60,7 +58,6 @@ evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_aftermarket
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_arena_slices.txt -whitespace
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_intake_basis_scan.txt -whitespace
 evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/kec_note10_jv_scan.txt -whitespace
-
 # W11 healthcare E-06 intake (raw issuer captures): same rationale as the extracts above —
 # the sealed manifest arrives with CRLF as sealed and the landing pages are verbatim web
 # captures; whitespace checks must not force byte edits to evidence.
@@ -74,3 +71,5 @@ evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_labo
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html -whitespace
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/cipla_fy202425_ar.html -whitespace
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_lal_pathlabs_fy202526_extra1.html -whitespace
+evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf filter=lfs diff=lfs merge=lfs -text
+evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/67184500312.pdf filter=lfs diff=lfs merge=lfs -text

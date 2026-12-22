@@ -1,0 +1,58 @@
+Crude Oil
+Production (MMT)
+25.534
+25.435
+24.231
+23.353
+22.533
+Operational
+22.249
+22.305
+20.714
+20.273
+Highlights
+FY17
+FY'18
+FY19
+FY20
+FY21
+FY'21
+ONGC Standalone
+JV
+VAPProduction
+(KT)
+3,641
+3.548
+3,386
+3,235
+3,120
+FY17
+FY18
+FY19
+FY20
+FY21
+Reserve&Contingent
+Resource(3P)
+1380
+1403
+818
+810
+778
+579
+577
+609
+160
+161
+Reserve
+ResenveCR
+Reserve 
+CR
+FV17
+FY18
+FY20
+FY19
+FY21
+Oil (MMT)
+Gas (BCM)
+NoteFY19onwards,ONGC reports itsreserveasperPRMSstandard whereinreserves
+are spltinto Reserve & ContingentResource (CR)

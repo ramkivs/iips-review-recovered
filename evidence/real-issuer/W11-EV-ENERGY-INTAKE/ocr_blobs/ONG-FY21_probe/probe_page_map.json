@@ -1,0 +1,30 @@
+{
+  "slot_id": "ONG-FY21",
+  "coverage_scope": "PROBE_SLICE",
+  "total_pages": 728,
+  "native_readable_pages": 0,
+  "legibility_basis": "SCANNED_NO_NATIVE_TEXT (0/728 native text; book-wide OCR required; probe slice only)",
+  "probe_pdf_page_ranges": [
+    [
+      1,
+      5
+    ],
+    [
+      20,
+      145
+    ],
+    [
+      150,
+      155
+    ],
+    [
+      350,
+      355
+    ],
+    [
+      650,
+      660
+    ]
+  ],
+  "admission_requirement": "Full 728-page OCR run recommended, or PA-approved decisive-page set with field-to-page map"
+}
