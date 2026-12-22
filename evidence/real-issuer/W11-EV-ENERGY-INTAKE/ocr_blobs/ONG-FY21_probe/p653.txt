@@ -1,0 +1,55 @@
+ANNUALREPORT
+2020-21
+In respectofsubsidiarycompanyHPCL,thedetailsofderivativefinancial liabilities are asfollows:
+(R in million)
+Contractual cash flows
+31.03.2021
+31.03.2020
+Derivative financial liabilities
+1-3
+Upto1
+more than
+more
+Upto1 year
+1-3years
+than3
+3years
+year
+years
+years
+Interestrateswaps
+(43.50)
+Commodity contracts(net
+33.60
+settled)
+604.40
+Forward exchangecontracts
+(Gross settled)
+- Inflows
+ConsolidatedFinancial Statements
+-Outflows
+Total
+33.60
+560.90
+52.6MarketRisk
+In respectofgroup,market risk is the risk oruncertaintyarisingfrompossiblemarketpricemovements and
+their impact on the future performance of a business.The major components of market risk are commodity
+price risk, foreign currency risk and interest rate risk.
+The primary commodity price risks that the Group is exposed to international crude oil and gas prices that
+could adversely affectthevalue of the Group'sfinancial assets orexpectedfuturecashflows.Substantial
+Group's reported results.
+The group is constantly carrying out macro level analysis and keeping a vigilant eye on global reports &
+analysisbeingdonebyglobalanalyst&firms.With spreadof pandemicgloballyandlaterduetolockdown,
+the supply chain have witnessedminordisruption,however it is expected that India being a net importer
+of oil &gas,the Company's customerbase wouldnotbe adverselyaffected fora long time save for
+sometemporaryblips.The Companyfeel that the impact of COVID on crudepricemaybeatemporary
+Subsidiary Company OVL enters into a variety of derivative financial instruments to manage its exposure to
+foreigncurrencyrisk and interestraterisk,including:
+651
+(a) Interest rate swaps to mitigate the variable of rising interest rate.
+(b)
+Derivative contracts tohedge its exposure inrespectof Eurobondandfor JPY Loan.
+52.7Foreigncurrencyriskmanagement
+In case of company,Saleprice of crude oil is denominated in United Statesdollar (Uss)though billed
+wherever possible and carry unhedged exposures for the residual considering the natural hedge available
+to it from domestic sales.

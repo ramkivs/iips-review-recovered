@@ -1,0 +1,87 @@
+ANNUALREPORT
+2020-21
+of awell.Itisalso usedto assessthe
+tubing/ rod failures in SRP wells through
+suitability of a well for Plunger Lift system
+periodicrotationoftubingtoavoidcontinuous
+and providesthe indicativedesignof the
+localizedrubbingbetweentubingandsucker
+Plunger Lift system.
+rods.
+DAIL Software:Dynamic Application
+Ahmedabad
+Asset
+successfully
+of Intermittent Gas Lift (DAIL:is a
+commissioned new technology of HOoS
+mechanistic software which carries out
+(Heavy Oil Operating System) at well
+dynamic simulation of the Intermittent
+NGM#169on31.01.2021.:TheHOOS
+Gas Lift process to predict, analyze and
+technology is a special Artificial oil lifting
+optimize its performance.It performs
+technology suitable for producing highly
+a realistic simulation of the transient
+viscous crude.
+physical processes inan Intermittent Gas
+m. Tripura Asset installed plunger lifts in 4 gas
+Lift cycle.
+wells(RO#70，RO#24，AD#38&SD#08)
+Easy-lift:This user-friendly interface
+for regular deliquification.Subsequent to
+Annexuresto Board's Report
+can be used for carrying out design of
+installation of plunger lit, combined gas gain
+intermittent gas lift wells with functional
+of~56,000SCMDhasbeenaccrued.
+safety and is based on both surface
+opening (PSO) and closing (PSC)
+n.Tiny bubble technology for processing
+pressures.
+of produced water was approved after
+successful Pilot implementation in Kathana
+Wax Removal byControlled Exothermic
+GGSofCambayAsset.
+Chemical Reaction: Technology for wax
+0.
+removal through controlled exothermic
+CauveryAsset installed in-house developed
+remote well monitoring system in 2 wells of
+chemical reaction,successfully implemented
+in 3 wells of Ankleshwar during FY'21.
+Narimanam field.The system captures &
+displays well parameters like FTHP, ABP
+Automationof SRPSystem BasedonArtificial
+CHP/GIP, SRP Motor status round the clock
+Intelligence: Load Cell for recording the
+and logsdata everyfiveminutes.
+load and position of the polished rod has
+been indigenously developed.Supervisory
+p. Induction of Managed Pressure Driling
+Software,tocontinuouslymonitor and
+(MPD): MPD is an adaptive driling process
+transmit Surface Dynagraphs of all the wells
+usedtopreciselycontrol theannularpressure
+profile throughout the wellbore. The objectives
+105
+in the field to base station, a Diagnostic
+Software,in MATLAB,usedto convert
+are to ascertain the downhole pressure
+Surface Dynagraphto Pump Dynagraph
+environment limits andtomanagetheannular
+and an Expert Software,based on Artificial
+hydraulic pressureprofile accordingly.Itwas
+Intelligence for interpretation of Pump
+inducted for the first time in ONGC at Tripura
+Dynagraphs by method of pattern recognition
+Asset to mitigate down-hole complications
+have been successfully developed.
+arising fromthe thin margin between
+formation pressure and mud weight. The well
+Surface Rod rotator technology has been
+BRMAFwas successfullycompletedwith this
+implemented in Mehsanaand Ahmedabad
+technology. Second well ROAH_Sub is under
+Assets. This technology will help to reduce
+drilling.

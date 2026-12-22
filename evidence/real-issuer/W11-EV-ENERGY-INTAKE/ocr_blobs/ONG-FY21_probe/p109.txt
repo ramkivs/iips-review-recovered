@@ -1,0 +1,132 @@
+ANNUALREPORT
+2020-21
+DetailsofImportedtechnologies (duringthelast3years):
+SI.
+Name of theTechnology
+Whether
+Year of import
+If not fully absorbed,areas where
+No.
+technology
+absorption has not taken placeand
+fully
+thereasonthereof
+absorbed
+UV-VIS Spectrophotometer
+2018-19
+Yes
+N.A.
+2018-19
+Yes
+Kappa Software
+N.A.
+Advanced Modules of Techlog Software
+2018-19
+Yes
+N.A.
+fromGeoquestSystemsB.V.
+High Performance Computing Cluster
+2018-19
+Yes
+N.A.
+(HPCC)forprocessingcentres
+Straddle Packer with RCI (Reservoir
+2018-19
+Yes
+N.A.
+Characterisation Instrument forFormation
+Fluid Sampling)
+Remote sensing image processing
+2019-20
+Yes
+N.A.
+softwaresuitewithextensions/add-insfor
+physics-basedatmosphericcorrection.
+Annexures to Board's Report
+Carbon Analyzer
+2019-20
+Yes
+N.A.
+2019-20
+Yes
+Advanced Core Flood Apparatus for WSO
+N.A.
+&PMstudies
+SP flooding/Wettability alteration using
+2019-20
+No
+Thetechnologywill beabsorbed
+Novelchemicals
+during pilot implementation in
+Bechraji/MH/Heerareservoirs.
+10
+Low Frequency Passive Seismic (LFPS)
+Yes
+2019-20
+N.A.
+Global Navigation Satellite System
+2020-21
+Yes
+N.A.
+(Model Leica GS16)with RTKplus and
+SmartLink for topographical positioning
+12
+2020-21
+Yes
+Bioreactor/fermenter
+N.A.
+2020-21
+13
+2D Gas chromatogram
+Yes
+N.A.
+14
+ASP and SP flooding using Novel
+2020-21
+No
+Thetechnologywill beabsorbed
+chemicals
+during pilot implementation in
+Bechraji/MH/Heerareservoirs.
+15
+Seisnetics
+2020-21
+Yes
+N.A.
+16
+2020-21
+Heavy Oil Operating System (HOOS)
+No
+Implementation currentlyunder
+progress.
+17
+2020-21
+N.A.
+Tubing Rotator
+Yes
+107
+18
+StimGun Propellant technology with
+2020-21
+Yes
+N.A.
+TCP(Tubing Conveyed Perforation)
+19
+2020-21
+Yes
+Managed Pressure Drilling (MPD)
+N.A.
+3.
+ExpenditureincurredonResearch&DevelopmentduringFY2020-21is5,541.30milion(previousyear
+#5,557.73 million).
+4.Foreignexchangeearningsandoutgo
+(R in million)
+Particulars
+FY'21
+FY’20
+Total Earnings
+2.393.38
+16,254.19
+218.512.49
+Total Expenditure
+179,736.62

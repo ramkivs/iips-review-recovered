@@ -1,0 +1,39 @@
+SalesIncome
+(in Million)
+1,092,999
+957,014
+845,802
+Financial
+774,895
+678,909
+Highlights
+FY17
+FY18
+FY19
+FY20
+FY21
+FY'21
+NetProfit
+(R in Million)
+267,646
+199,453
+179,000
+134,637
+112,464
+FY17
+FY18
+FY19
+FY20
+FY21
+Contribution to Exchequer
+( in Million)
+518,714
+387,341
+411,019
+376,088
+260,773
+FY20
+FY17
+FY18
+FY19
+FY21

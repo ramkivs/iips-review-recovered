@@ -1,0 +1,53 @@
+THEUNSTOPPABLE
+ENERGYSOLDIERS
+Oil pricesbasedonapproved OilPriceRisk Management Policybyentering intoderivativecontracts inthe
+OTCmarket.
+The Company also has Oil PriceRisk Management Committee(OPRMC)which activelyreviewsand
+monitorsriskmanagementprinciples,policiesandriskmanagementactivities.
+Category-wise quantitative break-up of Commodity derivative contracts entered intoby the Companyand
+Outstandingasatbalancesheetdateisgivenbelow:
+Particulars
+Quantity (in MnBarrels)
+31.03.2021
+31.03.2020
+1.11
+Crude/ProductSwaps
+4.23
+The sensitivity to a reasonable possible change of 10% in the price of crude/product swaps on the
+outstandingcommodity hedging positions as on Balance sheetdatewould increase/decreasetheprofit or
+movement.
+EffectonProfitbeforeTaxinmillion)
+Particulars
+ONGC
+10%
+10%
+10%
+10%
+Decrease
+Increase
+Increase
+Decrease
+31.03.2021
+31.03.2020
+Crude/Product Swaps
+(140.1)
+115.6
+28.00
+(28.00)
+Derivatives &Hedging
+Thecompany enters into derivative contracts for hedging purpose,tomitigate the commodity price risk, on
+Highlyprobableforecasttransactionsasdetailedabove.Effective01January2020,theCorporation has
+appliedHedgeAccountingon commodity derivative transactionsentered subsequentto01 January2020
+asper IndAS109(Financial Instruments).Consequenttothis a Mark toMarketdebitamountingto11.40
+million (Previous year241.10 million)has been accounted in Other Comprehensive Income which will be
+recycledtoStatementofProfitandLoss insubsequentperiodonsettlementofrespectivecontracts.
+All thesehedgesareaccountedforas CashFlowHedges.
+658
+Hedge Effectiveness:
+The company has established a hedge ratio of 1:1 for the hedging relationship as the underlying risk
+hedging instruments have economic relationship as the terms of the commodity forward contracts match
+with the terms of hedge items:Considering the economic relationship and characteristics of the hedging
+approximates the fair value changes in the hedged Item (in absolute amounts).
+SourceofHedgeEffectiveness:
+Thecompany has identified the following sources ofhedge ineffectiveness which are notexpected to be
+material:

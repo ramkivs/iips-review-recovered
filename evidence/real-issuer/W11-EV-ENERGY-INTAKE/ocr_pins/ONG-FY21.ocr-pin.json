@@ -795,5 +795,11 @@
       "size_bytes": 25831,
       "sha256": "b48efda474b621cd9535a3ac04e089da681f18fed951a1655f2ea426df66beb9"
     }
-  ]
+  ],
+  "condition_6_scanned_basis": {
+    "class": "SCANNED_NO_NATIVE_TEXT",
+    "native_readable_pages": 0,
+    "total_pages": 728,
+    "scope_status": "PROBE_SLICE_PENDING_FULL_RUN_OR_PA_MAP"
+  }
 }
