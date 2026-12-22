@@ -1,0 +1,40 @@
+{
+  "mandateId": "W11-EV-CAPITAL-MARKETS-EV3-TOPUP-2026-12-22",
+  "type": "PA_AUTHORISATION_RECORDED_IN_SESSION",
+  "status": "SWEEPS_COMPLETE_YIELD_0_REPORTED_PA_SS16.603",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) — session decision 2026-12-22 (cm_acts=both_acts), recorded in tracker SS16.602",
+  "purpose": "Extract the missing scored fields for EV-3 AMC issuers from sealed custody so the capital-markets E-06 floor (8 observations / 2 fiscal years / 5 band families, >=2 sub-segments, >=1 genuine NOT_APPLICABLE) can be met with scored records: HDFCAMC x2 admissible + MOTILALOFS FY26 x1 (cm006-promotion-act) = 3; need >=5 scored AMC records from this top-up.",
+  "custodyBase": "evidence/capital-markets-ev3-raw tip b8dccaa8 (16 files, SS16.597); bundle page dumps ev3_*_extracts.txt (15)",
+  "issuers": [
+    "KOTAKMF",
+    "AXISMF",
+    "TATAAMC",
+    "SUNDARAMAMC",
+    "BARODABNP"
+  ],
+  "vintages": [
+    "FY24",
+    "FY25",
+    "FY26"
+  ],
+  "fieldsInScope": {
+    "CM-004": "cost-to-income % — printed ratio, or recomputed ex-D&A ex-finance from printed components ((employeeBenefits + otherExpenses + feesAndCommissionExpense) / revenueFromOperations x 100), the HDFCAMC/SS16.590 formula; derivation labelled DERIVED_FROM_PRINTED_COMPONENTS",
+    "CM-005": "recurring-revenue % — PRINTED share only (DISCLOSED_AS_REPORTED); fees-share computations recorded as labelled NON-CANONICAL sensitivities only, never promoted (SS16.590 discipline)",
+    "CM-006": "entity market-share % — DISCLOSED_AS_REPORTED prints only (PA-007 no estimates); segment prints recorded as context, never promoted",
+    "CM-002": "completion of canonical closing-basis growth series only where a same-basis series completes inside one sealed book (Axis FY26 +5.4379% and Sundaram +13.5882%/+4.6157% already canonical per SS16.598); mixed-label series = NOT_DISCLOSED"
+  },
+  "rules": [
+    "sealed dumps and custodied PDFs only; no new downloads, no AMFI quarterly corpus as canonical (band-structure context only, SS16.598)",
+    "bases never blended (Q4 average / full-year AAUM / closing month-end recorded separately per SS16.598 locks)",
+    "absent print = NOT_DISCLOSED fail-closed, never 0, never estimated (PA-007)",
+    "known hazards carried from SS16.598: TATAAMC FY24/FY25 captured class is FS-only bundles (no MD&A prints expected — ND outcomes recorded honestly); BARODABNP FY24 is a scan (visual-read provenance); KOTAKMF FY24 book is AAUM-labelled (cross-book label shift flagged, own-vintage governs)",
+    "append-only deliverable: ev3-topup-extraction.json + fingerprint; SS16.598 freeze fingerprint 7b8b9521333910b0f39b07393022e299435e22b2948f4bcd9baf23c663182a5b and corpus spec v0.8.0 untouched",
+    "if scored yield < 5 AMC records, return to PA with the honest count (floor decision territory) — no silent floor discounting"
+  ],
+  "deliverable": "ev3-topup-extraction.json (supplementary sealed extraction citing custody tip b8dccaa8 per-field) + fingerprint block; gate dataset cites SS16.598 seal + this top-up seal + cm006-promotion-act",
+  "executionLog": [
+    "2026-12-22 mandate emitted + tracker SS16.602; extraction sweeps to follow per issuer",
+    "2026-12-22 sweeps complete over 15/15 custodied PDFs (hash-verified): CM-004 computed x11, CM-005 computed x11 (HDFC sealed method, reading recorded), CM-002 canonical x3 (SS16.598 only, no new completions), CM-006 ND x15 (binding constraint). Supplementary seal ev3-topup-extraction.json fingerprint 7ad7ff352541f84c0ce06b7a0ab6f46f18044755a3be0f601c467a837a1503cc. Scorer replay 0/15. Admissible total remains 3; returned to PA per mandate yield clause (tracker SS16.603)."
+  ]
+}

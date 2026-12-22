@@ -1,0 +1,158 @@
+{
+  "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+  "workItem": "W11-EV-CAPITAL-MARKETS-E06",
+  "date": "2026-12-22",
+  "document": {
+    "docId": "MOTILALOFS-FY2026",
+    "kind": "SEALED_EXTRACTION_OR_CUSTODIED_AR",
+    "title": "Motilal Oswal Financial Services Limited Annual Report 2025-26 (custodied on evidence/capital-markets-e06-raw branch; operator manifest slot CME06-L2-MOTILAL-FY26)",
+    "publisher": "Motilal Oswal Financial Services Limited",
+    "retrievedAt": "2026-12-22",
+    "archivePath": "evidence/capital-markets-e06-raw/MOTILALOFS_FY26.pdf",
+    "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+    "bytes": 8195250
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/capital-markets-e06-raw/MOTILALOFS_FY26.pdf",
+      "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+      "bytes": 8195250
+    }
+  ],
+  "protocol": "sealed W11-EV extraction artifacts (SS16.564-565 HDFCAMC freeze; SS16.588 CM E-06 seal; SS16.606-608 CM006-screen seal), calibration capital-markets-calibration-3.0.0, engine 3.0.0 CapitalMarketsScoreEngineV3, stated-basis canon per PA rulings SS16.605/SS16.607",
+  "issuer": {
+    "name": "Motilal Oswal Financial Services Limited",
+    "identifier": "MOTILALOFS",
+    "identifierKind": "SEALED_CORPUS_ISSUER_ID",
+    "bindingNote": "issuer identified by sealed corpus issuerId bound to the SHA-pinned filed document(s) below (LEI-or-equivalent binding under OBSERVATION_RULES[0]; CIN not carried in corpus artifacts per HDFCAMC freeze-manifest convention, applied uniformly)"
+  },
+  "fiscalYear": 2026,
+  "fiscalYearLabel": "FY2025-26",
+  "periodEnd": "2026-03-31",
+  "perimeter": {
+    "subsector": "brokerage",
+    "rules": [
+      "non-AMC brokerage sub-segment: CM-001/CM-002 genuine NOT_APPLICABLE under PA-B4-NA-02 (no AUM base in the business model); franchise and growth renormalise to the CM-006 read",
+      "CM-004 computed ex-D&A ex-finance (HDFCAMC formula mirror); CM-005 printed annuity-revenues share; CM-006 promoted canonical-for-gate by PA act SS16.602"
+    ],
+    "notes": [
+      "CM-006 = 8.5 derived-from-printed-delta under cm006-promotion-act.json (SS16.602): both operands printed, fully recomputable, no external series"
+    ]
+  },
+  "extractions": [
+    {
+      "extractionId": "MOTILALOFS-FY26-01-CM004",
+      "field": "CM-004",
+      "method": "DERIVED",
+      "value": 42.8054,
+      "unit": "%",
+      "page": 344,
+      "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+      "inputs": {
+        "employee": 1972.84,
+        "other": 717.79,
+        "feesCommission": 1321.94,
+        "revenue": 9373.97
+      }
+    },
+    {
+      "extractionId": "MOTILALOFS-FY26-02-CM005",
+      "field": "CM-005",
+      "method": "DIRECT",
+      "value": 60,
+      "unit": "%",
+      "page": 64,
+      "quote": "annuity revenues share 60.0% (Chairman letter; annuity businesses = AMC + Private Wealth + distribution per MD&A p.13)"
+    },
+    {
+      "extractionId": "MOTILALOFS-FY26-03-CM006",
+      "field": "CM-006",
+      "method": "DERIVED",
+      "value": 8.5,
+      "unit": "%",
+      "page": 13,
+      "derivation": "8.1 (FY25 printed overall market share, FY25 AR p.12) + 0.40pp (+40bps over FY25 printed FY26 AR p.13) = 8.5; canonical-for-gate under cm006-promotion-act.json SS16.602",
+      "inputs": {
+        "fy25Level": 8.1,
+        "deltaPp": 0.4
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "field": "CM-001",
+      "presence": "NOT_APPLICABLE",
+      "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+      "note": "GENUINE NOT_APPLICABLE — brokerage/distribution business model reports no AUM (PA-B4-NA-02 non-AMC subsegments; intake CM_AUM lock NOT_APPLICABLE_NON_AMC); the metric is structurally undefined, not undisclosed. Franchise renormalises to 100% CM-006."
+    },
+    {
+      "field": "CM-002",
+      "presence": "NOT_APPLICABLE",
+      "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+      "note": "GENUINE NOT_APPLICABLE — with no AUM base there is no AUM growth to measure (PA-B4-NA-02); growth renormalises to 100% CM-006. Not missing evidence."
+    }
+  ],
+  "subsector": "brokerage",
+  "input": {
+    "CM-004": 42.8054,
+    "CM-005": 60,
+    "CM-006": 8.5
+  },
+  "outputs": {
+    "engineId": "sector.capital-markets",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "earnings-quality": 70,
+      "growth": 60,
+      "profitability": 78,
+      "franchise": 60,
+      "operating-efficiency": 90
+    },
+    "composite": 70.6,
+    "notApplicable": [],
+    "coverage": {
+      "present": 3,
+      "required": 5,
+      "ratio": 0.6,
+      "missingFields": [
+        "CM-001",
+        "CM-002"
+      ]
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "CM-OBS-SEAL-V1",
+      "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-22",
+      "sealedBy": "W11-EV-CAPITAL-MARKETS-E06 — arena projection of sealed extractions (HDFCAMC freeze SS16.564-565; CM E-06 seal SS16.588 + CM-006 promotion act SS16.602; CM006-screen seal SS16.606 as resealed SS16.608 fp 59581396…), page-verified at extraction; reviewed 2026-12-22",
+      "documentSetDigest": "dc994ff44cf1f66147a8700917e2113dba5a537d746db55bdf353de906509aba",
+      "extractionSetDigest": "84080997bf174517de3fd6673a03043da63ee61a0008a9b435ea65c439c84353",
+      "recordDigest": "e78900ed94a01e1c1eed9b5ed0a9e1c7c2a44dee1cd9d9a4fbfd12621344ec6f",
+      "provenanceDigest": "d3cc131fe1e5ecfedcef2d2c38af566aaec303bd1ee453b33954548e6a8e36ea",
+      "extractions": 3,
+      "derived": 2,
+      "direct": 1,
+      "decisions": 2
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 2,
+    "note": "DERIVED values are recomputed from their stated sealed inputs at build time; DIRECT values and locators were page-verified at extraction seal (SS16.564-565, SS16.588, SS16.606-608) and the engine composite is reproduced from the sealed inputs at build."
+  },
+  "digest": "02283e0fb7a3716584b9ff6974eed6af61cdcb3dff7863c05e31ce9a65d0b370"
+}

@@ -1,0 +1,147 @@
+{
+    "branch":  "evidence/energy-intake-raw",
+    "targetPath":  "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/",
+    "generatedAtIst":  "2026-12-22T14:46:52+05:30",
+    "pdfs":  [
+                 {
+                     "slotId":  "NRG-L1-ONG-FY21",
+                     "file":  "NRG-L1-ONG-FY21.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://ongcindia.com/documents/77751/0/AnnualReport2021_EN.pdf/c16b19fc-7ae0-f27d-3f89-cd43c2f8bf6a",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  7695753,
+                     "sha256":  "dafc7b3aa4e1aafd4048ed04469ac5301e38a67616a31ea5b58222500c452165",
+                     "note":  "OK"
+                 },
+                 {
+                     "slotId":  "NRG-L1-ONG-FY22",
+                     "file":  "NRG-L1-ONG-FY22.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://ongcindia.com/documents/77751/4210481/annualreport2022_New.pdf/a7abf192-1430-ee78-432f-1dba9f6bf973",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  25816741,
+                     "sha256":  "bb65e0c746f492e932c759d63d339af39a4ea9d2e7c8f9e52111292a18370379",
+                     "note":  "OK"
+                 },
+                 {
+                     "slotId":  "NRG-L1-ONG-FY23",
+                     "file":  "NRG-L1-ONG-FY23.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://ongcindia.com/documents/77751/2660534/annualreport22-23rev.pdf/5bbbe08c-ff00-281a-d537-461aa90b364b",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  9343335,
+                     "sha256":  "0caef82b5e7ded0553ec726e53f4fd2fc175dee5d1e7bca4bc5b80fa2bf9b0a5",
+                     "note":  "OK"
+                 },
+                 {
+                     "slotId":  "NRG-L1B-OIL-FY21",
+                     "file":  "NRG-L1B-OIL-FY21.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://www.bseindia.com/bseplus/AnnualReport/533106/70472533106.pdf",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  10209904,
+                     "sha256":  "5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+                     "note":  "OK"
+                 },
+                 {
+                     "slotId":  "NRG-L1B-OIL-FY22",
+                     "file":  "NRG-L1B-OIL-FY22.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://www.oil-india.com/files/financial_results_documents/Integrated_Annual_Report_2021_22new.pdf",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  19175084,
+                     "sha256":  "cd01458af40aebd3220ac1ef94e33d5ac1efed02165067681a6a046970fd32dd",
+                     "note":  "OK"
+                 },
+                 {
+                     "slotId":  "NRG-L1B-OIL-FY23",
+                     "file":  "NRG-L1B-OIL-FY23.pdf",
+                     "docClass":  "PRIMARY_INTEGRATED",
+                     "url":  "https://www.oil-india.com/files/financial_results_documents/Annual_Report_2022_23.pdf",
+                     "status":  "VERIFIED",
+                     "downloadStatus":  "VERIFIED",
+                     "bytes":  5615501,
+                     "sha256":  "c3ed786f5b1921997feaf3273d74e0938c1636e64e2e57caea65e6a0cca3cc33",
+                     "note":  "OK"
+                 }
+             ],
+    "bhavcopy":  [
+                     {
+                         "tradeDate":  "2021-03-31",
+                         "closeColumn":  "CLOSE",
+                         "file":  "cm31MAR2021bhav.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2021/MAR/cm31MAR2021bhav.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  74219,
+                         "sha256":  "797314c384df3fc90d1d34afaba423e3876e292df0e7a5a4d3f1a0968c7622e8",
+                         "note":  "OK"
+                     },
+                     {
+                         "tradeDate":  "2022-03-31",
+                         "closeColumn":  "CLOSE",
+                         "file":  "cm31MAR2022bhav.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2022/MAR/cm31MAR2022bhav.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  82161,
+                         "sha256":  "68cf87ac7f8b8823893a474b38844cf72922c2e5daacf8568dfdff177fab2c4e",
+                         "note":  "OK"
+                     },
+                     {
+                         "tradeDate":  "2023-03-31",
+                         "closeColumn":  "CLOSE",
+                         "file":  "cm31MAR2023bhav.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm31MAR2023bhav.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  89736,
+                         "sha256":  "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9",
+                         "note":  "OK"
+                     },
+                     {
+                         "tradeDate":  "2024-03-28",
+                         "closeColumn":  "CLOSE",
+                         "file":  "cm28MAR2024bhav.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/MAR/cm28MAR2024bhav.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  102751,
+                         "sha256":  "101c4c421ebe560f48019d6e3cb5a09ae29937e6ebfd81b9a85ab66b10231ee6",
+                         "note":  "OK"
+                     },
+                     {
+                         "tradeDate":  "2025-03-28",
+                         "closeColumn":  "ClsPric",
+                         "file":  "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  170152,
+                         "sha256":  "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+                         "note":  "OK"
+                     },
+                     {
+                         "tradeDate":  "2026-03-30",
+                         "closeColumn":  "ClsPric",
+                         "file":  "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+                         "url":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+                         "status":  "VERIFIED_ZIP",
+                         "bytes":  192223,
+                         "sha256":  "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+                         "note":  "OK"
+                     }
+                 ],
+    "voglGate":  {
+                     "slotId":  "NRG-L1C-VOGL-FY26",
+                     "file":  null,
+                     "docClass":  "UPSTREAM_CARRIER",
+                     "status":  "FAIL_CUSTODY_HOLD",
+                     "reason":  "Demerger effective 2026-05-01; listed 2026-06-15 (no 2026-03-31 close); FY26 filing reflects discontinued MALCO operations; no FY25 book. Route to HOEC reserves (R1-R3).",
+                     "reserveOrder":  [
+                                          "NRG-R1-HOEC-FY26",
+                                          "NRG-R2-HOEC-FY25",
+                                          "NRG-R3-HOEC-FY24"
+                                      ]
+                 }
+}

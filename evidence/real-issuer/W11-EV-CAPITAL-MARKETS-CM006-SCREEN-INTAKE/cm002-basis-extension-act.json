@@ -1,0 +1,20 @@
+{
+  "actId": "CM002-BASIS-EXTENSION-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decisions 2026-12-22: cm002_extension=extend_computed, absl_fy26=request_addendum (tracker SS16.607)",
+  "ruling": "EXTEND_COMPUTED for CM-002: AUM growth computed from PRINTED AUM LEVELS on the issuer's stated basis (closing EoP / QAAUM / MAAUM as printed) is canonical-for-gate, basis recorded verbatim per record, never blended across bases. Printed growth PERCENTAGES alone are NOT accepted - computed-from-levels only (printed % may corroborate, never substitute).",
+  "scopeLimitAmended": "Extends the CM-002 scope limit recorded in cm006-basis-ruling-act.json (SS16.605: 'CM-002 remains closing-basis canon'). All other limits stand.",
+  "appliesTo": [
+    "ABSLAMC FY25: MF QAAUM 381,724 (FY25 book pdfp48) / 331,709 (FY24 book pdfp46) = +15.0712% QAAUM-basis growth -> scored record",
+    "ABSLAMC FY26 (addendum, when custodied): QAAUM-basis growth from printed levels (FY26 book + FY25 comparative) -> 8th admissible record if replay passes",
+    "NIPPONINDIA FY24-FY26 and HDFCAMC FY25/FY26: closing-basis computations already canonical - unchanged by this act"
+  ],
+  "doesNotApplyTo": [
+    "ABSLAMC FY24: FY23 MF QAAUM level not cleanly printed (component table text-layer jumbled) -> remains NOT_DISCLOSED even under extension; printed '+21%' growth not accepted (computed-from-levels scope)",
+    "EV-3 sensitivities (Axis cross-basis growth, Baroda Q4-average series, Kotak/Tata AAUM series): remain non-canonical contexts - different custody leg, bases/books not completed under this screen mandate",
+    "CM-006 stated-basis ruling (SS16.605): unchanged"
+  ],
+  "abslFy26Addendum": "Operator to custody ABSLAMC_FY26.pdf (ABSL annual-reports listing) with HOLD-reason note, appended to branch evidence/capital-markets-ev3-raw (successor tip) with manifest entry + SHA-256 pin. Arena extraction on receipt; Directors' Report FY26 print expected (6.02% excl-ETF per public mirror - custody binds the AR PDF itself).",
+  "boundaries": "cm006-screen-extraction.json resealed under this act (supersedes fingerprint 2bfdd80f...; SS16.606->SS16.607 chain recorded in tracker); wave3-e06-corpus-spec.json v0.8.0 and all seven fingerprints untouched; rev-7 gate artifacts untouched."
+}

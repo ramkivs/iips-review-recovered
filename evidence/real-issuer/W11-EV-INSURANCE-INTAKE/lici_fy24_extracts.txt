@@ -1,0 +1,2358 @@
+LICI FY24 annual report — keyword-hit page dumps (pypdf extract_text).
+PDF page numbers are 1-based PDF pages. Printed-page = PDF page minus offset shown in text where visible.
+
+================ PAGE 4 (keywords: first year premium) ================
+2
+2023-2024
+ PR   FILE
+PENSION AND GROUP BUSINESS
+(Conventional Business)
+• Market Share as per IRDAI Statement      Composite = (Individual + Group Business)
+1,55,804.21
+1,71,619.77
+BUSINESS IN FORCE
+1,81,216 8,48,04,080
+Schemes Lives
+26,71,742.47
+Fund Size
+(₹ in Cr)
+10,89,137.51
+S.A
+(₹ in Cr)
+Volume
+Market
+Share
+Volume
+Volume
+Market
+Share
+No. of Schemes
+37,332
+New Business Premium Income New Business Premium Income
+72.30%
+No. of Schemes
+81.76%
+No. of Lives
+414.18 Lakh
+Achievement from
+01.04.2023 to 31.03.2024
+No. of Policies
+(in lacs)
+204.30
+Market Share
+(Policies)
+69.91%
+Market Share
+(First Year Premium)
+58.87%
+First Year Premium
+(₹ in Cr)
+2,22,522.99
+NEW BUSINESS (COMPOSITE)
+DURING THE YEAR 2023-24
+Lives covered under Pradhan Mantri
+Jeevan Jyoti Bima Yojana (PMJJBY) - 2,89,15,408
+Total Policy Benefits Paid
+(₹ In Crore )
+1,64,925.88 Cr
+₹
+Total Premium Income
+(   In Crore)₹
+•
+
+================ PAGE 7 (keywords: embedded value) ================
+5
+{df¶ gyMr /Table of Contents
+{ZJ{‘V AdbmoH$Z
+EbAmB©gr - ¶mÌm 6
+AÜ¶j H$s H$b‘ go 11
+{ZXoeH$ ‘§S>b 14
+d¡Ym{ZH$ [anmoQ>©
+à~§YZ MMm© Am¡a {díbofU 19
+~moS>© [anmoQ>© 39
+{ZJ{‘V emgZ [anmoQ>© 58
+ì¶mnma {Oå‘oXmar Am¡a pñWaVm [anmoQ>© 112
+Corporate Overview
+LIC - The Journey 161
+From the desk of Chairperson 166
+Board of Directors 169
+Statutory Reports
+Management Discussion and Analysis 174
+Board's Report 194
+Corporate Governance Report 213
+Business Responsibility & Sustainability Report 266
+{dÎmr¶ {ddaU / FINANCIAL STATEMENTS
+n[aUm‘m| H$m gmam§e / Summarised Results 317
+ñdV§Ì (ñQ>¢S>AbmoZ) / Standalone 329
+g‘o{H$V / Consolidated 601
+ADDITIONAL INFORMATION
+Embedded Value Report 782
+Glossary of Terms 784
+AñdrH$aU: dm{f©H$ [anmoQ>© Ho$ {H$gr ^r I§S>/^mJ àmdYmZm| ‘| Añnï>Vm /{dg§JVr hmoZo H$s pñW{V ‘| A§J«oµOr g§ñH$aU ‘| CëbopIV I§S>/^mJ /àmdYmZm| H$mo ghr ‘mZm OmEJm&
+
+================ PAGE 169 (keywords: solvency) ================
+167
+Business Performance and Strategy:
+LIC’s	market	share	by	premium	and	number	of	policies	stood	at	58.87%	and	69.91%	respectively	as	at	the	end	of	the	previous	
+financial	year.	Total	premium	income	was	` 4,75,070	Crores	with	an	increase	of	0.22%	over	the	previous	year.	Premium	collected	
+from	Group	Insurance	business	was	` 1,71,302	Crores	and	from	Individual	Business	was	`	57,716	Crores.	Total	AUM	increased	by	
+16.48%	to	` 51,21,887	Crores	and	solvency	margin	improved	to	1.98.	There	has	been	significant	increase	in	the	Indian	Embedded	
+Value	(IEV)	from	` 5,82,243	Crores	as	at	31.03.2023	to	` 7,27,344	Crores	as	at	31.03.2024,	which	is	a	24.92%	increase.	Also	the	
+share	of	non-participating	business	in	Annualized	Premium	Equivalent	(APE)	under	individual	category	increased	to	18.32%	from	
+7.12%	during	the	year	2022	and	8.89%	in	2023,	due	to	a	conscious	paradigm	shift	in	our	approach.	We	have	also	registered	a	growth	
+in	our	Net	Value	of	New	Business	(VNB)	which	stands	at	`	9,583	Crores	compared	to	`	9,156	Crores	the	previous	year.	On	similar	
+lines,	net	VNB	margin	also	increased	to	16.8%	from	16.2%.	
+During	the	past	year	we	put	in	immense	efforts	towards	increasing	the	share	of	business	from	Non-Participating	products.	We	
+launched	several	new	non-participating	products	with	an	objective	of	strengthening	our	product	basket	based	on	feedback	obtained	
+from	customers	and	our	field	force.	All	these	initiatives	plugged	the	product	portfolio	gap,	and	especially	LIC’s	Jeevan	Utsav,	which	
+was	unique	in	various	ways.	This	product	emerged	as	a	catalyst	for	our	performance	during	the	last	year	and	was	well	accepted	by	
+the	market.	
+List	of	products	introduced	during	the	year,	
+•	 LIC’s	Jeevan	Utsav	(Individual,	Savings,	Whole	Life	Insurance	plan	with	Guaranteed	Additions	throughout	Premium	Paying	
+Term)	
+•	 LIC’s	AmritBaal	(A	guaranteed	addition	plan	to	meet	the	higher	education	and	other	needs	of	the	child),	
+•	 LIC’s	Index	Plus	(Unit	Linked,	Regular	Premium	plan	with	Guaranteed	additions	as	a	percentage	of	Annualized	Premium),
+•	 LIC’s	Jeevan	Dhara	II	(An	Individual,	Savings,	Deferred	Annuity	Plan),
+•	 LIC’s	Jeevan	Kiran	(A	term	insurance	plan	with	provision	of	refund	of	premium,	excluding	any	extra	premium	paid)
+•	 LIC’s	Dhan	Vriddhi	Plan	(Single	Premium	Life	Insurance	plan	which	offers	a	combination	of	protection	and	savings	under	
+individual	category)
+•	 LIC’s	Group	Post	Retirement	Medical	Benefit	Plan	(A	group	savings	plan)
+While	our	total	premium	growth	was	stable	during	the	year,	going	forward	we	are	planning	to	intensify	our	efforts	and	deploy	all	
+necessary	resources	to	enhance	our	market	share.
+accolades
+The	previous	year	provided	us	with	many	feathers	in	our	cap,	some	of	which	are:
+•	 We	were	ranked	as	the	World’s	No.1	Insurance	Brand	as	per	the	Brand	Finance	Insurance	2024.	
+•	 LIC	is	the	fourth	largest	insurer	in	the	world	based	on	life	and	accident	and	health	reserves,	as	ranked	by	S&P	Global	Market	
+Intelligence.	
+•	 We	were	ranked	3rd	amongst	the	largest	Indian	Companies	as	per	Fortune	India,	December	2023	issue.	
+•	 We	were	the	23rd	Strongest	Brand	in	the	World’s	25	Strongest	Brands,	2024	–	The	Global	500,	2024	Report.	
+•	 LIC	achieved	Rank	3	in	the	Business	World,	Real	500	Business	Leaders	List	and	the	noteworthy	point	here	is	that	LIC	is	the	
+only	Insurance	Company	on	the	list.
+I	am	sure	most	of	you	might	have	noticed	that	the	market	has	given	a	resounding	reception	to	all	these	efforts.	
+
+================ PAGE 181 (keywords: first year premium) ================
+179
+  (ii) Agent’s Club Membership
+   In order to motivate and recognize high and consistent performers amongst the agency force, various Clubs have 
+been formed. The details of membership strength of the Clubs are furnished in the Table below:
+   MEMBERS OF VARIOuS AGENTS’ CLuB
+Name of Club Membership year 2023-24
+Corporate 455
+Galaxy 1,792
+Chairman 44,047
+Zonal Manager 34,135
+Divisional Manager 50,334
+Branch Manager 34,399
+Distinguished Agents Club 14,188
+Total 1,79,350
+  (iii) Career Agents Scheme
+   The Corporation has a scheme for Urban Career Agents and Rural Career Agents to promote the cause of 
+professionalizing the Agency force. They are given stipends at the start of their career to enable them to settle 
+down in the profession. As on 31st March 2024 there are 1,215 Urban Career Agents and 54,267 Rural Career 
+Agents.
+   City Career Agents Scheme was introduced in 2010 to provide all Development Officers an opportunity to recruit 
+stipendiary Agents. As on 31st March 2024 there are 16,671 City Career Agents.
+  (iv)  Senior Business Associates
+   The SBA Scheme was introduced in the year 2009 to recognize high performing Development Officers and to 
+empower them with certain financial and non-financial functions.
+  (v) LIC Associates Scheme
+   The LICA scheme was introduced from 01.04.2016 with an objective to introduce an innovative distribution channel 
+and strengthening the distribution system by gainfully redeploying the valuable marketing talent of retired Senior 
+Business Associates.
+  (vi) Chief Life Insurance Advisor
+   LIC introduced the Chief Life Insurance Advisor Scheme 2008 on 12.04.2008 with the objective of increasing the 
+market presence by utilizing the capabilities of existing high performing agents for growth in Agency and New 
+Business.
+   New Business Procured through SBAs, LICAs & CLIAs during 2023-24
+Particulars Number of Policies First year Premium 
+Income (` in Cr)
+SBA 51,15,645 14,106
+LICA 9,95,332 3,166
+CLIA  36,51,307 9,376
+
+================ PAGE 183 (keywords: renewal premium) ================
+181
+   a. Premium Income
+    The following table sets forth summary of premium income at segment level for the period indicated 
+ (` in crore)
+Particulars Financial year 2023-24 Financial year 2022-23 Growth 
+%PAR Non-Par Linked CRAC Total PAR Non-Par Linked CRAC Total
+FY Premium 29,072 2,791 748 - 32,611 31,835 607 589 - 33,031 (1.27)
+Single Premium 4,485 16,921 3,699 - 25,105 6,935 15,593 3,198 - 25,726 (2.41)
+Total NBP 33,557 19,712 4,447 - 57,716 38,770 16,200 3,787 - 58,757 (1.77)
+Renewal Premium 2,42,033 1,940 2,078 1 2,46,052 2,31,277 1,578 1,149 2 2,34,006 5.15
+Total Premium 
+(Individual)
+2,75,590 21,652 6,525 1 3,03,768 2,70,047 17,778 4,936 2 2,92,763 3.76
+P&GS Premium - 1,71,300 2 - 1,71,302 - 1,81,241 1 - 1,81,242 (5.48)
+Total Premium 2,75,590 1,92,952 6,527 1 4,75,070 2,70,047 1,99,019 4,937 2 4,74,005 0.22
+    Total premium increased marginally by 0.22% from ` 4,74,005 crore in FY 2022-23 to ` 4,75,070 crore in  
+FY 2023-24. The Non-Participating segment of Individual business has shown a strong growth by 21.79% 
+from ` 17,778 crore in FY 2022-23 to ` 21,652 crore in FY 2023-24. Unit-Linked segment of Individual 
+business also shown a strong growth by 32.19% from ` 4,936 crore in FY 2022-23 to ` 6,525 crore in  
+FY 2023-24.
+   b. Investment Income: It includes interest, dividends, and capital gains from investments made by LIC. 
+Net Investment income increased by 18.78% from ` 3,06,390 crore in FY 2022-23 to ` 3,63,944 crore in  
+FY 2023-24. The rental income from the Estate portfolio for the year 2023-24 is ` 559.26 crore, which is an 
+increase of 10.36% over the rental income for the last year.
+   c. Other Income: Other income increased by 91.50% from ` 7,649 crore in FY 2022-23 to ` 14,648 crore in  
+FY 2023-24. Growth in other income was primarily due to excess provision of income tax of ` 7,692.59 crore 
+write-back, pertaining to Assessment Year 2011-12 to 2019-20.
+   d. Revenue Analysis: Revenue includes premiums earned from insurance policies, investment income, 
+and any other sources of income. Total Income increased from ` 7,88,053 crore in FY 2022-23 to  
+` 8,53,675 crore in FY 2023-24 primarily on account of an increase in investment income.
+   e. Commission expenses: The following table shows the comparative summary of commission expenses
+ (` in crore)
+Particulars Financial year  
+2023-24
+Financial year  
+2022-23
+Growth %
+First year commission 10,397.52 10,791.81 (3.65)
+Single commission 485.56 514.76 (5.67)
+Total 10,883.08 11,306.57 (3.74)
+Renewal commission 13,115.56 12,507.00 4.87
+Total 23,998.64 23,813.57 0.78
+Rewards and Remuneration to Intermediaries 1,960.48 1,280.01 53.16
+Total Commission 25,959.12 25,093.58 3.45
+    Total commission increased by 3.45% from ` 25,093.58 crore in FY 2022-23 to ` 25,959.12 crore in  
+FY 2023-24 primarily on account of increase in rewards and remuneration to intermediaries.
+
+================ PAGE 185 (keywords: solvency, profit after tax) ================
+183
+  (ii) Profit and Loss Account (Shareholders Account)
+   The summary of Profit and Loss Account of the Corporation for Financial year 2023-24 along with comparative 
+analysis is as follows: (` in crore)
+Particulars Financial year 
+2023-24
+Financial year 
+2022-23
+Growth %
+Transfer from Policyholders’ Account 40,022 36,049 11.02
+Total income under Shareholders’ Account
+a. Investment Income  3,695  1,148  221.15
+b. Other income  -  3 -
+Expenses other than those related to insurance 
+business
+ 246  0 0
+Contribution to Policyholders’ A/c - Towards Excess 
+EOM
+13 9 38.58
+Amount transferred to Policyholders’ A/c 2,598 262 892.24
+Provisions for doubtful debts (including write off)  -  -  -
+Provisions for diminution in value of investments & 
+Others
+ 72  471 (84.71)
+Profit before tax  40,787  36,457 11.88
+Provisions for tax  111  59 88.14
+Profit after tax and before Extraordinary Items  40,676  36,397 11.76
+Extraordinary Items (Net of tax expenses)  -  - -
+Profit after tax and Extraordinary Items  40,676  36,397 11.76
+   Profit After Tax:
+	 	 	 •	 Profit	after	Tax	(PAT)	for	the	year	ended	31/03/2024	is	` 40,676 crore as compared to ` 36,397 crore for the 
+year ended 31/03/2023.
+	 	 	 •	 The	Corporation	had	changed	its	accounting	policy	in	September,	2022	regarding	transfer	of	amount	
+pertaining to the accretion on the available solvency margin from Non-Participating Policyholders account 
+to Shareholders account and accordingly transferred a total amount of ` 29,518.75 crore (net of tax) in 
+the financial year 2023-24 compared to ` 27,240.75 crore in the FY2022-23, which included an amount of  
+` 4,542.31 crore pertaining to the quarter ended March 31, 2022.
+
+================ PAGE 186 (keywords: persistency, investment yield) ================
+184
+ B. Financial Snapshot - Balance Sheet: The summary of Balance Sheet of the Corporation for Financial year 2023-24 
+along with comparative analysis is as follows:
+ (` in crore)
+Particulars Financial year 
+2023-24
+Financial year 
+2022-23
+Growth %
+SOuRCES OF FuNdS
+SHAREHOLdERS FuNdS:
+Share Capital 6,325 6,325 0.00
+Reserves and Surplus 75,740 39,492 91.79
+Fair Value Change Account (127) (148) (14.04)
+POLICyHOLdERS’ FuNdS:
+Fair Value Change Account 6,92,682 3,48,280 98.89
+Policy Liabilities 43,95,325 40,51,248 8.49
+Funds for Discontinued Policies
+(i) Discontinued on Account of non-payment of premiums 394 163 141.88
+(ii) Others 14 14 0.00
+Insurance Reserves 15,594 15,678 (0.54)
+Provision for Linked Liabilities 34,876 26,159 33.32
+Sub-Total 51,38,885 44,41,543 15.70
+Fund for Future Appropriations 1,215 3,919 (69.00)
+TOTAL 52,22,038 44,91,131 16.27
+APPLICATION OF FuNdS
+Investment-Shareholders’ 63,744 29,364 117.09
+Investments-Policyholders’ 48,76,512 41,89,178 16.41
+Assets held to cover Linked Liabilities 35,258 26,310 34.01
+Loans 1,20,258 1,15,562 4.06
+Fixed Assets 4,057 3,820 6.21
+Net Current Assets 1,22,209 1,26,899 (3.70)
+TOTAL 52,22,038 44,91,131 16.27
+  a) Reserve and Surplus: Reserve and surplus (Shareholders’ fund) as at 31.03.2024 increased to ` 75,740 crore 
+from ` 39,492 crore as at 31st March, 2023. 
+  b) Fair Value Change Account: Fair Value Change Account (Policyholders’ fund) increased from ` 3,48,280 crore 
+as at 31st March, 2023 to ` 6,92,682 crore as at 31st March 2024. The increase of 98.89% is primarily due to 
+increase in share prices during the current financial year.
+  c) Policy Liabilities: The Policy Liability in respect of the Life Insurance Business as on date of valuation depends 
+upon the Business volume and mix and the actuarial assumptions considering the expected future experience in 
+respect of various underlying parameters such as mortality, morbidity, investment yields, persistency, expenses 
+and inflation, etc.
+  d) Provision for Linked Liabilities: Provision for linked liabilities (Policyholders’ fund) increased from ` 26,159 crore 
+as at 31st March, 2023 to ` 34,876 crore as at 31st March 2024. The Policyholders Linked Liabilities represents the 
+unit liability in respect of Linked business and has been considered as the value of the units standing to the credit 
+of the policyholders, using the Net Assets Value (NAV) as on valuation date.
+
+================ PAGE 188 (keywords: first year premium) ================
+186
+  (iii) Financing Activities
+   Net cash flow for financing activities increased from ` 948.59 crore in in FY 2023 to ` 4,427.20 crore in FY 2024 
+due to increase in volume of business as well as in interest/dividends paid.
+ d. disclosure of Accounting Treatment:
+  While preparing financial statements, Corporation has complied with accounting standards notified under section 133 
+of the companies act 2013 and same has been disclosed in significant accounting policies forming part of financial 
+statements.
+8. kEy PERFORMANCE INdICATORS
+ Following are the key parameters on which performance of the Corporation can be measured
+ (i) Market Share: Life Insurance Corporation (LIC) of India has historically held a dominant position in the Indian life 
+insurance market. With its extensive network and over six decades long presence, LIC has maintained a substantial 
+market share, i.e. 58.87% of the total life insurance business in the country as at 31st March 2024 by First Year Premium 
+Income. In terms of Individual First Year Premium Income, LIC market share is 38.44%. P&GS Market Share in FYPI 
+is 72.30%, while in policies, LIC overall market share is 69.91%. This significant market share underscores LIC’s 
+widespread reach, brand recognition and the trust it commands among Indian consumers.
+  While LIC faces increasing competition from private insurers, its market dominance remains resilient, supported by 
+its wide range of insurance products, strong distribution network and government backing. However, ongoing market 
+dynamics and regulatory changes may influence LIC’s market share over time, necessitating continuous strategic 
+adaptation to maintain its competitive edge.
+ (ii) Product Mix: LIC offers a diverse portfolio of life insurance products catering to varied customer needs and preferences. 
+Its product mix includes traditional endowment plans, whole life plan, term insurance plans, pension plans, unit-linked 
+insurance plans (ULIPs), health insurance and microinsurance products. Traditional plans, such as whole life and money-
+back plans have been the cornerstone of LIC’s product offerings, providing long-term savings and protection benefits to 
+policyholders.
+  In recent years, LIC has also introduced innovative products tailored to evolving market demands, such as unit-linked 
+plans with investment options and whole life insurance plans with comprehensive coverage. This balanced product mix 
+allows LIC to appeal to a broad customer base, ranging from individuals seeking basic life coverage to those interested 
+in investment-linked insurance solutions.
+  Continuous product innovation, coupled with effective marketing strategies, enables LIC to maintain its leadership 
+position and adapt to changing consumer preferences and market trends.
+  SEGMENT-WISE OR PROduCT-WISE PERFORMANCE:
+  Segment-Wise or product-wise performance is available in the Financial Statements, which form a part of this Annual 
+Report.
+ (iii) distribution Mix: LIC’s extensive distribution network is one of its key strengths, facilitating widespread accessibility and 
+customer outreach across urban and rural areas in India. The company operates through a multi-channel distribution 
+framework encompassing agents, bancassurance partnerships and digital platforms.
+  LIC’s extensive network of agents, often referred to as insurance advisors, plays a pivotal role in reaching out to 
+customers, educating them about insurance products and facilitating policy sales and servicing. Bancassurance tie-ups 
+with leading banks, Corporate Agents, Brokers and IMFs further expand LIC’s distribution reach, enabling it to leverage 
+the existing customer base of partner organizations.
+  In addition to traditional channels, LIC has embraced digitalization to enhance customer engagement and streamline 
+distribution processes. The company offers online platforms and mobile applications for policy purchase, premium 
+payments, claims processing and customer service catering to tech-savvy consumers and millennials.
+  By leveraging a diverse distribution mix, LIC effectively addresses the varying needs and preferences of its customer 
+segments while ensuring widespread market penetration and customer satisfaction.
+
+================ PAGE 189 (keywords: solvency, assets under management, profit after tax) ================
+187
+ (iv) Assets under Management (AuM): The Corporation’s consolidated AUM increased by 16.48% from ` 43,97,205 crore 
+as at 31st March 2023 to ` 51,21,887 crore as on 31st March 2024.
+ (` in crore)
+36,92,967
+FY 21 FY 22 FY 23 FY 24
+40,84,601 43,97,205 51,21,887
+Assets Under Management
+Assets under Management
+ (v) Expenses of Management Ratio
+  The Corporation continuously focuses on cost to reduce operating expenses. Our total Expenses of Management Ratio 
+marginally increased from 15.53% in FY 2023 to 15.57% in FY 2024.
+ (vi) Commission Ratio
+  The Corporation Commission Ratio marginally increased from 5.39% in FY 2023 to 5.46% in FY 2024.
+ (vii) Profitability: Profit after tax (PAT) increased from ` 36,397 crore in FY2023 to ` 40,675 crore in FY 2024 primarily due 
+to increase in surplus from non- participating segment (transfer of amount pertaining to the accretion on the available 
+solvency margin from non-participating account to Shareholders account). Please refer Note No. of Schedule 15 (A) (C) 
+of Notes to Accounts forming part of Standalone Financial Statement, for increase in profit for FY 2023-24.
+ (viii) Net Worth: During the Financial Year 2023-24, the net worth has increased by 79.42% from ` 45,669.40 crore as 
+at March 31st 2023 to ` 81,938.16 crore as at March 31st 2024. The net worth of LIC has consistently increased. The 
+increase in net worth is on account of increase in profit.
+ (` in crore)
+10,409
+FY 2022 FY 2023 FY 2024
+45,669
+81,938
+Net worth of LICI
+Net worth of LICI
+  Profitability and net worth are key indicators of the financial health and stability of Life Insurance Corporation (LIC) of 
+India.
+ (ix) Earnings Per Share (EPS) EPS reflects the company’s profitability on a per-share basis. Basic and diluted EPS before 
+extraordinary items (net of tax expenses) has increased from ` 57.55 as at 31st March 2023 to ` 64.31as at 31st March 
+2024.
+ (x) Solvency: Solvency ratio is a regulatory measure of capital adequacy for Indian Insurance companies and is calculated 
+by dividing an insurer’s available solvency margin by its required solvency margin, each as calculated in accordance 
+with IRDAI guidelines. The minimum Solvency Ratio required to be maintained is the control limit of 1.50, as set by the 
+IRDAI. The Corporation Solvency Ratio (within India business) increased from 1.87 as at March 31st 2023 to 1.98 as at 
+March 31st 2024.
+
+================ PAGE 190 (keywords: annualised premium equivalent, value of new business, embedded value, persistency, 13th month) ================
+188
+ (xi) Persistency: Persistency Ratio measures the percentage of the issued business that remains in force and premium 
+paying after a certain period of time. Maintaining a high level of persistency is important for our results of operations, as 
+a large block of in-force policies provides us with regular revenue in the form of regular premiums.
+Individual Products 13th Month 25th Month 37th Month 49th Month 61st Month
+On number of policies basis
+FY 2023 (in %) 64.28 56.97 56.90 51.05 49.86
+FY 2024 (in %) 66.99 57.47 52.50 53.23 48.59
+On premium basis
+FY 2023 (in %) 77.09 69.93 70.05 63.53 61.80
+FY 2024 (in %) 77.66 71.00 65.47 66.31 60.88
+ (xii) Annualised Premium Equivalent (APE): The Corporation total APE increased by 0.51% from ` 56,682 crore in  
+FY 2023 to ` 56,970 crore in FY 2024 primarily due to increase in APE for Group business by 2.90% from ` 18,015 crore 
+in FY 2023 to ` 18,537 crore in FY 2024.
+ (xiii) Value of New Business and (VoNB) and VoNB Margin: VoNB is an important metric of profitability as it reflects the 
+additional value generated through the activity of writing new policies during any given period. VoNB margin is the ratio 
+of VNB to APE for the relevant period and is a measure of expected profitability of new business in percentage terms.
+  The Corporation’s VoNB and VoNB margins for FY 2023 were ` 9,156 crore and 16.2% respectively. For FY 2024 our 
+VoNB and VoNB margins were ` 9,583 crore and 16.8% respectively.
+ (xiv) Indian Embedded Value (IEV): IEV increased by 24.92% from ` 5,82,243 crore in FY 2023 to ` 7,27,344 crore 
+in FY 2024. The increase in IEV is attributed to increase in (i) Value of In-force (VIF) business by 22.71% from  
+` 5,36,128 crore in FY 2023 to ` 6,57,902 crore in FY 2024 and (ii) Adjusted Net Worth (ANW) by 50.59% from  
+` 46,115 crore in FY 2023 to ` 69,443 crore in FY 2024.
+ (` in crore)
+5,41,492 5,82,243
+7,27,344
+Mar 22 Mar 23 Mar 24
+Indian Embedded Value
+Indian Embedded Value
+9. SOFTWARE dEVELOPMENT
+ LIC has embraced its digital journey by going physical to digital by introducing a range of services for customers, field force 
+and employees convenience. LIC’s customer portal and LIC Digital Mobile App, digital channel for collections, in-house core 
+insurance package, e-FEAP has fully digitalised our internal operations along with Enterprise Document Management Systems 
+(EDMS) to facilitate servicing and information delivery to our customers. Online service request modules enable submission 
+and fulfilment of various customer servicing requests.
+ Major initiatives undertaken:
+ Please refer Page No. 196 and 197 of Annual Report.
+
+================ PAGE 192 (keywords: assets under management) ================
+190
+13. PERFORMANCE OF INdIAN SuBSIdIARIES, ASSOCIATES & JOINT VENTuRES
+ Life Insurance Corporation of India has the following Subsidiaries and Associate Companies operating in India:
+ A. LIC HOuSING FINANCE LIMITEd (Associate- LICI’s stake: 45.24%)
+  LIC Housing Finance Ltd. was incorporated in 1989 and has its Corporate Office in Mumbai. It has 9 Regional Offices, 
+23 Back Offices, 310 Marketing Offices and 1 Customer Service Point in the country and a representative office in Dubai. 
+The Company’s shares are listed on the Bombay Stock Exchange and the National Stock Exchange. The Company is 
+rated ‘AAA Stable’ by CRISIL & CARE. 
+  Total Assets of the Company is ` 2,91,205 crore as at 31.03.2024. Loan disbursement for the year 2023-24 is ` 58,937 
+crore. Outstanding loan portfolio as at 31.03.2024 is ` 2,86,844 crore. Total Income for FY 2023-24 is ` 27,234.64 crore 
+and PAT as at 31.03.2024 is ` 4,765.41 crore.
+ B. LIC HFL ASSET MANAGEMENT COMPANy LIMITEd (Associate–LICI’s stake: 5.38%)
+  LIC HFL Asset Management Company Limited was incorporated in 2008. LICHFL Asset Management Co Ltd manages 
+Alternative Investment Fund (AIF) / Venture Capital Fund (VCF) as Investment Manager. 
+  Total income for FY 2023-24 is ` 15.83 crore and PAT is ` 6.58 crore.
+ C. LIC MuTuAL FuNd ASSET MANAGEMENT LIMITEd (Associate–LICI’s stake: 44.61%)
+  LIC Mutual Fund (the “Mutual Fund”) has been constituted as a trust on 20.04.1989, with LIC of India as the Sponsor, 
+LIC Mutual Fund Trustee Private Ltd. as the Trustee and LIC Mutual Fund Asset Management Ltd as the Investment 
+Manager to LIC Mutual Fund. With a network of 187 Investor service centers, 36 Area Offices and 197 Sales Team 
+members, LIC MF is present in around 200 locations spread over length and breadth of the country.
+  As of 31st March 2024, LIC Mutual Fund has been managing 39 schemes. During the year 2023-24, the AMC has 
+mobilized gross sales of ` 1,14,107 crore from all live schemes. The total number of investors as on 31.03.2024 stood at 
+5,80,269. Average Assets under Management (AAUM) was ` 30,490 crore for the last quarter of 2023-24 and it ranked 
+23rd in terms of AAUM in the Industry. Total income for FY 2023-24 is ` 94.60 crore and PAT as at 31.03.2024 is ` 10.98 
+crore.
+ d. LIC MuTuAL FuNd TRuSTEE PRIVATE LIMITEd (Associate–LICI’s stake: 49.00%)
+  LIC Mutual Fund Trustee Pvt. Ltd. is the Appointed Trustee (corporate entity) and holds the fiduciary responsibility of LIC 
+Mutual Fund. It functions as the Trustee Company to LIC Mutual Fund.
+  Total income for the year ended 31.03.2024 is ` 0.52 crore and PAT as at 31.03.2024 is ` 0.24 crore.
+ E. LIC PENSION FuNd LIMITEd (Wholly owned subsidiary of LIC)
+  LIC Pension Fund Limited was incorporated in 2007 under the Companies Act, 1956 by Life Insurance Corporation of 
+India, and has its Corporate Office in Mumbai. It acts as a Fund Manager for managing the funds received from NPS 
+Trust.
+  The total Assets under Management (AUM) was ` 3,22,161.92 crore as on 31st March 2024. Total income for FY 2023-24 
+is ` 133.85 crore and  PAT as at 31.03.2024 is ` 57.96 crore.
+ F. LIC CARdS SERVICES LIMITEd (Wholly owned subsidiary of LIC)
+  LIC Cards Services Ltd., (LIC CSL) was incorporated on 11th November 2008 as a wholly owned subsidiary of LIC of 
+India. The Company has its Corporate Office in Delhi and 12 Area Offices, 281 City Sales Managers, 781 Chief Cards 
+Service Advisors and 32,405 Sales representatives. LIC CSL is in the business of distribution of cards and has tie-ups 
+with Axis Bank, IDFC First Bank and IDBI Bank. The Company has also entered into an Agreement with M/s Sodexo 
+SVC India Pvt Ltd (SSVC) for issuing Meal Cards to employees of LIC. 
+  Total Number of cards sold for the FY 2023-24 is 78,820 and No. of Outstanding cards as on 31.03.2024 is 5,58,002. 
+Total income for FY 2023-24 is ` 29.14 crore and PAT as at 31.03.2024 is ` 8.24 crore.
+
+================ PAGE 196 (keywords: annual premium equivalent, embedded value, solvency, assets under management, first year premium, renewal premium, profit after tax) ================
+194
+Dear Members,
+Your Board of Directors (“Board”) is pleased to present the 67th Annual Report of Life Insurance Corporation of India (“the Corporation” 
+or “LICI” or “LIC”), together with the audited financial statements for the year ended March 31, 2024
+1. HIGHLIGHTS OF FINANCIAL PERFORMANCE:
+ The highlights of the standalone financial performance of the Corporation for the financial year under review, are presented 
+below:
+ (` in crore)
+Particulars 2023-24 2022-23 Growth (%)
+New business Premium (Net of Reinsurance)
+First Year Premium 39,007.99 39,054.94 -0.12
+Single Premium 1,83,633.45 1,92,960.65 -4.83
+Renewal Premium 2,52,428.14 2,41,989.02 4.31
+Total Premium 4,75,069.58 4,74,004.61 0.22
+Investment & Other income 3,78,605.26 3,14,048.03 20.56
+Total Income 8,53,674.84 7,88,052.64 8.33
+Profit after Tax (PAT) 40,676.00 36,397.39 11.75
+ Other Key Parameters:
+Particulars 2023-24 2022-23 Growth (%)
+Corporation’s Annual Premium Equivalent (APE) (` in crore) 56,970.00 56,682.00 0.51
+Assets under Management (` in crore) 51,21,886.90 43,97,204.59 16.48
+Embedded Value (` in crore) 7,27,344.00 5,82,243.00 24.92
+*Solvency Margin 1.98 1.87 -
+ *Solvency margin is calculated before considering the proposed final dividend for the FY
+ Your Corporation witnessed consistent performance and growth in the FY 2024. Some of the other key parameters of the 
+Corporation are as follows:
+	 •	 Gross	NPA	has	decreased	by	11.09	%	from	` 12,031.36 crore in the FY 2023 to ` 10,697.53 crore in the FY 2024.
+	 •	 Net	NPA	has	decreased	by	13.32	%	from	` 5.93 crore in the FY 2023 to ` 5.14 crore in the FY 2024.
+	 •	 Basic	&	Diluted	EPS	for	the	FY	2024	is	` 64.31.
+	 •	 Net	retention	ratio	for	the	FY	2024	is	99.86%
+2. DIVIDEND AND RESERVES:
+ In terms of Section 28B of the Life Insurance Corporation Act, 1956 (“LIC Act, 1956”), the Board of Directors of the Corporation 
+in its meeting held on February 08, 2024, declared 1st interim dividend of ` 4 per equity share on 632,49,97,701 equity shares 
+of ` 10/- each, for the FY 2023-24 involving a cash outflow of ` 2,530 crore. The same was paid on March 01, 2024.
+ Further, the Board of Directors in its meeting held on May 27, 2024, recommended a final dividend of ` 6/- per equity share on 
+632,49,97,701 equity shares of ` 10/- each, for the FY 2023-24, subject to the approval by the members of the Corporation in 
+the 3rd	Annual	General	Meeting.	The	final	dividend	on	equity	shares,	if	approved	by	the	Members,	would	involve	a	cash	outflow	
+of ` 3,795 crore. The total dividend for the FY 2023-24 amounts to ` 10/- per equity share and would involve a total cash outflow 
+of `	6,325	crore	which	translates	into	a	dividend	pay-out	ratio	of	15.55%.
+
+================ PAGE 197 (keywords: renewal premium) ================
+195
+ In terms of Regulation 43A of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (“SEBI Listing 
+Regulations” or “Listing Regulations”), the Corporation has formulated a Dividend Distribution Policy (“Dividend Policy”), which 
+has been approved by the Board of Directors. The Dividend Policy of the Corporation is also available on the website of 
+the Corporation at https://licindia.in/documents/20121/46602/Dividend-distribution-policy.pdf/a099808b-9f30-9c88-29cd-
+1d3e63d19456?t=1665744390416
+ The Corporation has carried forward a profit amounting to ` 36,248.29 crores during the FY 2023-24 to the Reserves. The 
+Corporation has accumulated profit of ` 75,711.26 crores as at March 31, 2024.
+3. CAPITAL AND SHAREHOLDING:
+ The Corporation has not issued any fresh equity shares during the year. The Authorised Share Capital of the Corporation is  
+` 25,000 crore divided into 2,500 crore shares of ` 10/- each and the issued, subscribed and paid-up equity share capital of 
+the Corporation as at March 31, 2024 is ` 63,24,99,77,010 comprising of 6,32,49,97,701 equity shares of the face value of  
+` 10/- each.
+ In terms of Securities Contracts (Regulation) Rules, 1957, the Corporation has received the following approvals:
+	 •	 Pursuant	to	Rule	19A	(6)	of	the	Securities	Contract	(Regulations)	Rules	(SCRR)	1957,	Department	of	Economic	Affairs,	
+Ministry of Finance vide Office Memorandum dated December 20, 2023 has granted one-time exemption allowing the 
+Corporation	to	achieve	25%	Minimum	Public	Shareholding	(MPS)	within	10	years	from	the	date	of	listing	i.e.,	till	May	
+2032 in the public interest.
+	 •	 Securities	and	Exchange	Board	of	India	(“SEBI”)	vide	its	letter	dated	May	14,	2024	has	conveyed	its	decision,	to	grant	
+additional	time	of	3	years	to	the	Corporation	to	achieve	10%	public	shareholding	under	Rule	19(2)(b)(iv)	of	the	Securities	
+Contracts (Regulation) Rules, 1957, i.e., within a period of 5 years from the date of listing, i.e., till May 16, 2027.
+4. PRODUCTS:
+ Your Corporation offers a wide variety of products, which fulfil the needs of different customer segments of the society.
+ During the financial year 2023-24, the Corporation introduced six (6) new Individual Products viz. LIC’s Dhan Vriddhi, LIC’s 
+Jeevan	Kiran,	LIC’s	Jeevan	Utsav,	LIC’s	Jeevan	Dhara	-	II,	LIC’s	Index	Plus	and	LIC’s	Amritbaal	and	one	(1)	Group	Product	
+viz.	LIC’s	Group	Post-Retirement	Medical	Benefit	Plan.
+ In addition, the Corporation also introduced modified versions of four (4) Individual Products viz. LIC’s Cancer Cover, LIC’s 
+Dhan	Vriddhi,	LIC’s	New	Jeevan	Shanti,	LIC’s	Jeevan	Akshay-VII	and	two	(2)	Group	Products	viz.	LIC’s	New	One	Year	
+Renewable	Group	Term	Assurance	Plan-I	and	LIC’s	New	One	Year	Renewable	Group	Term	Assurance	Plan-II.
+	 As	at	the	end	of	the	financial	year	2023-24,	the	Corporation	had	forty-one	(41)	Individual	Products,	twelve	(12)	Group	Products,	
+seven	(7)	Individual	Riders	and	one	(1)	Group	Rider,	available	for	sale.
+5. CUSTOMER RELATIONSHIP MANAGEMENT:
+ (A) Policy Servicing:
+  Servicing of policies is one of the important aspects in the value chain for life insurance, especially due to the contracts 
+being for long-terms. Customer service facilities start with our Branch Offices/ Satellite Offices through which the 
+customers can avail all the required services, like nomination, assignment, change of address, loan, surrender etc. In an 
+endeavor to provide best services to Customers we have taken many initiatives like ‘Anywhere Services’ where policy 
+holder can avail services at branches other than servicing branch, customer portal has been created to avail most of 
+the services online. There are many channels available for payment of premium which include digital payment through 
+net banking, credit card, debit card, UPI, e-wallets on LIC Customer portal. Premium can also be paid through Auto 
+Debit, NACH and Electronic Bill pay process. Offline channels where premium can be paid in cash or through Cheque 
+are enabled at IDBI Bank, Axis Bank, City Union Bank, Common Service Centre (CSC), Suvidha Infoserve, MP Online 
+and APT Online and Premium paying points operated by selected Agents/Development Officers/SBAs. LIC has also 
+on-boarded Bharat Bill Payment System (BBPS) platform and the customer can pay Renewal Premium through all 
+Operating Units of BBPS ecosystem.
+
+================ PAGE 198 (keywords: persistency) ================
+196
+  LIC has centralized call center which is operational 24x7 by calling at 022-68276827. Services are available in eight 
+Regional	languages	(Bengali,	Gujarati,	Kannada,	Malayalam.	Marathi,	Oriya,	Tamil	and	Telugu)	in	addition	to	English	
+and Hindi. There are 74 Customer Zones operative across India which functions from 8.00 a.m. to 8.00 p.m. Customers 
+can also connect now through our new WhatsApp services Number 8976862050.
+  An initiative called LICHELP enables policyholders to send SMS LICHELP<POLICYNO>to 9222492224 and an official 
+from Customer Zone mapped to the servicing branch of the policy, contacts the customer and supports for any service 
+requirement.
+  The Corporation has a system wherein a policyholder registered on the Customer Portal of LIC of India can register 
+complaint online and track its status online on our website www.licindia.in. The Complaints registered under Insurance 
+Regulatory	Developement	Authority	of	India	IRDAI’s	Grievance	Management	System-BIMA	BHAROSA	are	synced	
+with	LIC’s	Complaint	Management	System.	The	Corporation	has	Grievance	Redressal	Officers	(GROs)	at	Branch/	
+Divisional/Zonal/Central Office levels to redress grievances of customers. Their names are available on our website. 
+The	respective	GROs	are	available	at	their	Offices	for	personal	interaction	with	the	customers	on	all	Mondays	between	
+2.30	p.m.	and	4.30	p.m.	Customers	can	meet	the	GROs	on	other	days	with	prior	appointment.	Customers	may	also	send	
+their	grievances	through	Post,	by	email	etc.	to	the	respective	servicing	offices	/	GROs.
+ (B) Claims Related Performance:
+  During the year, the Corporation has settled 221.80 lakh claims amounting to ` 2,30,272.54 Crores (Including Individual, 
+Micro	Insurance	and	Pension	&	Group	Schemes)	All	payments	were	made	through	digital	mode	i.e.,	100%	payment	
+through NEFT. 
+6. PERSISTENCY:
+ The 13th	month	persistency	for	Individual	Regular	Premium	Business,	by	premium,	for	the	FY	2023-24	is	78%	as	against	77%	
+for the FY 2022-23 and the 61st	month	persistency	for	the	same	is	61%	for	the	FY	2023-24	as	against	62%	for	the	FY	2022-23.
+ The 13th	month	persistency	for	Individual	Regular	Premium	Business,	by	number	of	policies	for	the	FY	2023-24	is	67%	as	
+against	64%	for	the	FY	2022-23	and	the	61st	month	persistency	for	the	same	is	49%	for	the	FY	2023-24	as	against	50%	for	the	
+FY 2022-23.
+7. INFORMATION TECHNOLOGY:
+ Technology is the key performance differentiator in today’s era. Innovations in Information Technology has already led to 
+efficiency in LIC’s operations and Corporation is working towards adopting new digital initiatives, upgrading digital capabilities 
+and automating LIC’s operational processes. The following technological initiatives have been undertaken to transform LIC into 
+a tech enabled digital first organization, creating value for customers, shareholders and all other stakeholders:
+ (i) Core Business Application – eFEAP:
+  eFEAP, the in-house developed core insurance solution of the Corporation, enables all the offices of the Corporation to 
+carry out the activities right from the start of policy life cycle at New Business stage to Policy Servicing and ultimately to 
+Claim settlement and also HR and CRM related activities.
+ (ii) LIC Customer Portal and LIC ‘Digital’ mobile App:
+  To provide a seamless and convenient self-service experience, the Customer Portal and the LIC Digital mobile app offer 
+a range of self-service functionalities, comprehensive informational services and a user-friendly interface. The above 
+platforms provide service functionalities for more than 2.73 Crores registered users (Premier/ Normal) for creation and 
+updating of profile, viewing policy and proposal images, premium payments including advance premium payments etc. 
+
+================ PAGE 234 (keywords: solvency) ================
+232
+	 	 ii.	 The	Terms	of	Reference	of	the	RMC	is	as	under:
+   1. To formulate a detailed risk management policy which shall include:
+    a.  A framework for identification of internal and external risks specifically faced by the Corporation, in 
+particular including financial, operational, sectoral, sustainability (particularly, ESG related risks), 
+information, cyber security risks or any other risk as may be determined by the Committee.
+	 	 	 	 b.		 Measures	for	risk	mitigation	including	systems	and	processes	for	internal	control	of	identified	risks.
+    c.  Business continuity plan.
+   2. To ensure that appropriate methodology, processes and systems are in place to monitor and evaluate risks 
+associated	with	the	operations	of	the	Corporation;
+   3. To monitor and oversee implementation of the risk management policy, including evaluating the adequacy 
+of	risk	management	systems;
+   4. To periodically review the risk management policy, annually, including by considering the changing industry 
+dynamics	and	evolving	complexity;
+   5. To keep the board of directors informed about the nature and content of its discussions, recommendations 
+and	actions	to	be	taken;
+   6. The appointment, removal and terms of remuneration of the Chief Risk Officer (if any) shall be subject to 
+review	by	the	Risk	Management	Committee.
+	 	 	 7.	 The	Risk	Management	Committee	shall	coordinate	its	activities	with	other	committees,	in	instances	where	
+there is any overlap with activities of such committees, as per the framework laid down by the board of 
+directors.
+	 	 	 8.	 Review	of	Risk	Management	framework
+	 	 	 9.	 Review	of	Anti-Fraud	Policy,	Anti	Money	Laundering	Policy,	Asset	Liability	Management	Policy,	Risk	Appetite	
+Statement	etc	and	recommendation	of	the	above	Policies	to	the	Board	for	approval.
+   10. Setting of the risk tolerance limits and assess the cost and benefits associated with risk exposure.
+	 	 	 11.	 Review	of	Corporation’s	risk-reward	performance	to	align	with	overall	policy	objectives.
+	 	 	 12.	 Discuss	and	consider	best	practices	in	risk	management	in	the	market	and	advise	the	respective	functions;
+   13. Assist the Board in effective operation of the risk management system by performing specialized analyses 
+and	quality	reviews;
+	 	 	 14.	 Maintain	an	aggregated	view	on	the	risk	profile	of	the	Corporation	for	all	categories	of	risk	including	insurance	
+risk, market risk, credit risk, liquidity risk, operational risk, compliance risk, legal risk, reputation risk, etc.
+   15. Advise the Board with regard to risk management decisions in relation to strategic and operational matters 
+such as corporate strategy, mergers and acquisitions and related matters.
+   16. Report to the Board, details on the risk exposures and the actions taken to manage the exposures; review, 
+monitor and challenge where necessary, risks undertaken by the Corporation
+   17. Review the solvency position of the Corporation on a regular basis.
+   18. Monitor and review regular updates on business continuity.
+
+================ PAGE 335 (keywords: solvency, change in accounting, accounting policy) ================
+333
+ b) Note No. 21 regarding, total additional contribution of ` 11,959.52 crore towards increase in family pension due to 
+amendment in LIC (Employees) Pension Rules 1995, out of which, the Corporation had already provided an amount of 
+` 2,679.15 crore during the quarter ended September 30, 2023. Pursuant to the approval received by the Corporation 
+during the quarter ended December 31, 2023, the remaining liability of ` 9,280.37 crore is being amortised over  
+20 quarters commencing from Q3 of the FY 2023-24 amounting to ` 464.02 crore per quarter. Accordingly, an amount 
+of ` 464.02 crore has been charged to Revenue Account for the quarter ended March 31, 2024.The balance amount of 
+` 8,352.33 crore shall be amortised over the subsequent quarters upto Q2 of the FY 2028-29.
+ c) Note No. 22 regarding additional pension liability due to wage revision to employees of the Corporation amounting to  
+` 6,306.29 crore. Out of this, ` 829.19 crore has been recognized in the FY 2023-2024 in the respective segments and 
+balance amount of ` 5,477.10 crore pertaining to Par segment shall be charged to the Shareholders account over a 
+period of not exceeding three years commencing from the FY 2024-2025. The Corporation has obtained the requisite 
+approval.
+ d) Note No. 23 regarding an amount of ` 7,230.09 crore in Par segment pertaining to excess Expenses of Management 
+for the FY 2022-23 shall be replenished from Shareholders’ account in equal annual instalments not exceeding three, 
+commencing from Q1 of the FY 2024-2025.The Corporation has obtained the requisite approval.
+ e) Note No. 26 regarding the change in accounting policy in September, 2022 with respect to transfer of amount pertaining 
+to the accretion of the available solvency margin from Non-Participating Policyholders account to Shareholders account 
+and resultant transfer of total amount of ` 29,518.75 crore (net of tax) in the FY 2023-24 compared to ` 27,240.75 crore 
+in the FY 2022-23, which included an amount of ` 4,542.31 crore pertaining to the quarter ended March 31, 2022.
+Our opinion is not modified in respect of the above matters.
+Key Audit Matters
+5. Key audit matters are those matters that, in our professional judgment, were of most significance in our audit of the financial 
+statements of the current year. These matters were addressed in the context of our audit of the financial statements as a whole 
+and in forming our opinion thereon, and we do not provide a separate opinion on these matters. We have determined the 
+matter below to be the key audit matter to be communicated in our report.
+Key audit matters How our audit addressed the key audit matters
+Classification and Valuation of Investments (31.03.2024:                             
+` 49,75,514.19 crore)
+(Refer Schedule 8, 8A and 8B of the financial statements. Refer 
+schedule 15A(A)6 to the financial statements for accounting 
+policy.)
+The Corporation’s investment portfolio is bifurcated into linked 
+and non-linked. The investment portfolio forms significant 
+portion of the total assets of the Corporation.
+As prescribed by Insurance Regulatory and Development 
+Authority of India (the “IRDAI”), all investments should be in 
+accordance with the Insurance Regulatory and Development 
+Authority of India (Investment Regulations, 2016) (the 
+“Investment Regulations”) and policies approved by Board of 
+Directors of the Corporation.
+We have carried out the following key audit procedures:
+• Understood the Corporation’s process and procedures 
+and tested controls to ensure proper classification and 
+valuation/ impairment of investments. 
+• Tested recording of investments on sample basis and 
+verified classification of investments and compliance with 
+Investment Regulations and policies approved by Board 
+of Directors of the Corporation.
+• Assessed valuation of securities to examine whether the 
+same is in accordance with the Investment Regulations 
+and Corporation’s accounting policies. 
+
+================ PAGE 380 (keywords: first year premium, renewal premium) ================
+378
+AZwgyMr - 1 
+SCHEDULE - 1
+àr{‘¶‘
+PREMIUM
+(` H$amo‹S ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+ 31 ‘mM©, 2024 H$mo 
+g‘mßV df© Ho$ {bE 
+ FOR THE YEAR ENDED 
+MARCH 31, 2024 
+31 ‘mM©, 2023 H$mo 
+g‘mßV df© Ho$ {bE  
+FOR THE YEAR ENDED 
+MARCH 31, 2023 
+1 àW‘ dfu¶ àr{‘¶‘ 
+First year Premiums
+ 39,037.95  39,089.94 
+2 nadVu àr{‘¶‘ 
+Renewal Premiums
+ 2,53,080.52  2,42,617.54 
+3 EH$b àr{‘¶‘ Am¡a grEOr 
+Single Premiums & CAG
+ 1,83,633.45  1,92,960.65 
+Hw$b àr{‘¶‘  
+TOTAL PREMIUM
+ 4,75,751.92  4,74,668.13 
+àr{‘¶‘ Am¶ {b{IV ì¶dgm¶ go  
+Premium Income from business written:
+1 ^maV ‘|  
+In India
+ 4,75,275.67  4,74,263.35 
+2 ^maV Ho$ ~mha  
+Outside India
+ 476.25  404.78 
+Hw$b àr{‘¶‘ / Total Premium  4,75,751.92  4,74,668.13 
+
+================ PAGE 381 (keywords: first year premium, renewal premium) ================
+379
+AZwgyMr - 2 
+SCHEDULE - 2
+H$‘reZ ì¶¶
+COMMISSION EXPENSES
+(` H$amo‹S> ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 H$mo  
+g‘má df© Ho$ {bE  
+FOR THE YEAR ENDED 
+MARCH 31, 2024 
+31 ‘mM©, 2023 H$mo  
+g‘má df© Ho$ {bE  
+FOR THE YEAR ENDED 
+MARCH 31, 2023 
+àXÎm H$‘reZ / Commission paid
+grYm - àW‘ dfu¶ àr{‘¶‘ 
+Direct - First year premiums
+ 10,397.52  10,791.81 
+ - nadVu àr{‘¶‘
+ - Renewal premiums
+ 13,115.56  12,507.00 
+ - EH$b àr{‘¶‘
+ - Single premiums
+ 485.56  514.76 
+Omo‹S>o : ñdrH¥$V nwZ~u‘ na H$‘reZ 
+Add : Commission on Re-insurance Accepted
+0.00 0.00
+KQ>mE§ : A§V[aV nwZ~u‘ na H$‘reZ  
+Less: Commission on Re-insurance Ceded
+0.00 0.00
+ewÕ H$‘reZ / Net Commission  23,998.64  23,813.57 
+{~Mm¡{b`mo H$mo BZm_ Am¡a nm{al{_H 
+Rewards and remuneration to Intermediaries
+ 1,960.48  1,280.01 
+Hw$b H$‘reZ / Total Commission  25,959.12  25,093.58 
+{b{IV ì¶dgm¶ na H$‘reZ / Commission on business written:
+^maV ‘| / In India  25,933.11  25,072.38 
+^maV Ho$ ~mha / Outside India  26.01  21.20 
+Hw$b H$‘reZ / Total Commission  25,959.12  25,093.58 
+Channel wise break up of Commission and Rewards (Excluding 
+Reinsurance Commission):
+EOo§Q> / Individual agents  25,622.83  24,795.02 
+{ZJ{‘V EOoÝgr / Corporate Agents-Others  25.49  21.60 
+{ZJ{‘V EOoÝgr / Corporate Agents-Bank  166.74 173.65
+~«moH$a / Brokers  6.11 4.51
+gyú_ EOo§Q / Micro Agents  65.28 58.68
+n«Ë`j ì`dgm` - Am°ZbmBZ / Direct Business-Online 0.00 0.00
+n«Ë`j ì`dgm` - AÝ` / Direct Business-Others 0.00 0.00
+gm_mÝ` godm Ho§$Ð / Common Service Centre  47.49 18.93
+do~ EJ«rJoQg© / Web Aggregators 0.00 0.00
+AmB©.E‘.E’$ (~r_m {dnUZ \$_©) / IMF (Insurance Marketing Firm)  24.97  20.95 
+AÝ` / Others: 0.00 0.00
+nrAmoEgnr -Eb AmB© / POSLI  0.21  0.24 
+Hw$b / TOTAL  25,959.12  25,093.58 
+
+================ PAGE 411 (keywords: solvency) ================
+409
+AZwgyMr - 14 
+SCHEDULE - 14
+àmdYmZ
+PROVISIONS
+(` H$amo‹S> ‘|>) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 VH$ 
+As at March 31, 2024
+31 _mM©, 2023 VH$  
+As at March 31, 2023
+1 H$amYmZ Ho$ {bE (KQ>mBE ^wJVmZ Ed§ ómoV na H$a H$Q>m¡Vr)
+For taxation (less payments and taxes deducted at source)
+ 0.00    0.00   
+2 àñVm{dV bm^m§e Ho$ {bE
+For proposed dividends
+ 0.00    0.00   
+3 bm^m§e {dVaU H$a Ho$ {bE
+For dividend distribution tax
+ 0.00    0.00   
+4 AÝ¶
+Others:
+emoYj‘Vm gr‘m Ho$ {bE AmajU H$m àmdYmZ
+Provision for reserve for solvency margin
+ 14,943.06  14,943.06 
+Hw$b / Total  14,943.06  14,943.06 
+^maV ‘| / In India  14,943.06  14,943.06 
+^maV Ho$ ~mha / Out of India  0.00    0.00   
+Hw$b / Total  14,943.06  14,943.06 
+AZwgyMr - 15 
+SCHEDULE - 15
+{d{dY ì¶¶
+(Omo ~Å>o ImVo ‘| Z S>mbo JE hmo ¶m g‘m¶mo{OV Z {H$E JE hm|)
+MISCELLANEOUS EXPENDITURE
+(To the extent not written off or adjusted)
+(` H$amo‹S ‘|>) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 VH$  
+As at March 31, 2024
+31 _mM©, 2023 VH$  
+As at March 31, 2023
+1 eo¶a / F$U-nÌ Omar H$aZo ‘| AZw‘V Ny>Q>
+Discount Allowed in issue of shares/debentures
+ 0.00    0.00   
+2 AÝ¶
+Others 
+ 0.00    0.00   
+Hw$b / Total  0.00    0.00   
+^maV ‘| / In India  0.00    0.00   
+^maV Ho$ ~mha / Out of India  0.00    0.00   
+Hw$b / Total  0.00    0.00   
+
+================ PAGE 427 (keywords: solvency) ================
+425
+ 24. Income arising from Available Solvency Margin (ASM) fund:
+  Income arising from Available Solvency Margin (ASM) fund, which is part of Non-Participating fund, is treated as Income 
+of the respective accounting period under Non-Participating business. Consequently amount (net of Tax) pertaining to 
+the accretion on the ASM has been transferred from Non-Participating to Shareholders Fund along with equal amount of 
+Assets.
+(B) NOTES TO ACCOUNTS
+ 1. Contingent Liabilities:  (` in Crore)
+S. No. Particulars As at 31.03.2024 As at 31.03.2023
+a. Partly paid-up investments 604.96 604.96
+b. Claims against the Corporation not acknowledged as Debts 62.68 18.36
+c. Underwriting commitments outstanding Nil Nil
+d. Guarantees given by or on behalf of the Corporation 0.08 0.08
+e. Statutory demands/liabilities in dispute, not provided for 15,278.37 13,379.38
+f. Reinsurance obligations to the extent not provided for Nil Nil
+g. Others:-
+Policy related claims under litigation 511.19 497.77
+Claims under litigation other than policy holders 881.81 947.75
+ 2. Commitments made and outstanding for loans, investments and fixed assets aggregate to as follows:
+ (` in Crore)
+Particulars As at 31.03.2024 As at 31.03.2023
+Loans and Investment 1,615.04 14,545.06
+Fixed Assets 1,058.80 1,378.80
+ 3. Actuarial Assumptions for valuation of Policy liabilities:
+  The Corporation’s Life Insurance Business consists of linked and non-linked business under Individual and Group contracts. 
+The non-linked business consists of Participating Assurance /Annuity / Pension policies and Non-participating Assurance 
+/ Annuity /Pension / Individual Health policies and Group policies written under non-participating assurances. The linked 
+business consists of Non-participating Assurance / Pension / Individual Health policies with a very small proportion of 
+linked assurance business written under Group contracts. Some of these policies have riders attached to them such as 
+Critical Illness, Premium Waiver Benefit, Term Assurance and Accident Benefit including Accidental Death & Disability 
+Benefit.
+  The Valuation liability for Individual and Group policies in our books as at 31st March, 2024, has been calculated actuarially 
+for each policy by using Prospective Gross Premium Method of valuation. It is ensured that the reserve for each policy is 
+at least equal to the Guaranteed Surrender Value or Special Surrender Value, whichever is higher. It is also ensured that 
+negative reserve is set to zero while arriving at the reserve under a policy.
+  The unit liability in respect of Linked business is taken as the total Net Asset Value of the units as on the date of valuation. 
+The non-unit liability under the linked business is calculated using the discounted cash flow method. The liabilities are 
+calculated based on the valuation assumptions for interest, mortality, morbidity, withdrawal, expenses, inflation and 
+bonuses wherever applicable. The liability for Group Cash Accumulation schemes has been taken as the fund value of all 
+such schemes as at 31st March, 2024. The liability in respect of One Year Renewable Group Term Assurance schemes 
+has been arrived at as unearned risk premium based on period up to next Annual Renewal Date.
+
+================ PAGE 429 (keywords: renewal premium) ================
+427
+  The valuation rates of interest used vary according to the type of plan and ranges from 5.20% to 7.38% p.a. depending on 
+the nature and term of the underlying assets and liabilities. Bonus rate assumptions have been aligned to be consistent 
+with the valuation rates of interest.
+  The mortality rates used are based on the published Indian Assured Lives Mortality (2012-14) Ultimate Table and Indian 
+Individual Annuitant Mortality (2012-15) Ultimate Table adjusted to reflect expected experience and allowance for margin 
+for adverse deviation. Morbidity rates are based on the Critical Illness Base Table (CIBT 93, UK) /Reinsurer’s incidence 
+rates, suitably modified for our use with margins included for prudence.
+  The expense assumption for valuation was arrived at either as a percentage of premiums or as per policy or a combination 
+of these. The renewal per policy expenses used for valuing individual business varies according to the type of Plan and 
+status of the policy and with an appropriate assumption for expense inflation. Renewal Premium related expenses in 
+respect of individual business include GST on premium, wherever applicable, depending on the type of Plan. While valuing 
+Participating policies, the allowance for applicable taxation and allocation of surplus to shareholders has been made by 
+appropriately rating up future Reversionary Bonuses reserved for the balance duration of the contract.
+  Additionally, reserves have been provided for liability in respect of Premium Waiver Benefit, Double Accident Benefit 
+including Permanent Disability Benefit, revival of paid up policies, reinstatement of policies which have not acquired paid 
+up value, immediate increase in expenses in case the office is closed for new business, AIDS/HIV, Incurred But Not 
+Reported deaths (IBNR), catastrophe etc.. The assumptions used for arriving at the reserves for above mentioned items 
+were determined based on a prudent assessment of the future experiences for the outstanding durations of the policies as 
+at the date of valuation allowing for margin for adverse deviation.
+  Further, in case of Linked Plans, where there is a guarantee at maturity, cost of such guarantee has been arrived at using 
+stochastic methods. For Bima Account II, the cost of interest guarantee has been provided. For Plans where there are 
+options which can be exercised by the policyholders, the most onerous option has been taken for valuing these options. 
+Fund for Future Appropriations (FFA) for both Non Linked and Linked lines of business has been provided in respective 
+lines of Business.
+  The Board of the Corporation had approved in Financial Year 2021-22, bifurcation of the Single fund into separate Par 
+and Non-Par funds as mandated under Section 24 of LIC Act, 1956, and the Surplus Distribution Policy required under the 
+amended Section 28 of LIC Act, 1956.
+  The Surplus Distribution Policy mandates the surplus distribution pattern for Par policies as 95:5 for the financial year 
+2021-22, 92.5:7.5 for the financial years 2022-23 and 2023-24, and 90:10 from financial year 2024-25 onwards and 0:100 
+for Non-Par policies from financial year 2021-22 onwards.
+ 4. Basis of allocation of investments and income thereon between Policyholders’ Account and Shareholders’ 
+Account:
+  Income accruing on investments held in Policyholders’ and Shareholders’ funds have been taken to the respective funds.
+  The investible surplus, arising out of operations and income on Policyholders’ investments, was invested in Policyholders’ 
+account. The accretions to shareholders’ fund during the year is invested in shareholders’ fund.
+ 5. Prior Period Items:
+  The income includes following prior period items: (` in Crore)
+Particulars For the year ended March 31, 2024 For the year ended March 31, 2023
+NIL
+
+================ PAGE 455 (keywords: first year premium, renewal premium) ================
+453
+ 4) Percentage of business sector-wise
+Particulars
+For the year ended
+31.03.2024 31.03.2023
+Rural business 47.72% 22.25%
+Urban business 52.28% 77.75%
+Social Sector (No. of Lives Insured in %) 5.73% 14.05%
+ 5) Risk Retained and Re-Insured:
+ (in %)
+Particulars
+For the year ended 
+31.03.2024
+For the year ended  
+31.03.2023
+Risk retained Risk Insured Risk retained Risk Insured
+First year premium 99.85 0.15 99.91 0.09
+Renewal premium 99.75 0.25 99.74 0.26
+Single premium 100.00 0.00 100.00 0.00
+  Note: The above data has been prepared based on the total premium earned and total premium reinsured by the 
+Corporation.
+ 6) Disclosures relating to discontinued policies
+ (` in Crore)
+Particulars For the year ended /  as at 31.03.2024 For the year ended /  as at 31.03.2023
+Fund for Discontinued Policies
+Opening Balance of Fund for Discontinued Policies 177.22 82.35
+Add: Fund of policies discontinued during the Year 558.01 235.69
+Less: Fund of policies revived/Paid during the Year 346.44 142.78
+Add: Net Income/Gains on Investment of the Fund 22.34 5.70
+Less: Fund Management Charges levied 1.53 0.55
+Less: Amount refunded to Policy Holders during the Year 1.73 3.19
+Closing Balance of Fund for Discontinued Policies 407.87 177.22
+
+================ PAGE 461 (keywords: persistency, profit after tax, investment yield, 13th month) ================
+459
+Sl. 
+No. Particular Up to the quarter ended 31st March 2024 Up to the quarter ended 31st March 2023
+14 Profit after tax / Total Income 4.74% 4.61%
+15 (Total Real Estate + Loans)/(Cash & Invested Assets) 0.03 0.03
+16 Total Investments/(Capital + Reserves and Surplus)** 60.62 92.64
+17 Total Affiliated Investments/(Capital + Reserves and Surplus) 0.57 1.02
+18 Investment Yield - (Gross and Net) - Fund wise and With/Without realised gain *
+A Without unrealized gain
+Policyholder’s Fund:Non linked Par 8.59% 8.08%
+Non Par 9.60% 8.65%
+Linked 9.71% 12.14%
+Total 8.93% 8.29%
+Shareholder’s Fund 8.02% 6.48%
+B With unrealised gain
+Policyholder’s Fund:Non linked Par 17.89% 6.29%
+Non Par 19.43% 7.85%
+Linked 27.31% 3.06%
+Total 18.46% 6.78%
+Shareholder’s Fund 8.07% 5.39%
+19
+Persistency Ratio - Premium Basis (Regular 
+Premium/Limited Premium Payment under Individual 
+category)**
+For 13th month 77.66% 77.09%
+For 25th month 71.00% 69.93%
+For 37th month 65.47% 70.05%
+For 49th Month 66.31% 63.53%
+for 61st month 60.88% 61.80%
+Persistency Ratio - Premium Basis (Single Premium/
+Fully paid-up under Individual category)
+For 13th month 99.51% 99.48%
+For 25th month 98.70% 98.95%
+For 37th month 97.79% 97.65%
+For 49th Month 96.50% 96.17%
+for 61st month 94.62% 94.88%
+
+================ PAGE 463 (keywords: solvency, persistency, 13th month) ================
+461
+Sl. 
+No. Particular Up to the quarter ended 31st March 2024 Up to the quarter ended 31st March 2023
+Persistency Ratio - Number of Policy Basis (Regular 
+Premium/Limited Premium Payment under Individual 
+category)
+For 13th month 66.99% 64.28%
+For 25th month 57.47% 56.97%
+For 37th month 52.50% 56.90%
+For 49th Month 53.23% 51.05%
+for 61st month 48.59% 49.86%
+Persistency Ratio - Number of Policy Basis (Single 
+Premium/Fully paid-up under Individual category)
+For 13th month 99.52% 99.50%
+For 25th month 98.70% 98.69%
+For 37th month 97.28% 97.17%
+For 49th Month 95.92% 95.93%
+for 61st month 94.60% 94.54%
+20 NPA Ratio
+ Policyholders’ Funds
+ Non linked Par Gross NPA Ratio 2.54% 3.27%
+ Net NPA Ratio 0.00% 0.00%
+ Non linked Non Par Gross NPA Ratio 0.00% 0.07%
+ Net NPA Ratio 0.00% 0.00%
+ CRAC Gross NPA Ratio 0.00% 0.00%
+ Net NPA Ratio 0.00% 0.00%
+ Linked Gross NPA Ratio 12.56% 18.89%
+ Net NPA Ratio 0.00% 0.00%
+ Total Gross NPA Ratio 2.01% 2.56%
+ Total Net NPA Ratio 0.00% 0.00%
+ Shareholders’ Funds
+ Gross NPA Ratio 1.68% 0.00%
+ Net NPA Ratio 0.00% 0.00%
+21 Solvency Ratio (Within India business) 1.98 1.87
+22 Debt Equity Ratio NA NA
+23 Debt Service Coverage Ratio NA NA
+24 Interest Service Coverage Ratio NA NA
+25 Average ticket size in ` - Individual premium (Non- Single) 16,766.81 17,008.40
+  Previous Period’s Ratios are worked out on regrouped figures wherever necessary.
+  “NA” : Not available
+  # Can not be worked out.
+
+================ PAGE 465 (keywords: persistency) ================
+463
+   ** Persistency Ratios &Total Investments/(Capital + Reserves and Surplus) have been calculated as per revised IRDAI 
+guidelines
+  Note: All Ratios are in percentage form except the ratios stated below
+  a) Ratio of Policyholders’Fund to Shareholders’ Fund
+  b) Change in Net Worth is in ` Crore
+  c) Ratio of Surplus to Policyholders’ Fund
+  d) (Total Real Estate+Loans)/(Cash & Invested Assets)
+  e) Total Investments/(Capital+Reserves and Surplus)
+  f) Total affiliated Investments/(Capital+ Reservs and Surplus)
+  g) Average ticket size in ` - Individual premium (Non-Single)
+ 8) RELATED PARTY DISCLOSURE:
+  (Related Party Relationship as identified by the Corporation)
+  As per the Accounting Standard on Related Party Disclosures (AS 18) issued by the Institute of Chartered Accountants of 
+India, the related parties/joint ventures of the Corporation are as follows:
+  A) Joint Ventures:
+   Saudi Indian Company for Co-operative Insurance.
+  B) Associate Companies
+   LIC Housing Finance Ltd.
+   LICHFL Asset Management Company Ltd.
+   LIC Mutual Fund Asset Management Ltd.
+   LIC Mutual Fund Trustee Company Pvt. Ltd.
+   IDBI Bank Ltd.
+   IDBI Trusteeship Services Ltd.
+  C) Subsidiary Companies:
+   LIC Pension Fund Ltd.
+   LIC Card Services Ltd.
+   Life Insurance Corporation (Singapore) Pte. Ltd.
+   Life Insurance Corporation (Nepal) Ltd.
+   Life Insurance Corporation (International) B.S.C. (c)
+   Life Insurance Corporation (Lanka) Ltd
+   Life Insurance Corporation (LIC) of Bangladesh Ltd.
+
+================ PAGE 479 (keywords: solvency) ================
+477
+   iii) Outstanding balances with related parties as at 31.03.2024.
+Sl. 
+No. Name of the Related Party
+Nature of 
+Relationship 
+with the 
+Company
+Amount of Outstanding 
+Balances including 
+Commitments (` In Crore)
+Whether Payable / 
+Receivable
+2023-24 2022-23 2023-24 2022-23
+1 LIC Housing Finance Ltd. Associate 12907.45 0.12 Receivable Payable
+2 LIC Mutual Fund Asset Management Ltd. Associate 3090.87 0.85 Receivable Payable
+3 LICHFL Asset Management Co. Ltd. Associate 247.23 0.00 Payable Payable
+4 IDBI Bank Ltd. Associate 33,776.53 5,375.47 Receivable Receivable
+5 LIC Cards Services Ltd. Subsidiary 0.53 0.69 Receivable Receivable
+6 LIC Pension Fund Ltd. Subsidiary 50.30 0.00 Receivable N.A.
+7 IDBI Trusteeship Services Ltd. Associate 0.66 96.40 Payable Payable
+8 LIC Mutual Fund Trustee Co. Pvt. Ltd. Associate 0.0049 0.00 Receivable N.A.
+9 LIC OF BANGLADESH LTD. Subsidiary 0.00 1.15 N.A. Receivable
+ 9) Movement of Provisions:
+ (` in Crore)
+Particulars Current Year Previous Year
+1 Provision for reserve for solvency margin
+Opening Balance 14,943.06 14,943.06
+Addition during the year 0.00 0.00
+Deduction during the year 0.00 0.00
+Closing Balance 14,943.06 14,943.06
+ 10) Expenses of Management:
+  The Expenses of Management are in accordance with the Regulation of IRDAI (Expenses of Management of Insurer 
+transacting life insurance business) Regulation 2023.
+ 11) Disclosure on presentation of segmental Reporting:
+  Based on the primary segments identified under IRDA (preparation of Financial statements and auditors’ report of insurance 
+Companies) regulations 2002 (‘the regulations’) read with Accounting Standard 17 on “segmental reporting” notified under 
+section 133 of the Companies act 2013 and rules there under, the Corporation has classified and disclosed segmental 
+information separately for shareholders and policyholders. Accordingly the Corporation has prepared the Revenue 
+Account and the Balance Sheet for the primary business segments namely Participating Life Individual, Participating 
+Pension Individual, Participating Annuity Individual, Non Participating Life (Individual & Group), Non Participating Pension 
+(Individual & Group), Non Participating Annuity Individual, Non Participating Variable individual, Non Participating Health 
+individual, Non Participating Unit Linked and Capital Redemption and Annuity Certain Business (CRAC). The Corporation 
+operates in various geographical segments. (Annexure – I on segmental reporting).
+
+================ PAGE 487 (keywords: solvency, accounting policy) ================
+485
+ 26) The Corporation had changed its accounting policy in September, 2022 regarding transfer of amount pertaining to the 
+accretion of the available solvency margin from Non-Participating Policyholders account to Shareholders account and 
+accordingly transferred a total amount of ` 29,518.75 crore (net of tax) in the FY 2023-24 compared to ` 27,240.75 crore 
+in the FY 2022-23, which included an amount of ` 4,542.31 crore pertaining to the quarter ended March 31, 2022.
+ 27) Impairment of Investments:
+  The impairment in value of investments other than temporary diminution has been assessed for the period and accordingly 
+impairment provisions have been provided.
+  Provision/(reversal) for impairment loss recognized in the Revenue Account under the head Provision for diminution in the 
+value of investments (net).
+ 28) Earnings per Share (EPS):-
+Particulars As at 31.03.2024 As at 31.03.2023
+Earnings attributable to Shareholders (` in Crore) 40,675.79 36,397.39
+No. Of equity shares for calculation of EPS 6,32,49,97,701 6,32,49,97,701
+Basic EPS (`) 64.31 57.55
+Diluted EPS (`) 64.31 57.55
+ 29) Leases: - The Corporation has hired some properties for its offices and as staff quarters. The lease rentals amounting to  
+` 421.96 Crore (Previous year ` 404.80 Crore) debited to the Revenue Account for the year ended 31.03.2024.
+ 30) Accounting for Taxes on Income: - Provision for Income tax as at 31st March, 2024 is given below:-
+ (` in Crore)
+Particulars For the year ended March. 31, 2024 For the year ended March. 31, 2023
+Charged to Revenue Account 5,825.16 5,242.85
+Charged to Profit & loss Account 111.42 59.39
+Effective Tax Rate applicable for Life Insurance Business 14.56% 14.56%
+  * Note: - Provision for taxation is net of excess provision pertaining to earlier years written back.
+ 31) Non - Performing Assets:- Debt Portfolio
+ (` in Crore)
+Assets
+As at 31, March 2024 As at 31, March 2023
+Asset Provision Asset Provision
+Sub Standard 10.80 6.13 11.44 6.13
+Doubtful Assets 608.23 607.76 1,700.65 1,700.03
+Loss assets 10,078.50 10,078.50 10,319.27 10,319.27
+Total 10,697.53 10,692.39 12,031.36 12,025.43
+Standard 5,21,183.55 2,489.82 4,57,959.19 2,266.49
+Grand Total 5,31,881.08 13,182.21 4,69,990.55 14,291.92
+
+================ PAGE 491 (keywords: solvency) ================
+489
+ 36) Transfer of unclaimed dividend and corresponding shares to Investor Education and Protection Fund:
+  Transfer of Unclaimed dividend and corresponding shares to Investor Education and Protection Fund: Section 28C (5) 
+of the Life Insurance Corporation Act, 1956 provides that the amount remaining unclaimed and unpaid for a period of 
+seven years from the date it became due for payment in the Unpaid Dividend Account shall be transferred to the Investor 
+Education and Protection Fund established under sub-section (1) of section 125 of the Companies Act, 2013.
+  In terms of Section 28 C (6) of Life Insurance Corporation Act, 1956, all shares in respect of which dividend has not been 
+paid or claimed for seven consecutive years or more shall be transferred by the Corporation to the Investor Education and 
+Protection Fund.
+  As on March 31, 2024, the details of unclaimed dividend (if any) along with the due date for transfer to IEPF are given 
+below:
+Financial Year Interim / Final Dividend per Share (`) Date of Declaration Due date of transfer to IEPF
+2021-22 Final ` 1.50 per equity share September 27, 2022 October 26, 2029
+2022-23 Final ` 3.00 per equity share August 22, 2023 September 20, 2030
+2023-24 Interim ` 4.00 per equity share February 8, 2024 March 08, 2031
+ 37) Figures of the previous period/year have been regrouped wherever necessary to conform to the current periods’ 
+presentation. From Q4 of the FY 2023-24, the figures are disclosed in ‘` in crore’ as compared to ‘` in lakhs’ in the earlier 
+periods.
+ 38) Disclosure requirements as per Corporate Governance Guidelines
+  i) A description of the risk management architecture:
+   LIC has robust Enterprise Risk Management (ERM) framework to conduct business in an orderly fashion taking into 
+account the risks faced by the Corporation and controlling its business effectively with defined responsibilities and 
+adequate risk management procedures.
+   Board of Directors provide the overall guidance on Risk Management function which includes providing necessary 
+oversight on key risks and measures, approving the Enterprise Risk Management Policy, Cyber security policy, Risk 
+Appetite statement, Asset Liability Management (ALM) Policy and Business Continuity Plan (BCP) of the Corporation 
+on an annual basis.
+   In line with the IRDAI Guidelines, Corporation has constituted the Risk Management Committee of the Board (RMCB). 
+The RMCB looks after the risk management governance structure, reviews the risk management framework, risk 
+appetite and the risk mitigation plans for significant risks, identifies strategic risks emanating from changes in business 
+environment and regulations, oversees the compliance to regulatory requirements, all matters related to Asset Liability 
+Management, IT Security policy on annual basis, reviews regular updates on business continuity in line with the 
+Corporation’s Business Continuity Plan, solvency position of the Corporation, fraud monitoring, etc. on regular basis. 
+Further, all important matters which, in the view of the RMCB, require further strategic intervention from the Board are 
+brought to its knowledge in its meeting on a periodic basis.
+   An Internal Independent Committee, named as Committee of Executives on Risk Management (CERM) and Asset 
+Liability Management Committee (ALCO) has been constituted with Heads of key functional departments. Chief Risk 
+Officer (CRO) acts as the custodian of Enterprise Risk Management framework and guides the implementation of 
+the Enterprise Risk Management. Recommendations of the Committee of Executives on Risk Management & Asset 
+Liability Management are reported to RMCB by the CRO. CERM & ALCO supports the RMCB by supervising major 
+functions like establishing Enterprise Risk Management Policy, ALM Policy, Risk Appetite Statement, MIS for risk 
+reporting/risk control, key risks arising from strategic initiatives and changes in business environment or regulations, 
+risk assessment highlighting significant risks and risk mitigation plans thereof, review of operating risk environment 
+including Business Continuity Plan, review of solvency position of the Corporation on a regular basis, review of risk 
+related to IT security and Fraud Monitoring. A consolidated report on various issues discussed by the CERM & ALCO 
+and action taken thereon are reported to RMCB on quarterly basis.
+
+================ PAGE 587 (keywords: solvency) ================
+585
+LIFE INSURANCE CORPORATION OF INDIA
+MANAGEMENT REPORT FOR THE YEAR ENDED 31ST MARCH, 2024
+With respect to the operations of the Corporation for the year ended 31st March, 2024, the Management of the Corporation confirms, 
+certifies and declares as below:
+1. CERTIFICATE OF REGISTRATION
+ The Corporation has obtained the Certificate of Renewal of Registration from the Insurance Regulatory and Development 
+Authority of India and the same continues to be valid. The Corporation has complied with the terms and conditions of the 
+registration stipulated by the Authority.
+2. STATUTORY DUES
+ The Corporation confirms that all the dues payable to the statutory authorities have been duly paid within due dates, except 
+those which are being contested or disclosed under contingent liabilities in the notes to accounts forming part of the financial 
+statements.
+3. SHAREHOLDING PATTERN
+ The Corporation confirms that the shareholding pattern is with in accordance with the requirements of the Insurance Act, 1938 
+as amended by the Insurance Laws (Amendment), 2015 and the Life Insurance Corporation Act, 1956.
+ The detailed shareholding pattern is disclosed in Schedule 5A, forming part of financial statements. Further, the shareholding 
+pattern is in accordance with the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) 
+Regulations, 2015, and is available on the website of the Corporation.
+4. INvESTMENT OUTSIDE INDIA
+ The Corporation has not, directly or indirectly, invested outside India from the funds of the holders of policies, issued in India 
+during the year.
+5. SOLvENCY MARGIN
+ The Corporation has adequate assets to maintain its solvency margins as required by the Insurance Act, 1938 during the period 
+as stipulated under Section 64VA of the said Act and the IRDAI (Assets, Liabilities and Solvency Margin of Life Insurance 
+Business) Regulations, 2016.
+6. vALUATION OF ASSETS
+ The values of all the assets have been reviewed on the date of Balance-Sheet for any possible impairment provision/provision 
+for non performing asset and that in the opinion of the Management, the assets set forth in the Balance-Sheet are shown in 
+the aggregate at amounts not exceeding their realizable or market value under the headings “Loans”, “Investments”, “Agents 
+balances”, “Outstanding Premiums”, “Interest, Dividends and Rents outstanding”, “Interest, Dividends and Rents accruing but 
+not due”, “Amounts due from other persons or Bodies carrying on insurance business”, “Bills Receivable”, “Sundry Debtors”, 
+“Cash” and the several items specified under “Other Accounts”.
+7. APPLICATION AND INvESTMENTS OF LIFE INSURANCE FUNDS
+ No part of the life insurance fund has been directly or indirectly applied in contravention of the provisions of the Insurance Act, 
+1938 (4 of 1938) as amended by the Insurance Laws (Amendment) Act 2015, relating to the application and investment of the 
+Life Insurance Funds.
+8. OvERALL RISk ExPOSURE AND MITIGATION STRATEGIES
+ Life Insurance Corporation has robust Enterprise Risk Management framework to conduct its business in an orderly fashion, 
+taking into account the risks faced by the Corporation and ensuring adequate risk management procedures.
+
+================ PAGE 607 (keywords: solvency, change in accounting, accounting policy) ================
+605
+3. Emphasis of Matter:
+ We invite attention to the following notes under Schedule 15A(B):
+ a) Note No. 19 regarding the liability on account of additional contribution of ` 11,124.66 crore arising due to fresh pension 
+option to employees in the financial year 2019-20 is being provided over a period of five years commencing from the 
+financial year 2019-20 in accordance with the requisite approval dated July 6, 2020. Accordingly, the remaining amount 
+of ` 2,224.94 crore has been charged to Revenue Account for the year ended March 31, 2024.
+ b) Note No. 20 regarding, total additional contribution of ` 11,959.52 crore towards increase in family pension due to 
+amendment in LIC (Employees) Pension Rules 1995, out of which, the Corporation had already provided an amount of 
+` 2,679.15 crore during the quarter ended September 30, 2023. Pursuant to the approval received by the Corporation 
+during the quarter ended December 31, 2023, the remaining liability of ` 9,280.37 crore is being amortised over 20 
+quarters commencing from Q3 of the FY 2023-24 amounting to ` 464.02 crore per quarter. Accordingly, an amount of 
+` 464.02 crore has been charged to Revenue Account for the quarter ended March 31, 2024.The balance amount of  
+` 8,352.33 crore shall be amortised over the subsequent quarters upto Q2 of the FY 2028-29.
+ c) Note No. 21 regarding an amount of ` 7,230.09 crore in Par segment pertaining to excess Expenses of Management 
+for the FY 2022-23 shall be replenished from Shareholders’ account in equal annual instalments not exceeding three, 
+commencing from Q1 of the FY 2024-2025.The Corporation has obtained the requisite approval.
+ d) Note No. 22 regarding additional pension liability due to wage revision to employees of the Corporation amounting to  
+` 6,306.29 crore. Out of this, ` 829.19 crore has been recognized in the FY 2023-2024 in the respective segments and 
+balance amount of ` 5,477.10 crore pertaining to Par segment shall be charged to the Shareholders account over a 
+period of not exceeding three years commencing from the FY 2024-2025. The Corporation has obtained the requisite 
+approval.
+ e) Note No. 23 regarding the change in accounting policy in September, 2022 with respect to transfer of amount pertaining 
+to the accretion of the available solvency margin from Non-Participating Policyholders account to Shareholders account 
+and resultant transfer of total amount of ` 29,518.75 crore (net of tax) in the financial year 2023-24 compared to  
+` 27,240.75 crore in the FY2022-23, which included an amount of ` 4,542.31 crore pertaining to the quarter ended March 
+31, 2022.
+ Our opinion is not modified in respect of the above matters.
+Key Audit Matters
+4. Key audit matters are those matters that, in our professional judgment, were of most significance in our audit of the financial 
+statements of the current year. These matters were addressed in the context of our audit of the financial statements as a whole, 
+and in forming our opinion thereon, and we do not provide a separate opinion on these matters. We have determined the matter 
+below to be the key audit matter to be communicated in our report.
+Key audit matters How our audit addressed the key audit matters
+Classification and Valuation of Investments (31.03.2024:  
+` 49,75,514.19 crore (as reproduced from the report on the 
+audit of the Standalone Financial Statements)
+(Refer Schedule 8, 8A and 8B of the standalone financial 
+statements. Refer schedule 15A(A)6 to the standalone financial 
+statements for accounting policy.)
+The Corporation’s investment portfolio is bifurcated into linked 
+and non-linked. The investment portfolio forms significant 
+portion of the total assets of the Corporation.
+We have carried out the following key audit procedures:
+•	 Understood	the	Corporation’s	process	and	procedures	
+and tested controls to ensure proper classification and 
+valuation / impairment of investments. 
+•	 Tested	recording	of	investments	on	sample	basis	and	
+verified classification of investments and compliance with 
+Investment Regulations and policies approved by Board 
+of Directors of the Corporation.
+
+================ PAGE 636 (keywords: first year premium, renewal premium) ================
+634
+(` H$amo‹S> ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 H$mo g‘mßV 
+df© Ho$ {bE
+For the Year ended 
+March 31, 2024
+31 ‘mM©, 2023 H$mo g‘mßV 
+df© Ho$ {bE
+For the Year ended 
+March 31, 2023
+1 àW‘ dfu¶ àr{‘¶‘ 
+First year Premiums
+ 39,198.08  39,268.98 
+2 nadVu àr{‘¶‘ 
+Renewal Premiums
+ 2,54,281.35  2,43,870.43 
+3 EH$b àr{‘¶‘ Am¡a grEOr 
+Single Premiums & CAG
+ 1,84,041.62  1,93,493.38 
+Hw$b Total  4,77,521.05  4,76,632.79 
+AZwgyMr - 1 
+SCHEDULE - 1
+àr{‘¶‘
+PREMIUM
+
+================ PAGE 637 (keywords: first year premium, renewal premium) ================
+635
+(` H$amo‹S> ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 H$mo g‘mßV 
+df© Ho$ {bE
+For the Year ended 
+March 31, 2024
+31 ‘mM©, 2023 H$mo g‘mßV 
+df© Ho$ {bE
+For the Year ended 
+March 31, 2023
+àXÎm H$‘reZ / Commission paid
+grYm - àW‘ dfu¶ àr{‘¶‘ 
+Direct - First year premiums
+ 10,435.33  10,832.16 
+- nadVu àr{‘¶‘ 
+- Renewal premiums
+ 13,176.20  12,570.64 
+- EH$b àr{‘¶‘ 
+- Single premiums
+ 492.15  526.37 
+- AÝ¶ H$‘reZ 
+- Other Commission
+ 0.03  0.01 
+Omo‹S>o : ñdrH¥$V nwZ~u‘m na H$‘reZ / 
+Add : Commission on Re-insurance Accepted
+0.00 0.00
+KQ>mE§ : A§V[aV nwZ~u‘m na H$‘reZ / 
+ Less: Commission on Re-insurance Ceded
+0.70 (8.65)
+ewÕ H$‘reZ / Net Commission  24,103.01  23,937.83 
+{~Mm¡{b`mo H$mo BZm_ Am¡a nm{al{_H$ / Rewards and remuneration to 
+Intermediaries
+ 1,960.65  1,767.08 
+Hw$b H$‘reZ / Total Commission  26,063.66  25,704.91 
+H$‘reZ Ed§ n[al{‘H$ H$m {dVaU dma {dKQ>Z (nwZ©~r‘m H$‘reZ N>mo‹S>H$a) / 
+Channel wise break up of Commission and Rewards (Excluding 
+Reinsurance commission)
+ì`{ŠVJV EOo§Q> / Individual Agents  25,725.99  25,393.60 
+{ZJ{_V EOo§Q - AÝ`> / Corporate Agents-Others  25.51  22.65 
+{ZJ{_V EOo§Q - ~¡§H$> / Corporate Agents- Bank  168.48  174.85 
+~«moH$g©  / Brokers  6.24  6.28 
+gyú_ EOo§Q / Micro Agents  65.28  58.68 
+n«Ë`j ì`dgm` - Am°ZbmBZ / Direct bussiness- Online 0.00  0.00  
+n«Ë`j ì`dgm` - AÝ` / Direct bussiness- Others 0.00  0.00  
+gm_mÝ` godm Ho§$Ð / Common Service centre  47.49  18.93 
+do~ EJ«rJoQg© / Web Aggregators 0.00  0.00  
+$~r_m {dnUZ \$_© (AmB©.E‘.E’) / Insurance Marketing Firm (IMF)  25.16  21.03 
+AÝ` nm°B©Q Am°\$ goëg ng©Z - OrdZ ~r_m / Others: -Point of sales person-Life 
+Insurance
+ 0.21  0.24 
+Hw$b / TOTAL 26,064.36 25,696.26 
+AZwgyMr - 2 
+SCHEDULE - 2
+H$‘reZ ì¶¶
+COMMISSION EXPENSES
+
+================ PAGE 664 (keywords: solvency) ================
+662
+AZwgyMr - 14 
+SCHEDULE - 14
+àmdYmZ
+PROVISIONS
+(` H$amo‹S> ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 VH$
+As at March 31, 2024
+31 ‘mM©, 2023 VH$
+As at March 31, 2023
+1 H$amYmZ Ho$ {bE (KQ>mBE ^wJVmZ Ed§ ómoV na H$a H$Q>m¡Vr)
+For taxation (less payments and taxes deducted at source)
+0.00  0.00  
+2 àñVm{dV bm^m§e Ho$ {bE
+For proposed dividends
+0.00  0.00  
+3 bm^m§e {dVaU H$a Ho$ {bE
+For dividend distribution tax
+0.00  0.00  
+4 AÝ¶
+Others:
+emoYj‘Vm gr‘m Ho$ {bE AmajU H$m àmdYmZ
+Provision for reserve for solvency margin
+14,943.06 14,943.06 
+AÝ` àmdYmZ
+Other Provisions
+3.08 3.16 
+Hw$b / Total 14,946.14 14,946.22 
+AZwgyMr - 15 
+SCHEDULE - 15
+{d{dY ì¶¶
+MISCELLANEOUS EXPENDITURE
+(` H$amo‹S> ‘|) 
+(` in Crore)
+{ddaU 
+Particulars
+31 ‘mM©, 2024 VH$
+As at March 31, 2024
+31 ‘mM©, 2023 VH$
+As at March 31, 2023
+1 eo¶a / F$U-nÌ Omar H$aZo ‘| AZw‘V Ny>Q>
+Discount Allowed in issue of shares/debentures
+0.00  0.00  
+2 AÝ¶
+Others 
+0.00  0.00  
+Hw$b / Total 0.00  0.00  
+
+================ PAGE 671 (keywords: accounting policy) ================
+669
+  f) The financial statements of the Foreign Subsidiaries used in the consolidation are drawn up to the same reporting 
+date as that of the Corporation i.e., 31st March or up to 31st December, in case where the subsidiaries or associates 
+close their financial year on that date. The foreign subsidiaries have prepared their accounts in accordance with 
+International Financial Reporting Standards (IFRS) / Generally Accepted Accounting Principles (GAAP) as per the 
+required local laws of the respective country, resulting in some variations as compared to Indian GAAP followed by 
+the Corporation. For the purpose of preparing the CFS, accounting adjustments have not been made to align the 
+accounts of these entities to confirm with the accounting polices followed by the Corporation. The impact of difference 
+in accounting policy will not be material.
+  g) Financial Statements of Foreign Subsidiaries, being non-integral operations, have been converted into Indian Rupees 
+at following exchange rates:Revenue and Expenses: At the average of the year Assets and Liabilities: Closing rate 
+at the end of the financial year. The resultant translation exchange difference is transferred to “Foreign Currency 
+Translation Reserve”.
+  h) The net Surplus/deficit of the subsidiary/associate companies where investment is made from Policyholder Funds is 
+carried forward to Policyholders Reserves and the net Surplus/deficit of the subsidiary/associate companies where 
+investment is made from Shareholders Funds is routed through P&L Account and thereafter carried forward to 
+Shareholders Reserves.
+ d. use of estimates
+  The preparation of consolidated financial statements is in conformity with generally accepted accounting principles in 
+India (‘Indian GAAP’) requires that the Group’s management makes estimates and assumptions that affect the reported 
+amounts of income and expenses for the year, reported balances of assets and liabilities and disclosures relating to 
+contingent liabilities as on the date of the consolidated financial statements. The estimates and assumptions used in 
+the accompanying consolidated financial statements are based upon management’s evaluation of the relevant facts 
+and circumstances upto and as on the date of the consolidated financial statements. Actual results could differ from the 
+estimates. Any revision to the accounting estimates is accounted for prospectively.
+ e. Significant Accounting Policies:
+  1. Revenue Recognition
+    Premium income
+   a) Premiums are recognized as income when due, for which grace period has not expired and the previous 
+instalments have been paid. In case of Linked Business, the due date for payment is taken as the date when the 
+associated units are created.
+   b) Income from linked funds which includes fund management charges, policy administration charges, mortality 
+charges, etc. are recovered from linked fund in accordance with terms and conditions and recognized when due.
+   c) Premium ceded on re-insurance is accounted in accordance with the terms of the re-insurance treaty or in-
+principle arrangement with the re-insurer.
+    investment income
+   d) Interest income in respect of all government securities, debt securities including loans, debentures and bonds, 
+Pass Through Certificate (PTC), mortgage loans is taken credit to the Revenue Account as per the guidelines 
+issued by Insurance Regulatory and Development Authority.
+   e) In respect of purchase or sale of Government and other approved securities from secondary market, interest for 
+the broken period is paid / received on cash basis.
+   f) Interest, Dividend, Rent, etc. are accounted at gross value (before deduction of Income Tax)
+   g) In respect of loans, debentures and bonds, accrued interest as at the date of the balance sheet is calculated as 
+per method of calculation of simple interest mentioned in the loan document/information memorandum or such 
+other document. In respect of Government and other approved securities and mortgage loans, accrued interest 
+as at the date of balance sheet is calculated based on 360 days a year.
+
+================ PAGE 685 (keywords: solvency) ================
+683
+   c) Amounts remaining unclaimed for a period of 10 years along with all respective accretions to the fund are 
+deposited into the Senior Citizen Welfare Fund (SCWF) as per requirement of IRDAI regulations.
+  20. income arising from Available Solvency Margin (ASM) fund:
+   Income arising from Available Solvency Margin (ASM) fund, which is part of Non-Participating fund is treated as 
+Income of the respective accounting period under Non-Participating business. Consequently amount (net of Tax) 
+pertaining to the accretion on the ASM has been transferred from Non-Participating to Shareholders fund along with 
+equal amount of Assets.
+(B) NoteS to CoNSoliDAteD FiNANCiAl StAteMeNtS
+ 1. list of Subsidiaries/ Associates considered for preparation of Consolidated Financial Statements.
+  a. Subsidiary Companies
+Sr. 
+No. Name of Subsidiary Country of Incorporation
+LICI’s Direct Stake
+As at March 31,
+2024 2023
+1. LIC Pension Fund Ltd India 100.00% 100.00%
+2. LIC Cards Services Ltd. India 100.00% 100.00%
+3. Life Insurance Corporation (Singapore) Pte. Ltd Singapore 100.00% 100.00%
+4. Life Insurance Corporation (LIC) of Bangladesh Ltd. Bangladesh 83.33% 83.33%
+5. Life Insurance Corporation (Nepal) Ltd. Nepal 55.00% 55.00%
+6. Life Insurance Corporation (International) B.S.C. (c) Bahrain 99.66% 99.66%
+7. Life Insurance Corporation (Lanka) Ltd. Sri Lanka 90.91% 86.49%
+  b. Associates Companies
+Sr. 
+No. Name of Associates Country of  Incorporation
+LICI’s Direct Stake
+As at March 31,
+2024 2023
+1. LIC Housing Finance Ltd. India 45.24% 45.24%
+2. LICHFL Asset Management Company Ltd.(1) India 5.38% 5.38%
+3. LIC Mutual Fund Asset Management Ltd. India 44.61% 45.00%
+4. LIC Mutual Fund Trustee Pvt. Ltd. India 49.00% 49.00%
+5. IDBI Trusteeship Services Ltd. India 29.84% 29.84%
+6. IDBI Bank Ltd.(2) India 49.24% 49.24%
+   Notes:-
+   1. LIC Housing Finance Ltd. holds 94.62% of the outstanding shares in LICHFL Asset Management Company 
+Ltd. Therefore, LICI’s direct and indirect interest in LICHFL Asset Management Company Ltd, is 48.19% of the 
+outstanding shares.
+   2. In case of IDBI Bank Limited, the proportion of voting power held by LICI is 26% as at March 31, 2024 and March 
+31, 2023.
+
+================ PAGE 693 (keywords: solvency, profit after tax) ================
+691
+    3. In column of “No. of Board Members representing LICI”, None indicates there is no representative of LIC on 
+Board of Company.
+    4. LICI Direct Stake % is ratio of LIC direct equity holding in company to total outstanding shares of the 
+company as on date including number of shares underlying depository receipts.
+   iv. Where the Corporation has control but no economic benefits are available to the Corporation: As per 
+the Para 10 of AS 21 where the objective of control over entities is not to obtain economic benefits from their 
+activities, these are not considered for the purpose of preparation of consolidated financial statements. As the 
+Corporation does not obtain any economic benefits from LIC Golden Jubilee Foundation and Life Insurance 
+Corporation of India Provident Fund Trust hence the same has been excluded from consolidation as per the 
+provisions of Accounting Standard 21 issued by ICAI.
+   v. Where the Corporation has control but there exists long term restriction: As per para 38 of AS 27, entities 
+that operate under severe long-term restrictions which significantly impair its ability to transfer funds to the 
+parent should be excluded from consolidation. Saudi Indian Company for Co-operative Insurance (SICCI) or 
+Wafa Insurance is a Saudi Joint Stock Company established on 7th August 2007. LIC of India and Life Insurance 
+Corporation (International) B.S.C.(c), Bahrain currently holds 4.98% share each in SICCI, and the balance is held 
+by New India Assurance Company, others, and the public from the Kingdom of Saudi Arabia. Due to non-viability 
+in its business operations, SICCI is considering financial re-organization as per the local laws and the financial 
+statements for the past several years are also not available with the Corporation. SICCI has been suspended 
+from issuing insurance policies as it has failed to meet the solvency margin requirements. Accordingly, the 
+provision for permanent diminution in value of investment has been made in the Corporations books of accounts 
+hence excluded from consolidation.
+  d. Subsidiaries of which reporting date is different from that of liCi and the difference in reporting dates are as 
+follows:
+Sr. 
+No. Name of Entity Subsidiary Reporting Date LICI Reporting  Date
+1. Life Insurance Corporation (International) B.S.C. (c) As at December 31 As at March 31
+   Note: Latest available audited financial statements of the above subsidiary have been considered for consolidation 
+and adjustment for significant transaction between reporting date and consolidation date have been considered.
+   The financial statements of three foreign subsidiary companies i.e. LIC (Singapore) Pte. Ltd, LIC (Lanka) Ltd and LIC 
+Bangladesh Ltd are consolidated for incremental three months to coincide with the reporting period of LIC of India 
+(instead of accounting with lag of one quarter in the past). Accordingly, the current year’s total income is higher by  
+` 50.27 crores and net profit after tax is reduced by ` 5.14 crores respectively.
+  e. Following investments have been made in liC (lanka) ltd and liC Mutual Fund AMC ltd :
+   (i) An amount of `9.28 cr was invested in April 2023 in LIC (Lanka) Ltd, thus increasing share holding percentage 
+from 86.49 % to 90.91%.
+   (ii) An amount of `24.75 Crore was invested in Sept. 2023 from Shareholder fund in LIC MF AMC to purchase 
+Right Issue of 956 shares of face value `10,000 per share and share premium of `2,48,851 per share. Further in 
+Dec. 2023, LIC MF AMC allotted 1306 equity shares on preferential basis to IDBI AMC which reduced our stake 
+to 40.93%. Again in March, 2024 an amount of `24.99 crore was invested from Shareholder fund to purchase 
+preferential issue of 959 shares of face value 10000 per share and a share premium of `2,50,618 per share, thus 
+increasing the stake to 44.61% (Policyholder fund 32.17% & Shareholder fund 12.44%).
+
+================ PAGE 697 (keywords: renewal premium) ================
+695
+  The Valuation liability for Individual and Group policies in our books as at 31st March, 2024, has been calculated actuarially 
+for each policy by using Prospective Gross Premium Method of valuation. It is ensured that the reserve for each policy is 
+at least equal to the Guaranteed Surrender Value or Special Surrender Value, whichever is higher. It is also ensured that 
+negative reserve is set to zero while arriving at the reserve under a policy.
+  The unit liability in respect of Linked business is taken as the total Net Asset Value of the units as on the date of valuation. 
+The non-unit liability under the linked business is calculated using the discounted cash flow method. The liabilities are 
+calculated based on the valuation assumptions for interest, mortality, morbidity, withdrawal, expenses, inflation and 
+bonuses wherever applicable. The liability for Group Cash Accumulation schemes has been taken as the fund value of all 
+such schemes as at 31st March, 2024. The liability in respect of One Year Renewable Group Term Assurance schemes 
+has been arrived at as unearned risk premium based on period up to next Annual Renewal Date.
+  The valuation rates of interest used vary according to the type of plan and ranges from 5.20% to 7.38% p.a. depending on 
+the nature and term of the underlying assets and liabilities. Bonus rate assumptions have been aligned to be consistent 
+with the valuation rates of interest.
+  The mortality rates used are based on the published Indian Assured Lives Mortality (2012-14) Ultimate Table and Indian 
+Individual Annuitant Mortality (2012-15) Ultimate Table adjusted to reflect expected experience and allowance for margin 
+for adverse deviation. Morbidity rates are based on the Critical Illness Base Table (CIBT 93, UK) /Reinsurer’s incidence 
+rates, suitably modified for our use with margins included for prudence.
+  The expense assumption for valuation was arrived at either as a percentage of premiums or as per policy or a combination 
+of these. The renewal per policy expenses used for valuing individual business varies according to the type of Plan and 
+status of the policy and with an appropriate assumption for expense inflation. Renewal Premium related expenses in 
+respect of individual business include GST on premium, wherever applicable, depending on the type of Plan. While valuing 
+Participating policies, the allowance for applicable taxation and allocation of surplus to shareholders has been made by 
+appropriately rating up future Reversionary Bonuses reserved for the balance duration of the contract.
+  Additionally, reserves have been provided for liability in respect of Premium Waiver Benefit, Double Accident Benefit 
+including Permanent Disability Benefit, revival of paid up policies, reinstatement of policies which have not acquired paid 
+up value, immediate increase in expenses in case the office is closed for new business, AIDS/HIV, Incurred But Not 
+Reported deaths (IBNR), catastrophe etc.. The assumptions used for arriving at the reserves for above mentioned items 
+were determined based on a prudent assessment of the future experiences for the outstanding durations of the policies as 
+at the date of valuation allowing for margin for adverse deviation.
+  Further, in case of Linked Plans, where there is a guarantee at maturity, cost of such guarantee has been arrived at using 
+stochastic methods. For Bima Account II, the cost of interest guarantee has been provided. For Plans where there are 
+options which can be exercised by the policyholders, the most onerous option has been taken for valuing these options. 
+Fund for Future Appropriations (FFA) for both Non Linked and Linked lines of business has been provided in respective 
+lines of Business.
+  The Board of the Corporation had approved in Financial Year 2021-22, bifurcation of the Single fund into separate Par 
+and Non-Par funds as mandated under Section 24 of LIC Act, 1956, and the Surplus Distribution Policy required under the 
+amended Section 28 of LIC Act, 1956.
+  The Surplus Distribution Policy mandates the surplus distribution pattern for Par policies as 95:5 for the financial year 
+2021-22, 92.5:7.5 for the financial years 2022-23 and 2023-24, and 90:10 from financial year 2024-25 onwards and 0:100 
+for Non-Par policies from financial year 2021-22 onwards.
+
+================ PAGE 723 (keywords: solvency, accounting policy) ================
+721
+ 16. Assets Subject to Restructuring of liCi (` in Crore)
+Particulars As at 31.03.2024 As at 31.03.2023
+Total amount of loan assets subject to restructuring 566.11 329.94
+Total amount of standard assets subject to restructuring 15.44 238.94
+Total amount of sub standard assets subject to restructuring - -
+Total amount of doubtful & loss assets subject to restructuring 550.67 91.00
+ 17. Percentage of business sector-wise of liCi
+Particulars
+For the year ended
+31.03.2024 31.03.2023
+Rural business 47.72% 22.25%
+Urban business 52.28% 77.75%
+Social Sector (No. of Lives Insured in %) 5.73% 14.05%
+ 18. Figures of the previous period/year have been regrouped wherever necessary to conform to the current periods’ 
+presentation. From Q4 of the FY 2023-24, the figures are disclosed in ‘` in crore’ as compared to ‘` in lakhs’ in the earlier 
+periods.
+ 19. The liability on account of additional contribution of `11,124.66 crore arising due to fresh pension option to employees in 
+the financial year 2019-20 is being provided over a period of five years commencing from the financial year 2019-20 in 
+accordance with the requisite approval dated July 6, 2020. Accordingly, the remaining amount of `2,224.94 crore has been 
+charged to Consolidated Revenue Account for the year ended March 31, 2024.
+ 20. Out of the total additional contribution of `11,959.52 crore towards increase in family pension due to amendment in LIC 
+(Employees) Pension Rules 1995, the Corporation had already provided an amountof `2,679.15 crore during the quarter 
+ended September 30, 2023. Pursuant to the approval received by the Corporation during the quarter ended December 
+31, 2023, the remaining liability of `9,280.37 crore is being amortised over 20 quarters commencing from Q3 of the  
+FY 2023-24 amounting to `464.02 crore per quarter. Accordingly, an amount of ` 464.02 crore has been charged to 
+Consolidated Revenue Account for the quarter ended March 31, 2024. The balance amount of `8,352.33 crore shall be 
+amortised over the subsequent quarters upto Q2 of the FY 2028-29.
+ 21. An amount of `7,230.09 crore in Par segment pertaining to excess Expenses of Management for the FY 2022-23 shall 
+be replenished from Shareholders’ account in equal annual instalments not exceeding three, commencing from Q1 of the  
+FY 2024-2025. The Corporation has obtained the requisite approval.
+ 22. Additional pension liability due to wage revision to employees of the Corporation amounts to `6,306.29 crore. Out of this, 
+`829.19 crore has been recognized in the FY 2023-2024 in the respective segments and balance amount of `5,477.10 
+crore pertaining to Par segment shall be charged to the Shareholders account over a period of not exceeding three years 
+commencing from the FY 2024-2025. The Corporation has obtained the requisite approval.
+ 23. The Corporation had changed its accounting policy in September, 2022 regarding transfer of amount pertaining to the 
+accretion of the available solvency margin from Non-Participating Policyholders account to Shareholders account and 
+accordingly transferred a total amount of `29,518.75 crore (net of tax) in the FY 2023-24 compared to `27,240.75 crore in 
+the FY2022-23, which included an amount of `4,542.31 crore pertaining to the quarter ended March 31, 2022.
+ 24.  During Q4 of the FY 2023-24, based on management assessment, excess provision of income tax amounting to `7,692.59 
+crore pertaining to earlier years has been reversed and included under the head – “Other Income”.
+ 25. Other income includes interest amounting to `6,257.98 crore (Previous Year `6,626.98 crore) received during the current 
+financial year towards refund of income tax for the earlier financial years.
+
+================ PAGE 725 (keywords: first year premium, renewal premium) ================
+723
+ 26. Risk Retained and Re-insured (liCi):
+ (in %)
+Particulars
+For the year ended  
+31.03.2024
+For the year ended  
+31.03.2023
+Risk retained Risk Insured Risk retained Risk Insured
+First year premium 99.85 0.15 99.91 0.09
+Renewal premium 99.75 0.25 99.74 0.26
+Single premium 100.00 0.00 100.00 0.00
+  Note: The above data has been prepared based on the total premium earned and total premium reinsured by the 
+Corporation.
+ 27. Disclosures relating to discontinued policies (liCi) (` in Crore)
+Particulars For the year ended /  as at 31.03.2024 For the year ended /  as at 31.03.2023
+Fund for Discontinued Policies
+Opening Balance of Fund for Discontinued Policies 177.22 82.35
+Add: Fund of policies discontinued during the Year 558.01 235.69
+Less: Fund of policies revived/Paid during the Year 346.44 142.78
+Add: Net Income/Gains on Investment of the Fund 22.34 5.70
+Less: Fund Management Charges levied 1.53 0.55
+Less: Amount refunded to Policy Holders during the Year 1.73 3.19
+Closing Balance of Fund for Discontinued Policies 407.87 177.22
+  other Disclosures:
+Particulars
+New 
+Endowment 
+Plus (835)
+New 
+Endowment 
+Plus (935)
+SIIP  
+(852)
+Nivesh 
+Plus
+(849)
+New 
+Pension
+Plus (867)
+Index
+Plus (873)
+Number of policies discontinued 
+during the Year
+572
+(340)
+20,595
+(14,209)
+80,458
+(58,361)
+21
+(8)
+37,029
+(17369)
+5499
+(0)
+Percentage of discontinued to total 
+policies during the Year
+3.77
+(1.83)
+100
+(100)
+100
+(100)
+100
+(100)
+100
+(100)
+100
+(0)
+Number of policies revived during 
+the Year
+3
+(41)
+8,367
+(5,205)
+44,563
+(30,786)
+0
+(0)
+18,978
+(4363)
+1
+(0)
+Percentage of policies revived 
+during the Year
+0.52
+(12.05)
+40.63
+(36.63)
+55.39
+(52.75)
+0
+(0)
+51.25
+(25.12)
+0.02
+(0)
+Charges imposed on account of 
+discontinued policies (` in Crore)
+0.00
+(0.01)
+3.60
+(2.61)
+ 15.93
+(11.67)
+0.00
+(0.00)
+7.58
+(2.24)
+0.24
+(0)
+Charges readjusted on account of 
+revival of policies (` in Crore)
+0.00
+(0.00)
+1.58
+(1.03)
+9.13
+(6.34)
+0.00
+(0.00)
+4.30
+(0.58)
+0.00
+(0.00)
+  * Previous year figures are shown in bracket ( ).
+
+================ PAGE 729 (keywords: profit after tax, investment yield) ================
+727
+Sl. 
+No. Particular
+Up to the  
+quarter ended  
+31st March 2024
+Up to the  
+quarter ended  
+31st March 2023
+ d) Health NA NA
+ e) Variable Insurance NA NA
+  Non Participating:
+ a) Life (Individual and Group) 62.53% 91.91%
+ b) Annuity 153.76% 80.63%
+ c) Pension (Individual and Group) 37.53% 29.90%
+ d) Health 80.14% 73.03%
+ e) Variable Insurance 77.46% 72.28%
+   CRAC 82.04% 66.28%
+6. expense of Management to gross Direct Premium Ratio 15.57% 15.53%
+7. Commission Ratio (gross commission and Rewards paid to gross Premium) 5.46% 5.29%
+8. Business Development and Sales Promotion expenses to New Business Premium NA NA
+9. Brand/trade Mark usage fee/charges to New Business Premium NA NA
+10. Ratio of Policyholders’ Fund to Shareholders’ funds 62.73 97.34
+11. Change in net worth (Amount in ` Crore) 36,268.76 35,260.26
+12. growth in Networth 79.42% 338.74%
+13. Ratio of Surplus to Policyholders’ Fund 0.01 0.01
+14. Profit after tax / total income 4.74% 4.61%
+15. (total Real estate + loans)/(Cash & invested Assets) 0.03 0.03
+16. total investments/(Capital + Reserves and Surplus)** 60.62 92.64
+17. total Affiliated investments/(Capital + Reserves and Surplus) 0.57 1.02
+18. investment Yield - (gross and Net) - Fund wise and With/ Without realised gain *
+A Without unrealized gain
+Policyholder’s Fund:Non linked Par 8.59% 8.08%
+Non Par 9.60% 8.65%
+linked 9.71% 12.14%
+total 8.93% 8.29%
+Shareholder’s Fund 8.02% 6.48%
+B With unrealised gain
+Policyholder’s Fund:Non linked Par 17.89% 6.29%
+Non Par 19.43% 7.85%
+linked 27.31% 3.06%
+total 18.46% 6.78%
+Shareholder’s Fund 8.07% 5.39%
+
+================ PAGE 731 (keywords: persistency, 13th month) ================
+729
+Sl. 
+No. Particular
+Up to the  
+quarter ended  
+31st March 2024
+Up to the  
+quarter ended  
+31st March 2023
+19. Persistency Ratio - Premium Basis (Regular Premium/limited 
+Premium Payment under individual category) **
+For 13th month 77.66% 77.09%
+For 25th month 71.00% 69.93%
+For 37th month 65.47% 70.05%
+For 49th Month 66.31% 63.53%
+for 61st month 60.88% 61.80%
+Persistency Ratio - Premium Basis ( Single Premium/Fully 
+paid-up under individual category)
+For 13th month 99.51% 99.48%
+For 25th month 98.70% 98.95%
+For 37th month 97.79% 97.65%
+For 49th Month 96.50% 96.17%
+for 61st month 94.62% 94.88%
+Persistency Ratio - Number of Policy Basis ( Regular Premium/
+limited Premium Payment under individual category)
+For 13th month 66.99% 64.28%
+For 25th month 57.47% 56.97%
+For 37th month 52.50% 56.90%
+For 49th Month 53.23% 51.05%
+for 61st month 48.59% 49.86%
+Persistency Ratio - Number of Policy Basis ( Single Premium/
+Fully paid-up under individual category)
+For 13th month 99.52% 99.50%
+For 25th month 98.70% 98.69%
+For 37th month 97.28% 97.17%
+For 49th Month 95.92% 95.93%
+for 61st month 94.60% 94.54%
+20. NPA Ratio
+Policyholders’ Funds
+Non linked Par Gross NPA Ratio 2.54% 3.27%
+Net NPA Ratio 0.00% 0.00%
+Non linked Non Par Gross NPA Ratio 0.00% 0.07%
+Net NPA Ratio 0.00% 0.00%
+CRAC Gross NPA Ratio 0.00% 0.00%
+Net NPA Ratio 0.00% 0.00%
+
+================ PAGE 733 (keywords: solvency, persistency) ================
+731
+Sl. 
+No. Particular
+Up to the  
+quarter ended  
+31st March 2024
+Up to the  
+quarter ended  
+31st March 2023
+Linked Gross NPA Ratio 12.56% 18.89%
+Net NPA Ratio 0.00% 0.00%
+Total Gross NPA Ratio 2.01% 2.56%
+Total Net NPA Ratio 0.00% 0.00%
+Shareholders’ Funds
+Gross NPA Ratio 1.68% 0
+Net NPA Ratio 0.00% 0
+21. Solvency Ratio (Within india business) 1.98 1.87
+22. Debt equity Ratio NA NA
+23. Debt Service Coverage Ratio NA NA
+24. interest Service Coverage Ratio NA NA
+25. Average ticket size in ` - individual premium (Non-Single)  16,766.81  17,008.40
+  Previous Period’s Ratios are worked out on regrouped figures wherever necessary.
+  “NA” : Not available
+  # Can not be worked out.
+  ** Persistency Ratios &Total Investments/(Capital + Reserves and Surplus) have been calculated as per revised IRDAI 
+guidelines
+  Note: All Ratios are in percentage form except the ratios stated below
+  a) Ratio of Policyholders’Fund to Shareholders’ Fund
+  b) Change in Net Worth is in ` Crore
+  c) Ratio of Surplus to Policyholders’ Fund
+  d) (Total Real Estate+Loans)/(Cash & Invested Assets)
+  e) Total Investments/(Capital+Reserves and Surplus)
+  f) Total affiliated Investments/(Capital+ Reserves and Surplus)
+  g) Average ticket size in ` - Individual premium (Non-Single)
+ 29. Related Party Disclosure:
+  (Related Party Relationship as identified by the Corporation)
+  As per the Accounting Standard on Related Party Disclosures (AS 18) issued by the Institute of Chartered Accountants of 
+India, the related parties/joint ventures of the Corporation are as follows:
+  A) Joint Ventures:
+   Saudi Indian Company for Co-operative Insurance.
+  B) Associate Companies
+   LIC Housing Finance Ltd.
+   LICHFL Asset Management Company Ltd.
+   LIC Mutual Fund Asset Management Ltd.
+   LIC Mutual Fund Trustee Company Pvt. Ltd.
+   IDBI Bank Ltd.
+   IDBI Trusteeship Services Ltd.
+
+================ PAGE 747 (keywords: solvency) ================
+745
+ 30. Movement of Provisions (liCi): (` in Crore)
+Particulars As at 31 March, 2024 As at 31 March, 2023
+1. Provision for reserve for solvency margin
+Opening Balance 14,943.06 14,943.06
+Addition during the year 0.00 0.00
+Deduction during the year 0.00 0.00
+Closing Balance 14,943.06 14,943.06
+ 31. expenses of Management of liCi:
+  The Expenses of Management are in accordance with the Regulation of IRDAI (Expenses of Management of Insurer 
+transacting life insurance business) Regulation 2023.
+ 32. Disclosure on presentation of segmental reporting:
+  Based on the primary segments identified under IRDAI (Preparation of Financial Statements and Auditors’ report of insurance 
+Companies) Regulations 2002 (‘the regulations’) read with Accounting Standard 17 on “segmental reporting” notified under 
+section 133 of the Companies act 2013 and rules there under, the Corporation has classified and disclosed segmental 
+information separately for shareholders and policyholders. Accordingly the Corporation has prepared the Revenue 
+Account and the Balance Sheet for the primary business segments namely Participating Life Individual, Participating 
+Pension Individual, Participating Annuity Individual, Non Participating Life (Individual & Group), Non Participating Pension 
+(Individual & Group), Non Participating Annuity Individual, Non Participating Variable individual, Non Participating Health 
+individual, Non Participating Unit Linked and Capital Redemption and Annuity Certain Business (CRAC). The Corporation 
+operates in various geographical segments. Segmental Reporting of Consolidated financial statements are given in form 
+of Annexure I.
+ 33. Foreign exchange Reserve:
+  Operations carried out in Fiji, Mauritius and U.K. are of non-integral nature. While preparing consolidated financial 
+Statements, which includes foreign insurance subsidiaries, revenue account items are translated at average rate and 
+balance sheet items are translated at closing exchange rates. The exchange fluctuation reserve appearing in consolidated 
+financial statements is mentioned below:
+(` in Crore)
+Particulars
+As at March 31,
+2024 2023
+As per Schedule 6 Consolidated Statement of Reserves and Surplus (Shareholders) 331.52 310.28
+As per Schedule 6A: Consolidated Statement of Insurance Reserves (Policyholders) 4,318.94 4,208.94
+ 34. the Micro, Small and Medium enterprises Development Act, 2006:
+  According to information available with the management, on the basis of intimation received from suppliers, regarding 
+their status under the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED ACT), the corporation has 
+amounts due to Micro and Small Enterprises under the said Act as follows: 
+(` in Crore)
+Sr. 
+No. Particulars As at 31.03.2024 As at 31.03.2023
+1. Principal amount remaining unpaid to Micro, small & medium enterprise. Nil Nil
+2. Interest accrued on principal amount remaining unpaid as per 1 above. Nil Nil
+
+================ PAGE 757 (keywords: solvency) ================
+755
+ 48. Wage Revision of liCi:
+  Wage revision of the employees of the Corporation is done every five years and the last wage revision has become due on 
+August 01, 2022. The provision for the same has been made on the estimated basis as at March 31, 2024.
+ 49. Basis of revaluation of investment property (liCi):
+  Revaluation of investment (rented out) properties is being carried out once in three years as per IRDAI guidelines. The 
+revaluation of properties has been carried out in the financial year 2022-23. The basis adopted for revaluation of property 
+is as under:
+		•	The valuation of investment property has been carried out by Rent Capitalization Method considering the market rent.
+		•	Revaluation of investment properties having land alone without any building/structure has been revalued as per 
+current market value.
+  The Revaluation Reserve as at March 31, 2024 amounts to `14,839.06 Crore and as at March 31, 2023 amounts to 
+`14,835.23 Crore.
+ 50.  Deposits made under the local laws:
+  LICI has no deposits made under local laws. However, for deposits made by foreign entities, details are as under:-
+(` in Crores)
+Name Of The Foreign Subsidiary 31.03.2024 31.03.2023
+LIC (International) Bsc Bahrain 14.35 15.46
+LIC Bangladesh Ltd. 1.14 1.21
+total 15.49 16.67
+ 51. Disclosure requirements as per Corporate governance guidelines (liCi)
+  i. A description of the risk management architecture:
+   LIC has robust Enterprise Risk Management (ERM) framework to conduct business in an orderly fashion taking into 
+account the risks faced by the Corporation and controlling its business effectively with defined responsibilities and 
+adequate risk management procedures.
+   Board of Directors provide the overall guidance on Risk Management function which includes providing necessary 
+oversight on key risks and measures, approving the Enterprise Risk Management Policy, Cyber security policy, Risk 
+Appetite statement, Asset Liability Management (ALM) Policy and Business Continuity Plan (BCP) of the Corporation 
+on an annual basis.
+   In line with the IRDAI Guidelines, Corporation has constituted the Risk Management Committee of the Board (RMCB). 
+The RMCB looks after the risk management governance structure, reviews the risk management framework, risk 
+appetite and the risk mitigation plans for significant risks, identifies strategic risks emanating from changes in business 
+environment and regulations, oversees the compliance to regulatory requirements, all matters related to Asset Liability 
+Management, IT Security policy on annual basis, reviews regular updates on business continuity in line with the 
+Corporation’s Business Continuity Plan, solvency position of the Corporation, fraud monitoring, etc. on regular basis. 
+Further, all important matters which, in the view of the RMCB, require further strategic intervention from the Board are 
+brought to its knowledge in its meeting on a periodic basis.
+   An internal independent Committee, named as Committee of Executives on Risk Management (CERM) and Asset 
+Liability Management Committee (ALCO) has been constituted with Heads of key functional departments. Chief Risk 
+Officer (CRO) acts as the custodian of Enterprise Risk Management framework and guides the implementation of 
+the Enterprise Risk Management. Recommendations of the Committee of Executives on Risk Management & Asset 
+Liability Management are reported to RMCB by the CRO. CERM & ALCO supports the RMCB by supervising major 
+functions like establishing Enterprise Risk Management Policy, ALM Policy, Risk Appetite Statement, MIS for risk 
+reporting/risk control, key risks arising from strategic initiatives and changes in business environment or regulations, 
+risk assessment highlighting significant risks and risk mitigation plans thereof, review of operating risk environment 
+
+================ PAGE 759 (keywords: solvency) ================
+757
+including Business Continuity Plan, review of solvency position of the Corporation on a regular basis, review of risk 
+related to IT security and Fraud Monitoring. A consolidated report on various issues discussed by the CERM & ALCO 
+and action taken thereon are reported to RMCB on quarterly basis.
+   Information Security Steering Committee (ISSC) consisting of heads of departments of Central office, Chief Risk 
+Officer (CRO) and Chief Information Security Officer (CISO) oversees all Information and cyber security related 
+policies and procedures.
+  ii. Details of number of Death claims intimated, disposed off and pending with details of duration for individual 
+Business:
+Particulars
+As at 31.03.2024 As at 31.03.2023
+No. of claims ` In Crore No. of claims ` In Crore
+No. of claims outstanding at the beginning of the 
+year 675 305.87 2,282 360.15
+Add:
+No. of claims reported during the year 8,44,312 18,461.21 9,19,925 18,967.48
+less:
+No. of claims settled during the year 8,29,318 17,861.76  9,08,576 18,397.77
+No. of claims repudiated during the year 8,857 502.44 8,003 416.92
+No. of Claims rejected during the year 6,007 15.06 4,326 14.75
+No. of claims written back 530 43.77 627 192.32
+No. of claims outstanding at the end of the period 275 344.05 675 305.87
+Details of duration of outstanding claims
+Less than 3 months 198 317.75 655 174.27
+3 months to 6 months 77 26.30 20 131.60
+6 months to 1 year 0 0.00 0 0.00
+1 year and above 0 0.00 0 0.00
+total 275 344.05 675 305.87
+   The Corporation is adhering various IRDAI guidelines for settlement of claims and is in the process of improving the 
+claim submission process for timely recording and settlement of claims.
+  iii. Payments made to group entities from Policyholders Funds:
+   Refer Note 29 on Related Party Disclosure (LICI) under Notes to the Consolidated Financial statement.
+  iv. Disclosure on additional works given to auditors
+   Pursuant to clause 7.1 of Corporate Governance guidelines issued by IRDAI dated May 18, 2016, the additional 
+works (other than statutory/ internal audit) given to the auditors and the fees (excluding GST) are detailed below:
+(` in Crore)
+Name of Auditor
+As at 31.03.2024 As at 31.03.2023
+GST 
+Certification/ 
+Audit Fees
+Other 
+Certification 
+Fees
+GST 
+Certification/ 
+Audit Fees
+Other 
+Certification 
+Fees
+Batliboi & Purohit - 0.04 - 0.04
+total - 0.04 - 0.04
+
+================ PAGE 784 (keywords: value of new business, embedded value) ================
+782
+Results of Indian Embedded Value (IEV) and Value of New Business (VNB) of the Life 
+Insurance Corporation of India as at 31.03.2024
+ANNuALIzEd PREmIum EquIVALENt (APE) (IN INR CRs)
+Line of Business Amount 
+Individual Par 31392
+Individual Non par 7041
+Group 18537
+total 56970
+ Embedded Value of the Corporation - ` 7,27,344/- Crs (` 582,243/- Crs as at 31.03.2023)
+ Value of New Business – ` 9,583/- Crs (` 9,156/- Crs as at 31.03.2023)
+ New Business Margin – 16.8% (16.2% as at 31.03.2023)
+moVEmENt of IEV (IN INR CRs)
+INR in Crore
+5,82,243 9,583
+52,198 368 4,829
+95,464
+-4,427 -12,914 7,27,344
+Increase
+Opening IEV VONB Unwinding Operating  
+Experience 
+Variance
+Change in 
+Operating 
+Assumptions
+Economic  
+Assumptions 
+Change & 
+Variance
+Dividend  
+Payout
+Future 
+Charge to 
+SH Fund*
+Closing IEV
+Decrease
+Total
+* Future charge of INR 12,914 crores to shareholder’s fund over a period of 3 years starting from FY 2024-25, towards excess of 
+expenses over allowable limits as per regulatory approval
+
+================ PAGE 785 (keywords: value of new business, vnb margin, embedded value, persistency) ================
+783
+moVEmENt of VALuE of NEw BusINEss mARgIN (%)
+16.2%
+4.7%
+-4.4%
+0.3% 16.8%
+Increase Decrease Total
+VNB Margin FY 2022-23 VNB Margin FY 2023-24Impact of Business Mix Impact of Product Benefit Impact of Assumptions
+sensitivities
+Scenario Change in  em-bedded value Change in  new business margin
+Base results 727344 16.80%
+Reference rates   
+ An increase of 100 bps in the reference rates -0.4% 4.2%
+ A decrease of 100 bps in the reference rates -0.3% -7.7%
+Acquisition expenses   
+ 10% increase in acquisition expenses Not applicable -0.4%
+ 10% decrease in acquisition expenses Not applicable 0.4%
+maintenance expenses   
+ 10% increase in maintenance expenses -0.5% -0.7%
+ 10% decrease in maintenance expenses 0.5% 0.7%
+Persistency   
+ 10% increase in the  withdrawal rates -0.1% -0.6%
+ 10% decrease in the  withdrawal rates 0.1% 0.7%
+mortality/morbidity   
+ An increase of 5%  in the mortality/ morbidity rates 0.0% -0.1%
+ A decrease of 5% in the mortality/ morbidity rates 0.0% 0.1%
+taxation   
+Assumed tax rate increased to 25% -11.1% -2.2%
+Equity   
+Equity values decrease by 10% -7.2% -0.6%
+the methodology, assumptions and the results of Embedded Value have been reviewed by Bdo.
+
+================ PAGE 786 (keywords: annualised premium equivalent, embedded value, assets under management, first year premium) ================
+784
+AAUM Average Assets under Management
+AES Advanced Economies
+AGM Annual General Meeting
+AI Artificial Intelligence
+AIF Alternative Investment Fund
+ALM Asset Liability Management
+AMT Asset Management Tool
+ANANDA  Atma Nirbhar Agents New Business Digital 
+Application
+ANF Automated Non Forfeiture
+APA Annuity Per Annum
+APE Annualised Premium Equivalent
+APPS Auto Premium Payment System
+APS10 Actuarial Practice Standard 10
+AUM Assets Under Management
+BAC Building Advisory Committee
+BCM Business Continuity Measures
+BE Budget Estimate
+BG Bank Guarantee
+BHIM Bharat Interface for Money
+BoD Board of Directors
+BRSR  Business Responsibility & Sustainability 
+Report
+CERM  Committee of Executives on Risk 
+Management
+CIBT Critical Illness Base Table
+CIN Corporate Identity Number
+CISO Chief Information Security Officer
+CO Central Office
+COVID-19 Coronavirus Disease 2019
+CPGRAMS  Centralized Public Grievance Redress And 
+Monitoring System
+CPI Consumer Price Index
+CPSC or CSC Common Public  Service Centre
+CRAC  Capital Redemption and Annuity Certain 
+Business
+CRM Customer Relationship Management
+CRNHR Cost of Residual Non-Hedgeable Risks
+CSR Corporate Social Responsibility
+CTC Computer Training Centres
+DCMC Deposit Collection & Management Centre
+DRHP Draft Red herring Prospectus
+EBPP Electronic Bill Presentation and Payment
+ECLGS Emergency Credit Line Guarantee Scheme
+EDMS Enterprise Document Management System
+IEM Independent External Monitors
+EMDEs Emerging Market and Developing Economies
+E-NACH  Electronic National Automated Clearing 
+House
+ERM Enterprise Risk Management
+ETC Employee Training Centre
+ETCF Exchange Traded Currency Future
+ETF Exchange Traded Fund
+EV Embedded Value
+FCT Free Commercial Time
+FDI Foreign Direct Investment
+FEDAI  Foreign Exchange Dealers Association of 
+India
+FIMMDA  Fixed Income Money Market and Derivatives 
+Association of India
+FPI Foreign Portfolio Investors
+FYP First Year Premium
+FYPI First Year Premium Income
+GAAP Generally Accepted Accounting Principles
+GDP Gross Domestic Product
+GDS Global Depository Shares
+GJF Golden Jubilee Foundation
+GOI Government of India
+GRO Grievance Redressal Officer
+HCI Hyper Converged Infrastructure
+HOD Head of the Department
+
+================ PAGE 787 (keywords: embedded value, profit after tax) ================
+785
+IAI Institute of Actuaries of India
+IASB International Accounting Standard Board
+IBLNPS IDBI Bank Ltd. New Pension Scheme
+ICAI Institute of Chartered Accountants of India
+ICDS  Income Computation and Disclosure 
+Standards
+ICMS Integrated Complaint Management System
+IEV Indian Embedded Value
+IFRS International Financial Reporting Standards
+IGL IDBI Gilts Limited
+IGMS Integrated Grievance Management System
+IHFL IDBI Home Finance Limited
+IMF International Monetary Fund
+IMFs Insurance Marketing Firms
+INGRAM Integrated Grievance Redress Mechanism
+IO International Operations
+IPP Individual Pension Plan
+IRDAI  Insurance Regulatory and Development 
+Authority of India
+ISO  International Organization for 
+Standardization
+ISSC Information Security Steering Committee
+IT SD  Information Technology – Software 
+Development
+LAF Liquidity Adjustment Facility
+LC Letter of Credit
+LCA Life Cycle Perspective / Assessments
+LDB Land Development Bank
+LIC CSL LIC Cards Services Ltd.
+LICI Life Insurance Corporation of India
+LICMF BAF LIC MF Balanced Advantage Fund
+LMS Learning Management System
+LODR  Listing Obligations & Disclosures 
+Requirement
+MAT Minimum Alternate Tax
+MCA Ministry of Corporate Affairs
+MD&A Management Discussion and Analysis
+MDC Management Development Centre
+MF Mutual Fund
+MOF Ministry of Finance
+MPLS Multiprotocol Label Switching
+MSB Major Surgical Benefit
+MSF Marginal Standby Facility
+MSMED  Micro, Small and Medium Enterprises 
+Development
+MSP Medical Service Provider
+NBV Net Book Value
+NCH National Consumer Helpline
+NCO Notional Cash Option
+NEFT National Electronic Fund Transfer
+NRC Nomination & Remuneration Committee
+NSO National Statistical Office
+OLI Official Language Implementation
+P&GS Pension & Group Schemes
+PAN Permanent Account Number
+PAT Profit After Tax
+PE Provisional Estimates
+PIDPI  Public Interest Disclosure and Protection of 
+Informers
+PLI Production Linked Incentives
+PMJDY Pradhan Mantri Jan Dhan Yojana
+PMJJBY Pradhan Mantri Jeevan Jyoti Bima Yojana
+PMKMDY Pradhan Mantri Kisan Maan Dhan Yojana
+PMLVMDY  Pradhan Mantri Laghu Vyapari Maan Dhan 
+Yojana
+PMSYM Pradhan Mantri Shram Yogi Maan Dhan
+PMVVY Pradhan Mantri Vaya Vandana Yojana
+PPC Policyholders’ Protection Committee
+PRAGATI  Performance Review Application, Growth 
+And Trend Indicator
+PTC Pass Through Certificate
+PTR Port Turst
+RBI Reserve Bank of India
+RCs Reconstruction Companies
+
+================ PAGE 788 (keywords: value of new business) ================
+786
+RE Revised Estimates
+RMCB Risk Management Committee of the Board
+RTI Right to Information
+SA Sum Assured
+SAE Second Advance Estimates
+SASF Stressed Assets Stabilisation Fund
+SCs Securitisation Companies
+SCWF Senior Citizen Welfare Fund
+SEBI Securities and Exchange Board of India
+SIA Social Impact Assessments
+SIEM Security Information & Event Management
+SRC Stakeholders Relationship Committee
+SRs Security Receipts
+SSS Salary Saving Scheme
+STF State Financial Corporation
+TAT Turn Around Time
+TLTRO Targeted Long-Term Repo Operations
+UCS Ulip Centralization System
+UPI Unified Payments Interface
+USD United States Dollar
+VAW Vigilance Awareness Week
+VNB Value of New Business
+VRRR Variable Rate Reverse Repo
+WFH Work From Home
+WPC With Profit Committee
+WPI Wholesale Price Index
+WRP Weighted Received Premium
+WSB Water State Board
+YTM Yield to Maturity
+ZMRs Zonal Medical Referees
+ZTC Zonal Training Centre
+ZUS Zonal Underwriting Section
+

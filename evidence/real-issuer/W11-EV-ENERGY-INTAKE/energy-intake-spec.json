@@ -1,0 +1,190 @@
+{
+  "specId": "W11-EV-ENR-INTAKE-001",
+  "status": "CONFIRMED_BY_PA_OPERATOR_DOWNLOAD_AUTHORIZED",
+  "prepared": "2026-12-21",
+  "authorityContext": "PA-W11-VER-01 Gate Rev 7: sector.energy (IES-011) registered v3.0.0 PENDING_VERIFICATION. Wave-3 corpus spec (qualification/wave3-e06-corpus-spec.json, v0.4.0) requires for this engine one E-06 corpus over the 10 EM fields: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted. This worksheet prepares evidence intake ONLY; it authorises no download push, qualification, scoring, corpus freeze, or registry movement. Spec and registry are NOT mutated by this intake (deliverable constraint, SS16.574). Corpus top-level remains NOT_ASSEMBLED. Order per PA: Insurance SS16.567–69 -> Utilities SS16.570–573 -> Energy (this leg). PA slate + D01 confirmed 2026-12-21 (SS16.575): ONGC Leg 1 Primary, Oil India Leg 1 Backup, IOC Leg 2A Proof (FY24–FY26 each); standalone-primary scope; Coal India REFUSED_FAIL_CLOSED; Reliance/GAIL remain PENDING_PA_DECISION (no downloads). Operator downloads authorised to G:\\\\W05_Filings\\\\ENERGY\\\\raw; agent extraction only after evidence-branch push + re-hash (rule F1).",
+  "issuerSelection": {
+    "engineId": "sector.energy",
+    "ies": "IES-011",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "selectionBasis": "PROPOSED slate pending PA confirmation (no energy issuer is pinned anywhere in repo/registry/fixtures as of 2026-12-21; fixtures are synthetic providerIds). Slate mirrors the Utilities leg structure: Leg 1 Primary + Leg 1 Backup upstream E&P issuers (exercise liftingCost + reserveReplacement genuinely), Leg 2A Proof downstream issuer (evidences liftingCost/reserveReplacement NOT_APPLICABLE by archetype rule, productionGrowth on throughput/refining basis). Periods FY24–FY26 (3 vintages x 3 issuers = 9 core slots).",
+    "segmentSelectorValues": [
+      "integrated",
+      "upstream",
+      "midstream",
+      "downstream",
+      "renewables",
+      "utility"
+    ],
+    "proposed": [
+      {
+        "legPriority": "Leg 1 (Primary)",
+        "issuer": "Oil & Natural Gas Corporation",
+        "ticker": "ONGC",
+        "segment": "upstream",
+        "archetype": "UPSTREAM_EP",
+        "rationale": "Largest upstream E&P; expected to print lifting cost (USD/boe) and reserve replacement ratio in MD&A/reserves disclosure — exercises EM_LIFTING_COST_USD_BOE + EM_RESERVE_REPLACEMENT as REQUIRED_PRINT.",
+        "confirmedByPA": true,
+        "confirmedAt": "2026-12-21"
+      },
+      {
+        "legPriority": "Leg 1 (Backup)",
+        "issuer": "Oil India",
+        "ticker": "OIL",
+        "segment": "upstream",
+        "archetype": "UPSTREAM_EP",
+        "rationale": "Second upstream E&P; backup if ONGC prints are incomplete or a vintage filing is unresolvable. Same REQUIRED_PRINT rule.",
+        "confirmedByPA": true,
+        "confirmedAt": "2026-12-21"
+      },
+      {
+        "legPriority": "Leg 2A (Proof)",
+        "issuer": "Indian Oil Corporation",
+        "ticker": "IOC",
+        "segment": "downstream",
+        "archetype": "DOWNSTREAM_RM",
+        "rationale": "Refining/marketing major; evidences liftingCost (and proposed reserveReplacement) NOT_APPLICABLE on a governed non-upstream segment (PA 019) and productionGrowth on throughput basis. Never substituted with upstream values.",
+        "confirmedByPA": true,
+        "confirmedAt": "2026-12-21"
+      }
+    ],
+    "selectionStatus": "CONFIRMED_BY_PA_2026_12_21 (SS16.575) — worksheet rows carry selection_status CONFIRMED_BY_PA; operator downloads authorised."
+  },
+  "extractionScopeDecision": {
+    "status": "DECIDED_STANDALONE_PRIMARY_BY_PA_2026_12_21",
+    "recommendation": "DECIDED: standalone-primary statements; consolidated MD&A as context only. HPCL bleed-through excluded from the ONGC primary upstream leg (ONGC consolidated consolidates downstream HPCL). Applies slate-wide (IOC standalone primary too).",
+    "rationale": "Upstream purity: ONGC consolidated consolidates HPCL (downstream, 51.11% stake) — consolidated EBITDA/debt mixes segments, while lifting-cost/RRR prints are standalone-upstream disclosures in any case. Insurance E-06 used CONSOLIDATED scope; Energy spec text is scope-silent. PA to confirm before extraction; canonical derivation formulas are identical either way (mapping.ts)."
+  },
+  "requiredInputs": [
+    {
+      "inputId": "EM_LIFTING_COST_USD_BOE",
+      "field": "liftingCost",
+      "requirement": "REQUIRED_PRINT upstream only; NOT_APPLICABLE non-upstream (PA 019)",
+      "definition": "Upstream lifting cost, USD per barrel of oil equivalent, AS PRINTED (canonical EM_LIFTING_COST_USD_BOE, USD/boe).",
+      "locateIn": "MD&A / operational review / reserves & production disclosure in annual report (\"lifting cost\" USD/boe lines).",
+      "failClosed": "Absent on an upstream issuer = MISSING, never 0. INR-denominated cost prints are recorded verbatim and NOT converted (no unverified FX rate). Non-upstream = NOT_APPLICABLE by archetype rule; a downstream USD/boe print, if any, is context only."
+    },
+    {
+      "inputId": "EM_RESERVE_REPLACEMENT",
+      "field": "reserveReplacement",
+      "requirement": "REQUIRED_PRINT upstream; NOT_APPLICABLE non-upstream (PROPOSED — PA to confirm; spec mandates only liftingCost N/A evidence)",
+      "definition": "Reserves added over production (reserve replacement ratio, % or x as printed).",
+      "locateIn": "Reserves disclosure / MD&A (proved reserves additions vs production).",
+      "failClosed": "No RRR print = NOT_DISCLOSED for that vintage; never derived from production/reserve levels without a governed formula. Downstream: NOT_APPLICABLE (proposed)."
+    },
+    {
+      "inputId": "EM_PRODUCTION_GROWTH",
+      "field": "productionGrowth",
+      "requirement": "REQUIRED_PRINT (segment-specific)",
+      "definition": "Comparable segment production/generation/throughput YoY growth as printed; unlike energy streams never equated across segments.",
+      "locateIn": "MD&A operations review (upstream: crude+gas output growth; downstream: throughput/capacity-utilisation growth as printed).",
+      "failClosed": "Unprinted = NOT_DISCLOSED; units (MMT vs MMSCMD vs TMT) recorded verbatim per issuer/vintage."
+    },
+    {
+      "inputId": "EM_EBITDA_MARGIN",
+      "field": "ebitdaMargin",
+      "requirement": "DERIVED (canonical mapping formula)",
+      "definition": "EBITDA = PBT + finance costs + D&A; margin = EBITDA / revenue from operations (mapping.ts canonical). Scope per decision D01.",
+      "locateIn": "P&L statement lines; D&A/finance from printed P&L or CF adjustments (same cross-checks as Utilities)."
+    },
+    {
+      "inputId": "EM_REVENUE_GROWTH",
+      "field": "revenueGrowth",
+      "requirement": "DERIVED YoY",
+      "definition": "Revenue-from-operations growth t/t-1 on the D01 scope basis.",
+      "locateIn": "P&L comparatives."
+    },
+    {
+      "inputId": "EM_DEBT_EBITDA",
+      "field": "debtEbitda",
+      "requirement": "DERIVED",
+      "definition": "Gross debt (borrowings NC+current incl. current maturities as printed + lease liabilities) / canonical EBITDA.",
+      "locateIn": "Balance sheet + borrowings/lease notes; financing-liabilities reconciliation where printed."
+    },
+    {
+      "inputId": "EM_ROCE",
+      "field": "roce",
+      "requirement": "DERIVED",
+      "definition": "Return on capital employed per mapping canonical formula on printed EBIT/capital-employed components.",
+      "locateIn": "P&L + balance sheet; issuer-printed ROCE recorded as context only (bases differ)."
+    },
+    {
+      "inputId": "EM_TRANSITION_MIX",
+      "field": "transitionMix",
+      "requirement": "MAPPED (print-dependent)",
+      "definition": "Share of revenue/capex in qualifying low-carbon transition activities (renewables, green hydrogen, clean storage/EV infra; ordinary natural gas & LNG excluded).",
+      "locateIn": "MD&A/BRSR transition disclosures where quantified.",
+      "failClosed": "Unquantified prose = NOT_DISCLOSED; gas/LNG shares never counted as transition mix."
+    },
+    {
+      "inputId": "EM_FCF_YIELD_COMPONENTS",
+      "field": "fcfYield",
+      "requirement": "DERIVED (corpus pins components; price is a registry observation, not a filing)",
+      "definition": "(OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) components as printed in CF statement; yield computed downstream with R-6 price x shares.",
+      "locateIn": "Cash-flow statement (operating CF; capex = PPE/CWIP payments line as printed)."
+    },
+    {
+      "inputId": "EM_EV_EBITDA_COMPONENTS",
+      "field": "evEbitda",
+      "requirement": "DERIVED (corpus pins debt/cash/EBITDA components)",
+      "definition": "Gross-debt and cash components as printed (BS/CF); enterprise value computed downstream with market price.",
+      "locateIn": "Balance sheet borrowings/cash lines + CF financing reconciliation."
+    }
+  ],
+  "sidecarPolicy": {
+    "classes": {
+      "CORE_STATUTORY": "Annual report / filed financial statements PDF per issuer-vintage. Only class eligible for EM numeric extraction.",
+      "SIDECAR_ESG": "BRSR (Business Responsibility & Sustainability Reporting) filing. Context only (transition-mix prose possible); contributes no canonical numeric fields unless PA directs.",
+      "SIDECAR_NOTICE": "AGM/EGM notice PDFs. Context only; frequently the same AttachHis URL as the annual report (duplicate-URL alias -> dedup_of_slot).",
+      "SIDECAR_REGULATORY": "Tariff/regulatory orders (e.g. PNGRB for midstream). RESERVED class: no slots in the proposed slate (no midstream/utility issuer); activates only if PA adds one. 404/unresolvable = NOT_FOUND_404_FAIL_CLOSED with error text retained (GERC SS16.570 precedent)."
+    },
+    "separationRule": "Sidecars are slot-classed separately in the worksheet, never merged into core counts, and inherit fail-closed status from their primary slot when alias-resolved."
+  },
+  "quarantineRegister": {
+    "status": "Coal India REFUSED_FAIL_CLOSED (ruled SS16.575, no mining enum change). Reliance & GAIL remain QUARANTINED_PENDING_PA_DECISION — no downloads.",
+    "entries": [
+      {
+        "candidate": "Reliance Industries (hypothesised integrated)",
+        "reason": "Conglomerate scope (energy + petrochemicals + retail + telecom): governed segment string (integrated vs downstream) is a PA mapping decision; wrong segment selection changes frozen weights. If PA wants integrated-segment evidence, Reliance is the candidate — proposed Leg 2B (Proof-integrated), never a silent substitution for IOC.",
+        "ruleIfAdmitted": "Segment must match the governed enum exactly (integrated|upstream|midstream|downstream|renewables|utility); else REFUSED_FAIL_CLOSED.",
+        "ruling": "REMAINS_PENDING_PA_DECISION (SS16.575) — no downloads."
+      },
+      {
+        "candidate": "Coal India (hypothesised miner)",
+        "reason": "No mining segment in the governed enum; liftingCost/RRR/productionGrowth constructs do not map without PA calibration. Out-of-scope for E-06 as drafted.",
+        "ruling": "REFUSED_FAIL_CLOSED_BY_PA_2026_12_21 — no mining enum change; no slots, no downloads.",
+        "enforcement": "Any future mining inclusion requires a prior PA enum-governance act; until then REFUSED_FAIL_CLOSED stands."
+      },
+      {
+        "candidate": "GAIL (hypothesised midstream)",
+        "reason": "Midstream segment is in-enum and would activate the SIDECAR_REGULATORY class (PNGRB orders), but the E-06 spec text demands only upstream + non-upstream (integrated/downstream) evidence. Slate-expansion decision for PA.",
+        "ruleIfAdmitted": "Adds PNGRB tariff-order sidecar slots (404 fail-closed discipline applies).",
+        "ruling": "REMAINS_PENDING_PA_DECISION (SS16.575) — no downloads."
+      }
+    ]
+  },
+  "failClosedRules": [
+    "F1 UNATTACHED: no extraction from any PDF not pushed on an evidence branch and re-hashed by the agent (utilities >10MB precedent). Worksheet SHA-256 fields stay null until operator download; agent re-hash from origin objects must match or the slot quarantines FAIL_CLOSED.",
+    "F2 URL FAILURES: 404/unresolvable primary URL -> NOT_FOUND_404_FAIL_CLOSED with verbatim error text; fallback IR/NSE URL attempted and recorded, never silently substituted.",
+    "F3 ALIASES: duplicate-URL slots (AGM/BRSR same AttachHis as annual report) carry dedup_of_slot and inherit the primary status; aliases add no evidence.",
+    "F4 PDF VALIDITY: %PDF header check (is_pdf_header) + page count mandatory; HTML error pages posing as PDFs quarantine FAIL_CLOSED.",
+    "F5 LIFTING COST (PA 019): USD/boe AS PRINTED only upstream; absent upstream = MISSING never 0; INR prints recorded verbatim, NO FX conversion; downstream/integrated = NOT_APPLICABLE.",
+    "F6 SEGMENT GOVERNANCE: issuer subsector must match the governed enum exactly; ungoverned = REFUSED_FAIL_CLOSED quarantine (no engine execution on ungoverned segment).",
+    "F7 NO PROXIES: unprinted RRR/production/transition values = NOT_DISCLOSED; no estimates, no cross-segment substitution, no capex-share invention.",
+    "F8 SIDECARS: BRSR/AGM/regulatory sidecars contribute zero canonical EM numerics unless PA directs otherwise at extraction."
+  ],
+  "authAndSourceModes": {
+    "PRIMARY_BSE": "PUBLIC_GET_NO_AUTH — BSE corpfiling AttachHis direct PDF URL. Operator resolves the exact UUID URL at download time and records it verbatim in url_primary (agent must never fabricate AttachHis UUIDs).",
+    "FALLBACK_IR": "Issuer investor-relations annual-reports page static PDF (PUBLIC_GET_NO_AUTH). Same PDF bytes expected; SHA-256 adjudicates.",
+    "FALLBACK_NSE": "NSE announcements filing; may require COOKIE_SESSION (nseindia.com session cookie) — recorded in auth_mode when used; browser-downloaded files hashed identically."
+  },
+  "operatorInstructions": {
+    "stagingDir": "G:\\W05_Filings\\ENERGY\\raw\\",
+    "fileNaming": "<SLOT_ID>.pdf (e.g. ENR-L1-ONGC-FY24.pdf) — identical to worksheet slot_id",
+    "onDownloadRecord": "url_primary (verbatim), url_fallback/auth_mode if used, http_status, bytes, is_pdf_header, pages, sha256",
+    "pushPath": "PA-directed push via existing parameterised scripts/push-utilities-intake.ps1 (no new script): -SourceDir G:\\\\W05_Filings\\\\ENERGY\\\\raw -BundleDir evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw -BranchName evidence/energy-intake-raw -BaseBranch main -Files <the 13 slot PDFs>. Script prepares only, never merges. Agent re-hashes all files from origin objects before extraction (SS16.571 precedent); mismatch quarantines FAIL_CLOSED (F1).",
+    "holdPoint": "RELEASED SS16.575: operator downloads authorised for the 9 core + 4 sidecar slots ONLY (quarantined issuers: no downloads). Record per slot in the returned worksheet: url_primary verbatim, http_status, bytes, is_pdf_header, pages, sha256 (auth_mode/url_fallback if fallback used)."
+  },
+  "boundaries": "Corpus spec wave3-e06-corpus-spec.json v0.4.0 UNTOUCHED by this intake (no leg status change; sector.energy remains PENDING_VERIFICATION, no freeze block). Registry flags untouched. Prior freezes byte-untouched: KEC a467886; HDFCAMC bfa80c02…; LICI e21034d (SS16.569); Utilities E-06 bffa106/SS16.573 (fingerprint c073fadb…). PA-W11-VER-01 untouched. Custody raw-push-addendum.json (SS16.571) untouched. PR #876 stays open and unmerged. Top-level spec status NOT_ASSEMBLED."
+}

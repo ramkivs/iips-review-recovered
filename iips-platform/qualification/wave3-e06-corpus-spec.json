@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.2.0",
+  "specVersion": "0.8.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -14,11 +14,229 @@
       "requiredCorpora": [
         {
           "kind": "EV-2",
-          "description": "IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22 (revenue account / premium & claims) and non-life NL-30 forms, so IM-003/IM-004 paired NOT_APPLICABLE (non-life) and IM-007 persistency (life) are evidenced on filed figures, not synthetic ones."
+          "description": "IRDAI-filed annual returns per enrolled life and non-life issuer: life L-22 (revenue account / premium & claims) and non-life NL-30 forms, so IM-003/IM-004 paired NOT_APPLICABLE (non-life) and IM-007 persistency (life) are evidenced on filed figures, not synthetic ones.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerId": "LIC",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+            "fingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.569 (sealing SS16.568)",
+            "documentBinding": {
+              "FY24": {
+                "file": "LICI_FY24_NSE.pdf",
+                "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+                "pages": 792
+              },
+              "FY25": {
+                "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+                "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+                "pages": 804
+              },
+              "FY26": {
+                "file": "FY26_dhan_lodr_candidate.pdf",
+                "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+                "pages": 974,
+                "note": "LODR wrapper; report body from PDF p.39"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-002",
+              "IM-003",
+              "IM-004",
+              "IM-005",
+              "IM-006",
+              "IM-007"
+            ],
+            "locks": [
+              "IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER (no proxy)",
+              "IM-005 canonical = premium-basis 13th (77.66/74.84/74.64); policy-basis non-canonical sensitivity"
+            ],
+            "carriedCaveats": [
+              "FY26 Note 35/36 discount-amortisation policy bridge (RevAcct 10,958.97 cr; P&L 51.84 cr) — no blended series",
+              "ASM-accretion transfer amounts FY25/FY26 unlocated in-bundle (FY24 29,518.75 cr net of tax)",
+              "IM-008 context-only (unmapped); PAT par/non-par single split not printed as such"
+            ],
+            "outstandingLegs": [
+              "EV-2 non-life issuer leg (NL-30)",
+              "E-06 non-life issuer leg"
+            ]
+          },
+          "freezeNonLife": {
+            "issuerId": "ICICIGI",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+            "fingerprintSha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.584 (seal prep SS16.583; custody SS16.582)",
+            "documentBinding": {
+              "INSNL-L1-ICICIGI-FY24": {
+                "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+                "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+                "pages": 351,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY25": {
+                "file": "annual-report-fy2025.pdf",
+                "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+                "pages": 360,
+                "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY26": {
+                "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+                "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+                "pages": 366,
+                "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-001",
+              "IM-002",
+              "IM-007"
+            ],
+            "canonicalBasis": "DISCLOSED_AS_REPORTED entity regulatory prints (FORM B-RA + analytical annexures; FY24 Rs 000s, FY25/26 Rs lakhs); IM-001 headline basis per vintage (1/n from FY25); IM-007 printed EoM/GDPI direct-commission definition (LIC precedent).",
+            "locks": [
+              "IM-003 APE + IM-004 VNB NOT_APPLICABLE x3 (PA 001/002 archetype locks; never fabricated)",
+              "IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps; never substituted)",
+              "IM-001 combined locked as-reported 103.3/102.8/103.4 (1/n headlines FY25/26); n-basis + CAT-excl sensitivities non-canonical (PA call)",
+              "IM-007 printed EoM/GDPI 30/30.8/32 locked; FY24 29.8 comparative NOT promoted; net-basis derived non-canonical (PA call)",
+              "NL-30 form absence carried fail-closed; EV-2 interim evidence on AR FORM B-RA + annexures (PA call)"
+            ],
+            "carriedCaveats": [
+              "FY24 OpEx regroup delta Rs 8.12cr vs FY25-book comparative -- own-vintage governs (PA call)",
+              "E-06 insurance scope states CONSOLIDATED; canonicals are entity regulatory prints (only filed basis) -- scope flag for calibration owner",
+              "NIACL backup inactive unpushed; Star Health/GIC Re quarantined zero slots outside core fingerprint",
+              "IM-008 investment yield context-only (unmapped); FY25 8% 5-yr print pinned, others not located"
+            ],
+            "outstandingLegs": [
+              "NL-30 standalone return cure (operator push if publicly posted + verify) or carry fail-closed gap",
+              "Star Health (health) + GIC Re (reinsurance) archetype governance decisions -- no slots created",
+              "IM-007 derived-canonical question (gross/direct-commission components) -- held printed-canonical at freeze",
+              "Combined-ratio 1/n-vs-n canonical question -- held headline-as-reported at freeze"
+            ]
+          }
         },
         {
           "kind": "E-06",
-          "description": "Frozen E-06 real-filing observation corpus (one pinned annual period per issuer, CONSOLIDATED scope) covering IM-001..IM-008 for every enrolled issuer."
+          "description": "Frozen E-06 real-filing observation corpus (one pinned annual period per issuer, CONSOLIDATED scope) covering IM-001..IM-008 for every enrolled issuer.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerId": "LIC",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+            "fingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.569 (sealing SS16.568)",
+            "documentBinding": {
+              "FY24": {
+                "file": "LICI_FY24_NSE.pdf",
+                "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+                "pages": 792
+              },
+              "FY25": {
+                "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+                "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+                "pages": 804
+              },
+              "FY26": {
+                "file": "FY26_dhan_lodr_candidate.pdf",
+                "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+                "pages": 974,
+                "note": "LODR wrapper; report body from PDF p.39"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-002",
+              "IM-003",
+              "IM-004",
+              "IM-005",
+              "IM-006",
+              "IM-007"
+            ],
+            "locks": [
+              "IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER (no proxy)",
+              "IM-005 canonical = premium-basis 13th (77.66/74.84/74.64); policy-basis non-canonical sensitivity"
+            ],
+            "carriedCaveats": [
+              "FY26 Note 35/36 discount-amortisation policy bridge (RevAcct 10,958.97 cr; P&L 51.84 cr) — no blended series",
+              "ASM-accretion transfer amounts FY25/FY26 unlocated in-bundle (FY24 29,518.75 cr net of tax)",
+              "IM-008 context-only (unmapped); PAT par/non-par single split not printed as such"
+            ],
+            "outstandingLegs": [
+              "EV-2 non-life issuer leg (NL-30)",
+              "E-06 non-life issuer leg"
+            ]
+          },
+          "freezeNonLife": {
+            "issuerId": "ICICIGI",
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+            "fingerprintSha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.584 (seal prep SS16.583; custody SS16.582)",
+            "documentBinding": {
+              "INSNL-L1-ICICIGI-FY24": {
+                "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+                "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+                "pages": 351,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY25": {
+                "file": "annual-report-fy2025.pdf",
+                "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+                "pages": 360,
+                "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+              },
+              "INSNL-L1-ICICIGI-FY26": {
+                "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+                "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+                "pages": 366,
+                "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "IM-001",
+              "IM-002",
+              "IM-007"
+            ],
+            "canonicalBasis": "DISCLOSED_AS_REPORTED entity regulatory prints (FORM B-RA + analytical annexures; FY24 Rs 000s, FY25/26 Rs lakhs); IM-001 headline basis per vintage (1/n from FY25); IM-007 printed EoM/GDPI direct-commission definition (LIC precedent).",
+            "locks": [
+              "IM-003 APE + IM-004 VNB NOT_APPLICABLE x3 (PA 001/002 archetype locks; never fabricated)",
+              "IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps; never substituted)",
+              "IM-001 combined locked as-reported 103.3/102.8/103.4 (1/n headlines FY25/26); n-basis + CAT-excl sensitivities non-canonical (PA call)",
+              "IM-007 printed EoM/GDPI 30/30.8/32 locked; FY24 29.8 comparative NOT promoted; net-basis derived non-canonical (PA call)",
+              "NL-30 form absence carried fail-closed; EV-2 interim evidence on AR FORM B-RA + annexures (PA call)"
+            ],
+            "carriedCaveats": [
+              "FY24 OpEx regroup delta Rs 8.12cr vs FY25-book comparative -- own-vintage governs (PA call)",
+              "E-06 insurance scope states CONSOLIDATED; canonicals are entity regulatory prints (only filed basis) -- scope flag for calibration owner",
+              "NIACL backup inactive unpushed; Star Health/GIC Re quarantined zero slots outside core fingerprint",
+              "IM-008 investment yield context-only (unmapped); FY25 8% 5-yr print pinned, others not located"
+            ],
+            "outstandingLegs": [
+              "NL-30 standalone return cure (operator push if publicly posted + verify) or carry fail-closed gap",
+              "Star Health (health) + GIC Re (reinsurance) archetype governance decisions -- no slots created",
+              "IM-007 derived-canonical question (gross/direct-commission components) -- held printed-canonical at freeze",
+              "Combined-ratio 1/n-vs-n canonical question -- held headline-as-reported at freeze"
+            ]
+          }
         }
       ]
     },
@@ -31,7 +249,103 @@
       "requiredCorpora": [
         {
           "kind": "E-06",
-          "description": "Frozen E-06 corpus from standard Ind AS filings proving all 8 fields on real issuers, including saidi (SAIDI/SAIFI reliability disclosures) on regulated-electric issuers; ipp-merchant NOT_APPLICABLE path (rateBaseGrowth + saidi) evidenced on a merchant issuer; multi-utility saidi remains fail-closed by design and must be shown refused, not waived."
+          "description": "Frozen E-06 corpus from standard Ind AS filings proving all 8 fields on real issuers, including saidi (SAIDI/SAIFI reliability disclosures) on regulated-electric issuers; ipp-merchant NOT_APPLICABLE path (rateBaseGrowth + saidi) evidenced on a merchant issuer; multi-utility saidi remains fail-closed by design and must be shown refused, not waived.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerIds": [
+              "TORNTPOWER",
+              "CESC",
+              "JSWENERGY"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl-corpus-manifest.json",
+            "fingerprintSha256": "c073fadb8b63a00a61f74c207a19b2c0dff98f5704fcaa2ccc2ae9aaa6e421ea",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.573 (re-seal SS16.572; partial seal SS16.570; custody SS16.571)",
+            "documentBinding": {
+              "UTL-L1-TOR-FY24": {
+                "file": "UTL-L1-TOR-FY24.pdf",
+                "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+                "pages": 497
+              },
+              "UTL-BRSR-TOR-FY25": {
+                "file": "UTL-BRSR-TOR-FY25.pdf",
+                "sha256": "425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+                "pages": 49,
+                "note": "ESG sidecar (BRSR); no UT numeric fields"
+              },
+              "UTL-L1B-CES-FY24": {
+                "file": "UTL-L1B-CES-FY24.pdf",
+                "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+                "pages": 261
+              },
+              "UTL-L1B-CES-FY26": {
+                "file": "UTL-L1B-CES-FY26.pdf",
+                "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+                "pages": 298
+              },
+              "UTL-L1-TOR-FY25": {
+                "file": "UTL-L1-TOR-FY25.pdf",
+                "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+                "pages": 527
+              },
+              "UTL-L1-TOR-FY26": {
+                "file": "UTL-L1-TOR-FY26.pdf",
+                "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+                "pages": 592
+              },
+              "UTL-L1B-CES-FY25": {
+                "file": "UTL-L1B-CES-FY25.pdf",
+                "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+                "pages": 314
+              },
+              "UTL-L2A-IPP-FY24": {
+                "file": "UTL-L2A-IPP-FY24.pdf",
+                "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+                "pages": 581
+              },
+              "UTL-L2A-IPP-FY25": {
+                "file": "UTL-L2A-IPP-FY25.pdf",
+                "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+                "pages": 721
+              },
+              "UTL-L2A-IPP-FY26": {
+                "file": "UTL-L2A-IPP-FY26.pdf",
+                "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+                "pages": 379
+              }
+            },
+            "fieldsFrozen": [
+              "ebitdaMargin",
+              "revenueGrowth",
+              "debtEbitda",
+              "ffoDebt",
+              "allowedRoe"
+            ],
+            "canonicalBasis": "Canonical mapping derivations on as-filed statements — standalone licensed-entity (Torrent, CESC), consolidated group (JSW Energy MERCHANT_IPP); CESC margin incl. regulatory income canonical (ex-regulatory sensitivity carried); JSW FY26 EBITDA pre-exceptional canonical (post-exceptional sensitivity carried); allowedRoe frozen as printed disposition (Torrent FY24 vintage 14% GERC; all other issuer-vintages NOT_DISCLOSED).",
+            "locks": [
+              "UT-001 (saidi) NOT_DISCLOSED_AS_REPORTED — REGULATED_DISCOM qualitative only, no numeric proxy; Tata Power x3 REFUSED_FAIL_CLOSED (MULTI_UTILITY), excluded from core fingerprint",
+              "UT-003 (rateBaseGrowth) NOT_DISCLOSED — no RAB levels printed; capital-employed proxy forbidden, not substituted",
+              "JSW Energy UT-001/UT-003 NOT_APPLICABLE_MERCHANT_IPP + PPA_HEAVY_PROXY (92% long-term PPA prints); FY26 Note 43 business-combination step-up caveat",
+              "allowedRoe: GERC 14% frozen FY24-vintage print only (FY25/FY26 NOT_DISCLOSED_IN_VINTAGE; CERC transmission 15.50% not substituted); CESC allowed-RoE % unprinted (ratio-table ROE is not allowed ROE)",
+              "omEfficiency NOT_DISCLOSED_AS_REPORTED all vintages — no manufactured percentage"
+            ],
+            "carriedCaveats": [
+              "GERC tariff slots UTL-TARIFF-L1-FY25/FY26 NOT_FOUND_404_FAIL_CLOSED — outside core fingerprint; SAIDI/RAB natural source unfetched",
+              "CESC canonical margin includes regulatory income (FY24 +1,496.36 cr; FY25 +1,134.80 cr; FY26 +534.51 cr); ex-regulatory variants carried as sensitivities",
+              "JSW FY26 exceptional item -65.19 cr below canonical pre-exceptional EBITDA (post-exceptional margin 58.13% sensitivity)",
+              "Tata Power x3 REFUSED_FAIL_CLOSED — bound via operator-manifest hash only, excluded from core fingerprint preimage by archetype rule"
+            ],
+            "outstandingLegs": [
+              "E-06 MULTI_UTILITY (Tata Power) leg REFUSED_FAIL_CLOSED — UT-001 refused by archetype rule; no extraction, not frozen",
+              "GERC/WBERC tariff-order source for UT-001 SAIDI numeric + UT-003 RAB levels (404 slots) — PA direction pending",
+              "CESC allowed-RoE/O&M-efficiency basis calibration (WBERC reads carry no printed %)"
+            ]
+          }
         }
       ]
     },
@@ -44,7 +358,121 @@
       "requiredCorpora": [
         {
           "kind": "EV-3",
-          "description": "Five boundary-adjacent issuers straddling the CM-001 AUM band edges, so the INR_CRORE ladder is verified at its boundaries on filed AUM."
+          "description": "Five boundary-adjacent issuers straddling the CM-001 AUM band edges, so the INR_CRORE ladder is verified at its boundaries on filed AUM.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerIds": [
+              "KOTAKAMC",
+              "AXISAMC",
+              "TATAAMC",
+              "SUNDARAMAMC",
+              "BARODABNP"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-corpus-manifest.json",
+            "fingerprintSha256": "7b8b9521333910b0f39b07393022e299435e22b2948f4bcd9baf23c663182a5b",
+            "signedOffAt": "2026-12-22",
+            "trackerRef": "SS16.598 (complete reseal SS16.596; custody close SS16.597; seal SS16.595)",
+            "documentBinding": {
+              "EV3-AXISAMC-FY24": {
+                "file": "AXISAMC_FY24.pdf",
+                "sha256": "62d1452675a616f403ff9d6c5e92d0675a528d91cf92c041ef2f061282aee7d5",
+                "pages": 103
+              },
+              "EV3-AXISAMC-FY25": {
+                "file": "AXISAMC_FY25.pdf",
+                "sha256": "2707a5d16490f2f63864f13e6bdc97f04f5a73ca167f979845a52044dea2c2a6",
+                "pages": 102
+              },
+              "EV3-AXISAMC-FY26": {
+                "file": "AXISAMC_FY26.pdf",
+                "sha256": "72cfc102d689496e7ab52e441c410dd1b921aed804b2951b6c6ac3c99a37e1fb",
+                "pages": 954
+              },
+              "EV3-BARODABNP-FY24": {
+                "file": "BARODABNP_FY24.pdf",
+                "sha256": "56f260c5eea65b92e76656cf0dcfdc4d57182b89d46bfd42d37452886f27bc8b",
+                "pages": 57
+              },
+              "EV3-BARODABNP-FY25": {
+                "file": "BARODABNP_FY25.pdf",
+                "sha256": "5de9ef0333a8df8daa3741f72bd4e381a8f5a41aa3127010990df78b0a4e119f",
+                "pages": 59
+              },
+              "EV3-BARODABNP-FY26": {
+                "file": "BARODABNP_FY26.pdf",
+                "sha256": "fe2de0e2ad6a8f2aec2132b2a16454b0fc28bcbcbe1f37631b6817d5afbfde7f",
+                "pages": 70
+              },
+              "EV3-KOTAKAMC-FY24": {
+                "file": "KOTAKAMC_FY24.pdf",
+                "sha256": "305cacdd7e1d1eb1ac9079bbbc4a426d99efae8e894444ed413dc3c0c69829b2",
+                "pages": 107
+              },
+              "EV3-KOTAKAMC-FY25": {
+                "file": "KOTAKAMC_FY25.pdf",
+                "sha256": "7ce0a08ec5883ddbe046b0e8ce063f6c95dd97dd1dc7e2655cb204ff206940a7",
+                "pages": 105
+              },
+              "EV3-KOTAKAMC-FY26": {
+                "file": "KOTAKAMC_FY 2025-26.pdf",
+                "sha256": "c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
+                "pages": 105
+              },
+              "EV3-SUNDARAMAMC-FY24": {
+                "file": "SUNDARAMAMC_FY24.pdf",
+                "sha256": "33e91cf150ea4b4e99066481fe6f2d4a0249b9465bc6a05ea7e56993258a1658",
+                "pages": 136
+              },
+              "EV3-SUNDARAMAMC-FY25": {
+                "file": "SUNDARAMAMC_FY25.pdf",
+                "sha256": "15c70162b28aa7dd069eed42d5bec350b2cbbf49276e3900e971ea7fcb8d0e95",
+                "pages": 132
+              },
+              "EV3-SUNDARAMAMC-FY26": {
+                "file": "SUNDARAMAMC_FY26.pdf",
+                "sha256": "e3fce46c6dc3b18d10c2b46209b3ed8f91f320ef2d4a5695bd87440f254e2500",
+                "pages": 128
+              },
+              "EV3-TATAAMC-FY24": {
+                "file": "TATAAMC_FY24.pdf",
+                "sha256": "ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
+                "pages": 60
+              },
+              "EV3-TATAAMC-FY25": {
+                "file": "TATAAMC_FY25.pdf",
+                "sha256": "031f53ab0e080dfba8b8bc8df4fdcfe86af0afb17f41bdd2efc4d19fc2a4eae9",
+                "pages": 63
+              },
+              "EV3-TATAAMC-FY26": {
+                "file": "TATAAMC_FY26.pdf",
+                "sha256": "d966ae5e206b4adb7302ab4543dde0ae27f6380225059eddce4cc2ffa19985ad",
+                "pages": 148
+              }
+            },
+            "fieldsFrozen": [
+              "CM-001",
+              "CM-002"
+            ],
+            "canonicalBasis": "TIERED filed bases (never blended): Q4-QAAuM-basis print where filed (PA-PH-A-08); full-year AAUM where no Q4 print (labeled full-year-average basis); closing AUM sensitivity. Ladder itself approved SS16.473 (PA-W11-SCORE-02) -- this corpus verifies band edges on filed AUM, sets no bands.",
+            "locks": [
+              "CM-001 tiering locked: Q4 tier Kotak FY25 487000 (QAAUM-labeled, lakh-rounded), Axis FY24 275166 (Q4 category sum), Baroda MF AAuM Jan-Mar 35646/45541/54608; AAUM tier Kotak FY24 346000 + FY26 570000, Axis FY26 359741.54, Sundaram 57334.33/64746.18/72312.38, Tata FY26 217692.18; closing tier Axis 306990/323683.72, Sundaram 55654.65/63217.14/66135.06 (PA call SS16.598)",
+              "Edge crossings locked as filed findings: Kotak crosses 500000 above in FY26 (570000, band90); Baroda crosses 50000 above in FY26 (54608, band60); Tata crosses 200000 above in FY26 on AAUM basis (217692.18 vs FY25 comparative 177082.19 below)",
+              "CM-002 canonical closing growth locked where closing series complete (Axis FY26 +5.4379%; Sundaram FY25 +13.5882% / FY26 +4.6157%); AAUM/Q4-basis growths frozen as non-canonical sensitivities (PA call)",
+              "Tata FY24/FY25 freeze-as-is: FS-only bundles captured, NOT_DISCLOSED own-vintage on all bases (PA confirmed proceed; FY25 AAUM carried as FY26-book comparative sensitivity only; directors-AR recapture remains an optional future completion, not a freeze condition)",
+              "CM_AUM gloss tension carried unresolved to calibration owner: operatingMetrics \"Closing AUM as reported\" vs mapping CM-001 calibration FY-end Q4 QAAuM basis (PA-PH-A-08) -- all bases recorded separately in sealed extraction"
+            ],
+            "carriedCaveats": [
+              "Cross-book label shifts recorded (Kotak FY25 QAAUM 4.87L vs FY26-book comparative AAUM 4.69L; Sundaram FY24 rounded 57424 vs precise 57334.33; Baroda FY24 narrative 35464 vs table 35646) -- own-vintage governs",
+              "Kotak FY25 QAAUM print lakh-rounded (487000 +-500) -- below 500000 edge on any rounding; FY26 570000 (1dp lakh, +-5000) above edge robustly",
+              "AMFI reference values context only (PA-PH-A-08 prohibition); no amfiindia.com canonical source"
+            ],
+            "outstandingLegs": []
+          }
         },
         {
           "kind": "E-06",
@@ -81,6 +509,99 @@
               "E-06 brokerage/wealth mixed-disclosure leg (CM-001/CM-002 NOT_APPLICABLE renormalisation) not yet frozen",
               "EV-3 five boundary-adjacent issuer corpus not yet assembled"
             ]
+          },
+          "freezeBrokerageE06": {
+            "issuerIds": [
+              "ANGELONE",
+              "NUVAMA",
+              "MOTILALOFS"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-corpus-manifest.json",
+            "fingerprintSha256": "6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+            "signedOffAt": "2026-12-22",
+            "trackerRef": "SS16.590 (complete seal SS16.588; custody SS16.586/SS16.589; intake SS16.585)",
+            "documentBinding": {
+              "CME06-L1-ANGEL-FY24": {
+                "file": "ANGELONE_FY24.pdf",
+                "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+                "pages": 313,
+                "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf"
+              },
+              "CME06-L1-ANGEL-FY25": {
+                "file": "ANGELONE_FY25.pdf",
+                "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+                "pages": 177,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf"
+              },
+              "CME06-L1-ANGEL-FY26": {
+                "file": "ANGELONE_FY26.pdf",
+                "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+                "pages": 194,
+                "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf"
+              },
+              "CME06-L2-MOTILAL-FY24": {
+                "file": "MOTILALOFS_FY24.pdf",
+                "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+                "pages": 400,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf"
+              },
+              "CME06-L2-MOTILAL-FY25": {
+                "file": "MOTILALOFS_FY25.pdf",
+                "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+                "pages": 424,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf"
+              },
+              "CME06-L2-MOTILAL-FY26": {
+                "file": "MOTILALOFS_FY26.pdf",
+                "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+                "pages": 476,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf"
+              },
+              "CME06-L2-NUVAMA-FY24": {
+                "file": "NUVAMA_FY24.pdf",
+                "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+                "pages": 411,
+                "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf"
+              },
+              "CME06-L2-NUVAMA-FY25": {
+                "file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+                "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
+                "pages": 354,
+                "source_url": "https://www.nuvama.com/wp-content/uploads/2025/08/Nuvama-Annual-Report-FY-24-25-1.pdf"
+              },
+              "CME06-L2-NUVAMA-FY26": {
+                "file": "SEAnnualReport.pdf",
+                "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
+                "pages": 225,
+                "source_url": "https://www.nuvama.com/wp-content/uploads/2026/09/SEAnnualReport.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "CM-004",
+              "CM-005",
+              "CM-006"
+            ],
+            "canonicalBasis": "CONSOLIDATED canonical per intake basis rule, issuer pins: Angel One `brokerage`, Nuvama singular `wealth-management`, Motilal Oswal `brokerage` (FY24-FY26). CM-004 printed/mirrored ex-D&A sets (Angel 60.19/62.14/64.55; Motilal 41.71/45.39/42.81; Nuvama FY24 62.0/FY25 55/FY26 56 as-printed on issuer Net-Revenue definition).",
+            "locks": [
+              "CM-004: printed/mirrored ex-D&A sets locked (Angel 60.19/62.14/64.55; Motilal 41.71/45.39/42.81; Nuvama printed 62.0/55/56); incl-D&A, Motilal FY26 ex-commodity-gross-up and Nuvama gross-computed (definition-mismatch) sensitivities non-canonical (PA call SS16.590)",
+              "CM-006: Angel printed turnover share 17.1/19.5/20.2 and Motilal FY25 printed 8.1 locked; Motilal FY26 derived-delta 8.5 non-canonical; NOT_DISCLOSED where absent (Nuvama x3, Motilal FY24) (PA call)",
+              "CM-005: Motilal FY26 printed annuity 60% locked; NOT_DISCLOSED elsewhere; fees-share sensitivities non-canonical (PA call)",
+              "CM-001/CM-002 NOT_APPLICABLE x9 (renormalisation to CM-006 per PA-B4-NA-02); AMC-arm AUMs segment-context only -- never entity CM_AUM, never blended with HDFCAMC; CM-001 machine applicability-block gap flagged to calibration owner (PA call)",
+              "SEBI F&O regime shift (Oct/Nov 2024) + treasury FV gains + Motilal commodity gross-up tagged non-canonical sensitivities; no blended series (PA call)"
+            ],
+            "carriedCaveats": [
+              "Comparative regroups recorded (Nuvama FY24 fees-expense split in FY25 book; Motilal FY24 in FY25 book; Angel D&A 0.51Mn) -- own-vintage prints govern",
+              "CM-008 NOT_DISCLOSED x9 (DECLARED_UNUSED); CM-003/CM-007 UNMAPPED context-only",
+              "Groww INACTIVE_BACKUP + 360ONE QUARANTINED_PENDING_OVERLAP_AUDIT: zero slots/downloads, excluded from core preimage"
+            ],
+            "outstandingLegs": [
+              "EV-3 five boundary-adjacent issuer corpus not yet assembled"
+            ]
           }
         }
       ]
@@ -94,7 +615,115 @@
       "requiredCorpora": [
         {
           "kind": "E-06",
-          "description": "Frozen E-06 corpus over the 10 EM fields, including the heavier operating disclosures: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted."
+          "description": "Frozen E-06 corpus over the 10 EM fields, including the heavier operating disclosures: reserve replacement ratio and lifting cost (upstream) on filed figures; liftingCost NOT_APPLICABLE evidenced on a non-upstream issuer (integrated/downstream), never substituted.",
+          "status": "FROZEN_PARTIAL",
+          "freeze": {
+            "issuerIds": [
+              "ONGC",
+              "OIL",
+              "IOC"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-corpus-manifest.json",
+            "fingerprintSha256": "9f3ebbe0d1ffcdd5c11555da91153b0bdbc579efe801d7bbff1e271beca2fd7f",
+            "signedOffAt": "2026-12-21",
+            "trackerRef": "SS16.578 (seal prep SS16.577; custody SS16.576)",
+            "documentBinding": {
+              "NRG-L1-ONG-FY24": {
+                "file": "NRG-L1-ONG-FY24.pdf",
+                "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+                "pages": 712
+              },
+              "NRG-L1-ONG-FY25": {
+                "file": "NRG-L1-ONG-FY25.pdf",
+                "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+                "pages": 684
+              },
+              "NRG-L1-ONG-FY26": {
+                "file": "NRG-L1-ONG-FY26.pdf",
+                "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+                "pages": 684
+              },
+              "NRG-L1B-OIL-FY24": {
+                "file": "NRG-L1B-OIL-FY24.pdf",
+                "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+                "pages": 474
+              },
+              "NRG-L1B-OIL-FY25": {
+                "file": "NRG-L1B-OIL-FY25.pdf",
+                "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+                "pages": 472
+              },
+              "NRG-L1B-OIL-FY26": {
+                "file": "NRG-L1B-OIL-FY26.pdf",
+                "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+                "pages": 572
+              },
+              "NRG-L2A-IOC-FY24": {
+                "file": "NRG-L2A-IOC-FY24.pdf",
+                "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+                "pages": 454
+              },
+              "NRG-L2A-IOC-FY25": {
+                "file": "NRG-L2A-IOC-FY25.pdf",
+                "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+                "pages": 473
+              },
+              "NRG-L2A-IOC-FY26": {
+                "file": "NRG-L2A-IOC-FY26.pdf",
+                "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+                "pages": 448
+              },
+              "NRG-BRSR-ONG-FY25": {
+                "file": "NRG-BRSR-ONG-FY25.pdf",
+                "sha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+                "pages": 55,
+                "note": "BRSR sidecar; zero EM numerics (F8)"
+              },
+              "NRG-AGM-ONG-FY25": {
+                "file": "NRG-AGM-ONG-FY25.pdf",
+                "sha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+                "pages": 24,
+                "note": "AGM notice sidecar; zero EM numerics (F8)"
+              },
+              "NRG-AGM-ONG-FY26": {
+                "file": "NRG-AGM-ONG-FY26.pdf",
+                "sha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+                "pages": 12,
+                "note": "AGM notice sidecar; zero EM numerics (F8)"
+              }
+            },
+            "fieldsFrozen": [
+              "ebitdaMargin",
+              "revenueGrowth",
+              "debtEbitda",
+              "roce",
+              "reserveReplacement"
+            ],
+            "canonicalBasis": "Canonical mapping derivations on standalone-primary statements (PA D01 SS16.575; ONGC INR million converted x0.1 to Rs crore); EBITDA/ROCE pre-exceptional canonical (post-exceptional sensitivities carried); reserveReplacement as printed per vintage basis; ROCE PA 037 closing form at D01 scope (scope flag carried).",
+            "locks": [
+              "liftingCost MISSING upstream x6 (PA 019; no USD/boe print, no FX conversion, never 0); IOC NOT_APPLICABLE_DOWNSTREAM",
+              "reserveReplacement OIL-FY25 NOT_DISCLOSED_IN_VINTAGE (FY26 comparative 0.94 not promoted — PA calibration call); IOC NOT_APPLICABLE",
+              "productionGrowth + transitionMix NOT_DISCLOSED_AS_REPORTED canonical x9 (PA calibration call; IOC refining +5.44% derived sensitivity + ONGC Rs 1,006.50M renewable-capex print non-canonical context only)",
+              "NRG-BRSR-ONG-FY26 UNATTACHED_FAIL_CLOSED; attached BRSR/AGM sidecars zero EM numerics (F8)"
+            ],
+            "carriedCaveats": [
+              "D01 standalone-primary vs PA 037 consolidated ROCE evidence text — scope flag for calibration owner at PA-W11-VER-01",
+              "OIL-FY24/IOC-FY25 exceptional items below canonical pre-exceptional EBITDA (post-exceptional sensitivities carried)",
+              "Coal India REFUSED_FAIL_CLOSED (no mining enum); Reliance/GAIL PENDING_PA_DECISION — zero slots, outside core fingerprint",
+              "Source URLs unrecorded by operator — content bound by SHA-256 custody chain (SS16.576/SS16.577)"
+            ],
+            "outstandingLegs": [
+              "E-06 quarantined issuers: Coal India REFUSED_FAIL_CLOSED (no enum governance); Reliance (integrated?) + GAIL (midstream?) PENDING_PA_DECISION — no slots created",
+              "BRSR-FY26 sidecar cure (push+verify) or carry UNATTACHED_FAIL_CLOSED (zero numerics either way, F8)",
+              "liftingCost print source (upstream USD/boe) — no attached filing prints it; future canonical record is a PA 018/019 calibration decision",
+              "productionGrowth derived-from-levels promotion question (PA 018) — held NOT_DISCLOSED at freeze"
+            ]
+          }
         }
       ]
     }

@@ -1,0 +1,80 @@
+{
+  "specId": "INSURANCE-INTAKE-V1",
+  "wave": "Wave-3",
+  "sector": "Insurance",
+  "issuerId": "LIC",
+  "status": "EXTRACTED_PARTIALLY_FAIL_CLOSED",
+  "liveQualificationAllowed": false,
+  "provenance": "Updated 2026-12-21 (tracker SS16.568): three operator PDFs hash-verified (SHA-256/bytes/pages exact vs PA binding values); PDFs operator-side, dumps + extraction in bundle (HDFCAMC precedent).",
+  "sourceManifest": {
+    "documents": [
+      {
+        "file": "LICI_FY24_NSE.pdf",
+        "bytes": 10640975,
+        "pages": 792,
+        "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+        "container": "supplied as LICI_FY24_NSE.zip.txt (ZIP); inner PDF verified"
+      },
+      {
+        "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+        "bytes": 8835857,
+        "pages": 804,
+        "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+        "container": "plain PDF"
+      },
+      {
+        "file": "FY26_dhan_lodr_candidate.pdf",
+        "bytes": 11549718,
+        "pages": 974,
+        "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+        "container": "supplied as .7z.txt (7z); LODR wrapper — report body from PDF p.39 (bookmark Final_334926_LIC_AR_2025-26); printed = PDF - 40"
+      }
+    ],
+    "documentsOnHand": 3,
+    "pdfCustody": "Operator-side PDFs (not committed); SHA-256-bound in lici-corpus-manifest.json; page dumps in bundle."
+  },
+  "fields": [
+    {
+      "field": "IM-001",
+      "inputId": "IM_COMBINED_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-002",
+      "inputId": "IM_SOLVENCY_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-003",
+      "inputId": "IM_APE",
+      "requirement": "REQUIRED (life only)"
+    },
+    {
+      "field": "IM-004",
+      "inputId": "IM_VNB",
+      "requirement": "REQUIRED (life only)"
+    },
+    {
+      "field": "IM-005",
+      "inputId": "IM_PERSISTENCY",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-006",
+      "inputId": "IM_EMBEDDED_VALUE",
+      "requirement": "MAPPED (optional)"
+    },
+    {
+      "field": "IM-007",
+      "inputId": "IM_EXPENSE_RATIO",
+      "requirement": "REQUIRED"
+    },
+    {
+      "field": "IM-008",
+      "inputId": "IM_INVESTMENT_YIELD",
+      "requirement": "UNMAPPED (context only)"
+    }
+  ],
+  "nextArtifactOwed": "PA freeze decision on sealed corpus (lici-corpus-manifest.json + fingerprint); extractionRef updated.",
+  "extractionRef": "lici-extraction.json"
+}

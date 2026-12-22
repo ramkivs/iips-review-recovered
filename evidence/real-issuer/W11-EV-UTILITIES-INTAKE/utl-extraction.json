@@ -1,0 +1,528 @@
+{
+  "extractionId": "UTL-W11-EV-UTILITIES-INTAKE-EXTRACT-001",
+  "status": "COMPLETE_ATTACHMENT_EXTRACTED_FAIL_CLOSED_AWAITING_PA_FREEZE_DECISION",
+  "prepared": "2026-12-21",
+  "scope": "Standalone (licensed-entity) financial statements as printed for Torrent/CESC; JSW Energy consolidated group statements (MERCHANT_IPP operating group). Consolidated MD&A aggregates noted as context only where they differ.",
+  "derivationBasis": "Canonical mapping derivations: EBITDA = PBT + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION; EBITDA margin = 100*EBITDA/REVENUE_FROM_OPERATIONS; revenue growth YoY on revenue from operations; gross debt = borrowings (NC+current incl. current maturities as printed) + lease liabilities (W07 aggregate as printed lines); FFO = OPERATING_PROFIT_BEFORE_WORKING_CAPITAL - INCOME_TAX_PAID - FINANCE_COSTS_PAID (as printed CF lines), FFO/debt = 100*FFO/gross debt. JSW: same formulas on consolidated statements; EBITDA on profit-before-tax pre-exceptional-item (FY26 exceptional -65.19 cr recorded as sensitivity). Re-seal SS16.572: complete attachment (10/10 core PDFs), still fail-closed on UT-001/UT-003/allowed-RoE/O&M.",
+  "items": [
+    {
+      "inputId": "UM_SAIDI",
+      "field": "UT-001 (SAIDI)",
+      "archetypeRule": "REGULATED_DISCOM: required where printed",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached discom docs (incl. FY25/FY26 vintages SS16.572); JSW NOT_APPLICABLE_MERCHANT_IPP",
+      "locators": [
+        {
+          "issuer": "Torrent FY24",
+          "pdfPage": 54,
+          "note": "Qualitative only: 'SAIDI and SAIFI recorded significant reduction' — no numeric values printed in attached AR"
+        },
+        {
+          "issuer": "CESC FY24",
+          "pdfPage": 143,
+          "note": "System deployment mention ('Automated Reliability Indices monitoring System (SAIDI/SAIFI)') — no values"
+        },
+        {
+          "issuer": "CESC FY26",
+          "note": "Zero SAIDI/SAIFI hits full-text sweep"
+        },
+        {
+          "issuer": "Torrent BRSR FY25",
+          "note": "Zero hits (ESG sidecar)"
+        },
+        {
+          "issuer": "Torrent FY25",
+          "pdfPage": 30,
+          "note": "Qualitative only: distribution loss FY25 10.03%, AT&C 9.72% same page; SAIDI/SAIFI \"reduced indices\" prose — no numeric reliability values printed"
+        },
+        {
+          "issuer": "Torrent FY26",
+          "note": "Zero SAIDI/SAIFI hits full-text sweep"
+        },
+        {
+          "issuer": "CESC FY25",
+          "note": "Zero SAIDI/SAIFI hits full-text sweep (qualitative system context pp.47/53)"
+        },
+        {
+          "issuer": "JSW FY24/FY25/FY26",
+          "note": "NOT_APPLICABLE_MERCHANT_IPP design lock; PPA-heavy prints (FY24 PDF p.178 92% long-term PPA; FY26 PDF p.15 92% long-term PPA)"
+        }
+      ],
+      "verificationNote": "FAIL-CLOSED: no SAIDI/SAIFI numbers extracted or estimated in ANY vintage attached (FY24-FY26 discoms + BRSR sidecar; SS16.572 sweeps: Torrent FY25 2 qualitative mentions p.30, Torrent FY26 0 hits, CESC FY25 0 hits). Regulator tariff filings are the natural source — both GERC slots remain 404_NOT_FOUND (see slot matrix). Torrent loss/AT&C percentages recorded as context, never SAIDI substitutes."
+    },
+    {
+      "inputId": "UM_ALLOWED_ROE",
+      "field": "allowedROE",
+      "values": {
+        "TOR-FY24": 14
+      },
+      "disposition": "PRESENT Torrent FY24 vintage only (GERC cost-plus post-tax RoE 14% for distribution; CERC transmission 15% context p.58). Torrent FY25/FY26 vintages: NOT_DISCLOSED_IN_VINTAGE — sweeps locate only CERC transmission post-tax RoE 15.50% (FY25 PDF p.33; FY26 PDF pp.42-43, 198; Khavda 15% prints) which is NOT GERC distribution allowed ROE and was not substituted; \"14%\" hits in FY25/FY26 are dividend/other lines. CESC: NOT_DISCLOSED_AS_PRINTED all vintages incl. FY25 (WBERC APR/tariff-order basis reads FY25 PDF pp.182/198/202/218 — allowed-RoE % unprinted, pending calibration; ratio-table ROE is a financial ratio, context only, warned). JSW: NOT_APPLICABLE_MERCHANT_IPP.",
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 181,
+          "source": "MD&A regulated business: GERC allows cost-plus post-tax RoE 14% (repeated generation p.41)"
+        },
+        {
+          "issuer": "TOR-FY25",
+          "pdfPage": 33,
+          "source": "CERC transmission post-tax RoE 15.50% print — CONTEXT ONLY, not GERC distribution ROE (not substituted)"
+        },
+        {
+          "issuer": "TOR-FY26",
+          "pdfPage": 42,
+          "source": "CERC transmission 15.50% context pp.42-43/198 — CONTEXT ONLY (not substituted)"
+        },
+        {
+          "issuer": "CES-FY25",
+          "pdfPage": 182,
+          "source": "WBERC APR/tariff-order context (also pp.198/202/218) — no allowed-RoE % printed"
+        }
+      ]
+    },
+    {
+      "inputId": "RAB_GROWTH_YOY_PCT",
+      "field": "UT-003 (rate-base growth)",
+      "archetypeRule": "NOT_APPLICABLE for MERCHANT_IPP (JSW design-level); REGULATED_DISCOM derivation needs RAB levels t/t-1",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached discom docs (incl. FY25/FY26 vintages SS16.572); NOT_APPLICABLE JSW MERCHANT_IPP",
+      "verificationNote": "No regulated-asset-base levels printed under RAB/regulated-asset-base labels in any attached PDF, all vintages (SS16.572 sweeps incl. FY25/FY26: Torrent FY26 PDF p.40 qualitative \"grow regulated asset base under MYT ROCE\" only; substring sweep hits on receivables \"loss rate based...\" text are false positives, ignored). CESC FY26 highlights graphic \"Asset Base 73,221\" is a group asset graphic — explicitly NOT RAB, not substituted; capital employed/net worth explicitly NOT substituted (per PA instruction). GERC/WBERC tariff orders (404 slots) are the natural RAB source. JSW UT-003 = NOT_APPLICABLE + PPA_HEAVY_PROXY."
+    },
+    {
+      "inputId": "FFO_TO_GROSS_DEBT_PCT",
+      "field": "ffoToDebt",
+      "basis": "DERIVED per mapping formula from standalone CF/BS lines",
+      "valuesPct": {
+        "TOR-FY24": 25.925865112269612,
+        "CES-FY24": 12.498764687218802,
+        "CES-FY26": 12.011245438589114,
+        "TOR-FY25": 52.20277317252252,
+        "TOR-FY26": 38.181479074916375,
+        "CES-FY25": 11.712042456986344,
+        "JSW-FY24": 9.238725403406775,
+        "JSW-FY25": 5.391292807956451,
+        "JSW-FY26": 5.499041013035413
+      },
+      "componentsINRcr": {
+        "TOR-FY24": {
+          "opBeforeWC": 3763.21,
+          "taxPaid": 438.03,
+          "financeCostsPaid": 798.86,
+          "ffo": 2526.32,
+          "grossDebt": 9744.4
+        },
+        "CES-FY24": {
+          "opBeforeWC": 2328.37,
+          "taxPaid": 358.06,
+          "financeCostsPaid": 768.81,
+          "ffo": 1201.5,
+          "grossDebt": 9612.95
+        },
+        "CES-FY26": {
+          "opBeforeWC": 2544.51,
+          "taxPaid": 317.02,
+          "financeCostsPaid": 885.53,
+          "ffo": 1341.9600000000003,
+          "grossDebt": 11172.53
+        },
+        "TOR-FY25": {
+          "opBeforeWC": 4378.61,
+          "taxPaid": 159.24,
+          "financeCostsPaid": 884.85,
+          "ffo": 3334.52,
+          "grossDebt": 6387.629999999999
+        },
+        "TOR-FY26": {
+          "opBeforeWC": 4446.39,
+          "taxPaid": 563.52,
+          "financeCostsPaid": 709.76,
+          "ffo": 3173.1100000000006,
+          "grossDebt": 8310.6
+        },
+        "CES-FY25": {
+          "opBeforeWC": 2529.0,
+          "taxPaid": 286.22,
+          "financeCostsPaid": 871.0,
+          "ffo": 1371.7799999999997,
+          "grossDebt": 11712.56
+        },
+        "JSW-FY24": {
+          "opBeforeWC": 5610.83,
+          "taxPaid": 385.71,
+          "financeCostsPaid": 2308.18,
+          "ffo": 2916.94,
+          "grossDebt": 31572.97
+        },
+        "JSW-FY25": {
+          "opBeforeWC": 5755.38,
+          "taxPaid": 329.06,
+          "financeCostsPaid": 2720.69,
+          "ffo": 2705.6299999999997,
+          "grossDebt": 50185.18
+        },
+        "JSW-FY26": {
+          "opBeforeWC": 10472.9,
+          "taxPaid": 285.91,
+          "financeCostsPaid": 5955.71,
+          "ffo": 4231.28,
+          "grossDebt": 76945.78
+        }
+      },
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 269,
+          "source": "Standalone CF: OP before WC 3,763.21; taxes paid (438.03); finance costs paid (798.86) p.270; BS borrowings+leases p.267"
+        },
+        {
+          "issuer": "CES-FY24",
+          "pdfPage": 159,
+          "source": "CF: OP before WC 2,328.37; income tax paid (358.06); finance costs paid (768.81); financing-liabilities reconciliation gross debt 9,612.95 p.160"
+        },
+        {
+          "issuer": "CES-FY26",
+          "pdfPage": 177,
+          "source": "CF: OP before WC 2,544.51; tax paid (317.02); finance costs paid (885.53) p.177-178; gross debt 11,172.53"
+        },
+        {
+          "issuer": "TOR-FY25",
+          "pdfPage": 289,
+          "source": "Standalone CF: OP before WC 4,378.61; taxes paid (159.24); finance costs paid (884.85) per FY26-report CF comparative p.309; BS borrowings+leases p.287 (gross 6,387.63)"
+        },
+        {
+          "issuer": "TOR-FY26",
+          "pdfPage": 308,
+          "source": "Standalone CF: OP before WC 4,446.39; taxes paid (563.52) p.308; finance costs paid (709.76) p.309; BS p.306 (gross 8,310.60)"
+        },
+        {
+          "issuer": "CES-FY25",
+          "pdfPage": 195,
+          "source": "Standalone CF p.195: OP before WC 2,529.00; income tax paid (286.22); finance costs paid (871.00); financing-liabilities reconciliation p.196 gross debt 11,712.56"
+        },
+        {
+          "issuer": "JSW-FY24",
+          "pdfPage": 425,
+          "source": "Consolidated CF: OP before WC changes 5,610.83 p.425; income taxes paid (385.71); interest paid (2,308.18) p.426; borrowings note p.467 + BS leases p.421 (gross 31,572.97)"
+        },
+        {
+          "issuer": "JSW-FY25",
+          "pdfPage": 513,
+          "source": "Consolidated CF: OP before WC 5,755.38 p.513; taxes paid (329.06); interest paid (2,720.69) p.514; borrowings note p.554 + leases per FY26 BS comparative p.247 (gross 50,185.18)"
+        },
+        {
+          "issuer": "JSW-FY26",
+          "pdfPage": 249,
+          "source": "Consolidated CF p.249: OP before WC 10,472.90; income taxes paid (285.91); interest paid (5,955.71); BS borrowings+leases p.247 (gross 76,945.78)"
+        }
+      ],
+      "verificationNote": "Comparative-year sets from printed comparatives: TOR FY23 FFO/debt 36.77% (3,099.33/8,430.25); CES FY23 14.60% (1,232.99/8,442.70). CES FY25 promoted from sealed comparative-context (11.71%) to primary extracted SS16.572 — ties exactly. JSW interest-paid lines used as financeCostsPaid (consolidated CF presentation)."
+    },
+    {
+      "inputId": "UM_OM_EFFICIENCY_PCT",
+      "field": "omEfficiency",
+      "disposition": "NOT_DISCLOSED_AS_REPORTED all attached docs",
+      "verificationNote": "No O&M-efficiency percentage printed (Torrent 'O&M' hits are safety/staffing prose). P&L components recorded for context: TOR employee benefits 544.02 + other expenses 1,290.84 (FY24 standalone); CES employee 991.44 + other 1,237.85 (FY24), 1,049.00 + 1,231.04 (FY26). No % manufactured (O&M scope inside other expenses undefined in filings). SS16.572: still NOT_DISCLOSED_AS_REPORTED all vintages incl. FY25/FY26 and JSW (concept N/A for merchant IPP). FY25 context components: CES employee benefits 946.37 + other expenses 1,287.51 (standalone P&L p.194). No % manufactured."
+    },
+    {
+      "inputId": "EBITDA_MARGIN_PCT",
+      "field": "ebitdaMargin",
+      "basis": "DERIVED canonical (PBT+FIN+D&A)/revenue-from-operations, standalone",
+      "valuesPct": {
+        "TOR-FY24": 21.80166718778812,
+        "CES-FY24": 27.665181652757738,
+        "CES-FY26": 27.4616765427253,
+        "TOR-FY25": 23.019639430372095,
+        "TOR-FY26": 23.71795370532672,
+        "CES-FY25": 27.351304877692495,
+        "JSW-FY24": 50.96435545812216,
+        "JSW-FY25": 52.255991499643706,
+        "JSW-FY26": 58.476556692642184
+      },
+      "componentsINRcr": {
+        "TOR-FY24": {
+          "pbt": 2446.27,
+          "financeCosts": 781.43,
+          "da": 1123.25,
+          "ebitdaDerived": 4350.95,
+          "revenue": 19956.96,
+          "ebitdaIssuerPrinted": 4904
+        },
+        "CES-FY24": {
+          "pbt": 921.93,
+          "financeCosts": 738.58,
+          "da": 720.35,
+          "ebitdaDerived": 2380.86,
+          "revenue": 8605.98,
+          "regulatoryIncomeInPBT": 1496.36,
+          "ebitdaExRegulatory": 884.5000000000002
+        },
+        "CES-FY26": {
+          "pbt": 1124.62,
+          "financeCosts": 869.95,
+          "da": 678.08,
+          "ebitdaDerived": 2672.65,
+          "revenue": 9732.29,
+          "regulatoryIncomeInPBT": 534.51,
+          "ebitdaExRegulatory": 2138.1400000000003
+        },
+        "TOR-FY25": {
+          "pbt": 3098.3,
+          "financeCosts": 873.72,
+          "da": 1072.17,
+          "ebitdaDerived": 5044.1900000000005,
+          "revenue": 21912.55
+        },
+        "TOR-FY26": {
+          "pbt": 3350.41,
+          "financeCosts": 695.58,
+          "da": 1136.39,
+          "ebitdaDerived": 5182.38,
+          "revenue": 21850.03
+        },
+        "CES-FY25": {
+          "pbt": 1061.74,
+          "financeCosts": 865.83,
+          "da": 693.79,
+          "ebitdaDerived": 2621.36,
+          "revenue": 9584.04,
+          "regulatoryIncomeInPBT": 1134.8,
+          "ebitdaExRegulatory": 1486.5600000000002
+        },
+        "JSW-FY24": {
+          "pbt": 2166.91,
+          "financeCosts": 2053.4,
+          "da": 1633.41,
+          "ebitdaDerived": 5853.719999999999,
+          "revenue": 11485.91
+        },
+        "JSW-FY25": {
+          "pbt": 2213.9,
+          "financeCosts": 2269.13,
+          "da": 1654.64,
+          "ebitdaDerived": 6137.670000000001,
+          "revenue": 11745.39
+        },
+        "JSW-FY26": {
+          "pbt": 2051.01,
+          "financeCosts": 5816.45,
+          "da": 3185.27,
+          "ebitdaDerived": 11052.73,
+          "revenue": 18901.13,
+          "exceptionalItem": -65.19,
+          "ebitdaPostExceptional": 10987.54
+        }
+      },
+      "locators": [
+        {
+          "issuer": "TOR-FY24",
+          "pdfPage": 268,
+          "source": "Standalone P&L (revenue 19,956.96; finance 781.43; D&A 1,123.25); issuer MD&A EBITDA 4,904 consolidated-basis context p.37"
+        },
+        {
+          "issuer": "CES-FY24",
+          "pdfPage": 158,
+          "source": "Standalone P&L (revenue 8,605.98; finance 738.58; D&A 720.35; regulatory income 1,496.36 inside PBT)"
+        },
+        {
+          "issuer": "CES-FY26",
+          "pdfPage": 176,
+          "source": "Standalone P&L (revenue 9,732.29; finance 869.95; D&A 678.08; regulatory income 534.51)"
+        },
+        {
+          "issuer": "TOR-FY25",
+          "pdfPage": 288,
+          "source": "Standalone P&L (revenue 21,912.55; finance 873.72; D&A 1,072.17)"
+        },
+        {
+          "issuer": "TOR-FY26",
+          "pdfPage": 307,
+          "source": "Standalone P&L (revenue 21,850.03; finance 695.58; D&A 1,136.39)"
+        },
+        {
+          "issuer": "CES-FY25",
+          "pdfPage": 194,
+          "source": "Standalone P&L (revenue 9,584.04; finance 865.83; D&A 693.79; regulatory income 1,134.80 inside PBT)"
+        },
+        {
+          "issuer": "JSW-FY24",
+          "pdfPage": 422,
+          "source": "Consolidated P&L (revenue 11,485.91; PBT pre-exceptional 2,166.91; finance 2,053.40; D&A 1,633.41)"
+        },
+        {
+          "issuer": "JSW-FY25",
+          "pdfPage": 510,
+          "source": "Consolidated P&L (revenue 11,745.39; PBT 2,213.90; finance 2,269.13; D&A 1,654.64)"
+        },
+        {
+          "issuer": "JSW-FY26",
+          "pdfPage": 247,
+          "source": "Consolidated P&L p.247 (revenue 18,901.13; PBT pre-exceptional 2,051.01, exceptional -65.19, finance 5,816.45; D&A 3,185.27)"
+        }
+      ],
+      "verificationNote": "WARNING CESC: canonical margin includes regulatory income in PBT (FY24 27.67% vs ex-reg 10.28%; FY25 27.35% vs ex-reg 15.51%; FY26 27.46% vs 21.97%) — both forms recorded; canonical per mapping formula on as-filed PBT. Torrent issuer-printed margin is consolidated/total-income basis — not canonical, context only. JSW FY26 canonical EBITDA pre-exceptional (margin 58.48%); post-exceptional sensitivity 58.13% (EBITDA 10,987.54) recorded in components."
+    },
+    {
+      "inputId": "REVENUE_GROWTH_YOY_PCT",
+      "field": "revenueGrowth",
+      "basis": "DERIVED YoY on revenue from operations (standalone)",
+      "valuesPct": {
+        "TOR-FY24": 5.949919888385247,
+        "CES-FY24": 7.939179655311235,
+        "CES-FY26": 1.5468424589212937,
+        "TOR-FY25": 9.799037528761897,
+        "TOR-FY26": -0.2853159490794108,
+        "CES-FY25": 11.364888135924106,
+        "JSW-FY24": 11.170356404153777,
+        "JSW-FY25": 2.2591157339731858,
+        "JSW-FY26": 60.92381777020603
+      },
+      "verificationNote": "Cross-ties: CES FY26 printed +1.5% (derived 1.55); TOR printed revenue growth is consolidated-basis (standalone derived FY24 5.95, FY25 9.80, FY26 -0.29). JSW FY24 printed MD&A +11% (PDF p.181) vs derived 11.17. JSW FY26 +60.92% is acquisition-driven (business combination, note 43; comparatives as printed, not restated)."
+    },
+    {
+      "inputId": "GROSS_DEBT_TO_EBITDA_X",
+      "field": "grossDebtToEbitda",
+      "basis": "DERIVED gross debt (printed borrowings+leases lines) / canonical EBITDA",
+      "valuesX": {
+        "TOR-FY24": 2.239602845355612,
+        "CES-FY24": 4.037595658711558,
+        "CES-FY26": 4.180319158887247,
+        "TOR-FY25": 1.2663341388805731,
+        "TOR-FY26": 1.6036261331666146,
+        "CES-FY25": 4.468123416852321,
+        "JSW-FY24": 5.393659074913048,
+        "JSW-FY25": 8.176584925549923,
+        "JSW-FY26": 6.961699055346507
+      },
+      "verificationNote": "Torrent issuer prints Net Debt/EBITDA (consolidated, net basis) — bases differ from canonical gross standalone, both recorded where printed. CESC ex-regulatory variants: FY24 10.87x, FY25 7.88x, FY26 5.23x (context). JSW FY26 gross debt step-up reflects acquired debt on business combination (BS p.247)."
+    },
+    {
+      "inputId": "FINANCIAL_BASE",
+      "printedLabel": "PAT / revenue context (standalone discoms; JSW Energy consolidated group, ₹ crore)",
+      "values": {
+        "TOR-FY24": {
+          "pat": 1798.03,
+          "revenueFromOperations": 19956.96,
+          "totalIncome": 20446.56
+        },
+        "CES-FY24": {
+          "pat": 775,
+          "revenueFromOperations": 8605.98,
+          "totalIncome": 8728.64
+        },
+        "CES-FY26": {
+          "pat": 852,
+          "revenueFromOperations": 9732.29,
+          "totalIncome": 9939.48
+        },
+        "TOR-FY25": {
+          "pat": 2851.01,
+          "revenueFromOperations": 21912.55,
+          "totalIncome": 22599.4
+        },
+        "TOR-FY26": {
+          "pat": 2575.11,
+          "revenueFromOperations": 21850.03,
+          "totalIncome": 22535.98
+        },
+        "CES-FY25": {
+          "pat": 799.81,
+          "revenueFromOperations": 9584.04,
+          "totalIncome": 9764.86
+        },
+        "JSW-FY24": {
+          "pat": 1724.65,
+          "revenueFromOperations": 11485.91,
+          "totalIncome": 11941.34
+        },
+        "JSW-FY25": {
+          "pat": 1982.88,
+          "revenueFromOperations": 11745.39,
+          "totalIncome": 12639.49
+        },
+        "JSW-FY26": {
+          "pat": 2762.41,
+          "revenueFromOperations": 18901.13,
+          "totalIncome": 19877.72
+        }
+      },
+      "verificationNote": "CESC PAT as printed in P&L (\"Profit for the year\" exact: FY24 774.87 per P&L p.194 comparative — narrative tables rounded 775 retained from prior seal for FY24/FY26). Torrent PAT = profit for the year standalone P&L (FY25 2,851.01 p.288; FY26 2,575.11 p.307). JSW PAT = consolidated profit for the year (FY24 1,724.65; FY25 1,982.88; FY26 2,762.41)."
+    },
+    {
+      "inputId": "BRSR_SIDECAR",
+      "printedLabel": "Torrent BRSR FY25 (UTL-BRSR-TOR-FY25, 49pp)",
+      "disposition": "EXTRACTED_SIDECAR_CONTEXT — no UT numeric fields in this document",
+      "locators": [
+        {
+          "pdfPage": 2,
+          "source": "Business activities % of turnover: T&D 85.59%, thermal gen 11.42%, renewables 1.87% (entity-level, BRSR basis)"
+        }
+      ],
+      "verificationNote": "Zero SAIDI/SAIFI/ROE hits. Retained as ESG sidecar evidence only; contributes no UT-001..008 numeric values."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Attached PDFs vs operator manifest (bytes/pages/SHA-256)",
+        "result": "PASS 4/4 exact (TOR-FY24, BRSR-TOR-FY25, CES-FY24, CES-FY26)"
+      },
+      {
+        "check": "SAIDI/SAIFI numeric sweep (all attached, full-text)",
+        "result": "CONFIRMED ABSENT as numbers: Torrent qualitative-only p.54; CESC FY24 system-mention p.143; CESC FY26/BRSR zero hits"
+      },
+      {
+        "check": "RAB levels sweep",
+        "result": "CONFIRMED ABSENT under RAB/regulated-asset-base labels (UT-003 NOT_DISCLOSED)"
+      },
+      {
+        "check": "Comparative ties (CESC FY26 comparatives vs FY24-origin FY23; Torrent FY23 comparatives)",
+        "result": "PASS for revenue/PBT/finance/D&A/OPBW/debt components used in FY23/FY25 context sets"
+      },
+      {
+        "check": "CESC canonical EBITDA regulatory-income sensitivity",
+        "result": "QUANTIFIED both forms (see EBITDA_MARGIN_PCT item)"
+      },
+      {
+        "check": "Evidence-branch PDFs vs operator manifest (bytes/pages/SHA-256)",
+        "result": "PASS 6/6 new exact (TOR-FY25 1325fb70…, TOR-FY26 b5535b98…, CES-FY25 9f8f4345…, JSW-FY24 5b4668e6…, JSW-FY25 92fd2679…, JSW-FY26 9813c001…); 10/10 core PDFs now attached"
+      },
+      {
+        "check": "SAIDI/SAIFI numeric sweep extended FY25/FY26",
+        "result": "CONFIRMED ABSENT as numbers: Torrent FY25 qualitative p.30; Torrent FY26/CESC FY25 zero hits; JSW NOT_APPLICABLE"
+      },
+      {
+        "check": "RAB levels sweep extended FY25/FY26",
+        "result": "CONFIRMED ABSENT (Torrent FY26 p.40 qualitative only); receivables-loss substring false positives excluded"
+      },
+      {
+        "check": "Comparative ties new vintages",
+        "result": "PASS: Torrent FY26-report comparatives = FY25 report primaries; JSW FY26-report FY25 comparatives = FY25 report; CESC FY26-report FY25 comparatives = FY25 report (incl. FFO/debt 11.71% tie)"
+      },
+      {
+        "check": "JSW consolidated basis + PPA-heavy prints",
+        "result": "CONFIRMED: 92% long-term PPA tie-up prints (FY24 PDF p.178; FY26 PDF p.15); UT-001/UT-003 NOT_APPLICABLE + PPA_HEAVY_PROXY"
+      },
+      {
+        "check": "Re-seal fingerprint self-verify",
+        "result": "PASS by recomputation over written manifest (see utl-corpus-manifest.json fingerprint.priorSha256 chain)"
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "UT-001 SAIDI numeric source",
+      "note": "GERC tariff-order slots 404_NOT_FOUND; SAIDI actuals/targets live in regulator filings. PA to direct source (re-fetch tariff orders or accept NOT_DISCLOSED at freeze). Unchanged after SS16.572 complete attachment."
+    },
+    {
+      "item": "UT-003 RAB levels source",
+      "note": "Same regulator-filing dependency. Capital-employed proxies explicitly not substituted. Unchanged after SS16.572."
+    },
+    {
+      "item": "Unattached >10MB filings — RESOLVED SS16.572",
+      "note": "All 6 remaining core PDFs extracted from evidence-branch objects (evidence/utilities-intake-raw 24e2d45; SHA-256 exact vs operator manifest). JSW archetype locks now backed by printed consolidated statements. Zero core slots remain unattached; GERC tariff pair remains 404 fail-closed by design."
+    },
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "SS16.572 is complete-attachment re-seal only — NOT a freeze. Corpus remains NOT_ASSEMBLED; spec untouched; freeze fingerprint over extracted values awaits PA sign-off (Tata slots excluded from core fingerprint by archetype rule)."
+    }
+  ]
+}

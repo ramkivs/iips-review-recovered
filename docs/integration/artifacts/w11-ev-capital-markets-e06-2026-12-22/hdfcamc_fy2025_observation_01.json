@@ -1,0 +1,166 @@
+{
+  "recordId": "HDFCAMC-FY2025-OBSERVATION-01",
+  "workItem": "W11-EV-CAPITAL-MARKETS-E06",
+  "date": "2026-12-22",
+  "document": {
+    "docId": "HDFCAMC-FY2025",
+    "kind": "SEALED_EXTRACTION_OR_CUSTODIED_AR",
+    "title": "HDFCAMC sealed extraction (hdfcamc-extraction.json) over operator page dumps of HDFC AMC Annual Reports FY2024-25 and FY2025-26 (source PDFs operator-side, not in repo; FY26 AR sha256 prefix 96BE0CD9D1436495, 31,712,136 B; FY25 AR sha256 a2842968…514d5f, 6,541,417 B)",
+    "publisher": "HDFC Asset Management Company Limited",
+    "retrievedAt": "2026-12-22",
+    "archivePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-extraction.json",
+    "sha256": "80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8",
+    "bytes": 19896
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-extraction.json",
+      "sha256": "80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8",
+      "bytes": 19896
+    }
+  ],
+  "protocol": "sealed W11-EV extraction artifacts (SS16.564-565 HDFCAMC freeze; SS16.588 CM E-06 seal; SS16.606-608 CM006-screen seal), calibration capital-markets-calibration-3.0.0, engine 3.0.0 CapitalMarketsScoreEngineV3, stated-basis canon per PA rulings SS16.605/SS16.607",
+  "issuer": {
+    "name": "HDFC Asset Management Company Limited",
+    "identifier": "HDFCAMC",
+    "identifierKind": "SEALED_CORPUS_ISSUER_ID",
+    "bindingNote": "issuer identified by sealed corpus issuerId bound to the SHA-pinned filed document(s) below (LEI-or-equivalent binding under OBSERVATION_RULES[0]; CIN not carried in corpus artifacts per HDFCAMC freeze-manifest convention, applied uniformly)"
+  },
+  "fiscalYear": 2025,
+  "fiscalYearLabel": "FY2024-25",
+  "periodEnd": "2025-03-31",
+  "perimeter": {
+    "subsector": "asset-management",
+    "rules": [
+      "closing-basis AMC canon: CM-001 month-end closing AUM as printed (AR Note 3); CM-002 derived from printed closing levels; CM-006 closing-basis Directors Report print",
+      "CM-004 computed ex-D&A ex-finance (sealed HDFCAMC formula); CM-005 computed MF management fees / revenue from operations"
+    ],
+    "notes": [
+      "second-vintage tie: FY25 AR Performance Snapshot identical to FY26 AR absolutes (sealed SS16.564)"
+    ]
+  },
+  "extractions": [
+    {
+      "extractionId": "HDFCAMC-FY25-01-CM001",
+      "field": "CM-001",
+      "method": "DIRECT",
+      "value": 754453,
+      "unit": "INRcr",
+      "page": 17,
+      "quote": "closing AUM 7,54,453 (Performance Snapshot table)"
+    },
+    {
+      "extractionId": "HDFCAMC-FY25-02-CM002",
+      "field": "CM-002",
+      "method": "DERIVED",
+      "value": 24.22,
+      "unit": "%",
+      "page": 17,
+      "derivation": "100 x (closing AUM period / closing AUM prior - 1) from printed levels",
+      "inputs": {
+        "priorLevel": 607342,
+        "currentLevel": 754453
+      }
+    },
+    {
+      "extractionId": "HDFCAMC-FY25-03-CM004",
+      "field": "CM-004",
+      "method": "DERIVED",
+      "value": 20.13,
+      "unit": "%",
+      "page": 61,
+      "derivation": "100 x (employee + other expenses + fees & commission) / revenue from operations; ex-D&A ex-finance",
+      "inputs": {
+        "employee": 388.25,
+        "other": 311.89,
+        "feesCommission": 3.86,
+        "revenue": 3498.03
+      }
+    },
+    {
+      "extractionId": "HDFCAMC-FY25-04-CM005",
+      "field": "CM-005",
+      "method": "DERIVED",
+      "value": 99.54,
+      "unit": "%",
+      "page": 61,
+      "derivation": "100 x MF investment management fees / revenue from operations (MD&A prints)",
+      "inputs": {
+        "mfFees": 3481.91,
+        "revenue": 3498.03
+      }
+    },
+    {
+      "extractionId": "HDFCAMC-FY25-05-CM006",
+      "field": "CM-006",
+      "method": "DIRECT",
+      "value": 11.5,
+      "unit": "%",
+      "page": 89,
+      "quote": "market share of 11.5%% based on closing AUM (Directors Report)"
+    }
+  ],
+  "decisions": [],
+  "subsector": "asset-management",
+  "input": {
+    "CM-001": 754453,
+    "CM-002": 24.22,
+    "CM-004": 20.13,
+    "CM-005": 99.54,
+    "CM-006": 11.5
+  },
+  "outputs": {
+    "engineId": "sector.capital-markets",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "earnings-quality": 90,
+      "growth": 82.5,
+      "profitability": 78,
+      "franchise": 82.5,
+      "operating-efficiency": 90
+    },
+    "composite": 84.6,
+    "notApplicable": [],
+    "coverage": {
+      "present": 5,
+      "required": 5,
+      "ratio": 1,
+      "missingFields": []
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "CM-OBS-SEAL-V1",
+      "recordId": "HDFCAMC-FY2025-OBSERVATION-01",
+      "sealedAt": "2026-12-22",
+      "sealedBy": "W11-EV-CAPITAL-MARKETS-E06 — arena projection of sealed extractions (HDFCAMC freeze SS16.564-565; CM E-06 seal SS16.588 + CM-006 promotion act SS16.602; CM006-screen seal SS16.606 as resealed SS16.608 fp 59581396…), page-verified at extraction; reviewed 2026-12-22",
+      "documentSetDigest": "a2b1471c3766f27498d18fee018f1ea121dc5adb686523f2dc491f7fb918e2c5",
+      "extractionSetDigest": "168d70399c226840d4b37c369a33924090166813174b166c9d6119554f49087f",
+      "recordDigest": "34539cb1f946f858f2e1cad5ddac9525204b5e9728b8e9fbb1fb9358ace901a5",
+      "provenanceDigest": "09ce07c31b85ff071cafbcc6eae10a9e8ef371c6f69f8d40bc78e6aeaef18c37",
+      "extractions": 5,
+      "derived": 3,
+      "direct": 2,
+      "decisions": 0
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 3,
+    "note": "DERIVED values are recomputed from their stated sealed inputs at build time; DIRECT values and locators were page-verified at extraction seal (SS16.564-565, SS16.588, SS16.606-608) and the engine composite is reproduced from the sealed inputs at build."
+  },
+  "digest": "bad8a7bfcbecd13389509ecf3f6996837be38e451933bcf07bc10e3126380b47"
+}

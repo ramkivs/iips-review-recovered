@@ -1,0 +1,38 @@
+{
+  "act": "INSURANCE NON-LIFE WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-21",
+  "issuerIds": [
+    "ICICIGI"
+  ],
+  "engineId": "sector.insurance",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+  "approvedFingerprintSha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+  "custodyChain": {
+    "evidenceBranch": "evidence/insurance-nonlife-intake-raw",
+    "commits": {
+      "push": "99b26c2"
+    },
+    "custodyAddendum": "raw-push-addendum.json (SS16.582)",
+    "arenaBaseCommit": "46b6593",
+    "note": "First non-life seal -- no predecessor fingerprint; custody chained to 46b6593/99b26c2 per PA sign-off."
+  },
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. quarantinedExcludedSlots and the fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set (SS16.573/SS16.578 pattern).",
+  "baseCommit": "b4cc8a5",
+  "trackerRef": "SS16.584 (seal prep SS16.583; custody SS16.582; slate SS16.580)",
+  "decisions": {
+    "status": "APPROVED — Insurance non-life (EV-2 NL-30 interim + E-06) frozen against fingerprint 3c4d4f10… (chained to 46b6593/99b26c2). LIC life freeze (042493c8…/SS16.569) preserved untouched alongside.",
+    "im001Combined": "Locked as-reported headlines 103.3/102.8/103.4 (FY25/FY26 on 1/n basis per IRDAI mandate eff. 1-Oct-2024; PA calibration call SS16.584). n-basis (102.6/102.4) and FY25 CAT-excl (102.4) frozen as non-canonical sensitivities; no blended series.",
+    "im007Expense": "Locked printed EoM/GDPI 30/30.8/32 per LIC precedent (direct-commission definition). FY24 precise comparative 29.8 NOT promoted; net-commission derived sensitivities (23.84/24.91/26.27) non-canonical; untieable gross-commission sensitivity omitted (PA calibration call SS16.584).",
+    "locks": "IM-003/IM-004 NOT_APPLICABLE x3 (PA 001/002); IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps); IM-002 solvency 2.62/2.69/2.67 locked as printed.",
+    "nl30Gap": "NL-30 standalone return absent from all ARs and not pushed: EV-2 evidence interim-rests on AR FORM B-RA + analytical-ratio annexures; gap carried fail-closed until standalone return is verified (PA call SS16.584).",
+    "carriedFlags": "FY24 OpEx regroup delta Rs 8.12cr (own-vintage governs) and E-06 consolidated-scope flag carried for calibration owner (PA call SS16.584).",
+    "quarantine": "NIACL backup inactive (not pushed; primary complete); Star Health (health) + GIC Re (reinsurance) remain QUARANTINED_PENDING_PA_DECISION -- zero slots, outside core preimage."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.insurance]: EV-2 and E-06 legs each gain freezeNonLife (manifest + fingerprint + document binding + fields frozen + locks/caveats/outstanding) alongside the untouched LIC freeze objects; legs remain FROZEN_PARTIAL. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null; verificationStatus remains PENDING_VERIFICATION (PA-W11-VER-01 gate untouched).",
+    "specVersion": "0.5.0 -> 0.6.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched. LIC freeze 042493c8…/SS16.569 untouched (deep-equal). HDFCAMC bfa80c02… untouched. Utilities c073fadb…/SS16.573 untouched. Energy 9f3ebbe0…/SS16.578 untouched. Custody addenda SS16.571, SS16.576, SS16.582 byte-untouched."
+}

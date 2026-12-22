@@ -1,0 +1,25 @@
+{
+  "act": "LICI WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-21",
+  "issuerId": "LIC",
+  "engineId": "sector.insurance",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+  "approvedFingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set.",
+  "baseCommit": "2090d7b",
+  "trackerRef": "§16.569 (sealing §16.568)",
+  "decisions": {
+    "status": "APPROVED — LICI FY24-FY26 corpus frozen against fingerprint 042493c8…",
+    "im001": "Locked NOT_DISCLOSED / N_A_LIFE_INSURER (PA decision at freeze). No combined-ratio proxy, no derivation. Extraction disposition NOT_DISCLOSED_AS_REPORTED_METRIC is superseded by this lock for corpus purposes; manifest wording stands as the sealed record.",
+    "im005Canonical": "Premium-basis 13th month locked canonical: FY24 77.66% / FY25 74.84% / FY26 74.64%. Policy-basis retained as non-canonical sensitivity (13th 66.99/64.12/64.87; 61st premium 60.88/63.12/59.31, policy 48.59/50.31/46.88).",
+    "fy26PolicyBridge": "Preserved as governed caveat (Note 35/36 discount amortisation: Revenue Account 10,958.97 cr, P&L 51.84 cr, FY26 only). No blended FY24-FY26 series; cross-FY26 deltas carry the bridge.",
+    "asmTransfer": "FY25/FY26 ASM-accretion transfer amounts carried as unlocated in-bundle (policy disclosed all years; FY24 amount 29,518.75 cr net of tax). PAT-composition caveat stands."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.insurance]: EV-2 life leg and E-06 LIC leg record the signed-off freeze (manifest + fingerprint + locks/caveats) at FROZEN_PARTIAL — non-life EV-2 leg and non-life E-06 leg still outstanding. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null.",
+    "specVersion": "0.2.0 -> 0.3.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched (no registry movement; sector.insurance remains PENDING_VERIFICATION, liveQualificationAllowed: false). KEC qualification (a467886) untouched. HDFCAMC freeze (bfa80c02…) untouched."
+}

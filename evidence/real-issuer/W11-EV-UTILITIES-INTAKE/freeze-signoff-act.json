@@ -1,0 +1,32 @@
+{
+  "act": "UTILITIES WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-21",
+  "issuerIds": [
+    "TORNTPOWER",
+    "CESC",
+    "JSWENERGY"
+  ],
+  "engineId": "sector.utilities",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl-corpus-manifest.json",
+  "approvedFingerprintSha256": "c073fadb8b63a00a61f74c207a19b2c0dff98f5704fcaa2ccc2ae9aaa6e421ea",
+  "priorFingerprintSha256": "d39cb9ed339cc10d338b2ed34a2e207962b043da6f1aff4b5c59aca6e5cce482",
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. refusedExcludedSlots and the fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set.",
+  "baseCommit": "949c695",
+  "trackerRef": "§16.573 (re-seal §16.572; partial seal §16.570; custody §16.571)",
+  "decisions": {
+    "status": "APPROVED — Utilities E-06 corpus frozen at FROZEN_PARTIAL against fingerprint c073fadb… (priorSha256 d39cb9ed… chain from SS16.570 partial seal via SS16.572 complete-attachment re-seal).",
+    "ut001Saidi": "Locked NOT_DISCLOSED_AS_REPORTED for REGULATED_DISCOM (Torrent/CESC, all vintages FY24–FY26): qualitative/system mentions only in attached filings, no numeric SAIDI/SAIFI printed; no proxy or estimate taken. Tata Power ×3 excluded under REFUSED_FAIL_CLOSED (MULTI_UTILITY archetype rule) — bound via operator-manifest hash only, outside the core fingerprint preimage.",
+    "ut003RateBase": "Locked NOT_DISCLOSED (no RAB/regulated-asset-base levels printed under RAB labels in any attached vintage); capital-employed/asset-base-graphic proxies forbidden and not substituted.",
+    "jswArchetype": "JSW Energy (MERCHANT_IPP): UT-001/UT-003 = NOT_APPLICABLE + PPA_HEAVY_PROXY (92% long-term PPA tie-up printed FY24 PDF p.178, FY26 PDF p.15). FY26 Note 43 business-combination caveat carried: revenue +60.92% YoY and gross debt including acquired debt; canonical EBITDA pre-exceptional (exceptional -65.19 cr; post-exceptional margin 58.13% sensitivity frozen alongside).",
+    "allowedRoeAndOm": "Torrent allowed ROE 14% (GERC distribution) frozen as printed in the FY24 vintage only; FY25/FY26 vintages NOT_DISCLOSED_IN_VINTAGE (sweeps locate only CERC transmission 15.50% — a different basis, not substituted). CESC allowed-RoE % NOT_DISCLOSED_AS_PRINTED all vintages (WBERC APR/tariff basis reads pending calibration; ratio-table ROE is a financial ratio, not allowed ROE). O&M-efficiency % NOT_DISCLOSED_AS_REPORTED all vintages (no manufactured percentage).",
+    "cescRegulatory": "CESC canonical EBITDA/margin includes regulatory income in PBT (FY24 +1,496.36 cr; FY25 +1,134.80 cr; FY26 +534.51 cr); ex-regulatory variants frozen alongside as sensitivities (FY24 margin 10.28%, FY25 15.51%, FY26 21.97%).",
+    "tariffSlots": "GERC tariff-order slots UTL-TARIFF-L1-FY25/FY26 remain NOT_FOUND_404_FAIL_CLOSED, outside the core fingerprint. SAIDI/RAB natural source unfetched — PA direction pending (re-fetch or accept NOT_DISCLOSED locks at PA-W11-VER-01)."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.utilities]: E-06 leg records the signed-off freeze (manifest + fingerprint + document binding + fields frozen + locks/caveats/outstanding legs) at FROZEN_PARTIAL — MULTI_UTILITY Tata leg remains REFUSED_FAIL_CLOSED and is not frozen. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null; verificationStatus remains PENDING_VERIFICATION (PA-W11-VER-01 gate untouched).",
+    "specVersion": "0.3.0 -> 0.4.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched (no registry movement; sector.utilities remains PENDING_VERIFICATION). KEC qualification (a467886) untouched. HDFCAMC freeze (bfa80c02…) untouched. LICI freeze (e21034d/§16.569) untouched. Custody raw-push-addendum.json (§16.571) byte-untouched."
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "tradeDate": "2021-03-31",
+    "closes": {
+      "OIL": {
+        "close": "122.8",
+        "columnUsed": "CLOSE",
+        "basisNote": "UNADJUSTED_FOR_2024_OIL_BONUS",
+        "sourceZip": "cm31MAR2021bhav.csv.zip",
+        "sourceSha256": "797314c384df3fc90d1d34afaba423e3876e292df0e7a5a4d3f1a0968c7622e8"
+      },
+      "ONGC": {
+        "close": "102.15",
+        "columnUsed": "CLOSE",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "cm31MAR2021bhav.csv.zip",
+        "sourceSha256": "797314c384df3fc90d1d34afaba423e3876e292df0e7a5a4d3f1a0968c7622e8"
+      }
+    }
+  },
+  {
+    "tradeDate": "2022-03-31",
+    "closes": {
+      "OIL": {
+        "close": "238.4",
+        "columnUsed": "CLOSE",
+        "basisNote": "UNADJUSTED_FOR_2024_OIL_BONUS",
+        "sourceZip": "cm31MAR2022bhav.csv.zip",
+        "sourceSha256": "68cf87ac7f8b8823893a474b38844cf72922c2e5daacf8568dfdff177fab2c4e"
+      },
+      "ONGC": {
+        "close": "163.9",
+        "columnUsed": "CLOSE",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "cm31MAR2022bhav.csv.zip",
+        "sourceSha256": "68cf87ac7f8b8823893a474b38844cf72922c2e5daacf8568dfdff177fab2c4e"
+      }
+    }
+  },
+  {
+    "tradeDate": "2023-03-31",
+    "closes": {
+      "OIL": {
+        "close": "251.65",
+        "columnUsed": "CLOSE",
+        "basisNote": "UNADJUSTED_FOR_2024_OIL_BONUS",
+        "sourceZip": "cm31MAR2023bhav.csv.zip",
+        "sourceSha256": "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9"
+      },
+      "ONGC": {
+        "close": "151.05",
+        "columnUsed": "CLOSE",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "cm31MAR2023bhav.csv.zip",
+        "sourceSha256": "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9"
+      }
+    }
+  },
+  {
+    "tradeDate": "2024-03-28",
+    "closes": {
+      "OIL": {
+        "close": "600.25",
+        "columnUsed": "CLOSE",
+        "basisNote": "UNADJUSTED_FOR_2024_OIL_BONUS",
+        "sourceZip": "cm28MAR2024bhav.csv.zip",
+        "sourceSha256": "101c4c421ebe560f48019d6e3cb5a09ae29937e6ebfd81b9a85ab66b10231ee6"
+      },
+      "ONGC": {
+        "close": "268.05",
+        "columnUsed": "CLOSE",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "cm28MAR2024bhav.csv.zip",
+        "sourceSha256": "101c4c421ebe560f48019d6e3cb5a09ae29937e6ebfd81b9a85ab66b10231ee6"
+      }
+    }
+  },
+  {
+    "tradeDate": "2025-03-28",
+    "closes": {
+      "ONGC": {
+        "close": "246.38",
+        "columnUsed": "ClsPric",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+        "sourceSha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+      },
+      "OIL": {
+        "close": "386.75",
+        "columnUsed": "ClsPric",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+        "sourceSha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+      }
+    }
+  },
+  {
+    "tradeDate": "2026-03-30",
+    "closes": {
+      "ONGC": {
+        "close": "284.65",
+        "columnUsed": "ClsPric",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+        "sourceSha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+      },
+      "OIL": {
+        "close": "475.45",
+        "columnUsed": "ClsPric",
+        "basisNote": "AS_PRINTED",
+        "sourceZip": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+        "sourceSha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+      }
+    }
+  }
+]

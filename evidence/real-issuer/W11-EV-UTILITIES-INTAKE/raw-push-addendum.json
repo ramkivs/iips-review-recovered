@@ -1,0 +1,94 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (post-sealing; sealed manifest unchanged)",
+  "recordedAt": "2026-12-21",
+  "trackerRef": "SS16.571 (sealing SS16.570; core fingerprint d39cb9ed...)",
+  "branch": "evidence/utilities-intake-raw",
+  "commit": "24e2d45",
+  "base": "cc62817 (origin/main at push time)",
+  "pushedBy": "Operator running scripts/push-utilities-intake.ps1 (v73b2fa0 lineage) from G:\\W05_Filings\\UTILITIES\\raw",
+  "verifiedBy": "Agent re-hash from origin branch objects (git cat-file stream): all 10 PDFs SHA-256 exact vs operator manifest",
+  "files": [
+    {
+      "slotId": "UTL-BRSR-TOR-FY25",
+      "file": "UTL-BRSR-TOR-FY25.pdf",
+      "bytes": 1109293,
+      "pages": 49,
+      "sha256": "425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY24",
+      "file": "UTL-L1-TOR-FY24.pdf",
+      "bytes": 6856714,
+      "pages": 497,
+      "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY25",
+      "file": "UTL-L1-TOR-FY25.pdf",
+      "bytes": 18133296,
+      "pages": 527,
+      "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY26",
+      "file": "UTL-L1-TOR-FY26.pdf",
+      "bytes": 16917908,
+      "pages": 592,
+      "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY24",
+      "file": "UTL-L1B-CES-FY24.pdf",
+      "bytes": 7972249,
+      "pages": 261,
+      "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY25",
+      "file": "UTL-L1B-CES-FY25.pdf",
+      "bytes": 19393444,
+      "pages": 314,
+      "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY26",
+      "file": "UTL-L1B-CES-FY26.pdf",
+      "bytes": 5329039,
+      "pages": 298,
+      "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY24",
+      "file": "UTL-L2A-IPP-FY24.pdf",
+      "bytes": 15826508,
+      "pages": 581,
+      "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY25",
+      "file": "UTL-L2A-IPP-FY25.pdf",
+      "bytes": 16989558,
+      "pages": 721,
+      "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY26",
+      "file": "UTL-L2A-IPP-FY26.pdf",
+      "bytes": 16735826,
+      "pages": 379,
+      "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+      "verifiedOnEvidenceBranch": true
+    }
+  ],
+  "custodyNote": "Sealed manifest utl-corpus-manifest.json (fingerprint d39cb9ed...) states PDFs operator-side; this addendum extends custody only - PDFs now ALSO committed on evidence/utilities-intake-raw under raw/. Manifest byte-untouched. The evidence branch carries raw/ PDFs only (created from main); the bundle extraction/manifest live on arena/47606b7c-... (PR #876). On merge to main both lines converge under W11-EV-UTILITIES-INTAKE/ with identical hashes.",
+  "missingFromRaw": "3 Tata Power PDFs (REFUSED slots) were not present in G:\\W05_Filings\\UTILITIES\\raw and were not pushed - consistent with REFUSED_FAIL_CLOSED handling."
+}
