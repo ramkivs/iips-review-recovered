@@ -1,0 +1,18 @@
+{
+    "schema":  "w11-ev.staging-custody-note.v1",
+    "gate":  "W11-EV-ENERGY-INTAKE-REV9-12OF12-GATE",
+    "slot_id":  "NRG-L1-ONG-FY20",
+    "status":  "STAGED_NOT_PROMOTED",
+    "promotion_blocked":  true,
+    "blocking_reason":  "Gated behind ONG-FY21 RRR read-back and D2 closure (pool remains 9/12)",
+    "recorded_at_utc":  "2026-12-22T12:52:14.8097956Z",
+    "source_custody":  {
+                           "path":  "G:\\W05_Filings\\ENERGY\\raw\\67184500312.pdf",
+                           "size_bytes":  17337753,
+                           "sha256":  "483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17",
+                           "last_write_utc":  "2026-12-22T12:40:59.4129195Z",
+                           "eof":  true,
+                           "total_pages":  642,
+                           "native_readable":  642
+                       }
+}

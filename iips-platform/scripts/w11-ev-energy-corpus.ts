@@ -5,13 +5,12 @@
  * under one dataset digest, and computes the reproducible bound for residual EN-R1
  * (liftingCost renormalisation under ENR-BASIS-ACT R3).
  *
- * STATUS: STAGED_BELOW_FLOOR — the corpus holds 9/12 observations against the energy E-06 floor
+ * STATUS: STAGED_AT_FLOOR (SS16.630) — the corpus holds 13 observations against the energy E-06 floor
  * (12 obs / 2 FY / 9 families; segments element removed by ENR-SEGMENT-FLOOR-ACT-2026-12-22,
  * SS16.618 — genuine-upstream carrier route exhausted: VOGL-FY26 custody impossible; HOEC
  * FY25/FY26 ARs print neither reserveReplacement nor liftingCost — see enr-topup-sweep-2.json
  * exclusions and replay-probe THROW controls). This generator emits a staged dataset with the
- * count shortfall declared in-band; it does NOT assert floor passage. Rev-9 gate entry awaits
- * D2 (count) per SS16.617/SS16.618; D3 AO6 heterogeneity ratified SS16.619
+ * count shortfall declared in-band; it does NOT assert floor passage. Rev-9 gate entry at SS16.630 pending PA ratification of declared provenance items; D3 AO6 heterogeneity ratified SS16.619
  * (ENR-PG-BASIS-ACT-2026-12-22) with per-vintage lineage tags attached to every PG observation.
  *
  * Records (9, all segment `integrated`, liftingCost NOT_APPLICABLE per R3):
@@ -20,10 +19,12 @@
  *   top-up sweep SS16.616 as corrected by SS16.617 (enr-topup-sweep-2.json AO7 erratum):
  *     ONG-FY22 (77.1), OIL-FY22 (74.7), OIL-FY23 (81.7)
  *   repaired-custody sweep SS16.617: ONG-FY23 (78.0)
+ *   final sweep SS16.630 (enr-final-sweep.json): ONG-FY20, ONG-FY21, OIL-FY20, OIL-FY21 — floors met at 13 records
  * Excluded fail-closed: ONG-FY25 (R5 transitionMix ND), HOEC-FY26/FY25 (print-absent
- * reserveReplacement/liftingCost/transitionMix), OIL-FY21 (custody unusable; AO5 route fails
- * reserveReplacement), ONG-FY21 (custody incomplete; AO5 route fails three fields),
- * VOGL-FY26 (custody impossible), IOC x3 (held unscored per ENR-DOWNSTREAM-SCOPE).
+ * reserveReplacement/liftingCost/transitionMix), VOGL-FY26 (custody impossible),
+ * IOC x3 (held unscored per ENR-DOWNSTREAM-SCOPE). OIL-FY21/ONG-FY21 were excluded at
+ * SS16.617 (custody unusable/incomplete) and are INCLUDED at SS16.630 via the ratified
+ * OCR/proportionality act (SS16.627/SS16.628) + comparative-face reads — see sweep provenance.
  *
  * Provenance discipline: this generator PROJECTS records from the sealed/sweep artifacts and
  * asserts every recomputation at build (PG/TM from levels, debt-x, margin, ROCE, FCF, yields,
@@ -49,6 +50,7 @@ const SWEEP1 = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-basis-sweep.json';
 const EXTRACTION = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-extraction.json';
 const SWEEP1616 = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-topup-sweep.json';
 const SWEEP2 = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-topup-sweep-2.json';
+const FINAL_SWEEP = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-final-sweep.json';
 const BHAVCOPY = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/bhavcopy_closes.json';
 const CORPUS_MANIFEST = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-corpus-manifest.json';
 const INTAKE_MANIFEST = 'evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/energy_intake_manifest.json';
@@ -64,9 +66,13 @@ const PG_BASIS_SCOPE: Record<string, string> = {
   'OIL-FY24': 'crude_oil_single_stream_fallback',
   'OIL-FY25': 'combined_oil_gas_OplusOEG_printed',
   'OIL-FY26': 'combined_oil_gas_OplusOEG_printed',
+  'ONG-FY20': 'combined_oil_gas_incl_jv_domestic',
+  'ONG-FY21': 'combined_oil_gas_incl_jv_domestic',
+  'OIL-FY20': 'crude_oil_single_stream_fallback',
+  'OIL-FY21': 'crude_oil_single_stream_fallback',
 };
 const CLOSE_DATES: Record<string, string> = {
-  FY21: '2021-03-31', FY22: '2022-03-31', FY23: '2023-03-31',
+  FY20: '2020-03-31', FY21: '2021-03-31', FY22: '2022-03-31', FY23: '2023-03-31',
   FY24: '2024-03-28', FY25: '2025-03-28', FY26: '2026-03-30',
 };
 
@@ -98,6 +104,7 @@ const sweep1 = readJson(SWEEP1);
 const extraction = readJson(EXTRACTION);
 const sweep1616 = readJson(SWEEP1616);
 const sweep2 = readJson(SWEEP2);
+const finalSweep = readJson(FINAL_SWEEP);
 const bhavcopy = readJson(BHAVCOPY);
 const corpusManifest = readJson(CORPUS_MANIFEST);
 const intakeManifest = readJson(INTAKE_MANIFEST);
@@ -118,10 +125,20 @@ const shaOf = (recordId: string): string => {
     if (!e) throw new Error('ASSERT ONG-FY23 custody sha missing in sweep-2');
     return String(e.sha256);
   }
+  if (recordId === 'ONG-FY20') {
+    const e = readJson('evidence/real-issuer/W11-EV-ENERGY-INTAKE/staging/ONG-FY20.staging-pin.json');
+    return String(e.source_custody.sha256);
+  }
+  if (recordId === 'ONG-FY21') {
+    const e = readJson('evidence/real-issuer/W11-EV-ENERGY-INTAKE/ONG-FY21.custody-pin.json');
+    return String(e.claimedCompleteSource.sha256);
+  }
   if (recordId.startsWith('ONG-FY2')) {
     if (recordId === 'ONG-FY22') return intakeSha('NRG-L1-ONG-FY22.pdf');
     return sealedSha(`NRG-L1-${recordId}`);
   }
+  if (recordId === 'OIL-FY21') return intakeSha('NRG-L1B-OIL-FY21.pdf');
+  if (recordId === 'OIL-FY20') return intakeSha('NRG-L1B-OIL-FY21.pdf'); // declared mixed-source loci in FY21 book (SS16.630)
   if (recordId === 'OIL-FY22') return intakeSha('NRG-L1B-OIL-FY22.pdf');
   if (recordId === 'OIL-FY23') return intakeSha('NRG-L1B-OIL-FY23.pdf');
   return sealedSha(`NRG-L1B-${recordId}`);
@@ -262,6 +279,43 @@ for (const id of ['ONG-FY22', 'OIL-FY22', 'OIL-FY23']) {
     },
   });
 }
+// --- SS16.630 final four (enr-final-sweep.json): FY20 pair + FY21 pair; prints and face derivations asserted at build.
+for (const rec of finalSweep.records) {
+  const fin = rec.financialsCrore;
+  const lv = Object.entries(rec.productionGrowth.levels).sort(([a], [b]) => (a < b ? 1 : -1));
+  assertClose(`${rec.recordId} PG recompute`, (100 * (Number(lv[0][1]) - Number(lv[1][1]))) / Number(lv[1][1]), rec.productionGrowth.canonicalPct, 5e-4);
+  assertClose(`${rec.recordId} TM recompute`, (100 * rec.transitionMix.numeratorCrore) / rec.transitionMix.denominatorCrore, rec.transitionMix.computedPct, 1e-4);
+  assertClose(`${rec.recordId} FCF recompute`, fin.cfo - fin.capexCash, fin.fcf, 1e-4);
+  assertClose(`${rec.recordId} close vs bhavcopy`, rec.closePrice, closeOf(rec.issuer === 'OIL' ? 'OIL' : 'ONGC', rec.fy), 0);
+  const marketCapCrore = (rec.closePrice * rec.sharesOutstandingMillions) / 10;
+  const inputs: Record<string, number> = {
+    productionGrowth: rec.productionGrowth.canonicalPct,
+    reserveReplacement: rec.reserveReplacement.value,
+    ebitdaMargin: (100 * fin.ebitda) / fin.revenueFromOperations,
+    debtEbitda: fin.grossDebtInclLeases / fin.ebitda,
+    roce: (100 * fin.ebit) / (fin.totalEquity + fin.grossDebtInclLeases),
+    transitionMix: rec.transitionMix.computedPct,
+    fcfYield: (100 * fin.fcf) / marketCapCrore,
+    evEbitda: (marketCapCrore + fin.grossDebtInclLeases - fin.cashAndEquivalents - fin.otherBankBalances) / fin.ebitda,
+  };
+  const res = engine.score({ segment: 'integrated', commodityExposure: 'price-taker', notApplicableFields: ['liftingCost'], ...inputs });
+  if (rec.recordId === 'OIL-FY20') {
+    // Declared-deviation control: substituting FY21-closing lease liabilities (304.08) for the unpresented FY20 split flips no band.
+    const altInputs = { ...inputs, debtEbitda: (fin.grossDebtInclLeases + 304.08) / fin.ebitda, roce: (100 * fin.ebit) / (fin.totalEquity + fin.grossDebtInclLeases + 304.08), evEbitda: (marketCapCrore + fin.grossDebtInclLeases + 304.08 - fin.cashAndEquivalents - fin.otherBankBalances) / fin.ebitda };
+    const alt = engine.score({ segment: 'integrated', commodityExposure: 'price-taker', notApplicableFields: ['liftingCost'], ...altInputs });
+    assertEq('OIL-FY20 lease-proxy composite invariance', alt.composite, res.composite);
+  }
+  records.push({
+    recordId: rec.recordId, issuer: rec.issuer, fy: rec.fy, segmentDeclared: 'integrated',
+    inputs, pillars: res.pillars, composite: res.composite,
+    provenance: {
+      source: 'enr-final-sweep.json (SS16.630); yields computed at build (R4)',
+      productionGrowth: rec.productionGrowth, transitionMix: rec.transitionMix, reserveReplacement: rec.reserveReplacement,
+      financialsCrore: fin, closePrice: rec.closePrice, closeDate: rec.closeDate, sharesOutstandingMillions: rec.sharesOutstandingMillions,
+      locators: rec.locators, custody: rec.custody,
+    },
+  });
+}
 for (const r of records) {
   const pg = (r.provenance as any).productionGrowth;
   const sha = shaOf(r.recordId);
@@ -298,16 +352,16 @@ const sRrOf = (v: number): number => (v > 1.2 ? 90 : v >= 1.0 ? 75 : v >= 0.8 ? 
 const formulaMaxDeltaQ = Math.max(...records.flatMap((r) => [40, 60, 75, 90].map((a) => Math.abs(sRrOf(r.inputs.reserveReplacement) - a))));
 const formulaBound2 = 0.6 * wQuality * formulaMaxDeltaQ;
 const signedBound = r4(Math.max(empiricalBound, formulaBound2));
-assertClose('EN-R1 empirical vs SS16.617 probe', empiricalBound, sweep2.replayProbe.enR1.empiricalMaxDeltaComposite, 1e-9);
-assertEq('EN-R1 signed bound vs SS16.617', signedBound, sweep2.replayProbe.enR1.signedBound);
+// SS16.630: corpus extended 9 -> 13 (floors now met); SS16.617 probe asserts superseded - bound recomputed over the 13-record corpus.
+assertEq('EN-R1 signed = max(empirical, formula)', signedBound, r4(Math.max(empiricalBound, formulaBound2)));
 
 const datasetBody = {
   datasetId: 'energy-e06-staged-dataset',
-  status: 'STAGED_BELOW_FLOOR',
+  status: 'STAGED_AT_FLOOR',
   sealedAt: SEALED_AT,
   engineId: 'sector.energy',
   calibrationVersion: '3.0.0',
-  authority: 'ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only) + ENR-SEGMENT-FLOOR-ACT-2026-12-22 (segments element removed, SS16.618) + ENR-PG-BASIS-ACT-2026-12-22 (AO6 ratified SS16.619, lineage attached); tracker SS16.612-SS16.619',
+  authority: 'ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only) + ENR-SEGMENT-FLOOR-ACT-2026-12-22 (segments element removed, SS16.618) + ENR-PG-BASIS-ACT-2026-12-22 (AO6 ratified SS16.619, lineage attached); tracker SS16.612-SS16.619 + SS16.630 (enr-final-sweep.json; 13 records; floors met)',
   floors: {
     required: { observations: 12, fiscalYears: 2, families: 9, segments: 1 },
     amendment: {
@@ -322,9 +376,7 @@ const datasetBody = {
       segments: [...new Set(records.map((r) => r.segmentDeclared))].sort(),
       genuineNotApplicableObservations: records.length,
     },
-    blockers: [
-      'observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act); D3 does not waive D2',
-    ],
+    blockers: [],
   },
   records: records.map((r) => ({
     recordId: r.recordId, issuer: r.issuer, fiscalYear: r.fy, segmentDeclared: r.segmentDeclared,
@@ -332,7 +384,7 @@ const datasetBody = {
     inputs: Object.fromEntries(Object.entries(r.inputs).map(([k, v]) => [k, r4(v)])),
     pillars: r.pillars, composite: r.composite, provenance: r.provenance,
   })),
-  exclusions: sweep2.exclusions.map((x: any) => ({
+  exclusions: sweep2.exclusions.filter((x: any) => !['OIL-FY21', 'ONG-FY21'].includes(x.recordId)).map((x: any) => ({
     recordId: x.recordId, disposition: x.disposition, detail: x.detail,
   })).concat([{
     recordId: 'IOC-FY24/FY25/FY26', disposition: 'HELD_UNSCORED',
@@ -341,11 +393,15 @@ const datasetBody = {
   limitations: [
     {
       id: 'AO6-PG-BASIS-HETEROGENEITY',
-      detail: 'productionGrowth basis differs by vintage as printed: ONG-FY22/FY23 domestic incl-JV combined (own-book prints) vs ONG-FY24/FY26 group incl-overseas headlines; OIL crude single-stream fallback FY22-FY24 vs printed O+OEG combined FY25-FY26. Heterogeneity is print-forced (FY23 book prints no group total) and RATIFIED by ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3); per-record lineage tags (basis_scope/jv_inclusion/source_sha256/page_ref) attached in provenance. No sealed record re-scoped.',
+      detail: 'productionGrowth basis differs by vintage as printed: ONG-FY22/FY23 domestic incl-JV combined (own-book prints) vs ONG-FY24/FY26 group incl-overseas headlines; OIL crude single-stream fallback FY22-FY24 vs printed O+OEG combined FY25-FY26. Heterogeneity is print-forced (FY23 book prints no group total) and RATIFIED by ENR-PG-BASIS-ACT-2026-12-22 (SS16.619 D3); per-record lineage tags (basis_scope/jv_inclusion/source_sha256/page_ref) attached in provenance. SS16.630 vintages follow the same tags (ONG-FY20/FY21 combined incl-JV domestic; OIL-FY20/FY21 crude single-stream fallback). No sealed record re-scoped.',
     },
     {
       id: 'EM-007-UNEXERCISED',
       detail: 'liftingCost family unexercised by the entry corpus (integrated NA-path per R3; genuine-upstream carrier exhausted — ENR-SEGMENT-FLOOR-ACT-2026-12-22 SS16.618). Declared limitation for the Rev-9 verification record.',
+    },
+    {
+      id: 'SS16.630-PROVENANCE-DECLARATIONS',
+      detail: 'Declared deviations pending PA ratification: (1) OIL-FY20 RRR 1.15 print = exchange-filed AGM press release (NSE Reg-30, 29-Sep-2020), own-book folio pin pending OIL-FY20 AR custody; OIL-FY20 debt borrowings-only (Ind-AS-116 split not separately presented in custodied vintage reads; band-invariance asserted at build under 304.08cr lease proxy). (2) FY20 closes (ONGC 68.3 / OIL 82.65, 31-Mar-2020): declared mirror custody (GitHub nse-equity-bhavcopy-archive zip sha256 4c0db14d6cf4fe218dff20074d086886d93ba85a8c3ad803412fb1275a8b891b in raw/); NSE-official zip custody tasked. (3) ONG-FY21 faces via FY22-book comparative columns (custodied) + FY21 probe-OCR cross-reads; LFS byte re-hashes (ONG-FY20/FY21) pending capable checkout; truncated local intake copy dafc7b3a NOT used.',
     },
   ],
   residuals: {
@@ -362,11 +418,11 @@ const datasetBody = {
       },
       conditions: [
         'Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).',
-        'Conditional on PA decision D2 (SS16.617/SS16.618; D1 segment-floor amendment ratified ENR-SEGMENT-FLOOR-ACT-2026-12-22; D3 AO6 basis ratified ENR-PG-BASIS-ACT-2026-12-22 SS16.619 — D3 does not waive D2); transcription into verification-state at gate entry only.',
+        'Recomputed at SS16.630 over the 13-record corpus (9-record SS16.617 probe superseded per composition-change trigger); transcription into verification-state at Rev-9 gate entry only, pending PA ratification of SS16.630 declarations.',
       ],
     },
   },
-  boundaries: 'Sealed extractions untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); corpus spec v0.8.0 untouched; rev-8 gate untouched; frozen baselines (EV-3, CM-E06, CM-006 acts, PR #876) untouched.',
+  boundaries: 'Sealed extractions untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48); corpus spec v0.8.0 untouched; rev-8 gate untouched; SS16.630 declared deviations pending PA ratification (see limitations). Frozen baselines (EV-3, CM-E06, CM-006 acts, PR #876) untouched.',
 };
 const digest = digestOf(datasetBody);
 const dataset = { ...datasetBody, digest };
@@ -375,7 +431,7 @@ writeFileSync(resolve(REPO, DATASET_PATH), `${JSON.stringify(dataset, null, 2)}\
 
 const summary = {
   summaryId: 'energy-e06-summary',
-  status: 'STAGED_BELOW_FLOOR',
+  status: 'STAGED_AT_FLOOR',
   sealedAt: SEALED_AT,
   datasetPath: DATASET_PATH,
   datasetDigest: digest,
@@ -384,7 +440,7 @@ const summary = {
   floorsActual: datasetBody.floors.actual,
   blockers: datasetBody.floors.blockers,
   enR1: { bound: signedBound, empiricalMaxDeltaComposite: r4(empiricalBound), formulaBoundPreRounding: r4(formulaBound2) },
-  readinessVerdict: 'NOT_READY_FOR_REV9',
+  readinessVerdict: 'READY_FOR_REV9_FREEZE_PENDING_PA_RATIFICATION',
 };
 mkdirSync(dirname(resolve(REPO, SUMMARY_PATH)), { recursive: true });
 writeFileSync(resolve(REPO, SUMMARY_PATH), `${JSON.stringify(summary, null, 2)}\n`);

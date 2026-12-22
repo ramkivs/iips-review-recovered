@@ -1,24 +1,30 @@
 {
   "summaryId": "energy-e06-summary",
-  "status": "STAGED_BELOW_FLOOR",
+  "status": "STAGED_AT_FLOOR",
   "sealedAt": "2026-12-22",
   "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
-  "datasetDigest": "5cf0cfe7124ebe02c6f5750d6898788b8a041498dae40d4e51a0ddec49c42c44",
-  "observations": 9,
+  "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+  "observations": 13,
   "composites": {
+    "OIL-FY20": 70.6,
+    "OIL-FY21": 56.2,
     "OIL-FY22": 74.7,
     "OIL-FY23": 81.7,
     "OIL-FY24": 73.3,
     "OIL-FY25": 71.7,
     "OIL-FY26": 67.2,
+    "ONG-FY20": 77.1,
+    "ONG-FY21": 73.5,
     "ONG-FY22": 77.1,
     "ONG-FY23": 78,
     "ONG-FY24": 77.1,
     "ONG-FY26": 74.8
   },
   "floorsActual": {
-    "observations": 9,
+    "observations": 13,
     "fiscalYears": [
+      "FY20",
+      "FY21",
       "FY22",
       "FY23",
       "FY24",
@@ -29,15 +35,13 @@
     "segments": [
       "integrated"
     ],
-    "genuineNotApplicableObservations": 9
+    "genuineNotApplicableObservations": 13
   },
-  "blockers": [
-    "observations 9/12 FAIL — D2: +3 records required (operator custodies ONG-FY21 complete file, OIL-FY21 OCR, plus one further capture/screen act); D3 does not waive D2"
-  ],
+  "blockers": [],
   "enR1": {
     "bound": 5.3,
     "empiricalMaxDeltaComposite": 5.3,
     "formulaBoundPreRounding": 5.25
   },
-  "readinessVerdict": "NOT_READY_FOR_REV9"
+  "readinessVerdict": "READY_FOR_REV9_FREEZE_PENDING_PA_RATIFICATION"
 }

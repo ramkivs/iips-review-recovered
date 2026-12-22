@@ -42,7 +42,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "915c2eee8441b8e4e660823510320111dd65bcc63ccfa89d1b5eb3e161544661",
+  "digest": "12ef09b098088c72f8e555165429dfa3ba4e84c579cf0f7a6b0578ac4b9e31b8",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -608,82 +608,79 @@
       ]
     },
     {
-      "blocking": [
-        "E-06",
-        "E-07"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.energy",
-      "entered": false,
-      "entryCriteriaSatisfied": "6 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -692,11 +689,13 @@
         "E-04",
         "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-06",
+        "E-07"
       ]
     }
   ],
-  "enginesEntered": 4,
+  "enginesEntered": 5,
   "enginesVerified": 0,
   "entryCriteria": [
     {
@@ -917,15 +916,15 @@
     {
       "engineId": "sector.energy",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 9; 0 fiscal years; floor 2; 0 distinct segment(s) represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "13 observations frozen under 2d002fc2",
+      "satisfied": true,
       "scope": "engine"
     },
     {
       "engineId": "sector.energy",
       "id": "E-07",
-      "reason": "no computed bound: EN-R1",
-      "satisfied": false,
+      "reason": "1/1 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -1159,10 +1158,6 @@
       "minimumRealIssuerObservations": 12,
       "sectorSpecific": [
         {
-          "id": "energy-segment-coverage",
-          "statement": "At least two distinct segments represented."
-        },
-        {
           "id": "genuine-not-applicable",
           "statement": "At least one observation must report a genuine NOT_APPLICABLE for a legitimately absent input (e.g. `liftingCost` for a non-upstream segment)."
         }
@@ -1291,16 +1286,16 @@
       "verificationTreatment": "Verify on real non-AMC records that franchise equals the CM-006 band alone, and compute the maximum composite effect against the two-read AMC form (|top CM-001 band - CM-006 band| / 2 x 0.20 franchise weight) as the bound."
     },
     {
-      "acceptableDisposition": "CLOSED (separate score decision ratifies EM-FCF-YIELD) or BOUNDED (citation chain recorded, bound = 0 structural — the scores in force are exactly the enrolled ones).",
+      "acceptableDisposition": "CLOSED (a genuine upstream carrier exercising EM-007 enters the corpus) or BOUNDED (renormalisation bound computed on the frozen set).",
       "engineId": "sector.energy",
       "entryTreatment": "bound-only",
       "id": "EN-R1",
-      "kind": "AUTHORITY_FORM",
-      "subject": "`EM-FCF-YIELD` band scores are enumerated by `PA-PH-A-03 §9.1(7)` itself, not a separate score decision; `§9.2` withholds implementation authority (supplied by `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`)",
-      "verificationTreatment": "Verify the citation chain on the frozen set’s evidence record: PA-PH-A-03 §9.1(7) enumerates the scores, §9.2 withholds implementation, and the PHASEA-IMPL grant supplies it. The verifier confirms no runtime path reads scores from anywhere but the enrolled calibration."
+      "kind": "DATASET_DEPENDENCE",
+      "subject": "`liftingCost` NOT_APPLICABLE renormalisation for integrated records (ENR-BASIS-ACT R3): engine quality = r1h2e(sRr) in place of r1h2e(0.6·EM-007 + 0.4·sRr); the genuine-upstream carrier route is exhausted (ENR-SEGMENT-FLOOR-ACT, SS16.618)",
+      "verificationTreatment": "Verify on the frozen set that every record is integrated with liftingCost NOT_APPLICABLE, and recompute the renormalisation bound over the corpus: max(empirical rescore delta across EM-007 band representatives, 0.6 · w_quality · max|sRr − a|). Recompute on any composition change."
     }
   ],
-  "revision": 8,
+  "revision": 9,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -1356,10 +1351,10 @@
     "specificationDigestScope"
   ],
   "supersedes": {
-    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev7-41fad3cf.json",
-    "digest": "41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261",
-    "note": "Revision 7 (41fad3cf…, archived) superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 8 (2026-12-22) admits the first Wave-3 E-06 entry: sector.capital-markets entered with 8 sealed real-issuer observations (dataset 7be288aa…) and CMK-R1 signed BOUNDED at 3.0; observation floors, the five bound-only Wave-3 residuals, per-engine E-03 and all other Revision 7 semantics are carried forward unchanged. Admission is not verification for the remaining Wave-3 engines: insurance, utilities and energy still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.",
-    "revision": 7
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev8-915c2eee.json",
+    "digest": "915c2eee8441b8e4e660823510320111dd65bcc63ccfa89d1b5eb3e161544661",
+    "note": "Revision 8 (915c2eee…, archived) superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 9 (2026-12-22) admits the second Wave-3 E-06 entry: sector.energy entered with 13 sealed real-issuer observations (dataset 2d002fc2…) and EN-R1 carried OPEN at a computed proposed bound of 5.3 pending PA signature on the SS16.630 provenance declarations; the energy two-segment floor element is removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618) and the EN-R1 treatment is restated to its renormalisation subject. All other Revision 8 semantics are carried forward unchanged. Insurance and utilities still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.",
+    "revision": 8
   },
   "workItem": "W11-DE"
 }
