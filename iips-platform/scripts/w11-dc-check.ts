@@ -170,10 +170,11 @@ const registry = read(REGISTRY);
 check('registry carries exactly seven v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7);
 check('the seven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 7 && /EngineRegistryEntryV3/.test(registry));
 check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 7);
-/* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. W-R2 flipped
- * sector.hospitality to VERIFIED (VR v4) and Wave 1C flipped sector.consumer to VERIFIED (VR v2),
- * so thirteen entries remain PENDING (8 v2 + healthcare + Wave-3 four). */
-check('twelve entries remain PENDING_VERIFICATION (8 v2 + 4 v3; healthcare VERIFIED via VR healthcare-2026-12-21)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 12);
+/* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
+ * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
+ * (VR capital-markets-2026-12-22, Rev 8) — eleven entries remain PENDING (8 v2 + 3 v3:
+ * insurance / utilities / energy). */
+check('eleven entries remain PENDING_VERIFICATION (8 v2 + 3 v3; hospitality, consumer, healthcare, capital-markets VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 11);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
