@@ -262,6 +262,9 @@ export class FieldResolver {
     }
 
     if (mapping.source.kind === 'OPERATING_METRIC') return this.resolveMetric(mapping, mapping.source.metricId);
+    if (mapping.source.kind === 'SUBSECTOR_OPERATING_METRIC') {
+      return this.resolveSubsectorMetric(mapping, mapping.source.metricBySubsector);
+    }
     if (mapping.source.kind === 'ISSUER_SUBSECTOR') return this.resolveSelector(mapping);
     if (mapping.source.kind === 'ISSUER_CLINICAL_QUALITY') return this.resolveClinicalQuality(mapping);
     if (mapping.source.kind === 'ISSUER_BUSINESS_MODEL') return this.resolveBusinessModel(mapping);
@@ -693,6 +696,41 @@ export class FieldResolver {
       evidence,
       note: `Canonical ${metricId} (${record.unit}) from ${record.sourceClass}, validation=${record.validation}, statement scope ${record.statementScope}.`,
     };
+  }
+
+  /**
+   * D2 / PA 059: the issuer's governed subSegment picks its own commodity's metric. Annual consolidated
+   * only — a part-year or entity-only volume is never read against annual group bands.
+   */
+  private resolveSubsectorMetric(mapping: FieldMapping, metricBySubsector: Readonly<Record<string, MetricId>>): Resolution {
+    const issuer = this.content.issuers.find((candidate) => candidate.issuerId === this.context.issuerId);
+    const raw = issuer?.subSegment ?? null;
+    const normalised = normaliseClassification(raw);
+    if (normalised === null || !Object.prototype.hasOwnProperty.call(metricBySubsector, normalised)) {
+      return refuse(
+        'SELECTOR_UNRESOLVED',
+        'FIELD_SELECTOR_UNRESOLVED',
+        `No metric is declared for subSegment '${String(raw)}'; '${mapping.field}' resolves only for [${Object.keys(metricBySubsector).join(', ')}].`,
+        { ...EMPTY_EVIDENCE, sourceValue: raw },
+      );
+    }
+    const metricId = metricBySubsector[normalised]!;
+    const target = this.target as FinancialPeriodView;
+    if (target.periodType !== 'ANNUAL') {
+      return refuse(
+        'PERIOD_MISMATCH',
+        'FIELD_PERIOD_MISMATCH',
+        `${metricId} is an annual volume; the qualified period is ${target.periodType} ending ${target.periodEnd}.`,
+      );
+    }
+    if (target.statementScope !== 'CONSOLIDATED') {
+      return refuse(
+        'SCOPE_MISMATCH',
+        'FIELD_SCOPE_MISMATCH',
+        `${metricId} is accepted on a consolidated basis only; this qualification is ${target.statementScope}.`,
+      );
+    }
+    return this.resolveMetric(mapping, metricId);
   }
 
   private resolveSelector(mapping: FieldMapping): Resolution {

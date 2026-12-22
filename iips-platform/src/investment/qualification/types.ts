@@ -279,6 +279,12 @@ export type FieldSource =
   | { readonly kind: 'ISSUER_ARCHETYPE'; readonly vocabulary: readonly string[] }
   /** V5 governed dominant atomic archetype when `archetype === 'hybrid'` on `IssuerRecord.hybridDominant` (PA 043). */
   | { readonly kind: 'ISSUER_HYBRID_DOMINANT'; readonly vocabulary: readonly string[] }
+  /**
+   * D2 / PA 059 (Materials `MM-002`): one operating metric per governed subsegment, so commodities are never
+   * mixed on one scale. `IssuerRecord.subSegment` picks the metric. Only CONSOLIDATED records of an ANNUAL
+   * target period resolve: a quarterly or TTM target, or a standalone qualification, refuses.
+   */
+  | { readonly kind: 'SUBSECTOR_OPERATING_METRIC'; readonly metricBySubsector: Readonly<Record<string, MetricId>> }
   | { readonly kind: 'NONE'; readonly reason: string };
 
 /** Units/currency/scaling statement, kept explicit per field. */

@@ -163,8 +163,8 @@ function qualifyV1(content: ReturnType<typeof industrialsDataset>): IssuerEngine
 }
 
 describe('Wave 4 — Industrials v2.0.0 qualification profile (order 9)', () => {
-  test('the additive v2 profile set holds exactly the Industrials v2.0.0 contract; v1 defaults are untouched', () => {
-    assert.equal(TRACKED_ENGINE_PROFILES_V2.length, 1);
+  test('the additive v2 profile set holds the Industrials and Materials v2.0.0 contracts; v1 defaults are untouched', () => {
+    assert.deepEqual(TRACKED_ENGINE_PROFILES_V2.map((entry) => entry.engineId), ['sector.industrials', 'sector.materials']);
     const profile = getEngineProfileV2('sector.industrials')!;
     assert.equal(profile.engineVersion, '2.0.0');
     assert.equal(profile.calibrationVersion, 'industrials-calibration-2.0.0');
