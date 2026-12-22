@@ -68,7 +68,9 @@ class ArtifactClassification(unittest.TestCase):
         # The W11-EV energy OCR page dumps trip the classifier but are admitted by the
         # exact namespace rule; the gate must stay silent for them.
         for path in ['evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/OIL-FY21/pages/p100.txt',
-                     'evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/ONG-FY21_probe/p155.txt']:
+                     'evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/ONG-FY21_probe/p155.txt',
+                     'evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr-agent-decisive/p100.txt',
+                     'evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr-agent-decisive/p101.txt']:
             self.assertTrue(classify(path))
             ns = dict(namespace, changed_pr_paths=[path], review_artifact_paths=set(),
                       separate_direct_p1_paths=set(), require=require)
