@@ -137,13 +137,17 @@
       "issuerId": "KOTAKAMC",
       "vintage": "FY26",
       "q4QAAuM_INRcr": null,
-      "aaumFY_INRcr": null,
+      "aaumFY_INRcr": 570000,
       "closing_INRcr": null,
       "bandOnQ4": null,
-      "bandOnAAUM": null,
+      "bandOnAAUM": 90,
       "bandOnClosing": null,
-      "edgeSidesOnPrimaryFiledBasis": null,
-      "note": "MF abridged captured: scheme-level closing/AAuM in Key Statistics (pp.209-258), NO aggregate print"
+      "edgeSidesOnPrimaryFiledBasis": {
+        "50000": "above",
+        "200000": "above",
+        "500000": "above"
+      },
+      "note": "AMC AR FY2025-26 p.6: \"AAUM of Kotak Mutual Fund for FY2025-26 was Rs5.7 lakh crores (vs Rs4.69 lakh cr FY2024-25 comparative)\" -- AAUM-tier 570000 (1dp lakh rounding +-5000, still >=500000 robust). CROSSES 500000 edge ABOVE in FY26 (band 90). MF abridged alternate (SS16.593 capture) had no aggregate print."
     },
     "EV3-SUNDARAMAMC-FY24": {
       "issuerId": "SUNDARAMAMC",
@@ -242,7 +246,7 @@
     ],
     "ladder": "<50000->40 / 50000-200000->60 / 200000-500000->75 / >=500000->90 (SS16.473)",
     "findings": [
-      "KOTAKAMC: FY24 AAUM 346000 band75; FY25 QAAUM-print 487000 band75 -- below 500000 edge by 2.6% (AMFI Q4 ref 482537 also below; lakh rounding +-500 cannot cross). FY26 NOT_DISCLOSED (doc-class gap).",
+      "KOTAKAMC: FY24 AAUM 346000 band75; FY25 QAAUM-print 487000 band75 (below 500000 by 2.6%, robust); FY26 AAUM 570000 band90 -- CROSSES 500000 edge ABOVE in FY26 on filed AMC-AR print (SS16.596). Cross-book label shift flagged: FY25 book \"QAAUM FY2024-25 4.87L\" vs FY26 book comparative \"AAUM FY2024-25 4.69L\" -- own-vintage governs each.",
       "AXISAMC: all filed bases band75 (FY24 Q4 275166; FY25 closing 306990; FY26 AAUM 359741.54 / closing 323683.72) -- robustly above 200000.",
       "TATAAMC: FY26 AAUM 217692.18 band75 -- ABOVE 200000 edge (crossed vs FY25 comparative 177082.19 band60, which matches AMFI Q4-FY25 below-edge side). FY24/FY25 own-vintage NOT_DISCLOSED (FS-only captures).",
       "SUNDARAMAMC: AAUM and closing both band60 all vintages (closing FY24 55654.65 closest to 50000 edge, +11.3% above) -- robust above 50000 on every filed basis.",
@@ -270,7 +274,8 @@
         "FY26": 11.6859
       },
       "TATAAMC_aaumFY26vsFY25comp": 22.9328,
-      "KOTAKAMC_mixedlabel": 40.7514
+      "KOTAKAMC_mixedlabel": 40.7514,
+      "KOTAKAMC_aaumFY26": 21.5352
     },
     "disposition": "Closing series complete only Axis (FY25-FY26) + Sundaram (FY24-FY26). All other growth figures AAUM/Q4-basis sensitivities, labeled; basis-mixed Kotak figure flagged."
   },
@@ -347,8 +352,8 @@
     },
     {
       "slotId": "EV3-KOTAKAMC-FY26",
-      "pdfPage": 209,
-      "note": "MF abridged Key Statistics scheme-level only; no aggregate print in doc"
+      "pdfPage": 6,
+      "note": "AMC AR: AAUM FY2025-26 Rs5.7 lakh cr (FY25 comparative Rs4.69L); MF abridged alternate Key Statistics pp.209-258 scheme-level"
     }
   ],
   "audit": {
@@ -372,6 +377,10 @@
       {
         "check": "AMFI prohibition",
         "result": "no amfiindia.com source used for canonical values (PA-PH-A-08); AMFI refs context only (SS16.591)"
+      },
+      {
+        "check": "completion SS16.596",
+        "result": "Kotak AMC AR FY26 attachment hash-verified (c4fb1fc6..., 105pp), AAUM 570000 extracted p.6; Tata FY24 attachment byte-identical duplicate of bound doc (ac9aaed9...) -- no change"
       }
     ]
   },
@@ -381,8 +390,8 @@
       "note": "operatingMetrics CM_AUM gloss \"Closing AUM as reported\" vs mapping CM-001 calibration \"FY-end Q4 QAAuM\" (PA-PH-A-08). Filed bases recorded separately; PA to lock canonical basis (Q4-tier where printed, else AAUM/closing) at freeze."
     },
     {
-      "item": "Doc-class recapture (recommended before/at freeze)",
-      "note": "EV3-KOTAKAMC-FY26 needs AMC entity AR (aggregate QAAUM print class, cf. FY24/FY25 books); EV3-TATAAMC-FY24/FY25 need directors-report ARs (FY26 32nd AR proves class exists). Current captures fail-closed NOT_DISCLOSED for those vintages."
+      "item": "Doc-class recapture remaining",
+      "note": "EV3-TATAAMC-FY24/FY25 directors-report ARs still uncaptured (FY24 attachment SS16.596 = byte-identical FS-only duplicate; FY25 not attached). Kotak FY26 closed SS16.596 via AMC AR. Tata FY24/FY25 remain NOT_DISCLOSED own-vintage (FY25 covered as sensitivity by FY26-book comparative 177082.19)."
     },
     {
       "item": "Sundaram FY24 dual print",

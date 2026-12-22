@@ -64,12 +64,16 @@
       "source_url_kind": "DIRECT_PDF_MF_ABRIDGED_ALTERNATE",
       "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
       "caveat": "Direct URL found is the MF-class report (alternate class); AMC entity AR FY26 to be probed via parent investor-relations listing (Kotak Bank subsidiaries / Axis Bank shareholders annual-reports page) -- AMC entity AR preferred if published.",
-      "operator_file": "KOTAKAMC_FY26.pdf",
-      "bytes": 11729303,
-      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
-      "pages": 260,
-      "docClass": "MF_ABRIDGED_AR",
-      "operator_source_url": "https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf"
+      "operator_file": "KOTAKAMC_FY 2025-26.pdf",
+      "bytes": 992866,
+      "sha256": "c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
+      "pages": 105,
+      "docClass": "AMC_ENTITY_AR",
+      "operator_source_url": null,
+      "caveats": [
+        "COMPLETION_SS16596_AMC_AR_REPLACES_MF_ABRIDGED_AS_CANONICAL",
+        "MF_ABRIDGED_RETAINED_AS_ALT_EVID3-KOTAKAMC-FY26-ALT"
+      ]
     },
     {
       "slotId": "EV3-AXISAMC-FY24",
@@ -163,7 +167,11 @@
       "sha256": "ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
       "pages": 60,
       "docClass": "MF_FULL_AR",
-      "operator_source_url": null
+      "operator_source_url": null,
+      "caveats": [
+        "SS16596_ATTACHMENT_BYTE_IDENTICAL_DUPLICATE_OF_BOUND_DOC",
+        "FS_ONLY_NO_DIRECTORS_REPORT_NOT_DISCLOSED"
+      ]
     },
     {
       "slotId": "EV3-TATAAMC-FY25",

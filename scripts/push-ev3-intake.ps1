@@ -21,7 +21,7 @@ param(
     [string]$BundleDir = 'evidence\real-issuer\W11-EV-CAPITAL-MARKETS-EV3-INTAKE\raw',
     [string]$BranchName = 'evidence/capital-markets-ev3-raw',
     [string]$BaseBranch = 'arena/47606b7c-iips-review-recovered',
-    [string]$CommitMessage = 'Capital-Markets EV-3 intake: raw filing PDFs pushed (operator-supplied) - Kotak/Axis/Tata/Sundaram/Baroda BNP AMCs FY24-FY26 (15 of 15 SS16.593)',
+    [string]$CommitMessage = 'Capital-Markets EV-3 intake: raw filing PDFs pushed (operator-supplied) - Kotak/Axis/Tata/Sundaram/Baroda BNP AMCs FY24-FY26 (16 entries SS16.596: 15 canonical + Kotak FY26 MF alternate)',
     [string]$RepoRoot = ''
 )
 Set-StrictMode -Version Latest
@@ -102,12 +102,12 @@ $Manifest = @(
     },
     [pscustomobject]@{
         SlotId     = 'EV3-KOTAKAMC-FY26'
-        File       = 'KOTAKAMC_FY26.pdf'
-        Bytes      = 11729303
-        Sha256     = 'b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24'
-        SourceMode = 'MANUAL_BROWSER_AMC_IR'
-        SourceUrl  = 'https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf'
-        DocClass   = 'MF_ABRIDGED_AR'
+        File       = 'KOTAKAMC_FY 2025-26.pdf'
+        Bytes      = 992866
+        Sha256     = 'c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2'
+        SourceMode = 'MANUAL_BROWSER_AMC_IR_ATTACHMENT'
+        SourceUrl  = 'attachment-provided-2026-12-22'
+        DocClass   = 'AMC_ENTITY_AR'
     },
     [pscustomobject]@{
         SlotId     = 'EV3-SUNDARAMAMC-FY24'
@@ -162,9 +162,18 @@ $Manifest = @(
         SourceMode = 'MANUAL_BROWSER_AMC_IR'
         SourceUrl  = 'https://www.tatamutualfund.com'
         DocClass   = 'MF_FULL_AR'
+    },
+    [pscustomobject]@{
+        SlotId     = 'EV3-KOTAKAMC-FY26-ALT'
+        File       = 'KOTAKAMC_FY26.pdf'
+        Bytes      = 11729303
+        Sha256     = 'b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24'
+        SourceMode = 'MANUAL_BROWSER_AMC_IR'
+        SourceUrl  = 'https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf'
+        DocClass   = 'MF_ABRIDGED_AR'
     }
 )
-$MissingFailClosed = @()  # complete 15/15 SS16.593 (operator manifest pinned above)
+$MissingFailClosed = @()  # complete SS16.596 (Kotak AMC AR attachment pinned; MF abridged retained as ALT entry)
 
 function Invoke-Step {
     param([string]$What, [scriptblock]$Body)

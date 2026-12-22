@@ -1,13 +1,13 @@
 {
-  "manifestId": "EV3-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-22",
+  "manifestId": "EV3-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-22-R2",
   "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
   "sealedAt": "2026-12-22",
-  "actRef": "User proceed instruction 2026-12-22 (single-user non-prod pattern); intake SS16.591, source lookup SS16.592, manifest/pin SS16.593, custody SS16.594, extraction/seal SS16.595. Complete-attachment sealing ONLY -- not a freeze; corpus spec untouched (v0.7.0, top-level NOT_ASSEMBLED) pending PA freeze decision.",
+  "actRef": "User proceed + recapture attachments 2026-12-22; intake SS16.591, lookup SS16.592, manifest/pin SS16.593, custody SS16.594, seal SS16.595 superseded by completion reseal SS16.596 on Kotak AMC AR attachment. Complete-attachment sealing ONLY -- not a freeze; corpus spec untouched (v0.7.0).",
   "custodyChain": {
     "evidenceBranch": "evidence/capital-markets-ev3-raw",
     "branchTip": "3290e0ce",
     "arenaBaseCommit": "591be1b3",
-    "note": "15 PDFs bound by evidence-branch origin re-hash (SS16.594): SHA-256 + bytes + %PDF + pypdf page counts exact vs operator manifest."
+    "note": "15 canonical PDFs bound by evidence-branch origin re-hash (SS16.594, tip 3290e0ce); Kotak FY26 AMC AR bound by in-session attachment verification (SS16.596, raw-push-addendum-completion.json) with evidence-branch push issued via updated scripts/push-ev3-intake.ps1 (16 entries incl. MF alternate; identical hashes)."
   },
   "documentBindingAttachedVerified": [
     {
@@ -76,10 +76,10 @@
     },
     {
       "slotId": "EV3-KOTAKAMC-FY26",
-      "file": "KOTAKAMC_FY26.pdf",
-      "bytes": 11729303,
-      "pages": 260,
-      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+      "file": "KOTAKAMC_FY 2025-26.pdf",
+      "bytes": 992866,
+      "pages": 105,
+      "sha256": "c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
       "verified": true
     },
     {
@@ -235,10 +235,10 @@
       "vintage": "Y26",
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "status": "EXTRACTED_ATTACHED",
-      "bytes": 11729303,
-      "pages": 260,
-      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
-      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY26.pdf"
+      "bytes": 992866,
+      "pages": 105,
+      "sha256": "c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY 2025-26.pdf"
     },
     {
       "slotId": "EV3-SUNDARAMAMC-FY24",
@@ -380,10 +380,10 @@
     },
     "EV3-KOTAKAMC-FY26": {
       "q4QAAuM_INRcr": null,
-      "aaumFY_INRcr": null,
+      "aaumFY_INRcr": 570000,
       "closing_INRcr": null,
       "bandOnQ4": null,
-      "bandOnAAUM": null,
+      "bandOnAAUM": 90,
       "bandOnClosing": null
     },
     "EV3-SUNDARAMAMC-FY24": {
@@ -437,17 +437,17 @@
   },
   "quarantinedExcludedSlots": [],
   "caveatsCarried": [
+    "COMPLETE reseal SS16.596 supersedes SS16.595 fingerprint on Kotak FY26 AMC AR attachment (AAUM 570000, band90 -- crosses 500000 edge above in FY26).",
     "Filed bases recorded separately (Q4-QAAuM / full-year AAUM / closing) -- never blended; canonical CM-001 basis selection is the PA freeze call (closing-gloss vs Q4-QAAuM tension flagged).",
-    "NOT_DISCLOSED vintages in captured docs: Kotak FY26 (MF abridged, no aggregate print), Tata FY24/FY25 (FS-only bundles) -- doc-class recaptures recommended (AMC AR FY26 Kotak; directors ARs Tata FY24/FY25).",
-    "Edge crossings on filed bases: Baroda BNP crosses 50000 above in FY26 (54608); Tata crosses 200000 above in FY26 on AAUM basis (217692.18 vs FY25 comparative 177082.19 below).",
-    "Kotak FY25 QAAUM print lakh-rounded (487000 +-500) -- still below 500000 edge on any rounding. Sundaram FY24 dual AAUM prints (57424 rounded p.5 vs 57334.33 p.6) -- precise governs.",
-    "Baroda FY24 scan narrative/table variant (35464 vs 35646) -- table governs; both below 50000 edge. Offshore advisory AAUM excluded from MF canonicals (context).",
-    "AMFI values context only (PA-PH-A-08 prohibition); no amfiindia.com canonical source. Ladder itself approved SS16.473 -- this corpus verifies edges, sets no bands."
+    "NOT_DISCLOSED vintages remain: Tata FY24/FY25 (FS-only bundles; FY24 attachment SS16.596 byte-identical duplicate; directors-report ARs still uncaptured). FY25 covered as sensitivity by FY26-book comparative AAUM 177082.19.",
+    "Edge crossings on filed bases: Kotak crosses 500000 above in FY26 (570000); Baroda crosses 50000 above in FY26 (54608); Tata crosses 200000 above in FY26 on AAUM basis (217692.18).",
+    "Cross-book label shifts recorded (Kotak FY25 \"QAAUM 4.87L\" vs FY26-book comparative \"AAUM 4.69L\"; Sundaram FY24 rounded/precise dual prints; Baroda FY24 narrative/table variant) -- own-vintage governs.",
+    "AMFI values context only (PA-PH-A-08 prohibition). Ladder approved SS16.473 -- this corpus verifies edges, sets no bands."
   ],
   "evidenceFiles": [
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-extraction.json",
-      "sha256": "4bb8a64da45216e15dc7d608166bd557f568c24fe80a9752e3c4f3458bb8760f"
+      "sha256": "8a960af078ac66211b77505ecf2600089c5e77861c8d32234127378fa2fee450"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-intake-spec.json",
@@ -455,7 +455,7 @@
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-intake-worksheet.json",
-      "sha256": "c66d87edf5bb5cb06e23a57577984c051846a43f89091f7dec9f41284659cc90"
+      "sha256": "99d5fcaf10c2aeec82d0238a3305160d32e3a7bba501f5dd207f5c31cff3948e"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-operator-manifest.json",
@@ -495,7 +495,7 @@
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_kotakamc_fy26_extracts.txt",
-      "sha256": "92201a579c3d09f5e1110e5344e3e3f3264c15a2e2f89b1bac5d26e2d27baa9a"
+      "sha256": "0b99b22f91222c082b4f3355bee109c4d3f63719a9e7123dc99bb69bcb14ef2b"
     },
     {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3_sundaramamc_fy24_extracts.txt",
@@ -522,13 +522,28 @@
       "sha256": "5317e8a3bb617eb24998d71012fbd92ff608a47d47afd6eea3ff04b1da4a0a76"
     },
     {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw-push-addendum-completion.json",
+      "sha256": "bc62ddff591fb2af82219c0df4e273d1b8c388e0f8c0a8d66a446889ce0c0a06"
+    },
+    {
       "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw-push-addendum.json",
       "sha256": "6757e071c73d34a2a7b54f8d3640a39c909b9e8d5f646f168947641b4e968d31"
     }
   ],
   "fingerprint": {
     "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. quarantinedExcludedSlots and fingerprint object",
-    "sha256": "b0bf98b466fe72609a6eafa64d52faa702d6cb2a1ab11c10a77cf7a907da2239",
-    "scopeNote": "Complete 15-slot matrix + extraction summary + caveats + evidence files + custody chain (evidence tip 3290e0ce; arena seal base SS16.595)."
-  }
+    "sha256": "7b8b9521333910b0f39b07393022e299435e22b2948f4bcd9baf23c663182a5b",
+    "scopeNote": "Complete 15-slot matrix (Kotak FY26 canonical = AMC AR attachment SS16.596; MF abridged bound as alternate) + extraction summary + caveats + evidence files + custody chain (evidence tip 3290e0ce; arena seal base SS16.596). Supersedes SS16.595 fingerprint."
+  },
+  "alternateDocuments": [
+    {
+      "slotId": "EV3-KOTAKAMC-FY26-ALT",
+      "file": "KOTAKAMC_FY26.pdf",
+      "bytes": 11729303,
+      "pages": 260,
+      "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+      "verified": true,
+      "role": "MF abridged alternate (SS16.593 capture; no aggregate print)"
+    }
+  ]
 }
