@@ -1,0 +1,49 @@
+{
+    "generatedAtIst":  "2026-12-22T15:38:30+05:30",
+    "branch":  "main",
+    "targetPath":  "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/",
+    "slots":  [
+                  {
+                      "slotId":  "NRG-L1-ONG-FY23",
+                      "file":  "NRG-L1-ONG-FY23.pdf",
+                      "status":  "VERIFIED_COMPLETE",
+                      "source":  "repair"
+                  },
+                  {
+                      "slotId":  "NRG-R1-HOEC-FY26",
+                      "file":  "NRG-R1-HOEC-FY26.pdf",
+                      "status":  "VERIFIED_COMPLETE",
+                      "source":  "repair"
+                  },
+                  {
+                      "slotId":  "NRG-R1-HOEC-FY26-CORR",
+                      "file":  "NRG-R1-HOEC-FY26-CORR.pdf",
+                      "status":  "VERIFIED_COMPLETE",
+                      "source":  "repair"
+                  },
+                  {
+                      "slotId":  "NRG-R2-HOEC-FY25",
+                      "file":  "NRG-R2-HOEC-FY25.pdf",
+                      "status":  "VERIFIED_COMPLETE",
+                      "source":  "repair"
+                  },
+                  {
+                      "slotId":  "NRG-L1B-OIL-FY21",
+                      "file":  "NRG-L1B-OIL-FY21.pdf",
+                      "status":  "UNUSABLE_TEXT_LAYER_OCR",
+                      "reason":  "184/378 readable pages; only 1 statement-like page (p.8)"
+                  },
+                  {
+                      "slotId":  "NRG-L1-ONG-FY21",
+                      "file":  "NRG-L1-ONG-FY21.pdf",
+                      "status":  "REJECTED_INCOMPLETE",
+                      "reason":  "eof=False at 17059735 bytes"
+                  },
+                  {
+                      "slotId":  "NRG-L1C-VOGL-FY26",
+                      "file":  null,
+                      "status":  "FAIL_CUSTODY_HOLD",
+                      "reason":  "Demerger 2026-05-01; listed 2026-06-15; no 2026-03-31 close"
+                  }
+              ]
+}
