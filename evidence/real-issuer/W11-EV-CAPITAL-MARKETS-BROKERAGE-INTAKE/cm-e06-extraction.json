@@ -1,0 +1,383 @@
+{
+  "extractionId": "CME06-W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE-EXTRACT-001",
+  "status": "PARTIAL_ATTACHMENT_EXTRACTED_FAIL_CLOSED_AWAITING_NUVAMA_CAPTURE_AND_PA_FREEZE_DECISION",
+  "prepared": "2026-12-21",
+  "scope": "Consolidated statements canonical per intake basis rule (Angel One `brokerage` pin; Nuvama singular `wealth-management` pin; Motilal Oswal `brokerage` pin, diversified arms segment-context). 7 of 9 slots attached + custody-verified (SS16.586); NUVAMA FY25/FY26 NOT_ATTACHED_FAIL_CLOSED (IR 403) -- all Nuvama FY25/26 values null by fail-closed rule, never substituted.",
+  "derivationBasis": "CM-004 computed per HDFCAMC AMC-2 formula mirror EX-D&A primary (printed issuer ratio supersedes where printed: Nuvama FY24). CM-005 printed-disclosed-share or NOT_DISCLOSED (fees-share sensitivities labeled non-canonical). CM-006 printed turnover-share only. CM-001/CM-002 NOT_APPLICABLE locks. Absent = NOT_DISCLOSED/MISSING discipline; no proxies, no vintage promotion.",
+  "items": [
+    {
+      "inputId": "CM_AUM",
+      "field": "CM-001",
+      "requirement": "NOT_APPLICABLE_NON_AMC",
+      "disposition": "NOT_APPLICABLE x7 attached vintages (PA-B4-NA-02 non-AMC subsegments; franchise renormalises to 100% CM-006). NUVAMA FY25/FY26 NOT_ATTACHED_FAIL_CLOSED. CM-001 declaration carries no machine-readable applicability block (vs CM-002) -- lock enforced via intake subsector pins; flagged for calibration owner.",
+      "segmentAumContextsNonCanonical": {
+        "ANGEL-FY26": "Angel One AMC AUM Rs 3.6bn + Wealth Management (Ionic) AUM Rs 100.8bn (FY26 AR p.56) -- segment prints, NOT entity CM_AUM",
+        "NUVAMA-FY24": "Client assets Rs 3,460bn (WM 2,478 / Asset Management 70 / Asset Services 912) FY24 AR p.73 -- client assets, NOT AMC AUM",
+        "MOTILAL": "AMC segment AUM (MF+PMS+AIF): FY24 Rs 71,810cr (p.59: MF 48,156/PMS 12,132/AIF 10,599); FY25 Rs 123,396cr, FY26 Rs 155,449cr (chart p.55) -- segment context only, never entity CM_AUM, never blended with HDFCAMC"
+      }
+    },
+    {
+      "inputId": "CM_AUM_GROWTH_YOY_PCT",
+      "field": "CM-002",
+      "requirement": "NOT_APPLICABLE_NON_AMC",
+      "disposition": "NOT_APPLICABLE x7 attached (governed SUBSECTOR applicability: pins brokerage / wealth-management inside NA list; UNSAFE_THROWS_OR_NEUTRAL_DEFAULT on v1 -- W11 refuses v1 execution on NOT_APPLICABLE per mapping). NUVAMA FY25/FY26 NOT_ATTACHED_FAIL_CLOSED."
+    },
+    {
+      "inputId": "CM_COST_TO_INCOME_PCT",
+      "field": "CM-004",
+      "requirement": "REQUIRED",
+      "basis": "Angel/Motilal: COMPUTED_COMPONENTS (HDFCAMC AMC-2 formula mirror: 100 x (Employee + Other expenses + Fees & commission expense) / Revenue from operations, EX-D&A primary, finance costs excluded). Nuvama FY24: PRINTED issuer ratio (definition pinned) -- computed gross-basis shown as DEFINITION_MISMATCH sensitivity.",
+      "valuesPct": {
+        "ANGEL-FY24": 60.1946,
+        "ANGEL-FY25": 62.1381,
+        "ANGEL-FY26": 64.5462,
+        "NUVAMA-FY24": 62.0,
+        "NUVAMA-FY25": null,
+        "NUVAMA-FY26": null,
+        "MOTILAL-FY24": 41.7096,
+        "MOTILAL-FY25": 45.3895,
+        "MOTILAL-FY26": 42.8054
+      },
+      "nuvamaPrintedDefinition": "Financial Highlights: Cost to income ratio 62% FY24 (69% FY23); Total Cost Rs 12,791Mn / Net Revenue Rs 20,627Mn = 62.0% (FY24 AR p.73). Net Revenue = gross revenue - finance cost - variable business expenses (definition note p.23).",
+      "sensitivitiesNonCanonical": {
+        "inclDA_pct": {
+          "ANGEL-FY24": 61.3634,
+          "ANGEL-FY25": 64.1124,
+          "ANGEL-FY26": 66.9797,
+          "MOTILAL-FY24": 42.878,
+          "MOTILAL-FY25": 46.5738,
+          "MOTILAL-FY26": 43.9861,
+          "NUVAMA-FY24_computedGrossBasis_DEFINITION_MISMATCH": 49.2455
+        },
+        "MOTILAL-FY26_exCommodityGrossUp_pct": 50.372,
+        "note": "Motilal FY26 RevOps includes Sale of Commodities Rs 140,809L gross (Purchase Rs 142,469L expense) -- ex-gross-up denominator sensitivity; purchase already outside HDFC-formula numerator."
+      },
+      "componentsINRcr": {
+        "ANGEL-FY24": {
+          "revenueFromOperationsCr": 4271.68,
+          "feesAndCommissionIncomeCr": 3479.19,
+          "interestIncomeCr": 785.88,
+          "fvGainCr": 6.61,
+          "financeCostsCr": 135.94,
+          "feesAndCommissionExpenseCr": 810.7,
+          "employeeBenefitsCr": 556.46,
+          "depreciationCr": 49.93,
+          "otherExpensesCr": 1204.16,
+          "patCr": 1125.53
+        },
+        "ANGEL-FY25": {
+          "revenueFromOperationsCr": 5238.38,
+          "feesAndCommissionIncomeCr": 3873.94,
+          "interestIncomeCr": 1340.95,
+          "fvGainCr": 23.49,
+          "financeCostsCr": 294.8,
+          "feesAndCommissionExpenseCr": 824.64,
+          "employeeBenefitsCr": 855.2,
+          "depreciationCr": 103.42,
+          "otherExpensesCr": 1575.19,
+          "patCr": 1172.08
+        },
+        "ANGEL-FY26": {
+          "revenueFromOperationsCr": 5136.61,
+          "feesAndCommissionIncomeCr": 3484.16,
+          "interestIncomeCr": 1631.7,
+          "fvGainCr": 20.75,
+          "financeCostsCr": 436.75,
+          "feesAndCommissionExpenseCr": 720.24,
+          "employeeBenefitsCr": 1067.05,
+          "depreciationCr": 125.0,
+          "otherExpensesCr": 1528.2,
+          "patCr": 915.1
+        },
+        "NUVAMA-FY24": {
+          "revenueFromOperationsCr": 3150.98,
+          "feesAndCommissionIncomeCr": 1733.62,
+          "interestIncomeCr": 1114.34,
+          "fvGainCr": 257.83,
+          "financeCostsCr": 619.75,
+          "feesAndCommissionExpenseCr": "NO_SEPARATE_LINE",
+          "employeeBenefitsCr": 890.96,
+          "depreciationCr": 136.42,
+          "otherExpensesCr": 660.76,
+          "patCr": 624.84
+        },
+        "MOTILAL-FY24": {
+          "revenueFromOperationsCr": 7067.77,
+          "feesAndCommissionIncomeCr": 3625.31,
+          "interestIncomeCr": 1894.72,
+          "fvGainCr": 1465.11,
+          "financeCostsCr": 1014.14,
+          "feesAndCommissionExpenseCr": 1137.84,
+          "employeeBenefitsCr": 1329.81,
+          "depreciationCr": 82.58,
+          "otherExpensesCr": 480.29,
+          "patCr": 2445.62
+        },
+        "MOTILAL-FY25": {
+          "revenueFromOperationsCr": 8339.05,
+          "feesAndCommissionIncomeCr": 4546.33,
+          "interestIncomeCr": 2443.32,
+          "fvGainCr": 1290.37,
+          "financeCostsCr": 1298.46,
+          "feesAndCommissionExpenseCr": 1329.06,
+          "employeeBenefitsCr": 1741.39,
+          "depreciationCr": 98.76,
+          "otherExpensesCr": 714.6,
+          "patCr": 2508.18
+        },
+        "MOTILAL-FY26": {
+          "revenueFromOperationsCr": 9373.97,
+          "feesAndCommissionIncomeCr": 4694.6,
+          "interestIncomeCr": 2621.08,
+          "fvGainCr": 565.86,
+          "financeCostsCr": 1336.41,
+          "feesAndCommissionExpenseCr": 1321.94,
+          "employeeBenefitsCr": 1972.84,
+          "depreciationCr": 110.67,
+          "otherExpensesCr": 717.79,
+          "patCr": 1865.43
+        }
+      },
+      "locators": [
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY24",
+          "pdfPage": 250,
+          "source": "Consolidated P&L (Rs Mn)"
+        },
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY25",
+          "pdfPage": 145,
+          "source": "Consolidated P&L + FY24 comparatives tie"
+        },
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY26",
+          "pdfPage": 155,
+          "source": "Consolidated P&L + FY25 comparatives tie"
+        },
+        {
+          "issuer": "NUVAMA",
+          "vintage": "FY24",
+          "pdfPage": 73,
+          "source": "Financial Highlights printed C/I 62%"
+        },
+        {
+          "issuer": "NUVAMA",
+          "vintage": "FY24",
+          "pdfPage": 181,
+          "source": "Consolidated P&L (Rs Mn)"
+        },
+        {
+          "issuer": "MOTILALOFS",
+          "vintage": "FY24",
+          "pdfPage": 266,
+          "source": "Consolidated P&L (Rs lakhs)"
+        },
+        {
+          "issuer": "MOTILALOFS",
+          "vintage": "FY25",
+          "pdfPage": 288,
+          "source": "Consolidated P&L"
+        },
+        {
+          "issuer": "MOTILALOFS",
+          "vintage": "FY26",
+          "pdfPage": 344,
+          "source": "Consolidated P&L"
+        }
+      ],
+      "verificationNote": "Angel FY25 Other expenses Rs 15,751.91Mn = FY26-book comparative print (own-vintage total-expense arithmetic ties). Motilal FY24 comparatives regrouped in FY25 book (RevOps 710,471L vs own 706,777L) -- own-vintage governs. No verbatim cost-to-income prints in Angel/Motilal filings (computed per HDFC precedent); issuer printed definitions, if produced, supersede."
+    },
+    {
+      "inputId": "CM_RECURRING_REVENUE_PCT",
+      "field": "CM-005",
+      "requirement": "REQUIRED",
+      "basis": "Printed disclosed recurring/annuity share where issuer prints one (Motilal FY26); otherwise NOT_DISCLOSED canonical with Fees&commission-income share as labeled NON-CANONICAL sensitivity (transactional fee share -- NOT a recurring claim).",
+      "valuesPctPrinted": {
+        "MOTILAL-FY26": 60.0
+      },
+      "disposition": {
+        "ANGEL-FY24": "NOT_DISCLOSED",
+        "ANGEL-FY25": "NOT_DISCLOSED",
+        "ANGEL-FY26": "NOT_DISCLOSED",
+        "NUVAMA-FY24": "NOT_DISCLOSED",
+        "NUVAMA-FY25": "NOT_ATTACHED_FAIL_CLOSED",
+        "NUVAMA-FY26": "NOT_ATTACHED_FAIL_CLOSED",
+        "MOTILAL-FY24": "NOT_DISCLOSED",
+        "MOTILAL-FY25": "NOT_DISCLOSED",
+        "MOTILAL-FY26": "PRINTED 60% (annuity revenues share, Chairman letter p.64; annuity businesses = AMC + Private Wealth + distribution per MD&A p.13 context)"
+      },
+      "sensitivitiesNonCanonicalFeesSharePct": {
+        "ANGEL-FY24": 81.4477,
+        "ANGEL-FY25": 73.953,
+        "ANGEL-FY26": 67.83,
+        "NUVAMA-FY24": 55.0185,
+        "MOTILAL-FY24": 51.2935,
+        "MOTILAL-FY25": 54.5186,
+        "MOTILAL-FY26": 50.0812,
+        "MOTILAL-FY26_exCommodity_pct": 58.9339
+      },
+      "verificationNote": "Angel/Nuvama filings carry qualitative annuity/recurring language only (no share % prints in sweeps). Motilal annuity-% prints exist only for FY26 -- no series manufacture from segment revenues."
+    },
+    {
+      "inputId": "CM_MARKET_SHARE_PCT",
+      "field": "CM-006",
+      "requirement": "REQUIRED_DISCLOSED_ONLY",
+      "canonicalBasis": "DISCLOSED_AS_REPORTED exchange-turnover market share prints only (no estimates, PA 007).",
+      "valuesPct": {
+        "ANGEL-FY24": 17.1,
+        "ANGEL-FY25": 19.5,
+        "ANGEL-FY26": 20.2,
+        "MOTILAL-FY25": 8.1
+      },
+      "notDisclosed": {
+        "NUVAMA-FY24": "qualitative only (no % print)",
+        "MOTILAL-FY24": "no entity overall print (Cash 8.2% / F&O Premium 8.7% segment contexts p.24)",
+        "MOTILAL-FY26": "no level print (only \"+40bps over FY25\" delta p.13)"
+      },
+      "sensitivitiesNonCanonical": {
+        "MOTILAL-FY26_derivedFromPrintedDelta_pct": 8.5,
+        "ANGEL_relatedPrints": "Demat share 14.7/16.1/16.7%; commodity turnover share 58.1/59.6/56.4%; NSE active-client share 15.0/15.4% (FY24/25) -- related observations, NOT CM-006 substitutes. Angel basis footnote: cash turnover + notional futures + premium options (FY25 AR p.5)."
+      },
+      "locators": [
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY24",
+          "pdfPage": 25,
+          "source": "\"17.1% Overall retail equity turnover market share\""
+        },
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY25",
+          "pdfPage": 15,
+          "source": "19.5% + FY24 comparative 17.1% tie"
+        },
+        {
+          "issuer": "ANGELONE",
+          "vintage": "FY26",
+          "pdfPage": 44,
+          "source": "20.2% overall retail equity turnover (p.56: +75bps YoY)"
+        },
+        {
+          "issuer": "MOTILALOFS",
+          "vintage": "FY25",
+          "pdfPage": 12,
+          "source": "\"Overall market share of 8.1%, gain of 30 bps in FY25\" (Cash 7.6 / F&O Premium 8.5)"
+        },
+        {
+          "issuer": "MOTILALOFS",
+          "vintage": "FY24",
+          "pdfPage": 24,
+          "source": "Cash 8.2 / F&O Premium 8.7 segment prints"
+        }
+      ],
+      "verificationNote": "Angel series cross-ties across vintages (FY24 17.1 in both FY24 + FY25 books; FY25 19.5 implied by FY26 +75bps). Motilal FY26 derived 8.5 = printed FY25 level 8.1 + printed +40bps delta -- DERIVED_FROM_PRINTED_DELTA, non-canonical."
+    },
+    {
+      "inputId": "CM_BROKERAGE_INCOME_CTX",
+      "field": "CM-007",
+      "requirement": "UNMAPPED_CONTEXT_ONLY",
+      "valuesINRcrFeesAndCommissionIncome": {
+        "ANGEL-FY24": 3479.19,
+        "ANGEL-FY25": 3873.94,
+        "ANGEL-FY26": 3484.16,
+        "NUVAMA-FY24": 1733.63,
+        "MOTILAL-FY24": 3625.31,
+        "MOTILAL-FY25": 4546.33,
+        "MOTILAL-FY26": 4694.6
+      },
+      "disposition": "Context pins only (field declared unread, no canonical metric). Angel presents brokerage inside the single Fees & commission income line (no separate brokerage-income sub-line located)."
+    },
+    {
+      "inputId": "CM_NET_FLOWS",
+      "field": "CM-008",
+      "requirement": "DECLARED_UNUSED",
+      "disposition": "NOT_DISCLOSED canonical all attached vintages (DECLARED_UNUSED; HDFCAMC precedent). Motilal AMC-segment net-flows chart exists (FY26 AR p.55) but values do not pin cleanly from text extraction -- noted context, NOT pinned, NOT promoted. NUVAMA FY25/FY26 NOT_ATTACHED_FAIL_CLOSED."
+    },
+    {
+      "inputId": "FINANCIAL_BASE",
+      "printedLabel": "Consolidated Revenue from Operations / PAT (Rs crore, as printed units converted)",
+      "values": {
+        "ANGEL-FY24": {
+          "revenueFromOperationsCr": 4271.68,
+          "patCr": 1125.53
+        },
+        "ANGEL-FY25": {
+          "revenueFromOperationsCr": 5238.38,
+          "patCr": 1172.08
+        },
+        "ANGEL-FY26": {
+          "revenueFromOperationsCr": 5136.61,
+          "patCr": 915.1
+        },
+        "NUVAMA-FY24": {
+          "revenueFromOperationsCr": 3150.98,
+          "patCr": 624.84
+        },
+        "MOTILAL-FY24": {
+          "revenueFromOperationsCr": 7067.77,
+          "patCr": 2445.62
+        },
+        "MOTILAL-FY25": {
+          "revenueFromOperationsCr": 8339.05,
+          "patCr": 2508.18
+        },
+        "MOTILAL-FY26": {
+          "revenueFromOperationsCr": 9373.97,
+          "patCr": 1865.43
+        }
+      },
+      "verificationNote": "Angel/Nuvama Rs Mn /10 exact; Motilal Rs lakhs /100 exact. Treasury tag: Motilal FV gains Rs 1,465.11cr FY24 (20.7% of RevOps) / 1,290.37cr FY25 / 565.86cr FY26 -- market-driven, tagged sensitivity in REGIME item, never in CM-005 numerator."
+    },
+    {
+      "inputId": "REGIME_SENSITIVITY",
+      "printedLabel": "SEBI F&O regime shift (Oct/Nov 2024 measures) + treasury/MTM",
+      "disposition": "NON-CANONICAL SENSITIVITY tag carried across CM-004/CM-005: F&O-driven brokerage lines regime-shifted mid-window (Angel MD&A discusses regulatory evolution pp.44/56 FY26; Motilal FY26 letter \"FY25 & FY26 marked regulatory tightening\" p.64). Canonicals use printed definitions per vintage; no regime-adjusted canonical series asserted. Treasury FV gains pinned in components (FINANCIAL_BASE), excluded from any recurring numerator."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Custody re-hash (SS16.586)",
+        "result": "PASS 7/7 exact from origin objects; pages recorded; parse sanity incl. flagged ANGEL-FY25 (177pp) + MOTILAL-FY26 (476pp)"
+      },
+      {
+        "check": "Comparative ties",
+        "result": "PASS with recorded regroups: Angel ties exact (D&A FY24 comparative 499.81 vs own 499.30 Rs Mn noted); Motilal FY25-book FY24 comparatives regrouped (RevOps 710,471L vs own 706,777L) -- own-vintage governs"
+      },
+      {
+        "check": "Renormalisation locks",
+        "result": "CM-001/CM-002 NOT_APPLICABLE evidenced on 3 brokerage/wealth filers (7 vintages); AMC-arm AUMs pinned segment-context only, zero blending with HDFCAMC"
+      },
+      {
+        "check": "Regime isolation",
+        "result": "SEBI F&O Oct/Nov-2024 shift + treasury FV gains tagged sensitivities; Motilal FY26 commodity sale/purchase gross-up (Rs 140,809L/Rs 142,469L) isolated with ex-gross-up sensitivities"
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "NUVAMA FY25/FY26 capture",
+      "note": "IR 403 fail-closed. Capture via manual browser or BSE/NSE exchange archive (FY24 came via BSE) + re-hash + custody addendum, then extraction addendum completes the 9-slot seal. Seal SS16.587 is PARTIAL -- freeze at this state only by explicit PA decision carrying the gaps."
+    },
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "Partial-attachment seal only -- NOT a freeze. Spec CM E-06 brokerage outstanding leg flips only on PA sign-off (complete or explicitly partial-with-gaps)."
+    },
+    {
+      "item": "CM-001 applicability-block gap",
+      "note": "CM-001 lock is calibration-prose (PA-B4-NA-02) without machine-readable applicability (CM-002 has one). Flagged for calibration owner."
+    },
+    {
+      "item": "CM-005 broker recurring definitions",
+      "note": "Angel/Nuvama NOT_DISCLOSED canonicals with fees-share sensitivities; Motilal FY26 printed annuity 60% (letter-grade). Calibration owner may govern derived recurring reads at freeze."
+    },
+    {
+      "item": "Motilal FY26 commodity gross-up",
+      "note": "Sale/Purchase of Commodities new in FY26 inflates RevOps denominator; ex-gross-up sensitivities frozen. Business nature (bullion?) to confirm at freeze if CM-004 canonical read contested."
+    }
+  ]
+}

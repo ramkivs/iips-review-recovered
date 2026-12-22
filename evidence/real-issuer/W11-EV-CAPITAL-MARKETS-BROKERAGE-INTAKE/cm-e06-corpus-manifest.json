@@ -1,0 +1,451 @@
+{
+  "manifestId": "CME06-CORPUS-BINDING-PARTIAL-ATTACHMENT-2026-12-21",
+  "status": "SEALED_PARTIAL_ATTACHMENT_AWAITING_NUVAMA_CAPTURE_AND_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-21",
+  "actRef": "PA instruction 2026-12-21 (single-user non-prod; proceed without separate governance decision); intake SS16.585, custody SS16.586, this seal SS16.587. Partial-attachment sealing ONLY (7/9 attached) -- not a freeze; corpus spec untouched (v0.6.0, top-level NOT_ASSEMBLED) pending PA freeze decision.",
+  "custodyChain": {
+    "evidenceBranch": "evidence/capital-markets-e06-raw",
+    "baseCommit": "0561e94e (origin/arena at push)",
+    "commits": {
+      "push": "17f54259"
+    },
+    "custodyAddendum": "raw-push-addendum.json (SS16.586)",
+    "arenaBaseCommit": "3560c6c1",
+    "note": "Files bound by re-hash from origin objects SS16.586; this seal chains that custody record."
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched; HDFCAMC bfa80c02... (SS16.565) untouched; LICI 042493c8... untouched; ICICIGI 3c4d4f10... untouched; Utilities c073fadb... untouched; Energy 9f3ebbe0... untouched. No registry flags changed; wave3 corpus spec not edited; EV-3 leg untouched. Custody addenda SS16.571/SS16.576/SS16.582/SS16.586 byte-untouched.",
+  "operatorManifest": {
+    "file": "cm-e06-operator-manifest.json (operator custody share 2026-12-21)",
+    "pushScript": "scripts/push-cm-e06-intake.ps1"
+  },
+  "documentBindingAttachedVerified": [
+    {
+      "slotId": "CME06-L1-ANGEL-FY24",
+      "file": "ANGELONE_FY24.pdf",
+      "bytes": 9279535,
+      "pages": 313,
+      "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY25",
+      "file": "ANGELONE_FY25.pdf",
+      "bytes": 21507927,
+      "pages": 177,
+      "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY26",
+      "file": "ANGELONE_FY26.pdf",
+      "bytes": 9386010,
+      "pages": 194,
+      "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY24",
+      "file": "NUVAMA_FY24.pdf",
+      "bytes": 14121215,
+      "pages": 411,
+      "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY24",
+      "file": "MOTILALOFS_FY24.pdf",
+      "bytes": 17504678,
+      "pages": 400,
+      "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY25",
+      "file": "MOTILALOFS_FY25.pdf",
+      "bytes": 19266091,
+      "pages": 424,
+      "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+      "verified": true
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY26",
+      "file": "MOTILALOFS_FY26.pdf",
+      "bytes": 8195250,
+      "pages": 476,
+      "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+      "verified": true
+    }
+  ],
+  "slotMatrixCore9": [
+    {
+      "slotId": "CME06-L1-ANGEL-FY24",
+      "issuer": "Angel One Ltd",
+      "ticker": "ANGELONE",
+      "subsectorPin": "brokerage",
+      "vintage": "Y24",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 9279535,
+      "pages": 313,
+      "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+      "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY24.pdf"
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY25",
+      "issuer": "Angel One Ltd",
+      "ticker": "ANGELONE",
+      "subsectorPin": "brokerage",
+      "vintage": "Y25",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 21507927,
+      "pages": 177,
+      "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+      "url": "https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY25.pdf"
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY26",
+      "issuer": "Angel One Ltd",
+      "ticker": "ANGELONE",
+      "subsectorPin": "brokerage",
+      "vintage": "Y26",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 9386010,
+      "pages": 194,
+      "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY26.pdf"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY24",
+      "issuer": "Motilal Oswal Financial Services Ltd",
+      "ticker": "MOTILALOFS",
+      "subsectorPin": "brokerage",
+      "vintage": "Y24",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 17504678,
+      "pages": 400,
+      "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+      "url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY24.pdf"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY25",
+      "issuer": "Motilal Oswal Financial Services Ltd",
+      "ticker": "MOTILALOFS",
+      "subsectorPin": "brokerage",
+      "vintage": "Y25",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 19266091,
+      "pages": 424,
+      "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+      "url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY25.pdf"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY26",
+      "issuer": "Motilal Oswal Financial Services Ltd",
+      "ticker": "MOTILALOFS",
+      "subsectorPin": "brokerage",
+      "vintage": "Y26",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 8195250,
+      "pages": 476,
+      "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+      "url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY26.pdf"
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY24",
+      "issuer": "Nuvama Wealth Management Ltd",
+      "ticker": "NUVAMA",
+      "subsectorPin": "wealth-management",
+      "vintage": "Y24",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 14121215,
+      "pages": 411,
+      "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+      "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/NUVAMA_FY24.pdf"
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY25",
+      "issuer": "Nuvama Wealth Management Ltd",
+      "ticker": "NUVAMA",
+      "subsectorPin": "wealth-management",
+      "vintage": "Y25",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "UNATTACHED_FAIL_CLOSED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "caveats": [
+        "DOWNLOAD_ERROR_IR_403",
+        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
+      ],
+      "url": null,
+      "evidenceBranchPath": null
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY26",
+      "issuer": "Nuvama Wealth Management Ltd",
+      "ticker": "NUVAMA",
+      "subsectorPin": "wealth-management",
+      "vintage": "Y26",
+      "slotClass": "CORE_E06_BROKERAGE_WEALTH",
+      "status": "UNATTACHED_FAIL_CLOSED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "caveats": [
+        "DOWNLOAD_ERROR_IR_403",
+        "CAPTURE_VIA_BROWSER_OR_EXCHANGE_THEN_REHASH"
+      ],
+      "url": null,
+      "evidenceBranchPath": null
+    }
+  ],
+  "extractionSummary": {
+    "scope": "Consolidated canonical (intake pins); Angel/Nuvama Rs Mn /10, Motilal Rs lakhs /100 to Rs cr.",
+    "ANGEL-FY24": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 60.1946,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": 17.1,
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 4271.68,
+        "feesAndCommissionIncomeCr": 3479.19,
+        "interestIncomeCr": 785.88,
+        "fvGainCr": 6.61,
+        "financeCostsCr": 135.94,
+        "feesAndCommissionExpenseCr": 810.7,
+        "employeeBenefitsCr": 556.46,
+        "depreciationCr": 49.93,
+        "otherExpensesCr": 1204.16,
+        "patCr": 1125.53
+      }
+    },
+    "ANGEL-FY25": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 62.1381,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": 19.5,
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 5238.38,
+        "feesAndCommissionIncomeCr": 3873.94,
+        "interestIncomeCr": 1340.95,
+        "fvGainCr": 23.49,
+        "financeCostsCr": 294.8,
+        "feesAndCommissionExpenseCr": 824.64,
+        "employeeBenefitsCr": 855.2,
+        "depreciationCr": 103.42,
+        "otherExpensesCr": 1575.19,
+        "patCr": 1172.08
+      }
+    },
+    "ANGEL-FY26": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 64.5462,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": 20.2,
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 5136.61,
+        "feesAndCommissionIncomeCr": 3484.16,
+        "interestIncomeCr": 1631.7,
+        "fvGainCr": 20.75,
+        "financeCostsCr": 436.75,
+        "feesAndCommissionExpenseCr": 720.24,
+        "employeeBenefitsCr": 1067.05,
+        "depreciationCr": 125.0,
+        "otherExpensesCr": 1528.2,
+        "patCr": 915.1
+      }
+    },
+    "NUVAMA-FY24": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 62.0,
+      "CM-004_basis": "PRINTED_ISSUER_DEFINITION",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": "NOT_DISCLOSED",
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 3150.98,
+        "feesAndCommissionIncomeCr": 1733.62,
+        "interestIncomeCr": 1114.34,
+        "fvGainCr": 257.83,
+        "financeCostsCr": 619.75,
+        "feesAndCommissionExpenseCr": "NO_SEPARATE_LINE",
+        "employeeBenefitsCr": 890.96,
+        "depreciationCr": 136.42,
+        "otherExpensesCr": 660.76,
+        "patCr": 624.84
+      }
+    },
+    "NUVAMA-FY25": {
+      "status": "NOT_ATTACHED_FAIL_CLOSED"
+    },
+    "NUVAMA-FY26": {
+      "status": "NOT_ATTACHED_FAIL_CLOSED"
+    },
+    "MOTILAL-FY24": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 41.7096,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": "NOT_DISCLOSED",
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 7067.77,
+        "feesAndCommissionIncomeCr": 3625.31,
+        "interestIncomeCr": 1894.72,
+        "fvGainCr": 1465.11,
+        "financeCostsCr": 1014.14,
+        "feesAndCommissionExpenseCr": 1137.84,
+        "employeeBenefitsCr": 1329.81,
+        "depreciationCr": 82.58,
+        "otherExpensesCr": 480.29,
+        "patCr": 2445.62
+      }
+    },
+    "MOTILAL-FY25": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 45.3895,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": "NOT_DISCLOSED",
+      "CM-006_marketSharePct": 8.1,
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 8339.05,
+        "feesAndCommissionIncomeCr": 4546.33,
+        "interestIncomeCr": 2443.32,
+        "fvGainCr": 1290.37,
+        "financeCostsCr": 1298.46,
+        "feesAndCommissionExpenseCr": 1329.06,
+        "employeeBenefitsCr": 1741.39,
+        "depreciationCr": 98.76,
+        "otherExpensesCr": 714.6,
+        "patCr": 2508.18
+      }
+    },
+    "MOTILAL-FY26": {
+      "CM-001_AUM": "NOT_APPLICABLE",
+      "CM-002_AUMgrowth": "NOT_APPLICABLE",
+      "CM-004_costToIncomePct": 42.8054,
+      "CM-004_basis": "COMPUTED_EX_DA",
+      "CM-005_recurringPct": 60.0,
+      "CM-006_marketSharePct": "NOT_DISCLOSED",
+      "CM-008_netFlows": "NOT_DISCLOSED_DECLARED_UNUSED",
+      "componentsINRcr": {
+        "revenueFromOperationsCr": 9373.97,
+        "feesAndCommissionIncomeCr": 4694.6,
+        "interestIncomeCr": 2621.08,
+        "fvGainCr": 565.86,
+        "financeCostsCr": 1336.41,
+        "feesAndCommissionExpenseCr": 1321.94,
+        "employeeBenefitsCr": 1972.84,
+        "depreciationCr": 110.67,
+        "otherExpensesCr": 717.79,
+        "patCr": 1865.43
+      }
+    },
+    "note": "CM-005 fees-share + CM-004 incl-D&A/ex-commodity sensitivities in extraction (non-canonical). CM-006 Motilal FY26 derived-delta 8.5% non-canonical."
+  },
+  "caveatsCarried": [
+    "PARTIAL attachment (7/9): NUVAMA FY25/FY26 DOWNLOAD_ERROR_FAIL_CLOSED (IR 403) bound in preimage as UNATTACHED_FAIL_CLOSED rows -- intake lock incomplete until captured + re-hashed.",
+    "CM-001/CM-002 NOT_APPLICABLE x7 attached (renormalisation to CM-006 evidenced on brokerage/wealth filers); AMC-arm AUMs segment-context only, never blended with HDFCAMC.",
+    "CM-001 lock is calibration-prose (PA-B4-NA-02) without machine-readable applicability block -- flagged for calibration owner.",
+    "SEBI F&O regime shift + treasury FV gains tagged non-canonical sensitivities; Motilal FY26 commodity sale/purchase gross-up isolated (ex-gross-up sensitivities frozen).",
+    "Comparative regroups recorded (Motilal FY24 in FY25 book; Angel D&A 0.51Mn) -- own-vintage prints govern all canonicals.",
+    "Groww INACTIVE_BACKUP + 360ONE QUARANTINED_PENDING_OVERLAP_AUDIT: zero slots/downloads, excluded from core preimage."
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest. Attached PDFs bound by documentBindingAttachedVerified hashes (evidence-branch custody per raw-push-addendum.json SS16.586).",
+  "quarantinedExcludedSlots": [
+    {
+      "issuer": "Groww (Groww Inc / Billionbrains Garage Ventures)",
+      "ticker": "GROWW",
+      "disposition": "INACTIVE_BACKUP",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "360 ONE WAM Ltd",
+      "ticker": "360ONE",
+      "subsector": "wealth-management",
+      "disposition": "QUARANTINED_PENDING_OVERLAP_AUDIT",
+      "slotsCreated": 0
+    }
+  ],
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest EXCLUDING quarantinedExcludedSlots (Groww inactive-backup + 360ONE quarantined SS16.585) and the fingerprint object itself",
+    "sha256": "30531700f5a3da887d5eb125a26410d42372cd8f2dcabaa065796bc3069197e2",
+    "scopeNote": "Core fingerprint binds 9-slot matrix (7 attached-verified + 2 UNATTACHED_FAIL_CLOSED Nuvama rows) + extraction summary + caveats + evidence files + custody chain (evidence branch 17f54259, arena base 3560c6c1). First CM brokerage seal -- no predecessor fingerprint."
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-extraction.json",
+      "sha256": "c005be2b291169d6f0dcc4512066b564fa6ba0b37b9f761a212de86e3c6d65e5"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-intake-spec.json",
+      "sha256": "5815b3b5673e422d4b357cbb0dd5d51778cf9e814db34357b59f7db7f47614bb"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-intake-worksheet.json",
+      "sha256": "e5d7981f799192819c422303c881412cf70caf946dfaf71a2b6477a4087c98df"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-operator-manifest.json",
+      "sha256": "239c004e53aa60d8b210f7e8ff8c9f249b6234e4c3f64ee9f4f6eed11bf86f72"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_angel_fy24_extracts.txt",
+      "sha256": "52dc2149583669a80b47cc8c9d1cf5b9b2911066714e4e7a78e6f8b1ed5fcefe"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_angel_fy25_extracts.txt",
+      "sha256": "f2dc42293f0b86783d057791ae879d76e00006158890cad397076232bfba4f03"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_angel_fy26_extracts.txt",
+      "sha256": "43457f76563ed6ab7e78a3f9c3b58ce34f1d49fdb167e6af0d96f583ed0c7ede"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_motilal_fy24_extracts.txt",
+      "sha256": "37b4a08923d4ad35f5e7039f1cc8bf999c7441e1793e0f4fb22b3724d8918bcc"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_motilal_fy25_extracts.txt",
+      "sha256": "af70ca4c90c98912faa81343003a53a02f7116404e7d411317136cda2f99d58f"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_motilal_fy26_extracts.txt",
+      "sha256": "0cdac6e00fe19e5dc95fe130213ffaf830f99b5a69f99c675a72cc396d61fe28"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cme06_nuvama_fy24_extracts.txt",
+      "sha256": "671daed9c2fab6561715bf2472f9a7dd9fb228e89ece608fd980be3a2388e1f7"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw-push-addendum.json",
+      "sha256": "508e4dfe7124a512aea231dc1895bd040825cb0eab3beaddfb31affed4c0b4db"
+    }
+  ]
+}
