@@ -1,0 +1,45 @@
+{
+  "act": "CAPITAL-MARKETS E-06 BROKERAGE/WEALTH WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-22",
+  "issuerIds": [
+    "ANGELONE",
+    "NUVAMA",
+    "MOTILALOFS"
+  ],
+  "engineId": "sector.capital-markets",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-corpus-manifest.json",
+  "approvedFingerprintSha256": "6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+  "custodyChain": {
+    "evidenceBranch": "evidence/capital-markets-e06-raw",
+    "commits": {
+      "push": "f9448fac",
+      "parent": "17f54259"
+    },
+    "custodyAddenda": [
+      "raw-push-addendum.json (SS16.586)",
+      "raw-push-addendum-nuvama-completion.json (SS16.588)",
+      "custody close SS16.589"
+    ],
+    "arenaBaseCommit": "6b03bd89",
+    "note": "Complete 9-slot seal SS16.588 chained to custody close SS16.589 (9/9 origin re-hash exact, tip f9448fac); partial-seal fingerprint 30531700... (SS16.587) superseded."
+  },
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. quarantinedExcludedSlots and the fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set (SS16.573/SS16.578/SS16.584 pattern).",
+  "baseCommit": "8eeaf4c8",
+  "trackerRef": "SS16.590 (complete seal SS16.588; custody close SS16.589; partial seal SS16.587; custody SS16.586; intake SS16.585)",
+  "decisions": {
+    "status": "APPROVED — Capital-Markets E-06 (EV-3-adjacent brokerage/wealth leg) frozen against fingerprint 6afa35af… (chained to custody close SS16.589 / tip f9448fac). HDFCAMC freeze (bfa80c02…/SS16.565) preserved untouched alongside.",
+    "cm004": "Locked printed/mirrored ex-D&A sets: Angel 60.19/62.14/64.55; Motilal 41.71/45.39/42.81; Nuvama printed 62.0/55/56 (issuer Net-Revenue definition governs). Incl-D&A, Motilal FY26 ex-commodity-gross-up (50.372) and Nuvama gross-computed definition-mismatch sensitivities non-canonical (PA call SS16.590).",
+    "cm006": "Locked Angel printed turnover share 17.1/19.5/20.2 and Motilal FY25 printed 8.1. Motilal FY26 derived-delta 8.5 non-canonical; NOT_DISCLOSED where absent (Nuvama entity x3 -- Equity IPO share 18% FY25 segment context only; Motilal FY24) (PA call).",
+    "cm005": "Locked Motilal FY26 printed annuity 60%. NOT_DISCLOSED where absent (all Angel/Nuvama, Motilal FY24/FY25); fees-share sensitivities (Angel 81.45/73.95/67.83; Nuvama 55.02/51.45/49.31; Motilal 51.29/54.52/50.08, FY26 ex-commodity 58.93) non-canonical (PA call).",
+    "cm001Cm002": "NOT_APPLICABLE x9 -- brokerage/wealth filers file no entity CM_AUM; franchise weight renormalises to CM-006 per PA-B4-NA-02. AMC-arm AUMs (Nuvama WM/AM client assets; Motilal AMC AUM) segment-context only, never entity CM_AUM, never blended with HDFCAMC. CM-001 prose-only lock (no machine applicability block) flagged to calibration owner (PA call).",
+    "regimeShifts": "SEBI F&O measures (Oct/Nov 2024) and treasury FV-gain / Motilal commodity-gross-up components tagged non-canonical sensitivities; no blended series (PA call).",
+    "quarantine": "Groww INACTIVE_BACKUP (0 slots, 0 downloads) and 360ONE QUARANTINED_PENDING_OVERLAP_AUDIT (0 slots) preserved; both excluded from the core preimage; 360ONE overlap audit remains the PA-owned gate for any future slot request."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.capital-markets].requiredCorpora[1] (HDFCAMC leg) gains freezeBrokerageE06 (3 issuers x FY24-FY26, manifest + fingerprint + 9-slot document binding + fields frozen + locks/caveats/outstanding) alongside the untouched HDFCAMC freeze object; leg remains FROZEN_PARTIAL. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null; verificationStatus remains PENDING_VERIFICATION (PA-W11-VER-01 gate untouched).",
+    "specVersion": "0.6.0 -> 0.7.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched. HDFCAMC bfa80c02…/SS16.565 untouched (deep-equal). LIC life 042493c8…/SS16.569 untouched. Utilities c073fadb…/SS16.573 untouched. Energy 9f3ebbe0…/SS16.578 untouched. Non-life 3c4d4f10…/SS16.584 untouched. Addenda SS16.571/SS16.576/SS16.582/SS16.586 byte-untouched. PR #876 open unmerged."
+}

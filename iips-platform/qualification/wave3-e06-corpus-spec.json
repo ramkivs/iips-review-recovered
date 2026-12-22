@@ -1,6 +1,6 @@
 {
   "specId": "wave3-e06-corpus-spec",
-  "specVersion": "0.6.0",
+  "specVersion": "0.7.0",
   "status": "NOT_ASSEMBLED",
   "gate": "PA-W11-VER-01",
   "purpose": "Real-filing corpora required before any Wave-3 v3.0.0 registry entry may move above PENDING_VERIFICATION. Registration in CERTIFIED_ENGINES_V3 is not verification: until the corpus per engine is assembled, frozen and verified under PA-W11-VER-01, every Wave-3 entry keeps liveQualificationAllowed=false and routingEligible=false. This spec authorizes nothing by itself.",
@@ -393,6 +393,99 @@
             ],
             "outstandingLegs": [
               "E-06 brokerage/wealth mixed-disclosure leg (CM-001/CM-002 NOT_APPLICABLE renormalisation) not yet frozen",
+              "EV-3 five boundary-adjacent issuer corpus not yet assembled"
+            ]
+          },
+          "freezeBrokerageE06": {
+            "issuerIds": [
+              "ANGELONE",
+              "NUVAMA",
+              "MOTILALOFS"
+            ],
+            "periods": [
+              "FY24",
+              "FY25",
+              "FY26"
+            ],
+            "manifest": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/cm-e06-corpus-manifest.json",
+            "fingerprintSha256": "6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+            "signedOffAt": "2026-12-22",
+            "trackerRef": "SS16.590 (complete seal SS16.588; custody SS16.586/SS16.589; intake SS16.585)",
+            "documentBinding": {
+              "CME06-L1-ANGEL-FY24": {
+                "file": "ANGELONE_FY24.pdf",
+                "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+                "pages": 313,
+                "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf"
+              },
+              "CME06-L1-ANGEL-FY25": {
+                "file": "ANGELONE_FY25.pdf",
+                "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+                "pages": 177,
+                "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf"
+              },
+              "CME06-L1-ANGEL-FY26": {
+                "file": "ANGELONE_FY26.pdf",
+                "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+                "pages": 194,
+                "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf"
+              },
+              "CME06-L2-MOTILAL-FY24": {
+                "file": "MOTILALOFS_FY24.pdf",
+                "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+                "pages": 400,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf"
+              },
+              "CME06-L2-MOTILAL-FY25": {
+                "file": "MOTILALOFS_FY25.pdf",
+                "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+                "pages": 424,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf"
+              },
+              "CME06-L2-MOTILAL-FY26": {
+                "file": "MOTILALOFS_FY26.pdf",
+                "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+                "pages": 476,
+                "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf"
+              },
+              "CME06-L2-NUVAMA-FY24": {
+                "file": "NUVAMA_FY24.pdf",
+                "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+                "pages": 411,
+                "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf"
+              },
+              "CME06-L2-NUVAMA-FY25": {
+                "file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+                "sha256": "8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
+                "pages": 354,
+                "source_url": "https://www.nuvama.com/wp-content/uploads/2025/08/Nuvama-Annual-Report-FY-24-25-1.pdf"
+              },
+              "CME06-L2-NUVAMA-FY26": {
+                "file": "SEAnnualReport.pdf",
+                "sha256": "fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
+                "pages": 225,
+                "source_url": "https://www.nuvama.com/wp-content/uploads/2026/09/SEAnnualReport.pdf"
+              }
+            },
+            "fieldsFrozen": [
+              "CM-004",
+              "CM-005",
+              "CM-006"
+            ],
+            "canonicalBasis": "CONSOLIDATED canonical per intake basis rule, issuer pins: Angel One `brokerage`, Nuvama singular `wealth-management`, Motilal Oswal `brokerage` (FY24-FY26). CM-004 printed/mirrored ex-D&A sets (Angel 60.19/62.14/64.55; Motilal 41.71/45.39/42.81; Nuvama FY24 62.0/FY25 55/FY26 56 as-printed on issuer Net-Revenue definition).",
+            "locks": [
+              "CM-004: printed/mirrored ex-D&A sets locked (Angel 60.19/62.14/64.55; Motilal 41.71/45.39/42.81; Nuvama printed 62.0/55/56); incl-D&A, Motilal FY26 ex-commodity-gross-up and Nuvama gross-computed (definition-mismatch) sensitivities non-canonical (PA call SS16.590)",
+              "CM-006: Angel printed turnover share 17.1/19.5/20.2 and Motilal FY25 printed 8.1 locked; Motilal FY26 derived-delta 8.5 non-canonical; NOT_DISCLOSED where absent (Nuvama x3, Motilal FY24) (PA call)",
+              "CM-005: Motilal FY26 printed annuity 60% locked; NOT_DISCLOSED elsewhere; fees-share sensitivities non-canonical (PA call)",
+              "CM-001/CM-002 NOT_APPLICABLE x9 (renormalisation to CM-006 per PA-B4-NA-02); AMC-arm AUMs segment-context only -- never entity CM_AUM, never blended with HDFCAMC; CM-001 machine applicability-block gap flagged to calibration owner (PA call)",
+              "SEBI F&O regime shift (Oct/Nov 2024) + treasury FV gains + Motilal commodity gross-up tagged non-canonical sensitivities; no blended series (PA call)"
+            ],
+            "carriedCaveats": [
+              "Comparative regroups recorded (Nuvama FY24 fees-expense split in FY25 book; Motilal FY24 in FY25 book; Angel D&A 0.51Mn) -- own-vintage prints govern",
+              "CM-008 NOT_DISCLOSED x9 (DECLARED_UNUSED); CM-003/CM-007 UNMAPPED context-only",
+              "Groww INACTIVE_BACKUP + 360ONE QUARANTINED_PENDING_OVERLAP_AUDIT: zero slots/downloads, excluded from core preimage"
+            ],
+            "outstandingLegs": [
               "EV-3 five boundary-adjacent issuer corpus not yet assembled"
             ]
           }
