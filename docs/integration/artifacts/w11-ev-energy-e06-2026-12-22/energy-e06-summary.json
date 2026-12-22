@@ -1,0 +1,45 @@
+{
+  "summaryId": "energy-e06-summary",
+  "status": "STAGED_BELOW_FLOOR",
+  "sealedAt": "2026-12-22",
+  "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
+  "datasetDigest": "33270b72430eaeb552b06f004726ec22565a14ed49a1429411bc454be125fc6f",
+  "observations": 9,
+  "composites": {
+    "OIL-FY22": 74.7,
+    "OIL-FY23": 81.7,
+    "OIL-FY24": 73.3,
+    "OIL-FY25": 71.7,
+    "OIL-FY26": 67.2,
+    "ONG-FY22": 77.1,
+    "ONG-FY23": 78,
+    "ONG-FY24": 77.1,
+    "ONG-FY26": 74.8
+  },
+  "floorsActual": {
+    "observations": 9,
+    "fiscalYears": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+    ],
+    "familiesExercised": 9,
+    "segments": [
+      "integrated"
+    ],
+    "genuineNotApplicableObservations": 9
+  },
+  "blockers": [
+    "observations 9/12 FAIL",
+    "segments 1/2 FAIL (integrated only; genuine-upstream carrier exhausted: VOGL custody impossible, HOEC ARs print-absent)",
+    "D3 AO6 PA ratification pending (ONG PG basis heterogeneity, forced by prints)"
+  ],
+  "enR1": {
+    "bound": 5.3,
+    "empiricalMaxDeltaComposite": 5.3,
+    "formulaBoundPreRounding": 5.25
+  },
+  "readinessVerdict": "NOT_READY_FOR_REV9"
+}

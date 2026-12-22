@@ -1,0 +1,83 @@
+{
+ "residualId": "EN-R1",
+ "sector": "energy",
+ "engineId": "sector.energy",
+ "calibrationVersion": "3.0.0",
+ "disposition": "BOUNDED",
+ "bound": 5.3,
+ "structuralResidual": 0,
+ "boundBasis": {
+  "treatment": "liftingCost NOT_APPLICABLE renormalisation for integrated records (engine quality = r1h2e(sRr) in place of r1h2e(0.6*EM-007 + 0.4*sRr))",
+  "formula": "0.6 * w_quality(integrated)=0.25 * max|sRr-a| = 5.25 pre-rounding (sRr over corpus, a over EM-007 band scores 40/60/75/90)",
+  "empiricalMaxDeltaComposite": 5.3,
+  "perRecordDeltaComposite": {
+   "OIL-FY22": {
+    "lc10": 2.3,
+    "lc25": 0,
+    "lc40": 2.3,
+    "lc60": 5.3
+   },
+   "OIL-FY23": {
+    "lc10": 2.2,
+    "lc25": 0,
+    "lc40": 2.3,
+    "lc60": 5.3
+   },
+   "OIL-FY24": {
+    "lc10": 4.5,
+    "lc25": 2.2,
+    "lc40": 0,
+    "lc60": 3
+   },
+   "OIL-FY25": {
+    "lc10": 4.5,
+    "lc25": 2.3,
+    "lc40": 0,
+    "lc60": 3
+   },
+   "OIL-FY26": {
+    "lc10": 2.2,
+    "lc25": 0,
+    "lc40": 2.2,
+    "lc60": 5.2
+   },
+   "ONG-FY22": {
+    "lc10": 2.3,
+    "lc25": 0,
+    "lc40": 2.3,
+    "lc60": 5.3
+   },
+   "ONG-FY23": {
+    "lc10": 2.2,
+    "lc25": 0,
+    "lc40": 2.2,
+    "lc60": 5.2
+   },
+   "ONG-FY24": {
+    "lc10": 2.3,
+    "lc25": 0,
+    "lc40": 2.3,
+    "lc60": 5.3
+   },
+   "ONG-FY26": {
+    "lc10": 2.3,
+    "lc25": 0,
+    "lc40": 2.2,
+    "lc60": 5.2
+   }
+  },
+  "signedAt": "empirical max (covers formula bound after r1h2e composite rounding)"
+ },
+ "status": "SIGNED_CONDITIONAL_BELOW_FLOOR",
+ "signedAt": "2026-12-22",
+ "signedBy": "W11-EV-ENERGY-E06 staged corpus build (SS16.617) \u2014 generator iips-platform/scripts/w11-ev-energy-corpus.ts",
+ "datasetRef": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
+ "datasetDigest": "33270b72430eaeb552b06f004726ec22565a14ed49a1429411bc454be125fc6f",
+ "conditions": [
+  "Composition-change trigger: recompute at Rev-9 freeze if any record is added/removed (bound is corpus-dependent; upstream carrier records carrying EM-007 do not enter the renormalisation delta but change sRr set only if integrated records change).",
+  "Conditional on PA decisions D1/D2/D3 (SS16.617); transcription into verification-state at gate entry only.",
+  "Gate-entry transcription into verification-state.json occurs only at Rev-9 freeze after PA decisions D1/D2/D3; this sign-off does not certify, route, or enter energy."
+ ],
+ "boundaries": "Sealed artifacts untouched (enr-extraction fp 9f3ebbe0, enr-basis-sweep fp a0127a48, enr-topup-sweep fp 79dbb6fe as history with AO7 erratum in enr-topup-sweep-2 fp 164dc49a); corpus spec v0.8.0 untouched; rev-8 gate untouched; frozen baselines (EV-3, CM-E06, CM-006 acts SS16.605-607, PR #876) untouched.",
+ "fingerprint": "e00891d96ac4aa7787446e9ff2b9327dd49aaee25a26cac85c2c6609a40afa50"
+}

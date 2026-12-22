@@ -1,0 +1,393 @@
+{
+ "bundleId": "enr-topup-sweep-2-2026-12-22",
+ "actRef": "ENR-BASIS-ACT-2026-12-22 (R1-R5) + ENR-DOWNSTREAM-SCOPE-2026-12-22",
+ "status": "SWEEP_COMPLETE_BELOW_FLOOR",
+ "date": "2026-12-22",
+ "supersedesDerivedFieldsOf": "enr-topup-sweep.json (SS16.616, fp 79dbb6fe1abf9cc9) \u2014 see AO7 erratum; prints in SS16.616 stand, derived yields/debt corrected here",
+ "custodyVerification": [
+  {
+   "file": "NRG-L1-ONG-FY23.pdf",
+   "sha256": "fa0649cda5c52e48bb164e84d3f794613b88fe992c4669bd6d786e257917c424",
+   "bytes": 17123164,
+   "eofVerified": true,
+   "pages": 650,
+   "disposition": "VERIFIED_COMPLETE (replacement custody, d47f7713)"
+  },
+  {
+   "file": "NRG-R1-HOEC-FY26.pdf",
+   "sha256": "cb6a9549c9586062bc3be1ff0a1ea0a43fde1d5f16e02eeaa0ccd7100331b189",
+   "bytes": 8520792,
+   "eofVerified": true,
+   "pages": 264,
+   "disposition": "VERIFIED_COMPLETE custody; EXCLUDED on prints (see exclusions)"
+  },
+  {
+   "file": "NRG-R1-HOEC-FY26-CORR.pdf",
+   "sha256": "c7a1b3952abc9aa0f55b391c25e9ae305bcfdfe246595647f18a0b656e53c818",
+   "bytes": 168603,
+   "eofVerified": true,
+   "pages": 1,
+   "disposition": "VERIFIED; corrigendum self-declares non-material (no impact on FS/results) \u2014 no figure amended"
+  },
+  {
+   "file": "NRG-R2-HOEC-FY25.pdf",
+   "sha256": "04564b9d1291af5160eff013a7b1df94dcdef7e502bd9d431a60a05efd465fbb",
+   "bytes": 52094567,
+   "eofVerified": true,
+   "pages": 226,
+   "disposition": "VERIFIED_COMPLETE custody; git text-diff treatment cosmetic \u2014 working-tree SHA-256 == pin byte-exact; EXCLUDED on prints"
+  },
+  {
+   "file": "NRG-L1-ONG-FY21.pdf",
+   "disposition": "REJECTED_INCOMPLETE (unchanged hold): custodied 7,695,753 B truncated mid-stream; operator-side candidate 17,059,735 B not in custody, EOF unverified \u2014 custody push tasked"
+  },
+  {
+   "file": "NRG-L1B-OIL-FY21.pdf",
+   "disposition": "UNUSABLE_TEXT_LAYER_OCR (unchanged hold): garbled custom-font layer, only pdfp21 legible in text scan; operator OCR custody tasked"
+  }
+ ],
+ "newRecord": {
+  "recordId": "ONG-FY23",
+  "segmentDeclared": "integrated",
+  "productionGrowth": {
+   "canonicalPct": -1.27,
+   "basis": "R1 combined incl-JV total as printed (Chairman letter): FY23 42.836 MMTOE vs FY22 43.387 MMTOE \u2014 AO6 basis note (domestic incl-JV; sealed FY24-26 use group incl-overseas headlines; FY23 book prints no group total)",
+   "levels": {
+    "FY23": 42.836,
+    "FY22": 43.387
+   },
+   "locator": "NRG-L1-ONG-FY23.pdf pdfp8"
+  },
+  "productionGrowthSensitivities": [
+   {
+    "basis": "standalone crude oil (MMT)",
+    "levels": {
+     "FY23": 19.584,
+     "FY22": 19.545
+    },
+    "computedPct": 0.1995,
+    "locator": "pdfp8"
+   },
+   {
+    "basis": "standalone natural gas (BCM)",
+    "levels": {
+     "FY23": 20.628,
+     "FY22": 20.907
+    },
+    "computedPct": -1.3345,
+    "locator": "pdfp8"
+   }
+  ],
+  "reserveReplacement": {
+   "value": 1.01,
+   "basis": "printed RRR (2P EUR) domestic, Board s Report (17th consecutive year >1)",
+   "locator": "NRG-L1-ONG-FY23.pdf pdfp68"
+  },
+  "transitionMix": {
+   "disposition": "COMPUTED",
+   "basis": "capex limb R5: printed solar commissioning capex / (PPE+E&D capex cash lines)",
+   "numeratorCrore": 26.09,
+   "numeratorDetail": "Hazira 5MW Rs248m + Jodhpur 0.16MW Rs9.3m + Noida 0.06MW Rs3.6m = Rs260.9m",
+   "denominatorCrore": 36965.864,
+   "denominatorDetail": "PPE payments Rs252,755.41m + E&D drilling Rs116,903.23m = Rs369,658.64m (CF pdfp241)",
+   "computedPct": 0.0706,
+   "locator": "NRG-L1-ONG-FY23.pdf pdfp97 (numerator); pdfp241 (denominator)"
+  },
+  "financialsCrore": {
+   "revenueFromOperations": 155517.315,
+   "ebitda": 79125.193,
+   "ebitdaConstruction": "PBT pre-exceptional 596,304.37 + DDA 167,951.55 + finance costs 26,996.01 = 791,251.93 (Rs million) \u2014 sealed item[4] basis; note FY24-book comparative restates FY23 PBT/DDA (613,240.25/168,195.52), own-vintage book governs",
+   "ebit": 62330.038,
+   "totalEquity": 257845.841,
+   "grossDebtInclLeases": 16101.756,
+   "debtComponents": {
+    "ncBorrowingsBSFace": 3949.932,
+    "currentBorrowingsBSFace": 3268.947,
+    "borrowingsTotal": 7218.879,
+    "leaseNC": 4639.214,
+    "leaseCurrent": 4243.663,
+    "note": "BS-face split differs from CF recon (NC 6,589.880 + current 628.999 crore) by current-maturities reclass Rs26,399.48m; totals identical"
+   },
+   "cashAndEquivalents": 77.194,
+   "otherBankBalances": 21556.852,
+   "cfo": 79120.988,
+   "capexCash": 36965.864,
+   "fcf": 42155.124
+  },
+  "sharesOutstandingMillions": 12580.28,
+  "closePrice": 151.05,
+  "closeDate": "2023-03-31",
+  "closeSource": "raw/bhavcopy_closes.json (NSE bhavcopy CLOSE)",
+  "derived": {
+   "ebitdaMarginPct": 50.8787,
+   "debtEbitdaX": 0.2035,
+   "rocePct": 22.7525,
+   "marketCapCrore": 190025.129,
+   "fcfYieldPct": 22.184,
+   "evEbitdaX": 2.3317
+  },
+  "locators": {
+   "pl": "NRG-L1-ONG-FY23.pdf pdfp238",
+   "bs": "pdfp236-237",
+   "cf": "pdfp241-242",
+   "shares": "pdfp312"
+  },
+  "entryDisposition": "INCLUDED"
+ },
+ "correctedRecordsSS1616": {
+  "ONG-FY22": {
+   "grossDebtInclLeasesCrore": 16412.548,
+   "debtComponentsCrore": {
+    "ncBorrowings": 6396.902,
+    "currentBorrowings": 0,
+    "leaseNC": 5464.975,
+    "leaseCurrent": 4550.671
+   },
+   "ebitdaMarginPct": 55.2316,
+   "debtEbitdaX": 0.2693,
+   "rocePct": 17.1162,
+   "marketCapCrore": 206190.789,
+   "fcfYieldPct": 10.6013,
+   "evEbitdaX": 3.6486,
+   "revenueCrore": 110345.398,
+   "ebitCrore": 43399.848,
+   "equityCrore": 237148.086,
+   "cfoCrore": 49301.425,
+   "capexCashCrore": 27442.549
+  },
+  "OIL-FY22": {
+   "grossDebtInclLeasesCrore": 11894.13,
+   "debtComponentsCrore": {
+    "ncBorrowings": 11635.64,
+    "currentBorrowings": 0,
+    "leaseNC": 104.77,
+    "leaseCurrent": 153.72
+   },
+   "ebitdaMarginPct": 50.0089,
+   "debtEbitdaX": 1.6369,
+   "rocePct": 13.8079,
+   "marketCapCrore": 25852.22,
+   "fcfYieldPct": 12.5173,
+   "evEbitdaX": 5.1043,
+   "revenueCrore": 14530.18,
+   "ebitCrore": 5769.6,
+   "equityCrore": 29890.51,
+   "cfoCrore": 6005.18,
+   "capexCashCrore": 2769.17
+  },
+  "OIL-FY23": {
+   "grossDebtInclLeasesCrore": 11437.36,
+   "debtComponentsCrore": {
+    "ncBorrowings": 11161.33,
+    "currentBorrowings": 0,
+    "leaseNC": 142.03,
+    "leaseCurrent": 134.0
+   },
+   "ebitdaMarginPct": 48.0226,
+   "debtEbitdaX": 1.0234,
+   "rocePct": 20.9185,
+   "marketCapCrore": 27289.057,
+   "fcfYieldPct": 15.5619,
+   "evEbitdaX": 3.3442,
+   "revenueCrore": 23272.57,
+   "ebitCrore": 9581.23,
+   "equityCrore": 34365.26,
+   "cfoCrore": 7660.43,
+   "capexCashCrore": 3413.74
+  },
+  "note": "printComponents added pre-commit SS16.617 for generator projection (revenue/EBIT/equity/CFO/capex as printed; see locators in SS16.616 bundle + sweep-2 newRecord pattern)"
+ },
+ "exclusions": [
+  {
+   "recordId": "HOEC-FY26",
+   "disposition": "EXCLUDED_PRINT_ABSENT",
+   "segment": "upstream (genuine)",
+   "detail": "Custody complete but custodied AR prints none of the required upstream fields: reserveReplacement \u2014 no numeric RRR print anywhere (sole hit pdfp41 s4.8 strategy narrative \"Reserve replacement is fundamental...\"); liftingCost \u2014 no per-unit print (\"lifting\" sole joined hit pdfp10 crude-evacuation narrative; \"per barrel\" = USD10 charter-hire term pdfp25; \"unit cost\" strategic pdfp37); transitionMix \u2014 no qualifying amount (solar lamps pdfp19, 355 solar street lights pdfp20, no Rs print; BRSR renewable-energy-consumed nil pdfp74 excluded per F8 sidecar rule). Screen SS16.615 USD28.4/bbl evidence was results-presentation coverage, not an AR print \u2014 custody decides, print absent. Replay controls HOEC-A/B/C all THROW (reserveReplacement / liftingCost)."
+  },
+  {
+   "recordId": "HOEC-FY25",
+   "disposition": "EXCLUDED_PRINT_ABSENT",
+   "segment": "upstream (genuine)",
+   "detail": "Reserve R2 fails identically: \"reserve replacement\" sole hit pdfp35 strategy bullet (no numeric RRR); \"lifting cost\" 0 hits (216/226pp readable text); renewable narrative pdfp17 only. Print-absence is an issuer-pattern, not a vintage accident."
+  },
+  {
+   "recordId": "OIL-FY21",
+   "disposition": "EXCLUDED_CUSTODY_UNUSABLE (AO5 comparative route assessed and FAILED)",
+   "detail": "Own book text layer garbled (operator: UNUSABLE_TEXT_LAYER_OCR). AO5 assessment: FY22-book comparatives supply FY21 FS (EBITDA construction-verified 3,208.49cr == issuer EBIDTA print; FCF -748.20cr; debt incl leases 16,022.11cr), PG levels (crude 2.964 MD&A-precise / FY20 3.13 summary), TM (123.08/8,604.90) \u2014 BUT reserveReplacement FY21 is not printed in the FY22 book (only FY22 1.11, pdfp86) and is REQUIRED_NUMERIC_ALWAYS. AO5 therefore cannot complete the record. Route remains operator OCR custody of own book (MD&A RRR print). Candidate assembly data recorded in tracker SS16.617 for PA option."
+  },
+  {
+   "recordId": "ONG-FY21",
+   "disposition": "EXCLUDED_CUSTODY_INCOMPLETE (AO5 comparative route assessed and FAILED)",
+   "detail": "FY22-book comparatives supply FY21 FS + standalone production (40.453 vs 42.369) but reserveReplacement FY21 numeric unprinted (FY22 book prints FY22 1.01 only, pdfp58), TM FY21 solar capex unprinted (pdfp78 FY22 only), FY20 combined level not located. AO5 fails on three fields. Route remains complete-file custody (operator 17,059,735 B candidate to push + EOF-verify)."
+  },
+  {
+   "recordId": "ONG-FY25",
+   "disposition": "EXCLUDED_R5 (SS16.613 standing)",
+   "detail": "transitionMix ND: no printed qualifying share or capex amount in FY25 book (judgment J1). Stands."
+  },
+  {
+   "recordId": "VOGL-FY26",
+   "disposition": "FAIL_CUSTODY_HOLD (standing)",
+   "detail": "Demerger effective 2026-05-01, listed 2026-06-15: no FY26 AR as listed entity, no 2026-03-31 close. Cannot custody."
+  }
+ ],
+ "areaOfJudgment": [
+  {
+   "id": "AO1",
+   "status": "CORROBORATED",
+   "detail": "ONG-FY22 canonical PG basis (incl-JV combined 43.387) independently corroborated: FY23 book Chairman letter prints FY22 comparative 43.387 MMTOE (pdfp8) and FY23 42.836 on the same basis."
+  },
+  {
+   "id": "AO2",
+   "status": "WITHDRAWN",
+   "detail": "SS16.616 AO2 (sealed OIL-FY24 EBITDA \"grosses up exceptional gain\") is RETRACTED: sealed construction is PBT pre-exceptional + FIN + D&A per enr-extraction item[4] basis; OIL-FY24 = 9,108.12 + 760.08 + 1,775.10 = 11,643.30 exact. No sealed-record defect. SS16.616 bytes stand as history; this entry governs."
+  },
+  {
+   "id": "AO6",
+   "status": "DECLARED_FOR_PA_RATIFICATION",
+   "detail": "ONG productionGrowth basis heterogeneity across vintages: FY22/FY23 canonical = domestic incl-JV combined prints (only combined prints in own books); sealed FY24-FY26 canonical = group incl-overseas MD&A headlines (52.3/53.0 etc., FY24 book pdfp188). FY23 book prints no group total (\"53.0\" absent) so heterogeneity is forced by prints, not chosen. Per-record basis recorded per R1. PA ratification requested at gate entry (D3)."
+  },
+  {
+   "id": "AO7",
+   "status": "ERRATUM_TO_SS1616",
+   "detail": "SS16.616 derived fcfYieldPct/evEbitdaX for ONG-FY22/OIL-FY22/OIL-FY23 were computed on marketCap = close x shares/100 (10x understated) and grossDebt excluding lease liabilities (sealed definition includes leases, enr-extraction item[6]). Corrected values in correctedRecordsSS1616 (marketCap = close x shares_millions/10; debt incl leases). Band deltas vs SS16.616 prints: OIL-FY22 valuation 90->75 (EV/EBITDA 5.1043x), OIL-FY23 risk pillar via debtEbitda 1.0234x incl-leases (EM-003 90). All other bands unchanged. Raw prints in SS16.616 were correct; only derived fields erred. Dataset build recomputes from prints, so no sealed artifact is affected."
+  },
+  {
+   "id": "AO8",
+   "status": "DECLARED",
+   "detail": "ONG-FY23 own-vintage prints govern over FY24-book comparatives (PBT pre-exc FY23: own 596,304.37 vs comparative 613,240.25 Rs m; DDA 167,951.55 vs 168,195.52). Variance recorded; sealed-record precedent is own-book sourcing."
+  }
+ ],
+ "replayProbe": {
+  "engine": "EnergyScoreEngineV3 (calibration 3.0.0)",
+  "method": "transient tsx probe SS16.617 (deleted after run); generator w11-ev-energy-corpus.ts reproduces and asserts these composites",
+  "scores": {
+   "ONG-FY24": {
+    "composite": 77.1,
+    "pillars": {
+     "quality": 75,
+     "growth": 40,
+     "risk": 90,
+     "profitability": 85.5,
+     "capitalEfficiency": 82.5,
+     "valuation": 90
+    }
+   },
+   "ONG-FY26": {
+    "composite": 74.8,
+    "pillars": {
+     "quality": 75,
+     "growth": 40,
+     "risk": 90,
+     "profitability": 85.5,
+     "capitalEfficiency": 82.5,
+     "valuation": 75
+    }
+   },
+   "OIL-FY24": {
+    "composite": 73.3,
+    "pillars": {
+     "quality": 60,
+     "growth": 64.5,
+     "risk": 90,
+     "profitability": 85.5,
+     "capitalEfficiency": 67.5,
+     "valuation": 75
+    }
+   },
+   "OIL-FY25": {
+    "composite": 71.7,
+    "pillars": {
+     "quality": 60,
+     "growth": 54,
+     "risk": 90,
+     "profitability": 85.5,
+     "capitalEfficiency": 67.5,
+     "valuation": 75
+    }
+   },
+   "OIL-FY26": {
+    "composite": 67.2,
+    "pillars": {
+     "quality": 75,
+     "growth": 40,
+     "risk": 75,
+     "profitability": 81,
+     "capitalEfficiency": 67.5,
+     "valuation": 55
+    }
+   },
+   "ONG-FY22": {
+    "composite": 77.1,
+    "pillars": {
+     "quality": 75,
+     "growth": 40,
+     "risk": 90,
+     "profitability": 85.5,
+     "capitalEfficiency": 82.5,
+     "valuation": 90
+    }
+   },
+   "ONG-FY23": {
+    "composite": 78.0,
+    "pillars": {
+     "quality": 75,
+     "growth": 40,
+     "risk": 90,
+     "profitability": 90,
+     "capitalEfficiency": 82.5,
+     "valuation": 90
+    }
+   },
+   "OIL-FY22": {
+    "composite": 74.7,
+    "pillars": {
+     "quality": 75,
+     "growth": 54,
+     "risk": 75,
+     "profitability": 85.5,
+     "capitalEfficiency": 82.5,
+     "valuation": 75
+    }
+   },
+   "OIL-FY23": {
+    "composite": 81.7,
+    "pillars": {
+     "quality": 75,
+     "growth": 64.5,
+     "risk": 90,
+     "profitability": 90,
+     "capitalEfficiency": 82.5,
+     "valuation": 90
+    }
+   }
+  },
+  "hoecControls": {
+   "HOEC-A upstream reserveReplacement absent": "THROW missing-or-invalid required field reserveReplacement",
+   "HOEC-B upstream reserveReplacement present, liftingCost absent": "THROW missing-or-invalid required field liftingCost",
+   "HOEC-C integrated+NA liftingCost, reserveReplacement absent": "THROW missing-or-invalid required field reserveReplacement (segment misdeclaration cannot rescue)"
+  },
+  "enR1": {
+   "formulaBound": "0.6 x w_quality(integrated)=0.25 x max|sRr-a| over corpus sRr{60,75} x EM-007 bands{40,60,75,90} = 5.25 pre-rounding",
+   "empiricalMaxDeltaComposite": 5.3,
+   "signedBound": 5.3,
+   "note": "empirical rescore delta across 9 records x 4 EM-007 band representatives (10/25/40/60 USD/BOE); signed at empirical max (covers formula after r1h2e composite rounding)"
+  }
+ },
+ "readiness": {
+  "verdict": "NOT_READY_FOR_REV9",
+  "floors": {
+   "observations": "9/12 (FAIL)",
+   "fiscalYears": "5/2 (FY22-FY26) PASS",
+   "families": "9/9 PASS (liftingCost NA-path on integrated per R3)",
+   "segments": "1/2 (FAIL: integrated only; HOEC/VOGL carrier routes exhausted on custody/print evidence)"
+  },
+  "blockers": [
+   "D1 segment carrier: no custodied genuine-upstream record with reserveReplacement + liftingCost AR prints (VOGL custody impossible; HOEC AR pattern print-absent both vintages) \u2014 PA screen act for other issuers / segment-floor act / engine NA-extension act (SS16.614 branch ii) / hold",
+   "D2 count: 12th+ records \u2014 ONG-FY21 complete-file custody (operator candidate), OIL-FY21 OCR custody (operator), both AO5 comparative routes proven insufficient (RRR unprinted in successor books); or new-vintage screen act",
+   "D3 PA ratification: AO6 basis heterogeneity (forced by prints)"
+  ]
+ },
+ "boundaries": "Sealed enr-extraction.json fp 9f3ebbe0 + enr-basis-sweep.json fp a0127a48 untouched; corpus spec v0.8.0 untouched; rev-8 gate untouched; IOC held unscored per ENR-DOWNSTREAM-SCOPE; frozen baselines (EV-3, CM-E06, CM-006 acts SS16.605-607, PR #876) untouched; nothing scored is certified.",
+ "fingerprint": "164dc49ae28f8e9c7dbc0298120e706b54f3004ab60a765b675c15cdb0e525cf"
+}
