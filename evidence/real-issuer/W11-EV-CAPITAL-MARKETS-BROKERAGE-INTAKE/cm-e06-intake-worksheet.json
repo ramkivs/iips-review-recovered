@@ -1,6 +1,6 @@
 {
   "worksheetId": "CME06-INTAKE-WORKSHEET-001",
-  "status": "INTAKE_DRAFTED_7_OF_9_ATTACHED_OPERATOR_SIDE",
+  "status": "CUSTODY_VERIFIED_7_OF_9_NUVAMA_FY25_FY26_FAIL_CLOSED",
   "prepared": "2026-12-21",
   "specRef": "cm-e06-intake-spec.json (CM-E06-INTAKE-V060)",
   "slots": [
@@ -12,7 +12,7 @@
       "archetype": "BROKERAGE_RETAIL",
       "vintage": "Y24",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "ANGELONE_FY24.pdf",
       "bytes": 9279535,
       "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
@@ -20,7 +20,11 @@
       "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf",
       "source_mode": "CANDIDATE_EXCHANGE_BSE",
       "error": null,
-      "caveats": []
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16586"
+      ],
+      "pages": 313,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY24.pdf"
     },
     {
       "slotId": "CME06-L1-ANGEL-FY25",
@@ -30,7 +34,7 @@
       "archetype": "BROKERAGE_RETAIL",
       "vintage": "Y25",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "ANGELONE_FY25.pdf",
       "bytes": 21507927,
       "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
@@ -39,8 +43,11 @@
       "source_mode": "CANDIDATE_ARCHIVE_NSE",
       "error": null,
       "caveats": [
-        "VERIFY_COMPLETENESS_AT_CUSTODY"
-      ]
+        "CUSTODY_VERIFIED_SS16586",
+        "COMPLETENESS_FLAG_CLEARED"
+      ],
+      "pages": 177,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY25.pdf"
     },
     {
       "slotId": "CME06-L1-ANGEL-FY26",
@@ -50,7 +57,7 @@
       "archetype": "BROKERAGE_RETAIL",
       "vintage": "Y26",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "ANGELONE_FY26.pdf",
       "bytes": 9386010,
       "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
@@ -58,7 +65,11 @@
       "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf",
       "source_mode": "CANDIDATE_EXCHANGE_BSE",
       "error": null,
-      "caveats": []
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16586"
+      ],
+      "pages": 194,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY26.pdf"
     },
     {
       "slotId": "CME06-L2-NUVAMA-FY24",
@@ -68,7 +79,7 @@
       "archetype": "WEALTH_BROKING_HYBRID",
       "vintage": "Y24",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "NUVAMA_FY24.pdf",
       "bytes": 14121215,
       "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
@@ -76,7 +87,11 @@
       "url": "https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf",
       "source_mode": "CANDIDATE_EXCHANGE_BSE",
       "error": null,
-      "caveats": []
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16586"
+      ],
+      "pages": 411,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/NUVAMA_FY24.pdf"
     },
     {
       "slotId": "CME06-L2-NUVAMA-FY25",
@@ -126,7 +141,7 @@
       "archetype": "DIVERSIFIED_BROKING_WEALTH",
       "vintage": "Y24",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "MOTILALOFS_FY24.pdf",
       "bytes": 17504678,
       "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
@@ -134,7 +149,11 @@
       "url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf",
       "source_mode": "CANDIDATE_IR",
       "error": null,
-      "caveats": []
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16586"
+      ],
+      "pages": 400,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY24.pdf"
     },
     {
       "slotId": "CME06-L2-MOTILAL-FY25",
@@ -144,7 +163,7 @@
       "archetype": "DIVERSIFIED_BROKING_WEALTH",
       "vintage": "Y25",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "MOTILALOFS_FY25.pdf",
       "bytes": 19266091,
       "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
@@ -152,7 +171,11 @@
       "url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf",
       "source_mode": "CANDIDATE_IR",
       "error": null,
-      "caveats": []
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16586"
+      ],
+      "pages": 424,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY25.pdf"
     },
     {
       "slotId": "CME06-L2-MOTILAL-FY26",
@@ -162,7 +185,7 @@
       "archetype": "DIVERSIFIED_BROKING_WEALTH",
       "vintage": "Y26",
       "slotClass": "CORE_E06_BROKERAGE_WEALTH",
-      "status": "OPERATOR_VERIFIED_LOCAL_AWAITING_PUSH",
+      "status": "CUSTODY_VERIFIED_AWAITING_EXTRACTION",
       "operator_file": "MOTILALOFS_FY26.pdf",
       "bytes": 8195250,
       "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
@@ -171,8 +194,11 @@
       "source_mode": "CANDIDATE_IR",
       "error": null,
       "caveats": [
-        "VERIFY_COMPLETENESS_AT_CUSTODY"
-      ]
+        "CUSTODY_VERIFIED_SS16586",
+        "COMPLETENESS_FLAG_CLEARED"
+      ],
+      "pages": 476,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY26.pdf"
     },
     {
       "slotId": null,
