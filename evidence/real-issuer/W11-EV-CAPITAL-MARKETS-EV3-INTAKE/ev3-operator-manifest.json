@@ -1,0 +1,28 @@
+{
+  "manifestKind": "OPERATOR_CAPTURE_PLACEHOLDER -- replaced by operator verified manifest",
+  "status": "AWAITING_OPERATOR_CAPTURE",
+  "downloadAuthorized": true,
+  "targetDir": "G:\\W05_Filings\\CAPITAL_MARKETS_EV3\\raw",
+  "expectedSlots": [
+    "EV3-KOTAKAMC-FY24",
+    "EV3-KOTAKAMC-FY25",
+    "EV3-KOTAKAMC-FY26",
+    "EV3-AXISAMC-FY24",
+    "EV3-AXISAMC-FY25",
+    "EV3-AXISAMC-FY26",
+    "EV3-TATAAMC-FY24",
+    "EV3-TATAAMC-FY25",
+    "EV3-TATAAMC-FY26",
+    "EV3-SUNDARAMAMC-FY24",
+    "EV3-SUNDARAMAMC-FY25",
+    "EV3-SUNDARAMAMC-FY26",
+    "EV3-BARODABNP-FY24",
+    "EV3-BARODABNP-FY25",
+    "EV3-BARODABNP-FY26"
+  ],
+  "rules": [
+    "Official AMC website filings only (SEBI annual reports/disclosures); amfiindia.com prohibited as canonical source (PA-PH-A-08).",
+    "One PDF per slot FY24/FY25/FY26 x 5 issuers = 15 files; keep original filenames.",
+    "Manifest entries: slotId, file, bytes, sha256, pages, source_url, source_mode MANUAL_BROWSER_AMC_IR, status VERIFIED_LOCAL."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "intakeId": "CM-EV3-INTAKE-V070",
+  "status": "DRAFT_AWAITING_OPERATOR_CAPTURE",
+  "recordedAt": "2026-12-22",
+  "trackerRef": "SS16.591 (slate PA-recorded SS16.471/SS16.473; ladder approved SS16.473 PA-W11-SCORE-02; basis PA-PH-A-08)",
+  "purpose": "EV-3 corpus completion: primary SEBI filings across FY24-FY26 for the five PA-recorded boundary-adjacent AMC issuers, so the approved CM-001 INR_CRORE ladder (<50,000 -> 40 / 50,000-2,00,000 -> 60 / 2,00,000-5,00,000 -> 75 / >=5,00,000 -> 90; SS16.473) is verified at its edges on filed AUM. The ladder is already approved and implemented -- this leg collects evidence only; no band, score or calibration is touched.",
+  "basisRule": "Canonical CM-001 per vintage = filed FY-end Q4 QAAuM (quarterly average AUM for quarter ended 31 March), INR crore, from the AMC primary filing (PA-PH-A-08). amfiindia.com is a PROHIBITED source for canonical values (PA-PH-A-08); AMFI Q4-FY25 reference values below are context for edge relevance only. All other filed AUM prints (annual average AAuM, closing AUM, MF-aggregate AUM) recorded with locators as labeled sensitivities -- never substituted silently.",
+  "referenceEdgesINRcr": [
+    50000,
+    200000,
+    500000
+  ],
+  "slate": [
+    {
+      "issuerId": "KOTAKAMC",
+      "issuerName": "Kotak Mahindra Asset Management Company Ltd (Kotak Mutual Fund)",
+      "amfiQ4FY25QAAuM_INRcr_CONTEXT_ONLY": 482537,
+      "edgeRelevance": "3.6% below the 5,00,000 edge -- closest call"
+    },
+    {
+      "issuerId": "AXISAMC",
+      "issuerName": "Axis Asset Management Company Ltd (Axis Mutual Fund)",
+      "amfiQ4FY25QAAuM_INRcr_CONTEXT_ONLY": 321506,
+      "edgeRelevance": "above the 2,00,000 edge (1.71x gap to Tata below)"
+    },
+    {
+      "issuerId": "TATAAMC",
+      "issuerName": "Tata Asset Management Ltd (Tata Mutual Fund)",
+      "amfiQ4FY25QAAuM_INRcr_CONTEXT_ONLY": 187698,
+      "edgeRelevance": "below the 2,00,000 edge (gap below Axis)"
+    },
+    {
+      "issuerId": "SUNDARAMAMC",
+      "issuerName": "Sundaram Asset Management Company Ltd (Sundaram Mutual Fund)",
+      "amfiQ4FY25QAAuM_INRcr_CONTEXT_ONLY": 65593,
+      "edgeRelevance": "above the 50,000 edge (1.44x gap to Baroda BNP below)"
+    },
+    {
+      "issuerId": "BARODABNP",
+      "issuerName": "Baroda BNP Paribas Asset Management India Pvt Ltd (Baroda BNP Paribas Mutual Fund)",
+      "amfiQ4FY25QAAuM_INRcr_CONTEXT_ONLY": 45541,
+      "edgeRelevance": "below the 50,000 edge (gap below Sundaram)"
+    }
+  ],
+  "identificationNote": "Four of five AMCs are unlisted subsidiaries (Kotak AMC, Axis AMC, Tata AMC, Baroda BNP AMC) or unlisted (Sundaram AMC): the primary SEBI filings are the AMC mutual-fund annual reports published on official AMC websites (SEBI-mandated annual disclosures). Parent-bank AR segment disclosures are context only, never canonical.",
+  "extractionRules": [
+    "Canonical per vintage: filed Q4 QAAuM print (INR crore) with page locator; if the filing prints no Q4-QAAuM, canonical = NOT_DISCLOSED and AAuM/closing prints carry as sensitivities (fail-closed; PA call at freeze).",
+    "Band-edge verification per vintage: state which side of 50,000 / 2,00,000 / 5,00,000 each filed canonical sits; flag any crossing vs the AMFI Q4-FY25 reference side.",
+    "Units: filings print INR crore mostly; lakh-crore prints converted x1,00,000 exactly with source print retained; billion prints x100.",
+    "Known tension flagged (not resolved here): operatingMetrics CM_AUM glosses \"Closing AUM as reported\" vs mapping.ts CM-001 calibration \"FY-end Q4 QAAuM\" basis (PA-PH-A-08) -- extraction records both prints; canonical selection per PA-PH-A-08, tension to calibration owner."
+  ],
+  "fields": {
+    "CM-001": "REQUIRED -- filed Q4 QAAuM (INR_CRORE) per intake basis rule",
+    "CM-002": "DERIVED at freeze from consecutive filed canonicals (closing-basis growth only if closing prints pinned; labeled)",
+    "CM-004/CM-005/CM-006/CM-008": "OUT OF SCOPE for EV-3 (AMC financial-statement fields; parental E-06/HDFCAMC legs already frozen)"
+  },
+  "downloadAuthorized": true,
+  "downloadAuthorizationRef": "User proceed instruction 2026-12-22 (single-user non-prod pattern as CM E-06 SS16.585); slate itself PA-recorded SS16.471/SS16.473, not agent-selected.",
+  "boundariesHeld": "Corpus spec v0.7.0 untouched at intake; no band/calibration/registry change; prior freezes + addenda byte-untouched; PR #876 open unmerged."
+}
