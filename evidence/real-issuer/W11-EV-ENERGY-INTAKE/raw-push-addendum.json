@@ -1,0 +1,162 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (post-confirmation; no sealed energy manifest exists yet — worksheet is the intake artifact)",
+  "recordedAt": "2026-12-21",
+  "trackerRef": "SS16.576 (slate confirmed SS16.575; worksheet drafted SS16.574)",
+  "branch": "evidence/energy-intake-raw",
+  "commits": {
+    "core": "a716111 (9 core PDFs -> raw/)",
+    "sidecar": "21ef05d (3 sidecar PDFs -> sidecar/)"
+  },
+  "base": "cc62817 (origin/main at push time)",
+  "pushedBy": "Operator running scripts/push-utilities-intake.ps1 (parameterised) from G:\\\\W05_Filings\\\\ENERGY\\\\raw (core) and G:\\\\W05_Filings\\\\ENERGY\\\\sidecar (sidecars); commit message is the script default text (names Utilities — cosmetic only, content unaffected).",
+  "verifiedBy": "Agent re-hash from origin branch objects (git cat-file stream, explicit refspec): all 12 PDFs SHA-256 + bytes exact vs operator console hashes, %PDF headers true, pypdf page counts recorded below.",
+  "slotIdConvention": "Canonical slot IDs adopt the OPERATOR filenames (NRG-*) as pushed; worksheet ENR-* IDs retained as draft aliases (ONGC->ONG shortening, ENR->NRG prefix). Mapping recorded per file (worksheetSlotId <-> slotId).",
+  "files": [
+    {
+      "worksheetSlotId": "ENR-L1-ONGC-FY24",
+      "slotId": "NRG-L1-ONG-FY24",
+      "file": "NRG-L1-ONG-FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY24.pdf",
+      "bytes": 20060120,
+      "pages": 712,
+      "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L1-ONGC-FY25",
+      "slotId": "NRG-L1-ONG-FY25",
+      "file": "NRG-L1-ONG-FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY25.pdf",
+      "bytes": 6499254,
+      "pages": 684,
+      "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L1-ONGC-FY26",
+      "slotId": "NRG-L1-ONG-FY26",
+      "file": "NRG-L1-ONG-FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY26.pdf",
+      "bytes": 16249022,
+      "pages": 684,
+      "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L1B-OIL-FY24",
+      "slotId": "NRG-L1B-OIL-FY24",
+      "file": "NRG-L1B-OIL-FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY24.pdf",
+      "bytes": 11541783,
+      "pages": 474,
+      "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L1B-OIL-FY25",
+      "slotId": "NRG-L1B-OIL-FY25",
+      "file": "NRG-L1B-OIL-FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY25.pdf",
+      "bytes": 6535251,
+      "pages": 472,
+      "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L1B-OIL-FY26",
+      "slotId": "NRG-L1B-OIL-FY26",
+      "file": "NRG-L1B-OIL-FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY26.pdf",
+      "bytes": 19897572,
+      "pages": 572,
+      "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L2A-IOC-FY24",
+      "slotId": "NRG-L2A-IOC-FY24",
+      "file": "NRG-L2A-IOC-FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY24.pdf",
+      "bytes": 24107110,
+      "pages": 454,
+      "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L2A-IOC-FY25",
+      "slotId": "NRG-L2A-IOC-FY25",
+      "file": "NRG-L2A-IOC-FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY25.pdf",
+      "bytes": 45935321,
+      "pages": 473,
+      "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-L2A-IOC-FY26",
+      "slotId": "NRG-L2A-IOC-FY26",
+      "file": "NRG-L2A-IOC-FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY26.pdf",
+      "bytes": 26278579,
+      "pages": 448,
+      "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-BRSR-ONGC-FY25",
+      "slotId": "NRG-BRSR-ONG-FY25",
+      "file": "NRG-BRSR-ONG-FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-BRSR-ONG-FY25.pdf",
+      "bytes": 1185952,
+      "pages": 55,
+      "sha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-AGM-ONGC-FY25",
+      "slotId": "NRG-AGM-ONG-FY25",
+      "file": "NRG-AGM-ONG-FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-AGM-ONG-FY25.pdf",
+      "bytes": 287622,
+      "pages": 24,
+      "sha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "worksheetSlotId": "ENR-AGM-ONGC-FY26",
+      "slotId": "NRG-AGM-ONG-FY26",
+      "file": "NRG-AGM-ONG-FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-AGM-ONG-FY26.pdf",
+      "bytes": 259880,
+      "pages": 12,
+      "sha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+      "is_pdf_header": true,
+      "verifiedOnEvidenceBranch": true
+    }
+  ],
+  "notPushed": [
+    {
+      "worksheetSlotId": "ENR-BRSR-ONGC-FY26",
+      "status": "UNATTACHED_FAIL_CLOSED",
+      "note": "BRSR FY26 sidecar slot not among operator pushes (only BRSR-FY25 + AGM FY25/FY26 sidecars pushed). Status UNATTACHED_FAIL_CLOSED until pushed+verified; contributes nothing."
+    }
+  ],
+  "caveats": [
+    "Operator console recorded hashes/bytes but NOT source URLs (no BSE AttachHis URLs in push output). Content is hash-bound; URL provenance unrecorded — operator to supply URLs for the record if PA wants full provenance (non-blocking for extraction).",
+    "AGM sidecars are standalone notice PDFs (24pp/12pp), NOT aliases of the annual reports (no dedup): slot_class SIDECAR_NOTICE, zero EM numerics (F8). BRSR-FY25 is a standalone 55pp sidecar; BRSR-FY26 unattached fail-closed.",
+    "Quarantined issuers (Reliance, GAIL pending; Coal India REFUSED_FAIL_CLOSED) have no files on the branch — consistent with SS16.575 rulings.",
+    "Evidence branch holds raw/ + sidecar/ PDFs only; worksheet/spec/extraction/manifest ride the arena PR branch — lines converge on merge to main (SS16.571 pattern)."
+  ],
+  "boundariesHeld": "Corpus spec v0.4.0 untouched; registry untouched; KEC a467886, HDFCAMC bfa80c02…, LICI e21034d (SS16.569), Utilities bffa106/SS16.573 (c073fadb…) untouched; utilities custody addendum SS16.571 untouched; this addendum is a new post-intake file outside any sealed set."
+}

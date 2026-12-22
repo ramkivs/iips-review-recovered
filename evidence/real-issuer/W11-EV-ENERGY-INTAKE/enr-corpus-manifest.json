@@ -1,0 +1,618 @@
+{
+  "manifestId": "ENR-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-21",
+  "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-21",
+  "actRef": "PA Wave-3 Energy (E-06) D01 standalone-primary extraction & seal-prep instruction 2026-12-21; tracker SS16.577. Complete-attachment sealing ONLY — not a freeze; corpus spec untouched (v0.4.0, top-level NOT_ASSEMBLED) pending PA freeze sign-off.",
+  "custodyChain": {
+    "evidenceBranch": "evidence/energy-intake-raw",
+    "baseCommit": "cc62817 (origin/main at push)",
+    "commits": {
+      "core": "a716111",
+      "sidecar": "21ef05d"
+    },
+    "custodyAddendum": "raw-push-addendum.json (SS16.576)",
+    "arenaBaseCommit": "d45fb6b",
+    "note": "Files bound by re-hash from origin objects SS16.576; this seal chains that custody record."
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched; KEC a467886 untouched; HDFCAMC bfa80c02 untouched; LICI e21034d (SS16.569) untouched; Utilities bffa106/SS16.573 untouched (fingerprint c073fadb…). No registry flags changed; wave3 corpus spec not edited. Custody addenda SS16.571 (utilities) and SS16.576 (energy) byte-untouched.",
+  "operatorManifest": {
+    "file": "energy-intake-worksheet.json (SS16.574 draft -> SS16.575 confirmed -> SS16.576/577 hash-filled)",
+    "note": "Operator console hashes verified SS16.576 in raw-push-addendum.json; source URLs not recorded by operator (content hash-bound)."
+  },
+  "archetypeRules": {
+    "UPSTREAM_EP (ONGC, Oil India)": "liftingCost (USD/boe) and reserveReplacement REQUIRED_PRINT (PA 018/019) — lifting prints ABSENT all vintages (MISSING never 0, no FX conversion); RRR printed 5/6 vintages (OIL-FY25 comparative-only, not promoted).",
+    "DOWNSTREAM_RM (IOC)": "liftingCost + reserveReplacement = NOT_APPLICABLE (design-level lock, PA 019); productionGrowth on refining-throughput basis (no headline % print -> NOT_DISCLOSED).",
+    "QUARANTINED (Coal India / Reliance / GAIL)": "Coal India REFUSED_FAIL_CLOSED (no mining enum; PA ruling SS16.575, no slots created). Reliance + GAIL PENDING_PA_DECISION (no slots, no downloads). All three excluded from this core fingerprint (quarantinedExcludedSlots)."
+  },
+  "documentBindingAttachedVerified": [
+    {
+      "slotId": "NRG-L1-ONG-FY24",
+      "file": "NRG-L1-ONG-FY24.pdf",
+      "bytes": 20060120,
+      "pages": 712,
+      "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L1-ONG-FY25",
+      "file": "NRG-L1-ONG-FY25.pdf",
+      "bytes": 6499254,
+      "pages": 684,
+      "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L1-ONG-FY26",
+      "file": "NRG-L1-ONG-FY26.pdf",
+      "bytes": 16249022,
+      "pages": 684,
+      "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY24",
+      "file": "NRG-L1B-OIL-FY24.pdf",
+      "bytes": 11541783,
+      "pages": 474,
+      "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY25",
+      "file": "NRG-L1B-OIL-FY25.pdf",
+      "bytes": 6535251,
+      "pages": 472,
+      "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY26",
+      "file": "NRG-L1B-OIL-FY26.pdf",
+      "bytes": 19897572,
+      "pages": 572,
+      "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY24",
+      "file": "NRG-L2A-IOC-FY24.pdf",
+      "bytes": 24107110,
+      "pages": 454,
+      "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY25",
+      "file": "NRG-L2A-IOC-FY25.pdf",
+      "bytes": 45935321,
+      "pages": 473,
+      "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY26",
+      "file": "NRG-L2A-IOC-FY26.pdf",
+      "bytes": 26278579,
+      "pages": 448,
+      "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-BRSR-ONG-FY25",
+      "file": "NRG-BRSR-ONG-FY25.pdf",
+      "bytes": 1185952,
+      "pages": 55,
+      "sha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-AGM-ONG-FY25",
+      "file": "NRG-AGM-ONG-FY25.pdf",
+      "bytes": 287622,
+      "pages": 24,
+      "sha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+      "verified": true
+    },
+    {
+      "slotId": "NRG-AGM-ONG-FY26",
+      "file": "NRG-AGM-ONG-FY26.pdf",
+      "bytes": 259880,
+      "pages": 12,
+      "sha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+      "verified": true
+    }
+  ],
+  "slotMatrixCore13": [
+    {
+      "slotId": "NRG-L1-ONG-FY24",
+      "worksheetSlotId": "ENR-L1-ONGC-FY24",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY24",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 20060120,
+      "pages": 712,
+      "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY24.pdf"
+    },
+    {
+      "slotId": "NRG-L1-ONG-FY25",
+      "worksheetSlotId": "ENR-L1-ONGC-FY25",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY25",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 6499254,
+      "pages": 684,
+      "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY25.pdf"
+    },
+    {
+      "slotId": "NRG-L1-ONG-FY26",
+      "worksheetSlotId": "ENR-L1-ONGC-FY26",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY26",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 16249022,
+      "pages": 684,
+      "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY26.pdf"
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY24",
+      "worksheetSlotId": "ENR-L1B-OIL-FY24",
+      "issuer": "Oil India",
+      "ticker": "OIL",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY24",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 11541783,
+      "pages": 474,
+      "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY24.pdf"
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY25",
+      "worksheetSlotId": "ENR-L1B-OIL-FY25",
+      "issuer": "Oil India",
+      "ticker": "OIL",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY25",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 6535251,
+      "pages": 472,
+      "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY25.pdf"
+    },
+    {
+      "slotId": "NRG-L1B-OIL-FY26",
+      "worksheetSlotId": "ENR-L1B-OIL-FY26",
+      "issuer": "Oil India",
+      "ticker": "OIL",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY26",
+      "slotClass": "CORE",
+      "liftingRule": "REQUIRED_PRINT_UPSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 19897572,
+      "pages": 572,
+      "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY26.pdf"
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY24",
+      "worksheetSlotId": "ENR-L2A-IOC-FY24",
+      "issuer": "Indian Oil Corporation",
+      "ticker": "IOC",
+      "segment": "downstream",
+      "archetype": "DOWNSTREAM_RM",
+      "vintage": "FY24",
+      "slotClass": "CORE",
+      "liftingRule": "NOT_APPLICABLE_DOWNSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 24107110,
+      "pages": 454,
+      "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY24.pdf"
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY25",
+      "worksheetSlotId": "ENR-L2A-IOC-FY25",
+      "issuer": "Indian Oil Corporation",
+      "ticker": "IOC",
+      "segment": "downstream",
+      "archetype": "DOWNSTREAM_RM",
+      "vintage": "FY25",
+      "slotClass": "CORE",
+      "liftingRule": "NOT_APPLICABLE_DOWNSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 45935321,
+      "pages": 473,
+      "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY25.pdf"
+    },
+    {
+      "slotId": "NRG-L2A-IOC-FY26",
+      "worksheetSlotId": "ENR-L2A-IOC-FY26",
+      "issuer": "Indian Oil Corporation",
+      "ticker": "IOC",
+      "segment": "downstream",
+      "archetype": "DOWNSTREAM_RM",
+      "vintage": "FY26",
+      "slotClass": "CORE",
+      "liftingRule": "NOT_APPLICABLE_DOWNSTREAM",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 26278579,
+      "pages": 448,
+      "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY26.pdf"
+    },
+    {
+      "slotId": "NRG-BRSR-ONG-FY25",
+      "worksheetSlotId": "ENR-BRSR-ONGC-FY25",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY25",
+      "slotClass": "SIDECAR_ESG",
+      "liftingRule": "NOT_APPLICABLE_SIDECAR",
+      "status": "EXTRACTED_ATTACHED_SIDECAR",
+      "bytes": 1185952,
+      "pages": 55,
+      "sha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-BRSR-ONG-FY25.pdf"
+    },
+    {
+      "slotId": "NRG-AGM-ONG-FY25",
+      "worksheetSlotId": "ENR-AGM-ONGC-FY25",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY25",
+      "slotClass": "SIDECAR_NOTICE",
+      "liftingRule": "NOT_APPLICABLE_SIDECAR",
+      "status": "EXTRACTED_ATTACHED_SIDECAR",
+      "bytes": 287622,
+      "pages": 24,
+      "sha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-AGM-ONG-FY25.pdf"
+    },
+    {
+      "slotId": "NRG-AGM-ONG-FY26",
+      "worksheetSlotId": "ENR-AGM-ONGC-FY26",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY26",
+      "slotClass": "SIDECAR_NOTICE",
+      "liftingRule": "NOT_APPLICABLE_SIDECAR",
+      "status": "EXTRACTED_ATTACHED_SIDECAR",
+      "bytes": 259880,
+      "pages": 12,
+      "sha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "URL_NOT_RECORDED_BY_OPERATOR_HASH_BOUND"
+      ],
+      "url": null,
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/sidecar/NRG-AGM-ONG-FY26.pdf"
+    },
+    {
+      "slotId": "NRG-BRSR-ONG-FY26",
+      "worksheetSlotId": "ENR-BRSR-ONGC-FY26",
+      "issuer": "Oil & Natural Gas Corporation",
+      "ticker": "ONGC",
+      "segment": "upstream",
+      "archetype": "UPSTREAM_EP",
+      "vintage": "FY26",
+      "slotClass": "SIDECAR_ESG",
+      "liftingRule": "NOT_APPLICABLE_SIDECAR",
+      "status": "UNATTACHED_FAIL_CLOSED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "NOT_PUSHED_BY_OPERATOR_SS1576",
+        "ALIAS_RING_FENCED_NO_EVIDENCE"
+      ],
+      "url": null,
+      "evidenceBranchPath": null
+    }
+  ],
+  "extractionSummary": {
+    "scope": "Standalone-primary (D01) statements; ONGC INR million converted /10 to INR crore. Canonical mapping derivations; printed-field fail-closed per PA 018/019.",
+    "ONG-FY24": {
+      "ebitdaMarginPct_derived": 56.06361219972834,
+      "revenueGrowthPct": -11.005323748034106,
+      "grossDebtToEbitdaX": 0.45286757863449795,
+      "rocePct_derivedClosing": 16.738449291961032,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "1.15 (2P)",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "ONG-FY25": {
+      "ebitdaMarginPct_derived": 54.92801365927222,
+      "revenueGrowthPct": -0.4016130358570749,
+      "grossDebtToEbitdaX": 0.49985298396199845,
+      "rocePct_derivedClosing": 14.504195853642228,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "1.01 (1P)",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "ONG-FY26": {
+      "ebitdaMarginPct_derived": 54.39513012242509,
+      "revenueGrowthPct": -3.872540929465718,
+      "grossDebtToEbitdaX": 0.4667889731027814,
+      "rocePct_derivedClosing": 12.846781712626354,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "1.17 (2P)",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "OIL-FY24": {
+      "ebitdaMarginPct_derived": 52.613694029631546,
+      "revenueGrowthPct": -4.857433121191627,
+      "grossDebtToEbitdaX": 1.0057406405400529,
+      "rocePct_derivedClosing": 17.674623369612625,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "0.97 (2P)",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED",
+      "ebitdaMarginPct_postExceptional": 41.93704504199996,
+      "exceptionalItemCr": 2362.72
+    },
+    "OIL-FY25": {
+      "ebitdaMarginPct_derived": 48.089000335485196,
+      "revenueGrowthPct": -0.056801262009263116,
+      "grossDebtToEbitdaX": 1.2115466883541197,
+      "rocePct_derivedClosing": 14.94709010585408,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "NOT_DISCLOSED_IN_VINTAGE (0.94 comparative in FY26 AR)",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "OIL-FY26": {
+      "ebitdaMarginPct_derived": 41.00423780822021,
+      "revenueGrowthPct": -3.487237546129226,
+      "grossDebtToEbitdaX": 1.6848381192632251,
+      "rocePct_derivedClosing": 10.092674571246954,
+      "liftingCost": "MISSING (unprinted; REQUIRED_PRINT)",
+      "reserveReplacement": "1.02",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "IOC-FY24": {
+      "ebitdaMarginPct_derived": 8.562589668337587,
+      "revenueGrowthPct": -7.338048538200857,
+      "grossDebtToEbitdaX": 1.6967371962858715,
+      "rocePct_derivedClosing": 19.655996347078407,
+      "liftingCost": "NOT_APPLICABLE_DOWNSTREAM",
+      "reserveReplacement": "NOT_APPLICABLE_DOWNSTREAM",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "IOC-FY25": {
+      "ebitdaMarginPct_derived": 4.501417193529497,
+      "revenueGrowthPct": -2.404672602975042,
+      "grossDebtToEbitdaX": 3.793158443039355,
+      "rocePct_derivedClosing": 7.050390493995473,
+      "liftingCost": "NOT_APPLICABLE_DOWNSTREAM",
+      "reserveReplacement": "NOT_APPLICABLE_DOWNSTREAM",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED",
+      "ebitdaMarginPct_postExceptional": 4.718802478889109,
+      "exceptionalItemCr": -1838.02
+    },
+    "IOC-FY26": {
+      "ebitdaMarginPct_derived": 8.318237363829777,
+      "revenueGrowthPct": 4.815043503609018,
+      "grossDebtToEbitdaX": 1.663124124623143,
+      "rocePct_derivedClosing": 17.347993534648378,
+      "liftingCost": "NOT_APPLICABLE_DOWNSTREAM",
+      "reserveReplacement": "NOT_APPLICABLE_DOWNSTREAM",
+      "productionGrowth": "NOT_DISCLOSED_AS_REPORTED",
+      "transitionMix": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "note": "Derived values stored rounded to 2dp in enr-extraction.json components display; ratios here are the same computations at full precision (displayed by JSON encoding)."
+  },
+  "caveatsCarried": [
+    "liftingCost MISSING upstream x6 vintages: no USD/boe issuer print in any attached filing (ONGC industry-prose boe hits rejected; Oil India zero boe mentions). PA 019: MISSING never 0; INR prints not FX-converted.",
+    "OIL-FY25 reserveReplacement NOT_DISCLOSED_IN_VINTAGE (0.94 exists only as comparative inside FY26 AR p.10) — vintage discipline, no blended series; promotion is a PA freeze decision.",
+    "productionGrowth canonical NOT_DISCLOSED all 9 vintages: prints are levels/multi-year/segment-partial percentages — none promoted; derived-from-levels sensitivities labeled non-canonical.",
+    "transitionMix NOT_DISCLOSED all vintages: no quantified qualifying share printed (ONG-FY26 renewable capex Rs 1,006.50M absolute print recorded as context; gas/LNG excluded per mapping).",
+    "D01 standalone-primary scope by PA decision SS16.575 governs all canonicals (HPCL excluded from ONGC leg); mapping ROCE evidence text references PA 037 consolidated scope — flagged for calibration owner, not silently overridden.",
+    "Canonical EBITDA/ROCE use pre-exceptional PBT where exceptional items print (OIL-FY24 expense 2,362.72 cr; IOC-FY25 income 1,838.02 cr) with post-exceptional sensitivities frozen alongside.",
+    "ONGC standalone statements printed in INR million — all ONGC components converted x0.1 to INR crore (exact decimal scaling, locators cite printed-million pages).",
+    "BRSR-FY26 sidecar slot UNATTACHED_FAIL_CLOSED (not pushed SS16.576) inside slot matrix; BRSR/AGM sidecars contribute zero EM numerics (F8).",
+    "Source URLs unrecorded by operator console — slots bound by filename+SHA-256 custody chain (SS16.576), not by URL provenance.",
+    "Coal India REFUSED_FAIL_CLOSED + Reliance/GAIL PENDING_PA_DECISION quarantined with zero slots created — excluded from core preimage."
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest. Attached PDFs bound by documentBindingAttachedVerified hashes (evidence-branch custody per raw-push-addendum.json SS16.576).",
+  "quarantinedExcludedSlots": [
+    {
+      "issuer": "Coal India",
+      "ticker": "COALINDIA",
+      "segment": null,
+      "disposition": "REFUSED_FAIL_CLOSED",
+      "reason": "No mining segment in governed enum; PA ruling SS16.575 (no enum change).",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "Reliance Industries",
+      "ticker": "RELIANCE",
+      "segment": "integrated (hypothesised)",
+      "disposition": "PENDING_PA_DECISION",
+      "reason": "Conglomerate segment governance undecided; no downloads (SS16.575).",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "GAIL (India)",
+      "ticker": "GAIL",
+      "segment": "midstream (hypothesised)",
+      "disposition": "PENDING_PA_DECISION",
+      "reason": "Slate-expansion decision pending; would activate PNGRB regulatory sidecars. No downloads (SS16.575).",
+      "slotsCreated": 0
+    }
+  ],
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest EXCLUDING quarantinedExcludedSlots (Coal India REFUSED_FAIL_CLOSED + Reliance/GAIL pending per SS16.575 rulings) and the fingerprint object itself",
+    "sha256": "9f3ebbe0d1ffcdd5c11555da91153b0bdbc579efe801d7bbff1e271beca2fd7f",
+    "scopeNote": "Core fingerprint binds 13 slots + attached-document verification + extraction summary + caveats + evidence files + custody chain (evidence branch a716111/21ef05d, arena base d45fb6b). First Energy seal — no predecessor fingerprint."
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/energy-intake-worksheet.json",
+      "sha256": "c405c8b419d61a1cb987cb1629a61a484a5485491e76c3ea32dd7a91751c873e"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-extraction.json",
+      "sha256": "b92f32e8dcc364b5c2b47f17b11034753f50865345b4caa92066cc3050a2baaa"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_agm_ong_fy25_extracts.txt",
+      "sha256": "0323fae449e1c6619d475582361fa5543f1a5ef45212f066796b6aa6bb620a1c"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_agm_ong_fy26_extracts.txt",
+      "sha256": "7d8c4ca5b43bb23c00782d7be2f6576b2ca38b13e40cb2e73fed83332d0ef972"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_brsr_ong_fy25_extracts.txt",
+      "sha256": "9328c0b9493f713028f673f9f243774db47ca8fdb3ecd9288db313ea41d2d3de"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ioc_fy24_extracts.txt",
+      "sha256": "0cfaac96b794b36e40fc27c21e1b64abe95e4da004ce7b927f9bf514cf62c7d9"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ioc_fy25_extracts.txt",
+      "sha256": "707668d0138cb328408118515cf9bc9172c79de26d4cdbb4f23bda07d066e108"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ioc_fy26_extracts.txt",
+      "sha256": "2ae2923cbdbee2520611d9dfbebcd42ab41680530f9766a9b93d212ec808fb71"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_oil_fy24_extracts.txt",
+      "sha256": "066c81108631628304bed35bc9b52d4a9edf0358f9507e252cb54e9216e94887"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_oil_fy25_extracts.txt",
+      "sha256": "7ffa79d2d7ee12648f592d3a2b97ad31b6d746a1c92394f1a545fd5586638b32"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_oil_fy26_extracts.txt",
+      "sha256": "9382cefeccadd61cdeeb3fa84baab88d01c6b5d7bed24d0cf790a0b9d35298f0"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ong_fy24_extracts.txt",
+      "sha256": "62842869581393bdc25213a349769172566b96dfe85deff53d2b33f5881f60b8"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ong_fy25_extracts.txt",
+      "sha256": "3d6c7bef90ddeff71f720f832b2263bdf1be80cc3781f3eae93fabece19bed33"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr_ong_fy26_extracts.txt",
+      "sha256": "03944d2dad0090bd1eed34cbe164ab3d821199772b5f5e1e61e0d9a9304a9939"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw-push-addendum.json",
+      "sha256": "db577e3f0725d41709b5508b55d673330e082d6d04cac13d4a9367662ebd903d"
+    }
+  ]
+}

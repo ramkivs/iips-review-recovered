@@ -1,0 +1,231 @@
+{
+  "extractionId": "INSNL-W11-EV-INSURANCE-NONLIFE-INTAKE-EXTRACT-001",
+  "status": "COMPLETE_ATTACHMENT_EXTRACTED_FAIL_CLOSED_AWAITING_PA_FREEZE_DECISION",
+  "prepared": "2026-12-21",
+  "scope": "Entity (standalone regulatory) filed prints per IRDAI format (FORM B-RA revenue account, solvency disclosure, analytical-ratio annexures) -- the only basis on which IM-001/IM-002/IM-007 are filed for a general insurer (LIC L-22 precedent). E-06 insurance spec describes CONSOLIDATED scope generally; consolidated statements do not print these ratios. Scope flag carried for calibration owner (cf. Energy D01/PA-037 flag SS16.577). Units: FY24 statements in Rs 000s, FY25/FY26 in Rs lakhs -- components converted to Rs crore exactly (locators cite pages).",
+  "derivationBasis": "Printed-field rules: IM-001/IM-002/IM-007 canonicals are DISCLOSED_AS_REPORTED prints per vintage (LIC precedent SS16.568/16.569); derived-from-components values are labeled DERIVED/NON-CANONICAL sensitivities. IM-003/IM-004 NOT_APPLICABLE by lock (PA 001/002). Absent prints = NOT_DISCLOSED/MISSING discipline: never 0, no proxies, no vintage promotion of comparatives.",
+  "items": [
+    {
+      "inputId": "IM_COMBINED_RATIO",
+      "field": "IM-001",
+      "requirement": "REQUIRED_PRINT",
+      "canonicalBasis": "DISCLOSED_AS_REPORTED headline per vintage print. FY25/FY26 headline is on the 1/n basis for long-term products per IRDAI mandate w.e.f. 1-Oct-2024 (FY25 AR p.10 footnote); FY24 predates the mandate (single basis then). Alternative-basis prints frozen as sensitivities -- no blending.",
+      "valuesPct": {
+        "FY24": 103.3,
+        "FY25": 102.8,
+        "FY26": 103.4
+      },
+      "sensitivitiesNonCanonical": {
+        "FY25_nBasisPct": 102.6,
+        "FY26_nBasisPct": 102.4,
+        "FY25_exclCatLossesPct": 102.4,
+        "note": "FY25 AR p.10: \"#Excluding the impact of CAT losses of Rs 0.94 billion in FY2025, the CoR was 102.4%\". FY26 AR p.65/p.73 prints both bases (1/n: FY26 103.4/FY25 102.8; n: FY26 102.4/FY25 102.6). Canonical = vintage headline as reported (LIC IM-007 as-reported precedent)."
+      },
+      "locators": [
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY24",
+          "pdfPage": 73,
+          "source": "MD&A text: \"Combined ratio stood at 103.3% for FY2024, compared to 104.5% for FY2023\" (also pp.62/87/147)"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY25",
+          "pdfPage": 21,
+          "source": "MD&A text: combined ratio 102.8% FY2025 vs 103.3% FY2024 (also pp.10/12/32; Annexure-1a p.339 Total 102.8%)"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY26",
+          "pdfPage": 73,
+          "source": "MD&A text: 1/n 103.4% FY2026 vs 102.8% FY2025; n-basis 102.4%/102.6% (also pp.65/87)"
+        }
+      ],
+      "verificationNote": "Annexure analytical-ratio totals tie (FY24 103% rounded p.330; FY25 102.8% p.339; FY26 103% rounded p.348; FY25 comparative in FY26 book 102.8% p.350). Entity (standalone regulatory) print -- the only basis on which the ratio is filed."
+    },
+    {
+      "inputId": "IM_SOLVENCY",
+      "field": "IM-002",
+      "requirement": "REQUIRED_PRINT",
+      "canonicalBasis": "DISCLOSED_AS_REPORTED solvency ratio (ASM/RSM) at 31-Mar as printed.",
+      "valuesX": {
+        "FY24": 2.62,
+        "FY25": 2.69,
+        "FY26": 2.67
+      },
+      "locators": [
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY24",
+          "pdfPage": 69,
+          "source": "\"solvency ratio of 2.62x for FY24\" (also pp.60/87/93; Annexure row 16 p.330 = 2.62; SEBI ratio table p.244)"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY25",
+          "pdfPage": 32,
+          "source": "Outcomes table \"2.69 times\" (also p.41 \"Solvency ratio as at March 31, 2025 2.69x\")"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY26",
+          "pdfPage": 87,
+          "source": "\"Solvency Ratio 2.67 times\" (also p.63; SEBI table p.262 FY25 2.69/FY26 2.67)"
+        }
+      ],
+      "verificationNote": "Comparatives tie (FY26 book SEBI table FY25 2.69; FY24 book FY23 2.51 context). Regulatory minimum 1.50x noted in FY25/FY26 ARs."
+    },
+    {
+      "inputId": "IM_APE",
+      "field": "IM-003",
+      "requirement": "NOT_APPLICABLE",
+      "disposition": "NOT_APPLICABLE x3 vintages by archetype lock (PA 001): subsector \"general\" is in the governed NOT_APPLICABLE list. Zero fabricated values; GWP never substituted for APE."
+    },
+    {
+      "inputId": "IM_VNB",
+      "field": "IM-004",
+      "requirement": "NOT_APPLICABLE",
+      "disposition": "NOT_APPLICABLE x3 vintages by archetype lock (PA 002). VNB margin never substituted."
+    },
+    {
+      "inputId": "IM_PERSISTENCY",
+      "field": "IM-005",
+      "requirement": "REQUIRED_DECLARATION_PRINT_OR_ABSENT",
+      "disposition": "NOT_DISCLOSED x3 vintages: zero persistency hits in full-text sweeps of all three ARs (351/360/366pp). General-insurer ARs do not print persistency; renewal counts never substituted. Fail-closed per SS16.579 draft."
+    },
+    {
+      "inputId": "IM_EMBEDDED_VALUE",
+      "field": "IM-006",
+      "requirement": "MAPPED_OPTIONAL_UNSCORED",
+      "disposition": "NOT_DISCLOSED x3 vintages: zero embedded-value hits all ARs (life concept; mapped-but-unread field per mapping)."
+    },
+    {
+      "inputId": "IM_EXPENSE_RATIO",
+      "field": "IM-007",
+      "requirement": "REQUIRED_PRINTED_EoM_BASIS",
+      "printedLabel": "Expense of Management to Gross Direct Premium Ratio",
+      "canonicalBasis": "DISCLOSED_AS_REPORTED printed EoM/GDPI per vintage (LIC IM-007 precedent: recorded verbatim, no basis conversion). Annexure note (FY25 p.338): \"Expenses of management = Commission paid-direct + Operation expenses related to insurance business\" -- i.e. DIRECT (gross) commission, hence above the net-commission derived sensitivity. FY24 printed whole-% in own vintage (30%); the precise 29.8% exists only as FY25-book Annexure-1b comparative -- recorded as sensitivity, NOT promoted (vintage discipline, OIL-FY25 RRR precedent SS16.578).",
+      "valuesPctPrinted": {
+        "FY24": 30.0,
+        "FY25": 30.8,
+        "FY26": 32.0
+      },
+      "sensitivitiesNonCanonical": {
+        "FY24_preciseComparativePct": 29.8,
+        "derivedNetCommissionBasisPct": {
+          "FY24": 23.8405,
+          "FY25": 24.9051,
+          "FY26": 26.2699
+        },
+        "note": "Derived = (Revenue-Account Commission(net) + Operating expenses)/GDPI from pinned components below. Gross/direct-commission Schedule-3 totals did not pin cleanly in text extraction -- gross-basis derived NOT published (fail-closed). SEBI key-ratio tables print 30%/31%/32% rounded -- tie."
+      },
+      "componentsINRcr": {
+        "FY24": {
+          "grossDirectPremiumGDPI": 24776.11,
+          "commissionNetRA": 3089.01,
+          "operatingExpensesRA": 2817.73,
+          "eomNetDerivedTotal": 5906.74,
+          "premiumsEarnedNet": 16866.47,
+          "claimsIncurredNet": 11939.47,
+          "pat": 1918.59,
+          "raUnit": "Rs 000s (FORM B-RA p.269-270)"
+        },
+        "FY25": {
+          "grossDirectPremiumGDPI": 26833.36,
+          "commissionNetRA": 3838.03,
+          "operatingExpensesRA": 2844.84,
+          "eomNetDerivedTotal": 6682.87,
+          "premiumsEarnedNet": 19800.2,
+          "claimsIncurredNet": 13986.81,
+          "pat": 2508.29,
+          "raUnit": "Rs lakhs (FORM B-RA p.274)"
+        },
+        "FY26": {
+          "grossDirectPremiumGDPI": 28712.46,
+          "commissionNetRA": 4484.19,
+          "operatingExpensesRA": 3058.55,
+          "eomNetDerivedTotal": 7542.74,
+          "premiumsEarnedNet": 22263.57,
+          "claimsIncurredNet": 15828.47,
+          "pat": 2771.94,
+          "raUnit": "Rs lakhs (FORM B-RA p.286)"
+        }
+      },
+      "locators": [
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY24",
+          "pdfPage": 330,
+          "source": "Annexure 1A Analytical Ratios Total EoM/GDPI 30% (SEBI table p.244 same); RA FORM B-RA pp.269-270 (Rs 000s)"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY25",
+          "pdfPage": 339,
+          "source": "Annexure-1a row 6 Total EoM/GDPI 30.8% + basis note p.338; RA p.274 (Rs lakhs)"
+        },
+        {
+          "issuer": "ICICIGI",
+          "vintage": "FY26",
+          "pdfPage": 348,
+          "source": "Analytical Ratios row 6 Total EoM/GDPI 32% (SEBI table p.262 same); RA p.286 (Rs lakhs)"
+        }
+      ],
+      "verificationNote": "Revenue-account comparatives tie next vintage (FY25 RA FY24 column: NEP/claims/commission exact; OpEx FY24 comparative Rs 282,585L vs own-vintage Rs 281,772.59L -- Rs 8.12cr regroup delta recorded, own-vintage print governs canonical components. FY26 RA FY25 column ties exact all lines.) GDP denominators: Schedule-1 grand totals (FY25 Rs 2,683,336L p.277; FY26 Rs 2,871,246L p.288; FY24 Rs 2,477,611L comparative presentation ties MD&A Rs 247.76bn p.87)."
+    },
+    {
+      "inputId": "IM_INVESTMENT_YIELD",
+      "field": "IM-008",
+      "requirement": "UNMAPPED_CONTEXT_ONLY",
+      "disposition": "CONTEXT_ONLY: FY25 AR 5-year summary p.320 prints \"Yield on total investments (annualised) 8%\" for FY2024-25 (funds-not-earmarked basis). FY24/FY26 equivalents not located in sweep -- context absence recorded, zero canonical impact (field unread/unmapped)."
+    },
+    {
+      "inputId": "NL30_RETURN_PRESENCE",
+      "printedLabel": "EV-2 NL-30 form presence in annual reports",
+      "disposition": "NOT_PRESENT_AS_FORM: zero \"NL-30\" hits in all three ARs. ARs carry IRDAI-format FORM B-RA/B-PL/B-BS statements + Analytical Ratios annexures (the filed-statement substrate the NL-30 return summarises); the standalone NL-30 return PDF was not pushed (operator instruction SS16.581: include only if publicly posted). EV-2 evidence therefore rests on the AR IRDAI-format statements with this gap flagged fail-closed -- carried to freeze decision (cure: operator push of insurer-published NL-30, else carry)."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Custody re-hash vs operator manifest (SS16.582)",
+        "result": "PASS 3/3 exact (bytes/SHA-256/%PDF) from evidence-branch origin objects; pages 351/360/366"
+      },
+      {
+        "check": "Zero-hit fail-closed sweeps",
+        "result": "persistency 0pp, embedded value 0pp, NL-30 literal 0pp -- all vintages (dumps in bundle)"
+      },
+      {
+        "check": "Comparative ties",
+        "result": "PASS with one recorded delta: FY25-book OpEx comparative for FY24 Rs 282,585L vs FY24-vintage Rs 28,177,259k (Rs 281,772.59L) -- Rs 8.12cr regroup; all other RA lines + ratios (EoM 30.8, combined 102.8, solvency 2.69) tie exact next-vintage"
+      },
+      {
+        "check": "Basis-change isolation",
+        "result": "IRDAI 1/n long-term premium accounting eff. 1-Oct-2024: FY25/26 headline combined on 1/n; n-basis prints frozen as sensitivities, no blended series. EoM Regulations 2023 commission gross-up (FY24) noted in MD&A/SEBI Note 1 -- printed EoM/GDPI taken as reported per vintage."
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "Complete-attachment seal SS16.583 only -- NOT a freeze. Spec leg flip (insurance EV-2/E-06 non-life outstanding legs) + sign-off act await PA."
+    },
+    {
+      "item": "NL-30 standalone return absent",
+      "note": "EV-2 evidence rests on AR IRDAI-format statements (FORM B-RA + annexures); NL-30 form itself not in any AR and not pushed. Cure = operator push if publicly posted; else carried fail-closed at freeze."
+    },
+    {
+      "item": "IM-007 gross/direct-commission derived basis",
+      "note": "Canonical = printed EoM/GDPI (direct-commission definition per annexure note). Net-basis derived sensitivities frozen alongside; gross-basis derived unpublished (Schedule-3 totals did not pin cleanly). Calibration owner may govern a derived canonical at freeze."
+    },
+    {
+      "item": "Combined-ratio 1/n vs n basis",
+      "note": "Canonical = vintage headline (1/n from FY25). n-basis series (102.6/102.4) frozen as sensitivity for calibration owner."
+    },
+    {
+      "item": "E-06 insurance scope flag",
+      "note": "Spec E-06 insurance description states CONSOLIDATED scope; filed ratio prints are entity-level regulatory. Flagged for calibration owner; no silent override."
+    }
+  ]
+}

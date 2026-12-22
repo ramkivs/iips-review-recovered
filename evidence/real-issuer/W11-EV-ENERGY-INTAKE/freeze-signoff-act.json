@@ -1,0 +1,40 @@
+{
+  "act": "ENERGY WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-21",
+  "issuerIds": [
+    "ONGC",
+    "OIL",
+    "IOC"
+  ],
+  "engineId": "sector.energy",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-corpus-manifest.json",
+  "approvedFingerprintSha256": "9f3ebbe0d1ffcdd5c11555da91153b0bdbc579efe801d7bbff1e271beca2fd7f",
+  "custodyChain": {
+    "evidenceBranch": "evidence/energy-intake-raw",
+    "commits": {
+      "core": "a716111",
+      "sidecar": "21ef05d"
+    },
+    "custodyAddendum": "raw-push-addendum.json (SS16.576)",
+    "arenaBaseCommit": "d45fb6b",
+    "note": "First Energy seal — no predecessor fingerprint; custody chained to d45fb6b per PA sign-off."
+  },
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. quarantinedExcludedSlots and the fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set.",
+  "baseCommit": "7cd20b2",
+  "trackerRef": "§16.578 (seal prep §16.577; custody §16.576; slate/D01 SS16.575)",
+  "decisions": {
+    "status": "APPROVED — Energy E-06 corpus frozen at FROZEN_PARTIAL against fingerprint 9f3ebbe0… (custody-chained to d45fb6b).",
+    "liftingCost": "Locked MISSING upstream x6 vintages (PA 019): no USD/boe issuer print in any attached filing; absent = MISSING never 0; INR prints never FX-converted (no unverified rate). IOC NOT_APPLICABLE_DOWNSTREAM by archetype lock.",
+    "reserveReplacement": "Frozen as printed (ONGC 1.15 2P FY24 / 1.01 1P FY25 / 1.17 2P FY26; Oil India 0.97 2P FY24 / 1.02 FY26). OIL-FY25 locked NOT_DISCLOSED_IN_VINTAGE per PA calibration call SS16.578 — FY26-report comparative print 0.94 NOT promoted into core (vintage discipline). IOC NOT_APPLICABLE.",
+    "productionTransition": "productionGrowth + transitionMix locked NOT_DISCLOSED_AS_REPORTED canonical all 9 vintages (PA calibration call SS16.578). Non-canonical contexts frozen alongside: IOC refining-throughput derived sensitivity +5.44% (75.45 vs 71.56 MMT printed levels); ONGC FY26 renewable-capex absolute print Rs 1,006.50M (no governed share denominator; gas/LNG excluded per mapping).",
+    "d01Scope": "D01 standalone-primary governs extraction (PA SS16.575; HPCL bleed-through excluded from ONGC leg). Mapping ROCE_CLOSING_PCT evidence text references PA 037 consolidated scope — scope flag carried for calibration owner at PA-W11-VER-01 (PA calibration call SS16.578; no silent override either way).",
+    "sidecarsQuarantine": "NRG-BRSR-ONG-FY26 UNATTACHED_FAIL_CLOSED ring-fenced; attached BRSR/AGM sidecars zero EM numerics (F8). Coal India REFUSED_FAIL_CLOSED (no mining enum change); Reliance/GAIL remain PENDING_PA_DECISION — zero slots created, excluded from core preimage."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.energy]: E-06 leg records the signed-off freeze (manifest + fingerprint + document binding + fields frozen + locks/caveats/outstanding legs) at FROZEN_PARTIAL — quarantined issuers (Coal REFUSED; Reliance/GAIL pending) not frozen. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null; verificationStatus remains PENDING_VERIFICATION (PA-W11-VER-01 gate untouched).",
+    "specVersion": "0.4.0 -> 0.5.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched (no registry movement; sector.energy remains PENDING_VERIFICATION). KEC qualification (a467886) untouched. HDFCAMC freeze (bfa80c02…) untouched. LICI freeze (e21034d/§16.569) untouched. Utilities freeze (bffa106/§16.573, c073fadb…) untouched. Custody addenda SS16.571 (utilities) and SS16.576 (energy) byte-untouched."
+}

@@ -1,0 +1,46 @@
+{
+  "act": "CAPITAL-MARKETS EV-3 BOUNDARY-AMC WAVE 3 FREEZE DECISION",
+  "recordedAt": "2026-12-22",
+  "issuerIds": [
+    "KOTAKAMC",
+    "AXISAMC",
+    "TATAAMC",
+    "SUNDARAMAMC",
+    "BARODABNP"
+  ],
+  "engineId": "sector.capital-markets",
+  "frozenArtifact": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/ev3-corpus-manifest.json",
+  "approvedFingerprintSha256": "7b8b9521333910b0f39b07393022e299435e22b2948f4bcd9baf23c663182a5b",
+  "custodyChain": {
+    "evidenceBranch": "evidence/capital-markets-ev3-raw",
+    "commits": {
+      "push": "b8dccaa8",
+      "parent": "3290e0ce"
+    },
+    "custodyAddenda": [
+      "raw-push-addendum.json (SS16.594)",
+      "raw-push-addendum-completion.json (SS16.596)",
+      "custody close SS16.597"
+    ],
+    "arenaBaseCommit": "d51f668c",
+    "note": "Complete reseal SS16.596 chained to custody close SS16.597 (16/16 origin re-hash exact, tip b8dccaa8); first seal fingerprint b0bf98b4... (SS16.595) superseded."
+  },
+  "fingerprintVerifiedOnSignOff": true,
+  "verificationNote": "Recomputed from the on-disk manifest at sign-off (canonical JSON excl. quarantinedExcludedSlots and the fingerprint object): exact match with the approved value. The approved manifest and its hashed evidence files are byte-untouched by this act; this act record is a new file outside the sealed set (SS16.573/SS16.578/SS16.584/SS16.590 pattern).",
+  "baseCommit": "d0678613",
+  "trackerRef": "SS16.598 (complete reseal SS16.596; custody close SS16.597; extraction/seal SS16.595; custody SS16.594)",
+  "decisions": {
+    "status": "APPROVED — Capital-Markets EV-3 (five boundary AMCs x FY24-FY26) frozen against fingerprint 7b8b9521… (chained to custody close SS16.597 / tip b8dccaa8). CM E-06 brokerage freeze (6afa35af…/SS16.590) and HDFCAMC freeze (bfa80c02…/SS16.565) preserved untouched alongside. LAST outstanding Wave-3 corpus leg -- no Wave-3 corpus remains outstanding after this freeze.",
+    "cm001Tiering": "Locked tiered filed bases (never blended): Q4-QAAuM tier where filed (Kotak FY25 487000; Axis FY24 275166; Baroda 35646/45541/54608); full-year AAUM tier where no Q4 print (Kotak 346000/570000; Axis FY26 359741.54; Sundaram 57334.33/64746.18/72312.38; Tata FY26 217692.18); closing tier sensitivities (Axis 306990/323683.72; Sundaram 55654.65/63217.14/66135.06). Canonical-basis gloss tension (closing-AUM vs Q4-QAAuM) carried to calibration owner (PA call SS16.598).",
+    "edgeVerification": "Locked as filed findings: Kotak crosses 500000 above in FY26 (570000 band90; FY25 487000 below robust to lakh rounding); Baroda crosses 50000 above in FY26 (54608 band60; FY25 filed 45541 = AMFI ref exact); Tata crosses 200000 above in FY26 on AAUM basis (217692.18; FY25 comparative 177082.19 below, matching AMFI side). Axis band75 and Sundaram band60 robust on every filed basis. Ladder unchanged (approved SS16.473) -- corpus verifies edges, sets no bands.",
+    "cm002": "Canonical closing-basis growth locked where series complete: Axis FY26 +5.4379%; Sundaram FY25 +13.5882% / FY26 +4.6157%. AAUM/Q4-basis growths (Baroda +27.7591/+19.9095; Sundaram AAUM +12.9274/+11.6859; Tata FY26 +22.9328 vs comparative; Kotak mixed-label +40.7514/+21.5363) frozen non-canonical sensitivities.",
+    "tataGap": "Freeze-as-is CONFIRMED (PA proceed 2026-12-22): Tata FY24/FY25 captured docs are FS-only bundles -- NOT_DISCLOSED own-vintage on all bases. FY24 attachment was a byte-identical duplicate of the bound doc. FY25 AAUM 177082.19 carried as FY26-book comparative sensitivity only. Directors-report AR recapture for FY24/FY25 remains an optional future completion (would reseal), not a freeze condition.",
+    "crossBookShifts": "Recorded, own-vintage governs: Kotak FY25 book \"QAAUM FY2024-25 4.87L\" vs FY26 book comparative \"AAUM FY2024-25 4.69L\"; Sundaram FY24 rounded 57424 (p.5) vs precise 57334.33 (p.6); Baroda FY24 narrative 35464 vs table 35646 (scan visual read)."
+  },
+  "specActionExecuted": {
+    "file": "iips-platform/qualification/wave3-e06-corpus-spec.json",
+    "change": "engines[sector.capital-markets].requiredCorpora[0] (EV-3) gains status FROZEN_PARTIAL + freeze object (5 issuers x FY24-FY26, manifest + fingerprint + 15-slot document binding + fields frozen + locks/caveats). requiredCorpora[1] (HDFCAMC + freezeBrokerageE06) untouched. Top-level spec status remains NOT_ASSEMBLED; frozenAt remains null; verificationStatus remains PENDING_VERIFICATION (PA-W11-VER-01 gate untouched).",
+    "specVersion": "0.7.0 -> 0.8.0"
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched. LIC life 042493c8…/SS16.569 untouched (deep-equal). HDFCAMC bfa80c02…/SS16.565 untouched. Utilities c073fadb…/SS16.573 untouched. Energy 9f3ebbe0…/SS16.578 untouched. Non-life 3c4d4f10…/SS16.584 untouched. CM E-06 6afa35af…/SS16.590 untouched. Addenda SS16.571/SS16.576/SS16.582/SS16.586 byte-untouched. PR #876 open unmerged."
+}

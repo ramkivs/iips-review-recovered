@@ -1,0 +1,154 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (post-intake-draft; no sealed CM-E06 manifest exists yet -- worksheet is the intake artifact)",
+  "recordedAt": "2026-12-21",
+  "trackerRef": "SS16.586 (intake drafted SS16.585: CM-E06-INTAKE-V060)",
+  "branch": "evidence/capital-markets-e06-raw",
+  "commits": {
+    "push": "17f54259 (7 PDFs -> raw/)"
+  },
+  "base": "0561e94e (origin/arena at push time)",
+  "pushedBy": "Operator running scripts/push-cm-e06-intake.ps1 (manifest-pinned 7-file list, pre/post-copy SHA-256 verification) from G:\\\\W05_Filings\\\\CAPITAL_MARKETS_E06\\\\raw.",
+  "verifiedBy": "Agent re-hash from origin branch objects (git cat-file stream, explicit refspec): all 7 PDFs SHA-256 + bytes exact vs cm-e06-operator-manifest.json, %PDF headers true, pypdf page counts + first/last-page parse sanity recorded (completeness flags on Angel FY25 / Motilal FY26 cleared at custody).",
+  "slotIdConvention": "Canonical slot IDs + filenames adopt operator values (CME06-*, ANGELONE_FY24.pdf style) as pushed.",
+  "files": [
+    {
+      "slotId": "CME06-L1-ANGEL-FY24",
+      "file": "ANGELONE_FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY24.pdf",
+      "bytes": 9279535,
+      "pages": 313,
+      "sha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+      "operatorSha256": "61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+      "operatorBytes": 9279535,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": false,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf",
+      "source_mode": "CANDIDATE_EXCHANGE_BSE"
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY25",
+      "file": "ANGELONE_FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY25.pdf",
+      "bytes": 21507927,
+      "pages": 177,
+      "sha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+      "operatorSha256": "bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+      "operatorBytes": 21507927,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf",
+      "source_mode": "CANDIDATE_ARCHIVE_NSE"
+    },
+    {
+      "slotId": "CME06-L1-ANGEL-FY26",
+      "file": "ANGELONE_FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY26.pdf",
+      "bytes": 9386010,
+      "pages": 194,
+      "sha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+      "operatorSha256": "0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+      "operatorBytes": 9386010,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": false,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf",
+      "source_mode": "CANDIDATE_EXCHANGE_BSE"
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY24",
+      "file": "NUVAMA_FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/NUVAMA_FY24.pdf",
+      "bytes": 14121215,
+      "pages": 411,
+      "sha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+      "operatorSha256": "4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+      "operatorBytes": 14121215,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": false,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf",
+      "source_mode": "CANDIDATE_EXCHANGE_BSE"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY24",
+      "file": "MOTILALOFS_FY24.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY24.pdf",
+      "bytes": 17504678,
+      "pages": 400,
+      "sha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+      "operatorSha256": "07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+      "operatorBytes": 17504678,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": false,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf",
+      "source_mode": "CANDIDATE_IR"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY25",
+      "file": "MOTILALOFS_FY25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY25.pdf",
+      "bytes": 19266091,
+      "pages": 424,
+      "sha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+      "operatorSha256": "a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+      "operatorBytes": 19266091,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": false,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf",
+      "source_mode": "CANDIDATE_IR"
+    },
+    {
+      "slotId": "CME06-L2-MOTILAL-FY26",
+      "file": "MOTILALOFS_FY26.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY26.pdf",
+      "bytes": 8195250,
+      "pages": 476,
+      "sha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+      "operatorSha256": "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+      "operatorBytes": 8195250,
+      "is_pdf_header": true,
+      "parseSanityFirstLastPage": true,
+      "completenessFlaggedPreCustody": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+      "source_mode": "CANDIDATE_IR"
+    }
+  ],
+  "notPushed": [
+    {
+      "slotId": "CME06-L2-NUVAMA-FY25",
+      "disposition": "DOWNLOAD_ERROR_FAIL_CLOSED",
+      "reason": "Operator IR download 403 (nuvama.com). Capture via manual browser or BSE/NSE exchange archive + re-hash; intake lock incomplete until attached."
+    },
+    {
+      "slotId": "CME06-L2-NUVAMA-FY26",
+      "disposition": "DOWNLOAD_ERROR_FAIL_CLOSED",
+      "reason": "Operator IR download 403 (nuvama.com). Capture via manual browser or BSE/NSE exchange archive + re-hash; intake lock incomplete until attached."
+    },
+    {
+      "issuer": "Groww",
+      "disposition": "INACTIVE_BACKUP",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "360 ONE WAM Ltd",
+      "disposition": "QUARANTINED_PENDING_OVERLAP_AUDIT",
+      "slotsCreated": 0
+    }
+  ],
+  "caveats": [
+    "Extraction may proceed on the 7 attached vintages; Nuvama FY25/FY26 slots remain fail-closed gaps in any seal until captured (no substitution).",
+    "Completeness = page count + first/last-page parse sanity only (no full-content audit at custody; extraction read-out is the content check)."
+  ],
+  "boundariesHeld": "PA-W11-VER-01 untouched; spec v0.6.0 untouched (top NOT_ASSEMBLED); HDFCAMC/LICI/ICICIGI/Utilities/Energy freezes untouched; custody addenda SS16.571/SS16.576/SS16.582 byte-untouched; PR #876 open unmerged."
+}

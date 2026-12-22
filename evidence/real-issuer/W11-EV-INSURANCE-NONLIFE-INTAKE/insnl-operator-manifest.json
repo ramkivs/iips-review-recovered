@@ -1,0 +1,48 @@
+{
+  "manifestId": "INSNL-OPERATOR-MANIFEST-001",
+  "prepared": "2026-12-21",
+  "trackerRef": "SS16.580 (PA slate confirmation; push SS16.581)",
+  "branch": "evidence/insurance-nonlife-intake-raw",
+  "bundleDir": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw",
+  "pushScript": "scripts/push-insnl-intake.ps1",
+  "documents": [
+    {
+      "slot_id": "INSNL-L1-ICICI-FY24",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "operator_file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "bytes": 12384288,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "is_pdf_header": true,
+      "status": "VERIFIED_LOCAL",
+      "source_mode": "MANUAL_BROWSER_NSE",
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+    },
+    {
+      "slot_id": "INSNL-L1-ICICI-FY25",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "operator_file": "annual-report-fy2025.pdf",
+      "bytes": 12030687,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "is_pdf_header": true,
+      "status": "VERIFIED_LOCAL",
+      "source_mode": "MANUAL_BROWSER_IR",
+      "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+    },
+    {
+      "slot_id": "INSNL-L1-ICICI-FY26",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "operator_file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "bytes": 27611504,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "is_pdf_header": true,
+      "status": "VERIFIED_LOCAL",
+      "source_mode": "MANUAL_BROWSER_NSE",
+      "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+    }
+  ],
+  "notes": [
+    "Operator slot ids INSNL-L1-ICICI-* map to worksheet slot ids INSNL-L1-ICICIGI-*; operator filenames are canonical at custody (addendum records the mapping).",
+    "Source URLs recorded by operator (NSE archives / insurer IR) - custody binds by SHA-256 from origin objects regardless.",
+    "Backup NIACL inactive; Star Health / GIC Re quarantined zero slots (SS16.579/SS16.580) - not pushed."
+  ]
+}

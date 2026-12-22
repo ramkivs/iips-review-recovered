@@ -1,0 +1,530 @@
+{
+  "extractionId": "LICI-W11-EV-INSURANCE-INTAKE-EXTRACT-001",
+  "specRef": "insurance-intake-spec.json (W11-EV-INS-INTAKE-001)",
+  "status": "EXTRACTED_PARTIALLY_FAIL_CLOSED",
+  "prepared": "2026-12-21",
+  "issuerId": "LIC",
+  "legalName": "Life Insurance Corporation of India (LICI; NSE: LICI)",
+  "engineId": "sector.insurance",
+  "ies": "IES-007",
+  "engineVersion": "3.0.0",
+  "liveQualificationAllowed": false,
+  "provenance": "Operator-supplied PDFs hash-verified in sandbox (pypdf): FY24 LICI_FY24_NSE.pdf (792pp) ex ZIP container; FY25 Annual Report of the Corporation for FY 2024-25.pdf (804pp); FY26 FY26_dhan_lodr_candidate.pdf (974pp LODR wrapper, report from PDF p.39) ex 7z container. SHA-256/bytes/pages all match PA-supplied binding values exactly. PDFs operator-side (HDFCAMC precedent); page dumps beside this file. Values standalone (Corporation) basis as printed unless stated.",
+  "items": [
+    {
+      "inputId": "IM_SOLVENCY_RATIO",
+      "field": "IM-002",
+      "printedLabel": "Solvency Margin (ASM ratio)",
+      "basis": "DISCLOSED_AS_REPORTED",
+      "values": {
+        "FY24": 1.98,
+        "FY25": 2.11,
+        "FY26": 2.35
+      },
+      "printedAs": {
+        "FY24": "1.98",
+        "FY25": "2.11",
+        "FY26": "2.35"
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "source": "Directors' Report highlights, Other Key Parameters (before proposed final dividend)"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 205,
+          "printedPage": 203,
+          "source": "same table; comparative FY24 1.98 ties"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 254,
+          "printedPage": 214,
+          "source": "same table (within India business; before proposed final dividend); MD&A PDF p.248: increased 2.11 -> 2.35"
+        }
+      ],
+      "verificationNote": "Comparatives tie across vintages (FY25 AR shows FY24 1.98; FY26 AR shows FY25 2.11)."
+    },
+    {
+      "inputId": "IM_APE",
+      "field": "IM-003",
+      "printedLabel": "Annualised Premium Equivalent (APE)",
+      "basis": "DISCLOSED_AS_REPORTED",
+      "values": {
+        "FY24": 56970,
+        "FY25": 56828,
+        "FY26": 66961
+      },
+      "splitsINRcr": {
+        "FY24": {
+          "individualPar": 31392,
+          "individualNonPar": 7041,
+          "group": 18537
+        },
+        "FY25": {
+          "individualPar": 27636,
+          "individualNonPar": 10581,
+          "group": 18610
+        },
+        "FY26": {
+          "individualPar": 28121,
+          "individualNonPar": 15214,
+          "group": 23626
+        }
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 784,
+          "printedPage": 782,
+          "source": "IEV/VNB results annex APE table; MD&A (xii) PDF p.190"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 794,
+          "printedPage": 792,
+          "source": "IEV/VNB annex; MD&A (xii) PDF p.198"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 960,
+          "printedPage": 920,
+          "source": "IEV/VNB annex; MD&A (xii) PDF p.249"
+        }
+      ],
+      "verificationNote": "Splits sum to totals each year. Life-only REQUIRED field exercised genuinely (LIC is life)."
+    },
+    {
+      "inputId": "IM_VNB",
+      "field": "IM-004",
+      "printedLabel": "Value of New Business (VNB) and VNB margin",
+      "basis": "DISCLOSED_AS_REPORTED (margin = VNB/APE as defined by issuer)",
+      "values": {
+        "FY24": 9583,
+        "FY25": 10011,
+        "FY26": 14179
+      },
+      "vnbMarginPct": {
+        "FY24": 16.8,
+        "FY25": 17.6,
+        "FY26": 21.2
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 784,
+          "printedPage": 782,
+          "source": "IEV/VNB annex; MD&A (xiii) PDF p.190: VNB 9,583, margin 16.8%"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 794,
+          "printedPage": 792,
+          "source": "IEV/VNB annex (VNB 10,011; margin 17.6%)"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 960,
+          "printedPage": 920,
+          "source": "IEV/VNB annex (VNB 14,179; margin 21.2%)"
+        }
+      ],
+      "verificationNote": "Margin recomputes: 9583/56970=16.82%, 10011/56828=17.62%, 14179/66961=21.18% — ties to printed (rounding). Margin recorded as context; IM-004 canon is VNB amount (INR cr), not margin."
+    },
+    {
+      "inputId": "IM_PERSISTENCY",
+      "field": "IM-005",
+      "printedLabel": "Persistency — Individual Regular Premium Business (13th/61st month highlighted; both printed bases retained)",
+      "basis": "DISCLOSED_AS_REPORTED_BOTH_BASES",
+      "valuesPremiumBasisPct": {
+        "FY24": {
+          "13th": 77.66,
+          "61st": 60.88
+        },
+        "FY25": {
+          "13th": 74.84,
+          "61st": 63.12
+        },
+        "FY26": {
+          "13th": 74.64,
+          "61st": 59.31
+        }
+      },
+      "valuesPolicyBasisPct": {
+        "FY24": {
+          "13th": 66.99,
+          "61st": 48.59
+        },
+        "FY25": {
+          "13th": 64.12,
+          "61st": 50.31
+        },
+        "FY26": {
+          "13th": 64.87,
+          "61st": 46.88
+        }
+      },
+      "fy24FullCurvePct": {
+        "premium": {
+          "13th": 77.66,
+          "25th": 71.0,
+          "37th": 65.47,
+          "49th": 66.31,
+          "61st": 60.88
+        },
+        "policy": {
+          "13th": 66.99,
+          "25th": 57.47,
+          "37th": 52.5,
+          "49th": 53.23,
+          "61st": 48.59
+        }
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 190,
+          "printedPage": 188,
+          "source": "MD&A (xi) Persistency table (both bases, 13th-61st curve)"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 198,
+          "printedPage": 196,
+          "source": "MD&A (xi) Persistency (table); FY25 values also as FY26 comparatives PDF p.248-249"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 248,
+          "printedPage": 208,
+          "source": "MD&A (xi) prose: premium-basis 13th 74.64% / 61st 59.31%; policy-basis PDF p.249"
+        }
+      ],
+      "verificationNote": "Canonical basis selection (premium vs policy) is a calibration read — both retained, neither silently chosen. FY24 MD&A rounded prose (78/61 premium) ties to table."
+    },
+    {
+      "inputId": "IM_EMBEDDED_VALUE",
+      "field": "IM-006",
+      "printedLabel": "Indian Embedded Value (IEV)",
+      "basis": "DISCLOSED_AS_REPORTED",
+      "values": {
+        "FY24": 727344,
+        "FY25": 776876,
+        "FY26": 789185
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "source": "Highlights table; IEV annex PDF p.784; MD&A (xiv) PDF p.190 (VIF 6,57,902 + ANW 69,443)"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 205,
+          "printedPage": 203,
+          "source": "Highlights; IEV annex PDF p.794"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 254,
+          "printedPage": 214,
+          "source": "Highlights; IEV annex PDF p.960"
+        }
+      ],
+      "verificationNote": "FY24: VIF 6,57,902 + adjusted net worth 69,443 = 7,27,345 vs IEV 7,27,344 (1 cr rounding as printed). IEV walks tie across vintages (annexes)."
+    },
+    {
+      "inputId": "IM_EXPENSE_RATIO",
+      "field": "IM-007",
+      "printedLabel": "Expense of Management to Gross Direct Premium Ratio",
+      "basis": "DISCLOSED_AS_REPORTED",
+      "values": {
+        "FY24": 15.57,
+        "FY25": 12.42,
+        "FY26": 11.91
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 459,
+          "source": "Annexure ratio table item 6 (standalone + consolidated repeats PDF p.729)"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 471,
+          "source": "same table item 6; FY24 comparative 15.57 ties"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 593,
+          "source": "same table item 6; FY25 comparative 12.42 ties"
+        }
+      ],
+      "verificationNote": "Denominator is Gross Direct Premium as printed — recorded verbatim; any basis conversion is a calibration read, not taken here."
+    },
+    {
+      "inputId": "IM_INVESTMENT_YIELD",
+      "field": "IM-008",
+      "printedLabel": "Investment yield (without unrealised gains) — fund-wise as printed",
+      "basis": "CONTEXT_ONLY_UNMAPPED",
+      "values": {
+        "FY24": {
+          "policyholdersFund": 8.93,
+          "shareholdersFund": 8.02
+        },
+        "FY25": {
+          "policyholdersFund": 8.65,
+          "shareholdersFund": 6.93
+        },
+        "FY26": {
+          "policyholdersFund": 8.92,
+          "shareholdersFund": 6.61
+        }
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 461,
+          "source": "Ratio table item 18 (fund-wise Par/NonPar/Linked splits printed); MD&A PDF p.187"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 593,
+          "source": "Ratio table item 18; 5-yr summary PDF p.605 cross-ties FY24/FY25 yields"
+        }
+      ],
+      "verificationNote": "IM-008 is UNMAPPED in the qualification mapping — recorded for context, never scored."
+    },
+    {
+      "inputId": "IM_COMBINED_RATIO",
+      "field": "IM-001",
+      "printedLabel": "Combined ratio",
+      "basis": "NOT_DISCLOSED_AS_REPORTED_METRIC",
+      "values": {
+        "FY24": null,
+        "FY25": null,
+        "FY26": null
+      },
+      "printedAs": {
+        "FY24": "NOT_PUBLISHED",
+        "FY25": "NOT_PUBLISHED",
+        "FY26": "NOT_PUBLISHED"
+      },
+      "locators": [
+        {
+          "note": "Full-text keyword sweeps: no issuer combined-ratio metric printed in any vintage (life revenue-account presentation). Revenue-account components recorded under FINANCIAL_BASE for context."
+        }
+      ],
+      "verificationNote": "FAIL-CLOSED: no derivation manufactured at intake. Mapping carries IM-001 REQUIRED (metric IM_COMBINED_RATIO, bands <90..>=105) with no subsector applicability, but the construct is a non-life metric; a life-basis read (or governed NOT_APPLICABLE treatment) is a PA/calibration decision recorded as an open item. Zero-hit sweep across 2,570 pages."
+    },
+    {
+      "inputId": "PREMIUM_BASE",
+      "printedLabel": "Gross/Net premium and new-business split (₹ crore)",
+      "basis": "DISCLOSED (standalone)",
+      "values": {
+        "FY24": {
+          "grossWrittenPremium": 475751.92,
+          "netWrittenPremium": 475069.58,
+          "firstYearPremiumNet": 39007.99,
+          "singlePremiumNet": 183633.45,
+          "renewalPremiumNet": 252428.14
+        },
+        "FY25": {
+          "grossWrittenPremium": 488848.92,
+          "netWrittenPremium": 488148.17,
+          "firstYearPremiumNet": 36997.52,
+          "singlePremiumNet": 189760.11,
+          "renewalPremiumNet": 261390.54
+        },
+        "FY26": {
+          "grossWrittenPremium": 536748.56,
+          "reinsuranceCeded": 764.34,
+          "netWrittenPremium": 535984.22,
+          "firstYearPremium": 41935.3,
+          "singlePremium": 218677.67,
+          "renewalPremium": 276135.59
+        }
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "source": "Highlights (net of reinsurance); gross from Summary of Financial Statements PDF p.495 item 1"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 205,
+          "printedPage": 203,
+          "source": "Highlights; gross PDF p.503 summary item 1"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 254,
+          "printedPage": 214,
+          "source": "Highlights (gross/less reinsurance/net presentation); summary PDF p.605"
+        }
+      ],
+      "verificationNote": "FY26 comparative presentation regroups FY25 components (FYP 37,025.38 vs FY25-origin 36,997.52; Renewal 2,62,063.43 vs 2,61,390.54) while gross/net totals tie exactly — recorded as comparability note in corpus manifest, origin-vintage values retained here."
+    },
+    {
+      "inputId": "FINANCIAL_BASE",
+      "printedLabel": "PAT (shareholders'), policyholders' surplus, AUM, incomes (₹ crore)",
+      "basis": "DISCLOSED (standalone summary of financial statements)",
+      "values": {
+        "FY24": {
+          "patShareholders": 40675.79,
+          "phSurplusFromOperations": 34708.54,
+          "assetsUnderManagement": 5121886.9,
+          "investmentAndOtherIncome": 378605.26,
+          "totalIncome": 853674.84,
+          "totalAssets": 5285503.16
+        },
+        "FY25": {
+          "patShareholders": 48151.17,
+          "phSurplusFromOperations": 47839.95,
+          "assetsUnderManagement": 5452296.67,
+          "investmentAndOtherIncome": 395927.98,
+          "totalIncome": 884076.15
+        },
+        "FY26": {
+          "patShareholders": 57418.55,
+          "phSurplusFromOperations": 55183.68,
+          "assetsUnderManagement": 5729395.73,
+          "investmentAndOtherIncome": 436929.73,
+          "totalIncome": 972913.95
+        }
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 495,
+          "printedPage": 493,
+          "source": "Summary of Financial Statements items 15/20 + Highlights PDF p.196 (PAT shown rounded 40,676.00)"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 503,
+          "source": "Summary (FY24 comparatives tie); Highlights PDF p.205"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 605,
+          "printedPage": 565,
+          "source": "Summary item 48 (5-yr table ties all prior years); Highlights PDF p.254"
+        }
+      ],
+      "verificationNote": "Participating/non-participating single-split PAT is NOT printed as such: disclosed split is Policyholders' surplus (revenue account) vs Shareholders' PAT (P&L). Par bonus appropriation sits inside revenue-account schedules (not extracted as a single figure). PAT composition includes ASM accretion transfer (see ASM_TRANSFER)."
+    },
+    {
+      "inputId": "ASM_TRANSFER",
+      "printedLabel": "ASM accretion transfer Non-Par PH -> Shareholders (PAT composition)",
+      "basis": "POLICY_DISCLOSED_ALL_YEARS; AMOUNT_PRINTED_FY24_ONLY",
+      "values": {
+        "FY24": 29518.75,
+        "FY25": null,
+        "FY26": null
+      },
+      "locators": [
+        {
+          "period": "FY24",
+          "pdfPage": 335,
+          "source": "Auditor emphasis: Sept-2022 policy change; transfer 29,518.75 cr net of tax in FY24 (27,240.75 in FY23); repeated PDF p.607"
+        },
+        {
+          "period": "FY25",
+          "pdfPage": 433,
+          "source": "Schedule 15A Note 24 policy (amount not printed in searched MD&A/notes contexts)"
+        },
+        {
+          "period": "FY26",
+          "source": "Policy continues in FY26 significant accounting policies (searched); amount not located as printed"
+        }
+      ],
+      "verificationNote": "Standing comparability caveat for PAT across all three years (shareholder PAT includes non-par ASM accretion). FY25/FY26 amounts NOT_LOCATED_AS_PRINTED fail-closed — not estimated."
+    },
+    {
+      "inputId": "FY26_POLICY_CHANGE",
+      "printedLabel": "FY26 accounting-policy change — investment discount amortisation",
+      "basis": "DISCLOSED_FY26_ONLY (Note 35/36)",
+      "values": {
+        "revenueAccountDiscountAmortisationCr": 10958.97,
+        "revenueAccountPremiumAmortisationAdjCr": 1537.08,
+        "plAccountDiscountAmortisationCr": 51.84,
+        "plAccountPremiumAmortisationAdjCr": 50.1
+      },
+      "locators": [
+        {
+          "period": "FY26",
+          "pdfPage": 573,
+          "source": "Note 35 Effect of change in Accounting Policy in respect of Investment (standalone schedules)"
+        },
+        {
+          "period": "FY26",
+          "pdfPage": 911,
+          "source": "Note 36 (consolidated schedules) — identical text/amounts"
+        }
+      ],
+      "verificationNote": "Change: discount on Non-Linked + Non-Unit Linked debt securities (incl. G-Secs) where face value exceeds historical cost — previously recognised on redemption/maturity, now amortised straight-line over remaining holding period. Affects investment income in Revenue Account (PH surplus) and P&L (shareholder PAT). Bridge and non-blending treatment in corpus manifest."
+    }
+  ],
+  "audit": {
+    "performed": "2026-12-21",
+    "checks": [
+      {
+        "check": "Hash binding: SHA-256 + bytes + pages vs PA-supplied values",
+        "result": "PASS all three (FY24 a5f8cfa8… 792pp; FY25 445e21f8… 804pp; FY26 73502dca… 974pp)"
+      },
+      {
+        "check": "Second/third-vintage comparative ties (highlights + 5-yr summary)",
+        "result": "PASS: premium/PAT/AUM/EV/solvency/expense-ratio/yield comparatives identical across vintages except FY26-presentation regroup deltas on FY25 FYP/Renewal components (totals tie)"
+      },
+      {
+        "check": "APE splits sum to totals; VNB margin recompute",
+        "result": "PASS (see items)"
+      },
+      {
+        "check": "IEV walks (opening + VONB + unwinding + variances = closing)",
+        "result": "CONSISTENT as printed in annexes (FY24 MD&A VIF+ANW split recorded)"
+      },
+      {
+        "check": "FY26 policy-change note present both standalone (Note 35) and consolidated (Note 36) schedules",
+        "result": "CONFIRMED p.573/p.911 identical amounts"
+      },
+      {
+        "check": "Combined-ratio sweep ('combined ratio' keyword)",
+        "result": "CONFIRMED ABSENT all vintages — IM-001 NOT_DISCLOSED_AS_REPORTED_METRIC"
+      },
+      {
+        "check": "FY24/FY25 accounting-policy changes",
+        "result": "NONE new in-year (FY24 EOM references continuing Sept-2022 ASM policy; FY25 no change-in-accounting hits)"
+      }
+    ]
+  },
+  "openItems": [
+    {
+      "item": "IM-001 life-basis read (PA/calibration)",
+      "note": "Combined ratio unpublished for life; mapping REQUIRED with non-life bands. Governed treatment (derivation rule or NOT_APPLICABLE) needed before freeze."
+    },
+    {
+      "item": "IM-005 canonical persistency basis (premium vs policy)",
+      "note": "Both bases frozen in extraction; selection is calibration-owner read."
+    },
+    {
+      "item": "PAT par/non-par single split",
+      "note": "Not printed as one figure; PH surplus vs SH PAT recorded. Bonus appropriation detail lives in revenue-account schedules."
+    },
+    {
+      "item": "ASM transfer amounts FY25/FY26",
+      "note": "Policy disclosed; amounts not located as printed in searched contexts. FY24 29,518.75 cr net of tax."
+    },
+    {
+      "item": "Freeze decision (PA act)",
+      "note": "Corpus sealed as intake (lici-corpus-manifest.json); freeze requires fresh PA sign-off. Corpus remains NOT_ASSEMBLED; sector.insurance PENDING_VERIFICATION unchanged."
+    }
+  ]
+}

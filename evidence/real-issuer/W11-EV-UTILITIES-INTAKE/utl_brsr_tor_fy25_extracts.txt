@@ -1,0 +1,390 @@
+BRSR-TOR-FY25 — keyword-hit page dumps (pypdf extract_text, PDF p.1 = first PDF page).
+
+================ PAGE 21 (keywords: ffo) ================
+12. Describe the measures taken by the entity to ensure a safe and healthy workplace.
+  The Company prioritises a safe and healthy workplace, aiming for zero occupational health and safety incidents. 
+The Company has implemented a comprehensive Occupational Health and Safety (OHS) Management System, 
+certified	under	ISO	45001:2018,	covering	all	employees	and	contractual	workers.	This	system	includes	regular	Hazard	
+Identification	and	Risk	Assessments	(HIRA)	for	all	tasks,	with	additional	assessments	for	hazardous	activities	through	
+Method Statement Risk Assessment (MSRA).
+	 	Each	department	sets	specific	OHS	objectives	linked	to	individual	performance.	EHS	officers,	safety	supervisors,	and	
+department	heads	conduct	daily	checks	for	hazard	identification	and	risk	control,	and	hold	daily	toolbox	talks	(TBT)	
+to discuss hazards and precautions. Unsafe acts, conditions, near misses, and incidents are promptly reported and 
+addressed. Safety scorecards helps to measure and improve safety performance. Regular inspections of tools and 
+personal	protective	equipment	(PPE)	are	conducted,	and	scaffolds	are	tagged	for	safety.	During	annual	shutdowns,	high-
+risk activities are supervised by additional safety personnel and monitored by internal teams. The Company provides 
+various training sessions on OHS topics for relevant stakeholders to ensure a competent workforce. Safety-related 
+events such as “National Safety Week” and “Road Safety Week” are celebrated to enhance safety awareness. Regular 
+health check-ups are conducted for employees and workers. Safety Committees ensure participation, involvement, 
+and consultation of employees, contractors, and management in safety-related decision-making processes. The 
+Company also publishes an online newsletter covering the latest health trends, milestones achieved by employees 
+and their families, and tips on healthy living.
+  The Company has a robust incident reporting procedure and protocols, with employees trained to understand and 
+implement these protocols. Incidents can be reported through various channels, including a SAP-enabled real-time 
+incident reporting module, safety corrective action requests, safety suggestion boxes, EHS inspections, MSRA, pre-
+job	discussions,	safety	pep	talks,	and	the	EHS	suggestion	scheme.	Employees	are	empowered	to	stop	any	activity	
+that poses a risk and remove themselves from such conditions. All work-related accidents and incidents, including 
+near-misses, are documented and investigated to understand the root cause. Appropriate Corrective Action Preventive 
+Action (CAPA) is implemented to prevent recurrence or minimise risk.
+  The Company has a detailed Emergency Response Plan outlining actions to be taken during a crisis. Visible and 
+legible safety signage is placed at appropriate locations on the premises. Periodic mock drills are organised to test 
+readiness	for	safe	evacuation	in	case	of	emergencies.	We	have	designated	first	aiders,	emergency	response	teams,	
+and	equipment	like	fire	tenders	and	extinguishers	at	each	operational	site	to	address	incidents	effectively.	Furthermore,	
+we	have	in-house	Occupational	Health	Centres	with	24/7	experienced	medical	physicians	and	ambulances	at	various	
+units. The Company has partnered with multi-speciality hospitals and local doctors to strengthen our access to broader 
+medical facilities.
+13. Number of Complaints on the following made by employees and workers:
+Topic
+FY25 FY24
+Filed during 
+the year
+Pending 
+resolution 
+at the end of 
+year
+Remarks Filed during the year
+Pending 
+resolution 
+at the end of 
+year
+Remarks
+Working Conditions NIL N/A - NIL N/A -
+Health and Safety NIL N/A - NIL N/A -
+223
+Integrated Annual Report 2024-25 
+Financial Statements Statutory Reports Value Creation Drivers Governance Business Overview
+
+================ PAGE 24 (keywords: ffo) ================
+Business Responsibility & Sustainability Report
+Stakeholder 
+Group
+Whether 
+identified as 
+Vulnerable & 
+Marginalised 
+Group  
+(Yes/No)
+Channels of communication
+(Email, SMS, Newspaper, 
+Pamphlets, Advertisement, 
+Community Meetings, Notice 
+Board, Website), Other
+Frequency of 
+engagement
+(Annually/ 
+Half yearly/ 
+Quarterly /
+others)
+Purpose and scope of 
+engagement including key topics 
+and concerns raised during such 
+engagement
+Customers No
+•  Customer service
+•  Customer meetings
+•   Customer satisfaction survey & 
+feedback
+•   Customer care centers
+(Letter, E-Mail, Website, 
+Mobile Application, Telephonic 
+conversation)
+Need Basis
+Multiple communication channels 
+are implemented, with the goal of 
+providing customer service at their 
+doorsteps, raising awareness of 
+electrical safety, conserving energy, 
+developing a digital platform, 
+providing business services, paying 
+bills, and addressing complaints. 
+We try to understand customer 
+concerns and identify the hotspots 
+of improvement in the system.
+Community Yes
+•   Community interaction through 
+CSR initiatives
+•   Employee volunteerism for CSR 
+activities
+(Community meeting)
+Need Basis
+Being a responsible organisation, 
+we care about the society we live in. 
+Our Philosophy is “Think of others 
+also, when you think about yourself”. 
+With this philosophy we make 
+efforts to create a positive impact 
+on the society. Through our various 
+CSR initiatives, we endeavor to give 
+back to the society, for all the care, 
+support and encouragement being 
+bestowed upon it.
+Media No
+•  Media briefings 
+•  Press releases
+(E-mail, Website, Press notes, 
+Telephonic conversation)
+Need Basis
+Media Interactions help us to 
+keep our stakeholders informed 
+of key business initiatives and 
+developments.
+Industry 
+Associations No
+•   Industry association memberships, 
+meetings, and conferences
+(Events, Industry association 
+meetings, Conferences)
+Need Basis
+Purpose of meeting mainly includes 
+topics related to industry-wide 
+problems, policy advocacy, peer 
+learning, peer practices, networking 
+opportunities between members, 
+providing contributions to policy 
+makers.
+LEADERSHIP INDICATORS
+1.  Provide the processes for consultation between stakeholders and the Board on economic, 
+environmental, and social topics or if consultation is delegated, how is feedback from such 
+consultations provided to the Board.
+	 	The	Company	has	effective	procedures	and	systems	to	facilitate	smooth	communication	between	top	management	
+and various stakeholder groups. It also has a Committee on Corporate Social Responsibility and Sustainability, which 
+monitors the progress of social and sustainability initiatives and reports this to the Board of Directors.
+ Please refer to the Stakeholder Engagement section of Integrated Report FY25 for further details.
+226
+Torrent Power Limited
+
+================ PAGE 29 (keywords: ffo, revenue from operations) ================
+PRINCIPLE	6:	Businesses	should	respect	and	make	efforts	to	protect	and	restore	the	environment
+Essential Indicators
+1.  Details of total energy consumption (in Joules or multiples) and energy intensity, in the following 
+format:
+Parameter  FY25  FY24
+From renewable sources
+Total electricity consumption (GJ) (A) 6,696 4,136 
+Total fuel consumption (GJ) (B)  NIL NIL
+Energy consumption through other sources (GJ) (C)  NIL  NIL
+Total energy consumed from renewable sources (GJ) (A+B+C) 6,696 4,136 
+From non-renewable sources
+Total electricity consumption (GJ) (D)  2,22,964 2,22,116 
+Total fuel consumption (GJ) (E)  6,82,90,175 7,36,86,291 
+Energy consumption through other sources (GJ) (F)  NIL  NIL
+Total energy consumed from non-renewable sources (GJ) (D+E+F)  6,85,13,138 7,39,08,407
+Total energy consumed (GJ) (A+B+C+D+E+F)  6,85,19,834 7,39,12,544
+Energy intensity per rupee of turnover
+(Total energy consumed / Revenue from operations)  0.0002349 0.0002719 
+Energy intensity per rupee of turnover adjusted for Purchasing Power Parity 
+(PPP)
+(Total energy consumed / Revenue from operations adjusted for PPP)**
+0.0047457 0.0062212 
+Energy intensity in terms of physical output
+*
+Energy intensity – the relevant metric may be selected by the entity
+	 *As	the	Company’s	final	output	is	electricity	i.e.	no	physical	output,	this	is	not	calculated.
+	 	**		For	FY25,	the	revenue	from	operations	has	been	adjusted	for	PPP	based	on	the	latest	PPP	conversion	factor	published	for	the	year	2023	
+by World Bank for India which is 20.20.
+	 		 	For	FY24,	the	revenue	from	operations	has	been	adjusted	for	PPP	based	on	the	latest	PPP	conversion	factor	published	for	the	year	2022	
+by World Bank for India which is 22.88.
+  Note: Indicate if any independent assessment/ evaluation/assurance has been carried out by an 
+external agency? (Y/N) If yes, name of the external agency:
+ Yes, independent assurance has been carried out by Grant Thornton Bharat LLP.
+2.  Does the entity have any sites / facilities identified as designated consumers (DCs) under the 
+Performance, Achieve and Trade (PAT) Scheme of the Government of India? (Y/N) If yes, disclose 
+whether targets set under the PAT scheme have been achieved. In case targets have not been 
+achieved, provide the remedial action taken, if any.
+	 	Yes,	our	thermal	generating	plants	–	AMGEN	(Coal	based)	and	SUGEN	&	UNOSUGEN	(Gas	based)	have	been	identified	
+as designated consumers under the PAT Scheme of Government of India. All three units have achieved targets under 
+the PAT Scheme.
+231
+Integrated Annual Report 2024-25 
+Financial Statements Statutory Reports Value Creation Drivers Governance Business Overview
+
+================ PAGE 30 (keywords: revenue from operations) ================
+Business Responsibility & Sustainability Report
+3. Provide details of the following disclosures related to water, in the following format:
+Parameter  FY25  FY24
+Water withdrawal by source (in kilolitres)
+(i) Surface water  1,21,17,774 1,24,91,289 
+(ii) Groundwater  29,56,253 31,08,728 
+(iii) Third party water  1,11,552 74,892 
+(iv) Seawater / desalinated water NIL NIL
+(v) Others  2,02,050 1,89,678
+Total volume of water withdrawal (in kilolitres) (i + ii + iii + iv + v)  1,53,87,628 1,58,64,588 
+Total volume of water consumption (in kilolitres) 1,52,39,283 1,57,46,047
+Water intensity per rupee of turnover (Total water consumption / Revenue from 
+operations)  0.0000523 0.0000579 
+Water intensity per rupee of turnover adjusted for Purchasing Power Parity (PPP)
+(Total water consumption / Revenue from operations adjusted for PPP) 0.0010555 0.0013253 
+Water intensity in terms of physical output
+*
+Water intensity – the relevant metric may be selected by the entity
+	 *As	the	Company’s	final	output	is	electricity	i.e.	no	physical	output,	this	is	not	calculated.
+  Note: Indicate if any independent assessment/ evaluation/assurance has been carried out by an 
+external agency? (Y/N) If yes, name of the external agency:
+ Yes, Independent assurance has been carried out by Grant Thornton Bharat LLP.
+4. Provide the following details related to water discharged:
+Parameter FY25 FY24
+Water discharge by destination and level of treatment (in kilolitres)
+(i) To Surface water
+ No treatment NIL NIL
+ With treatment – please specify level of treatment NIL NIL
+(ii) To Groundwater
+ No treatment NIL NIL
+ With treatment – please specify level of treatment NIL NIL
+(iii) To Seawater
+ No treatment NIL NIL
+ With treatment – please specify level of treatment NIL NIL
+(iv) Sent to third-parties
+ No treatment 1,48,345 1,18,541
+ With treatment – please specify level of treatment NIL NIL
+(v) Others
+ No treatment NIL NIL
+ With treatment – please specify level of treatment NIL NIL
+Total water discharged (in kilolitres) 1,48,345 1,18,541
+232
+Torrent Power Limited
+
+================ PAGE 32 (keywords: revenue from operations) ================
+Business Responsibility & Sustainability Report
+7.  Provide details of greenhouse gas emissions (Scope 1 and Scope 2 emissions) & its intensity in the 
+following format:
+Parameter Unit FY25 FY24
+Total Scope 1 emissions (Break-up of the GHG into CO2, 
+CH4, N2O, HFCs, PFCs, SF6, NF3, if available)
+Million Metric tonnes of 
+CO2 equivalent 4.86 5.25
+Total Scope 2 emissions (Break-up of the GHG into CO2, 
+CH4, N2O, HFCs, PFCs, SF6, NF3, if available)**
+Million Metric tonnes of 
+CO2 equivalent 1.32 1.52
+Total Scope 1 and Scope 2 emission intensity per rupee 
+of turnover (Total Scope 1 and Scope 2 GHG emissions / 
+Revenue from operations)
+tCO2e/rupee 0.0000212 0.0000249
+Total Scope 1 and Scope 2 emission intensity per rupee 
+of turnover adjusted for Purchasing Power Parity (PPP) 
+(Total Scope 1 and Scope 2 GHG emissions / Revenue from 
+operations adjusted for PPP)
+tCO2e/USD 0.0004281 0.0005697
+Total Scope 1 and Scope 2 emission intensity in terms of 
+physical output
+*
+Total Scope 1 and Scope 2 emission intensity – the relevant 
+metric may be selected by the entity
+	 *As	the	Company’s	final	output	is	electricity	i.e.	no	physical	output,	this	is	not	calculated.
+  **For FY25, Scope 2 emission factor has been calculated according to CEA emission factor guideline Version 20 and for FY24 it has been 
+calculated as per version 18.
+  Note: Indicate if any independent assessment/ evaluation/assurance has been carried out by an 
+external agency? (Y/N) If yes, name of the external agency.
+ Yes, Independent assurance has been carried out by Grant Thornton Bharat LLP.
+8.  Does the entity have any project related to reducing Green House Gas emission? If Yes, then provide 
+details.
+  Yes, our Company deeply values the environment and is dedicated to operating as a responsible Corporate Citizen. 
+We have implemented several initiatives to combat global environmental challenges such as Climate Change and 
+Global Warming. These initiatives include:
+ Generation Capacity:
+ y Over 95% of our total generation capacity is based on cleaner fuels, including natural gas and renewable sources 
+such as solar and wind. Our gas-based generation facilities, which account for 56% of our total operational capacity, 
+utilise advanced F-class gas turbines and single-shaft Combined Cycle Power Plants to ensure high operational 
+efficiency	with	minimal	carbon	and	nitrogen	oxide	emissions.
+ y We	are	continuously	expanding	our	renewable	energy	portfolio,	with	significant	investments	in	solar	and	wind	
+energy. Our renewable energy generation capacity stands at 4,900 MWp at the end of FY25 (including ~3,154 MWp 
+under construction capacity), accounting for 61% of our total generation capacity.
+ Emission Reduction:
+ y Our gas-based plants are registered under the Clean Development Mechanism (CDM) of the UNFCCC, contributing 
+to an annual reduction of approximately 8.5 million metric tonnes of CO2.
+ y We have achieved a cumulative reduction of approximately 26 million metric tonnes of CO2, as recognised by 
+the UNFCCC.
+234
+Torrent Power Limited
+
+================ PAGE 33 (keywords: revenue from operations) ================
+ Green Power and Sustainability Initiatives
+ y We	have	deployed	solar	rooftops	on	new	and	existing	office	buildings	in	key	locations,	to	enhance	the	share	of	green	
+power in our operations and reduce our dependence on non-renewable power sourced from the grid.
+ y In a bid to drive environmental sustainability, we planted close to ~1.7 lakhs small and large trees during the year, 
+totalling more than 8.6 lakhs trees planted to date.
+	 Certifications	and	Compliance:
+ y The	majority	of	our	plants	are	certified	under	ISO	14001	(Environmental	Management	System)	and	ISO	50001	
+(Energy Management System), demonstrating our commitment to global standards for environmental management. 
+Further, we strictly adhere to all the regulatory compliances related to environment.
+  Additionally, various initiatives related to GHG emission reduction, which contribute to environmental protection, are 
+detailed in the Board’s Report, and the Environment section, of Integrated Report FY25.
+9. Provide details related to waste management by the entity, in the following format:
+Parameter FY25 FY24
+Total Waste generated (in metric tonnes)
+Plastic waste (A) 246.74 210.59
+E-waste (B) 187.50 187.73
+Bio-medical waste (C) 0.06 0.05
+Construction and demolition waste (D) 1,003.69 2,512.08
+Battery waste (E) 30.77 28.24
+Radioactive waste (F) NIL NIL
+Other Hazardous waste (waste oil, discarded containers, etc.) (G) 886.82 854.69
+Other Non-hazardous waste generated (H) 4,33,777.94 4,33,910.09
+Total (A+B + C + D + E + F + G + H) 4,36,133.54 4,37,703.46
+Waste intensity per rupee of turnover
+(Total waste generated / Revenue from operations) 0.0000015 0.0000016
+Waste intensity per rupee of turnover adjusted for Purchasing Power Parity (PPP) 
+(Total waste generated / Revenue from operations adjusted for PPP) 0.0000302 0.0000368
+Waste intensity in terms of physical output *Waste intensity – the relevant metric may be selected by the entity
+For each category of waste generated, total waste recovered through recycling, re-using or other recovery operations 
+(in metric tonnes)
+Category of waste
+(i) Recycled 5,521.35 4,992.63
+(ii) Re-used 3,56,983.43 4,27,663.49
+(iii) Other recovery operations 314.77 302.76
+Total 3,62,819.55 4,32,958.89
+For each category of waste generated, total waste disposed by nature of disposal method (in metric tonnes)
+Category of waste
+(i) Incineration 122.05 148.64
+(ii) Landfilling 10.45 15.88
+(iii) Other disposal operations 3,053.10 4,108.32
+Total 3,185.60 4,272.84
+	 *As	the	Company’s	final	output	is	electricity	i.e.	no	physical	output,	this	is	not	calculated.
+235
+Integrated Annual Report 2024-25 
+Financial Statements Statutory Reports Value Creation Drivers Governance Business Overview
+
+================ PAGE 35 (keywords: ffo) ================
+13.  Is the entity compliant with the applicable environmental law/ regulations/ guidelines in India; such 
+as the Water (Prevention and Control of Pollution) Act, Air (Prevention and Control of Pollution) Act, 
+Environment protection act and rules thereunder (Y/N). – Yes
+ If not, provide details of all such non-compliances: Not Applicable
+LEADERSHIP INDICATORS
+3.  With respect to the ecologically sensitive areas reported at Question 11 of Essential Indicators 
+above, provide details of significant direct & indirect impact of the entity on biodiversity in such 
+areas along-with prevention and remediation activities.
+	 	Our	franchised	distribution	businesses	of	Bhiwandi	and	SMK	have	operations/offices	in/around	forest	area	and	coastal	
+regulation	zone.	During	operations,	at	times	there	is	requirement	of	tree	trimming	/	excavation,	such	activities	are	
+carried out in consultation with concerned authorities with close supervision. We ensure to have minimum impact to 
+the environment.
+4.  If the entity has undertaken any specific initiatives or used innovative technology or solutions 
+to improve resource efficiency, or reduce impact due to emissions / effluent discharge / waste 
+generated, please provide details of the same as well as outcome of such initiatives, as per the 
+following format:
+	 	The	Company	has	undertaken	several	initiatives	to	conserve	natural	resources	and	improve	resource	efficiency.	These	
+efforts	include:
+	 Emission	Control	and	Energy	Efficiency:
+ y Advanced emission control technologies to maintain emissions well below environmental norms.
+ y Real-time monitoring systems for energy input and auxiliary consumption.
+ y Optimisation of fuel blending, combustion, air compressor operation, and unit startup time.
+ y Procedures to improve heat rate, reduce auxiliary power consumption, and minimise water usage in generating stations.
+ Sustainable Infrastructure:
+ y Replacement of conventional luminaires with LED devices.
+ y Installation of star-rated air conditioners, rooftop solar panels, and solar water heaters.
+ y Implementation of rainwater harvesting and wastewater recycling.
+ y Covering terrace areas with vermiculite insulation to reduce energy consumption.
+ y Installation of two-stage air conditioning systems and double-glazed windows in new buildings.
+ Consumer and Operational Initiatives:
+ y Conducting energy audits and peak load shifting programs for consumers.
+ y Operationalising Net Metering for rooftop solar PV systems.
+ y Providing energy conservation tips and conducting awareness sessions on meter management.
+ y Promoting online payments and e-bills to consumers.
+ Resource Optimisation:
+ y Recording and optimising water consumption to minimise wastage.
+ y Enhancing the design and materials of distribution boxes and feeder pillars.
+ y Treating and reusing wastewater for greenbelt irrigation.
+ y Using robots to clean solar modules, reducing water consumption.
+237
+Integrated Annual Report 2024-25 
+Financial Statements Statutory Reports Value Creation Drivers Governance Business Overview
+

@@ -1,0 +1,137 @@
+[
+  {
+    "slotId": "EV3-AXISAMC-FY24",
+    "file": "AXISAMC_FY24.pdf",
+    "bytes": 2145467,
+    "sha256": "62d1452675a616f403ff9d6c5e92d0675a528d91cf92c041ef2f061282aee7d5",
+    "pages": 103,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-AXISAMC-FY25",
+    "file": "AXISAMC_FY25.pdf",
+    "bytes": 5538498,
+    "sha256": "2707a5d16490f2f63864f13e6bdc97f04f5a73ca167f979845a52044dea2c2a6",
+    "pages": 102,
+    "source_url": "https://www.axisbank.com/docs/default-source/annual-reports/for-subsidiaries/axis-asset-management-company-limited-for-the-year-ended-24-25.pdf",
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-AXISAMC-FY26",
+    "file": "AXISAMC_FY26.pdf",
+    "bytes": 18149793,
+    "sha256": "72cfc102d689496e7ab52e441c410dd1b921aed804b2951b6c6ac3c99a37e1fb",
+    "pages": 954,
+    "source_url": "https://www.axismf.com/1/5/700/702/706/Axis_Mutual_Fund_Annual_Report_FY_2025_26_4.pdf",
+    "docClass": "MF_FULL_AR"
+  },
+  {
+    "slotId": "EV3-BARODABNP-FY24",
+    "file": "BARODABNP_FY24.pdf",
+    "bytes": 4310917,
+    "sha256": "56f260c5eea65b92e76656cf0dcfdc4d57182b89d46bfd42d37452886f27bc8b",
+    "pages": 57,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-BARODABNP-FY25",
+    "file": "BARODABNP_FY25.pdf",
+    "bytes": 19872522,
+    "sha256": "5de9ef0333a8df8daa3741f72bd4e381a8f5a41aa3127010990df78b0a4e119f",
+    "pages": 59,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-BARODABNP-FY26",
+    "file": "BARODABNP_FY26.pdf",
+    "bytes": 22315850,
+    "sha256": "fe2de0e2ad6a8f2aec2132b2a16454b0fc28bcbcbe1f37631b6817d5afbfde7f",
+    "pages": 70,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-KOTAKAMC-FY24",
+    "file": "KOTAKAMC_FY24.pdf",
+    "bytes": 713298,
+    "sha256": "305cacdd7e1d1eb1ac9079bbbc4a426d99efae8e894444ed413dc3c0c69829b2",
+    "pages": 107,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-KOTAKAMC-FY25",
+    "file": "KOTAKAMC_FY25.pdf",
+    "bytes": 740862,
+    "sha256": "7ce0a08ec5883ddbe046b0e8ce063f6c95dd97dd1dc7e2655cb204ff206940a7",
+    "pages": 105,
+    "source_url": "https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/Annual-Reports/FY-2025/subsidiaries/Kotak-Mahindra-Asset-Management-Company-Limited_FY2024-25.pdf",
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-KOTAKAMC-FY26",
+    "file": "KOTAKAMC_FY26.pdf",
+    "bytes": 11729303,
+    "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+    "pages": 260,
+    "source_url": "https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf",
+    "docClass": "MF_ABRIDGED_AR"
+  },
+  {
+    "slotId": "EV3-SUNDARAMAMC-FY24",
+    "file": "SUNDARAMAMC_FY24.pdf",
+    "bytes": 776899,
+    "sha256": "33e91cf150ea4b4e99066481fe6f2d4a0249b9465bc6a05ea7e56993258a1658",
+    "pages": 136,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-SUNDARAMAMC-FY25",
+    "file": "SUNDARAMAMC_FY25.pdf",
+    "bytes": 776025,
+    "sha256": "15c70162b28aa7dd069eed42d5bec350b2cbbf49276e3900e971ea7fcb8d0e95",
+    "pages": 132,
+    "source_url": "https://www.sundarammutual.com/auditreports_pdf/2024-2025/SAMCL_Annual_Report_2024_25.pdf",
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-SUNDARAMAMC-FY26",
+    "file": "SUNDARAMAMC_FY26.pdf",
+    "bytes": 944460,
+    "sha256": "e3fce46c6dc3b18d10c2b46209b3ed8f91f320ef2d4a5695bd87440f254e2500",
+    "pages": 128,
+    "source_url": null,
+    "docClass": "AMC_ENTITY_AR"
+  },
+  {
+    "slotId": "EV3-TATAAMC-FY24",
+    "file": "TATAAMC_FY24.pdf",
+    "bytes": 5142361,
+    "sha256": "ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
+    "pages": 60,
+    "source_url": null,
+    "docClass": "MF_FULL_AR"
+  },
+  {
+    "slotId": "EV3-TATAAMC-FY25",
+    "file": "TATAAMC_FY25.pdf",
+    "bytes": 4694812,
+    "sha256": "031f53ab0e080dfba8b8bc8df4fdcfe86af0afb17f41bdd2efc4d19fc2a4eae9",
+    "pages": 63,
+    "source_url": null,
+    "docClass": "MF_FULL_AR"
+  },
+  {
+    "slotId": "EV3-TATAAMC-FY26",
+    "file": "TATAAMC_FY26.pdf",
+    "bytes": 52887894,
+    "sha256": "d966ae5e206b4adb7302ab4543dde0ae27f6380225059eddce4cc2ffa19985ad",
+    "pages": 148,
+    "source_url": null,
+    "docClass": "MF_FULL_AR"
+  }
+]

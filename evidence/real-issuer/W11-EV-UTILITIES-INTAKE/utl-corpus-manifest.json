@@ -1,0 +1,606 @@
+{
+  "manifestId": "UTL-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-21",
+  "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-21",
+  "actRef": "PA Wave-3 Utilities (E-06) complete-attachment extraction & re-seal instruction 2026-12-21; tracker SS16.572 (supersedes SS16.570 partial seal; custody SS16.571 untouched). Complete-attachment sealing ONLY — not a freeze; corpus spec untouched (top-level NOT_ASSEMBLED) pending PA freeze sign-off.",
+  "boundariesHeld": "PA-W11-VER-01 untouched; KEC a467886 untouched; HDFCAMC bfa80c02 untouched; LICI e21034d (SS16.569) untouched. No registry flags changed; wave3 corpus spec not edited. Re-seal SS16.572: raw-push-addendum.json (SS16.571) byte-untouched; predecessor fingerprint recorded in fingerprint object.",
+  "operatorManifest": {
+    "file": "utl-operator-manifest.json (verbatim copy of utilities_manifest.json)",
+    "sha256": "a715580b66a0e89007fe0db79e67d7c802afd16e49dd5366ecbd2740afcc6de1",
+    "slots": 18
+  },
+  "archetypeRules": {
+    "REGULATED_DISCOM (Torrent, CESC)": "UT-001 SAIDI/SAIFI required where printed — audited across ALL attached vintages (FY24–FY26 + BRSR sidecar): qualitative/system mentions only, no numeric values printed (fail-closed NOT_DISCLOSED).",
+    "MERCHANT_IPP (JSW Energy)": "UT-001 SAIDI and UT-003 rate-base growth = NOT_APPLICABLE (design-level lock); PPA_HEAVY_PROXY caveat carried (92% long-term PPA tie-up printed FY24 PDF p.178, FY26 PDF p.15). Numeric extraction COMPLETED SS16.572 on consolidated group statements (FY24/FY25/FY26 from evidence-branch objects, SHA-256 exact vs operator manifest).",
+    "MULTI_UTILITY (Tata Power)": "UT-001 = REFUSED_FAIL_CLOSED; 3 slots excluded from this core fingerprint (listed in refusedExcludedSlots, appended outside the fingerprint preimage)."
+  },
+  "documentBindingAttachedVerified": [
+    {
+      "slotId": "UTL-L1-TOR-FY24",
+      "file": "UTL-L1-TOR-FY24.pdf",
+      "bytes": 6856714,
+      "pages": 497,
+      "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-BRSR-TOR-FY25",
+      "file": "UTL-BRSR-TOR-FY25.pdf",
+      "bytes": 1109293,
+      "pages": 49,
+      "sha256": "425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY24",
+      "file": "UTL-L1B-CES-FY24.pdf",
+      "bytes": 7972249,
+      "pages": 261,
+      "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY26",
+      "file": "UTL-L1B-CES-FY26.pdf",
+      "bytes": 5329039,
+      "pages": 298,
+      "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY25",
+      "file": "UTL-L1-TOR-FY25.pdf",
+      "bytes": 18133296,
+      "pages": 527,
+      "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY26",
+      "file": "UTL-L1-TOR-FY26.pdf",
+      "bytes": 16917908,
+      "pages": 592,
+      "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY25",
+      "file": "UTL-L1B-CES-FY25.pdf",
+      "bytes": 19393444,
+      "pages": 314,
+      "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY24",
+      "file": "UTL-L2A-IPP-FY24.pdf",
+      "bytes": 15826508,
+      "pages": 581,
+      "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY25",
+      "file": "UTL-L2A-IPP-FY25.pdf",
+      "bytes": 16989558,
+      "pages": 721,
+      "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+      "verified": true
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY26",
+      "file": "UTL-L2A-IPP-FY26.pdf",
+      "bytes": 16735826,
+      "pages": 379,
+      "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+      "verified": true
+    }
+  ],
+  "slotMatrixCore15": [
+    {
+      "slotId": "UTL-L1-TOR-FY24",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY24",
+      "legPriority": "Leg 1 (Primary)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 6856714,
+      "pages": 497,
+      "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ff59bcad-5f96-4ff5-8352-134dc98e597f.pdf"
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY25",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY25",
+      "legPriority": "Leg 1 (Primary)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 18133296,
+      "pages": 527,
+      "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/487608a7-74b6-4b3c-b5ef-871a7f462444.pdf"
+    },
+    {
+      "slotId": "UTL-L1-TOR-FY26",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY26",
+      "legPriority": "Leg 1 (Primary)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 16917908,
+      "pages": 592,
+      "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/08e41424-8aab-4618-8453-8c31c9cbaacd.pdf"
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY24",
+      "issuer": "CESC",
+      "ticker": "CESC",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY24",
+      "legPriority": "Leg 1 (Backup)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 7972249,
+      "pages": 261,
+      "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/aec249c9-cf1b-4fea-940a-5ddc62c55553.pdf"
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY25",
+      "issuer": "CESC",
+      "ticker": "CESC",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY25",
+      "legPriority": "Leg 1 (Backup)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 19393444,
+      "pages": 314,
+      "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9f29d2b9-a892-4e37-bc3d-733687a99233.pdf"
+    },
+    {
+      "slotId": "UTL-L1B-CES-FY26",
+      "issuer": "CESC",
+      "ticker": "CESC",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY26",
+      "legPriority": "Leg 1 (Backup)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 5329039,
+      "pages": 298,
+      "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/7e90107a-62a4-44da-a82d-ef070e9b4203.pdf"
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY24",
+      "issuer": "JSW Energy",
+      "ticker": "JSWENERGY",
+      "archetype": "MERCHANT_IPP",
+      "vintage": "FY24",
+      "legPriority": "Leg 2A (Proof)",
+      "saidiRule": "NOT_APPLICABLE",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 15826508,
+      "pages": 581,
+      "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "PPA_HEAVY_PROXY"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6c7b8f9c-236b-4f72-901d-de943d162e79.pdf"
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY25",
+      "issuer": "JSW Energy",
+      "ticker": "JSWENERGY",
+      "archetype": "MERCHANT_IPP",
+      "vintage": "FY25",
+      "legPriority": "Leg 2A (Proof)",
+      "saidiRule": "NOT_APPLICABLE",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 16989558,
+      "pages": 721,
+      "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "PPA_HEAVY_PROXY"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f5c96e53-7a16-4307-a496-fefee60f2b73.pdf"
+    },
+    {
+      "slotId": "UTL-L2A-IPP-FY26",
+      "issuer": "JSW Energy",
+      "ticker": "JSWENERGY",
+      "archetype": "MERCHANT_IPP",
+      "vintage": "FY26",
+      "legPriority": "Leg 2A (Proof)",
+      "saidiRule": "NOT_APPLICABLE",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 16735826,
+      "pages": 379,
+      "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "PPA_HEAVY_PROXY"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/187219a3-2624-416b-aec5-9bc164690787.pdf"
+    },
+    {
+      "slotId": "UTL-BRSR-TOR-FY25",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY25",
+      "legPriority": "Sidecar (ESG)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED_SIDECAR",
+      "bytes": 1109293,
+      "pages": 49,
+      "sha256": "425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [],
+      "url": "https://bsmedia.business-standard.com/_media/bs/data/announcements/bse/10072025/6ea68d8b-59ad-4ab2-b16a-96a4463d5de0.pdf"
+    },
+    {
+      "slotId": "UTL-BRSR-TOR-FY26",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY26",
+      "legPriority": "Sidecar (ESG)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED_ALIAS",
+      "bytes": 16917908,
+      "pages": 592,
+      "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "dedupOfSlot": "UTL-L1-TOR-FY26",
+      "httpStatus": 200,
+      "caveats": [
+        "DUPLICATE_URL_ALIAS_OF_UTL-L1-TOR-FY26"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/08e41424-8aab-4618-8453-8c31c9cbaacd.pdf"
+    },
+    {
+      "slotId": "UTL-TARIFF-L1-FY25",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY25",
+      "legPriority": "Sidecar (Reg)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "NOT_FOUND_404_FAIL_CLOSED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "SSL_AND_FALLBACK_FAILED: 404 Client Error: Not Found for url: https://gercin.org/wp-content/uploads/2026/03/TPL-D-A-2585-2025-Tariff-Order-of-FY-2026-27-dtd.-25.03.2026.pdf"
+      ],
+      "url": "https://gercin.org/wp-content/uploads/2026/03/TPL-D-A-2585-2025-Tariff-Order-of-FY-2026-27-dtd.-25.03.2026.pdf"
+    },
+    {
+      "slotId": "UTL-TARIFF-L1-FY26",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY26",
+      "legPriority": "Sidecar (Reg)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "NOT_FOUND_404_FAIL_CLOSED",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "dedupOfSlot": null,
+      "httpStatus": null,
+      "caveats": [
+        "SSL_AND_FALLBACK_FAILED: 404 Client Error: Not Found for url: https://gercin.org/wp-content/uploads/2025/04/TPL-D-A-2426-2024-MYT-Order-dtd.-29.03.2025.pdf"
+      ],
+      "url": "https://gercin.org/wp-content/uploads/2025/04/TPL-D-A-2426-2024-MYT-Order-dtd.-29.03.2025.pdf"
+    },
+    {
+      "slotId": "UTL-AGM-L1-FY25",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY25",
+      "legPriority": "Sidecar (Notice)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED_ALIAS",
+      "bytes": 18133296,
+      "pages": 527,
+      "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+      "dedupOfSlot": "UTL-L1-TOR-FY25",
+      "httpStatus": 200,
+      "caveats": [
+        "DUPLICATE_URL_ALIAS_OF_UTL-L1-TOR-FY25"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/487608a7-74b6-4b3c-b5ef-871a7f462444.pdf"
+    },
+    {
+      "slotId": "UTL-AGM-L1-FY26",
+      "issuer": "Torrent Power",
+      "ticker": "TORNTPOWER",
+      "archetype": "REGULATED_DISCOM",
+      "vintage": "FY26",
+      "legPriority": "Sidecar (Notice)",
+      "saidiRule": "REQUIRED_PRINT",
+      "status": "EXTRACTED_ATTACHED_ALIAS",
+      "bytes": 16917908,
+      "pages": 592,
+      "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "dedupOfSlot": "UTL-L1-TOR-FY26",
+      "httpStatus": 200,
+      "caveats": [
+        "DUPLICATE_URL_ALIAS_OF_UTL-L1-TOR-FY26"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/08e41424-8aab-4618-8453-8c31c9cbaacd.pdf"
+    }
+  ],
+  "extractionSummary": {
+    "scope": "Standalone licensed-entity statements (Torrent, CESC); JSW Energy consolidated group statements (MERCHANT_IPP). Canonical mapping derivations (see utl-extraction.json).",
+    "TOR-FY24": {
+      "ebitdaMarginPct_derived": 21.80166718778812,
+      "revenueGrowthPct": 5.949919888385247,
+      "grossDebtToEbitdaX": 2.239602845355612,
+      "ffoToDebtPct": 25.925865112269612,
+      "allowedROEpct": 14,
+      "saidi": "NOT_DISCLOSED_AS_REPORTED (qualitative p.54)",
+      "rateBaseGrowth": "NOT_DISCLOSED (no RAB levels printed)",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "TOR-FY25": {
+      "ebitdaMarginPct_derived": 23.019639430372095,
+      "revenueGrowthPct": 9.799037528761897,
+      "grossDebtToEbitdaX": 1.2663341388805731,
+      "ffoToDebtPct": 52.20277317252252,
+      "allowedROEpct": "NOT_DISCLOSED_IN_VINTAGE (GERC 14% printed FY24 vintage only; FY25 sweep locates CERC transmission 15.50% p.33 only — not substituted)",
+      "saidi": "NOT_DISCLOSED_AS_REPORTED (qualitative only p.30)",
+      "rateBaseGrowth": "NOT_DISCLOSED (no RAB levels printed)",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "TOR-FY26": {
+      "ebitdaMarginPct_derived": 23.71795370532672,
+      "revenueGrowthPct": -0.2853159490794108,
+      "grossDebtToEbitdaX": 1.6036261331666146,
+      "ffoToDebtPct": 38.181479074916375,
+      "allowedROEpct": "NOT_DISCLOSED_IN_VINTAGE (GERC 14% printed FY24 vintage only; FY26 sweeps locate CERC transmission 15.50% pp.42-43/198 only — not substituted)",
+      "saidi": "NOT_DISCLOSED (zero SAIDI/SAIFI hits)",
+      "rateBaseGrowth": "NOT_DISCLOSED (p.40 qualitative MYT ROCE only; no RAB levels printed)",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "CES-FY24": {
+      "ebitdaMarginPct_derived": 27.665181652757738,
+      "ebitdaMarginPct_exRegulatory": 10.277737108382778,
+      "revenueGrowthPct": 7.939179655311235,
+      "grossDebtToEbitdaX": 4.037595658711558,
+      "ffoToDebtPct": 12.498764687218802,
+      "allowedROE": "NOT_DISCLOSED_AS_PRINTED",
+      "saidi": "NOT_DISCLOSED (system mention p.143)",
+      "rateBaseGrowth": "NOT_DISCLOSED",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "CES-FY25": {
+      "ebitdaMarginPct_derived": 27.351304877692495,
+      "ebitdaMarginPct_exRegulatory": 15.510786682860257,
+      "revenueGrowthPct": 11.364888135924106,
+      "grossDebtToEbitdaX": 4.468123416852321,
+      "ffoToDebtPct": 11.712042456986344,
+      "allowedROE": "NOT_DISCLOSED_AS_PRINTED (WBERC APR/tariff-order basis reads pp.182/198/202/218; allowed-RoE % unprinted — pending calibration)",
+      "saidi": "NOT_DISCLOSED (zero SAIDI hits; qualitative pp.47/53)",
+      "rateBaseGrowth": "NOT_DISCLOSED (no RAB levels printed)",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "CES-FY26": {
+      "ebitdaMarginPct_derived": 27.4616765427253,
+      "ebitdaMarginPct_exRegulatory": 21.969546735660366,
+      "revenueGrowthPct": 1.5468424589212937,
+      "grossDebtToEbitdaX": 4.180319158887247,
+      "ffoToDebtPct": 12.011245438589114,
+      "allowedROE": "NOT_DISCLOSED_AS_PRINTED",
+      "saidi": "NOT_DISCLOSED (zero hits)",
+      "rateBaseGrowth": "NOT_DISCLOSED",
+      "omEfficiency": "NOT_DISCLOSED_AS_REPORTED"
+    },
+    "JSW-FY24": {
+      "ebitdaMarginPct_derived": 50.96435545812216,
+      "revenueGrowthPct": 11.170356404153777,
+      "grossDebtToEbitdaX": 5.393659074913048,
+      "ffoToDebtPct": 9.238725403406775,
+      "allowedROE": "NOT_APPLICABLE_MERCHANT_IPP",
+      "saidi": "NOT_APPLICABLE_MERCHANT_IPP",
+      "rateBaseGrowth": "NOT_APPLICABLE_MERCHANT_IPP",
+      "omEfficiency": "NOT_APPLICABLE_MERCHANT_IPP",
+      "ppaHeavyProxy": true,
+      "basis": "consolidated group statements"
+    },
+    "JSW-FY25": {
+      "ebitdaMarginPct_derived": 52.255991499643706,
+      "revenueGrowthPct": 2.2591157339731858,
+      "grossDebtToEbitdaX": 8.176584925549923,
+      "ffoToDebtPct": 5.391292807956451,
+      "allowedROE": "NOT_APPLICABLE_MERCHANT_IPP",
+      "saidi": "NOT_APPLICABLE_MERCHANT_IPP",
+      "rateBaseGrowth": "NOT_APPLICABLE_MERCHANT_IPP",
+      "omEfficiency": "NOT_APPLICABLE_MERCHANT_IPP",
+      "ppaHeavyProxy": true,
+      "basis": "consolidated group statements"
+    },
+    "JSW-FY26": {
+      "ebitdaMarginPct_derived": 58.476556692642184,
+      "revenueGrowthPct": 60.92381777020603,
+      "grossDebtToEbitdaX": 6.961699055346507,
+      "ffoToDebtPct": 5.499041013035413,
+      "allowedROE": "NOT_APPLICABLE_MERCHANT_IPP",
+      "saidi": "NOT_APPLICABLE_MERCHANT_IPP",
+      "rateBaseGrowth": "NOT_APPLICABLE_MERCHANT_IPP",
+      "omEfficiency": "NOT_APPLICABLE_MERCHANT_IPP",
+      "ppaHeavyProxy": true,
+      "basis": "consolidated group statements",
+      "ebitdaMarginPct_postExceptional": 58.13165667872767,
+      "exceptionalItemCr": -65.19,
+      "revenueGrowthNote": "acquisition-driven (business combination, note 43)"
+    },
+    "BRSR-TOR-FY25": "sidecar context only (turnover split); no UT numeric fields",
+    "note": "Derived values stored rounded to 2dp in utl-extraction.json; ratios here are the same computations at full precision (displayed by JSON encoding)."
+  },
+  "caveatsCarried": [
+    "UT-001 SAIDI numeric values not printed in ANY attached PDF incl. SS16.572 FY25/FY26 vintages (Torrent FY25 qualitative p.30; FY26 zero hits; CESC FY25 zero) — regulator tariff filings are the expected source and both GERC slots are 404_NOT_FOUND.",
+    "UT-003 RAB levels not printed any vintage (no RAB/regulated-asset-base levels in sweeps; Torrent FY26 p.40 qualitative only) — capital-employed/asset-base graphics explicitly not substituted.",
+    "CESC canonical EBITDA includes regulatory income in PBT (FY24 +1,496.36 cr; FY25 +1,134.80 cr; FY26 +534.51 cr) — ex-regulatory variants recorded alongside.",
+    "Duplicate URL aliases (UTL-BRSR-TOR-FY26 -> UTL-L1-TOR-FY26; UTL-AGM-L1-FY25/26 -> UTL-L1-TOR-FY25/26) RESOLVED SS16.572: inherit primaries EXTRACTED_ATTACHED status (EXTRACTED_ATTACHED_ALIAS); aliases add no evidence.",
+    "404 tariff slots (UTL-TARIFF-L1-FY25/26, GERC) carried as NOT_FOUND_404_FAIL_CLOSED with operator error text in slot matrix — unchanged by re-seal.",
+    "JSW MERCHANT_IPP: UT-001/UT-003 NOT_APPLICABLE design lock + PPA_HEAVY_PROXY caveat (92% long-term PPA prints FY24 PDF p.178 / FY26 PDF p.15); numeric extraction completed SS16.572 on consolidated statements FY24/FY25/FY26.",
+    "Torrent allowed ROE 14% (GERC distribution) is printed in FY24 vintage only; FY25/FY26 sweeps locate only CERC transmission 15.50% (15% Khavda context) — transmission % NOT substituted for distribution allowed ROE. CESC ratio-table ROE is a financial ratio, not allowed ROE; CESC allowed-RoE % unprinted (WBERC basis reads pending calibration).",
+    "JSW FY26 step-changes are acquisition-driven (business combination note 43): revenue +60.92% YoY, gross debt incl. acquired debt; EBITDA pre-exceptional basis (exceptional -65.19 cr; post-exceptional margin 58.13% sensitivity recorded).",
+    "Attachment completed from evidence branch evidence/utilities-intake-raw (24e2d45; custody addendum SS16.571 byte-untouched). Re-seal SS16.572 is NOT a freeze — corpus spec top-level NOT_ASSEMBLED held pending PA freeze sign-off."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl-extraction.json",
+      "sha256": "f0e69cdc26dd26e2b094ad536abaf57f79ab293f16bb4d1bf4431abd1284b5f1"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl-operator-manifest.json",
+      "sha256": "a715580b66a0e89007fe0db79e67d7c802afd16e49dd5366ecbd2740afcc6de1"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_brsr_tor_fy25_extracts.txt",
+      "sha256": "2e82a09310bf01114716e198e1c6ac9117f7038401c0590a7bebfccfbb052762"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_ces_fy24_extracts.txt",
+      "sha256": "9d7d42378d9cc1e38a2028d087dcf0624dc6336efd97851841f0d0ccc6a0e52e"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_ces_fy25_extracts.txt",
+      "sha256": "67d86b74e73fcecb315bfcd359ec6ac32001a5deba36ae59f0f1b3259efef278"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_ces_fy26_extracts.txt",
+      "sha256": "ced7c08475e0d890977e0e9ad176a9396ad3252315ed08d59f78b3197870b64c"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_jsw_fy24_extracts.txt",
+      "sha256": "671638e3ec10b66477e91d4317bc2f3cd543142913f876371fab4c2d9f9f2a17"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_jsw_fy25_extracts.txt",
+      "sha256": "7ff417050b76afe93e374fd68b60943821dafe078394429f8f9762a8e25efd99"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_jsw_fy26_extracts.txt",
+      "sha256": "e3205c59dc8ff7e3c59602e7a309c15c389bf0498a3028af9f1ba57a29f5290d"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_tor_fy24_extracts.txt",
+      "sha256": "1a6916a9175c65305aa25a8eb7ce66dc553a10893a40361be7eb38590835c8b2"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_tor_fy25_extracts.txt",
+      "sha256": "e49906a6f1196c1ed7ed2daf4a9e167f9b43b2b7e615ec4e23ad01f3de01bfc8"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/utl_tor_fy26_extracts.txt",
+      "sha256": "2e8ccec0fa75bad0da872261a6c79a8b983cd1d85845ccebbd67cd51256b7f46"
+    }
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest. Attached PDFs bound by documentBindingAttachedVerified hashes (operator-side custody G:\\W05_Filings\\UTILITIES\\raw\\ per operator manifest); full operator-manifest hashes for all 18 slots are in slotMatrixCore15/refusedExcludedSlots. raw-push-addendum.json (SS16.571 custody extension) is outside the fingerprinted set by design.",
+  "refusedExcludedSlots": [
+    {
+      "slotId": "UTL-L2B-TAT-FY24",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY24",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 24428280,
+      "pages": 597,
+      "sha256": "8c7291c8e9274cb5a48d93dce97702d745cc5f5b49497a15b7d6c763e4e53945",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d4326bc2-fc66-48b5-9f08-901e60dc60b6.pdf"
+    },
+    {
+      "slotId": "UTL-L2B-TAT-FY25",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY25",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 11215107,
+      "pages": 618,
+      "sha256": "873560a3f2115c27935358f8a6341872b35fe86eb68e559ad138e9dc457c5cf0",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0e1e3b92-6418-498e-9213-e8813818d464.pdf"
+    },
+    {
+      "slotId": "UTL-L2B-TAT-FY26",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY26",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 16197784,
+      "pages": 361,
+      "sha256": "914b8d387517063c2f2193f5ad66596ac386ef5ababcd7b6359feae9a0d7d7c2",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a5491ca0-092d-4f99-a329-c62579cc6ef2.pdf"
+    }
+  ],
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest EXCLUDING refusedExcludedSlots (Tata Power MULTI_UTILITY REFUSED_FAIL_CLOSED per archetype rule) and the fingerprint object itself",
+    "sha256": "c073fadb8b63a00a61f74c207a19b2c0dff98f5704fcaa2ccc2ae9aaa6e421ea",
+    "priorSha256": "d39cb9ed339cc10d338b2ed34a2e207962b043da6f1aff4b5c59aca6e5cce482",
+    "scopeNote": "Re-seal SS16.572 (complete attachment); predecessor d39cb9ed339cc10d338b2ed34a2e207962b043da6f1aff4b5c59aca6e5cce482 (SS16.570 partial attachment). Core fingerprint binds 15 slots + attached-document verification + extraction summary + caveats + evidence files. Tata Power slots are bound by the operator-manifest hash (utl-operator-manifest.json in evidenceFiles) but excluded from the core preimage by PA archetype rule."
+  }
+}

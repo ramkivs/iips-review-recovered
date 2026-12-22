@@ -1,0 +1,89 @@
+{
+  "specId": "CM-E06-INTAKE-V060",
+  "status": "INTAKE_DRAFTED_OPERATOR_PUSH_AUTHORISED",
+  "prepared": "2026-12-21",
+  "authorityContext": "Wave-3 corpus spec v0.6.0: sector.capital-markets (IES-008) E-06 leg FROZEN_PARTIAL on HDFCAMC (AMC archetype, fp bfa80c02..., SS16.565). Outstanding: brokerage/wealth mixed-disclosure leg proving CM-001/CM-002 NOT_APPLICABLE renormalisation. PA instruction 2026-12-21: single-user non-prod app -- proceed without separate governance decision; this draft + operator push authorised directly. Intake only: no freeze, no spec/registry mutation.",
+  "issuerSelection": {
+    "engineId": "sector.capital-markets",
+    "ies": "IES-008",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "basisRuleCommon": "CONSOLIDATED canonical statements for all three issuers (mapping CM_AUM-family period rule is consolidated: two consecutive annual consolidated periods). Standalone statements are context components only. Periods FY24-FY26, point-in-time at 31-Mar.",
+    "legs": [
+      {
+        "legPriority": "Leg 1 (Primary)",
+        "issuer": "Angel One Ltd",
+        "ticker": "ANGELONE",
+        "subsectorPin": "brokerage",
+        "archetype": "BROKERAGE_RETAIL",
+        "basisRule": "Consolidated canonical; subsector pinned \"brokerage\" (in CM-002 NOT_APPLICABLE list) so CM-001/CM-002 locks engage.",
+        "role": "Execution/retail brokerage proof: CM-001/CM-002 NOT_APPLICABLE renormalisation to CM-006 on filed figures."
+      },
+      {
+        "legPriority": "Leg 2",
+        "issuer": "Nuvama Wealth Management Ltd",
+        "ticker": "NUVAMA",
+        "subsectorPin": "wealth-management",
+        "archetype": "WEALTH_BROKING_HYBRID",
+        "basisRule": "SINGULAR subsector pin: \"wealth-management\" (one value only, per E1). Consolidated canonical. Broking + wealth + AMC-arm segment components pinned verbatim as context; AMC-arm AUM is segment context ONLY -- never promoted to entity CM_AUM, never blended with HDFCAMC.",
+        "role": "Wealth/broking hybrid proof of the same renormalisation lock on a wealth-led filer."
+      },
+      {
+        "legPriority": "Leg 2",
+        "issuer": "Motilal Oswal Financial Services Ltd",
+        "ticker": "MOTILALOFS",
+        "subsectorPin": "brokerage",
+        "archetype": "DIVERSIFIED_BROKING_WEALTH",
+        "basisRule": "Consolidated canonical (E1); subsector pinned \"brokerage\" primary. Diversified arms (wealth, AMC, lending) pinned as segment context components; AMC-arm AUM never promoted to entity CM_AUM.",
+        "role": "Diversified broking/wealth proof; segment-disclosure discipline test."
+      }
+    ],
+    "inactiveBackup": {
+      "issuer": "Groww (Groww Inc / Billionbrains Garage Ventures)",
+      "ticker": "GROWW",
+      "status": "INACTIVE_BACKUP",
+      "slotsCreated": 0,
+      "operatorNote": "No downloads. Activate only if a primary print set fails fail-closed."
+    },
+    "quarantined": {
+      "issuer": "360 ONE WAM Ltd",
+      "ticker": "360ONE",
+      "subsector": "wealth-management",
+      "status": "QUARANTINED_PENDING_OVERLAP_AUDIT",
+      "slotsCreated": 0,
+      "reason": "Wealth profile overlaps Nuvama Leg-2 role; held at zero slots pending overlap audit (no downloads)."
+    }
+  },
+  "archetypeRules": {
+    "CM-001 (AUM)": "NOT_APPLICABLE for non-AMC subsectors per PA-B4-NA-02 calibration (franchise renormalises to 100% CM-006). NOTE: CM-001 declaration carries no machine-readable applicability block (asymmetry vs CM-002) -- flagged for calibration owner; intake enforces via subsector pin + this rule. AMC-arm AUM (Nuvama/Motilal) = segment context only, NEVER entity CM_AUM, NEVER blended with HDFCAMC corpus.",
+    "CM-002 (AUM growth)": "NOT_APPLICABLE via governed SUBSECTOR applicability (NA list: brokerage, broking, investment-banking, infrastructure, exchange, depository, distribution-wealth, wealth-management, wealth). Singular subsector pins above engage the lock. v1-engine omission is UNSAFE (neutral-60 fallback) -- W11 v1 execution refused where CM-002 is NOT_APPLICABLE (mapping guard).",
+    "CM-003 TER": "UNMAPPED context-only (no broking TER print expected; pin if printed, never promote).",
+    "CM-004 cost-to-income": "REQUIRED -- printed definition pinned verbatim per issuer (HDFCAMC precedent); treasury/MTM gains excluded from numerator unless printed definition includes them.",
+    "CM-005 recurring revenue share": "REQUIRED -- printed numerator definition pinned verbatim; F&O-regime and treasury items per sensitivity rule below.",
+    "CM-006 market share": "REQUIRED -- as printed for brokerage market share (segment basis as reported); absent print = NOT_DISCLOSED (HDFCAMC FY24 precedent), no proxy.",
+    "CM-007 brokerage income": "UNMAPPED context-only (declared unread; F&O brokerage lines context).",
+    "CM-008 net flows": "DECLARED_UNUSED context-only (HDFCAMC: NOT_DISCLOSED all years, proxyUsed false)."
+  },
+  "regimeSensitivityRule": "SEBI F&O measures effective Oct/Nov 2024 (larger contract/lot size, upfront premium collection, weekly index-expiry limits) are a REGIME SHIFT inside the FY25-FY26 window: F&O-driven brokerage/revenue lines are tagged NON-CANONICAL SENSITIVITY with regime caveat; canonicals use printed definitions per vintage, no blended series. Treasury/MTM/investment gains likewise sensitivity/context unless the printed CM-004/CM-005 definition includes them.",
+  "custodyState": {
+    "operatorManifest": "cm-e06-operator-manifest.json (operator share 2026-12-21; read-only received, recorded in bundle)",
+    "verifiedLocal": "7/9 (ANGEL FY24/25/26, NUVAMA FY24, MOTILAL FY24/25/26) -- bytes/SHA-256/%PDF per manifest; PDFs operator-side until raw push + agent re-hash.",
+    "failClosedMissing": [
+      "CME06-L2-NUVAMA-FY25 (IR 403)",
+      "CME06-L2-NUVAMA-FY26 (IR 403)"
+    ],
+    "captureInstruction": "Capture NUVAMA FY25/FY26 via manual browser or BSE/NSE exchange archive (FY24 came via BSE) and re-hash; intake lock incomplete until attached.",
+    "completenessFlags": [
+      "ANGELONE_FY25 (21,507,927 B) -- verify page count/parse at custody",
+      "MOTILALOFS_FY26 (8,195,250 B) -- verify page count/parse at custody"
+    ]
+  },
+  "authAndSourceModes": {
+    "downloadAuthorized": true,
+    "authorisationNote": "PA instruction 2026-12-21 (single-user non-prod application; no separate governance decision required). Covers operator download + push of the three slate issuers FY24-FY26 only.",
+    "branch": "evidence/capital-markets-e06-raw",
+    "filenameConvention": "Operator filenames canonical at custody (ANGELONE_FY24.pdf etc. as in operator manifest); slot ids CME06-* from operator manifest.",
+    "pushScript": "scripts/push-cm-e06-intake.ps1 (pinned 7-file list; missing NUVAMA FY25/FY26 skipped fail-closed with warning)"
+  },
+  "boundaries": "Spec v0.6.0 untouched (top NOT_ASSEMBLED, frozenAt null, all engines PENDING_VERIFICATION); registry untouched; HDFCAMC bfa80c02.../SS16.565, LICI 042493c8.../SS16.569, ICICIGI 3c4d4f10.../SS16.584, Utilities c073fadb.../SS16.573, Energy 9f3ebbe0.../SS16.578 and custody addenda SS16.571/SS16.576/SS16.582 byte-untouched; PR #876 open unmerged. EV-3 leg untouched."
+}

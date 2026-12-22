@@ -1,0 +1,165 @@
+{
+  "worksheetId": "INSNL-INTAKE-WORKSHEET-001",
+  "status": "CONFIRMED_BY_PA_OPERATOR_DOWNLOAD_AUTHORIZED_PRIMARY_ONLY",
+  "prepared": "2026-12-21",
+  "specRef": "ins-nl-intake-spec.json (W11-EV-INSNL-INTAKE-001)",
+  "slots": [
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY24",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY24",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
+      "bytes": 12384288,
+      "pages": 351,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16582",
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
+      ],
+      "operator_file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY25",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY25",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
+      "bytes": 12030687,
+      "pages": 360,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf",
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16582",
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
+      ],
+      "operator_file": "annual-report-fy2025.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICIGI-FY26",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY26",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_SEALED_AWAITING_FREEZE_DECISION",
+      "bytes": 27611504,
+      "pages": 366,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "CUSTODY_VERIFIED_SS16582",
+        "EXTRACTED_SS16583",
+        "NL30_ABSENT_FAIL_CLOSED"
+      ],
+      "operator_file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY24",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY24",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY24",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY25",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY25",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY25",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": "INSNL-L1B-NIACL-FY26",
+      "worksheetSlotId": "INSNL-L1B-NIACL-FY26",
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "FY26",
+      "slotClass": "CORE_BACKUP",
+      "status": "PROPOSED_NOT_AUTHORIZED_BACKUP",
+      "bytes": null,
+      "pages": null,
+      "sha256": null,
+      "url": null,
+      "http_status": null,
+      "dedupOfSlot": null,
+      "caveats": [
+        "ACTIVATE_ONLY_IF_PRIMARY_PRINTS_FAIL"
+      ]
+    },
+    {
+      "slotId": null,
+      "issuer": "Star Health and Allied Insurance Company Ltd",
+      "ticker": "STARHEALTH",
+      "subsector": "health",
+      "status": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0,
+      "caveats": [
+        "HEALTH_SUBSECTOR_DISTINCT_PROFILE",
+        "ZERO_SLOTS"
+      ]
+    },
+    {
+      "slotId": null,
+      "issuer": "General Insurance Corporation of India (GIC Re)",
+      "ticker": "GICRE",
+      "subsector": "reinsurance",
+      "status": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0,
+      "caveats": [
+        "REINSURER_ARCHETYPE_GOVERNANCE_PENDING",
+        "ZERO_SLOTS"
+      ]
+    }
+  ],
+  "notes": "Slot filenames INSNL-* are PROPOSED worksheet names; operator-pushed filenames are canonical at custody (addendum maps them). http_status/url/hashes null until operator push + re-hash verification (SS16.576 pattern). EV-2 NL-30 form presence inside AR verified at extraction."
+}

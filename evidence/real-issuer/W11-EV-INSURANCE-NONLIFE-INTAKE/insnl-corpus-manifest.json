@@ -1,0 +1,238 @@
+{
+  "manifestId": "INSNL-CORPUS-BINDING-COMPLETE-ATTACHMENT-2026-12-21",
+  "status": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "sealedAt": "2026-12-21",
+  "actRef": "PA Wave-3 Insurance non-life leg selection + slate confirmation 2026-12-21 (SS16.579/SS16.580); tracker SS16.583. Complete-attachment sealing ONLY -- not a freeze; corpus spec untouched (v0.5.0, top-level NOT_ASSEMBLED) pending PA freeze sign-off.",
+  "custodyChain": {
+    "evidenceBranch": "evidence/insurance-nonlife-intake-raw",
+    "baseCommit": "3c5d0d3 (origin/arena at push)",
+    "commits": {
+      "push": "99b26c2"
+    },
+    "custodyAddendum": "raw-push-addendum.json (SS16.582)",
+    "arenaBaseCommit": "46b6593",
+    "note": "Files bound by re-hash from origin objects SS16.582; this seal chains that custody record."
+  },
+  "boundariesHeld": "PA-W11-VER-01 untouched; LIC freeze 042493c8... (SS16.569) untouched; HDFCAMC bfa80c02... untouched; Utilities c073fadb... (SS16.573) untouched; Energy 9f3ebbe0... (SS16.578) untouched. No registry flags changed; wave3 corpus spec not edited. Custody addenda SS16.571/SS16.576/SS16.582 byte-untouched.",
+  "operatorManifest": {
+    "file": "insnl-operator-manifest.json (SS16.580/SS16.581)",
+    "pushScript": "scripts/push-insnl-intake.ps1",
+    "note": "Source URLs recorded (NSE/IR) -- provenance on record."
+  },
+  "documentBindingAttachedVerified": [
+    {
+      "slotId": "INSNL-L1-ICICI-FY24",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "bytes": 12384288,
+      "pages": 351,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "verified": true,
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICI-FY25",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "file": "annual-report-fy2025.pdf",
+      "bytes": 12030687,
+      "pages": 360,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "verified": true,
+      "source_url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICI-FY26",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "bytes": 27611504,
+      "pages": 366,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "verified": true,
+      "source_url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+    }
+  ],
+  "slotMatrixCore": [
+    {
+      "slotId": "INSNL-L1-ICICI-FY24",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "Y24",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 12384288,
+      "pages": 351,
+      "sha256": "cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "url": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICI-FY25",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "Y25",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 12030687,
+      "pages": 360,
+      "sha256": "1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "url": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf"
+    },
+    {
+      "slotId": "INSNL-L1-ICICI-FY26",
+      "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+      "issuer": "ICICI Lombard General Insurance Company Ltd",
+      "ticker": "ICICIGI",
+      "subsector": "general",
+      "archetype": "GENERAL_INSURER",
+      "vintage": "Y26",
+      "slotClass": "CORE_EV2_E06",
+      "status": "EXTRACTED_ATTACHED",
+      "bytes": 27611504,
+      "pages": 366,
+      "sha256": "17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "url": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf"
+    }
+  ],
+  "extractionSummary": {
+    "scope": "Entity regulatory filed prints (FORM B-RA/annexures); FY24 Rs 000s, FY25/FY26 Rs lakhs converted to Rs cr. Canonicals DISCLOSED_AS_REPORTED per LIC precedent.",
+    "ICICIGI-FY24": {
+      "IM-001_combinedRatioPct_printed": 103.3,
+      "IM-002_solvencyX": 2.62,
+      "IM-003_APE": "NOT_APPLICABLE",
+      "IM-004_VNB": "NOT_APPLICABLE",
+      "IM-005_persistency": "NOT_DISCLOSED",
+      "IM-006_embeddedValue": "NOT_DISCLOSED",
+      "IM-007_eomToGDPI_ratioPct_printed": 30.0,
+      "IM-007_derivedNetBasisPct_nonCanonical": 23.8405,
+      "IM-008_investmentYield": "CONTEXT_ONLY_UNMAPPED",
+      "componentsINRcr": {
+        "GDPI": 24776.11,
+        "commissionNet": 3089.01,
+        "operatingExpenses": 2817.73,
+        "premiumsEarnedNet": 16866.47,
+        "claimsIncurredNet": 11939.47,
+        "PAT": 1918.59
+      }
+    },
+    "ICICIGI-FY25": {
+      "IM-001_combinedRatioPct_printed": 102.8,
+      "IM-002_solvencyX": 2.69,
+      "IM-003_APE": "NOT_APPLICABLE",
+      "IM-004_VNB": "NOT_APPLICABLE",
+      "IM-005_persistency": "NOT_DISCLOSED",
+      "IM-006_embeddedValue": "NOT_DISCLOSED",
+      "IM-007_eomToGDPI_ratioPct_printed": 30.8,
+      "IM-007_derivedNetBasisPct_nonCanonical": 24.9051,
+      "IM-008_investmentYield": "CONTEXT_ONLY_UNMAPPED",
+      "componentsINRcr": {
+        "GDPI": 26833.36,
+        "commissionNet": 3838.03,
+        "operatingExpenses": 2844.84,
+        "premiumsEarnedNet": 19800.2,
+        "claimsIncurredNet": 13986.81,
+        "PAT": 2508.29
+      }
+    },
+    "ICICIGI-FY26": {
+      "IM-001_combinedRatioPct_printed": 103.4,
+      "IM-002_solvencyX": 2.67,
+      "IM-003_APE": "NOT_APPLICABLE",
+      "IM-004_VNB": "NOT_APPLICABLE",
+      "IM-005_persistency": "NOT_DISCLOSED",
+      "IM-006_embeddedValue": "NOT_DISCLOSED",
+      "IM-007_eomToGDPI_ratioPct_printed": 32.0,
+      "IM-007_derivedNetBasisPct_nonCanonical": 26.2699,
+      "IM-008_investmentYield": "CONTEXT_ONLY_UNMAPPED",
+      "componentsINRcr": {
+        "GDPI": 28712.46,
+        "commissionNet": 4484.19,
+        "operatingExpenses": 3058.55,
+        "premiumsEarnedNet": 22263.57,
+        "claimsIncurredNet": 15828.47,
+        "PAT": 2771.94
+      }
+    },
+    "note": "Combined FY25/FY26 headline on 1/n basis (IRDAI eff. 1-Oct-2024); n-basis sensitivities in extraction. EoM/GDPI printed uses direct-commission definition; net-basis derived shown non-canonical."
+  },
+  "caveatsCarried": [
+    "NL-30 standalone return NOT in any AR and not pushed (zero literal hits): EV-2 evidence rests on AR IRDAI-format statements (FORM B-RA + analytical annexures); gap flagged fail-closed to freeze.",
+    "IM-003/IM-004 NOT_APPLICABLE by archetype lock (PA 001/002) x3 -- evidenced lock, zero fabricated values.",
+    "IM-005 persistency + IM-006 embedded value NOT_DISCLOSED x3 (zero-hit sweeps); never substituted.",
+    "Combined-ratio basis change: FY25/FY26 headline on 1/n (IRDAI eff. 1-Oct-2024); n-basis + CAT-excl prints frozen as non-canonical sensitivities; no blended series.",
+    "IM-007 canonical = printed EoM/GDPI (direct-commission definition, annexure note); net-commission derived sensitivities frozen; gross-basis derived unpublished (Schedule-3 totals unpinned). FY24 precise 29.8% comparative NOT promoted over own-vintage 30% print.",
+    "Comparative delta: FY24 OpEx own-vintage Rs 28,177,259k vs FY25-book comparative Rs 282,585L (Rs 8.12cr regroup) -- own-vintage governs; all other comparatives tie exact.",
+    "E-06 insurance spec scope states CONSOLIDATED; ratio canonicals are entity regulatory prints (only filed basis) -- scope flag carried for calibration owner.",
+    "NIACL backup inactive (not pushed); Star Health + GIC Re quarantined zero slots -- excluded from core preimage."
+  ],
+  "evidenceFilesNote": "SHA-256 of every bundle file except this manifest. Attached PDFs bound by documentBindingAttachedVerified hashes (evidence-branch custody per raw-push-addendum.json SS16.582).",
+  "quarantinedExcludedSlots": [
+    {
+      "issuer": "The New India Assurance Company Ltd",
+      "ticker": "NIACL",
+      "disposition": "BACKUP_INACTIVE_SS16580",
+      "slotsCreated": 0,
+      "reason": "Activate only if primary prints fail -- they did not (complete attachment achieved on primary)."
+    },
+    {
+      "issuer": "Star Health and Allied Insurance Company Ltd",
+      "ticker": "STARHEALTH",
+      "subsector": "health",
+      "disposition": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0
+    },
+    {
+      "issuer": "General Insurance Corporation of India (GIC Re)",
+      "ticker": "GICRE",
+      "subsector": "reinsurance",
+      "disposition": "QUARANTINED_PENDING_PA_DECISION",
+      "slotsCreated": 0
+    }
+  ],
+  "fingerprint": {
+    "algorithm": "SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8) of this manifest EXCLUDING quarantinedExcludedSlots (NIACL backup inactive + Star/GIC Re quarantined SS16.579/SS16.580) and the fingerprint object itself",
+    "sha256": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+    "scopeNote": "Core fingerprint binds 3 attached slots + extraction summary + caveats + evidence files + custody chain (evidence branch 99b26c2, arena base 46b6593). First non-life seal -- no predecessor fingerprint."
+  },
+  "evidenceFiles": [
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/ins-nl-intake-spec.json",
+      "sha256": "c1de5ba0b9f138e2bf42239d53d4e6056e17945b41f204eb816d614239a35368"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/ins-nl-intake-worksheet.json",
+      "sha256": "c02c85e9a61ce82c902b469dc85fc22e99cc9180d43ff394ff73bafe6d605331"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-extraction.json",
+      "sha256": "ae92c6b806d6cb3e9b11ba912fd18f393406b23de864a28bfdad47f1cf012387"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-operator-manifest.json",
+      "sha256": "90e6449350974ac6f4bcca678c12c8f56793224a211fba6014516c72564725ec"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl_icicigi_fy24_extracts.txt",
+      "sha256": "e084b62ce3686831cfff5f3df3c67a9b0620ef2ed381f9d58160f2dc5e7e538c"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl_icicigi_fy25_extracts.txt",
+      "sha256": "cc8016880d74ba7ec6496506d2c42ac246de8b92a1a9edae62cbc9c35037c60c"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl_icicigi_fy26_extracts.txt",
+      "sha256": "893e0641ab0f37d5bb393895b5df7cea0f1a4ed457f94938f0bec050a4d44f20"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw-push-addendum.json",
+      "sha256": "adb0f1bf496a20b4ffeee149eea2f323f6dfa0867b2fb42af08d3461ee215c37"
+    }
+  ]
+}
