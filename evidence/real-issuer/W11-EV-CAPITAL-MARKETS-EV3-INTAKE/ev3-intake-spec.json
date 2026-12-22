@@ -56,5 +56,7 @@
   },
   "downloadAuthorized": true,
   "downloadAuthorizationRef": "User proceed instruction 2026-12-22 (single-user non-prod pattern as CM E-06 SS16.585); slate itself PA-recorded SS16.471/SS16.473, not agent-selected.",
-  "boundariesHeld": "Corpus spec v0.7.0 untouched at intake; no band/calibration/registry change; prior freezes + addenda byte-untouched; PR #876 open unmerged."
+  "boundariesHeld": "Corpus spec v0.7.0 untouched at intake; no band/calibration/registry change; prior freezes + addenda byte-untouched; PR #876 open unmerged.",
+  "documentClassPriority_SS16592": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+  "lookupObservationsNonCanonical": "Web lookup 2026-12-22 located primaries for most slots (not custody/extraction): Baroda BNP MF abridged FY25 prints QAAUM Rs45,541cr -- exact AMFI reference; Kotak AMC AR FY25 directors report prints KMMF QAAUM Rs4.87 lakh cr (full-year basis wording) vs AMFI Q4 Rs4,82,537cr; Axis AMC AR FY25 highlights print Closing AUM Rs3,06,990cr; Sundaram AMC AR FY25 prints Average AUM Rs64,746.18cr; Tata MF trustee report prints audited closing AUM Rs1,76,971.04cr at 31-Mar-2025. Canonical selection at extraction from custody-bound PDFs only."
 }

@@ -29491,3 +29491,13 @@ Executed **Path 1** end-to-end per PA authorisation (`2026-12-17`), with **zero 
 **Bundle:** `evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/` — `ev3-intake-spec.json` (canonical = filed FY-end Q4 QAAuM per PA-PH-A-08, fail-closed if unprinted; AAuM/closing as labeled sensitivities; per-vintage edge-side verification; CM_AUM closing-vs-QAAuM gloss tension flagged), `ev3-intake-worksheet.json` (15 slots `PENDING_OPERATOR_CAPTURE`), `ev3-operator-manifest.json` (placeholder; operator capture authorized). **No band/calibration/spec change.**
 
 **Boundaries:** corpus spec v0.7.0 untouched; prior freezes + addenda byte-untouched; PR #876 open unmerged. **Next: operator capture 15 filings to `G:\W05_Filings\CAPITAL_MARKETS_EV3\raw` + return verified manifest; agent pins push script, custody, extraction, seal, then PA freeze decision. Next free line: SS16.592.**
+
+## 16.592 Capital-Markets EV-3 — operator placeholders resolved + sources located for all 15 slots (2026-12-22)
+
+**Operator manifest check:** the capture tool emitted Kotak + Baroda BNP slots correctly (`PENDING_LOOKUP`) but left **ISSUER2/3/4 UNASSIGNED (`BLOCKED_NO_ISSUER`)**. Resolved per slate order (SS16.591): **ISSUER2 = AXISAMC, ISSUER3 = TATAAMC, ISSUER4 = SUNDARAMAMC** — assignments now binding in worksheet + manifest.
+
+**Sources located (official AMC/parent sites; no AMFI):** direct PDFs ready — Kotak FY25 AMC AR (kotak.bank.in subsidiaries), Axis FY25 AMC AR (axisbank.com subsidiaries), Sundaram FY25 AMC AR 29th AR (sundarammutual.com), Axis FY26 MF full annual report + Kotak FY26 MF abridged (alternate class); listing pages for the rest (Kotak forms-downloads, Axis financials, Tata MF downloads, Sundaram financials [28th AR listed], Baroda BNP financial-reports [AMC financials 2024-25 listed]). Document-class priority recorded: **AMC entity AR > MF full annual report > MF abridged** (Tata fragmentation caveat noted).
+
+**Lookup observations (non-canonical, pre-custody):** Baroda BNP abridged FY25 prints QAAUM ₹45,541cr = AMFI reference exact; Kotak AMC FY25 directors’ report prints KMMF QAAUM ₹4.87L cr (full-year wording) vs AMFI Q4 ₹4,82,537cr; Axis AMC FY25 closing AUM ₹3,06,990cr; Sundaram FY25 average AUM ₹64,746.18cr; Tata MF audited closing AUM ₹1,76,971.04cr (31-Mar-2025). Filed bases differ by document -- extraction will pin each print with locators.
+
+**Boundaries:** corpus spec v0.7.0 untouched; no capture yet (bytes/sha/pages pending operator downloads). **Next: operator capture 15 filings from the wired sources + return verified manifest (slotIds per worksheet, document class recorded). Next free line: SS16.593.**

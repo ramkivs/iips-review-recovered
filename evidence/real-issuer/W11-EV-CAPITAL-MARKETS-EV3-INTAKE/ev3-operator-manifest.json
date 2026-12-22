@@ -1,6 +1,6 @@
 {
   "manifestKind": "OPERATOR_CAPTURE_PLACEHOLDER -- replaced by operator verified manifest",
-  "status": "AWAITING_OPERATOR_CAPTURE",
+  "status": "SOURCE_LOOKUP_DONE_AWAITING_OPERATOR_CAPTURE",
   "downloadAuthorized": true,
   "targetDir": "G:\\W05_Filings\\CAPITAL_MARKETS_EV3\\raw",
   "expectedSlots": [
@@ -23,6 +23,105 @@
   "rules": [
     "Official AMC website filings only (SEBI annual reports/disclosures); amfiindia.com prohibited as canonical source (PA-PH-A-08).",
     "One PDF per slot FY24/FY25/FY26 x 5 issuers = 15 files; keep original filenames.",
-    "Manifest entries: slotId, file, bytes, sha256, pages, source_url, source_mode MANUAL_BROWSER_AMC_IR, status VERIFIED_LOCAL."
+    "Manifest entries: slotId, file, bytes, sha256, pages, source_url, source_mode MANUAL_BROWSER_AMC_IR, status VERIFIED_LOCAL.",
+    "Document class priority: AMC entity annual report > MF full annual report > MF abridged (record class per file). For PENDING_LOOKUP_DIRECT slots resolve the direct PDF from the listing page and record its URL in the returned manifest."
+  ],
+  "operatorToolPlaceholdersResolved_SS16592": {
+    "EV3-ISSUER2-*": "AXISAMC",
+    "EV3-ISSUER3-*": "TATAAMC",
+    "EV3-ISSUER4-*": "SUNDARAMAMC",
+    "note": "Operator tool emitted ISSUER2/3/4 placeholders in slate order (Kotak, Axis, Tata, Sundaram, Baroda BNP); assignments above are now binding. Kotak + Baroda BNP slots were already named correctly by the tool."
+  },
+  "slotSources": [
+    {
+      "slotId": "EV3-KOTAKAMC-FY24",
+      "source_url": "https://www.kotakmf.com/Information/forms-and-downloads",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY25",
+      "source_url": "https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/Annual-Reports/FY-2025/subsidiaries/Kotak-Mahindra-Asset-Management-Company-Limited_FY2024-25.pdf",
+      "kind": "DIRECT_PDF",
+      "status": "READY_FOR_CAPTURE"
+    },
+    {
+      "slotId": "EV3-KOTAKAMC-FY26",
+      "source_url": "https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf",
+      "kind": "DIRECT_PDF_MF_ABRIDGED_ALTERNATE",
+      "status": "READY_FOR_CAPTURE"
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY24",
+      "source_url": "https://transact.axismf.com/about-us#financials",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY25",
+      "source_url": "https://www.axisbank.com/docs/default-source/annual-reports/for-subsidiaries/axis-asset-management-company-limited-for-the-year-ended-24-25.pdf",
+      "kind": "DIRECT_PDF",
+      "status": "READY_FOR_CAPTURE"
+    },
+    {
+      "slotId": "EV3-AXISAMC-FY26",
+      "source_url": "https://www.axismf.com/1/5/700/702/706/Axis_Mutual_Fund_Annual_Report_FY_2025_26_4.pdf",
+      "kind": "DIRECT_PDF_MF_FULL_ALTERNATE",
+      "status": "READY_FOR_CAPTURE"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY24",
+      "source_url": "https://www.tatamutualfund.com",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY25",
+      "source_url": "https://www.tatamutualfund.com",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-TATAAMC-FY26",
+      "source_url": "https://www.tatamutualfund.com",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY24",
+      "source_url": "https://www.sundarammutual.com/financials",
+      "kind": "LISTING_PAGE_28TH_AR_2023_24_LISTED",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY25",
+      "source_url": "https://www.sundarammutual.com/auditreports_pdf/2024-2025/SAMCL_Annual_Report_2024_25.pdf",
+      "kind": "DIRECT_PDF",
+      "status": "READY_FOR_CAPTURE"
+    },
+    {
+      "slotId": "EV3-SUNDARAMAMC-FY26",
+      "source_url": "https://www.sundarammutual.com/extract-annual-report",
+      "kind": "LISTING_PAGE_FY2026_LISTED",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY24",
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY25",
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "kind": "LISTING_PAGE_AMC_FINANCIALS_2024_25_LISTED",
+      "status": "PENDING_LOOKUP_DIRECT"
+    },
+    {
+      "slotId": "EV3-BARODABNP-FY26",
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "kind": "LISTING_PAGE",
+      "status": "PENDING_LOOKUP_DIRECT"
+    }
   ]
 }

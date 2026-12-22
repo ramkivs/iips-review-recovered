@@ -1,6 +1,6 @@
 {
   "worksheetId": "CM-EV3-WORKSHEET-V070",
-  "status": "DRAFT_AWAITING_OPERATOR_CAPTURE",
+  "status": "SOURCE_LOOKUP_DONE_AWAITING_OPERATOR_CAPTURE",
   "recordedAt": "2026-12-22",
   "trackerRef": "SS16.591",
   "slots": [
@@ -12,10 +12,13 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Kotak Mahindra Asset Management Company Ltd (Kotak Mutual Fund) annual report / SEBI annual disclosure FY24",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 482537,
       "edgeRelevance": "3.6% below the 5,00,000 edge -- closest call",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.kotakmf.com/Information/forms-and-downloads",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest."
     },
     {
       "slotId": "EV3-KOTAKAMC-FY25",
@@ -25,10 +28,13 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Kotak Mahindra Asset Management Company Ltd (Kotak Mutual Fund) annual report / SEBI annual disclosure FY25",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "READY_FOR_CAPTURE",
       "amfiReference_INRcr_CONTEXT_ONLY": 482537,
       "edgeRelevance": "3.6% below the 5,00,000 edge -- closest call",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/Annual-Reports/FY-2025/subsidiaries/Kotak-Mahindra-Asset-Management-Company-Limited_FY2024-25.pdf",
+      "source_url_kind": "DIRECT_PDF",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest."
     },
     {
       "slotId": "EV3-KOTAKAMC-FY26",
@@ -38,10 +44,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Kotak Mahindra Asset Management Company Ltd (Kotak Mutual Fund) annual report / SEBI annual disclosure FY26",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "READY_FOR_CAPTURE",
       "amfiReference_INRcr_CONTEXT_ONLY": 482537,
       "edgeRelevance": "3.6% below the 5,00,000 edge -- closest call",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://vatseelabs-s3.kotakmf.com/FAD/Annual-Report/Abridged-Annual-Report-for-FY-2025-26/AbridgedAnnualReportFY202526.pdf",
+      "source_url_kind": "DIRECT_PDF_MF_ABRIDGED_ALTERNATE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "caveat": "Direct URL found is the MF-class report (alternate class); AMC entity AR FY26 to be probed via parent investor-relations listing (Kotak Bank subsidiaries / Axis Bank shareholders annual-reports page) -- AMC entity AR preferred if published."
     },
     {
       "slotId": "EV3-AXISAMC-FY24",
@@ -51,10 +61,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Axis Asset Management Company Ltd (Axis Mutual Fund) annual report / SEBI annual disclosure FY24",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 321506,
       "edgeRelevance": "above the 2,00,000 edge (1.71x gap to Tata below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://transact.axismf.com/about-us#financials",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER2-FY24"
     },
     {
       "slotId": "EV3-AXISAMC-FY25",
@@ -64,10 +78,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Axis Asset Management Company Ltd (Axis Mutual Fund) annual report / SEBI annual disclosure FY25",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "READY_FOR_CAPTURE",
       "amfiReference_INRcr_CONTEXT_ONLY": 321506,
       "edgeRelevance": "above the 2,00,000 edge (1.71x gap to Tata below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.axisbank.com/docs/default-source/annual-reports/for-subsidiaries/axis-asset-management-company-limited-for-the-year-ended-24-25.pdf",
+      "source_url_kind": "DIRECT_PDF",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER2-FY25"
     },
     {
       "slotId": "EV3-AXISAMC-FY26",
@@ -77,10 +95,15 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Axis Asset Management Company Ltd (Axis Mutual Fund) annual report / SEBI annual disclosure FY26",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "READY_FOR_CAPTURE",
       "amfiReference_INRcr_CONTEXT_ONLY": 321506,
       "edgeRelevance": "above the 2,00,000 edge (1.71x gap to Tata below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.axismf.com/1/5/700/702/706/Axis_Mutual_Fund_Annual_Report_FY_2025_26_4.pdf",
+      "source_url_kind": "DIRECT_PDF_MF_FULL_ALTERNATE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER2-FY26",
+      "caveat": "Direct URL found is the MF-class report (alternate class); AMC entity AR FY26 to be probed via parent investor-relations listing (Kotak Bank subsidiaries / Axis Bank shareholders annual-reports page) -- AMC entity AR preferred if published."
     },
     {
       "slotId": "EV3-TATAAMC-FY24",
@@ -90,10 +113,15 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Tata Asset Management Ltd (Tata Mutual Fund) annual report / SEBI annual disclosure FY24",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 187698,
       "edgeRelevance": "below the 2,00,000 edge (gap below Axis)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.tatamutualfund.com",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER3-FY24",
+      "caveat": "Tata publishes MF scheme-group abridged reports (fragmented) and states the full annual report is on tatamutualfund.com -- operator: prefer single full report (MF or AMC); if only group PDFs exist, capture the group PDF carrying the trustee report and record fragmentation."
     },
     {
       "slotId": "EV3-TATAAMC-FY25",
@@ -103,10 +131,15 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Tata Asset Management Ltd (Tata Mutual Fund) annual report / SEBI annual disclosure FY25",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 187698,
       "edgeRelevance": "below the 2,00,000 edge (gap below Axis)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.tatamutualfund.com",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER3-FY25",
+      "caveat": "Tata publishes MF scheme-group abridged reports (fragmented) and states the full annual report is on tatamutualfund.com -- operator: prefer single full report (MF or AMC); if only group PDFs exist, capture the group PDF carrying the trustee report and record fragmentation."
     },
     {
       "slotId": "EV3-TATAAMC-FY26",
@@ -116,10 +149,15 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Tata Asset Management Ltd (Tata Mutual Fund) annual report / SEBI annual disclosure FY26",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 187698,
       "edgeRelevance": "below the 2,00,000 edge (gap below Axis)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.tatamutualfund.com",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER3-FY26",
+      "caveat": "Tata publishes MF scheme-group abridged reports (fragmented) and states the full annual report is on tatamutualfund.com -- operator: prefer single full report (MF or AMC); if only group PDFs exist, capture the group PDF carrying the trustee report and record fragmentation."
     },
     {
       "slotId": "EV3-SUNDARAMAMC-FY24",
@@ -129,10 +167,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Sundaram Asset Management Company Ltd (Sundaram Mutual Fund) annual report / SEBI annual disclosure FY24",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 65593,
       "edgeRelevance": "above the 50,000 edge (1.44x gap to Baroda BNP below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.sundarammutual.com/financials",
+      "source_url_kind": "LISTING_PAGE_28TH_AR_2023_24_LISTED",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER4-FY24"
     },
     {
       "slotId": "EV3-SUNDARAMAMC-FY25",
@@ -142,10 +184,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Sundaram Asset Management Company Ltd (Sundaram Mutual Fund) annual report / SEBI annual disclosure FY25",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "READY_FOR_CAPTURE",
       "amfiReference_INRcr_CONTEXT_ONLY": 65593,
       "edgeRelevance": "above the 50,000 edge (1.44x gap to Baroda BNP below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.sundarammutual.com/auditreports_pdf/2024-2025/SAMCL_Annual_Report_2024_25.pdf",
+      "source_url_kind": "DIRECT_PDF",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER4-FY25"
     },
     {
       "slotId": "EV3-SUNDARAMAMC-FY26",
@@ -155,10 +201,14 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Sundaram Asset Management Company Ltd (Sundaram Mutual Fund) annual report / SEBI annual disclosure FY26",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 65593,
       "edgeRelevance": "above the 50,000 edge (1.44x gap to Baroda BNP below)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.sundarammutual.com/extract-annual-report",
+      "source_url_kind": "LISTING_PAGE_FY2026_LISTED",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest.",
+      "operatorToolPlaceholder": "EV3-ISSUER4-FY26"
     },
     {
       "slotId": "EV3-BARODABNP-FY24",
@@ -168,10 +218,13 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Baroda BNP Paribas Asset Management India Pvt Ltd (Baroda BNP Paribas Mutual Fund) annual report / SEBI annual disclosure FY24",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 45541,
       "edgeRelevance": "below the 50,000 edge (gap below Sundaram)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest."
     },
     {
       "slotId": "EV3-BARODABNP-FY25",
@@ -181,10 +234,13 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Baroda BNP Paribas Asset Management India Pvt Ltd (Baroda BNP Paribas Mutual Fund) annual report / SEBI annual disclosure FY25",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 45541,
       "edgeRelevance": "below the 50,000 edge (gap below Sundaram)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "source_url_kind": "LISTING_PAGE_AMC_FINANCIALS_2024_25_LISTED",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest."
     },
     {
       "slotId": "EV3-BARODABNP-FY26",
@@ -194,11 +250,19 @@
       "slotClass": "CORE_EV3_BOUNDARY_AMC",
       "expectedDocument": "Baroda BNP Paribas Asset Management India Pvt Ltd (Baroda BNP Paribas Mutual Fund) annual report / SEBI annual disclosure FY26",
       "sourceMode": "MANUAL_BROWSER_AMC_IR",
-      "status": "PENDING_OPERATOR_CAPTURE",
+      "status": "PENDING_LOOKUP_DIRECT",
       "amfiReference_INRcr_CONTEXT_ONLY": 45541,
       "edgeRelevance": "below the 50,000 edge (gap below Sundaram)",
-      "downloadAuthorized": true
+      "downloadAuthorized": true,
+      "source_url": "https://www.barodabnpparibasmf.in/downloads/financial-reports",
+      "source_url_kind": "LISTING_PAGE",
+      "documentClassPriority": "(1) AMC entity annual report single PDF -- preferred primary; (2) MF full annual report single PDF; (3) MF abridged annual report (category PDF carrying the trustee report) -- record document class in manifest."
     }
   ],
-  "instructions": "Operator: capture the 15 primary filings (official AMC websites only; NO amfiindia.com) into G:\\W05_Filings\\CAPITAL_MARKETS_EV3\\raw and return a verified manifest (slotId/file/bytes/sha256/pages/source_url per file, VERIFIED_LOCAL), mirroring the CM E-06 operator manifest format. Agent then pins the push script to those hashes."
+  "instructions": "Operator: capture the 15 primary filings (official AMC websites only; NO amfiindia.com) into G:\\W05_Filings\\CAPITAL_MARKETS_EV3\\raw and return a verified manifest (slotId/file/bytes/sha256/pages/source_url per file, VERIFIED_LOCAL), mirroring the CM E-06 operator manifest format. Agent then pins the push script to those hashes.",
+  "operatorPlaceholdersResolved_SS16592": {
+    "EV3-ISSUER2-*": "AXISAMC (Axis AMC)",
+    "EV3-ISSUER3-*": "TATAAMC (Tata AMC)",
+    "EV3-ISSUER4-*": "SUNDARAMAMC (Sundaram AMC)"
+  }
 }
