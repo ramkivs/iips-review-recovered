@@ -1,0 +1,79 @@
+{
+ "probeId": "energy-verification-probes-2026-12-22",
+ "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+ "engine": "EnergyScoreEngineV3 (energy-calibration-3.0.0), band scorer probed in-process",
+ "boundary": {
+  "families": 9,
+  "probes": 81,
+  "mismatches": 0,
+  "throws": 0,
+  "perFamily": {
+   "EM-001-ebitda-margin": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-006-production-growth": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-007-lifting-cost": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-008-reserve-replacement": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-003-leverage": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-011-transition-mix": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-ROCE": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-EV-EBITDA": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   },
+   "EM-FCF-YIELD": {
+    "cuts": 3,
+    "probes": 9,
+    "mismatches": 0,
+    "throws": 0
+   }
+  }
+ },
+ "pairedV1V3": {
+  "corpusRecords": 13,
+  "cellsCompared": 65,
+  "inflatedCells": 0,
+  "equalCells": 65,
+  "loweredCells": 0,
+  "newFamilyCellsNoV1Pair": 39,
+  "v1UnbandedCells": 0,
+  "inflationDetail": [],
+  "note": "liftingCost is NOT_APPLICABLE on all 13 integrated records (no populated paired cell); EM-007 boundary probes still exercised in section 1."
+ },
+ "digest": "7b9b80a1e1eb193842861809ce44a19b0278a35b612605671a60c6f54c78c769"
+}

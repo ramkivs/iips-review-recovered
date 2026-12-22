@@ -1176,7 +1176,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 1C: sector.consumer flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried); liveQualificationAllowed/routingEligible stay false.
     // Healthcare E-06 (W11-EV-HEALTHCARE-E06, 2026-12-21): sector.healthcare flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR healthcare-2026-12-21 (VERIFIED WITH LIMITATIONS; HC-R1 bound 90 / HC-R2 bound 25 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Capital-markets E-06 (W11-EV-CAPITAL-MARKETS-E06, 2026-12-22, PA-W11-VER-01 Rev 8): sector.capital-markets flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR capital-markets-2026-12-22 (VERIFIED WITH LIMITATIONS; CMK-R1 bound 3.0 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: '3b1cb32d519aa586b0894d9afd3efc86f540257f',
+    // Energy verification (SS16.635, 2026-12-22, PA-W11-VER-01 Rev 9): sector.energy flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS; EN-R1 bound 5.3 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: 'd3da19e2c74ee317428809cc99f0db574865773c',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
