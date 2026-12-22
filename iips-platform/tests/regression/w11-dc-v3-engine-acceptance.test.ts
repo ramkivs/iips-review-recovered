@@ -56,7 +56,7 @@ const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev5.json`;
 const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev5.json`;
 /* The LIVE generation the gate binds to. Kept beside the Revision 5 paths above so the migration from
  * "Revision 5 is live" to "Revision 5 is frozen, Revision 10 is live" is visible in one place. */
-const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json';
+const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json';
 /* PA-W11-VER-02 (2026-12-04) re-ratified the live acceptance generation at Revision 6 on the hospitality
  * 3.1.0 basis. The Revision 5 artifacts above stay frozen with their digests of record and are never
  * rewritten: a supersession is a new artifact, not an overwrite. */
@@ -72,11 +72,12 @@ const REV9_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-1
 /* PA-W11-VER-01 Gate Rev 7 (Phase 0, 2026-12-21): the live generation is Revision 10 (seven
  * engines) in the Rev7 gate directory. Revision 9 stays frozen in REV9_DIR. */
 const GATE_REV7_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21';
-/* PA-W11-VER-01 Gate Revision 10 (2026-12-22): the live generation is Revision 11 (acceptance +
- * validation, insurance NA paths) with manifest Revision 15; the ladder is unchanged at Revision 10.
- * The Revision 10 generation stays frozen in GATE_REV7_DIR. */
+/* PA-W11-VER-01 Gate Revision 11 (2026-12-22): the live generation is Revision 12 (acceptance +
+ * validation, utilities NA paths) with manifest Revision 16; the ladder is unchanged at Revision 10.
+ * The Revision 11 generation (Gate Rev 10) stays frozen in GATE_REV10_DIR. */
 const GATE_REV10_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22';
-const LIVE_EVIDENCE_PATH = `${GATE_REV10_DIR}/v3-acceptance-evidence-rev11.json`;
+const GATE_REV11_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22';
+const LIVE_EVIDENCE_PATH = `${GATE_REV11_DIR}/v3-acceptance-evidence-rev12.json`;
 const LIVE_LADDER_PATH = `${GATE_REV7_DIR}/ratified-score-ladder-rev10.json`; /* ladder unchanged at Rev 10 — artifact stays in the Rev7 gate dir */
 /** Digest of record for the frozen Revision 5 pin manifest (written by W11-DS, superseded by W11-ED). */
 const REV5_PINS_DIGEST = '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
@@ -170,7 +171,7 @@ const criterion = (id: string, criterionId: string) => engine(id).criteria.find(
 
 describe('W11-DD — the committed evidence is the evidence', () => {
   test('the evidence artifact is not stale: it equals a fresh build, byte for byte', () => {
-    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-de-rev10-evidence.ts`');
+    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-de-rev11-evidence.ts`');
     assert.equal(stableStringify(committedEvidence), stableStringify(fresh));
   });
 
@@ -385,9 +386,9 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     /* PA-W11-VER-01 Rev 4 issues the live validation evidence at Revision 8; Revision 7 stays frozen on disk. */
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-acceptance-evidence-rev7.json`), 'utf8')).digest, REV7_EVIDENCE_DIGEST, 'the Revision 7 acceptance evidence must not be rewritten');
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-a13-pin-manifest-rev12.json`), 'utf8')).digest, REV7_PINS_DIGEST, 'the Revision 12 pin manifest must not be rewritten');
-    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${GATE_REV10_DIR}/validation-evidence-rev11.json`), 'utf8'));
+    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${GATE_REV11_DIR}/validation-evidence-rev12.json`), 'utf8'));
     const rebuilt = buildValidationEvidence(3);
-    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 11 validation evidence is stale');
+    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 12 validation evidence is stale');
     assert.equal(stableStringify(committedLive), stableStringify(rebuilt), 'the validation instrument must reproduce the live artifact byte for byte');
     assert.equal(rebuilt.manifest.revision, 5, 'the instrument records the Revision 5 membership it read from the frozen artifact');
     assert.equal(rebuilt.manifest.paths, 15, 'the instrument records the Revision 5 membership, not the live one');

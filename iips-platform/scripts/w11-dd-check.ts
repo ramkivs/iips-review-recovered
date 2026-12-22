@@ -235,7 +235,7 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
 check('manifest is Revision 16', manifest.revision === 16, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
-check('manifest status is recorded', manifest.status === 'CONTENT — INSURANCE NA GOVERNANCE R1/R2 / PA-W11-VER-01 REV 10 / ACCEPTANCE REV 11', manifest.status);
+check('manifest status is recorded', manifest.status === 'CONTENT — UTILITIES NA GOVERNANCE R1-R4 / PA-W11-VER-01 REV 11 / ACCEPTANCE REV 12', manifest.status);
 check('manifest carries twenty-five entries', manifest.entries.length === 25, String(manifest.entries.length));  // PA-W11-VER-02: membership revision, 24 -> 25
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
