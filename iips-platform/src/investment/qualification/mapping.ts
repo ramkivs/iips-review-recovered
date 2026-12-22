@@ -378,6 +378,10 @@ function defaultEvidenceSource(source: FieldSource, reason: string, status: Mapp
     return `IID operating metric '${source.metricId}' in operatingMetrics.csv${qualifier}`;
   }
   if (source.kind === 'DERIVATION') return DERIVATIONS[source.derivationId].evidence;
+  if (source.kind === 'SUBSECTOR_OPERATING_METRIC') {
+    const choices = Object.entries(source.metricBySubsector).map(([subsector, metricId]) => `${subsector} → '${metricId}'`);
+    return `IID operating metric in operatingMetrics.csv chosen by the governed issuer.subSegment: ${choices.join(', ')}`;
+  }
   if (source.kind === 'ISSUER_SUBSECTOR') return 'dataset roster issuer.subSegment (governed classification field), matched against a closed vocabulary';
   if (source.kind === 'ISSUER_CLINICAL_QUALITY') {
     return 'dataset roster issuer.clinicalQuality (governed V5 regulatory/clinical quality standing: status PASS | FAIL, closed reasonCode, asOf, sourceRef)';
@@ -407,6 +411,9 @@ function defaultTransformation(source: FieldSource, status: MappingStatus, reaso
   if (status === 'UNMAPPED' || source.kind === 'NONE') return `none — no mapping authorized${reason === '' ? '' : ` (${reason})`}`;
   if (source.kind === 'OPERATING_METRIC') return 'identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation';
   if (source.kind === 'DERIVATION') return DERIVATIONS[source.derivationId].formula;
+  if (source.kind === 'SUBSECTOR_OPERATING_METRIC') {
+    return 'identity — the subsegment’s own canonical observation is passed unchanged; commodities are never summed or converted. CONSOLIDATED records of an ANNUAL period only';
+  }
   if (source.kind === 'ISSUER_CLINICAL_QUALITY') {
     return 'validate governed regulatory standing (status, closed reasonCode consistency, non-future asOf within balance-sheet freshness window, non-empty sourceRef), then pass PASS | FAIL unchanged';
   }
@@ -535,6 +542,10 @@ function archetypeSource(vocabulary: readonly string[]): FieldSource {
 
 function hybridDominantSource(vocabulary: readonly string[]): FieldSource {
   return { kind: 'ISSUER_HYBRID_DOMINANT', vocabulary: Object.freeze([...vocabulary]) };
+}
+
+function subsectorMetric(metricBySubsector: Readonly<Record<string, MetricId>>): FieldSource {
+  return { kind: 'SUBSECTOR_OPERATING_METRIC', metricBySubsector: Object.freeze({ ...metricBySubsector }) };
 }
 
 function none(reason: string): FieldSource {
@@ -2574,6 +2585,53 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
   flag('operationalDisruption', 'Operational disruption', 'Materials decision `operationalDisruption` override'),
 ];
 
+/**
+ * Materials `v2.0.0` (D2; PA 059, `PA-B4-CAL-059`, `PA-B4-NA-10`). `MM-002` is the only row whose source or
+ * applicability differs: the `v1.0.0` row stays `CONFLICT` because that engine's single unnormalised scale is
+ * still wrong. `MM-004`, `MM-005` and `MM-008` restate only the ladder the `v2.0.0` scorer applies.
+ */
+const MATERIALS_FIELDS_V2: readonly FieldDeclaration[] = MATERIALS_FIELDS.map((declaration) => {
+  switch (declaration.field) {
+    case 'MM-002':
+      return {
+        ...declaration,
+        status: 'MAPPED' as const,
+        meaning: 'Annual production of the issuer’s own commodity, in thousand tonnes.',
+        engineUnit: 'COUNT',
+        scale:
+          '1 = one kt; v2.0.0 commodity bands — steel <2,000 / 2,000–5,000 / 5,000–12,000 / ≥12,000; cement <5,000 / 5,000–15,000 / 15,000–35,000 / ≥35,000; aluminium <400 / 400–1,000 / 1,000–1,800 / ≥1,800',
+        sourceUnit: 'COUNT; kt via the subsegment’s own MM_*_PRODUCTION_KT metric (V5)',
+        calibration:
+          'Weight 0.5 of growth; not part of valuation (Option 59-Pillar-1). PA-B4-CAL-059 Candidate 59-Scale-A bands each commodity on its own kt scale. NOT_APPLICABLE only for diversified (PA-B4-NA-10); a steel, cement or aluminium issuer without its own metric is MISSING and blocks.',
+        source: subsectorMetric({
+          steel: 'MM_STEEL_PRODUCTION_KT',
+          cement: 'MM_CEMENT_PRODUCTION_KT',
+          aluminium: 'MM_ALUMINIUM_PRODUCTION_KT',
+        }),
+        applicability: Object.freeze({
+          kind: 'SUBSECTOR' as const,
+          applicableSubsectors: Object.freeze(['steel', 'cement', 'aluminium']),
+          notApplicableSubsectors: Object.freeze(['diversified']),
+          engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT' as const,
+          rationale:
+            'PA-B4-NA-10: a diversified basket has no single-commodity volume scale. MaterialsScoreEngineV2 takes growth = 100% MM-003, but only when MM-002 is declared NOT_APPLICABLE; it throws on a bare omission.',
+        }),
+        period: 'Fiscal-year production at the pinned ANNUAL period end; a quarterly or TTM target refuses',
+        scope: 'CONSOLIDATED only; a standalone qualification refuses this row',
+        dataQuality:
+          'The subsegment’s own MM_*_PRODUCTION_KT record (dataset schema V5 or later): validation=VALID, sourceClass >= OPERATOR_ENTERED, unit COUNT in thousand tonnes, CONSOLIDATED. The record carries no period length, so a Q4-only figure dated at the fiscal-year end cannot be told apart from the annual one.',
+      };
+    case 'MM-004':
+      return { ...declaration, scale: '1 = one percentage point; v2.0.0 bands <25 / 25–35 / 35–45 / ≥45' };
+    case 'MM-005':
+      return { ...declaration, scale: '1 = one turn; v2.0.0 bands <3 / 3–5 / 5–9 / ≥9 (descending score)' };
+    case 'MM-008':
+      return { ...declaration, scale: '1 = one turn; v2.0.0 bands <10 / 10–25 / 25–30 / ≥30 (descending score)' };
+    default:
+      return declaration;
+  }
+});
+
 /* ============================================================ TECHNOLOGY ==== */
 
 const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
@@ -3455,7 +3513,7 @@ function profileV2(
 }
 
 /**
- * The `v2.0.0` W10 qualification profiles (Wave 4, order 9: Industrials).
+ * The `v2.0.0` W10 qualification profiles (Wave 4, order 9: Industrials; Materials Phase 1c, D2).
  *
  * Industrials is the first Batch-4 sector to carry a v2 profile: `IndustrialsEngineV2`
  * already exists and scores under `apiVersion: '2.0'`, but until now every W10 profile
@@ -3465,9 +3523,14 @@ function profileV2(
  * `false` in the engine registry (an engine-level PA-W11-VER-01 posture; an issuer-level
  * PA qualification act — e.g. KEC `QUALIFIED_WITH_WAIVER`, tracker §16.563 — makes that
  * issuer's qualification live-effective without changing the registry flag).
+ *
+ * The Materials profile cannot return QUALIFIED while `MM-007` is `CONFLICT` under `v2.0.0`, so
+ * nothing executes from it. Before it ever can, the W11 executor — which dispatches
+ * `apiVersion: '1.0'` — must dispatch `2.0.0`, or kt volumes would be read on the `v1.0.0` scale.
  */
 export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] = Object.freeze([
   profileV2('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V2),
+  profileV2('sector.materials', 'Materials', 'iips-platform/src/sector-engines/materials/metrics/MaterialsMetrics.ts', true, MATERIALS_FIELDS_V2),
 ]);
 
 export function getEngineProfileV2(engineId: string): EngineQualificationProfile | undefined {
