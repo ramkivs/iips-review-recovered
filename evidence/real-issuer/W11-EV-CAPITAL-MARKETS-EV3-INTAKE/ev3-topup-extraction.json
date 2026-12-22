@@ -1,0 +1,901 @@
+{
+ "extractionId": "W11-EV-CAPITAL-MARKETS-EV3-TOPUP-2026-12-22",
+ "status": "SEALED_SUPPLEMENTARY",
+ "prepared": "2026-12-22",
+ "mandateRef": "ev3-topup-mandate.json (PA both_acts authorisation, tracker SS16.602)",
+ "custody": "evidence/capital-markets-ev3-raw tip b8dccaa8; all 15 swept PDFs SHA-256 verified against ev3-corpus-manifest.json documentBindingAttachedVerified before extraction (13 text-swept; Baroda FY24 + Tata FY24 scan-class ND by text layer; Tata FY25 scan-class)",
+ "pageConvention": "pdfPage = 1-indexed PDF page (calibrated: Axis FY26 trustee AUM text at fitz p5 = sealed locator pdfPage 5)",
+ "methodNotes": {
+  "CM-004": "HDFCAMC sealed formula (SS16.565): 100x(Employee+Other+Fees&commission)/RevenueFromOperations, ex-D&A ex-finance; incl-D&A recorded as sensitivity per record. No issuer in sweep prints a cost-to-income ratio (0 hits all text-swept books) — computed values labelled as such.",
+  "CM-005": "READING RECORDED: mandate text said printed-share-only, written against brokerage discipline (SS16.590: transactional fees-share non-canonical). For AMC sub-segment the sealed HDFCAMC canon (SS16.565, frozen) is COMPUTED_FROM_DISCLOSED_COMPONENTS (MF fee income / revenue). Consistency with the frozen canon governs here: computed identically, labelled COMPUTED_FROM_DISCLOSED_COMPONENTS, definition risk per issuer recorded (aggregate fee line vs HDFC MF-only numerator). PA may direct otherwise; no value is silently promoted.",
+  "CM-002": "Canonical only where closing-basis series completes (3 records, all sealed SS16.598); every other basis (AAUM/QAAUM/Q4-average/mixed) labelled sensitivity. No new canonical completions found.",
+  "CM-006": "NOT_DISCLOSED x15 canonical. Contexts recorded with basis-mismatch reasons (Kotak RTA investor share; Tata institutional segment; Sundaram ETF/industry segment; Axis qualitative). No AUM-derived share computed (PA-007: estimates prohibited; HDFC denominator was issuer-sourced AMFI closing total).",
+  "ownVintage": "Each record uses its own book current-year column; later-book comparatives are sensitivities/context only (SS16.578 discipline), flagged where restatements differ (Sundaram admin FY25 4777.26 own vs 4775.19 comparative; Sundaram FY24 presentation change)."
+ },
+ "records": [
+  {
+   "slotId": "KOTAKMF-FY24",
+   "issuerId": "KOTAKMF",
+   "vintage": "FY24",
+   "sourceFile": "KOTAKAMC_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 346000,
+    "basis": "AAUM FY23-24 Rs3.46 lakh cr (Directors Report)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No closing-basis AUM series in sealed book (AAUM/QAAUM-labelled prints only; cross-book label shift SS16.598); closing-hunt negative",
+    "sensitivityNonCanonical": {
+     "basis": "AAUM-labelled",
+     "note": "SS16.598 flagged mixed-label; no canonical completion"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 31.1902,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 18223.17,
+     "otherExpenses": 17410.62,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 1455.78,
+     "revenueFromOperations": 114246.8,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "No separate fees&commission-expense line on P&L face (expense notes not split-read); feesExp=0, sensitivity: any fees expense inside Other expenses would raise CM-004",
+    "sensitivityInclDA": {
+     "valuePct": 32.4644,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 39,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 81.0846,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 92636.57,
+     "numeratorLabel": "Fees income (P&L line ii)",
+     "revenueFromOperations": 114246.8
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Kotak fee line aggregates MF+PMS/advisory (broader than HDFC MF-only numerator); residual (interest+FV gain) incl. PMS fees sits in denominator lines",
+    "locator": {
+     "pdfPage": 39,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Only entity-share print is RTA unique-investor-basis (12.2%, pdfp7 Directors Report: \"Basis the RTA data, KMMF has 54.21 lakh unique investors ... market share has increased marginally to 12.2%\"). Sealed CM-006 canon is closing-AUM-basis share with AMFI denominator (HDFC 11.4% class); AAUM-share computes ~6.3% (3.46L/54.88L Q4 industry) confirming non-AUM basis. Basis mismatch -> context only.",
+    "contextNonCanonical": {
+     "printedPct": 12.2,
+     "pdfPage": 7
+    }
+   }
+  },
+  {
+   "slotId": "KOTAKMF-FY25",
+   "issuerId": "KOTAKMF",
+   "vintage": "FY25",
+   "sourceFile": "KOTAKAMC_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 487000,
+    "basis": "QAAUM-labelled Rs4.87 lakh cr FY2024-25 (vs 3.84 FY24 comparative, same book)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No closing-basis series (QAAUM-labelled 487000 vs FY24 comparative 384000 same book = QAAUM-basis growth, not closing canon); closing-hunt negative",
+    "sensitivityNonCanonical": {
+     "basis": "QAAUM-labelled same-book",
+     "valuePct": 26.8229
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 30.1502,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 23338.35,
+     "otherExpenses": 22141.96,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 1616.33,
+     "revenueFromOperations": 150845.81,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "No separate fees&commission-expense line on P&L face; feesExp=0 (see FY24 mapping note)",
+    "sensitivityInclDA": {
+     "valuePct": 31.2217,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 42,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 86.3555,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 130263.65,
+     "numeratorLabel": "Fees income (P&L line ii)",
+     "revenueFromOperations": 150845.81
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Aggregate fee line (MF+PMS/advisory); broader than HDFC MF-only numerator",
+    "locator": {
+     "pdfPage": 42,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "RTA unique-investor-basis print only (12.1% to 12.4%, pdfp7); basis mismatch vs closing-AUM canon (AAUM-share ~7.4%); FY24 comparative 12.1 here vs 12.2 own-vintage FY24 book — own-vintage governs, both non-canonical",
+    "contextNonCanonical": {
+     "printedPctRange": [
+      12.1,
+      12.4
+     ],
+     "pdfPage": 7
+    }
+   }
+  },
+  {
+   "slotId": "KOTAKMF-FY26",
+   "issuerId": "KOTAKMF",
+   "vintage": "FY26",
+   "sourceFile": "KOTAKAMC_FY 2025-26.pdf",
+   "CM-001": {
+    "valueINRcr": 570000,
+    "basis": "AAUM Rs5.70 lakh cr FY2025-26 AMC AR p.6 (FY25 comparative 4.69 lakh cr same book)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No closing-basis prints (AAUM-labelled series only); closing-hunt negative (hits are NPS/AIF contexts)",
+    "sensitivityNonCanonical": {
+     "basis": "AAUM same-book (570000 vs comparative 469000)",
+     "valuePct": 21.5352
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 32.0248,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 28331.99,
+     "otherExpenses": 27585.02,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 2225.67,
+     "revenueFromOperations": 174605.33,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "No separate fees&commission-expense line on P&L face; feesExp=0",
+    "sensitivityInclDA": {
+     "valuePct": 33.2995,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 41,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 91.1244,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 159108.07,
+     "numeratorLabel": "Fees income (P&L line ii)",
+     "revenueFromOperations": 174605.33
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Aggregate fee line (MF+PMS/advisory)",
+    "locator": {
+     "pdfPage": 41,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No market-share print of any basis in FY26 AMC AR (full-text sweep 0 hits)",
+    "contextNonCanonical": {
+     "note": "FY24/FY25 RTA prints do not carry forward; no estimation from AUM levels (PA-007)"
+    }
+   }
+  },
+  {
+   "slotId": "AXISMF-FY24",
+   "issuerId": "AXISMF",
+   "vintage": "FY24",
+   "sourceFile": "AXISAMC_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 275166,
+    "basis": "Q4 category-sum AUM Mar-2024",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Book basis is Quarterly Average AUM (275166 Q4 sum); no closing-AUM print (closing-hunt 0 hits); FY23 closing not sealed for growth base",
+    "sensitivityNonCanonical": {
+     "basis": "cross-basis to FY25 closing",
+     "valuePct": 11.5654,
+     "note": "Q4-average base vs closing current — mixed-basis, non-canonical"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 41.6648,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 277.15,
+     "otherExpenses": 248.88,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 27.95,
+     "revenueFromOperations": 1262.53,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "No separate fees&commission-expense line on P&L face; feesExp=0",
+    "sensitivityInclDA": {
+     "valuePct": 43.8786,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 34,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 85.1996,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 1075.67,
+     "numeratorLabel": "Asset management services (P&L line)",
+     "revenueFromOperations": 1262.53
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Aggregate AMS line (MF+PMS/advisory as presented)",
+    "locator": {
+     "pdfPage": 34,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Qualitative only (\"decline in market share\", pdfp7 Directors Report); no % print",
+    "contextNonCanonical": {
+     "pdfPage": 7,
+     "quote": "subsequent decline in market share"
+    }
+   }
+  },
+  {
+   "slotId": "AXISMF-FY25",
+   "issuerId": "AXISMF",
+   "vintage": "FY25",
+   "sourceFile": "AXISAMC_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 306990,
+    "basis": "Closing AUM Mar-2025 category table total",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "FY25 closing printed (306990) but FY24 closing base absent from sealed books (FY24 book is Q4-average basis; FY25 book prints no Mar-24 closing comparative) — series incomplete, fail-closed",
+    "sensitivityNonCanonical": {
+     "basis": "cross-basis",
+     "valuePct": 11.5654
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 40.45,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 321.74,
+     "otherExpenses": 263.3,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 36.42,
+     "revenueFromOperations": 1446.33,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Standalone P&L pdfp32; no separate fees&commission line; feesExp=0. FY24 comparative column ties FY24-book own-vintage exactly (277.15/248.88/1262.53)",
+    "sensitivityInclDA": {
+     "valuePct": 42.9681,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 32,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 87.9412,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 1271.92,
+     "numeratorLabel": "Asset management services (P&L line)",
+     "revenueFromOperations": 1446.33
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Aggregate AMS line",
+    "locator": {
+     "pdfPage": 32,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Qualitative only (\"market share in retail distribution\", pdfp9); no entity % print",
+    "contextNonCanonical": {
+     "pdfPage": 9
+    }
+   }
+  },
+  {
+   "slotId": "AXISMF-FY26",
+   "issuerId": "AXISMF",
+   "vintage": "FY26",
+   "sourceFile": "AXISAMC_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 323683.72,
+    "basis": "Closing AUM 31-Mar-2026 trustee report (AAUM 359741.54 context)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "CANONICAL_SEALED_SS16.598",
+    "valuePct": 5.4379,
+    "reason": "Closing-basis pair across sealed books (+5.4379%)",
+    "cite": "ev3-extraction.json SS16.598"
+   },
+   "CM-004": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No AMC financial statements in sealed book (954pp Axis Mutual Fund annual report): 0 pages contain \"revenue from operations\" or \"Statement of Profit and Loss\" (full-text proof); standalone P&L absent, fail-closed",
+    "locatorNote": "sweep over all 954pp text layer"
+   },
+   "CM-005": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Same absence as CM-004 — no AMC P&L/fee lines in MF-report book",
+    "locatorNote": "sweep over all 954pp text layer"
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "0 market-share hits in 954pp (full-text sweep)"
+   }
+  },
+  {
+   "slotId": "SUNDARAMAMC-FY24",
+   "issuerId": "SUNDARAMAMC",
+   "vintage": "FY24",
+   "sourceFile": "SUNDARAMAMC_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 57334.33,
+    "basis": "AAUM precise (closing/net assets 55654.65 context)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "FY23 closing base not sealed (EV-3 custody starts FY24); closing-hunt hit is Category-III AIF fund AUM (segment context)",
+    "sensitivityNonCanonical": {
+     "basis": "AAUM",
+     "valuePct": 12.9274,
+     "appliesTo": "FY25 growth (sealed sensitivity SS16.598)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 53.6724,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 8406.31,
+     "otherExpenses": 5081.97,
+     "feesAndCommissionExpense": 1370.79,
+     "depreciationExcluded": 3270.77,
+     "revenueFromOperations": 27684.76,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "Brokerage & Marketing Expenses (Note 23) mapped as fees&commission-expense-equivalent (distribution expense); Administrative and other expenses (Note 25) as otherExpenses. Own-vintage FY24 presentation: FV gain sits in Other Income (FY25-book comparative re-presents it inside Revenue: 27684.75+1062.16, Other 2016.70; 1062.16+2016.70=3078.86 ties own-vintage Other Income)",
+    "sensitivityInclDA": {
+     "valuePct": 65.4867,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 100.0,
+    "basis": "Own-vintage FY24-book presentation: Revenue from operations comprises Asset Management Services only (FV gain presented in Other Income) — share 100.00% by presentation construction. Comparative-basis sensitivity (FY25-book presentation): 27684.76/28746.91 = 96.3057% (labelled, not canonical)",
+    "components": {
+     "feeIncomeNumerator": 27684.76,
+     "numeratorLabel": "Asset Management Services (Note 20)",
+     "revenueFromOperations": 27684.76
+    },
+    "sensitivityComparativeBasis": {
+     "valuePct": 96.3052
+    },
+    "locator": {
+     "pdfPage": 33,
+     "source": "Statement of Profit and Loss FY24 book"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Only industry-segment shares printed (ETF market share 12.9% Mar-24, pdfp5) — segment context, never entity CM-006",
+    "contextNonCanonical": {
+     "pdfPage": 5,
+     "printedPct": 12.9,
+     "label": "ETF market share (industry segment)"
+    }
+   }
+  },
+  {
+   "slotId": "SUNDARAMAMC-FY25",
+   "issuerId": "SUNDARAMAMC",
+   "vintage": "FY25",
+   "sourceFile": "SUNDARAMAMC_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 64746.18,
+    "basis": "AAUM (closing 63217.14 context)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "CANONICAL_SEALED_SS16.598",
+    "valuePct": 13.5882,
+    "reason": "Closing/net-assets pair 55654.65 -> 63217.14 (+13.5882%)",
+    "cite": "ev3-extraction.json SS16.598"
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 42.3217,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 9176.3,
+     "otherExpenses": 4777.26,
+     "feesAndCommissionExpense": 1031.87,
+     "depreciationExcluded": 3252.27,
+     "revenueFromOperations": 35408.38,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "Brokerage & Marketing as fees&commission-equivalent (see FY24 mapping); Administrative and other as otherExpenses. FY26-book comparative admin 4775.19 vs own-vintage 4777.26 (Rs2.07 lakh restatement) — own-vintage governs",
+    "sensitivityInclDA": {
+     "valuePct": 51.5067,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 97.1238,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 34389.95,
+     "numeratorLabel": "Asset Management Services (Note 20)",
+     "revenueFromOperations": 35408.38
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). AMS line as presented",
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Industry-segment shares only (ETF 12.6% Mar-25, debt 15.1%, pdfp5); no entity share print",
+    "contextNonCanonical": {
+     "pdfPage": 5,
+     "printedPct": 12.6,
+     "label": "ETF market share (industry segment)"
+    }
+   }
+  },
+  {
+   "slotId": "SUNDARAMAMC-FY26",
+   "issuerId": "SUNDARAMAMC",
+   "vintage": "FY26",
+   "sourceFile": "SUNDARAMAMC_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 72312.38,
+    "basis": "AAUM (closing 66135.06 context)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "CANONICAL_SEALED_SS16.598",
+    "valuePct": 4.6157,
+    "reason": "Closing pair 63217.14 -> 66135.06 (+4.6157%)",
+    "cite": "ev3-extraction.json SS16.598"
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 42.724,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 10290.1,
+     "otherExpenses": 5624.71,
+     "feesAndCommissionExpense": 904.95,
+     "depreciationExcluded": 3153.64,
+     "revenueFromOperations": 39368.42,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "Brokerage & Marketing as fees&commission-equivalent; Administrative and other as otherExpenses",
+    "sensitivityInclDA": {
+     "valuePct": 50.7346,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 97.2124,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 38270.99,
+     "numeratorLabel": "Asset Management Services (Note 20)",
+     "revenueFromOperations": 39368.42
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). AMS line as presented",
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Full-text sweep: 0 market-share hits (FY26 book carries no industry-share section)"
+   }
+  },
+  {
+   "slotId": "BARODABNP-FY24",
+   "issuerId": "BARODABNP",
+   "vintage": "FY24",
+   "sourceFile": "BARODABNP_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 35646,
+    "basis": "MF AAuM Jan-Mar 2024 table (visual read SS16.598)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "FY23 base not sealed; sealed series basis is Jan-Mar quarterly-average AAuM (not closing canon)",
+    "sensitivityNonCanonical": {
+     "basis": "Q4 AAuM",
+     "valuePct": 27.7591,
+     "appliesTo": "FY25 growth (SS16.598 sensitivity)"
+    }
+   },
+   "CM-004": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Sealed FY24 book is a scan (57pp, 0 extractable text chars SS16.598) — P&L components not text-readable; visual ratio sweep not performed (fail-closed). Comparative context from FY25 book printed column recorded as sensitivity only (comparative-in-later-book never promoted, SS16.578 discipline)",
+    "sensitivityComparativeContext": {
+     "employeeBenefits": 6377.73,
+     "otherExpenses": 5220.82,
+     "revenueFromOperations": 12089.83,
+     "valuePctIfComputed": 95.9364,
+     "locator": "FY25 book pdfp28 comparative column"
+    }
+   },
+   "CM-005": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan book (see CM-004). Comparative context: Management fee 11499.72 (FY25 book Note 19 comparative, pdfp45)",
+    "sensitivityComparativeContext": {
+     "valuePctIfComputed": 95.119,
+     "managementFee": 11499.72,
+     "revenueFromOperations": 12089.83
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan book; no entity-share print extracted (SS16.598 visual read covered AUM only)"
+   }
+  },
+  {
+   "slotId": "BARODABNP-FY25",
+   "issuerId": "BARODABNP",
+   "vintage": "FY25",
+   "sourceFile": "BARODABNP_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 45541,
+    "basis": "MF AAuM Jan-Mar 2025 (FY24 comparative ties)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Sealed series is Jan-Mar quarterly-average AAuM; no closing-AUM print in book (closing-hunt 0 hits) — basis mismatch vs closing canon",
+    "sensitivityNonCanonical": {
+     "basis": "Q4 AAuM same-series",
+     "valuePct": 27.7591
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 73.083,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 7946.56,
+     "otherExpenses": 6091.77,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 376.62,
+     "revenueFromOperations": 19208.76,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "No separate fees&commission-expense line on P&L face; feesExp=0",
+    "sensitivityInclDA": {
+     "valuePct": 75.0436,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 28,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 92.4982,
+    "basis": "Management fee (Note 19) as share of Revenue from operations (HDFC CM-005 method); residual = Investment advisory and research fee 1441.00 (also recurring in nature — definition risk carried)",
+    "components": {
+     "feeIncomeNumerator": 17767.76,
+     "numeratorLabel": "Management fee (Note 19)",
+     "revenueFromOperations": 19208.76
+    },
+    "locator": {
+     "pdfPage": 45,
+     "source": "Note 19 Revenue from operations (denominator ties P&L pdfp28)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "0 market-share hits (full-text sweep)"
+   }
+  },
+  {
+   "slotId": "BARODABNP-FY26",
+   "issuerId": "BARODABNP",
+   "vintage": "FY26",
+   "sourceFile": "BARODABNP_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 54608,
+    "basis": "MF AAuM Jan-Mar 2026 (FY25 comparative ties)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Jan-Mar AAuM series only; closing-hunt 0 hits",
+    "sensitivityNonCanonical": {
+     "basis": "Q4 AAuM same-series",
+     "valuePct": 19.9095
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 58.8198,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 9064.15,
+     "otherExpenses": 4763.58,
+     "feesAndCommissionExpense": 0,
+     "depreciationExcluded": 2338.38,
+     "revenueFromOperations": 23508.63,
+     "unit": "INR lakh"
+    },
+    "formulaMapping": "No separate fees&commission-expense line; feesExp=0. Text layer partially garbled (scan-image PDF) — P&L totals cross-tied to Note 21 employee total 9064.15",
+    "sensitivityInclDA": {
+     "valuePct": 68.7667,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 37,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 92.2169,
+    "basis": "Management fee (Note 19) share; residual = Investment advisory and research fee 1828.86 + AIF Fees 0.83",
+    "components": {
+     "feeIncomeNumerator": 21678.94,
+     "numeratorLabel": "Management fee (Note 19)",
+     "revenueFromOperations": 23508.63
+    },
+    "locator": {
+     "pdfPage": 55,
+     "source": "Note 19 — VISUALLY VERIFIED against rendered page image 2026-12-22 (21,678.94+1,828.86+0.83=23,508.63 exact; text layer had misread advisory as 1828.36)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "0 market-share hits (only hit: scheme \"recurring expenses\" accounting-policy text pdfp43 — not a share print)"
+   }
+  },
+  {
+   "slotId": "TATAAMC-FY24",
+   "issuerId": "TATAAMC",
+   "vintage": "FY24",
+   "sourceFile": "TATAAMC_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": null,
+    "basis": "NOT_DISCLOSED sealed SS16.598 (FS-only bundle, scan)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "CM-001 itself ND sealed (FS-only scan bundle); no closing series"
+   },
+   "CM-004": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan bundle: 60pp, 0 text-extractable pages (verified 2026-12-22) — P&L not text-readable; fail-closed (no comparative column exists in any sealed text-layer book for FY24)"
+   },
+   "CM-005": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan bundle — see CM-004 reason"
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan bundle; SS16.598 visual read: auditor report only, no prints"
+   }
+  },
+  {
+   "slotId": "TATAAMC-FY25",
+   "issuerId": "TATAAMC",
+   "vintage": "FY25",
+   "sourceFile": "TATAAMC_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": null,
+    "basis": "NOT_DISCLOSED sealed SS16.598 (FS-only bundle)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "CM-001 ND sealed own-vintage; AAUM comparative exists only in FY26 book (sensitivity SS16.598 +22.9328% FY26 growth)",
+    "sensitivityNonCanonical": {
+     "basis": "AAUM comparative in FY26 book",
+     "note": "217692.18 vs 177082.19 — see FY26 record"
+    }
+   },
+   "CM-004": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Own-vintage FY25 book is scan-class (63pp, 11 text pages = front matter only; P&L not text-readable) — fail-closed. FY25 comparative column in FY26 book (text layer) recorded as context sensitivity only, never promoted",
+    "sensitivityComparativeContext": {
+     "employeeBenefits": 167.23,
+     "otherExpenses": 107.67,
+     "feesAndCommissionExpense": 28.12,
+     "revenueFromOperations": 713.19,
+     "valuePctIfComputed": 42.488,
+     "locator": "FY26 book pdfp33 comparative column (visually verified)"
+    }
+   },
+   "CM-005": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan-class own-vintage book (see CM-004); comparative context only",
+    "sensitivityComparativeContext": {
+     "valuePctIfComputed": 92.699,
+     "feeIncome": 661.12,
+     "revenueFromOperations": 713.19
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Scan-class book; no market-share print in text layer (11 front-matter pages only)"
+   }
+  },
+  {
+   "slotId": "TATAAMC-FY26",
+   "issuerId": "TATAAMC",
+   "vintage": "FY26",
+   "sourceFile": "TATAAMC_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 217692.18,
+    "basis": "AAUM FY26 (FY25 comparative 177082.19 same book)",
+    "cite": "SS16.598 sealed ev3-extraction.json (unchanged)"
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "No closing-AUM print (closing-hunt 0 hits); AAUM series exists (217692.18 vs comparative 177082.19) but basis != closing canon",
+    "sensitivityNonCanonical": {
+     "basis": "AAUM same-book",
+     "valuePct": 22.9328
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 38.3333,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula, SS16.565); no issuer-printed C/I ratio found in sweep (0 hits all books)",
+    "components": {
+     "employeeBenefits": 193.39,
+     "otherExpenses": 110.66,
+     "feesAndCommissionExpense": 20.79,
+     "depreciationExcluded": 21.59,
+     "revenueFromOperations": 847.41,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fee and Commission Expense line (Note 3.24) — cleanest HDFC-formula mapping. VISUALLY VERIFIED pdfp33: expense column sums tie exactly (349.19); text-layer column order was scrambled (dividend FY25 is nil, rental 0.87/0.76)",
+    "sensitivityInclDA": {
+     "valuePct": 40.881,
+     "note": "incl-D&A variant (HDFC sensitivity class; not canonical)"
+    },
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 90.5831,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis, SS16.565: COMPUTED_FROM_DISCLOSED_COMPONENTS; no printed recurring-share % found in any EV-3 book — recurring/annuity sweep hits were scheme-expense/fair-value contexts only)",
+    "components": {
+     "feeIncomeNumerator": 767.61,
+     "numeratorLabel": "Fee Income (Note 3.20)",
+     "revenueFromOperations": 847.41
+    },
+    "definitionNote": "HDFC numerator is MF-only investment management fees (residual PMS/AIF also recurring in nature, share ~100% either way — definition risk carried from SS16.565). Visually verified pdfp33 (revenue column ties: 5.09+49.68+0.87+767.61+24.16=847.41 exact)",
+    "locator": {
+     "pdfPage": 33,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-006": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Only share print is Institutional-Business segment share (\"market share increased to 4.6%\", pdfp3, garbled OCR glyphs) — segment context, not entity closing-AUM share; glyph corruption also bars numeric reliance without visual read",
+    "contextNonCanonical": {
+     "printedPctContext": 4.6,
+     "pdfPage": 3,
+     "label": "Institutional Business (segment)"
+    }
+   }
+  }
+ ],
+ "yield": {
+  "scoredRecords": 0,
+  "bindingConstraint": "CM-006 (entity closing-AUM market-share print absent in all 15 books); secondary: Axis FY26 has no AMC P&L in sealed book; CM-002 canonical on only 3 records",
+  "note": "CM-004 gap closed on 11 records and CM-005 (HDFC-method) on 11 records, but the scorer hard-requires all of CM-002/CM-004/CM-005/CM-006 — yield remains 0. Capital-markets admissible total unchanged at 3 (HDFCAMC FY25/FY26 + MOTILALOFS FY26 per cm006-promotion-act)."
+ },
+ "fingerprint": {
+  "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. fingerprint object",
+  "sha256": "7ad7ff352541f84c0ce06b7a0ab6f46f18044755a3be0f601c467a837a1503cc"
+ }
+}

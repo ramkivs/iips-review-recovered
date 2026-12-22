@@ -42,7 +42,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261",
+  "digest": "915c2eee8441b8e4e660823510320111dd65bcc63ccfa89d1b5eb3e161544661",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -521,82 +521,79 @@
       ]
     },
     {
-      "blocking": [
-        "E-06",
-        "E-07"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.capital-markets",
-      "entered": false,
-      "entryCriteriaSatisfied": "6 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -605,7 +602,9 @@
         "E-04",
         "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-06",
+        "E-07"
       ]
     },
     {
@@ -697,7 +696,7 @@
       ]
     }
   ],
-  "enginesEntered": 3,
+  "enginesEntered": 4,
   "enginesVerified": 0,
   "entryCriteria": [
     {
@@ -904,15 +903,15 @@
     {
       "engineId": "sector.capital-markets",
       "id": "E-06",
-      "reason": "0 real observations; floor 8; no dataset digest: the set is not frozen; 0 band families exercised; floor 5; 0 fiscal years; floor 2; 0 distinct sub-segment(s) represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "8 observations frozen under 7be288aa",
+      "satisfied": true,
       "scope": "engine"
     },
     {
       "engineId": "sector.capital-markets",
       "id": "E-07",
-      "reason": "no computed bound: CMK-R1",
-      "satisfied": false,
+      "reason": "1/1 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -1301,7 +1300,7 @@
       "verificationTreatment": "Verify the citation chain on the frozen set’s evidence record: PA-PH-A-03 §9.1(7) enumerates the scores, §9.2 withholds implementation, and the PHASEA-IMPL grant supplies it. The verifier confirms no runtime path reads scores from anywhere but the enrolled calibration."
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -1357,10 +1356,10 @@
     "specificationDigestScope"
   ],
   "supersedes": {
-    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev6-168a741b.json",
-    "digest": "168a741b38dc10068314eb4c07839889a9e4f61e215a4cb6fd7688767317808a",
-    "note": "Revision 6 (168a741b…, archived) superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 7 (Phase 0, 2026-12-21) generalises the gate from three engines to seven: the Wave-3 (G-3) v3.0.0 generations (Insurance IES-007, Capital Markets IES-008, Energy IES-011, Utilities IES-012) are admitted as PENDING_VERIFICATION under PA-W11-VER-01 with declared observation floors (insurance 8/6, utilities 12/7, capital-markets 8/5, energy 12/9 — observations/band-families, 2 fiscal years each), four named sector-coverage executors, and five bound-only residuals (IN-R1, IN-R2, UT-R1, CMK-R1, EN-R1). E-03 is per-engine since Rev 7 (original three: PA-W11-SCORE-01 ratification blocks; Wave-3: SCORE-02/04/05/07 governance.authority citations); E-01’s criterion count is derived from the rebuilt evidence (77 = 11 x 7) rather than typed. Basis moves to Acceptance Revision 10 / Ladder Revision 10; the A13 manifest remains Revision 14 byte-unchanged. Entry criteria semantics, V-08 (RD-01), V-09, V-10 (RD-04), V-12 (RD-05) and the Revision 2 hospitality HM-008 waiver are carried forward unchanged; Revision 2 remains parented to Revision 1 and is not superseded. Admission is not verification: every Wave-3 engine fails E-06 (and E-07) until its frozen corpus and bounded residuals exist.",
-    "revision": 6
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev7-41fad3cf.json",
+    "digest": "41fad3cfaf7dda4823ff4bc57311db958727704f653e6ef8f48a9eb541c47261",
+    "note": "Revision 7 (41fad3cf…, archived) superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 8 (2026-12-22) admits the first Wave-3 E-06 entry: sector.capital-markets entered with 8 sealed real-issuer observations (dataset 7be288aa…) and CMK-R1 signed BOUNDED at 3.0; observation floors, the five bound-only Wave-3 residuals, per-engine E-03 and all other Revision 7 semantics are carried forward unchanged. Admission is not verification for the remaining Wave-3 engines: insurance, utilities and energy still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.",
+    "revision": 7
   },
   "workItem": "W11-DE"
 }

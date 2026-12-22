@@ -1,0 +1,185 @@
+{
+  "templateId": "PA-W11-VER-01-VR",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 8,
+  "engineId": "sector.capital-markets",
+  "candidate": {
+    "sha": "c4bc5defe3284cd632791e76149eb593a24ddeff",
+    "acceptanceDigest": "57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c",
+    "ladderDigest": "2e5125649cec4fe47d6158788fc2dfcc20dab5d7129a7d361d33389a93bbf7e5",
+    "manifestDigest": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "frozenAt": "2026-12-22",
+    "frozenBy": "Principal / Program Authority (Ramki)"
+  },
+  "entry": [
+    {
+      "id": "E-01",
+      "satisfied": true,
+      "criterion": "Acceptance evidence rev10, deterministic, 77/77 machine-checked",
+      "finding": "Acceptance Revision 10 rebuilds deterministically: 77 criteria (11 x 7 engines), 77 pass, 0 open, 0 fail; gate basis acceptance digest 57b5c1aa… is the live builder digest (checker section 3).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/v3-acceptance-evidence-rev10.json"
+    },
+    {
+      "id": "E-02",
+      "satisfied": true,
+      "criterion": "A13 manifest reproduces and the pins hold",
+      "finding": "PA-W11-A13-V3-MANIFEST Revision 14 rebuilds to digest ff818db0… (25 paths, 0 barrels); every pinned content hash and blob still matches the working tree (checker section 3, A13 guard).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json"
+    },
+    {
+      "id": "E-03",
+      "satisfied": true,
+      "criterion": "Scores stand under a cited per-engine instrument",
+      "finding": "CapitalMarketsCalibrationV3 governance.authority cites PA-W11-SCORE-02 / IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08; ladder rev10 per-engine instrument for sector.capital-markets is PA-W11-SCORE-02 with laddersMatchEmitted true — the declared ladder is exactly the set the engine can emit.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/ratified-score-ladder-rev10.json"
+    },
+    {
+      "id": "E-04",
+      "satisfied": true,
+      "criterion": "Candidate is a recorded commit whose artifacts reproduce",
+      "finding": "State candidate block records commit 289d7b19e90895a816a3ece372ae1b127efb0e47 with frozen=true; this record pins candidate c4bc5def (SS16.609 corpus-freeze commit) whose dataset, gate basis and manifest digests rebuild from that commit (checker sections 1 and 3).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-05",
+      "satisfied": true,
+      "criterion": "Version union resolves safely and fails loudly",
+      "finding": "Every declared engine version resolves to its own registry entry through the live registry; an unrecognised version throws (checker D-1 assertion and registry getters getEngineEntryV3 / isRegisteredEngineV3).",
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts"
+    },
+    {
+      "id": "E-06",
+      "satisfied": true,
+      "criterion": "Frozen dataset admitted with floors, audit and deterministic regeneration",
+      "finding": "Frozen dataset (healthcare Rev-7 shape) with 8 sealed observations; floors 8 observations / 3 fiscal years / 5 band families / 2 sub-segments (asset-management x7, brokerage x1) / genuine NOT_APPLICABLE x2 fields on MOTILALOFS FY26 (CM-001, CM-002), estimatedObservations 0; audit 100% sample at 100% agreement (23 derived recomputed in build, 15 direct page-verified at extraction seal); corpus script regenerates byte-identically in two runs; datasetDigest 7be288aa….",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json"
+    },
+    {
+      "id": "E-07",
+      "satisfied": true,
+      "criterion": "Every residual carries a computed, reproducible bound",
+      "finding": "CMK-R1 is the sole capital-markets residual: signed BOUNDED at 3.0 with boundBasis, evidencePath and reproduction command in the state of record; bound recomputed at corpus build (formula == empirical rescore delta).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-08",
+      "satisfied": true,
+      "criterion": "Gate specification published and reproducible",
+      "finding": "Gate Revision 8 specification digest 915c2eee… reproduces from scripts/lib/w11deGate.ts; template and gate document present and in agreement (checker sections 1 and 6).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    }
+  ],
+  "exit": [
+    {
+      "id": "V-01",
+      "criterion": "Contract and determinism re-demonstrated from the frozen candidate",
+      "finding": "Read-only two-run replay of the corpus generator: byte-identical outputs across runs (hash-compared); every composite and pillar finite within 0..100; sealed outputs reproduce exactly (composite plus five pillars per observation: 84.6 / 83.1 / 70.6 / 80.1 / 81.6 / 80.1 / 78.6 / 78.6); outputs carry engine 3.0.0 / calibration 3.0.0; manifest basis digest current via the checker."
+    },
+    {
+      "id": "V-02",
+      "criterion": "Thresholds re-derived independently",
+      "finding": "Every declared threshold re-derived against the running engine by boundary probes at cut-1e-6 / cut / cut+1e-6 (14/14 cuts: CM-001 ladder 50000/200000/500000, CM-002 5/10/20, CM-004 50/60/70, CM-005 50/70, CM-006 5/10/15); every ratified rung is reachable by an exact probe value, and no probe emits an undeclared rung."
+    },
+    {
+      "id": "V-03",
+      "criterion": "Boundary adjudication at every threshold",
+      "finding": "14/14 probes at cut-1e-6 / cut / cut+1e-6: the rung changes exactly on the declared side of each cut — inclusive at 50000/200000/500000 (CM-001), 5/10 (CM-002), 50/60/70 (CM-004), 50 (CM-005), 5/10/15 (CM-006); strict above the cut at 20 (CM-002, bandAum >20) and 70 (CM-005, bandRecur >70) — no off-by-one rung, no off-ladder rung, direction respected on both sides."
+    },
+    {
+      "id": "V-04",
+      "criterion": "NOT_APPLICABLE and renormalisation on real data",
+      "finding": "Real NOT_APPLICABLE on MOTILALOFS FY26: CM-001 and CM-002 declared genuine NOT_APPLICABLE through the engine guard (PA-B4-NA-02); franchise and growth both renormalise to the CM-006 band alone (60 at CM-006 8.5) and the composite equals the hand computation to 1e-9 (0.25x70 + 0.20x60 + 0.20x78 + 0.20x60 + 0.15x90 = 70.6 = engine). An absent AUM reports NA, never a zero read (a supplied 0 would band 40; the guard declaration is what fires)."
+    },
+    {
+      "id": "V-05",
+      "criterion": "Posture verified at adjudication time",
+      "finding": "Posture at adjudication: registry status VERIFIED through this record (W-R2 flip in the same act), liveQualificationAllowed false, routingEligible false, isCertifiedV3Engine false; zero CERTIFIED engines and no CERTIFIED_ENGINES_V3.ts; calibration governance remains PENDING_VERIFICATION / liveQualificationAllowed false / certified false; readinessCertificate cites this record and both carried bounds (CMK-R1 3.0, LIM-V09-SINGLE-SIDED 1)."
+    },
+    {
+      "id": "V-06",
+      "criterion": "Weight and segment tables verified",
+      "finding": "Single fixed five-pillar profile (earnings-quality 0.25, growth 0.20, profitability 0.20, franchise 0.20, operating-efficiency 0.15) summing to 1.0 exactly in the enrolled calibration; declared sub-segment selectors: applicable {asset-management, amc, asset-manager, mutual-fund} and the PA-B4-NA-02 not-applicable set {brokerage, broking, investment-banking, infrastructure, exchange, depository, distribution-wealth, wealth-management, wealth} — every declared selector resolves through the guard; an undeclared selector throws unresolved rather than defaulting."
+    },
+    {
+      "id": "V-07",
+      "criterion": "Defect closure re-measured on real observations",
+      "finding": "The v1.0.0/v2.0.0 CM-001 defect (percentage bands 5/10/15 applied to a rupee-crore amount, emitting 90 for every AMC above INR 15 crore) is closed on real data: the 3 corpus records with CM-001 below 500000 (NIPPONINDIA FY24 431332, ABSLAMC FY25 381724, ABSLAMC FY26 435866) read ladder 75 against the pre-correction 90 — strictly below, recovery blocked; the ladder is applied at exactly one point (bandCm001) so no path re-emits 90 below 500000."
+    },
+    {
+      "id": "V-08",
+      "criterion": "Ratified-ladder conformance on real data",
+      "finding": "Real emitted band rungs {60, 70, 75, 90} are a subset of the ratified ladder [35, 40, 60, 70, 75, 90]; boundary probes emit the remaining rungs (35 at CM-004 >= 70, 40 at CM-001 < 50000), so probe union real equals the ladder as sets; ratifiedScores equal the calibration-emittable set (laddersMatchEmitted true). Both clauses hold simultaneously."
+    },
+    {
+      "id": "V-09",
+      "criterion": "W-R4 observation audit",
+      "finding": "All floors hold: 8 real observations, 3 fiscal years, 5 band families, 2 distinct sub-segments, genuine NOT_APPLICABLE path on 1 record (2 fields), estimatedObservations 0; audit at 100% sample with 100% agreement (23/38 derived recomputed from sealed inputs in build; direct values and locators page-verified at extraction seals SS16.564-565, SS16.588, SS16.606-608). Band coverage: CM-001, CM-002, CM-005 and CM-006 each exercise both sides of at least one declared threshold on real issuer values; CM-004 is single-rung on this cohort (all 8 values 19.94-42.81 < 50, rung 90) and is carried as LIM-V09-SINGLE-SIDED (bound 1) — its switches are proven against the running engine under V-02/V-03. ABSLAMC FY24 was audited and rejected fail-closed (CM-002 NOT_DISCLOSED), recorded under observations.rejectedObservations."
+    },
+    {
+      "id": "V-10",
+      "criterion": "Refusal and NIL behaviour exercised on real data",
+      "finding": "Refusals are loud on real inputs: the excluded sealed record ABSLAMC FY24 throws ‘missing-or-invalid required field CM-002’ under the pinned engine (SS16.608 replay) and was excluded from the frozen set rather than imputed; an unavailable required input throws the same named error, a supplied value beside an NA declaration throws na-field-value-contradiction, an undeclared sub-segment throws unresolved, and a negative CM-001 throws invalid-negative. NOT_DISCLOSED is never scored as zero anywhere in the set (0 estimated observations). Capital-markets declares no ROIC/PBT or NIL-period metric in CM-001..CM-006, so no NIL branch exists to fire."
+    },
+    {
+      "id": "V-11",
+      "criterion": "Residual dispositions verified as bounded",
+      "finding": "CMK-R1 recomputed independently of the corpus script: franchise(NA path) on MOTILALOFS FY26 equals the CM-006 band alone (60), and the bound |90-60|/2 x 0.20 = 3.0 equals both the empirical rescore delta (73.6-70.6 with CM-001 supplied at the top band) and the state signed bound — reproduced by summary.cmkR1; no residual remains OPEN or boundless for this engine."
+    },
+    {
+      "id": "V-12",
+      "criterion": "No score inflation against v1.0.0",
+      "finding": "38/38 populated non-retired paired cells (the 8 frozen records’ supplied inputs): zero inflated cells — 35 cells emit the identical band under v3.0.0 and v1.0.0, and the 3 CM-001 cells below INR 500000 emit strictly lower bands under v3 (75 vs the defective v1 read 90) under the explicitly ratified PA-W11-SCORE-02 ladder change, the rung value set {40,60,75,90} being unchanged. The two NA-declared Motilal cells are guard-declared, not populated, and are excluded from the paired set by construction."
+    },
+    {
+      "id": "V-13",
+      "criterion": "Evidence bundle complete and reproducible",
+      "finding": "Gate spec digest 915c2eee… and template digest reproduce from their builders; acceptance-rev10 digest 57b5c1aa…, ladder-rev10 digest 2e512564… and manifest-rev14 digest ff818db0… reproduce; all 8 observation files, the frozen dataset (7be288aa…), the corpus summary, the audit transcript and the corpus generator (two runs byte-identical) are hashed in the replay; w11-de-check PASS at Revision 8 with capital-markets ENTERED is the closing reproduction."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-CMKR1-FRANCHISE-NA",
+      "subject": "CMK-R1 CM-001 NOT_APPLICABLE franchise renormalisation (PA-B4-NA-02)",
+      "bound": 3,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 3.0 points if the non-AMC renormalised franchise read (CM-006 band alone) were replaced by the two-read AMC form at the top CM-001 band — worst case on this set MOTILALOFS FY26 (|90-60|/2 x 0.20; formula == empirical rescore delta 73.6-70.6). The NA path is proven on real non-AMC data; the bound travels with the record until CM-001 availability is governed for the frozen set."
+    },
+    {
+      "id": "LIM-V09-SINGLE-SIDED",
+      "subject": "V-09 single-sided family: CM-004 cost-to-income is single-rung on the frozen cohort (all 8 observations < 50, rung 90)",
+      "bound": 1,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "CM-001, CM-002, CM-005 and CM-006 each exercise both sides of at least one declared threshold on real issuer values; CM-004 emits only rung 90 (values 19.94-42.81). Every CM-004 switch is proven against the running engine (V-02/V-03) and ladder conformance holds (V-08). Carried until a frozen observation exercises CM-004 >= 50."
+    }
+  ],
+  "observations": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 3,
+    "bandFamiliesExercised": 5,
+    "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
+    "auditSamplePercent": 100,
+    "auditAgreementPercent": 100,
+    "rejectedObservations": [
+      "CM006-ABSLAMC-FY24 — CM-002 NOT_DISCLOSED fail-closed (engine refuses; excluded from the frozen set, SS16.608)"
+    ]
+  },
+  "outcome": {
+    "approvedAt": "2026-12-22",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Eight sealed real-issuer observations were admitted through the PA-W11-VER-01 Revision-8 entry criteria (E-01..E-08, all satisfied): acceptance rev10 77/77, A13 manifest rev14 (25 paths) with pins current, ladder rev10 with ratifiedScores equal to the calibration-emittable set and PA-W11-SCORE-02 cited as the capital-markets instrument, state Rev 8 carrying the corpus block and the signed CMK-R1 bound, frozen dataset with floors 8/3/5 and 2 sub-segments, CMK-R1 recomputed (3.0, formula == empirical rescore) and carried as a signed BOUNDED disposition, and gate spec 915c2eee… with sector.capital-markets ENTERED 8/8 as the first Wave-3 entry. Exit criteria V-01..V-13 were adjudicated against the running V3 engine: two-run determinism, 14/14 boundary cuts exact, NA renormalisation hand-verified (MOTILALOFS 70.6), the CM-001 percentage-scale defect demonstrably closed on real records (3 records strictly below the pre-correction read, 0 inflated paired cells of 38), and refusal behaviour exercised on a real excluded record (ABSLAMC FY24 throws on missing CM-002; nothing imputed). The verdict is VERIFIED WITH LIMITATIONS: CMK-R1 bound 3.0 and LIM-V09-SINGLE-SIDED bound 1 (CM-004 single-rung on this cohort) travel with the record; no certification, routing, calibration governance change, or version promotion is granted by this record.",
+    "registryEligible": true,
+    "verdict": "VERIFIED WITH LIMITATIONS"
+  },
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+  },
+  "instructions": "If any finding, limitation, or observation below is not understood, pause and ask the Principal before proceeding. This record records what was verified, not what was assumed; re-verification must start from the primary documents, never from this record.",
+  "attestation": {
+    "signedAt": "2026-12-22",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "On 2026-12-22 I examined the eight sealed real-issuer observations in docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22 (HDFCAMC x2, MOTILALOFS, NIPPONINDIA x3, ABSLAMC x2 across FY2024, FY2025 and FY2026 — the ninth sealed screen record, ABSLAMC FY24, excluded fail-closed on CM-002), the frozen dataset, the corpus generator and its audit transcript (23/38 derived recompute in build, 100% sample at 100% agreement), verification-state.json Revision 8 with the signed CMK-R1 bound, the Revision-8 gate specification with sector.capital-markets ENTERED 8/8, the A13 manifest and acceptance/score-ladder evidence, and the read-only verification probes (boundary cuts, paired v1 cells, hand computation) recorded in the exit findings. I found every entry criterion satisfied and every exit criterion V-01..V-13 satisfied (V-09 with the CM-004 single-rung limitation carried), and I found no certification, routing, calibration governance change, or version promotion granted anywhere in the record chain. I signed this record; I am accountable for what it says."
+  },
+  "digest": "e93f8be76a06eef73cab6a95e38cb954bb32f4f6397d700bded6086537606159"
+}

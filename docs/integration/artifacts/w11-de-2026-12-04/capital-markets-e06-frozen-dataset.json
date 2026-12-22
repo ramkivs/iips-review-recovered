@@ -1,0 +1,825 @@
+{
+  "schema": "CM-E06-FROZEN-DATASET-V1",
+  "status": "FROZEN_WITH_QUALIFICATIONS",
+  "engineId": "sector.capital-markets",
+  "engineVersion": "3.0.0",
+  "calibrationProfile": "capital-markets-calibration-3.0.0",
+  "frozenAt": "2026-12-22",
+  "frozenBy": "W11-EV-CAPITAL-MARKETS-E06 — arena projection of sealed extractions (HDFCAMC freeze SS16.564-565; CM E-06 seal SS16.588 + CM-006 promotion act SS16.602; CM006-screen seal SS16.606 as resealed SS16.608 fp 59581396…), page-verified at extraction; reviewed 2026-12-22",
+  "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
+  "digestBasis": "sha256 over the canonical (key-sorted) projection of the eight sealed records: recordId, workItem, source document SHA-256s, recordDigest, composite, coverage, extraction count, genuine NOT_APPLICABLE and MISSING dispositions, sub-segment",
+  "observationsArchive": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22",
+  "audit": {
+    "samplePercent": 100,
+    "agreementPercent": 100,
+    "method": "every DERIVED value recomputed from sealed inputs at build; every DIRECT value taken from a sealed extraction whose locator was page-verified at extraction seal; every composite reproduced by the pinned V3 engine from the sealed inputs",
+    "transcript": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/capital-markets-e06-audit-transcript-2026-12-22.txt"
+  },
+  "floors": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 3,
+    "bandFamiliesExercised": 5,
+    "distinctSubSegments": 2,
+    "subSegmentsExercised": [
+      "asset-management",
+      "brokerage"
+    ],
+    "cmkR1NaPathObservations": 1,
+    "estimatedObservations": 0
+  },
+  "candidate": {
+    "observations": [
+      {
+        "recordId": "HDFCAMC-FY2025-OBSERVATION-01",
+        "issuer": "HDFC Asset Management Company Limited",
+        "identifier": "HDFCAMC",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-extraction.json",
+        "documentSha256": [
+          "80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8"
+        ],
+        "recordDigest": "34539cb1f946f858f2e1cad5ddac9525204b5e9728b8e9fbb1fb9358ace901a5",
+        "composite": 84.6,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 82.5,
+          "profitability": 78,
+          "franchise": 82.5,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 754453,
+          "CM-002": 24.22,
+          "CM-004": 20.13,
+          "CM-005": 99.54,
+          "CM-006": 11.5
+        },
+        "extractions": [
+          {
+            "extractionId": "HDFCAMC-FY25-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 754453,
+            "unit": "INRcr",
+            "page": 17,
+            "quote": "closing AUM 7,54,453 (Performance Snapshot table)"
+          },
+          {
+            "extractionId": "HDFCAMC-FY25-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 24.22,
+            "unit": "%",
+            "page": 17,
+            "derivation": "100 x (closing AUM period / closing AUM prior - 1) from printed levels",
+            "inputs": {
+              "priorLevel": 607342,
+              "currentLevel": 754453
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY25-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 20.13,
+            "unit": "%",
+            "page": 61,
+            "derivation": "100 x (employee + other expenses + fees & commission) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 388.25,
+              "other": 311.89,
+              "feesCommission": 3.86,
+              "revenue": 3498.03
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY25-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 99.54,
+            "unit": "%",
+            "page": 61,
+            "derivation": "100 x MF investment management fees / revenue from operations (MD&A prints)",
+            "inputs": {
+              "mfFees": 3481.91,
+              "revenue": 3498.03
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY25-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 11.5,
+            "unit": "%",
+            "page": 89,
+            "quote": "market share of 11.5%% based on closing AUM (Directors Report)"
+          }
+        ],
+        "sealDigest": "bad8a7bfcbecd13389509ecf3f6996837be38e451933bcf07bc10e3126380b47"
+      },
+      {
+        "recordId": "HDFCAMC-FY2026-OBSERVATION-01",
+        "issuer": "HDFC Asset Management Company Limited",
+        "identifier": "HDFCAMC",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-extraction.json",
+        "documentSha256": [
+          "80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8"
+        ],
+        "recordDigest": "a9e5e5cb41a38cccccf0aee03f3f6325dd8f391d10a1ff99f27e961f9043c3f8",
+        "composite": 83.1,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 75,
+          "profitability": 78,
+          "franchise": 82.5,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 843994,
+          "CM-002": 11.87,
+          "CM-004": 19.94,
+          "CM-005": 99.63,
+          "CM-006": 11.4
+        },
+        "extractions": [
+          {
+            "extractionId": "HDFCAMC-FY26-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 843994,
+            "unit": "INRcr",
+            "page": 17,
+            "quote": "closing AUM 8,43,994 (Performance Snapshot table)"
+          },
+          {
+            "extractionId": "HDFCAMC-FY26-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 11.87,
+            "unit": "%",
+            "page": 17,
+            "derivation": "100 x (closing AUM period / closing AUM prior - 1) from printed levels",
+            "inputs": {
+              "priorLevel": 754453,
+              "currentLevel": 843994
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY26-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 19.94,
+            "unit": "%",
+            "page": 61,
+            "derivation": "100 x (employee + other expenses + fees & commission) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 480.88,
+              "other": 334.32,
+              "feesCommission": 5.91,
+              "revenue": 4118.53
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY26-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 99.63,
+            "unit": "%",
+            "page": 61,
+            "derivation": "100 x MF investment management fees / revenue from operations (MD&A prints)",
+            "inputs": {
+              "mfFees": 4103.15,
+              "revenue": 4118.53
+            }
+          },
+          {
+            "extractionId": "HDFCAMC-FY26-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 11.4,
+            "unit": "%",
+            "page": 76,
+            "quote": "market share of 11.4%% based on closing AUM (Directors Report)"
+          }
+        ],
+        "sealDigest": "205e6a16b1cf9485c826e92f799e43d6d6e0fc69e5e046d07f33096aa4583a4b"
+      },
+      {
+        "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+        "issuer": "Motilal Oswal Financial Services Limited",
+        "identifier": "MOTILALOFS",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/capital-markets-e06-raw/MOTILALOFS_FY26.pdf",
+        "documentSha256": [
+          "1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0"
+        ],
+        "recordDigest": "e78900ed94a01e1c1eed9b5ed0a9e1c7c2a44dee1cd9d9a4fbfd12621344ec6f",
+        "composite": 70.6,
+        "coverage": {
+          "present": 3,
+          "required": 5,
+          "ratio": 0.6,
+          "missingFields": [
+            "CM-001",
+            "CM-002"
+          ]
+        },
+        "pillars": {
+          "earnings-quality": 70,
+          "growth": 60,
+          "profitability": 78,
+          "franchise": 60,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "brokerage",
+        "genuineNotApplicable": [
+          {
+            "field": "CM-001",
+            "presence": "NOT_APPLICABLE",
+            "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+            "note": "GENUINE NOT_APPLICABLE — brokerage/distribution business model reports no AUM (PA-B4-NA-02 non-AMC subsegments; intake CM_AUM lock NOT_APPLICABLE_NON_AMC); the metric is structurally undefined, not undisclosed. Franchise renormalises to 100% CM-006."
+          },
+          {
+            "field": "CM-002",
+            "presence": "NOT_APPLICABLE",
+            "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+            "note": "GENUINE NOT_APPLICABLE — with no AUM base there is no AUM growth to measure (PA-B4-NA-02); growth renormalises to 100% CM-006. Not missing evidence."
+          }
+        ],
+        "missing": [],
+        "input": {
+          "CM-004": 42.8054,
+          "CM-005": 60,
+          "CM-006": 8.5
+        },
+        "extractions": [
+          {
+            "extractionId": "MOTILALOFS-FY26-01-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 42.8054,
+            "unit": "%",
+            "page": 344,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 1972.84,
+              "other": 717.79,
+              "feesCommission": 1321.94,
+              "revenue": 9373.97
+            }
+          },
+          {
+            "extractionId": "MOTILALOFS-FY26-02-CM005",
+            "field": "CM-005",
+            "method": "DIRECT",
+            "value": 60,
+            "unit": "%",
+            "page": 64,
+            "quote": "annuity revenues share 60.0% (Chairman letter; annuity businesses = AMC + Private Wealth + distribution per MD&A p.13)"
+          },
+          {
+            "extractionId": "MOTILALOFS-FY26-03-CM006",
+            "field": "CM-006",
+            "method": "DERIVED",
+            "value": 8.5,
+            "unit": "%",
+            "page": 13,
+            "derivation": "8.1 (FY25 printed overall market share, FY25 AR p.12) + 0.40pp (+40bps over FY25 printed FY26 AR p.13) = 8.5; canonical-for-gate under cm006-promotion-act.json SS16.602",
+            "inputs": {
+              "fy25Level": 8.1,
+              "deltaPp": 0.4
+            }
+          }
+        ],
+        "sealDigest": "02283e0fb7a3716584b9ff6974eed6af61cdcb3dff7863c05e31ce9a65d0b370"
+      },
+      {
+        "recordId": "NIPPONINDIA-FY2024-OBSERVATION-01",
+        "issuer": "Nippon Life India Asset Management Limited",
+        "identifier": "NIPPONINDIA",
+        "fiscalYearLabel": "FY2023-24",
+        "fiscalYear": 2024,
+        "evidencePath": "evidence/capital-markets-cm006screen-raw/NAMINDIA_FY24.pdf",
+        "documentSha256": [
+          "4f6d70c887505451038aad232ff48d724ffd0d6706e4f68274ddfe10c5398bda"
+        ],
+        "recordDigest": "ac9f52d8e5bf73c040012f2dafe422bb803dda43211b73872b9d6d77d0ebd2a8",
+        "composite": 80.1,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 75,
+          "profitability": 78,
+          "franchise": 67.5,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 431332,
+          "CM-002": 50.3423,
+          "CM-004": 36.0296,
+          "CM-005": 97.2487,
+          "CM-006": 7.97
+        },
+        "extractions": [
+          {
+            "extractionId": "NIPPONINDIA-FY24-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 431332,
+            "unit": "INRcr",
+            "page": 2,
+            "quote": "sector AUM level as printed (Closing (EOP) MF AUM as printed (Performance Highlights: Mutual Fund Assets Under Management (Closing AUM)))"
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY24-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 50.3423,
+            "unit": "%",
+            "page": 80,
+            "derivation": "100 x (current printed level 431332 / prior printed level 286900 - 1), same stated basis, consecutive custodied books",
+            "inputs": {
+              "priorLevel": 286900,
+              "currentLevel": 431332
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY24-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 36.0296,
+            "unit": "%",
+            "page": 201,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 300.64,
+              "other": 240.2,
+              "feesCommission": 7.21,
+              "revenue": 1521.11
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY24-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 97.2487,
+            "unit": "%",
+            "page": 191,
+            "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+            "inputs": {
+              "feeIncome": 1479.26,
+              "revenue": 1521.11
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY24-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 7.97,
+            "unit": "%",
+            "page": 11,
+            "quote": "entity total-MF market share as printed (Total MF market share, QAAUM basis (\"MF QAAUM as of Q4 FY24\" table; footnote: Data as of Q4 of respective FY). Stated-basis acceptance per cm006-basis-ruling-act.)"
+          }
+        ],
+        "sealDigest": "d1d8c489cbd6a50de045d1d61b0de70649090da7afc69b6f4429d134fd817d08"
+      },
+      {
+        "recordId": "NIPPONINDIA-FY2025-OBSERVATION-01",
+        "issuer": "Nippon Life India Asset Management Limited",
+        "identifier": "NIPPONINDIA",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/capital-markets-cm006screen-raw/NAMINDIA_FY25.pdf",
+        "documentSha256": [
+          "90db89d3d7bad7421ad2923b46be4a5755fc4848aea707a494633d2516e9303c"
+        ],
+        "recordDigest": "509f2d6fcb6be68c3a147c8f9b6c7aadd044b7bde7daa3e73bd689faf644dcdc",
+        "composite": 81.6,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 75,
+          "profitability": 78,
+          "franchise": 75,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 554467,
+          "CM-002": 28.5476,
+          "CM-004": 31.8381,
+          "CM-005": 97.6758,
+          "CM-006": 8.26
+        },
+        "extractions": [
+          {
+            "extractionId": "NIPPONINDIA-FY25-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 554467,
+            "unit": "INRcr",
+            "page": 2,
+            "quote": "sector AUM level as printed (Closing (EOP) MF AUM as printed)"
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY25-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 28.5476,
+            "unit": "%",
+            "page": 2,
+            "derivation": "100 x (current printed level 554467 / prior printed level 431332 - 1), same stated basis, consecutive custodied books",
+            "inputs": {
+              "priorLevel": 431332,
+              "currentLevel": 554467
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY25-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 31.8381,
+            "unit": "%",
+            "page": 217,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 373.87,
+              "other": 277.49,
+              "feesCommission": 6.16,
+              "revenue": 2065.2
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY25-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 97.6758,
+            "unit": "%",
+            "page": 207,
+            "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+            "inputs": {
+              "feeIncome": 2017.2,
+              "revenue": 2065.2
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY25-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 8.26,
+            "unit": "%",
+            "page": 11,
+            "quote": "entity total-MF market share as printed (Total MF market share, QAAUM basis (KPI table: Total Mar-24 7.97% -> Mar-25 8.26%; +30bps). Second MAAUM-basis print same book (Total 8.34%) recorded as context: basis not blended.)"
+          }
+        ],
+        "sealDigest": "7495c20cd112287771703ad7a5d428787b7f40c71373e4da6fd07b3e1a6ce11c"
+      },
+      {
+        "recordId": "NIPPONINDIA-FY2026-OBSERVATION-01",
+        "issuer": "Nippon Life India Asset Management Limited",
+        "identifier": "NIPPONINDIA",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/capital-markets-cm006screen-raw/NAMINDIA_FY26.pdf",
+        "documentSha256": [
+          "ae91638dc4c513389ee1bcce27d631208ec1980c093e4f142d9399c736a43c0f"
+        ],
+        "recordDigest": "47fafd1b26af97536d3af207a89b61391cf2cfeb8fbbfbe5518fcff7cc71560c",
+        "composite": 80.1,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 67.5,
+          "profitability": 78,
+          "franchise": 75,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 665222,
+          "CM-002": 19.975,
+          "CM-004": 30.2115,
+          "CM-005": 98.0542,
+          "CM-006": 8.89
+        },
+        "extractions": [
+          {
+            "extractionId": "NIPPONINDIA-FY26-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 665222,
+            "unit": "INRcr",
+            "page": 6,
+            "quote": "sector AUM level as printed (Closing (EOP) MF AUM as printed)"
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY26-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 19.975,
+            "unit": "%",
+            "page": 6,
+            "derivation": "100 x (current printed level 665222 / prior printed level 554467 - 1), same stated basis, consecutive custodied books",
+            "inputs": {
+              "priorLevel": 554467,
+              "currentLevel": 665222
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY26-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 30.2115,
+            "unit": "%",
+            "page": 239,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 438.65,
+              "other": 317.68,
+              "feesCommission": 7.28,
+              "revenue": 2527.55
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY26-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 98.0542,
+            "unit": "%",
+            "page": 259,
+            "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+            "inputs": {
+              "feeIncome": 2478.37,
+              "revenue": 2527.55
+            }
+          },
+          {
+            "extractionId": "NIPPONINDIA-FY26-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 8.89,
+            "unit": "%",
+            "page": 18,
+            "quote": "entity total-MF market share as printed (Total MF QAAUM market share \"to 8.89%\" (+63bps highest increase, FY26). MAAUM-basis second print Total 8.98% (Mar-26) recorded as context.)"
+          }
+        ],
+        "sealDigest": "0b9f3d144a6b21786f741b2476aaceaaf7c6f9865c13ae127ac63fddb8c26317"
+      },
+      {
+        "recordId": "ABSLAMC-FY2025-OBSERVATION-01",
+        "issuer": "Aditya Birla Sun Life AMC Limited",
+        "identifier": "ABSLAMC",
+        "fiscalYearLabel": "FY2024-25",
+        "fiscalYear": 2025,
+        "evidencePath": "evidence/capital-markets-cm006screen-raw/ABSLAMC_FY25.pdf",
+        "documentSha256": [
+          "27a25c094fea2f1adc061da1c4ffd87bf42cac177af496e35bf8a6d58af19749"
+        ],
+        "recordDigest": "2603851ab51330a5186638f1d5f1e8fe1afd3cc71f0da4b4c62096fe304c7f2f",
+        "composite": 78.6,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 67.5,
+          "profitability": 78,
+          "franchise": 67.5,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 381724,
+          "CM-002": 15.078,
+          "CM-004": 40.7223,
+          "CM-005": 100,
+          "CM-006": 6.3
+        },
+        "extractions": [
+          {
+            "extractionId": "ABSLAMC-FY25-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 381724,
+            "unit": "INRcr",
+            "page": 48,
+            "quote": "sector AUM level as printed (MF QAAUM as on 31 Mar 2025 (stated basis))"
+          },
+          {
+            "extractionId": "ABSLAMC-FY25-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 15.078,
+            "unit": "%",
+            "page": 48,
+            "derivation": "100 x (current printed level 381724 / prior printed level 331709 - 1), same stated basis, consecutive custodied books",
+            "inputs": {
+              "priorLevel": 331709,
+              "currentLevel": 381724
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY25-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 40.7223,
+            "unit": "%",
+            "page": 141,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 350.3,
+              "other": 278.26,
+              "feesCommission": 47.06,
+              "revenue": 1659.09
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY25-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 100,
+            "unit": "%",
+            "page": 141,
+            "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+            "inputs": {
+              "feeIncome": 1659.09,
+              "revenue": 1659.09
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY25-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 6.3,
+            "unit": "%",
+            "page": 48,
+            "quote": "entity total-MF market share as printed (MF QAAUM market share (excluding ETF) 6.30% Q4 FY25 — Directors Report print. Context: MD&A prints 5.7% (incl-ETF scope, pdfp40) — scopes recorded separately, not blended; Directors (excl-ETF) is the canonical series (FY24 6.9% same scope).)"
+          }
+        ],
+        "sealDigest": "cc3ca9312d85251e7630ac07403777284cf443c230f7c6561592db6debb940c0"
+      },
+      {
+        "recordId": "ABSLAMC-FY2026-OBSERVATION-01",
+        "issuer": "Aditya Birla Sun Life AMC Limited",
+        "identifier": "ABSLAMC",
+        "fiscalYearLabel": "FY2025-26",
+        "fiscalYear": 2026,
+        "evidencePath": "evidence/capital-markets-cm006screen-raw/ABSLAMC_FY26.pdf",
+        "documentSha256": [
+          "0d2b8c284ef5caf8783aef5fbc8b4275de29871c02cf78df05ed07884597c298"
+        ],
+        "recordDigest": "deb009731c44fcb705dbce048c9ba18dc1ca246184180663c926fe0ba7c90bc6",
+        "composite": 78.6,
+        "coverage": {
+          "present": 5,
+          "required": 5,
+          "ratio": 1,
+          "missingFields": []
+        },
+        "pillars": {
+          "earnings-quality": 90,
+          "growth": 67.5,
+          "profitability": 78,
+          "franchise": 67.5,
+          "operating-efficiency": 90
+        },
+        "notApplicable": [],
+        "subSegment": "asset-management",
+        "genuineNotApplicable": [],
+        "missing": [],
+        "input": {
+          "CM-001": 435866,
+          "CM-002": 14.1835,
+          "CM-004": 39.0735,
+          "CM-005": 100,
+          "CM-006": 6.02
+        },
+        "extractions": [
+          {
+            "extractionId": "ABSLAMC-FY26-01-CM001",
+            "field": "CM-001",
+            "method": "DIRECT",
+            "value": 435866,
+            "unit": "INRcr",
+            "page": 52,
+            "quote": "sector AUM level as printed (MF QAAUM as on 31 Mar 2026 (stated basis; no closing total-MF level printed in book))"
+          },
+          {
+            "extractionId": "ABSLAMC-FY26-02-CM002",
+            "field": "CM-002",
+            "method": "DERIVED",
+            "value": 14.1835,
+            "unit": "%",
+            "page": 52,
+            "derivation": "100 x (current printed level 435866 / prior printed level 381724 - 1), same stated basis, consecutive custodied books",
+            "inputs": {
+              "priorLevel": 381724,
+              "currentLevel": 435866
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY26-03-CM004",
+            "field": "CM-004",
+            "method": "DERIVED",
+            "value": 39.0735,
+            "unit": "%",
+            "page": 151,
+            "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+            "inputs": {
+              "employee": 380.43,
+              "other": 275.49,
+              "feesCommission": 59.41,
+              "revenue": 1830.73
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY26-04-CM005",
+            "field": "CM-005",
+            "method": "DERIVED",
+            "value": 100,
+            "unit": "%",
+            "page": 151,
+            "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+            "inputs": {
+              "feeIncome": 1830.73,
+              "revenue": 1830.73
+            }
+          },
+          {
+            "extractionId": "ABSLAMC-FY26-05-CM006",
+            "field": "CM-006",
+            "method": "DIRECT",
+            "value": 6.02,
+            "unit": "%",
+            "page": 52,
+            "quote": "entity total-MF market share as printed (MF QAAUM market share (excluding ETF) 6.02% Q4 FY26 - Board's Report print (statutory). Context: MD&A prints 5.3% (pdfp44) - scopes recorded separately, not blended; Board's Report (excl-ETF) is the canonical series (FY24 6.9%, FY25 6.30% same scope). Scope flag: excl-ETF.)"
+          }
+        ],
+        "sealDigest": "6623e79e1d9bb4d08fca2881e2865c3278dfab8894d61668e1489ebae6423cf8"
+      }
+    ]
+  },
+  "limitations": [
+    "CMK-R1: the sole non-AMC record (MOTILALOFS FY26) renormalises franchise to the CM-006 band alone; worst-case composite effect against the two-read AMC form at the top CM-001 band is bounded at 3.0 points (carried signed BOUNDED on the verification record).",
+    "ABSLAMC FY24 is excluded fail-closed: CM-002 NOT_DISCLOSED under the computed-from-levels scope (FY23 MF QAAUM level not cleanly printed; printed +21% growth exists as sensitivity only). Five of six CM006-screen records are admitted.",
+    "HDFCAMC source PDFs are operator-side (not in repo); the sealed extraction and its page dumps are the in-repo evidence, with full-document SHA-256 prefix pins carried in the record.",
+    "ABSLAMC CM-006 is the Directors Report excl-ETF series (FY24 6.9 / FY25 6.30 / FY26 6.02); MD&A incl-scope prints (5.7 / 5.3) are recorded as context on the records and never blended.",
+    "MOTILALOFS FY26 CM-006 (8.5) is derived-from-printed-delta, canonical-for-gate only under the PA promotion act SS16.602; both operands are printed in sealed filings."
+  ]
+}

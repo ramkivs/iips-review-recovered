@@ -66,6 +66,7 @@ export const REVISION_3_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-re
 export const REVISION_4_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev4-cc895e26.json`;
 export const REVISION_5_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev5-e826bf06.json`;
 export const REVISION_6_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev6-168a741b.json`;
+export const REVISION_7_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev7-41fad3cf.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -145,6 +146,23 @@ export function archivedRevision6Gate(): { readonly revision: number; readonly d
   return { revision: 6, digest: archived.digest };
 }
 
+/**
+ * The archived Revision 7 specification (`PA-W11-VER-01` Rev 7, Phase 0 seven-engine
+ * generalisation on the Acceptance Rev 10 / Manifest Rev 14 basis), read from bytes.
+ * Revision 8 supersedes Revision 7 directly; Revision 7 remains immutable history and
+ * is never rewritten.
+ */
+export function archivedRevision7Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_7_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 7 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_7_GATE_ARTIFACT} is not a Revision 7 gate artifact`);
+  }
+  return { revision: 7, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
  * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
@@ -167,7 +185,14 @@ export const GATE_ID = 'PA-W11-VER-01';
  * Revision 14, byte-unchanged. `V-08` (RD-01), `V-10` (RD-04), `V-12` (RD-05) and the Revision 2
  * hospitality HM-008 waiver are carried forward unchanged. Nothing about entry is softened: a
  * Wave-3 engine with no frozen corpus fails E-06 exactly as the original three did. */
-export const GATE_REVISION = 7;
+/* PA-W11-VER-01 Rev 8 (2026-12-22, CM E-06 entry): the gate moves to Revision 8
+ * (superseding archived Revision 7, `verification-gate-rev7-41fad3cf.json`). Sector.capital-markets
+ * becomes the first Wave-3 engine entered: 8 sealed real-issuer observations frozen under dataset
+ * digest 7be288aa... with CMK-R1 signed BOUNDED at 3.0. Nothing else moves — floors, residuals,
+ * E-03 per-engine instruments, basis (Acceptance Rev 10 / Manifest Rev 14) and every criterion
+ * semantic are carried forward byte-identical from Revision 7. Insurance, utilities and energy
+ * remain unentered, failing E-06/E-07 until their frozen corpora and bounded residuals exist. */
+export const GATE_REVISION = 8;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -2101,13 +2126,13 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 6 supersedes the archived Revision 5 specification. Both fields are read from the
+    /* Revision 8 supersedes the archived Revision 7 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 6,
-      digest: archivedRevision6Gate().digest,
-      artifact: REVISION_6_GATE_ARTIFACT,
-      note: 'Revision 6 (168a741b…, archived) superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 7 (Phase 0, 2026-12-21) generalises the gate from three engines to seven: the Wave-3 (G-3) v3.0.0 generations (Insurance IES-007, Capital Markets IES-008, Energy IES-011, Utilities IES-012) are admitted as PENDING_VERIFICATION under PA-W11-VER-01 with declared observation floors (insurance 8/6, utilities 12/7, capital-markets 8/5, energy 12/9 — observations/band-families, 2 fiscal years each), four named sector-coverage executors, and five bound-only residuals (IN-R1, IN-R2, UT-R1, CMK-R1, EN-R1). E-03 is per-engine since Rev 7 (original three: PA-W11-SCORE-01 ratification blocks; Wave-3: SCORE-02/04/05/07 governance.authority citations); E-01’s criterion count is derived from the rebuilt evidence (77 = 11 x 7) rather than typed. Basis moves to Acceptance Revision 10 / Ladder Revision 10; the A13 manifest remains Revision 14 byte-unchanged. Entry criteria semantics, V-08 (RD-01), V-09, V-10 (RD-04), V-12 (RD-05) and the Revision 2 hospitality HM-008 waiver are carried forward unchanged; Revision 2 remains parented to Revision 1 and is not superseded. Admission is not verification: every Wave-3 engine fails E-06 (and E-07) until its frozen corpus and bounded residuals exist.',
+      revision: 7,
+      digest: archivedRevision7Gate().digest,
+      artifact: REVISION_7_GATE_ARTIFACT,
+      note: 'Revision 7 (41fad3cf…, archived) superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 8 (2026-12-22) admits the first Wave-3 E-06 entry: sector.capital-markets entered with 8 sealed real-issuer observations (dataset 7be288aa…) and CMK-R1 signed BOUNDED at 3.0; observation floors, the five bound-only Wave-3 residuals, per-engine E-03 and all other Revision 7 semantics are carried forward unchanged. Admission is not verification for the remaining Wave-3 engines: insurance, utilities and energy still fail E-06 (and E-07) until their frozen corpora and bounded residuals exist.',
     },
     basis: {
       acceptance: {

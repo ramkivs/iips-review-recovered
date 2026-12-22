@@ -267,21 +267,24 @@ test('W11-DG — the happy path is reachable, and reaching it here required fabr
 /* 4. Nothing downstream moved                                         */
 /* ------------------------------------------------------------------ */
 
-test('W11-DG — Hospitality, qualified Consumer and Healthcare entered, without certification', () => {
+test('W11-DG — Hospitality, qualified Consumer, Healthcare and Capital Markets entered, without certification', () => {
   /*
    * W11-EV: sector.hospitality (E-06) was frozen and entered under the Revision-2 waiver, so the
    * blanket "state is entirely empty" assertion can no longer hold. W11-EV-HEALTHCARE-E06 (§16.567)
    * then froze eight real-issuer healthcare observations and entered sector.healthcare under
-   * PA-W11-VER-01 Revision 7 — populated is now three engines. The posture assertions that
+   * PA-W11-VER-01 Revision 7. Capital-markets E-06 (§16.610) then froze eight real-issuer
+   * observations and entered sector.capital-markets under PA-W11-VER-01 Revision 8 —
+   * populated is now four engines. The posture assertions that
    * MATTER — nothing certified, nothing routable, calibration still PENDING_VERIFICATION — are
    * unchanged and are asserted below exactly as before.
    */
   const gateState = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'));
   assert.match(gateState.stateStatus, /ENTERED/);
   const populated = gateState.observations.filter((entry: any) => entry.realIssuerObservations > 0);
-  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.consumer', 'sector.healthcare', 'sector.hospitality']);
+  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.capital-markets', 'sector.consumer', 'sector.healthcare', 'sector.hospitality']);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.consumer').realIssuerObservations, 14);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.healthcare').realIssuerObservations, 8);
+  assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.capital-markets').realIssuerObservations, 8);
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:

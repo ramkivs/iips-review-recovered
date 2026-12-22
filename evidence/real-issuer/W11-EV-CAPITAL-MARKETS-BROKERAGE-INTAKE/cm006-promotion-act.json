@@ -1,0 +1,33 @@
+{
+  "actId": "CM-E06-CM006-PROMOTION-2026-12-22",
+  "type": "PA_AUTHORISATION_RECORDED_IN_SESSION",
+  "status": "AUTHORISED_EXECUTED_AS_ACT",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) — session decision 2026-12-22 (sequence=energy_first, cm_acts=both_acts), recorded in tracker SS16.602",
+  "subject": "MOTILALOFS FY26 CM-006 market share: DERIVED_FROM_PRINTED_DELTA promoted to canonical-for-gate-entry",
+  "valuePct": 8.5,
+  "derivation": {
+    "formula": "8.1 + 0.40 = 8.5 (percentage points)",
+    "levelPrint": "8.1% overall market share printed FY25 (MOTILALOFS FY25 AR p.12: \"Overall market share of 8.1%, gain of 30 bps in FY25\"; Cash 7.6 / F&O Premium 8.5 segment contexts)",
+    "deltaPrint": "+40bps over FY25 printed FY26 (MOTILALOFS FY26 AR p.13)",
+    "class": "DERIVED_FROM_PRINTED_DELTA — both operands printed in sealed filings; fully recomputable; no estimation, no external series"
+  },
+  "corroboratingSealedInputsMotilalFY26": {
+    "CM-005": "60.0 printed annuity-revenues share (Chairman letter p.64; annuity businesses = AMC + Private Wealth + distribution per MD&A p.13)",
+    "CM-004": "42.8054 derived ex-D&A ex-finance (employeeBenefits 1972.84 + otherExpenses 717.79 + feesAndCommissionExpense 1321.94) / revenueFromOperations 9373.97 x 100, components sealed in cm-e06-extraction.json CM_COST_TO_INCOME_PCT",
+    "CM-001": "NOT_APPLICABLE (PA-B4-NA-02 non-AMC brokerage sub-segment; AMC-segment AUM excluded per SS16.590)",
+    "CM-002": "NOT_APPLICABLE (same declaration)"
+  },
+  "replayProof": "CapitalMarketsScoreEngineV3 + calibration 3.0.0, 2026-12-22 probe: MOTILAL-FY26 with CM-006=8.5 PASS composite 70.6 (franchise = growth = 60 via bandShare(8.5)=60 on CM-001/CM-002 NA renormalisation); without promotion THROW missing CM-006. CMK-R1 bound candidate on this record: |90-60|/2 x 0.20 = 3.0 pts (recomputed over the full non-AMC set at dataset build).",
+  "scopeAndBoundaries": {
+    "appliesTo": "PA-W11-VER-01 capital-markets gate-entry dataset only (canonical-for-gate)",
+    "supersedes": "SS16.590 lock line 'Motilal FY26 CM-006 8.5% derived non-canonical' — for gate admissibility only, by this PA act",
+    "untouched": [
+      "cm-e06-extraction.json bytes (promotion by reference to this act; sensitivitiesNonCanonical entry stands as sealed)",
+      "CM E-06 fingerprint 6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+      "wave3-e06-corpus-spec.json v0.8.0 (all seven freezes)",
+      "every other SS16.590 lock (CM-004 printed/mirrored ex-D&A; Angel/Nuvama CM-005 ND; CM-001/CM-002 NA renormalisation; AMC-arm AUM excluded)"
+    ],
+    "custody": "sealed brokerage custody tip f9448fac (9/9); no new downloads under this act"
+  }
+}

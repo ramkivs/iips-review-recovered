@@ -1,0 +1,164 @@
+{
+  "recordId": "NIPPONINDIA-FY2024-OBSERVATION-01",
+  "workItem": "W11-EV-CAPITAL-MARKETS-E06",
+  "date": "2026-12-22",
+  "document": {
+    "docId": "NIPPONINDIA-FY2024",
+    "kind": "SEALED_EXTRACTION_OR_CUSTODIED_AR",
+    "title": "Nippon Life India Asset Management Limited Annual Report FY24 (custodied evidence/capital-markets-cm006screen-raw/NAMINDIA_FY24.pdf, evidence tip 771f14e8 for ABSLAMC FY26)",
+    "publisher": "Nippon Life India Asset Management Limited",
+    "retrievedAt": "2026-12-22",
+    "archivePath": "evidence/capital-markets-cm006screen-raw/NAMINDIA_FY24.pdf",
+    "sha256": "4f6d70c887505451038aad232ff48d724ffd0d6706e4f68274ddfe10c5398bda",
+    "bytes": 12597675
+  },
+  "documents": [
+    {
+      "role": "primary",
+      "path": "evidence/capital-markets-cm006screen-raw/NAMINDIA_FY24.pdf",
+      "sha256": "4f6d70c887505451038aad232ff48d724ffd0d6706e4f68274ddfe10c5398bda",
+      "bytes": 12597675
+    }
+  ],
+  "protocol": "sealed W11-EV extraction artifacts (SS16.564-565 HDFCAMC freeze; SS16.588 CM E-06 seal; SS16.606-608 CM006-screen seal), calibration capital-markets-calibration-3.0.0, engine 3.0.0 CapitalMarketsScoreEngineV3, stated-basis canon per PA rulings SS16.605/SS16.607",
+  "issuer": {
+    "name": "Nippon Life India Asset Management Limited",
+    "identifier": "NIPPONINDIA",
+    "identifierKind": "SEALED_CORPUS_ISSUER_ID",
+    "bindingNote": "issuer identified by sealed corpus issuerId bound to the SHA-pinned filed document(s) below (LEI-or-equivalent binding under OBSERVATION_RULES[0]; CIN not carried in corpus artifacts per HDFCAMC freeze-manifest convention, applied uniformly)"
+  },
+  "fiscalYear": 2024,
+  "fiscalYearLabel": "FY2023-24",
+  "periodEnd": "2024-03-31",
+  "perimeter": {
+    "subsector": "asset-management",
+    "rules": [
+      "CM006-screen stated-basis canon (PA ruling SS16.605): entity total-MF share on the issuer stated basis (QAAUM/closing as printed), basis recorded per record, never blended, no derived shares",
+      "CM-002 from printed closing/EOP levels; QAAUM prints retained as sensitivities only"
+    ],
+    "notes": []
+  },
+  "extractions": [
+    {
+      "extractionId": "NIPPONINDIA-FY24-01-CM001",
+      "field": "CM-001",
+      "method": "DIRECT",
+      "value": 431332,
+      "unit": "INRcr",
+      "page": 2,
+      "quote": "sector AUM level as printed (Closing (EOP) MF AUM as printed (Performance Highlights: Mutual Fund Assets Under Management (Closing AUM)))"
+    },
+    {
+      "extractionId": "NIPPONINDIA-FY24-02-CM002",
+      "field": "CM-002",
+      "method": "DERIVED",
+      "value": 50.3423,
+      "unit": "%",
+      "page": 80,
+      "derivation": "100 x (current printed level 431332 / prior printed level 286900 - 1), same stated basis, consecutive custodied books",
+      "inputs": {
+        "priorLevel": 286900,
+        "currentLevel": 431332
+      }
+    },
+    {
+      "extractionId": "NIPPONINDIA-FY24-03-CM004",
+      "field": "CM-004",
+      "method": "DERIVED",
+      "value": 36.0296,
+      "unit": "%",
+      "page": 201,
+      "derivation": "100 x (employee benefits + other expenses + fees & commission expense) / revenue from operations; ex-D&A ex-finance",
+      "inputs": {
+        "employee": 300.64,
+        "other": 240.2,
+        "feesCommission": 7.21,
+        "revenue": 1521.11
+      }
+    },
+    {
+      "extractionId": "NIPPONINDIA-FY24-04-CM005",
+      "field": "CM-005",
+      "method": "DERIVED",
+      "value": 97.2487,
+      "unit": "%",
+      "page": 191,
+      "derivation": "100 x fee income numerator / revenue from operations (sealed components)",
+      "inputs": {
+        "feeIncome": 1479.26,
+        "revenue": 1521.11
+      }
+    },
+    {
+      "extractionId": "NIPPONINDIA-FY24-05-CM006",
+      "field": "CM-006",
+      "method": "DIRECT",
+      "value": 7.97,
+      "unit": "%",
+      "page": 11,
+      "quote": "entity total-MF market share as printed (Total MF market share, QAAUM basis (\"MF QAAUM as of Q4 FY24\" table; footnote: Data as of Q4 of respective FY). Stated-basis acceptance per cm006-basis-ruling-act.)"
+    }
+  ],
+  "decisions": [],
+  "subsector": "asset-management",
+  "input": {
+    "CM-001": 431332,
+    "CM-002": 50.3423,
+    "CM-004": 36.0296,
+    "CM-005": 97.2487,
+    "CM-006": 7.97
+  },
+  "outputs": {
+    "engineId": "sector.capital-markets",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0",
+    "pillars": {
+      "earnings-quality": 90,
+      "growth": 75,
+      "profitability": 78,
+      "franchise": 67.5,
+      "operating-efficiency": 90
+    },
+    "composite": 80.1,
+    "notApplicable": [],
+    "coverage": {
+      "present": 5,
+      "required": 5,
+      "ratio": 1,
+      "missingFields": []
+    }
+  },
+  "seal": {
+    "sealed": true,
+    "sealBlock": {
+      "schema": "CM-OBS-SEAL-V1",
+      "recordId": "NIPPONINDIA-FY2024-OBSERVATION-01",
+      "sealedAt": "2026-12-22",
+      "sealedBy": "W11-EV-CAPITAL-MARKETS-E06 — arena projection of sealed extractions (HDFCAMC freeze SS16.564-565; CM E-06 seal SS16.588 + CM-006 promotion act SS16.602; CM006-screen seal SS16.606 as resealed SS16.608 fp 59581396…), page-verified at extraction; reviewed 2026-12-22",
+      "documentSetDigest": "82ffce15621359b7158c1ed819cfad165b75c8ef4aab41edc1ca840befbb163b",
+      "extractionSetDigest": "53b24fd0cef2ead7b6957b572ae22f604d2045b41a6720b53049bb753186947e",
+      "recordDigest": "ac9f52d8e5bf73c040012f2dafe422bb803dda43211b73872b9d6d77d0ebd2a8",
+      "provenanceDigest": "2f40f9dd8d791f3037ff4523033ec9aae0c43819439bbc76f1593bdb79a883da",
+      "extractions": 5,
+      "derived": 3,
+      "direct": 2,
+      "decisions": 0
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false,
+    "derivedRecomputedInBuild": 3,
+    "note": "DERIVED values are recomputed from their stated sealed inputs at build time; DIRECT values and locators were page-verified at extraction seal (SS16.564-565, SS16.588, SS16.606-608) and the engine composite is reproduced from the sealed inputs at build."
+  },
+  "digest": "d1d8c489cbd6a50de045d1d61b0de70649090da7afc69b6f4429d134fd817d08"
+}

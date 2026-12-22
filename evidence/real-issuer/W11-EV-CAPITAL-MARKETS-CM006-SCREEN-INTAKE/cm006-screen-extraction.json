@@ -1,0 +1,491 @@
+{
+ "extractionId": "W11-EV-CAPITAL-MARKETS-CM006-SCREEN-2026-12-22",
+ "status": "SEALED_SUPPLEMENTARY",
+ "prepared": "2026-12-22",
+ "mandateRef": "cm006-screen-intake-spec.json + cm006-basis-ruling-act.json (PA accept_stated_basis, proven_two_first) + cm002-basis-extension-act.json (SS16.607) + ABSL FY26 custody addendum (evidence tip 771f14e8); tracker SS16.604-SS16.608",
+ "custody": {
+  "branch": "evidence/capital-markets-ev3-raw",
+  "tip": "771f14e85c7832497de8f3bb43e6424c8a0648d6",
+  "operatorManifest": "evidence/capital-markets-cm006screen-raw/cm006_pass_manifest.json (5 PASS slots) + absl_fy26_custody_addendum.json (ABSLAMC-FY26 addendum SS16.607: HOLD reason recorded - original Phase-1 screen closing=0 on CM-002; supersedes evidence tip b9053e5a)",
+  "arenaRehash": "all 5 original PDFs SHA-256 re-verified MATCH vs operator pins 2026-12-22; ABSLAMC_FY26.pdf SHA-256 re-verified MATCH vs addendum pin (bytes 8053616) at evidence tip 771f14e8",
+  "pins": {
+   "NAMINDIA_FY24.pdf": {
+    "bytes": 12597675,
+    "sha256": "4f6d70c887505451038aad232ff48d724ffd0d6706e4f68274ddfe10c5398bda"
+   },
+   "NAMINDIA_FY25.pdf": {
+    "bytes": 11752816,
+    "sha256": "90db89d3d7bad7421ad2923b46be4a5755fc4848aea707a494633d2516e9303c"
+   },
+   "NAMINDIA_FY26.pdf": {
+    "bytes": 15362316,
+    "sha256": "ae91638dc4c513389ee1bcce27d631208ec1980c093e4f142d9399c736a43c0f"
+   },
+   "ABSLAMC_FY24.pdf": {
+    "bytes": 4168981,
+    "sha256": "c836bc8c4b0ecc5ff9a44475705969fa11948b696920b014f7f84662486f6c8b"
+   },
+   "ABSLAMC_FY25.pdf": {
+    "bytes": 9321085,
+    "sha256": "27a25c094fea2f1adc061da1c4ffd87bf42cac177af496e35bf8a6d58af19749"
+   },
+   "ABSLAMC_FY26.pdf": {
+    "bytes": 8053616,
+    "sha256": "0d2b8c284ef5caf8783aef5fbc8b4275de29871c02cf78df05ed07884597c298"
+   }
+  }
+ },
+ "pageConvention": "pdfPage = 1-indexed PDF page (calibrated SS16.603: fitz p5 = sealed locator 5)",
+ "methodNotes": {
+  "CM-006": "Per cm006-basis-ruling-act (ACCEPT_STATED_BASIS): printed entity total share on stated basis (all QAAUM here), recorded verbatim, never blended. ABSL scope = excl-ETF (Directors Report series); Nippon second MAAUM prints recorded as context only.",
+  "CM-002": "Closing-basis canon unchanged (SS16.605 scope limit): computable only from printed closing (EOP) levels. Nippon EOP levels printed all years (+FY23 chart level for FY24 growth, visually verified). ABSL prints no closing total-MF levels -> ND both slots; QAAUM-basis growths recorded as labelled sensitivities for the PA fork (SS16.606).",
+  "CM-004_CM-005": "HDFCAMC sealed formulae (SS16.565/SS16.603): CM-004 ex-D&A from standalone P&L components (explicit fee&commission lines at Nippon/ABSL); CM-005 fee-income share (Nippon Note 18 Management Fees numerator, PMS residual separate; ABSL single-line 100% by presentation, flagged).",
+  "CM-001": "Nippon: closing (EOP) MF AUM (aligns CM-002 basis). ABSL: MF QAAUM stated basis. Bases recorded per record."
+ },
+ "records": [
+  {
+   "slotId": "CM006-NAMINDIA-FY24",
+   "issuerId": "NIPPONINDIA",
+   "vintage": "FY24",
+   "sourceFile": "NAMINDIA_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 431332,
+    "basis": "Closing (EOP) MF AUM as printed (Performance Highlights: Mutual Fund Assets Under Management (Closing AUM))",
+    "locator": {
+     "pdfPage": 2,
+     "source": "Performance Highlights FY24"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_CLOSING_LEVELS",
+    "valuePct": 50.3423,
+    "basis": "Closing (EOP) MF AUM growth: FY24 431,332 (precise print) / FY23 2,869 (EOP chart, Rs billion = Rs 2,86,900 cr) — chart-rounded prior level; precision tolerance ~0.05pp. QAAUM-basis growth (+47% printed) recorded as sensitivity only.",
+    "sensitivityQAAUM": {
+     "valuePct": 47.0,
+     "note": "printed YoY QAAUM growth (table pdfp11: Total 431,308 +47%)"
+    },
+    "locator": {
+     "pdfPage": 80,
+     "source": "MD&A Company Overview EOP AUM chart (visually verified 2026-12-22: MF series 1,635/2,218/2,774/2,869/4,313 Rs bn FY20-FY24)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 36.0296,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 300.64,
+     "otherExpenses": 240.2,
+     "feesAndCommissionExpense": 7.21,
+     "depreciationExcluded": 28.38,
+     "revenueFromOperations": 1521.11,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fee and commission expenses line on P&L face — clean HDFC-formula mapping",
+    "sensitivityInclDA": {
+     "valuePct": 37.8954
+    },
+    "locator": {
+     "pdfPage": 201,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 97.2487,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis SS16.565; SS16.603 precedent)",
+    "components": {
+     "feeIncomeNumerator": 1479.26,
+     "numeratorLabel": "Management fees (auditor KAM stream disclosure; Note 18 breakup)",
+     "revenueFromOperations": 1521.11
+    },
+    "definitionNote": "Numerator = Management Fees line as presented (MF + pension as presented in Note 18/KAM); PMS/Advisory residual separate. HDFC-method analogue; definition risk carried.",
+    "locator": {
+     "pdfPage": 191,
+     "source": "Independent Auditor KAM (standalone audit): Management fees Rs 1,479.26 cr + PMS Rs 41.85 cr = Revenue Rs 1,521.11 cr exact"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 7.97,
+    "basis": "Total MF market share, QAAUM basis (\"MF QAAUM as of Q4 FY24\" table; footnote: Data as of Q4 of respective FY). Stated-basis acceptance per cm006-basis-ruling-act.",
+    "locator": {
+     "pdfPage": 11,
+     "source": "Market Share (%) by Asset Category table (Total Mar-23 7.24% -> Mar-24 7.97%)"
+    }
+   }
+  },
+  {
+   "slotId": "CM006-NAMINDIA-FY25",
+   "issuerId": "NIPPONINDIA",
+   "vintage": "FY25",
+   "sourceFile": "NAMINDIA_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 554467,
+    "basis": "Closing (EOP) MF AUM as printed",
+    "locator": {
+     "pdfPage": 2,
+     "source": "Performance Highlights FY25 (End Of Period AUM)"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_CLOSING_LEVELS",
+    "valuePct": 28.5476,
+    "basis": "EOP MF AUM 554,467 (FY25 book) / 431,332 (FY24 book closing print, consecutive custodied books). QAAUM +29% printed = sensitivity.",
+    "sensitivityQAAUM": {
+     "valuePct": 29.0
+    },
+    "locator": {
+     "pdfPage": 2,
+     "source": "Performance Highlights FY25 (prior-year level per FY24 book pdfp2)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 31.8381,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 373.87,
+     "otherExpenses": 277.49,
+     "feesAndCommissionExpense": 6.16,
+     "depreciationExcluded": 29.44,
+     "revenueFromOperations": 2065.2,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fee and commission expenses line",
+    "sensitivityInclDA": {
+     "valuePct": 33.2636
+    },
+    "locator": {
+     "pdfPage": 217,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 97.6758,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis SS16.565; SS16.603 precedent)",
+    "components": {
+     "feeIncomeNumerator": 2017.2,
+     "numeratorLabel": "Management fees (Note 18 breakup via KAM stream disclosure)",
+     "revenueFromOperations": 2065.2
+    },
+    "definitionNote": "Management Fees line as presented; PMS residual separate.",
+    "locator": {
+     "pdfPage": 207,
+     "source": "Independent Auditor KAM: Management fees Rs 2,017.20 cr + PMS Rs 48 cr = Rs 2,065.20 cr exact (FY26-book Note 18 comparative ties)"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 8.26,
+    "basis": "Total MF market share, QAAUM basis (KPI table: Total Mar-24 7.97% -> Mar-25 8.26%; +30bps). Second MAAUM-basis print same book (Total 8.34%) recorded as context: basis not blended.",
+    "locator": {
+     "pdfPage": 11,
+     "source": "Market Share (%) by Asset Category KPI table"
+    }
+   }
+  },
+  {
+   "slotId": "CM006-NAMINDIA-FY26",
+   "issuerId": "NIPPONINDIA",
+   "vintage": "FY26",
+   "sourceFile": "NAMINDIA_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 665222,
+    "basis": "Closing (EOP) MF AUM as printed",
+    "locator": {
+     "pdfPage": 6,
+     "source": "Performance Highlights FY26 (End of Period AUM)"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_CLOSING_LEVELS",
+    "valuePct": 19.975,
+    "basis": "EOP MF AUM 665,222 (FY26 book) / 554,467 (FY25 book).",
+    "sensitivityQAAUM": {
+     "note": "QAAUM grew 30% printed (to Rs 7.25 lakh cr)"
+    },
+    "locator": {
+     "pdfPage": 6,
+     "source": "Performance Highlights FY26"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 30.2115,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 438.65,
+     "otherExpenses": 317.68,
+     "feesAndCommissionExpense": 7.28,
+     "depreciationExcluded": 37.59,
+     "revenueFromOperations": 2527.55,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fee and commission expenses line",
+    "sensitivityInclDA": {
+     "valuePct": 31.6987
+    },
+    "locator": {
+     "pdfPage": 239,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 98.0542,
+    "basis": "Investment-management-fee income as share of Revenue from Operations (HDFCAMC sealed CM-005 basis SS16.565; SS16.603 precedent)",
+    "components": {
+     "feeIncomeNumerator": 2478.37,
+     "numeratorLabel": "Management Fees (Note 18)",
+     "revenueFromOperations": 2527.55
+    },
+    "definitionNote": "Management Fees line as presented; PMS/Advisory residual separate.",
+    "locator": {
+     "pdfPage": 259,
+     "source": "Note 18 REVENUE FROM OPERATIONS: Management Fees 2,478.37 + PMS/Advisory 49.18 = 2,527.55 exact"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 8.89,
+    "basis": "Total MF QAAUM market share \"to 8.89%\" (+63bps highest increase, FY26). MAAUM-basis second print Total 8.98% (Mar-26) recorded as context.",
+    "locator": {
+     "pdfPage": 18,
+     "source": "Key Highlights FY26 (highest increase in QAAUM market share to 8.89%)"
+    }
+   }
+  },
+  {
+   "slotId": "CM006-ABSLAMC-FY24",
+   "issuerId": "ABSLAMC",
+   "vintage": "FY24",
+   "sourceFile": "ABSLAMC_FY24.pdf",
+   "CM-001": {
+    "valueINRcr": 331709,
+    "basis": "MF QAAUM as on 31 Mar 2024 (stated basis; no closing total-MF level printed anywhere in book)",
+    "locator": {
+     "pdfPage": 46,
+     "source": "Directors Report Key Highlights"
+    }
+   },
+   "CM-002": {
+    "disposition": "NOT_DISCLOSED",
+    "valuePct": null,
+    "reason": "Closing-basis canon: no closing levels. Under CM-002 extension (SS16.607, computed-from-levels scope): FY23 MF QAAUM level not cleanly printed (pdfp38 component table text-layer jumbled) -> remains NOT_DISCLOSED. Printed +21% growth NOT accepted (printed percentages alone excluded by ruling scope).",
+    "sensitivityQAAUM": {
+     "printedGrowthPct": 21.0,
+     "note": "Directors Report/MD&A print MF QAAUM \"growing by 21% year on year\" (pdfp38/pdfp46); FY23 MF QAAUM level not cleanly printed (component table jumbled in text layer)"
+    },
+    "locator": {
+     "pdfPage": 46,
+     "source": "Directors Report"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 43.2272,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 306.69,
+     "otherExpenses": 233.25,
+     "feesAndCommissionExpense": 35.06,
+     "depreciationExcluded": 33.55,
+     "revenueFromOperations": 1330.18,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fees and Commission Expense line (Note 22)",
+    "sensitivityInclDA": {
+     "valuePct": 45.7494
+    },
+    "locator": {
+     "pdfPage": 139,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 100.0,
+    "basis": "Fees and Commission income = Total Revenue from Operations (single-line presentation, Note 17) — 100.00% by presentation construction (Sundaram FY24 class, SS16.603). No other revenue stream on P&L face.",
+    "components": {
+     "feeIncomeNumerator": 1330.18,
+     "numeratorLabel": "Fees and Commission income (Note 17)",
+     "revenueFromOperations": 1330.18
+    },
+    "locator": {
+     "pdfPage": 139,
+     "source": "Standalone Statement of Profit and Loss FY24"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 6.9,
+    "basis": "MF QAAUM market share (excluding ETF) 6.9% Q4 FY24 — Directors Report print (statutory). Scope flag: excl-ETF. MD&A prints same 6.9%.",
+    "locator": {
+     "pdfPage": 46,
+     "source": "Directors Report Key Highlights (Overall MF QAAUM in Q4 FY24 Rs 331,709 Crore, market share (excluding ETF) of 6.9%)"
+    }
+   }
+  },
+  {
+   "slotId": "CM006-ABSLAMC-FY25",
+   "issuerId": "ABSLAMC",
+   "vintage": "FY25",
+   "sourceFile": "ABSLAMC_FY25.pdf",
+   "CM-001": {
+    "valueINRcr": 381724,
+    "basis": "MF QAAUM as on 31 Mar 2025 (stated basis)",
+    "locator": {
+     "pdfPage": 48,
+     "source": "Directors Report Key Highlights"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_LEVELS_STATED_BASIS",
+    "valuePct": 15.078,
+    "basis": "MF QAAUM-basis growth from printed levels: 381,724 (FY25 book pdfp48 Directors Report) / 331,709 (FY24 book pdfp46) - consecutive custodied books, same stated basis, never blended. Printed \"+15%\" corroborates. Was NOT_DISCLOSED under closing canon (SS16.606); canonical-for-gate under cm002-basis-extension-act (SS16.607).",
+    "rulingRef": "cm002-basis-extension-act.json",
+    "locator": {
+     "pdfPage": 48,
+     "source": "Directors Report FY25 book (prior-year level per FY24 book pdfp46)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 40.7223,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 350.3,
+     "otherExpenses": 278.26,
+     "feesAndCommissionExpense": 47.06,
+     "depreciationExcluded": 38.72,
+     "revenueFromOperations": 1659.09,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fees and Commission Expense line",
+    "sensitivityInclDA": {
+     "valuePct": 43.0561
+    },
+    "locator": {
+     "pdfPage": 141,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 100.0,
+    "basis": "Fees and Commission income = Total Revenue from Operations (single-line presentation) — 100.00% by construction (see FY24).",
+    "components": {
+     "feeIncomeNumerator": 1659.09,
+     "numeratorLabel": "Fees and Commission income (Note 17)",
+     "revenueFromOperations": 1659.09
+    },
+    "locator": {
+     "pdfPage": 141,
+     "source": "Standalone Statement of Profit and Loss FY25"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 6.3,
+    "basis": "MF QAAUM market share (excluding ETF) 6.30% Q4 FY25 — Directors Report print. Context: MD&A prints 5.7% (incl-ETF scope, pdfp40) — scopes recorded separately, not blended; Directors (excl-ETF) is the canonical series (FY24 6.9% same scope).",
+    "locator": {
+     "pdfPage": 48,
+     "source": "Directors Report Key Highlights"
+    }
+   }
+  },
+  {
+   "slotId": "CM006-ABSLAMC-FY26",
+   "issuerId": "ABSLAMC",
+   "vintage": "FY26",
+   "sourceFile": "ABSLAMC_FY26.pdf",
+   "CM-001": {
+    "valueINRcr": 435866,
+    "basis": "MF QAAUM as on 31 Mar 2026 (stated basis; no closing total-MF level printed in book)",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report Key Highlights (QAAUM of ABSLMF as on 31st March, 2026 was INR 4,35,866 Crore)"
+    }
+   },
+   "CM-002": {
+    "disposition": "COMPUTED_FROM_PRINTED_LEVELS_STATED_BASIS",
+    "valuePct": 14.1835,
+    "basis": "MF QAAUM-basis growth from printed levels: 435,866 (FY26 book pdfp52 Board's Report) / 381,724 (FY25 book pdfp48) - consecutive custodied books, same stated basis, never blended. Printed \"+14%\" corroborates (pdfp45/pdfp52). Canonical-for-gate under cm002-basis-extension-act (SS16.607).",
+    "rulingRef": "cm002-basis-extension-act.json",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report FY26 book (prior-year level per FY25 book pdfp48)"
+    }
+   },
+   "CM-004": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 39.0735,
+    "basis": "100 x (Employee benefits + Other expenses + Fees & commission expense) / Revenue from operations; ex-D&A ex-finance (HDFCAMC sealed formula SS16.565; SS16.603 precedent)",
+    "components": {
+     "employeeBenefits": 380.43,
+     "otherExpenses": 275.49,
+     "feesAndCommissionExpense": 59.41,
+     "depreciationExcluded": 44.51,
+     "revenueFromOperations": 1830.73,
+     "unit": "INR crore"
+    },
+    "formulaMapping": "Explicit Fees and Commission Expense line",
+    "sensitivityInclDA": {
+     "valuePct": 41.5048
+    },
+    "locator": {
+     "pdfPage": 151,
+     "source": "Standalone Statement of Profit and Loss (own-vintage column FY 2025-26)"
+    }
+   },
+   "CM-005": {
+    "disposition": "COMPUTED_FROM_DISCLOSED_COMPONENTS",
+    "valuePct": 100.0,
+    "basis": "Fees and Commission income = Total Revenue from Operations (single-line presentation on P&L face; Note 17 total) - 100.00% by construction (same series construction as FY24/FY25). Note 17 split recorded in components; AM-fees-only sensitivity does not change series definition.",
+    "components": {
+     "feeIncomeNumerator": 1830.73,
+     "numeratorLabel": "Fees and Commission income (Note 17 total: Asset Management and Advisory Fees 1,715.34 + Management Fees from Portfolio Management and Other Services 115.39)",
+     "revenueFromOperations": 1830.73
+    },
+    "sensitivityAMOnly": {
+     "valuePct": 93.697,
+     "note": "AM & Advisory fees only / revops (context; canonical series = Note 17 total fee income per FY24/FY25 construction)"
+    },
+    "locator": {
+     "pdfPage": 151,
+     "source": "Standalone Statement of Profit and Loss FY 2025-26 (Note 17 at pdfp178)"
+    }
+   },
+   "CM-006": {
+    "disposition": "PRINTED_DISCLOSED_AS_REPORTED",
+    "valuePct": 6.02,
+    "basis": "MF QAAUM market share (excluding ETF) 6.02% Q4 FY26 - Board's Report print (statutory). Context: MD&A prints 5.3% (pdfp44) - scopes recorded separately, not blended; Board's Report (excl-ETF) is the canonical series (FY24 6.9%, FY25 6.30% same scope). Scope flag: excl-ETF.",
+    "locator": {
+     "pdfPage": 52,
+     "source": "Board's Report Key Highlights (market share of 6.02% (excluding ETF))"
+    }
+   }
+  }
+ ],
+ "yield": {
+  "scoredSlots": [
+   "CM006-NAMINDIA-FY24",
+   "CM006-NAMINDIA-FY25",
+   "CM006-NAMINDIA-FY26",
+   "CM006-ABSLAMC-FY25",
+   "CM006-ABSLAMC-FY26"
+  ],
+  "blockedSlots": {
+   "CM006-ABSLAMC-FY24": "CM-002 NOT_DISCLOSED (FY23 MF QAAUM level not cleanly printed; printed +21% excluded by computed-from-levels scope SS16.607) - fail-closed, not counted"
+  },
+  "admissibleTotalWithPrior": "3 base (HDFCAMC FY25/FY26 + MOTILALOFS FY26) + 3 Nippon + ABSL FY25 + ABSL FY26 = 8 of floor 8 (count met; replay proof SS16.608)",
+  "abslFy26": "CUSTODIED SS16.608: ABSLAMC_FY26.pdf at evidence tip 771f14e8 (addendum json; HOLD reason recorded); extracted from custodied PDF (Board Report pdfp52; Standalone P&L pdfp151)"
+ },
+ "fingerprint": {
+  "algorithm": "SHA-256 of canonical JSON (sort_keys, separators, ensure_ascii=False) excl. fingerprint object",
+  "sha256": "59581396a1d1be20db95404dc52059761b71aa8cb383b0e5663676c9a472287b",
+  "supersedes": "c26a5bcf72e0c2c05f702ed2d41bba298fe7903846d7cdd0f35d6a7ce307b51d (SS16.607 seal; ABSL FY26 record appended SS16.608)"
+ }
+}
