@@ -1,0 +1,11 @@
+{
+    "slotId":  "CM006-ABSLAMC-FY26",
+    "file":  "ABSLAMC_FY26.pdf",
+    "bytes":  8053616,
+    "sha256":  "0d2b8c284ef5caf8783aef5fbc8b4275de29871c02cf78df05ed07884597c298",
+    "ruling_ref":  "§16.607",
+    "prior_verdict":  "HOLD",
+    "hold_reason":  "Original Phase-1 regex screen returned closing=0 on CM-002 (pnl=True, shares=5); held fail-closed pending §16.607 computed-from-levels custody addendum.",
+    "custody_note":  "Directors\u0027 Report mirror figures (₹4,35,866 cr MF QAAUM, 6.02% ex-ETF share) are non-evidence convenience only; extraction must read custodied PDF.",
+    "supersedes_evidence_tip":  "b9053e5a"
+}
