@@ -30,64 +30,64 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $Manifest = @(
-    [pscustomobject]@{
-        SlotId     = 'CME06-L1-ANGEL-FY24'
-        File       = 'ANGELONE_FY24.pdf'
-        Bytes      = 9279535
-        Sha256     = '61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff'
-        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
-        SourceUrl  = 'https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L1-ANGEL-FY25'
-        File       = 'ANGELONE_FY25.pdf'
-        Bytes      = 21507927
-        Sha256     = 'bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d'
-        SourceMode = 'CANDIDATE_ARCHIVE_NSE'
-        SourceUrl  = 'https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L1-ANGEL-FY26'
-        File       = 'ANGELONE_FY26.pdf'
-        Bytes      = 9386010
-        Sha256     = '0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7'
-        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
-        SourceUrl  = 'https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L2-NUVAMA-FY24'
-        File       = 'NUVAMA_FY24.pdf'
-        Bytes      = 14121215
-        Sha256     = '4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9'
-        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
-        SourceUrl  = 'https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L2-MOTILAL-FY24'
-        File       = 'MOTILALOFS_FY24.pdf'
-        Bytes      = 17504678
-        Sha256     = '07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b'
-        SourceMode = 'CANDIDATE_IR'
-        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L2-MOTILAL-FY25'
-        File       = 'MOTILALOFS_FY25.pdf'
-        Bytes      = 19266091
-        Sha256     = 'a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609'
-        SourceMode = 'CANDIDATE_IR'
-        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf'
-    },
-    [pscustomobject]@{
-        SlotId     = 'CME06-L2-MOTILAL-FY26'
-        File       = 'MOTILALOFS_FY26.pdf'
-        Bytes      = 8195250
-        Sha256     = '1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0'
-        SourceMode = 'CANDIDATE_IR'
-        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf'
+    [pscustomobject]@{
+        SlotId     = 'CME06-L1-ANGEL-FY24'
+        File       = 'ANGELONE_FY24.pdf'
+        Bytes      = 9279535
+        Sha256     = '61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff'
+        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
+        SourceUrl  = 'https://bseindia.com/xml-data/corpfiling/AttachHis/b04f1756-3d4e-4b07-9917-54a6664500be.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L1-ANGEL-FY25'
+        File       = 'ANGELONE_FY25.pdf'
+        Bytes      = 21507927
+        Sha256     = 'bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d'
+        SourceMode = 'CANDIDATE_ARCHIVE_NSE'
+        SourceUrl  = 'https://nsearchives.nseindia.com/annual_reports/AR_26437_ANGELONE_2024_2025_A_16052025212345.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L1-ANGEL-FY26'
+        File       = 'ANGELONE_FY26.pdf'
+        Bytes      = 9386010
+        Sha256     = '0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7'
+        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
+        SourceUrl  = 'https://www.bseindia.com/xml-data/corpfiling/AttachHis/8a3dd74f-4f43-40ac-8ba2-f5f1c1dd6128.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L2-NUVAMA-FY24'
+        File       = 'NUVAMA_FY24.pdf'
+        Bytes      = 14121215
+        Sha256     = '4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9'
+        SourceMode = 'CANDIDATE_EXCHANGE_BSE'
+        SourceUrl  = 'https://bseindia.com/xml-data/corpfiling/AttachHis/c2b03f50-a4cf-440a-a1e1-6c7f9f2bcca3.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L2-MOTILAL-FY24'
+        File       = 'MOTILALOFS_FY24.pdf'
+        Bytes      = 17504678
+        Sha256     = '07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b'
+        SourceMode = 'CANDIDATE_IR'
+        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2023-24.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L2-MOTILAL-FY25'
+        File       = 'MOTILALOFS_FY25.pdf'
+        Bytes      = 19266091
+        Sha256     = 'a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609'
+        SourceMode = 'CANDIDATE_IR'
+        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2024-25.pdf'
+    },
+    [pscustomobject]@{
+        SlotId     = 'CME06-L2-MOTILAL-FY26'
+        File       = 'MOTILALOFS_FY26.pdf'
+        Bytes      = 8195250
+        Sha256     = '1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0'
+        SourceMode = 'CANDIDATE_IR'
+        SourceUrl  = 'https://www.motilaloswal.com/content/dam/mofsl-website-adobe/investor-relations/annual-reports/annual-report-2025-2026.pdf'
     }
 )
-$MissingFailClosed = @('CME06-L2-NUVAMA-FY25' (NUVAMA_FY25.pdf), 'CME06-L2-NUVAMA-FY26' (NUVAMA_FY26.pdf))
+$MissingFailClosed = @('CME06-L2-NUVAMA-FY25 (NUVAMA_FY25.pdf)', 'CME06-L2-NUVAMA-FY26 (NUVAMA_FY26.pdf)')
 
 function Invoke-Step {
     param([string]$What, [scriptblock]$Body)
