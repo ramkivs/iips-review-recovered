@@ -29509,3 +29509,9 @@ Executed **Path 1** end-to-end per PA authorisation (`2026-12-17`), with **zero 
 **Push script:** `scripts/push-ev3-intake.ps1` generated from the CM E-06 template (all operator-run fixes carried), 15 entries hash-pinned, branch `evidence/capital-markets-ev3-raw`, default SourceDir `G:\W05_Filings\CAPITAL_MARKETS_EV3\raw`. **Extraction watch-items (verify at custody/extraction):** Tata `MF_FULL_AR` labels on 60–148pp files (identity/class confirm on title pages); Baroda BNP AMC_ENTITY_AR files are large scans (19–22 MB, 57–70pp) — QAAuM print may sit in MF abridged reports instead of AMC financials (fail-closed if absent).
 
 **Boundaries:** corpus spec v0.7.0 untouched; prior freezes + addenda byte-untouched; PR #876 open unmerged. **Next: operator runs pin script (`git pull` first) + reports tip; then custody verification, extraction, seal, PA freeze decision. Next free line: SS16.594.**
+
+## 16.594 Capital-Markets EV-3 custody VERIFIED 15/15 by origin re-hash (tip 3290e0ce) (2026-12-22)
+
+**Custody:** operator ran `scripts/push-ev3-intake.ps1`; evidence branch `evidence/capital-markets-ev3-raw` tip **`3290e0ce`**. Agent origin re-hash: **15/15 SHA-256 + bytes + %PDF exact** vs `ev3-operator-manifest.json`, and **pypdf page counts exact** for all 15 (Axis FY26 MF full 954pp; Tata FY26 148pp/52.9 MB largest). `raw-push-addendum.json` recorded (docClass + operator/lookup sources per file).
+
+**Boundaries:** corpus spec v0.7.0 untouched (hash-asserted); prior freezes/addenda byte-untouched; PR #876 open unmerged. **Next: extraction — filed Q4-QAAuM canonicals per vintage with locators, AAuM/closing sensitivities, per-vintage band-edge side verification vs AMFI Q4-FY25 references; then seal + PA freeze decision. Next free line: SS16.595.**
