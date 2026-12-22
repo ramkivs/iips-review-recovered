@@ -5,7 +5,8 @@
  * Verifies the four clean G-3 v3 generations end to end through the governed adapter:
  *   - W-R2 registry posture: four new CERTIFIED_ENGINES_V3 entries on
  *     PA-W11-VER-01 — sector.capital-markets entered VERIFIED at Revision 8
- *     (VR capital-markets-2026-12-22), the other three remain
+ *     (VR capital-markets-2026-12-22) and sector.energy VERIFIED at Revision 9
+ *     (VR energy-2026-12-22, SS16.635), the other two remain
  *     PENDING_VERIFICATION; zero CERTIFIED among them, every v3 entry
  *     non-routable and non-live-qualifiable; sector.hospitality keeps its
  *     VERIFIED (VR v4) posture untouched.
@@ -18,8 +19,9 @@
  *     50, never a v1/v2 answer); '3.0' on a v1-only engine stays 422; apiVersion
  *     '1.0' behaviour for these sectors is unchanged.
  *
- * Registration + wiring is NOT verification: no Wave-3 entry here is VERIFIED or
- * CERTIFIED, and liveQualificationAllowed stays false until PA-W11-VER-01 passes
+ * Registration + wiring is NOT verification: no Wave-3 entry here is CERTIFIED, and
+ * liveQualificationAllowed stays false even for the VERIFIED entries; the two
+ * PENDING_VERIFICATION entries remain unverified until PA-W11-VER-01 passes
  * on a frozen E-06/EV-2/EV-3 corpus (see qualification/wave3-e06-corpus-spec.json).
  */
 
@@ -40,7 +42,7 @@ const WAVE3 = [
   { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
   { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
   { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const },
-  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
+  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'VERIFIED' as const },
 ] as const;
 
 const INS_LIFE: Record<string, unknown> = {
@@ -65,7 +67,7 @@ const EN_UPSTREAM: Record<string, unknown> = {
   roce: 15, evEbitda: 9,
 };
 
-test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), three PENDING_VERIFICATION entries on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
+test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED (Rev 9), two PENDING_VERIFICATION entries on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
   for (const expected of WAVE3) {
     const entry = getEngineEntryV3(expected.engineId);
     assert.ok(entry, `${expected.engineId} must be registered in CERTIFIED_ENGINES_V3`);
@@ -77,7 +79,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), three PENDING_V
       entry.verificationStatus,
       expected.status,
       expected.status === 'VERIFIED'
-        ? `${expected.engineId} entered VERIFIED via its VR (Rev 8)`
+        ? `${expected.engineId} entered VERIFIED via its VR`
         : `${expected.engineId} is not verified — E-06 corpus outstanding`,
     );
     assert.equal(entry.verificationGate, 'PA-W11-VER-01');
