@@ -19,6 +19,8 @@ function requirementLabel(field: FieldMapping): string {
       return 'REQUIRED';
     case 'CONDITIONAL':
       return 'CONDITIONAL';
+    case 'OPTIONAL':
+      return 'OPTIONAL (never blocks)';
     case 'DECISION_FLAG':
       return 'DECISION_FLAG';
     case 'DECLARED_UNUSED':
@@ -55,7 +57,18 @@ export function renderMappingMatrixMarkdown(profiles: readonly EngineQualificati
         `- Closed subsector applicability: ${subsectorScoped
           .map((field) => {
             const rule = field.applicability as Extract<FieldApplicability, { kind: 'SUBSECTOR' }>;
-            return `\`${field.field}\` applicable to [${rule.applicableSubsectors.join(', ')}], \`NOT_APPLICABLE\` for [${rule.notApplicableSubsectors.join(', ')}] (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`)`;
+            return `\`${field.field}\` applicable to [${rule.applicableSubsectors.join(', ')}], \`NOT_APPLICABLE\` for [${rule.notApplicableSubsectors.join(', ')}] (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`${rule.naOnlyWhenAbsent === true ? '; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)' : ''})`;
+          })
+          .join('; ')}.`,
+      );
+    }
+    const metricAbsentScoped = profile.fields.filter((field) => field.applicability.kind === 'METRIC_ABSENT');
+    if (metricAbsentScoped.length > 0) {
+      lines.push(
+        `- Metric disclosed-absence applicability (PA 046 Option A): ${metricAbsentScoped
+          .map((field) => {
+            const rule = field.applicability as Extract<FieldApplicability, { kind: 'METRIC_ABSENT' }>;
+            return `\`${field.field}\` is \`NOT_APPLICABLE\` exactly when \`${rule.metricId}\` is absent from the dataset at the target period (a by-nature filer with no disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES); a disclosed value resolves normally and every other refusal keeps its own code (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`)`;
           })
           .join('; ')}.`,
       );

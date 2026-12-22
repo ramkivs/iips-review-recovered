@@ -1,0 +1,1019 @@
+{
+  "note": "Readiness only: no score, verdict or recommendation; no engine executed.",
+  "run": "08-refresh-last-fresh-2026-10-17",
+  "asOf": "2026-10-17",
+  "periodEnd": null,
+  "inputs": {
+    "roster": {
+      "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/roster.json",
+      "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c"
+    },
+    "periods": {
+      "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv",
+      "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60"
+    }
+  },
+  "requiredInputs": 13,
+  "requiredResolved": 2,
+  "blockingRequiredFields": [
+    "ebitdaMargin",
+    "revenueGrowth",
+    "debtEbitda",
+    "evRevenue",
+    "fcfYield",
+    "grossMargin",
+    "rdIntensity",
+    "customerConcentration",
+    "capexIntensity"
+  ],
+  "fields": {
+    "subsegment": {
+      "requirement": "REQUIRED",
+      "outcome": "RESOLVED",
+      "value": "it-services",
+      "unit": "ENUM",
+      "codes": []
+    },
+    "subsegments": {
+      "requirement": "CONDITIONAL",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+      ]
+    },
+    "subsegmentDominant": {
+      "requirement": "CONDITIONAL",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+      ]
+    },
+    "archetype": {
+      "requirement": "REQUIRED",
+      "outcome": "RESOLVED",
+      "value": "managed-services",
+      "unit": "ENUM",
+      "codes": []
+    },
+    "hybridDominant": {
+      "requirement": "CONDITIONAL",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+      ]
+    },
+    "ebitdaMargin": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "revenueGrowth": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "debtEbitda": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "evRevenue": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "fcfYield": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "recurringRevenuePct": {
+      "requirement": "REQUIRED",
+      "outcome": "NOT_APPLICABLE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_SUBSECTOR_NOT_APPLICABLE"
+      ]
+    },
+    "nrr": {
+      "requirement": "REQUIRED",
+      "outcome": "NOT_APPLICABLE",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_SUBSECTOR_NOT_APPLICABLE"
+      ]
+    },
+    "grossMargin": {
+      "requirement": "REQUIRED",
+      "outcome": "INVALID",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_OBSERVED_IN_FUTURE"
+      ]
+    },
+    "rdIntensity": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "customerConcentration": {
+      "requirement": "REQUIRED",
+      "outcome": "INVALID",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_OBSERVED_IN_FUTURE"
+      ]
+    },
+    "capexIntensity": {
+      "requirement": "REQUIRED",
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
+    },
+    "usageGrowth": {
+      "requirement": "OPTIONAL",
+      "outcome": "UNSUPPORTED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_SOURCE_UNSUPPORTED"
+      ]
+    },
+    "governance": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "disruption": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "churnCollapse": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "customerLoss": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "capexOverrun": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    },
+    "marginCompression": {
+      "requirement": "DECISION_FLAG",
+      "outcome": "OPTIONAL_ABSENT",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    }
+  },
+  "summary": {
+    "enginesEvaluated": 1,
+    "enginesApplicable": 1,
+    "enginesQualified": 0,
+    "enginesNotQualified": 1,
+    "enginesNotApplicable": 0,
+    "fieldsEvaluated": 23,
+    "fieldsResolved": 2,
+    "fieldsUnsupported": 1,
+    "fieldsConflicting": 0,
+    "fieldsMissing": 0,
+    "fieldsStale": 0,
+    "fieldsInvalid": 9,
+    "fieldsNotApplicable": 2,
+    "fieldsNotEvaluated": 0,
+    "fieldsOptionalAbsent": 9
+  },
+  "report": {
+    "schemaVersion": 1,
+    "mappingVersion": "issuer-engine-mapping/1.0.0",
+    "policyVersion": "issuer-engine-qualification/1.0.0",
+    "mappingDigest": "b550cac146a671ae101f22bd8adbb7989c0829acd7c2739b038f842aae7da86e",
+    "issuerId": "IN:CIN:L85110KA1981PLC013115",
+    "legalName": "Infosys Limited",
+    "sector": "Technology",
+    "asOf": "2026-10-17",
+    "datasetVersion": null,
+    "periodEnd": "2026-09-30",
+    "statementScope": "CONSOLIDATED",
+    "engines": [
+      {
+        "engineId": "sector.technology",
+        "ies": "IES-015",
+        "sectorFamily": "Technology",
+        "engineVersion": "1.0.0",
+        "calibrationVersion": "technology-calibration-1.0.0",
+        "sectorApplicable": true,
+        "state": "NOT_QUALIFIED",
+        "codes": [
+          "ENGINE_REQUIRED_INPUT_UNRESOLVED"
+        ],
+        "requiredInputs": 13,
+        "requiredResolved": 2,
+        "fields": [
+          {
+            "engineId": "sector.technology",
+            "field": "subsegment",
+            "label": "Technology subsegment",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match",
+            "outcome": "RESOLVED",
+            "value": "it-services",
+            "unit": "ENUM",
+            "codes": [],
+            "evidence": {
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": "it-services",
+              "components": []
+            },
+            "note": "Issuer classification 'it-services' normalised to 'it-services', an exact member of the engine vocabulary."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "subsegments",
+            "label": "Declared subsegments",
+            "requirement": "CONDITIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract carries one classification string per issuer)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this conditional input (none established — the dataset contract carries one classification string per issuer); the frozen engine’s documented fallback applies and the limitation is recorded."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "subsegmentDominant",
+            "label": "Dominant subsegment",
+            "requirement": "CONDITIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (no multi-subsegment representation in the dataset contract)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this conditional input (none established — no multi-subsegment representation in the dataset contract); the frozen engine’s documented fallback applies and the limitation is recorded."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "archetype",
+            "label": "Technology archetype",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid)",
+            "outcome": "RESOLVED",
+            "value": "managed-services",
+            "unit": "ENUM",
+            "codes": [],
+            "evidence": {
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.archetype"
+              },
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": "managed-services",
+              "components": []
+            },
+            "note": "Technology archetype resolved to 'managed-services' within closed technology-calibration-1.0.0 vocabulary (PA 043)."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "hybridDominant",
+            "label": "Dominant archetype for a hybrid",
+            "requirement": "CONDITIONAL",
+            "status": "MAPPED",
+            "transformation": "resolved only when Technology archetype = hybrid: case/separator normalisation of hybridDominant against closed 8-enum atomic archetype vocabulary; OPTIONAL_ABSENT when non-hybrid",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
+            ],
+            "evidence": null,
+            "note": "Technology archetype is 'managed-services'; conditional hybridDominant is not invoked."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "ebitdaMargin",
+            "label": "EBITDA margin",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × EBITDA ÷ REVENUE_FROM_OPERATIONS, EBITDA = PROFIT_BEFORE_TAX + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION (the canonical EBITDA derivation)",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
+            },
+            "note": "EBITDA_MARGIN_PCT cannot run: input(s) EBITDA are not present as numbers in 2026-09-30."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "revenueGrowth",
+            "label": "Revenue growth",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (REVENUE_FROM_OPERATIONS_t − REVENUE_FROM_OPERATIONS_t−1) ÷ REVENUE_FROM_OPERATIONS_t−1",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
+            },
+            "note": "REVENUE_GROWTH_YOY_PCT cannot run: REVENUE_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is QUARTER 2026-09-30; an annual prior is not a like-for-like base for a shorter period."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "debtEbitda",
+            "label": "Debt / EBITDA",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "GROSS_DEBT ÷ EBITDA, where GROSS_DEBT is the W07 `capital-structure/1.0.0` aggregate (short-term borrowings + current maturities of long-term debt + long-term borrowings + lease liabilities at one instant)",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "GROSS_DEBT_TO_EBITDA_X cannot run: EBITDA is not present as a number in 2026-09-30."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "evRevenue",
+            "label": "EV / revenue",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "((price × SHARES_OUTSTANDING) + netDebt + NON_CONTROLLING_INTEREST + PREFERENCE_CAPITAL − associatesAndJV) ÷ EBITDA at one pinned consolidated period end",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "SHARES_OUTSTANDING",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
+            },
+            "note": "EV_TO_TRAILING_EBITDA_X cannot run: EBITDA is not present as a finite number in 2026-09-30."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "fcfYield",
+            "label": "Free-cash-flow yield",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 closing price × SHARES_OUTSTANDING), closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted, PA 036), signed free cash flow preserved (PA-PH-A-03)",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "SHARES_OUTSTANDING",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                },
+                {
+                  "name": "MARKET_PRICE",
+                  "presence": "MISSING",
+                  "reason": "PRICE_UNAVAILABLE",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "FCF_YIELD_MCAP_PCT cannot run: no R-6 price observation is available for IN:ISIN:INE009A01021 on or before 2026-10-17."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "recurringRevenuePct",
+            "label": "Recurring revenue share",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "NOT_APPLICABLE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_SUBSECTOR_NOT_APPLICABLE"
+            ],
+            "evidence": {
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": "it-services",
+              "components": []
+            },
+            "note": "Field 'recurringRevenuePct' is NOT_APPLICABLE for governed subSegment 'it-services' (normalised 'it-services'): B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): recurring revenue is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_RECURRING_REVENUE_PCT is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the profitability pillar on absence, so the omission is safe."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "nrr",
+            "label": "Net revenue retention",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "NOT_APPLICABLE",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_SUBSECTOR_NOT_APPLICABLE"
+            ],
+            "evidence": {
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": "it-services",
+              "components": []
+            },
+            "note": "Field 'nrr' is NOT_APPLICABLE for governed subSegment 'it-services' (normalised 'it-services'): B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): net revenue retention is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_NRR is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the growth pillar on absence, so the omission is safe."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "grossMargin",
+            "label": "Gross margin",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "INVALID",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_OBSERVED_IN_FUTURE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "PRESENT",
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)"
+              },
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
+              "sourceClass": "COMPUTED_FROM_STATEMENTS",
+              "sourceValue": 31.07,
+              "components": [
+                {
+                  "name": "TM_GROSS_MARGIN_PCT",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 31.07,
+                  "periodEnd": "2026-09-30",
+                  "basis": "DERIVED",
+                  "sourceRef": "OPERATOR_ENTRY:[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)",
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "TM_GROSS_MARGIN_PCT was observed at 2026-12-22, after the evaluation clock 2026-10-17."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "rdIntensity",
+            "label": "R&D intensity",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse)",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "RD_EXPENSE_RECOGNISED",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "RD_DEVELOPMENT_CAPITALISED",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
+            },
+            "note": "RD_INTENSITY_PCT cannot run: RD_EXPENSE_RECOGNISED is not present in 2026-09-30; omitted R&D disclosures are never silently coerced to zero."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "customerConcentration",
+            "label": "Customer concentration",
+            "requirement": "REQUIRED",
+            "status": "MAPPED",
+            "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
+            "outcome": "INVALID",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_OBSERVED_IN_FUTURE"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "AS_FILED",
+              "presence": "PRESENT",
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "[C] exv99w04 top-ten client share Q2 FY27 (quarter)"
+              },
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
+              "sourceClass": "OPERATOR_ENTERED",
+              "sourceValue": 19.8,
+              "components": [
+                {
+                  "name": "TM_TOP10_CUSTOMER_PCT",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 19.8,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "OPERATOR_ENTRY:[C] exv99w04 top-ten client share Q2 FY27 (quarter)",
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "TM_TOP10_CUSTOMER_PCT was observed at 2026-12-22, after the evaluation clock 2026-10-17."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "capexIntensity",
+            "label": "Capex intensity",
+            "requirement": "REQUIRED",
+            "status": "DERIVED",
+            "transformation": "100 × CAPITAL_EXPENDITURE ÷ REVENUE_FROM_OPERATIONS",
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": [
+                {
+                  "name": "CAPITAL_EXPENDITURE",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
+            },
+            "note": "CAPEX_TO_REVENUE_PCT cannot run: capital expenditure is not present as a number in 2026-09-30; a missing capex is not nil capex."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "usageGrowth",
+            "label": "Usage growth",
+            "requirement": "OPTIONAL",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (no canonical usage-growth metric)",
+            "outcome": "UNSUPPORTED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_SOURCE_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this optional input (none established — no canonical usage-growth metric); PA 049 Option A keeps it non-blocking and the frozen engine renormalises over the pillar it belongs to."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "governance",
+            "label": "Governance flag",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "disruption",
+            "label": "Disruption",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "churnCollapse",
+            "label": "Churn collapse",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "customerLoss",
+            "label": "Customer loss",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "capexOverrun",
+            "label": "Capex overrun",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          },
+          {
+            "engineId": "sector.technology",
+            "field": "marginCompression",
+            "label": "Margin compression",
+            "requirement": "DECISION_FLAG",
+            "status": "UNMAPPED",
+            "transformation": "none — no mapping authorized (the dataset contract has no adverse-event / governance declaration field)",
+            "outcome": "OPTIONAL_ABSENT",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ],
+            "evidence": null,
+            "note": "No governed source exists for this decision flag (none established — the dataset contract has no adverse-event / governance declaration field). The engine will run without it; that limitation is published and is never read as evidence that no adverse event occurred."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "enginesEvaluated": 1,
+      "enginesApplicable": 1,
+      "enginesQualified": 0,
+      "enginesNotQualified": 1,
+      "enginesNotApplicable": 0,
+      "fieldsEvaluated": 23,
+      "fieldsResolved": 2,
+      "fieldsUnsupported": 1,
+      "fieldsConflicting": 0,
+      "fieldsMissing": 0,
+      "fieldsStale": 0,
+      "fieldsInvalid": 9,
+      "fieldsNotApplicable": 2,
+      "fieldsNotEvaluated": 0,
+      "fieldsOptionalAbsent": 9
+    },
+    "limitations": [
+      "Qualification is a readiness statement about inputs only. It is not an investment decision, a score, a verdict or a recommendation, and this module never executes a sector engine.",
+      "Decision override flags (governance, adverse events) have no governed dataset field. Their absence is published as FIELD_DECISION_FLAG_UNSUPPORTED and is never read as evidence that no adverse event occurred, so no qualification certifies the absence of one.",
+      "Statement-derived ratios carry basis=DERIVED. The frozen engine bands were calibrated on as-reported metrics; each derivation’s formula and declared deviation are published on the field that uses it.",
+      "Closing-balance ROA/ROE derivations are DISABLED by policy: a required ROA/ROE input therefore refuses with FIELD_DERIVATION_NOT_PERMITTED rather than substituting a period-end denominator.",
+      "W07 capital-structure safeguards are consumed unchanged: gross debt comes from capital-structure/1.0.0, net debt is never substituted, and a missing CURRENT_INVESTMENTS (KEC L-039) or PREFERENCE_CAPITAL (Marico L-038) blocks exactly what W07 blocks.",
+      "No evaluated engine declares an index signature.",
+      "One or more required inputs resolved to NOT_APPLICABLE from closed issuer subSegment rules: no value or zero was fabricated, and W11 refuses v1.0.0 execution wherever omitting an inapplicable field would trigger a v1.0.0 neutral default or runtime error."
+    ],
+    "note": "Readiness only: this report states whether each certified engine’s declared inputs are resolvable from governed IID evidence at the evaluated period. It publishes no score, verdict or recommendation, and it does not execute any engine."
+  }
+}

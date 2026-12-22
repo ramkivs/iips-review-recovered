@@ -196,6 +196,13 @@ export class FieldResolver {
           note: `No governed source exists for this conditional input (${mapping.evidenceSource}); the frozen engine’s documented fallback applies and the limitation is recorded.`,
         };
       }
+      if (requirement === 'OPTIONAL') {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `No governed source exists for this optional input (${mapping.evidenceSource}); PA 049 Option A keeps it non-blocking and the frozen engine renormalises over the pillar it belongs to.`,
+        );
+      }
       return refuse('UNSUPPORTED', 'FIELD_SOURCE_UNSUPPORTED', `No governed source exists for this required input: ${mapping.evidenceSource}.`);
     }
 
@@ -225,6 +232,35 @@ export class FieldResolver {
       if (applicabilityResolution !== null) return applicabilityResolution;
     }
 
+    // PA 046 Option A (operator ruling 2026-12-22, W10-62): metric-scoped disclosed-absence.
+    // Probe the rule's own metric at the target period with no freshness window, so period age
+    // can never masquerade as absence: ONLY a genuine FIELD_METRIC_ABSENT becomes
+    // NOT_APPLICABLE (an Ind AS Schedule III by-nature filer that discloses neither grossProfit
+    // nor COST_OF_REVENUE/COST_OF_SERVICES). Every other probe refusal — stale, post-dated,
+    // unit, scope, period — falls through to the normal dispatch below and keeps its own single
+    // code, and a disclosed record resolves with the PERCENT unit, provenance and range guards
+    // unchanged.
+    if (mapping.applicability.kind === 'METRIC_ABSENT') {
+      const probe = this.resolveOperatingMetricForPeriod(mapping.applicability.metricId, this.target as FinancialPeriodView, {
+        requiredScope: this.context.policy.requiredStatementScope,
+        freshnessWindowDays: null,
+      });
+      if (!probe.ok && probe.resolution.codes.includes('FIELD_METRIC_ABSENT')) {
+        return {
+          outcome: 'NOT_APPLICABLE',
+          value: null,
+          unit: null,
+          codes: ['FIELD_METRIC_NOT_REPORTED'],
+          evidence: {
+            ...EMPTY_EVIDENCE,
+            sourceValue: null,
+            source: { kind: 'OPERATING_METRIC', ref: mapping.applicability.metricId },
+          },
+          note: `${mapping.applicability.metricId} is absent from this dataset at ${this.target.periodEnd}: ${this.target.statementScope} by-nature reporting without disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES has no governed record — ${mapping.applicability.rationale}`,
+        };
+      }
+    }
+
     if (mapping.source.kind === 'OPERATING_METRIC') return this.resolveMetric(mapping, mapping.source.metricId);
     if (mapping.source.kind === 'ISSUER_SUBSECTOR') return this.resolveSelector(mapping);
     if (mapping.source.kind === 'ISSUER_CLINICAL_QUALITY') return this.resolveClinicalQuality(mapping);
@@ -252,6 +288,18 @@ export class FieldResolver {
       );
     }
     if (rule.notApplicableSubsectors.includes(normalised)) {
+      // NA-by-disclosed-absence (PA-W11-D3 ruling B1, `naOnlyWhenAbsent`): probe the field's own
+      // source before ruling. A disclosed value must still resolve (populate-where-disclosed), and
+      // any non-absence refusal (stale, invalid, mis-perioded …) must keep its own single code
+      // from the normal dispatch — only a genuine `FIELD_METRIC_ABSENT` earns NOT_APPLICABLE here.
+      if (rule.naOnlyWhenAbsent === true && mapping.source.kind === 'OPERATING_METRIC') {
+        const probe = this.resolveOperatingMetricForPeriod(mapping.source.metricId, this.target as FinancialPeriodView, {
+          requiredScope: this.context.policy.requiredStatementScope,
+          freshnessWindowDays: null,
+        });
+        const absent = !probe.ok && probe.resolution.codes.includes('FIELD_METRIC_ABSENT');
+        if (!absent) return null;
+      }
       return {
         outcome: 'NOT_APPLICABLE',
         value: null,
@@ -1352,6 +1400,9 @@ export class FieldResolver {
       const revenue = input('REVENUE_FROM_OPERATIONS');
       snapshotOf('REVENUE_FROM_OPERATIONS', revenue);
       if (!usable(revenue, 'REVENUE_FROM_OPERATIONS')) return blocked(`revenue from operations is not present as a number in ${view.periodEnd}.`);
+      if (view.periodType !== 'ANNUAL') {
+        return blocked(`${derivationId} compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
+      }
       const previous = this.prior;
       if (previous === null) return blocked(`no prior annual period is available for ${view.periodEnd}.`);
       const previousRevenue = periodObservation(previous, 'REVENUE_FROM_OPERATIONS');
@@ -1448,6 +1499,9 @@ export class FieldResolver {
       if (!current.ok) return current.resolution;
       components.push(snapshotObservation('CM_AUM', current.record.observation));
 
+      if (view.periodType !== 'ANNUAL') {
+        return blocked(`CM_AUM_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
+      }
       const previous = this.prior;
       if (previous === null) {
         return blocked(`no prior consolidated annual period is available for ${view.periodEnd}.`);
@@ -1671,6 +1725,9 @@ export class FieldResolver {
       if (!current.ok) return current.resolution;
       components.push(snapshotObservation('UM_RAB', current.record.observation));
 
+      if (view.periodType !== 'ANNUAL') {
+        return blocked(`UM_RAB_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
+      }
       const previous = this.prior;
       if (previous === null) {
         return blocked(`no prior consolidated annual period is available for ${view.periodEnd}.`);
@@ -2515,6 +2572,9 @@ export class FieldResolver {
       snapshotOf('IN_ORDER_INTAKE', intake);
       if (!usable(intake, 'IN_ORDER_INTAKE')) {
         return blocked(`IN_ORDER_INTAKE is not present as a number in ${view.periodEnd}.`);
+      }
+      if (view.periodType !== 'ANNUAL') {
+        return blocked(`IN_ORDER_INTAKE_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
       }
       const previous = this.prior;
       if (previous === null) return blocked(`no prior annual period is available for ${view.periodEnd}.`);

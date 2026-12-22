@@ -149,7 +149,11 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
 
     // The exact structural blockers and unresolved inputs W10 published, on actual data.
     const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    assert.equal(blockers.get('usageGrowth')?.outcome, 'UNSUPPORTED', 'usageGrowth remains unsupported');
+    // PA 049 Option A contract flip (executed 2026-12-22): usageGrowth is OPTIONAL, so it never
+    // appears among the blocking field refusals. It is still UNSUPPORTED — there is no canonical
+    // usage-growth source — and the growth pillar renorms over its absence, so the refusal above
+    // is unchanged in kind; what changed is that this input no longer contributes a blocker.
+    assert.ok(!blockers.has('usageGrowth'), 'usageGrowth is OPTIONAL after the PA 049 flip and must not block');
     // W11-DB (PA 044) wires evRevenue to EV_TO_TRAILING_EBITDA_X, gated by a closed subsegment selector so
     // that only it-services is scored on an EBITDA multiple. This V1 Infosys dataset declares no governed
     // subsegment (`subsegment` is SELECTOR_UNRESOLVED below), so the row refuses at the selector instead of
@@ -163,13 +167,26 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     assert.equal(blockers.get('fcfYield')?.outcome, 'DERIVATION_BLOCKED', 'fcfYield is a closed derivation whose inputs are absent from the V1 dataset');
     assert.ok((blockers.get('fcfYield')?.codes ?? []).includes('FIELD_DERIVATION_INPUT_MISSING'));
     assert.equal(blockers.get('archetype')?.outcome, 'SELECTOR_UNRESOLVED', 'V1 Infosys dataset lacks V5 archetype governance attribute');
-    assert.equal(blockers.get('grossMargin')?.outcome, 'MISSING', 'PA 046 maps grossMargin to V5 TM_GROSS_MARGIN_PCT; absent in real Infosys V1 dataset');
+    // PA 046 Option A (operator ruling 2026-12-22): grossMargin carries the METRIC_ABSENT rule, so
+    // this real by-nature filer with no disclosed TM_GROSS_MARGIN_PCT resolves NOT_APPLICABLE
+    // (FIELD_METRIC_NOT_REPORTED) instead of MISSING — NA does not block, so the field must be
+    // absent from the refusals entirely. The rule's unit/provenance/range guards are proven in
+    // w10-pa046-grossmargin.test.ts; no value, zero or Schedule III substitute is ever produced.
+    assert.ok(!blockers.has('grossMargin'), 'PA 046 Option A: absent disclosed gross margin is NOT_APPLICABLE, not a blocker');
     assert.equal(blockers.get('rdIntensity')?.outcome, 'DERIVATION_BLOCKED', 'PA 047 derives rdIntensity from V5 R&D line items; absent in real Infosys V1 dataset');
     assert.equal(blockers.get('customerConcentration')?.outcome, 'MISSING', 'PA 048 maps customerConcentration to TM_TOP10_CUSTOMER_PCT; real Infosys dataset lacks top-10 disclosure');
     assert.deepEqual(blockers.get('customerConcentration')?.codes, ['FIELD_METRIC_ABSENT']);
     assert.equal(blockers.get('subsegment')?.outcome, 'SELECTOR_UNRESOLVED');
-    assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'MISSING');
-    assert.equal(refusal.fieldRefusals.length, 11);
+    // B1 (PA-W11-D3, 2026-12-21): recurringRevenuePct/nrr carry the closed it-services-family
+    // applicability rule. On this V1 dataset the roster declares no subSegment, so the rule fails
+    // closed at the selector BEFORE the source is probed (identity first) — the outcome moves from
+    // MISSING to SELECTOR_UNRESOLVED, still blocking, still with no value fabricated. With a
+    // governed it-services subSegment the same fields resolve to NOT_APPLICABLE instead.
+    assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'SELECTOR_UNRESOLVED');
+    assert.ok((blockers.get('recurringRevenuePct')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
+    // 11 -> 10: PA 049 Option A removed usageGrowth (OPTIONAL) from the blocking set.
+    // 10 -> 9: PA 046 Option A moved the absent disclosed gross margin to NOT_APPLICABLE (non-blocking).
+    assert.equal(refusal.fieldRefusals.length, 9);
 
     // The actual dataset provenance is preserved in the report.
     assert.match(report.contentDigest, /^sha256:[0-9a-f]{64}$/);
@@ -562,7 +579,8 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
     // 13 (6 UNMAPPED + 7 CONFLICT).
     // W11-EU moved consumer peRatio to DERIVED, so the published limitation is now 12, not 13.
-    assert.ok(report.limitations.some((line) => /12 required inputs lack authorised sources/.test(line)));
+    // PA 049 Option A (2026-12-22) moved usageGrowth out of the REQUIRED set: 12 -> 11.
+    assert.ok(report.limitations.some((line) => /11 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

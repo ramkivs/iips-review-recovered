@@ -75,7 +75,13 @@ export type MappingStatus = 'MAPPED' | 'DERIVED' | 'UNMAPPED' | 'CONFLICT';
  * - `DECLARED_UNUSED` — declared in the frozen interface, but not read by the scoring or decision path.
  *   Published for auditability only.
  */
-export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'DECISION_FLAG' | 'DECLARED_UNUSED';
+/**
+ * `OPTIONAL` (PA 049 Option A contract flip, executed 2026-12-22): the input is evaluated and
+ * published on the report but never blocks qualification — `isBlockingField` treats it exactly as
+ * the name says. `REQUIRED`/`CONDITIONAL` keep their blocking semantics; `DECISION_FLAG` and
+ * `DECLARED_UNUSED` are non-blocking governance classes.
+ */
+export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'OPTIONAL' | 'DECISION_FLAG' | 'DECLARED_UNUSED';
 
 /** Terminal state of one field for one issuer. */
 export type FieldOutcome =
@@ -133,6 +139,7 @@ export type QualificationCode =
   | 'FIELD_CROSS_FIELD_VIOLATION'
   | 'FIELD_SELECTOR_UNRESOLVED'
   | 'FIELD_SUBSECTOR_NOT_APPLICABLE'
+  | 'FIELD_METRIC_NOT_REPORTED'
   | 'FIELD_DECISION_FLAG_UNSUPPORTED'
   | 'FIELD_WAIVED_BY_GOVERNANCE'
   | 'FIELD_CONDITIONAL_INPUT_DEFAULTED';
@@ -169,6 +176,7 @@ export const QUALIFICATION_CODE_SEVERITY: Readonly<Record<QualificationCode, 'BL
   FIELD_CROSS_FIELD_VIOLATION: 'BLOCKING',
   FIELD_SELECTOR_UNRESOLVED: 'BLOCKING',
   FIELD_SUBSECTOR_NOT_APPLICABLE: 'LIMITATION',
+  FIELD_METRIC_NOT_REPORTED: 'LIMITATION',
   FIELD_DECISION_FLAG_UNSUPPORTED: 'LIMITATION',
   FIELD_WAIVED_BY_GOVERNANCE: 'LIMITATION',
   FIELD_CONDITIONAL_INPUT_DEFAULTED: 'LIMITATION',
@@ -216,12 +224,46 @@ export interface SubsectorApplicabilityRule {
    * NaN arithmetic, or throwing). When unsafe, W11 refuses v1.0.0 execution until governed v2.0.0 handling exists.
    */
   readonly engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' | 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT';
+  /**
+   * NA-by-disclosed-absence (PA-W11-D3 / CR-5, ruling B1, 2026-12-21). When `true`, the
+   * NOT_APPLICABLE ruling applies only while the field's own source is genuinely absent for the
+   * evaluated period: a disclosed value resolves normally (populate-where-disclosed stays valid).
+   * Absent means the source refusal is `FIELD_METRIC_ABSENT`; every other refusal (stale,
+   * invalid, mis-perioded …) is left to the normal dispatch so it keeps its own single code.
+   * Defaults to `false`, so every pre-existing rule (evRevenue, PA 044) keeps its
+   * value-independent behaviour.
+   */
+  readonly naOnlyWhenAbsent?: boolean;
+  readonly rationale: string;
+}
+
+/**
+ * PA 046 Option A (operator ruling 2026-12-22, W10-62): an Ind AS Schedule III
+ * by-nature filer that discloses neither `grossProfit` nor
+ * `COST_OF_REVENUE`/`COST_OF_SERVICES` cannot produce a governed gross-margin
+ * record, so a metric whose record is genuinely absent is explicitly
+ * `NOT_APPLICABLE` — never a zero, never an approximate COGS, never a value
+ * substitution. The rule is metric-scoped (not subsector-scoped): it fires only
+ * after a real `FIELD_METRIC_ABSENT` probe miss, so every other refusal keeps
+ * its own code (stale, post-dated, unit, scope, period) and a filer that DOES
+ * disclose gross profit resolves through the normal single-metric path with the
+ * PERCENT unit, provenance and range guards unchanged. This mirrors the B1
+ * disclosed-absence ruling (`naOnlyWhenAbsent`) at metric level, and the field
+ * is consumed as omitted — `engineOmissionSafety` records the technology
+ * engine's proven multi-pillar renormalisation (TE-008) rather than a neutral
+ * default.
+ */
+export interface MetricAbsentApplicabilityRule {
+  readonly kind: 'METRIC_ABSENT';
+  readonly metricId: MetricId;
+  readonly engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' | 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT';
   readonly rationale: string;
 }
 
 export type FieldApplicability =
   | { readonly kind: 'ALWAYS' }
-  | SubsectorApplicabilityRule;
+  | SubsectorApplicabilityRule
+  | MetricAbsentApplicabilityRule;
 
 /** How the field's value is obtained from the dataset, if at all. */
 export type FieldSource =

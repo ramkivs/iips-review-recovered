@@ -116,7 +116,9 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
         assert.notEqual((value as string).trim(), '', `${mapping.engineId}/${mapping.field}: ${key} is empty`);
       }
       assert.ok(['MAPPED', 'DERIVED', 'UNMAPPED', 'CONFLICT'].includes(mapping.status));
-      assert.ok(['REQUIRED', 'CONDITIONAL', 'DECISION_FLAG', 'DECLARED_UNUSED'].includes(mapping.requirement));
+      // 'OPTIONAL' exists solely for the PA 049 Option A contract flip (usageGrowth, executed
+      // 2026-12-22): evaluated and published, never blocking.
+      assert.ok(['REQUIRED', 'CONDITIONAL', 'OPTIONAL', 'DECISION_FLAG', 'DECLARED_UNUSED'].includes(mapping.requirement));
       assert.notEqual(mapping.units.engineUnit.trim(), '', `${mapping.engineId}/${mapping.field}: units missing`);
       assert.notEqual(mapping.units.scale.trim(), '', `${mapping.engineId}/${mapping.field}: scale missing`);
     }
@@ -190,7 +192,9 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.equal(totals.engines, 13);
     assert.equal(totals.fields, MAPPINGS.length);
     // G-2b (PA-PH-A-20) promotes materials archetype from CONDITIONAL/UNMAPPED to REQUIRED/MAPPED: 115 -> 116.
-    assert.equal(totals.required, 116);
+    // PA 049 Option A (contract flip executed 2026-12-22) moves technology usageGrowth REQUIRED -> OPTIONAL:
+    // 116 -> 115.
+    assert.equal(totals.required, 115);
     // G-2a (PA-PH-A-09, -11, -16) wires three previously UNMAPPED REQUIRED rows
     // (utilities ffoDebt, industrials orderGrowth, industrials projectRiskExposure) to closed derivations,
     // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
@@ -208,7 +212,9 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // 102 -> 103, 14 -> 13 (6 UNMAPPED + 7 CONFLICT). W11-EU (G-3.Consumer, 2026-12-08) resolves
     // consumer peRatio to DERIVED (PE_RATIO_X): 103 -> 104, 13 -> 12 (6 UNMAPPED + 6 CONFLICT).
     assert.equal(totals.requiredMappedOrDerived, 104);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 12);
+    // 104 unchanged by the PA 049 flip (usageGrowth was UNMAPPED, never mapped-or-derived); the
+    // blocked remainder moves 12 -> 11 because usageGrowth left the REQUIRED set (5 UNMAPPED + 6 CONFLICT).
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 11);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -225,10 +231,12 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // W11-EQ resolves insurance IM-007, the only blocked Insurance REQUIRED row, so insurance joins: 6 -> 7.
     // A mapping statement only: `insurance-calibration-3.0.0.json` ships PENDING_VERIFICATION with
     // liveQualificationAllowed false, so `sector.insurance` is no closer to certification or routing.
+    // PA 049 Option A (2026-12-22): technology's last blocked REQUIRED row (usageGrowth) left the
+    // required set, so sector.technology joins the structurally unblocked engines: 7 -> 8.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      7,
-      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Insurance (after IM-007), Utilities (after peRatio)',
+      8,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Insurance (after IM-007), Technology (after the PA 049 usageGrowth flip), Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');

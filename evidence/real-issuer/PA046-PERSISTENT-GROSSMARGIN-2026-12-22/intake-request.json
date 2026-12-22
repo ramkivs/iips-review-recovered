@@ -1,0 +1,70 @@
+{
+  "requestId": "PA046-GROSSMARGIN-VALUE-PATH-PROOF",
+  "status": "ANSWERED_ABSENT",
+  "created": "2026-12-22",
+  "authority": [
+    "W10-62-PA-W11-D3-2026-12-21.md (Persistent primary / HCL backup nomination, 2026-12-21)",
+    "technology-calibration-1.0.0.json (TM_GROSS_MARGIN_PCT bands, PERCENT)",
+    "mapping.ts grossMargin dataQuality (validation=VALID, sourceClass >= OPERATOR_ENTERED)"
+  ],
+  "primaryNomination": {
+    "legalName": "Persistent Systems Ltd",
+    "bse": "533179",
+    "nse": "PERSISTENT"
+  },
+  "backupNomination": {
+    "legalName": "HCL Technologies",
+    "nse": "HCLTECH",
+    "note": "confirm BSE code at intake"
+  },
+  "proofQuestion": "Does the issuer's own audited Ind AS presentation carry a direct cost line (COST_OF_REVENUE / COST_OF_SERVICES or exact caption) or a gross-profit figure from which TM_GROSS_MARGIN_PCT can be computed AS DISCLOSED?",
+  "requiredExtract": {
+    "issuerIdentity": "CIN, ISIN, BSE/NSE codes matched to the admitted roster",
+    "period": "periodStart, periodEnd, ANNUAL, CONSOLIDATED, AS_FILED",
+    "filing": "filingRef, filedAt, auditor, audit opinion",
+    "verbatimCaptions": [
+      "revenue caption + value as presented (scale noted)",
+      "direct cost line caption(s) OR gross-profit caption + value as presented",
+      "note/page reference for each caption"
+    ],
+    "sourceDigest": "sha256 of the source extract",
+    "arithmetic": "explicit TM_GROSS_MARGIN_PCT computation (numerator, denominator, rounding) or explicit ABSENT verdict with reason"
+  },
+  "acceptableOutcomes": [
+    "RESOLVED with unit PERCENT (value path — the proof this bundle exists for)",
+    "MISSING with FIELD_METRIC_ABSENT (absence path — a valid, non-blocking-the-record outcome)"
+  ],
+  "explicitlyForbidden": [
+    "Schedule III nature-of-expense grouping used as a functional COGS proxy",
+    "functional-cost reclassification not presented by the issuer",
+    "any derived substitute for an undisclosed gross margin",
+    "any number staged before the operator supplies and digests the source"
+  ],
+  "onArrival": "ingest as a new evidence bundle (never edit this one), then re-run qualifyIssuerToEngines and attach the run to this request",
+  "operatorAnswer": {
+    "received": "2026-12-22",
+    "verdict": "ABSENT",
+    "outcome": "MISSING with FIELD_METRIC_ABSENT (absence path — acceptableOutcome[1])",
+    "answer": "NEITHER a direct cost line nor a gross profit line: the Ind AS consolidated statement of profit and loss presents expenses by nature.",
+    "grossMarginPct": null,
+    "basis": "consolidated, Ind AS, year ended 31 March 2026, INR million",
+    "file": "https://www.persistent.com/wp-content/uploads/2026/04/Consolidated-Financial-Statements-FY2025-26.pdf",
+    "page": "Consolidated Statement of Profit and Loss (about PDF p.13; counted, not confirmed: verify)",
+    "copyRead": "retrieved 2026-12-21 13:24 UTC (stored copy)",
+    "sourceDigest": null,
+    "sourceDigestNote": "not supplied; operator read a stored copy, URL + page cited",
+    "reportedLinesStaged": "operator-answer.md (verbatim captions + values as presented; no derived figure)",
+    "backupNomination": "HCL Technologies — same by-nature verdict; backup path closed, no second extract owed",
+    "escalation": "PA decision whether by-nature Ind AS issuers get an explicit NOT_REPORTED/NA applicability rule for grossMargin instead of a permanent MISSING blocker (recorded, not ruled)"
+  },
+  "ruling": {
+    "date": "2026-12-22",
+    "option": "A — explicit not-reported -> NOT_APPLICABLE rule for by-nature Ind AS Schedule III filers without disclosed grossProfit/COST_OF_REVENUE/COST_OF_SERVICES",
+    "implemented": "METRIC_ABSENT applicability (types.ts/resolve.ts/mapping.ts) + FIELD_METRIC_NOT_REPORTED; disclosed values keep PERCENT unit + provenance/range guards; field-reconciliation.csv A -> G (115 | 71 | 33 | 11)",
+    "records": [
+      "W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md",
+      "tracker §16.612",
+      "A1-INFOSYS-SUBSEGMENT-2026-12-22/README.md §8"
+    ]
+  }
+}

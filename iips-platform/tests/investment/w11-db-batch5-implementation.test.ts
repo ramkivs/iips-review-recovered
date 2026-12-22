@@ -173,15 +173,18 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
   // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001, so the register stood at 18
   // (7 UNMAPPED + 11 CONFLICT). W11-EQ (G-3.Insurance) resolved IM-007 -> 13 (6 UNMAPPED + 7 CONFLICT). The
   // W11-DB dispositions this suite guards are unchanged; only the downstream total moved.
-  test('the blocked-required count is 12 (6 UNMAPPED + 6 CONFLICT) after W11-EU', () => {
+  test('the blocked-required count is 11 (5 UNMAPPED + 6 CONFLICT) after the PA 049 usageGrowth flip', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
-    assert.equal(required.length, 116);
+    // PA 049 Option A (contract flip executed 2026-12-22) moved technology usageGrowth
+    // REQUIRED -> OPTIONAL, so it leaves this required register: 116 -> 115 and 12 -> 11.
+    assert.equal(required.length, 115);
     // W11-DO/DS/ED moved 21 -> 18. W11-EL moved energy roce and evEbitda to DERIVED: 18 -> 15.
     // W11-EN moved energy fcfYield (the last Energy row): 15 -> 14. W11-EQ moved insurance IM-007
-    // (the last Insurance row): 14 -> 13. W11-EU moved consumer peRatio: 13 -> 12.
-    assert.equal(blocked.length, 12);
-    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 6);
+    // (the last Insurance row): 14 -> 13. W11-EU moved consumer peRatio: 13 -> 12. PA 049 removed
+    // usageGrowth from the required set entirely: 12 -> 11 (5 UNMAPPED + 6 CONFLICT).
+    assert.equal(blocked.length, 11);
+    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 5);
     assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 6);
   });
 });
