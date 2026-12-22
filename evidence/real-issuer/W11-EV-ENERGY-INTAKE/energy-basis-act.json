@@ -1,0 +1,49 @@
+{
+  "actId": "ENR-BASIS-ACT-2026-12-22",
+  "type": "PA_RULING_RECORDED_IN_SESSION",
+  "date": "2026-12-22",
+  "authorisedBy": "Principal / Program Authority (Ramki) - session decisions 2026-12-22: energy_path=basis_act_first, count_strategy=topup_captures (tracker SS16.611-SS16.612)",
+  "rulings": [
+    {
+      "id": "R1",
+      "field": "productionGrowth",
+      "ruling": "COMPUTED_FROM_PRINTED_LEVELS canonical-for-gate: single-year YoY % computed from PRINTED production levels on the issuer's stated comparable basis (upstream: combined oil-equivalent level as printed where the issuer prints one, else the issuer's headline stream level as printed; streams never equated beyond the issuer's own combined print - PA 018 honoured). Both levels + basis + pdfPage recorded per record; a printed growth % alone is corroboration only, never canonical (CM-002 extension precedent SS16.607 shape). Segment-partial prints (subsidiary assets, single-field throughput, multi-year spans) are never promoted."
+    },
+    {
+      "id": "R2",
+      "field": "reserveReplacement",
+      "ruling": "COMPARATIVE_PRINT_PROMOTION for OIL-FY25 only: 0.94, printed as the FY25 comparative in the FY26 AR (p.10), is canonical-for-gate for the OIL-FY25 record. Single declared vintage-citation exception recorded in the record; no blended series and no further comparative promotions without a further ruling."
+    },
+    {
+      "id": "R3",
+      "field": "segment:liftingCost",
+      "ruling": "INTEGRATED_SEGMENT_DECLARATION for ONGC and Oil India for gate-entry scoring: both declared segment 'integrated' (governed enum, intake-spec F6) so liftingCost takes the engine NOT_APPLICABLE path with quality-pillar renormalisation. PA 019 honoured: an absent print remains NA-by-segment-governance, never 0, and no INR-to-USD FX conversion is manufactured. Rationale recorded per issuer at sweep (ONGC: MRPL refining + ONGC Petro-additions petrochemicals alongside E&P; Oil India: Numaligarh Refinery equity + gas/pipeline midstream alongside E&P). Any issuer declared 'upstream' keeps REQUIRED_PRINT liftingCost (absent = MISSING, fail-closed); any 'integrated' declaration for a top-up issuer needs its rationale in its capture record. Segment weights follow the enrolled calibration for the declared segment. The renormalisation bound is computed at dataset build and carried as an energy residual limitation alongside EN-R1."
+    },
+    {
+      "id": "R4",
+      "field": "fcfYield/evEbitda",
+      "ruling": "DEFINITIONS RATIFIED (intake-spec EM_FCF_YIELD_COMPONENTS / EM_EV_EBITDA_COMPONENTS design - corpus pins components, yield computed downstream with price x shares): FCF = CFO net - capex, capex = printed PPE cash payments (+ drilling & exploration payments where the issuer prints that cash line); fcfYield = 100*FCF/marketCap; marketCap = exchange (NSE/BSE) closing price on the last trading day of the fiscal year x shares outstanding as printed in the AR; evEbitda = (marketCap + canonical gross debt - cash & equivalents - other bank balances as printed) / canonical EBITDA (D01 standalone derivation basis from enr-extraction.json unchanged). Price source + trading date recorded per record; one FY-end convention for every record - no averaged prices, no mixing."
+    },
+    {
+      "id": "R5",
+      "field": "transitionMix",
+      "ruling": "COMPUTED_SHARE_SCOPE: canonical = printed qualifying low-carbon SHARE as printed, OR computed share = printed qualifying low-carbon capex amount (absolute INR as printed) / total capex (PPE + drilling/E&D cash lines as printed, the R4 denominator family). Qualifying per mapping definition (renewables, green hydrogen, clean storage/EV infra; ordinary natural gas & LNG excluded). Numerator + denominator + locators recorded per record. Where neither print exists, transitionMix remains NOT_DISCLOSED and the record is excluded from the entry corpus - fail-closed, counted honestly. On record already: ONG-FY26 numerator INR 1,006.50 million (FY26 AR p.53)."
+    }
+  ],
+  "openRuling": {
+    "id": "R6",
+    "field": "reserveReplacement:downstream-scope",
+    "status": "PENDING PA sub-ruling",
+    "question": "IOC (downstream refiner/marketer) prints no reserve replacement ratio and the enrolled engine ALWAYS-requires reserveReplacement (ALLOWED_NA_FIELDS = liftingCost only), so IOC can never score as-is. Branch (i): upstream/integrated-only entry corpus - the three sealed IOC records are held as evidence, not observations; entry candidates are ONGC x3 + OIL x3 (integrated-declared per R3) plus >=6 scored top-up captures (at least one further distinct segment for the segment-coverage floor; FY23 vintages of ONGC/OIL/Vedanta-Cairn-class issuers are capture candidates). Branch (ii): engine NA extension for reserveReplacement on non-upstream segments - a score-contract change under PA-W11-SCORE-05 authority, larger than a gate-entry ruling; IOC x3 then join the candidate pool (transitionMix numerator sweep still required per R5) and >=3 top-up captures close the count. Until ruled, sweeps proceed on the six ONGC/OIL records and the top-up screen; no IOC scoring is attempted."
+  },
+  "appliesTo": [
+    "Custodied-9 sweep under this act: ONGC/OIL FY24-FY26 re-extraction of printed production levels (R1), transition capex numerators (R5) and R4 components from the sealed PDFs (evidence branch energy raw custody, SS16.577-16.578 chain); IOC held pending R6.",
+    "Top-up captures to the full floor (12 observations / 2 fiscal years / 9 band families / >=2 segments / >=1 genuine NOT_APPLICABLE): screen-first for issuers printing the required set (SS16.604 shape), custody gated on this act."
+  ],
+  "doesNotApplyTo": [
+    "Sealed bytes: enr-extraction.json and fingerprint 9f3ebbe0... are unchanged - this act governs canonical-for-gate promotion at dataset build (CM-002-extension precedent), it does not rewrite the seal.",
+    "BRSR/AGM sidecars remain zero-canonical (intake-spec F8); consolidated statements remain out of scope (D01 standalone stands).",
+    "No floor, band, or engine-code change is authorised by this act. An R6 branch-(ii) engine extension would require its own act."
+  ],
+  "boundaries": "wave3-e06-corpus-spec.json v0.8.0 and all seven fingerprints untouched; rev-8 gate artifacts untouched; sector.energy remains NOT ENTERED (E-06+E-07) until its corpus is frozen, EN residuals dispositioned with computed bounds, and the gate revision bumped (Rev-9 arc, healthcare/CM precedent). Nothing certified, qualified or routable."
+}
