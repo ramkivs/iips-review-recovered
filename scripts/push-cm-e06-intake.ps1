@@ -161,7 +161,7 @@ try {
 
     $statusLines = @(git status --porcelain)
     # Ignore this script itself: a just-pulled fix shows as ' M' vs HEAD and must not self-block.
-    $scriptRel = (Resolve-Path -Relative $PSCommandPath) -replace '^\.\', '' -replace '\\', '/'
+    $scriptRel = (Resolve-Path -Relative $PSCommandPath) -replace '^\.\\', '' -replace '\\', '/'
     $trackedMods = @($statusLines | Where-Object { $_ -notmatch '^\?\?' -and ($_.Substring(3).Trim('"') -ne $scriptRel) })
     $untracked = @($statusLines | Where-Object { $_ -match '^\?\?' })
     if ($trackedMods.Count -gt 0) {
