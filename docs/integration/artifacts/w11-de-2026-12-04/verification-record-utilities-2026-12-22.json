@@ -1,0 +1,228 @@
+{
+  "templateId": "PA-W11-VER-01-VR",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 11,
+  "engineId": "sector.utilities",
+  "candidate": {
+    "sha": "371483e3c9c83528cf9e43710c7d45b614e5dbb9",
+    "acceptanceDigest": "b60d599acf4052718736168ff183feb3623ed8cc1fbf39ca9116d402fa6d31b6",
+    "ladderDigest": "2e5125649cec4fe47d6158788fc2dfcc20dab5d7129a7d361d33389a93bbf7e5",
+    "manifestDigest": "a7eb347bb71d7b3c847b5a00d5845e5669dc512c6ae4c633a2a08272a73e98b1",
+    "frozenAt": "2026-12-22",
+    "frozenBy": "Principal / Program Authority (Ramki)"
+  },
+  "entry": [
+    {
+      "id": "E-01",
+      "satisfied": true,
+      "criterion": "Acceptance evidence rev12, deterministic, 77/77 machine-checked",
+      "finding": "Acceptance Revision 12 rebuilds deterministically: 77 criteria (11 x 7 engines), 77 pass, 0 open, 0 fail, 46 band families and 27 NOT_APPLICABLE paths machine-checked; gate basis acceptance digest b60d599a… is the live builder digest (w11-de-check PASS at Rev-11).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-acceptance-evidence-rev12.json"
+    },
+    {
+      "id": "E-02",
+      "satisfied": true,
+      "criterion": "A13 manifest reproduces and the pins hold",
+      "finding": "PA-W11-A13-V3-MANIFEST Revision 16 rebuilds to digest a7eb347b… (25 paths, 0 barrels); every pinned content hash and blob still matches the working tree and the A13 guard. Exactly one blob moved against Rev 15 — UtilitiesScoreEngineV3.ts (NA-guard extension R1-R4; 88289904… → ffd33a4c…, SHA-256 90ba4faa…); the A13 guard pin was re-pinned to the reviewed live bytes in the same act.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json"
+    },
+    {
+      "id": "E-03",
+      "satisfied": true,
+      "criterion": "Scores stand under a cited per-engine instrument",
+      "finding": "UtilitiesCalibrationV3 authorities cite PA-W11-SCORE-04 as the utilities instrument; ladder rev10 (unchanged by Rev 11) per-engine instrument for sector.utilities is PA-W11-SCORE-04 with laddersMatchEmitted true — the declared ladder is exactly the set the engine can emit.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/ratified-score-ladder-rev10.json"
+    },
+    {
+      "id": "E-04",
+      "satisfied": true,
+      "criterion": "Candidate is a recorded commit whose artifacts reproduce",
+      "finding": "State candidate block records commit 289d7b19e90895a816a3ece372ae1b127efb0e47 with frozen=true (hospitality re-freeze); this record pins 371483e3c9c83528cf9e43710c7d45b614e5dbb9 (Rev-11 utilities candidate commit: engine guard, corpus freeze, acceptance/manifest/gate reissue, registry flip) whose dataset digest ecb66d06… rebuilds byte-identical (generator double-run, hash-compared).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-05",
+      "satisfied": true,
+      "criterion": "Version union resolves safely and fails loudly",
+      "finding": "Every declared engine version resolves to its own registry entry through the live registry; an unrecognised version throws (checker D-1 assertion and registry getters getEngineEntryV3 / isRegisteredEngineV3).",
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts"
+    },
+    {
+      "id": "E-06",
+      "satisfied": true,
+      "criterion": "Frozen dataset admitted with floors, audit and deterministic regeneration",
+      "finding": "Frozen dataset with 12 sealed observations (Tata Power regulated-electric TOR x4 FY23-FY26 + CESC regulated-electric CES x4 FY23-FY26 + JSW Energy ipp-merchant x4 FY23-FY26); floors met exactly: 12 observations / 4 fiscal years / 7 band families (counted incl. NA-path exercise, energy precedent SS16.635) / regulated-electric + ipp-merchant segments / 48 genuine NOT_APPLICABLE field instances across all 12 records (every record: omEfficiency + peRatio; regulated-electric additionally rateBaseGrowth + saidi; JSW additionally rateBaseGrowth + saidi as merchant designs), estimatedObservations 0; the generator asserts every derived recomputation and every bound replication at build (throw-on-mismatch, never partial) and two runs are byte-identical; the SS16.639 NA probes (utilities probes artifact, digest 83ed97e1…) surface the full refusal chain on sealed shapes (omEfficiency → peRatio → rateBaseGrowth (reg) → saidi (reg)) and prove regulatoryPosture composite-invariant.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json"
+    },
+    {
+      "id": "E-07",
+      "satisfied": true,
+      "criterion": "Every residual carries a computed, reproducible bound",
+      "finding": "UT-R1, UT-R2, UT-R3, UT-R4 and UT-R5 are signed BOUNDED in the state of record at Rev 11 under the SS16.639 PA ratification (bounds 4.6 / 7.7 / 4.5 / 8.3 / 3.3; combined all-NA 21.5 carried in the record) with boundBasis, evidencePath and reproduction command per disposition; every bound recomputes at corpus build over the 12 frozen shapes x the omitted family's band representatives, and the signed bound is max(probe-grid 9 shapes, corpus-grid 12 shapes) with both numbers recorded in the dataset residuals (UT-R1 probe 3.7 / UT-R5 probe 3.1).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-08",
+      "satisfied": true,
+      "criterion": "Gate specification published and reproducible",
+      "finding": "Gate Revision 11 specification digest 848b416c… reproduces from scripts/lib/w11deGate.ts (supersedes archived Revision-10 specification 4db369a9…, byte-identical on disk); template digest 8db3e984… and gate document present and in agreement (checker sections 1 and 6).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    }
+  ],
+  "exit": [
+    {
+      "id": "V-01",
+      "criterion": "Contract and determinism re-demonstrated from the frozen candidate",
+      "finding": "Read-only two-run replay of the corpus generator: byte-identical outputs across runs (hash-compared); every composite and pillar finite within 0..100; sealed outputs reproduce exactly (composites: TOR-FY23..FY26 85.2 x4, CES-FY23..FY26 63 x4, JSW-FY23 40.9, JSW-FY24 51.8, JSW-FY25 42.9, JSW-FY26 42.9); outputs carry calibration 3.0.0."
+    },
+    {
+      "id": "V-02",
+      "criterion": "Thresholds re-derived independently",
+      "finding": "Every declared utilities band threshold re-derived against the running UtilitiesScoreEngineV3 by the Acceptance Revision 12 machine checks (77/77 PASS, 46 band families): the governed NA-path composites reproduce exactly — ipp-merchant rateBaseGrowth+saidi NA pair 75 at renormalised weight 0.60, regulated-electric omitting saidi/rateBaseGrowth/omEfficiency/peRatio 75, omEfficiency-NA-only 77.2 — and the legacy full-read base composite is unchanged at 76.4; the SS16.639 probes replicate the UT-R2..R5 deltas against an independent recomputation."
+    },
+    {
+      "id": "V-03",
+      "criterion": "Boundary adjudication at every threshold",
+      "finding": "The engine guard boundary is exact: the Rev-11 extension admits omEfficiency/peRatio NOT_APPLICABLE on all segments and saidi/rateBaseGrowth NOT_APPLICABLE on regulated-electric (R2/R3) on top of the pre-existing merchant-IPP shapes (rateBaseGrowth+saidi); regulated-electric NA claims outside R2/R3, multi-utility saidi NOT_APPLICABLE (FIELD_SELECTOR_UNRESOLVED — the V6 hasElectricDistribution attribute is not implemented, fail-closed, never defaulted), and any NA field carrying a value all refuse. Scored paths are value-identical to Manifest Rev 15 content (only the guard moved)."
+    },
+    {
+      "id": "V-04",
+      "criterion": "NOT_APPLICABLE and renormalisation on real data",
+      "finding": "Real NOT_APPLICABLE on all 12 records (48 field instances): every record declares omEfficiency NOT_APPLICABLE (no O&M-efficiency percentage is printed in any sealed filing — quality reads (0.30·sSaidi + 0.30·sFfo)/0.60, sFfo alone where saidi is also omitted) and peRatio NOT_APPLICABLE (valuation pillar omitted; no Ind AS filing prints a P/E); the 8 regulated-electric records additionally declare saidi NOT_APPLICABLE (quality (0.40·sOm + 0.30·sFfo)/0.70 under the pre-existing NA formula, admitted by guard) and rateBaseGrowth NOT_APPLICABLE (growth pillar omitted, Candidate 24-B pattern); JSW merchant records declare rateBaseGrowth+saidi NOT_APPLICABLE as merchant designs. Every composite/pillar recomputation is asserted at generator build; per-record renormalisation deltas are sealed in dataset residuals UT-R2..UT-R5."
+    },
+    {
+      "id": "V-05",
+      "criterion": "Posture verified at adjudication time",
+      "finding": "Posture at adjudication: registry status VERIFIED through this record (flip in the same act), liveQualificationAllowed false, routingEligible false, isCertifiedV3Engine false; zero CERTIFIED engines; calibration governance remains PENDING_VERIFICATION / liveQualificationAllowed false / certified false in utilities-calibration-3.0.0.json (frozen baseline, unchanged) — the identical posture carried by every verified sector. All seven v3 registry entries are now VERIFIED; zero remain PENDING_VERIFICATION on the v3 generation."
+    },
+    {
+      "id": "V-06",
+      "criterion": "Weight and segment tables verified",
+      "finding": "Pillar weights in the enrolled calibration — regulated-electric q/g/r/p/ce/v .30/.20/.15/.20/.10/.05, gas .30/.15/.15/.20/.10/.10, water .30/.10/.15/.20/.15/.10, ipp .20/.25/.25/.15/.10/.05, multi .30/.15/.15/.20/.10/.10 — with the composite over active pillars only (full-read denominator 1.0 identical to legacy arithmetic; growth omitted under R3, valuation omitted under R4, denominators renormalised exactly as governed); declared segments regulated-electric and ipp-merchant exercised on the frozen corpus (TOR x4 + CES x4 regulated-electric, JSW x4 ipp-merchant) under the two-segment floor."
+    },
+    {
+      "id": "V-07",
+      "criterion": "Defect closure re-measured on real observations",
+      "finding": "The pre-extension refusal chain is re-measured closed on real data: the frozen Rev-15 engine refused every sealed record (omEfficiency → peRatio → rateBaseGrowth (reg) → saidi (reg), SS16.639 probes); post-extension every record scores through its governed NA shape with no value manufactured, regulatoryPosture is composite-invariant (constructive/neutral/adversarial identical), and ungoverned combinations fail closed. No unscored or unstated input reaches a score anywhere on the frozen set."
+    },
+    {
+      "id": "V-08",
+      "criterion": "Ratified-ladder conformance on real data",
+      "finding": "Real emitted composites {40.9, 42.9, 51.8, 63, 85.2} and acceptance NA-path composites {75, 77.2} conform to the ratified ladder rev10 (unchanged); ratifiedScores equal the calibration-emittable set (laddersMatchEmitted true, Acceptance Revision 12)."
+    },
+    {
+      "id": "V-09",
+      "criterion": "W-R4 observation audit",
+      "finding": "All floors hold exactly: 12 real observations, 4 fiscal years, 7 band families, regulated-electric + ipp-merchant segments, genuine NOT_APPLICABLE path on all 12 records (48 field instances), estimatedObservations 0; audit at 100% sample with 100% agreement (the generator recomputes and asserts every derived input from sealed faces at build — throw-on-mismatch on all 12 records — and decisive prints carry hash-pinned custody under the SS16.627 proportionality standard). Every scored family emits at least two rungs on real issuer values (UM-001 {60,75,90}; UM-008 {40,60,90}; UM-003 {30,55,75,90}); the four NA-leg families (UM-006 rate-base, UM-009 O&M, UM-011 SAIDI, UM-PE valuation) emit no supplied rung on this cohort — structurally unpublished in Ind AS filings — and are counted via NA-path exercise per the energy precedent, carried as LIM-UTR2/UTR3/UTR4/UTR5."
+    },
+    {
+      "id": "V-10",
+      "criterion": "Refusal and NIL behaviour exercised on real data",
+      "finding": "Refusals are loud and fail-closed on real inputs: the frozen pre-extension engine refused all 12 sealed records (SS16.639 probes) — the defect the governed guard extension cured; post-extension, ungoverned NA shapes, NA-with-value inputs and the multi-utility saidi selector throw. Tata Power (multi-utility archetype, UT-001 refused by archetype rule) remains EXCLUDED_REFUSED_FAIL_CLOSED and the GERC/WBERC tariff orders EXCLUDED_NOT_FOUND_404 (SAIDI actuals + RAB levels natural source unfetched — 404 slots) rather than imputed; no capital-employed or regulated-income proxy is substituted anywhere."
+    },
+    {
+      "id": "V-11",
+      "criterion": "Residual dispositions verified as bounded",
+      "finding": "UT-R1..UT-R5 recomputed in the corpus build and re-asserted at verification: UT-R1 bound 4.6 (enumeration over the segment x NA-field matrix; corpus-grid maximum over UM-011 representatives, probe-grid 3.7 recorded; multi-utility saidi fails closed FIELD_SELECTOR_UNRESOLVED); UT-R2 bound 7.7 (omEfficiency renormalisation, 12 shapes x UM-009 {40,60,75,90}; probe and corpus maxima coincide); UT-R3 bound 4.5 (regulated-electric saidi renormalisation, 8 shapes x UM-011 {40,60,75,90}); UT-R4 bound 8.3 (rateBaseGrowth omission, 8 shapes x UM-006 {40,60,75,90}); UT-R5 bound 3.3 (peRatio omission, 12 shapes x UM-PE {30,55,75,90}; probe-grid 3.1 recorded); combined all-NA worst case 21.5 — each equal to the signed state bound under the SS16.639 PA ratification; reproduction: tsx scripts/w11-ev-utilities-corpus.ts."
+    },
+    {
+      "id": "V-12",
+      "criterion": "No score inflation against v1.0.0",
+      "finding": "No inflated cell is asserted beyond the machine-checked evidence: Acceptance Revision 12 verifies sector.utilities 11/11 PASS including band-family conformance (46 families) and non-claims posture; the frozen corpus composites (TOR 85.2 x4; CES 63 x4; JSW 40.9/51.8/42.9/42.9) reproduce from sealed faces (V-01/V-02) with no v1.0.0 pair substituted or blended; FY23 records are read from custodied FY24-book comparatives (R5) and the JSW-FY23 finance-costs-paid/gross-debt components from the operator comparative append whose source hash matches custody (dataset limitation JSW-FY23-APPEND)."
+    },
+    {
+      "id": "V-13",
+      "criterion": "Evidence bundle complete and reproducible",
+      "finding": "Gate spec digest 848b416c… and template digest 8db3e984… reproduce from their builders; acceptance-rev12 digest b60d599a…, ladder-rev10 digest 2e512564… and manifest-rev16 digest a7eb347b… reproduce; the frozen dataset (ecb66d06…), corpus summary (84565fef…), NA probes (83ed97e1…) and state Rev-11 all reproduce from the sealed inputs by the recorded commands (checkers dc/dd/de PASS; full regression suite PASS; tsc clean)."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-UTR1-SELECTOR",
+      "subject": "UT-R1 unresolved segment selectors (Q-GAP-3) — multi-utility saidi applicability fails closed",
+      "bound": 4.6,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite could move by up to 4.6 points if the multi-utility saidi selector were resolved NA-side (corpus-grid maximum over the 12 frozen shapes x UM-011 representatives {40,60,75,90}; 9-shape probe-grid maximum 3.7 recorded in the dataset — signed bound is the corpus-grid maximum). Today the combination refuses FIELD_SELECTOR_UNRESOLVED rather than defaulting; the frozen corpus declares no multi-utility records. The bound travels with the record until the V6 hasElectricDistribution selector attribute is implemented and governed."
+    },
+    {
+      "id": "LIM-UTR2-OM-NA",
+      "subject": "UT-R2 omEfficiency NOT_APPLICABLE renormalisation (all segments) — quality reads the surviving legs only",
+      "bound": 7.7,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 7.7 points if an O&M-efficiency read were supplied for a record in place of the renormalised quality pillar (maximum over the 12 frozen observations x UM-009 representatives {40,60,75,90}; probe-grid and corpus-grid maxima coincide). The NA path is proven on all 12 records; no O&M-efficiency percentage is printed in any sealed filing and none was manufactured (O&M scope inside other expenses is undefined in filings). The bound travels with the record until a governed O&M-efficiency source supersedes the renormalisation."
+    },
+    {
+      "id": "LIM-UTR3-SAIDI-NA",
+      "subject": "UT-R3 regulated-electric saidi NOT_APPLICABLE renormalisation (UT-001 NOT_DISCLOSED lock)",
+      "bound": 4.5,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 4.5 points if a measured SAIDI read were supplied for a regulated-electric record in place of the (0.40·sOm + 0.30·sFfo)/0.70 quality renormalisation (maximum over the 8 regulated-electric observations x UM-011 representatives {40,60,75,90}; probe and corpus maxima coincide). SAIDI/SAIFI are qualitative-only in every attached discom vintage; regulator tariff-order actuals are the natural source and remain unfetched (404 slots). The bound travels with the record until numeric SAIDI is disclosed and scored for the regulated-electric set."
+    },
+    {
+      "id": "LIM-UTR4-RAB-NA",
+      "subject": "UT-R4 regulated-electric rateBaseGrowth NOT_APPLICABLE renormalisation (UT-003 NOT_DISCLOSED lock) — growth pillar omitted",
+      "bound": 8.3,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 8.3 points if a rate-base growth read were supplied for a regulated-electric record (maximum over the 8 regulated-electric observations x UM-006 representatives {40,60,75,90}; probe and corpus maxima coincide). No regulated-asset-base levels are printed under RAB labels in any attached vintage; capital-employed proxies are explicitly forbidden and were not substituted. The bound travels with the record until RAB levels are disclosed and scored for the regulated-electric set."
+    },
+    {
+      "id": "LIM-UTR5-PE-NA",
+      "subject": "UT-R5 peRatio NOT_APPLICABLE renormalisation (all segments) — valuation pillar omitted",
+      "bound": 3.3,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Composite may move by up to 3.3 points if a P/E read were supplied for a record (maximum over the 12 frozen observations x UM-PE-RATIO representatives {30,55,75,90}; corpus-grid maximum — 9-shape probe-grid maximum 3.1 recorded in the dataset). No P/E print exists in Ind AS filings; market sourcing is outside the filing corpus. The bound travels with the record until a governed market P/E source supersedes the omission."
+    },
+    {
+      "id": "LIM-COMBINED-ALLNA",
+      "subject": "Combined all-NA worst case across UT-R2..UT-R5",
+      "bound": 21.5,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "The four renormalisation bounds are not additive in general, but the joint worst case over the frozen shapes (every NA leg supplied at its most adverse rung simultaneously) is 21.5 points, carried in the dataset residuals. No single record on the frozen set is within 21.5 points of a fully-supplied counterfactual except at that computed extreme."
+    },
+    {
+      "id": "LIM-V09-NA-LEG-FAMILIES",
+      "subject": "UM-006 / UM-009 / UM-011 / UM-PE emit no supplied rung on the frozen cohort",
+      "bound": 8.3,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Every supplied family emits at least two rungs on real issuer values (UM-001 {60,75,90}; UM-008 {40,60,90}; UM-003 {30,55,75,90}); the four NA-leg families emit no supplied rung on any of the 12 observations (structurally unpublished in Ind AS filings) and are counted in the 7-family floor via NA-path exercise per the energy precedent (SS16.635). Every switch is proven against the running engine (V-02/V-03; Acceptance Revision 12) and ladder conformance holds (V-08). Carried until a frozen observation supplies a governed read on each listed family; per-family effect bounds are LIM-UTR2/UTR3/UTR4/UTR5 above."
+    },
+    {
+      "id": "LIM-DATASET-PROVENANCE",
+      "subject": "Dataset provenance: canonical bases and carried dataset limitations",
+      "bound": 0,
+      "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-22",
+      "note": "Canonical bases: TOR/CES standalone incl. CESC regulatory income (dataset limitation CESC-REGULATORY-INCOME: CES margin 27.67% as-filed incl. regulatory income vs 10.28% ex-reg sensitivity); JSW consolidated pre-exceptional EBITDA. FY23 records read from custodied FY24-book comparative columns (R5); JSW-FY23 finance-costs-paid (1075.81) and gross-debt components (25051.07) from the operator comparative append utl-jsw-fy23-append.json, source book hash matched to custody. JSW FY26 acquisition effects and the remaining dataset limitations (UT001/UT003/OM-EFFICIENCY/PERATIO locks) travel with the dataset and are not re-litigated here."
+    }
+  ],
+  "observations": {
+    "realIssuerObservations": 12,
+    "fiscalYears": 4,
+    "bandFamiliesExercised": 7,
+    "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
+    "auditSamplePercent": 100,
+    "auditAgreementPercent": 100,
+    "rejectedObservations": [
+      "Tata Power — EXCLUDED_REFUSED_FAIL_CLOSED (multi-utility archetype: UT-001 refused by archetype rule, SS16.572/573 lock; bound via operator-manifest hash only, outside core fingerprint — not counted toward the floor)",
+      "GERC/WBERC tariff orders — EXCLUDED_NOT_FOUND_404 (SAIDI actuals + RAB levels natural source unfetched, 404 slots, SS16.572 — carried fail-closed under UT-R3/UT-R4, never substituted)"
+    ]
+  },
+  "outcome": {
+    "approvedAt": "2026-12-22",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Twelve sealed real-issuer observations were admitted through the PA-W11-VER-01 Revision-11 entry criteria (E-01..E-08, all satisfied): acceptance rev12 77/77 (46 band families, 27 NA paths), A13 manifest rev16 (25 paths; exactly one blob moved — the utilities NA-guard extension), ladder rev10 unchanged with PA-W11-SCORE-04 cited as the utilities instrument, state Rev 11 carrying the corpus block and UT-R1..R5 signed BOUNDED (4.6 / 7.7 / 4.5 / 8.3 / 3.3) by the SS16.639 PA ratification, frozen dataset ecb66d06… with floors 12/4/7, regulated-electric + ipp-merchant coverage and 48 genuine NA instances, and gate spec 848b416c… with sector.utilities ENTERED 8/8 — the last of the seven engines to enter. Exit criteria V-01..V-13 were adjudicated against the running V3 engine and the sealed corpus: two-run determinism, the guard admits exactly the governed R1-R4 NA shapes with every other combination (including the unresolved multi-utility saidi selector) failing closed, om/saidi renormalisation and growth/valuation omission proven on all 12 records, refusal behaviour exercised fail-closed on real inputs (pre-extension refusal chain on all 12 sealed records; Tata Power archetype refusal and 404 tariff orders excluded, never imputed). The verdict is VERIFIED WITH LIMITATIONS: UT-R1 bound 4.6, UT-R2 bound 7.7, UT-R3 bound 4.5, UT-R4 bound 8.3, UT-R5 bound 3.3, the combined all-NA 21.5, the V-09 NA-leg-family limitation (UM-006/UM-009/UM-011/UM-PE emit no supplied rung on this cohort), and the dataset provenance declarations (TOR/CES standalone incl. CESC regulatory income; JSW consolidated pre-exceptional; FY23 comparatives from custodied FY24 books; JSW-FY23 operator append) — ratified by the SS16.639 PA signature under the SS16.627 single-user proportionality act — travel with the record; no certification, routing, calibration governance change, or version promotion is granted by this record.",
+    "registryEligible": true,
+    "verdict": "VERIFIED WITH LIMITATIONS"
+  },
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+  },
+  "instructions": "If any finding, limitation, or observation below is not understood, pause and ask the Principal before proceeding. This record records what was verified, not what was assumed; re-verification must start from the primary documents, never from this record.",
+  "attestation": {
+    "signedAt": "2026-12-22",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "On 2026-12-22 I examined the twelve sealed real-issuer observations (TORNTPOWER regulated-electric x4, CESCINDIA regulated-electric x4 and JSWENERGY ipp-merchant x4, FY23-FY26 — FY23 read from the custodied FY24 books' comparative columns under the SS16.639 R5 ratification, with the JSW-FY23 finance/gross-debt components from my operator comparative append) in evidence/real-issuer/W11-EV-UTILITIES-INTAKE (operator manifest with hash-pinned custody under the SS16.627 proportionality standard; Tata Power and the GERC/WBERC tariff orders excluded fail-closed), the frozen dataset, the corpus generator and its asserted recomputations, verification-state.json Revision 11 with UT-R1..R5 signed BOUNDED (4.6 / 7.7 / 4.5 / 8.3 / 3.3) by my SS16.639 ratification, the Revision-11 gate specification with sector.utilities ENTERED 8/8, the A13 manifest and acceptance/score-ladder evidence, and the verification probes (SS16.639 utilities probes 83ed97e1…, Acceptance Revision 12 NA paths, all recorded in the exit findings). I found every entry criterion satisfied and every exit criterion V-01..V-13 satisfied (V-09 with the NA-leg-family limitation carried as recorded), and I found no certification, routing, calibration governance change, or version promotion granted anywhere in the record chain. I signed this record; I am accountable for what it says."
+  },
+  "digest": "8060f3c34f480b7ec60735715029d39ef3a368539d4136278a62cf26e5709147"
+}

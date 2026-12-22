@@ -1454,8 +1454,10 @@ function utilitiesDescriptor(): Wave3Descriptor {
       Object.entries((calibration as unknown as { segments: Record<string, { weights: Record<string, number> }> }).segments).map(
         ([segment, entry]) => ({ profile: segment, sum: round(Object.values(entry.weights).reduce((s, w) => s + w, 0), 6) }),
       ),
-    /* The only governed utilities NA path: rateBaseGrowth + saidi together for ipp-merchant
-     * (growth pillar omitted). The multi-utility saidi declaration fails closed with
+    /* Governed utilities NA paths: the original ipp-merchant pair (growth pillar omitted), plus
+     * the Rev-11 E-06 shapes (SS16.639 R1-R4: omEfficiency + peRatio NOT_APPLICABLE in every
+     * segment; regulated-electric additionally rateBaseGrowth + saidi on the UT-001/UT-003
+     * NOT_DISCLOSED locks). The multi-utility saidi declaration still fails closed with
      * FIELD_SELECTOR_UNRESOLVED (Q-GAP-3) and is therefore not an exercisable path — recorded
      * in residual UT-R1 rather than probed here. */
     naCases: [
@@ -1468,6 +1470,46 @@ function utilitiesDescriptor(): Wave3Descriptor {
           return input;
         })(),
         raw: { segment: 'ipp-merchant', notApplicableFields: ['rateBaseGrowth', 'saidi'] },
+      },
+      {
+        /* R2+R3 (Rev-11): regulated-electric with saidi + rateBaseGrowth NOT_APPLICABLE on the
+         * UT-001/UT-003 NOT_DISCLOSED locks (omEfficiency/peRatio supplied here). */
+        dropped: ['rateBaseGrowth', 'saidi'],
+        input: (() => {
+          const input = { ...UTIL_FULL, segment: 'regulated-electric' };
+          delete input.rateBaseGrowth;
+          delete input.saidi;
+          return input;
+        })(),
+        raw: { segment: 'regulated-electric', notApplicableFields: ['rateBaseGrowth', 'saidi'] },
+      },
+      {
+        /* R1+R2+R3+R4 (Rev-11): the sealed-corpus regulated-electric shape — all four fields
+         * NOT_APPLICABLE (growth + valuation omitted, quality reads sFfo alone). */
+        dropped: ['rateBaseGrowth', 'saidi', 'omEfficiency', 'peRatio'],
+        input: (() => {
+          const input = { ...UTIL_FULL, segment: 'regulated-electric' };
+          delete input.rateBaseGrowth;
+          delete input.saidi;
+          delete input.omEfficiency;
+          delete input.peRatio;
+          return input;
+        })(),
+        raw: { segment: 'regulated-electric', notApplicableFields: ['rateBaseGrowth', 'saidi', 'omEfficiency', 'peRatio'] },
+      },
+      {
+        /* R1+R2+R4 (Rev-11): the sealed-corpus ipp-merchant shape — the original pair plus
+         * omEfficiency + peRatio NOT_APPLICABLE. */
+        dropped: ['rateBaseGrowth', 'saidi', 'omEfficiency', 'peRatio'],
+        input: (() => {
+          const input = { ...UTIL_FULL, segment: 'ipp-merchant' };
+          delete input.rateBaseGrowth;
+          delete input.saidi;
+          delete input.omEfficiency;
+          delete input.peRatio;
+          return input;
+        })(),
+        raw: { segment: 'ipp-merchant', notApplicableFields: ['rateBaseGrowth', 'saidi', 'omEfficiency', 'peRatio'] },
       },
     ],
     defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
@@ -2577,6 +2619,83 @@ export function buildPinManifestCurrentV15(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 16** — Rev-11 utilities E-06 entry, 2026-12-22.
+ *
+ * Revision 16 is a **content** revision, not a membership revision: the 25 pinned paths and their roles
+ * are unchanged from Revision 15. Exactly one pinned blob moves: `UtilitiesScoreEngineV3.ts`, for the
+ * governed NOT_APPLICABLE extension (R1 omEfficiency all segments; R2 saidi + R3 rateBaseGrowth for
+ * regulated-electric on the UT-001/UT-003 NOT_DISCLOSED locks; R4 peRatio all segments) admitted by
+ * the PA act of 2026-12-22 (SS16.639) and bounded in the gate as UT-R2 7.7 / UT-R3 4.5 / UT-R4 8.3 /
+ * UT-R5 3.1 with UT-R1 BOUNDED 3.7 by enumeration. Scored paths are value-identical — the acceptance
+ * descriptor's legacy ipp-merchant NA composite is unchanged — so this reissue moves the guard surface
+ * only. Revision 15 stays frozen in the rev10 directory as the supersession record; it is never rewritten.
+ *
+ * Scope honesty: nothing here certifies, qualifies or routes anything. `sector.utilities` moves to
+ * VERIFIED only through its own verification record under Gate Revision 11, never by this pin.
+ */
+export function buildPinManifestCurrentV16(): PinManifestRev5 {
+  /* Revision 16 supersedes Revision 15. The digest of record is READ from the frozen Revision 15
+   * artifact, never typed. Revision 15 stays byte-identical on disk as the supersession record. */
+  const REV15_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 16 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV11' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — UTILITIES NA GOVERNANCE R1-R4 / PA-W11-VER-01 REV 11 / ACCEPTANCE REV 12' as const,
+    supersedes: {
+      digest: REV15_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV10',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-15 and Batch 4 Choice 2a)',
+      'no change to the other 24 A13-pinned v3 engine or calibration files (only UtilitiesScoreEngineV3.ts moves, for the R1-R4 governed NOT_APPLICABLE extension)',
+      'no change to band thresholds, score values, pillar weights, or ratified ladders in any sector calibration',
+      'no waiver or relaxation of V-08 (RD-01), V-09 HM-010-fee-mix (RD-02), or V-10 (RD-04) — those real-data/cohort gaps remain strictly unwaived',
+      'utilities-calibration-3.0.0.json is NOT modified and remains frozen history',
+      'no engine is certified, qualified or routable by this manifest: registry posture moves only through verification records under the gate (sector.utilities is VERIFIED by its own record, not by this pin)',
+    ],
+    appliedChanges: [
+      'Revision 16 keeps the exact Revision 15 membership of 25 pinned paths and moves exactly one pinned blob: UtilitiesScoreEngineV3.ts (88289904 -> ffd33a4c, SHA-256 90ba4faa2749cb7c00fc7b5f8eaa58326a4d3a640e85c3d6484fff89cc02708a)',
+      'R1-R4 governed NOT_APPLICABLE extension: omEfficiency NOT_APPLICABLE in every segment (quality renormalises over the surviving reads, UT-R2 bound 7.7); saidi + rateBaseGrowth NOT_APPLICABLE for regulated-electric on the UT-001/UT-003 NOT_DISCLOSED locks (UT-R3 bound 4.5, UT-R4 bound 8.3, growth omitted per Candidate 24-B); peRatio NOT_APPLICABLE in every segment (valuation omitted, UT-R5 bound 3.1); multi-utility saidi stays fail-closed FIELD_SELECTOR_UNRESOLVED (UT-R1 BOUNDED 3.7 by enumeration). Scored paths are value-identical to Revision 15 content',
+      'issued as the companion manifest to Acceptance Evidence Revision 12 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/',
+      'accompanies PA-W11-VER-01 Gate Revision 11 (sector.utilities E-06 entry: 12 sealed observations incl. FY23 comparatives; UT-R1 BOUNDED 3.7, UT-R2 BOUNDED 7.7, UT-R3 BOUNDED 4.5, UT-R4 BOUNDED 8.3, UT-R5 BOUNDED 3.1; Revision 10 archived byte-for-byte)',
+      'accompanies EngineRegistry.ts v3 metadata update (sector.utilities VERIFIED via verification-record-utilities-2026-12-22 under Gate Revision 11), re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 15 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
 /* ------------------------------------------------------------------ */
 /* The LIVE generation — resolved from the artifact of record, not a   */
 /* hand-maintained constant.                                           */
@@ -2587,7 +2706,7 @@ export function buildPinManifestCurrentV15(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV15` and `scripts/w11-de-rev10-evidence.ts`), */
+/* (see `buildPinManifestCurrentV16` and `scripts/w11-de-rev11-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -2597,7 +2716,7 @@ export function buildPinManifestCurrentV15(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

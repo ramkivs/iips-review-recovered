@@ -6,18 +6,18 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-acceptance-evidence-rev11.json",
+      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-acceptance-evidence-rev12.json",
       "criteria": 77,
-      "digest": "d0b153a3e0b0818fd6fcdda38ab8bd4b3d7fc57b88ef31e113b783e2e8d10665",
+      "digest": "b60d599acf4052718736168ff183feb3623ed8cc1fbf39ca9116d402fa6d31b6",
       "fail": 0,
       "open": 0,
       "pass": 77
     },
     "manifest": {
-      "digest": "38d82cfa9d468d7a18f60fbda9755b5ac6342da8b8bcd1b0719d6b8b8442b082",
+      "digest": "a7eb347bb71d7b3c847b5a00d5845e5669dc512c6ae4c633a2a08272a73e98b1",
       "id": "PA-W11-A13-V3-MANIFEST",
       "paths": 25,
-      "revision": 15
+      "revision": 16
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -42,7 +42,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "4db369a956085803296108e53d998dd528e805077eba62455f82d5db5d5f0f2e",
+  "digest": "848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -432,82 +432,79 @@
       ]
     },
     {
-      "blocking": [
-        "E-06",
-        "E-07"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.utilities",
-      "entered": false,
-      "entryCriteriaSatisfied": "6 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -516,7 +513,9 @@
         "E-04",
         "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-06",
+        "E-07"
       ]
     },
     {
@@ -694,20 +693,20 @@
       ]
     }
   ],
-  "enginesEntered": 6,
+  "enginesEntered": 7,
   "enginesVerified": 0,
   "entryCriteria": [
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-acceptance-evidence-rev11.json plus a rebuild log.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-acceptance-evidence-rev12.json plus a rebuild log.",
       "id": "E-01",
-      "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3) and is 77 for seven (11 x 7). Basis: Acceptance Revision 11 (Gate Revision 10); earlier generations remain frozen as history.",
+      "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3) and is 77 for seven (11 x 7). Basis: Acceptance Revision 12 (Gate Revision 11); earlier generations remain frozen as history.",
       "scope": "common",
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json plus the guard run.",
       "id": "E-02",
-      "requirement": "The pin manifest rebuilds to its digest, carries exactly the A13 guard's pinned entry count with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 15 (Gate Revision 10 — the insurance NA-guard extension moved one blob; the Wave-3 paths were admitted at Rev 14).",
+      "requirement": "The pin manifest rebuilds to its digest, carries exactly the A13 guard's pinned entry count with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 16 (Gate Revision 11 — the utilities NA-guard extension moved one blob; the Wave-3 paths were admitted at Rev 14).",
       "scope": "common",
       "title": "A13 manifest reproduces and the pins hold"
     },
@@ -757,13 +756,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest d0b153a3 reproduces; 77/77 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest b60d599a reproduces; 77/77 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest 38d82cfa reproduces; 25 entries, 0 barrels, every content hash matches",
+      "reason": "digest a7eb347b reproduces; 25 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
@@ -887,15 +886,15 @@
     {
       "engineId": "sector.utilities",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 7; 0 fiscal years; floor 2; 0 distinct segment(s) represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "12 observations frozen under ecb66d06",
+      "satisfied": true,
       "scope": "engine"
     },
     {
       "engineId": "sector.utilities",
       "id": "E-07",
-      "reason": "no computed bound: UT-R1",
-      "satisfied": false,
+      "reason": "5/5 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -1310,9 +1309,45 @@
       "kind": "DATASET_DEPENDENCE",
       "subject": "`liftingCost` NOT_APPLICABLE renormalisation for integrated records (ENR-BASIS-ACT R3): engine quality = r1h2e(sRr) in place of r1h2e(0.6·EM-007 + 0.4·sRr); the genuine-upstream carrier route is exhausted (ENR-SEGMENT-FLOOR-ACT, SS16.618)",
       "verificationTreatment": "Verify on the frozen set that every record is integrated with liftingCost NOT_APPLICABLE, and recompute the renormalisation bound over the corpus: max(empirical rescore delta across EM-007 band representatives, 0.6 · w_quality · max|sRr − a|). Recompute on any composition change."
+    },
+    {
+      "acceptableDisposition": "CLOSED (a governed O&M-efficiency print enters the corpus) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).",
+      "engineId": "sector.utilities",
+      "entryTreatment": "bound-only",
+      "id": "UT-R2",
+      "kind": "KNOWN_DISTORTION",
+      "subject": "R1 `omEfficiency` NOT_APPLICABLE renormalisation (all segments) — quality reads `(0.30·sSaidi + 0.30·sFfo)/0.60` with saidi supplied, `sFfo` alone with saidi also omitted; no O&M percentage is manufactured from filings",
+      "verificationTreatment": "Verify on the frozen set that each record declares `omEfficiency` NOT_APPLICABLE with no value supplied and scores quality over the surviving reads; compute the maximum composite effect versus supplying UM-009 representatives at every rung, over the sealed shapes (empirical grid bound, SS16.639 probes). The verifier states plainly that no utilities quality read on this set carries an O&M-efficiency leg."
+    },
+    {
+      "acceptableDisposition": "CLOSED (numeric SAIDI disclosed and scored for the regulated-electric set) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).",
+      "engineId": "sector.utilities",
+      "entryTreatment": "bound-only",
+      "id": "UT-R3",
+      "kind": "KNOWN_DISTORTION",
+      "subject": "R2 regulated-electric `saidi` NOT_APPLICABLE renormalisation (UT-001 NOT_DISCLOSED lock) — quality reads `(0.40·sOm + 0.30·sFfo)/0.70`",
+      "verificationTreatment": "Verify on the frozen set that each regulated-electric record declares `saidi` NOT_APPLICABLE with no value supplied (qualitative-only disclosure, no numeric proxy) and scores quality under the existing NA formula; compute the maximum composite effect versus supplying UM-011 representatives at every rung. The verifier states plainly that no regulated-electric record on this set carries a measured SAIDI leg; regulator tariff-order actuals remain the natural source and are unfetched (404 slots)."
+    },
+    {
+      "acceptableDisposition": "CLOSED (RAB levels disclosed and scored for the regulated-electric set) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).",
+      "engineId": "sector.utilities",
+      "entryTreatment": "bound-only",
+      "id": "UT-R4",
+      "kind": "KNOWN_DISTORTION",
+      "subject": "R3 regulated-electric `rateBaseGrowth` NOT_APPLICABLE renormalisation (UT-003 NOT_DISCLOSED lock) — growth pillar omitted, composite renormalised over the remaining pillars (Candidate 24-B pattern)",
+      "verificationTreatment": "Verify on the frozen set that each regulated-electric record declares `rateBaseGrowth` NOT_APPLICABLE with no value supplied (no RAB levels printed; capital-employed proxies forbidden) and omits the growth pillar; compute the maximum composite effect versus supplying UM-006 representatives at every rung. The verifier states plainly that no regulated-electric composite on this set carries a rate-base growth leg."
+    },
+    {
+      "acceptableDisposition": "CLOSED (a governed market P/E source enters the corpus) or BOUNDED (renormalisation reproduced, bound computed, Gate Owner accepts for the intended use).",
+      "engineId": "sector.utilities",
+      "entryTreatment": "bound-only",
+      "id": "UT-R5",
+      "kind": "KNOWN_DISTORTION",
+      "subject": "R4 `peRatio` NOT_APPLICABLE renormalisation (all segments) — valuation pillar omitted, composite renormalised ÷ `(1 − w.valuation)`; no Ind AS filing prints a P/E",
+      "verificationTreatment": "Verify on the frozen set that each record declares `peRatio` NOT_APPLICABLE with no value supplied and omits the valuation pillar; compute the maximum composite effect versus supplying UM-PE-RATIO representatives at every rung. The verifier states plainly that no utilities composite on this set carries a market-valuation leg."
     }
   ],
-  "revision": 10,
+  "revision": 11,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -1368,10 +1403,10 @@
     "specificationDigestScope"
   ],
   "supersedes": {
-    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev9-12ef09b0.json",
-    "digest": "12ef09b098088c72f8e555165429dfa3ba4e84c579cf0f7a6b0578ac4b9e31b8",
-    "note": "Revision 9 (12ef09b0…, archived) superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 10 (2026-12-22) admits the third Wave-3 E-06 entry: sector.insurance entered with 8 sealed real-issuer observations (dataset aa3cedcd…) under the PA-governed NOT_APPLICABLE shapes R1/R2 (engine guard extension, Manifest Revision 15), with IN-R1 BOUNDED 0, IN-R2 BOUNDED 5.4 and new residuals IN-R3 BOUNDED 13.5 / IN-R4 BOUNDED 7.6 filed bound-only. The basis moves to Acceptance Revision 11 / Manifest Revision 15; the score ladder (Revision 10) is unchanged. Utilities remains the sole unentered engine. All other Revision 9 semantics are carried forward unchanged.",
-    "revision": 9
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev10-4db369a9.json",
+    "digest": "4db369a956085803296108e53d998dd528e805077eba62455f82d5db5d5f0f2e",
+    "note": "Revision 10 (4db369a9…, archived) superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged.",
+    "revision": 10
   },
   "workItem": "W11-DE"
 }

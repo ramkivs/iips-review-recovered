@@ -1178,7 +1178,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Capital-markets E-06 (W11-EV-CAPITAL-MARKETS-E06, 2026-12-22, PA-W11-VER-01 Rev 8): sector.capital-markets flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR capital-markets-2026-12-22 (VERIFIED WITH LIMITATIONS; CMK-R1 bound 3.0 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Energy verification (SS16.635, 2026-12-22, PA-W11-VER-01 Rev 9): sector.energy flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS; EN-R1 bound 5.3 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Insurance verification (SS16.638, 2026-12-22, PA-W11-VER-01 Rev 10): sector.insurance flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR insurance-2026-12-22 (VERIFIED WITH LIMITATIONS; IN-R1 bound 0 / IN-R2 bound 5.4 / IN-R3 bound 13.5 / IN-R4 bound 7.6 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: 'b907e6c5a9b1ff3856afa4398a1736c0c91b1a21',
+    // Utilities verification (SS16.640, 2026-12-22, PA-W11-VER-01 Rev 11): sector.utilities flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR utilities-2026-12-22 (VERIFIED WITH LIMITATIONS; UT-R1 bound 4.6 / UT-R2 bound 7.7 / UT-R3 bound 4.5 / UT-R4 bound 8.3 / UT-R5 bound 3.3 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All seven v3 entries VERIFIED.
+    approvedBlob: 'b8ea5ac6b0f16b85b95687a103eaae0ceec72916',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1329,7 +1330,7 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // restored `import type` line; it is a type-only import, so emitted JavaScript is unchanged and so is
   // scoring behaviour (`g3-utilities-peratio` 53/53).
   'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
-    '88289904569fc160dd81e31ef99047d1a4b7ff0b',
+    'ffd33a4cea992e451ad6dd299d00eaf813d1ad9e', /* Gate Rev 11 (2026-12-22): NA-guard extension R1-R4 (om/saidi/rateBase/pe renormalisations; manifest Rev 16) */
   'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
     'fec7bd03a65ffbe9ad15840b504768ceca99c9ad',
   'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':

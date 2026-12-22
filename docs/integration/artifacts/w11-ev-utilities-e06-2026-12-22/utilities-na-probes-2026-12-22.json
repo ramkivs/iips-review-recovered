@@ -1,0 +1,158 @@
+{
+ "probeId": "utilities-na-probes-2026-12-22",
+ "engine": "UtilitiesScoreEngineV3 (utilities-calibration-3.0.0), frozen v3.0.0 as-is",
+ "sealedShapes": [
+  "TOR-FY24",
+  "TOR-FY25",
+  "TOR-FY26",
+  "CES-FY24",
+  "CES-FY25",
+  "CES-FY26",
+  "JSW-FY24",
+  "JSW-FY25",
+  "JSW-FY26"
+ ],
+ "refusalChain": {
+  "TOR-FY24": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 78.9 (representative-supplied)"
+  },
+  "TOR-FY25": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 78.9 (representative-supplied)"
+  },
+  "TOR-FY26": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 78.9 (representative-supplied)"
+  },
+  "CES-FY24": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 68.6 (representative-supplied)"
+  },
+  "CES-FY25": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 68.6 (representative-supplied)"
+  },
+  "CES-FY26": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number",
+    "+peRatio(15) -> missing-or-invalid required field rateBaseGrowth: must be finite number",
+    "+rateBaseGrowth(6) -> missing-or-invalid required field saidi: must be finite >= 0 minutes"
+   ],
+   "final": "SCORES composite 68.6 (representative-supplied)"
+  },
+  "JSW-FY24": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number"
+   ],
+   "final": "SCORES composite 58.7 (representative-supplied)"
+  },
+  "JSW-FY25": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number"
+   ],
+   "final": "SCORES composite 50.3 (representative-supplied)"
+  },
+  "JSW-FY26": {
+   "steps": [
+    "as-sealed -> missing-or-invalid required field omEfficiency: must be finite number",
+    "+omEfficiency(20) -> missing-or-invalid required field peRatio: must be finite number"
+   ],
+   "final": "SCORES composite 50.3 (representative-supplied)"
+  }
+ },
+ "postureInvariance": {
+  "jsWfy24ByPosture": {
+   "constructive": 58.7,
+   "neutral": 58.7,
+   "adversarial": 58.7
+  },
+  "note": "regulatoryPosture validated (existence) but never read into engine composite"
+ },
+ "utR1Enumeration": {
+  "regulated-electric + saidi NA": "na-field-not-permitted-for-subsector: saidi cannot be declared NOT_APPLICABLE for regulated-electric (regulated-electric stays SELECTOR_UNRESOLVED)",
+  "regulated-electric + rateBaseGrowth NA": "na-field-not-permitted-for-subsector: rateBaseGrowth is NOT_APPLICABLE only for ipp-merchant (got regulated-electric)",
+  "gas-distribution + saidi NA": "LAWFUL (composite 75)",
+  "gas-distribution + rateBaseGrowth NA": "na-field-not-permitted-for-subsector: rateBaseGrowth is NOT_APPLICABLE only for ipp-merchant (got gas-distribution)",
+  "water-utilities + saidi NA": "LAWFUL (composite 75)",
+  "water-utilities + rateBaseGrowth NA": "na-field-not-permitted-for-subsector: rateBaseGrowth is NOT_APPLICABLE only for ipp-merchant (got water-utilities)",
+  "ipp-merchant + saidi NA": "LAWFUL (composite 75)",
+  "ipp-merchant + rateBaseGrowth NA": "LAWFUL (composite 75)",
+  "multi-utility + saidi NA": "FIELD_SELECTOR_UNRESOLVED: saidi applicability for multi-utility requires the V6 hasElectricDistribution attribute, which is not implemented; the selector is left unresolved rather than assumed",
+  "multi-utility + rateBaseGrowth NA": "na-field-not-permitted-for-subsector: rateBaseGrowth is NOT_APPLICABLE only for ipp-merchant (got multi-utility)"
+ },
+ "replicationCheck": {
+  "maxDeltaVsEngine": 0,
+  "perShape": {
+   "TOR-FY24": 0,
+   "TOR-FY25": 0,
+   "TOR-FY26": 0,
+   "CES-FY24": 0,
+   "CES-FY25": 0,
+   "CES-FY26": 0,
+   "JSW-FY24": 0,
+   "JSW-FY25": 0,
+   "JSW-FY26": 0
+  }
+ },
+ "draftBounds": {
+  "UT-R2-omEfficiency": {
+   "bound": 7.7,
+   "worst": "JSW-FY24 sOm=90 sSaidi=40 sRb=40 sVal=30"
+  },
+  "UT-R3-saidi-regulated": {
+   "bound": 4.5,
+   "worst": "TOR-FY24 sOm=90 sSaidi=40 sRb=40 sVal=30"
+  },
+  "UT-R4-rateBase-regulated": {
+   "bound": 8.3,
+   "worst": "TOR-FY24 sOm=90 sSaidi=90 sRb=40 sVal=90"
+  },
+  "UT-R5-peRatio": {
+   "bound": 3.1,
+   "worst": "JSW-FY25 sOm=40 sSaidi=40 sRb=40 sVal=90"
+  },
+  "combinedAllNA": {
+   "bound": 21.5,
+   "worst": "TOR-FY24 sOm=40 sSaidi=40 sRb=40 sVal=30"
+  },
+  "utR1MultiUtilitySaidiHypothetical": {
+   "bound": 3.7,
+   "worst": "TOR-FY24 sSaidi=40"
+  }
+ },
+ "countBlocker": {
+  "sealedRecords": 9,
+  "floor": 12,
+  "note": "FY23 comparatives printed in custodied FY24 books (extraction: TOR-FY23 FFO/debt 36.77%, CES-FY23 14.60% from comparatives) would take the set to 12 exactly (draft R5)"
+ },
+ "digest": "83ed97e192fdf90a699590af6c979f3e982289af8d38e7072c0f2d0cb21acec2"
+}

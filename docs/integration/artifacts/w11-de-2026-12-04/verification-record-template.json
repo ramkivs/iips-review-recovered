@@ -12,7 +12,7 @@
     "manifestDigest": "",
     "sha": ""
   },
-  "digest": "6e86cc737a3ce2f54b4d7acc794505e515c075fee110889d8cc8989f019c47f2",
+  "digest": "8db3e98447867664c210c9d45db934abdf9ca8bbcb4ace46835a43cd65eb9bc3",
   "engineId": "",
   "entry": [
     {
@@ -145,7 +145,7 @@
     }
   ],
   "gateId": "PA-W11-VER-01",
-  "gateRevision": 10,
+  "gateRevision": 11,
   "instructions": "One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.",
   "limitations": [],
   "observations": {

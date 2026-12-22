@@ -1,0 +1,1102 @@
+{
+ "datasetId": "utilities-e06-staged-dataset",
+ "status": "STAGED_AT_FLOOR",
+ "sealedAt": "2026-12-22",
+ "engineId": "sector.utilities",
+ "calibrationVersion": "3.0.0",
+ "authority": "PA-W11-VER-01 Rev 11 / SS16.639 ratified NA-governance act R1-R6 (Rev-11 guard extension)",
+ "floors": {
+  "minimumObservations": 12,
+  "minimumFiscalYears": 2,
+  "minimumBandFamilies": 7,
+  "distinctSegments": 2,
+  "genuineNotApplicable": ">=1 observation"
+ },
+ "records": [
+  {
+   "recordId": "TOR-FY23",
+   "issuer": "TORNTPOWER",
+   "fiscalYear": "FY23",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 36.76439014264108,
+    "ebitdaMargin": 24.7316605985702,
+    "debtEbitda": 1.8096451440482042
+   },
+   "pillars": {
+    "quality": 90,
+    "growth": null,
+    "risk": 90,
+    "profitability": 72,
+    "capitalEfficiency": 90,
+    "valuation": null
+   },
+   "composite": 85.2,
+   "provenance": {
+    "source": "UTL-L1-TOR-FY24.pdf comparative column (custodied FY24 book; SS16.639 R5)",
+    "document": {
+     "file": "UTL-L1-TOR-FY24.pdf",
+     "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+     "pages": 497
+    },
+    "derivedFromComparative": true,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "ffo": 3099.33,
+       "grossDebt": 8430.25,
+       "financeCostsPaid": 678.61
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "revenue": 18836.22,
+       "pbt": 2931.29,
+       "financeCosts": 668.34,
+       "da": 1058.88,
+       "ffo": 3099.33,
+       "grossDebt": 8430.25,
+       "financeCostsPaid": 678.61
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 8430.25,
+       "ebitdaDerived": 4658.51
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "TOR-FY24",
+   "issuer": "TORNTPOWER",
+   "fiscalYear": "FY24",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 25.925865112269616,
+    "ebitdaMargin": 21.80166718778812,
+    "debtEbitda": 2.239602845355612
+   },
+   "pillars": {
+    "quality": 90,
+    "growth": null,
+    "risk": 90,
+    "profitability": 72,
+    "capitalEfficiency": 90,
+    "valuation": null
+   },
+   "composite": 85.2,
+   "provenance": {
+    "source": "UTL-L1-TOR-FY24.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1-TOR-FY24.pdf",
+     "sha256": "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+     "pages": 497
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 3763.21,
+       "taxPaid": 438.03,
+       "financeCostsPaid": 798.86,
+       "ffo": 2526.32,
+       "grossDebt": 9744.4
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 2446.27,
+       "financeCosts": 781.43,
+       "da": 1123.25,
+       "ebitdaDerived": 4350.95,
+       "revenue": 19956.96,
+       "ebitdaIssuerPrinted": 4904
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 9744.4,
+       "ebitdaDerived": 4350.95
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "TOR-FY25",
+   "issuer": "TORNTPOWER",
+   "fiscalYear": "FY25",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 52.20277317252252,
+    "ebitdaMargin": 23.019639430372095,
+    "debtEbitda": 1.2663341388805731
+   },
+   "pillars": {
+    "quality": 90,
+    "growth": null,
+    "risk": 90,
+    "profitability": 72,
+    "capitalEfficiency": 90,
+    "valuation": null
+   },
+   "composite": 85.2,
+   "provenance": {
+    "source": "UTL-L1-TOR-FY25.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1-TOR-FY25.pdf",
+     "sha256": "1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+     "pages": 527
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 4378.61,
+       "taxPaid": 159.24,
+       "financeCostsPaid": 884.85,
+       "ffo": 3334.52,
+       "grossDebt": 6387.629999999999
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 3098.3,
+       "financeCosts": 873.72,
+       "da": 1072.17,
+       "ebitdaDerived": 5044.1900000000005,
+       "revenue": 21912.55
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 6387.629999999999,
+       "ebitdaDerived": 5044.1900000000005
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "TOR-FY26",
+   "issuer": "TORNTPOWER",
+   "fiscalYear": "FY26",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 38.181479074916375,
+    "ebitdaMargin": 23.71795370532672,
+    "debtEbitda": 1.6036261331666146
+   },
+   "pillars": {
+    "quality": 90,
+    "growth": null,
+    "risk": 90,
+    "profitability": 72,
+    "capitalEfficiency": 90,
+    "valuation": null
+   },
+   "composite": 85.2,
+   "provenance": {
+    "source": "UTL-L1-TOR-FY26.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1-TOR-FY26.pdf",
+     "sha256": "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+     "pages": 592
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 4446.39,
+       "taxPaid": 563.52,
+       "financeCostsPaid": 709.76,
+       "ffo": 3173.1100000000006,
+       "grossDebt": 8310.6
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 3350.41,
+       "financeCosts": 695.58,
+       "da": 1136.39,
+       "ebitdaDerived": 5182.38,
+       "revenue": 21850.03
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 8310.6,
+       "ebitdaDerived": 5182.38
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "CES-FY23",
+   "issuer": "CESC",
+   "fiscalYear": "FY23",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 14.604214291636557,
+    "ebitdaMargin": 26.88878325446288,
+    "debtEbitda": 3.9381203821180684
+   },
+   "pillars": {
+    "quality": 60,
+    "growth": null,
+    "risk": 75,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": null
+   },
+   "composite": 63,
+   "provenance": {
+    "source": "UTL-L1B-CES-FY24.pdf comparative column (custodied FY24 book; SS16.639 R5)",
+    "document": {
+     "file": "UTL-L1B-CES-FY24.pdf",
+     "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+     "pages": 261
+    },
+    "derivedFromComparative": true,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 2058.95,
+       "taxPaid": 219.77,
+       "financeCostsPaid": 606.19,
+       "ffo": 1232.9899999999998,
+       "grossDebt": 8442.7
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "revenue": 7972.99,
+       "pbt": 1059.76,
+       "financeCosts": 604.2,
+       "da": 479.88,
+       "opBeforeWC": 2058.95,
+       "taxPaid": 219.77,
+       "financeCostsPaid": 606.19,
+       "grossDebt": 8442.7
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 8442.7,
+       "ebitdaDerived": 2143.84
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "CES-FY24",
+   "issuer": "CESC",
+   "fiscalYear": "FY24",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 12.498764687218802,
+    "ebitdaMargin": 27.665181652757735,
+    "debtEbitda": 4.037595658711558
+   },
+   "pillars": {
+    "quality": 60,
+    "growth": null,
+    "risk": 75,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": null
+   },
+   "composite": 63,
+   "provenance": {
+    "source": "UTL-L1B-CES-FY24.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1B-CES-FY24.pdf",
+     "sha256": "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+     "pages": 261
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 2328.37,
+       "taxPaid": 358.06,
+       "financeCostsPaid": 768.81,
+       "ffo": 1201.5,
+       "grossDebt": 9612.95
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 921.93,
+       "financeCosts": 738.58,
+       "da": 720.35,
+       "ebitdaDerived": 2380.86,
+       "revenue": 8605.98,
+       "regulatoryIncomeInPBT": 1496.36,
+       "ebitdaExRegulatory": 884.5000000000002
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 9612.95,
+       "ebitdaDerived": 2380.86
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "CES-FY25",
+   "issuer": "CESC",
+   "fiscalYear": "FY25",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 11.712042456986344,
+    "ebitdaMargin": 27.351304877692495,
+    "debtEbitda": 4.468123416852321
+   },
+   "pillars": {
+    "quality": 60,
+    "growth": null,
+    "risk": 75,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": null
+   },
+   "composite": 63,
+   "provenance": {
+    "source": "UTL-L1B-CES-FY25.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1B-CES-FY25.pdf",
+     "sha256": "9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+     "pages": 314
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 2529,
+       "taxPaid": 286.22,
+       "financeCostsPaid": 871,
+       "ffo": 1371.7799999999997,
+       "grossDebt": 11712.56
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 1061.74,
+       "financeCosts": 865.83,
+       "da": 693.79,
+       "ebitdaDerived": 2621.36,
+       "revenue": 9584.04,
+       "regulatoryIncomeInPBT": 1134.8,
+       "ebitdaExRegulatory": 1486.5600000000002
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 11712.56,
+       "ebitdaDerived": 2621.36
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "CES-FY26",
+   "issuer": "CESC",
+   "fiscalYear": "FY26",
+   "segmentDeclared": "regulated-electric",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 12.011245438589112,
+    "ebitdaMargin": 27.461676542725296,
+    "debtEbitda": 4.180319158887247
+   },
+   "pillars": {
+    "quality": 60,
+    "growth": null,
+    "risk": 75,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": null
+   },
+   "composite": 63,
+   "provenance": {
+    "source": "UTL-L1B-CES-FY26.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L1B-CES-FY26.pdf",
+     "sha256": "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+     "pages": 298
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 2544.51,
+       "taxPaid": 317.02,
+       "financeCostsPaid": 885.53,
+       "ffo": 1341.9600000000003,
+       "grossDebt": 11172.53
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 1124.62,
+       "financeCosts": 869.95,
+       "da": 678.08,
+       "ebitdaDerived": 2672.65,
+       "revenue": 9732.29,
+       "regulatoryIncomeInPBT": 534.51,
+       "ebitdaExRegulatory": 2138.1400000000003
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 11172.53,
+       "ebitdaDerived": 2672.65
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R3): UT-003 NOT_DISCLOSED lock; no RAB levels printed; capital-employed proxy forbidden"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R2): UT-001 NOT_DISCLOSED lock; qualitative-only disclosure; tariff-filing actuals unfetched (404 slots)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "JSW-FY23",
+   "issuer": "JSWENERGY",
+   "fiscalYear": "FY23",
+   "segmentDeclared": "ipp-merchant",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 8.550692645064663,
+    "ebitdaMargin": 37.13163521202964,
+    "debtEbitda": 6.529888931463858
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": null,
+    "risk": 30,
+    "profitability": 61,
+    "capitalEfficiency": 40,
+    "valuation": null
+   },
+   "composite": 40.9,
+   "provenance": {
+    "source": "UTL-L2A-IPP-FY24.pdf comparative column (custodied FY24 book; SS16.639 R5)",
+    "document": {
+     "file": "UTL-L2A-IPP-FY24.pdf",
+     "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+     "pages": 581
+    },
+    "derivedFromComparative": true,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 3565.15,
+       "taxPaid": 347.3,
+       "financeCostsPaid": 1075.81,
+       "ffo": 2142.04,
+       "grossDebt": 25051.07,
+       "grossDebtComponents": {
+        "nonCurrentBorrowings": 19207.9,
+        "currentBorrowingsInclCurrentMaturities": 5609.32,
+        "leaseLiabilities": 233.85
+       }
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "revenue": 10331.81,
+       "pbtPreExceptional": 1822.84,
+       "financeCosts": 844.3,
+       "da": 1169.23
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 25051.07,
+       "ebitdaDerived": 3836.37
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (Candidate 24-B)"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (PA-B4-NA-08)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "JSW-FY24",
+   "issuer": "JSWENERGY",
+   "fiscalYear": "FY24",
+   "segmentDeclared": "ipp-merchant",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 9.238725403406775,
+    "ebitdaMargin": 50.96435545812216,
+    "debtEbitda": 5.393659074913048
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": null,
+    "risk": 55,
+    "profitability": 70,
+    "capitalEfficiency": 40,
+    "valuation": null
+   },
+   "composite": 51.8,
+   "provenance": {
+    "source": "UTL-L2A-IPP-FY24.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L2A-IPP-FY24.pdf",
+     "sha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+     "pages": 581
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 5610.83,
+       "taxPaid": 385.71,
+       "financeCostsPaid": 2308.18,
+       "ffo": 2916.94,
+       "grossDebt": 31572.97
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 2166.91,
+       "financeCosts": 2053.4,
+       "da": 1633.41,
+       "ebitdaDerived": 5853.719999999999,
+       "revenue": 11485.91
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 31572.97,
+       "ebitdaDerived": 5853.719999999999
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (Candidate 24-B)"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (PA-B4-NA-08)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "JSW-FY25",
+   "issuer": "JSWENERGY",
+   "fiscalYear": "FY25",
+   "segmentDeclared": "ipp-merchant",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 5.391292807956451,
+    "ebitdaMargin": 52.255991499643706,
+    "debtEbitda": 8.176584925549923
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": null,
+    "risk": 30,
+    "profitability": 70,
+    "capitalEfficiency": 40,
+    "valuation": null
+   },
+   "composite": 42.9,
+   "provenance": {
+    "source": "UTL-L2A-IPP-FY25.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L2A-IPP-FY25.pdf",
+     "sha256": "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+     "pages": 721
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 5755.38,
+       "taxPaid": 329.06,
+       "financeCostsPaid": 2720.69,
+       "ffo": 2705.6299999999997,
+       "grossDebt": 50185.18
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 2213.9,
+       "financeCosts": 2269.13,
+       "da": 1654.64,
+       "ebitdaDerived": 6137.670000000001,
+       "revenue": 11745.39
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 50185.18,
+       "ebitdaDerived": 6137.670000000001
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (Candidate 24-B)"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (PA-B4-NA-08)"
+     }
+    }
+   }
+  },
+  {
+   "recordId": "JSW-FY26",
+   "issuer": "JSWENERGY",
+   "fiscalYear": "FY26",
+   "segmentDeclared": "ipp-merchant",
+   "regulatoryPostureDeclared": "neutral",
+   "notApplicableFields": [
+    "rateBaseGrowth",
+    "saidi",
+    "omEfficiency",
+    "peRatio"
+   ],
+   "inputs": {
+    "ffoDebt": 5.499041013035413,
+    "ebitdaMargin": 58.476556692642184,
+    "debtEbitda": 6.961699055346507
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": null,
+    "risk": 30,
+    "profitability": 70,
+    "capitalEfficiency": 40,
+    "valuation": null
+   },
+   "composite": 42.9,
+   "provenance": {
+    "source": "UTL-L2A-IPP-FY26.pdf (custodied book, SS16.573 freeze)",
+    "document": {
+     "file": "UTL-L2A-IPP-FY26.pdf",
+     "sha256": "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+     "pages": 379
+    },
+    "derivedFromComparative": false,
+    "note": "regulatoryPosture declared neutral: validated by the engine guard but never read into a composite (SS16.639 probe: constructive/neutral/adversarial identical).",
+    "fields": {
+     "ffoDebt": {
+      "formula": "100*FFO/grossDebt; FFO = opBeforeWC - taxPaid - financeCostsPaid (or locked FFO where the note carries it)",
+      "componentsINRcr": {
+       "opBeforeWC": 10472.9,
+       "taxPaid": 285.91,
+       "financeCostsPaid": 5955.71,
+       "ffo": 4231.28,
+       "grossDebt": 76945.78
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "ebitdaMargin": {
+      "formula": "100*(PBT + financeCosts + D&A)/revenueFromOperations",
+      "componentsINRcr": {
+       "pbt": 2051.01,
+       "financeCosts": 5816.45,
+       "da": 3185.27,
+       "ebitdaDerived": 11052.73,
+       "revenue": 18901.13,
+       "exceptionalItem": -65.19,
+       "ebitdaPostExceptional": 10987.54
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "debtEbitda": {
+      "formula": "grossDebt/EBITDA on the same components",
+      "componentsINRcr": {
+       "grossDebt": 76945.78,
+       "ebitdaDerived": 11052.73
+      },
+      "basis": "DERIVED canonical per utl-extraction derivationBasis (SS16.572)"
+     },
+     "omEfficiency": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R1): NOT_DISCLOSED_AS_REPORTED all sealed docs; no percentage manufactured (extraction lock)"
+     },
+     "peRatio": {
+      "disposition": "NOT_APPLICABLE (SS16.639 R4): no P/E print exists in Ind AS filings; never extracted"
+     },
+     "rateBaseGrowth": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (Candidate 24-B)"
+     },
+     "saidi": {
+      "disposition": "NOT_APPLICABLE_MERCHANT_IPP (PA-B4-NA-08)"
+     }
+    }
+   }
+  }
+ ],
+ "exclusions": [
+  {
+   "issuer": "Tata Power",
+   "disposition": "EXCLUDED_REFUSED_FAIL_CLOSED",
+   "detail": "MULTI_UTILITY archetype: UT-001 refused by archetype rule (SS16.572/573 lock); bound via operator-manifest hash only, outside core fingerprint."
+  },
+  {
+   "issuer": "GERC/WBERC tariff orders",
+   "disposition": "EXCLUDED_NOT_FOUND_404",
+   "detail": "SAIDI actuals + RAB levels natural source unfetched (404 slots, SS16.572); carried fail-closed under UT-R3/UT-R4, never substituted."
+  }
+ ],
+ "limitations": [
+  {
+   "id": "UT001-SAIDI-NOT-DISCLOSED",
+   "detail": "No numeric SAIDI/SAIFI printed in any attached discom vintage (qualitative only); regulated-electric saidi NOT_APPLICABLE under SS16.639 R2 / UT-R3 4.5."
+  },
+  {
+   "id": "UT003-RAB-NOT-DISCLOSED",
+   "detail": "No regulated-asset-base levels printed under RAB labels in any attached PDF; capital-employed proxies explicitly not substituted (SS16.639 R3 / UT-R4 8.3)."
+  },
+  {
+   "id": "OM-EFFICIENCY-ABSENT",
+   "detail": "No O&M-efficiency percentage printed in any sealed doc; O&M scope inside other expenses undefined in filings; no % manufactured (SS16.639 R1 / UT-R2 7.7)."
+  },
+  {
+   "id": "PERATIO-NO-PRINT",
+   "detail": "No P/E print exists in Ind AS filings; peRatio NOT_APPLICABLE under SS16.639 R4 / UT-R5 (signed bound in residuals: corpus-grid maximum over the 12 frozen shapes). Market sourcing is outside the filing corpus."
+  },
+  {
+   "id": "CESC-REGULATORY-INCOME",
+   "detail": "Canonical CESC EBITDA margin includes regulatory income in PBT per the as-filed mapping formula (FY24 27.67% vs ex-reg 10.28%); ex-regulatory variants carried in the extraction as sensitivities."
+  },
+  {
+   "id": "JSW-FY26-ACQUISITION",
+   "detail": "JSW FY26 +60.92% revenue growth and gross-debt step-up reflect the Note 43 business combination; comparatives as printed, not restated (SS16.572)."
+  }
+ ],
+ "residuals": {
+  "UT-R1": {
+   "bound": 4.6,
+   "probeGridBound9Shapes": 3.7,
+   "basis": "enumerated segment x NA matrix (probes): multi-utility saidi NA FIELD_SELECTOR_UNRESOLVED proven; hypothetical admission delta bound signed at the 12-shape corpus-grid maximum (probe-grid 3.7 over 9 shapes superseded by grid extension at freeze, treatment unchanged)",
+   "empirical": {
+    "empirical": 4.6,
+    "worst": "JSW-FY24 sOm=40 sSaidi=90 sRb=60 sVal=55"
+   }
+  },
+  "UT-R2": {
+   "bound": 7.7,
+   "probeGridBound9Shapes": 7.7,
+   "empirical": {
+    "empirical": 7.7,
+    "worst": "JSW-FY24 sOm=90 sSaidi=40 sRb=40 sVal=30"
+   }
+  },
+  "UT-R3": {
+   "bound": 4.5,
+   "probeGridBound9Shapes": 4.5,
+   "empirical": {
+    "empirical": 4.5,
+    "worst": "TOR-FY23 sOm=90 sSaidi=40 sRb=40 sVal=30"
+   }
+  },
+  "UT-R4": {
+   "bound": 8.3,
+   "probeGridBound9Shapes": 8.3,
+   "empirical": {
+    "empirical": 8.3,
+    "worst": "TOR-FY23 sOm=90 sSaidi=90 sRb=40 sVal=90"
+   }
+  },
+  "UT-R5": {
+   "bound": 3.3,
+   "probeGridBound9Shapes": 3.1,
+   "empirical": {
+    "empirical": 3.3,
+    "worst": "JSW-FY23 sOm=40 sSaidi=40 sRb=40 sVal=90"
+   }
+  },
+  "combinedAllNA": {
+   "bound": 21.5,
+   "probeGridBound9Shapes": 21.5,
+   "empirical": {
+    "empirical": 21.5,
+    "worst": "TOR-FY23 sOm=40 sSaidi=40 sRb=40 sVal=30"
+   },
+   "note": "worst-case delta if R1-R4 renormalisations all bind on one record vs fully supplied; signed = max(probe-grid 9 shapes, corpus-grid 12 shapes)"
+  }
+ },
+ "boundaries": {
+  "probesArtifact": "docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-na-probes-2026-12-22.json",
+  "probesDigest": "83ed97e192fdf90a699590af6c979f3e982289af8d38e7072c0f2d0cb21acec2",
+  "replicationVsEngine": "reference renormalisation replication equals engine composite on all 12 corpus records (asserted at build)",
+  "postureInvariance": "constructive/neutral/adversarial composite-identical through the engine (SS16.639 probes); corpus declares neutral"
+ },
+ "digest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce"
+}

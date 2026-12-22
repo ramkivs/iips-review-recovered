@@ -1,0 +1,17 @@
+{
+  "recordId": "JSW-FY23",
+  "sourceSha256": "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+  "financeCostsPaid": 1075.81,
+  "grossDebtComponents": {
+    "nonCurrentBorrowings": 19207.9,
+    "currentBorrowingsInclCurrentMaturities": 5609.32,
+    "leaseLiabilities": 233.85
+  },
+  "grossDebtComputed": 25051.07,
+  "locators": {
+    "financeCostsPaid": "p.426 L15",
+    "nonCurrentBorrowings": "p.421 L49",
+    "currentBorrowingsInclCurrentMaturities": "p.421 L58",
+    "leaseLiabilities": "p.421 L50 + p.421 L59"
+  }
+}

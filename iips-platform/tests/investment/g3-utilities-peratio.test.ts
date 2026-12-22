@@ -282,9 +282,16 @@ describe('G-3.Utilities — Q-GAP-3 selectors are untouched', () => {
     assert.doesNotThrow(() => score({ segment: 'multi-utility' } as never));
   });
 
-  test('regulated-electric saidi stays SELECTOR_UNRESOLVED (fail-closed)', () => {
+  test('regulated-electric saidi NA is governed (SS16.639 R2): scores without a value, refuses NA-with-value', () => {
+    // Gate Rev 11 (SS16.640): regulated-electric saidi NOT_APPLICABLE is admitted by the guard
+    // extension (UT-001 NOT_DISCLOSED lock; quality renormalises (0.40·sOm + 0.30·sFfo)/0.70).
+    // BASE carries a saidi value, so declaring it NA alongside the value must still fail closed.
     assert.throws(() => score({ segment: 'regulated-electric', notApplicableFields: ['saidi'] } as never),
-      /na-field-not-permitted-for-subsector/);
+      /na-field-value-contradiction/);
+    const input: Record<string, unknown> = { ...BASE, segment: 'regulated-electric' };
+    delete input.saidi;
+    const result = engine.score({ ...input, notApplicableFields: ['saidi'] } as never);
+    assert.deepEqual(result.notApplicableFields, ['saidi']);
   });
 
   test('ipp-merchant still omits the growth pillar and renormalises (Candidate 24-B)', () => {
