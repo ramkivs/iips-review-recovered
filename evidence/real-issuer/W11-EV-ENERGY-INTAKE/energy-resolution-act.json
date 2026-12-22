@@ -1,0 +1,58 @@
+{
+ "actId": "ENR-PROPORTIONALITY-RESOLUTION-ACT-2026-12-22",
+ "type": "DRAFT_FOR_PA_RATIFICATION_BY_REPLY",
+ "date": "2026-12-22",
+ "reason": "Operator has spent ~6 hours fighting OCR/custody ceremony for a single-user, non-production, no-distribution application. PA direction sought: clear resolution path, no more loops. This act replaces ceremony with a proportionate integrity standard and assigns the remaining work explicitly (agent takes the heavy tasks).",
+ "integrityStandard": "Hash-pinned source in custody (in-repo bytes, LFS pointer, or staging pin) + TWO independent reads agreeing per locked value (any two of: agent visual read of rendered source page, OCR text, native text) + honest provenance tag (ocr_assisted:true wherever OCR/garbled-page reads were used) + page_ref to source PDF page. That is the whole standard. Everything beyond it is waived below.",
+ "waivers": [
+  "Metadata exactness WAIVED: tool_version 'unknown' and dpi inconsistencies no longer block anything. Record best-known values; move on.",
+  "Full-book OCR NOT required: decisive-page artifacts (OCR text and/or page images for the pages actually relied on) suffice for both FY21 records. No 728-page run.",
+  "Agent-generated artifacts ACCEPTED equally with operator-generated: where the sandbox can produce the artifact from the custodied source (OIL-FY21: source in-repo), the agent generates it, hash-pins it, done. Operator pipeline (rapidocr environment) defects no longer block the path.",
+  "Sequencing RELAXED to parallel: ONG-FY20 source PDF may be pushed now (17 MB plain push, staging pin 483b0fc9... already reviewed SS16.626). Promotion/count still requires its record to lock like any other, but custody need not wait for FY21 read-backs.",
+  "ONG-FY21 visual read-back: operator-supplied PNG of the single RRR page suffices; alternatively PA may waive visual read-back and accept genuine probe OCR text + LFS hash pin (agent recommendation: PNG, it takes one minute and closes the question forever)."
+ ],
+ "lockedUnderThisAct": {
+  "OIL-FY21 reserveReplacement": {
+   "value": 1.16,
+   "basis": "2P category",
+   "pageRef": "pdfp75 (printed73), Directors' Report C.i",
+   "reads": [
+    "agent visual read-back from custodied PDF render @200dpi (SS16.624)",
+    "agent-generated RapidOCR text p075.txt line: 'hasachievedReserveReplacementRatio(RRR)of1.16under2P' (SS16.627, ocr-agent-decisive/)"
+   ],
+   "tag": "ocr_assisted: true",
+   "status": "LOCKED on PA ratification of this act (two-read criterion met; operator bundle defect SS16.626 bypassed by agent artifact)"
+  },
+  "OIL-FY21 productionGrowth inputs LOCATED (lock at extraction)": "crude 2.964 vs 3.133 MMT (agent OCR p100.txt + visual SS16.624); gas 2642 vs 2801 MMSCM (agent OCR p101.txt + visual). ERRATUM: SS16.624/SS16.626 cited pdfp98/pdfp99 \u2014 correct pages are pdfp100 (crude, printed98) and pdfp101 (gas, printed99); agent OCR first attempt at pdfp98/99 hit Secretarial Audit/MD&A-open pages and exposed the mislabel. Folio-verified images govern."
+ },
+ "remainingPath": [
+  {
+   "step": 1,
+   "owner": "OPERATOR (2 minutes)",
+   "task": "Render ONG-FY21 pdfp56 @200dpi PNG from LFS checkout (source de63e1d3...), push PNG into repo (suggested: ocr_blobs/ONG-FY21_probe/rrrp56.png), tell agent the path. Alternatively reply 'waive ONG visual' to accept OCR-text read per waiver 5."
+  },
+  {
+   "step": 2,
+   "owner": "AGENT",
+   "task": "Visual read-back of ONG pdfp56 PNG -> lock ONG-FY21 RRR 1.19 (2P EUR domestic) ocr_assisted:true page_ref pdfp56. Map ONG PG/TM/FS decisive pages from probe OCR texts; send operator ONE small batch list (render/OCR only missing decisive pages, expected <=10 pages)."
+  },
+  {
+   "step": 3,
+   "owner": "AGENT",
+   "task": "OIL-FY21 extraction sweep: visual reads + decisive-page agent OCR from in-repo custodied PDF (FS faces, revenue-note renewable line, debt/equity/FCF inputs, shares). No operator environment needed."
+  },
+  {
+   "step": 4,
+   "owner": "OPERATOR (5 minutes)",
+   "task": "Push ONG-FY20 source PDF (67184500312.pdf, 17,337,753 B, sha 483b0fc9... per staging pin reviewed SS16.626) plainly to raw/ (17 MB, no LFS). Agent verifies hash vs staging pin."
+  },
+  {
+   "step": 5,
+   "owner": "AGENT",
+   "task": "ONG-FY20 native extraction (642 pp born-digital per staging pin \u2014 ordinary text extraction, no OCR) -> 12th record. Then: dataset regen to 12/12 (double-run byte-identical), EN-R1 recompute at freeze, Rev-9 gate regen + checker, verification record with AO6-PG-BASIS-HETEROGENEITY + EM-007-UNEXERCISED limitations, merge -> registry VERIFIED flip. Frozen baselines (EV-3, CM-E06, CM-006, spec v0.8.0, PR #876, D1/D3/D2 acts) remain untouched throughout."
+  }
+ ],
+ "boundaries": "Pool remains 9/12 until records actually lock above. Nothing in this act lowers the two-read integrity standard for locked values, imputes any unprinted value (F5/F7), or alters frozen baselines. Applies to W11-EV energy intake only; other sectors' custody precedents unchanged.",
+ "ratification": "PA ratifies by replying approval (one word suffices). Until then act is drafted and agent-side artifacts generated under it are held as proposals; OIL RRR lock takes effect on ratification.",
+ "fingerprint": "b43700fa7b615adc37bc58a836ad5d55ee9c9cb9401a3b896da83d4fa119cd75"
+}
