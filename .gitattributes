@@ -74,3 +74,5 @@ evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_labo
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html -whitespace
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/cipla_fy202425_ar.html -whitespace
 evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_lal_pathlabs_fy202526_extra1.html -whitespace
+
+evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf filter=lfs diff=lfs merge=lfs -text
