@@ -50,6 +50,8 @@ import { loadUtilitiesCalibrationV3 } from '../../src/sector-engines/utilities/c
 import { UtilitiesScoreEngineV3 } from '../../src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3';
 import { loadCapitalMarketsCalibrationV3 } from '../../src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3';
 import { CapitalMarketsScoreEngineV3 } from '../../src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3';
+import { MaterialsScoreEngineV3 } from '../../src/sector-engines/materials/scoring/MaterialsScoreEngineV3';
+import { loadMaterialsCalibrationV3 } from '../../src/sector-engines/materials/calibration/MaterialsCalibrationV3';
 import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
 import { EnergyScoreEngineV3 } from '../../src/sector-engines/energy/scoring/EnergyScoreEngineV3';
 
@@ -1126,6 +1128,30 @@ const ENERGY_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'EM-FCF-YIELD', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-5, 25] },
 ];
 
+/* Materials has two subsegment-banded metrics. The family matrix probes their steel ladders (the base
+ * observation is a steel issuer, and the id says so); the other subsegment ladders are probed by the
+ * defect check, AC-10. */
+const MATERIALS_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'MM-001', field: 'MM-001', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'MM-002-steel', field: 'MM-002', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 20000] },
+  { metricId: 'MM-003', field: 'MM-003', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 40] },
+  { metricId: 'MM-004', field: 'MM-004', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 60] },
+  { metricId: 'MM-005', field: 'MM-005', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 20] },
+  { metricId: 'MM-006', field: 'MM-006', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [0, 60] },
+  { metricId: 'MM-008-steel', field: 'MM-008', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 30] },
+];
+
+/** The declared steel ladders for the two subsegment-banded metrics, read from the calibration. */
+function materialsSubsegmentDeclared(): Record<string, { thresholds: number[]; scores: number[] }> {
+  const ladders = loadMaterialsCalibrationV3().bandScoresBySubsegment as unknown as Record<string, Record<string, readonly BandTuple[]>>;
+  return Object.fromEntries(
+    ['MM-002', 'MM-008'].map((metric) => [
+      `${metric}-steel`,
+      { thresholds: thresholdsOf(ladders[metric].steel), scores: scoresOf(ladders[metric].steel) },
+    ]),
+  );
+}
+
 interface Wave3Run {
   readonly pillars: Record<string, number | null>;
   readonly composite: number;
@@ -1647,6 +1673,113 @@ function energyDescriptor(): Wave3Descriptor {
   };
 }
 
+function materialsDescriptor(): Wave3Descriptor {
+  const MM_STEEL: Record<string, unknown> = {
+    subsegment: 'steel', archetype: 'integrated',
+    'MM-001': 65, 'MM-002': 8000, 'MM-003': 13, 'MM-004': 16, 'MM-005': 4, 'MM-006': 20, 'MM-008': 8,
+  };
+  const selectorsOf = (subsegment: string): Record<string, unknown> => ({
+    subsegment,
+    archetype: 'integrated',
+    ...(subsegment === 'diversified' ? { notApplicableFields: ['MM-002'] } : {}),
+  });
+  const inputFor = (subsegment: string): Record<string, unknown> => ({
+    ...MM_STEEL,
+    subsegment,
+    ...(subsegment === 'diversified' ? { 'MM-002': undefined } : {}),
+  });
+  type MaterialsCalibration = {
+    segments: Record<string, { weights: Record<string, number> }>;
+    archetypeRisk: Record<string, number>;
+  };
+  return {
+    engineId: 'sector.materials',
+    engineClass: 'MaterialsScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-08',
+    families: MATERIALS_FAMILIES,
+    declaredOverrides: materialsSubsegmentDeclared(),
+    build: () => {
+      const calibration = loadMaterialsCalibrationV3();
+      const engine = new MaterialsScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        /* The scorer reports an empty pillar as 0 and spells one 'capital-efficiency'; the evidence
+         * reads it as NOT_APPLICABLE (null) under its pillar key. */
+        const pillars: Record<string, number | null> = { ...result.pillars };
+        for (const name of result.notApplicablePillars) {
+          pillars[name === 'capital-efficiency' ? 'capitalEfficiency' : name] = null;
+        }
+        const declaredNa = (raw.notApplicableFields as string[] | undefined) ?? [];
+        return {
+          pillars,
+          composite: result.composite,
+          notApplicableFields: [...new Set([...result.notApplicableFields, ...declaredNa])].sort(),
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: MM_STEEL,
+    baseRaw: selectorsOf('steel'),
+    weightsFor: (input, calibration) => {
+      const { segments, archetypeRisk } = calibration as unknown as MaterialsCalibration;
+      const weights = { ...segments[String(input.subsegment)].weights };
+      weights.risk *= archetypeRisk[String(input.archetype)];
+      return weights;
+    },
+    weightProfiles: (calibration) =>
+      Object.entries((calibration as unknown as MaterialsCalibration).segments).map(([segment, entry]) => ({
+        profile: segment,
+        sum: round(Object.values(entry.weights).reduce((s, w) => s + w, 0), 6),
+      })),
+    naCases: [{ dropped: ['MM-002'], input: inputFor('diversified'), raw: selectorsOf('diversified') }],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const ladders = loadMaterialsCalibrationV3().bandScoresBySubsegment as unknown as Record<string, Record<string, readonly BandTuple[]>>;
+      /* Every subsegment ladder the family matrix does not probe: the engine must switch where the
+       * calibration says. */
+      const others: readonly { metric: string; subsegment: string; pillar: string; sweep: number }[] = [
+        { metric: 'MM-002', subsegment: 'cement', pillar: 'growth', sweep: 50000 },
+        { metric: 'MM-002', subsegment: 'aluminium', pillar: 'growth', sweep: 3000 },
+        { metric: 'MM-008', subsegment: 'aluminium', pillar: 'valuation', sweep: 30 },
+        { metric: 'MM-008', subsegment: 'cement', pillar: 'valuation', sweep: 30 },
+        { metric: 'MM-008', subsegment: 'diversified', pillar: 'valuation', sweep: 30 },
+      ];
+      const disagreeing = others.filter(({ metric, subsegment, pillar, sweep }) => {
+        const found = discoverThresholds(
+          (x) => run({ ...inputFor(subsegment), [metric]: x }, selectorsOf(subsegment)).pillars[pillar] as number,
+          0,
+          sweep,
+        );
+        const declaredAt = thresholdsOf(ladders[metric][subsegment]);
+        return found.length !== declaredAt.length || found.some((value, i) => Math.abs(value - declaredAt[i]) > 1e-3);
+      });
+
+      const without = run(baseInput, baseRaw);
+      const low = run({ ...baseInput, 'MM-007': 1 }, baseRaw);
+      const high = run({ ...baseInput, 'MM-007': 90 }, baseRaw);
+      const unread = stableStringify(low.pillars) === stableStringify(without.pillars) &&
+        stableStringify(high.pillars) === stableStringify(without.pillars) &&
+        low.composite === without.composite && high.composite === without.composite;
+
+      let refusal = '';
+      try {
+        run({ ...baseInput, 'MM-002': undefined }, { ...baseRaw, notApplicableFields: ['MM-002'] });
+      } catch (error) {
+        refusal = String((error as Error).message);
+      }
+      const refused = refusal.startsWith('na-field-not-permitted-for-subsector');
+
+      const pass = disagreeing.length === 0 && unread && refused;
+      return {
+        pass,
+        detail: `MM-007 at 1 and at 90 leaves every pillar and the composite unchanged: ${unread}; a steel issuer declaring MM-002 NOT_APPLICABLE is refused: ${refused}; the ${others.length} non-steel subsegment ladders switch where the calibration says: ${disagreeing.length === 0 ? 'all' : `not ${disagreeing.map((d) => `${d.metric} ${d.subsegment}`).join(', ')}`}`,
+      };
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Assembly                                                            */
 /* ------------------------------------------------------------------ */
@@ -1662,6 +1795,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     wave3Evidence(utilitiesDescriptor()),
     wave3Evidence(capitalMarketsDescriptor()),
     wave3Evidence(energyDescriptor()),
+    wave3Evidence(materialsDescriptor()),
   ];
 
   const allCriteria = engines.flatMap((engine) => engine.criteria);
@@ -1706,8 +1840,8 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     classification:
       'ACCEPTANCE AND VERIFICATION EVIDENCE — PREPARATION ONLY. Established, verified and evidenced do not equal certified: no gate is passed here and no engine status changes.',
     nonClaims: [
-      'Not a certification: none of the seven engines in this matrix is certified; hospitality\'s VERIFIED posture was granted by the gate process, not by this evidence, and the other six remain PENDING_VERIFICATION.',
-      'Not a registry event: the Wave-3 engines are registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.',
+      'Not a certification: none of the eight engines in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.',
+      'Not a registry event: every v3.0.0 engine here was first registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.',
       'Not a qualification: no real issuer dataset has produced a resolved value for any of the eight inputs (operatingMetricRecords: 0).',
       'Not a methodology change: no row in qualification/mapping.ts, no derivation and no dataset schema is touched by this evidence.',
       'Not an acceptance of residuals: the two consumer rows banded with unrelated families (fcfYield, peRatio) remain out of scope and are flagged, not approved.',
@@ -1722,6 +1856,10 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       { input: 'insurance::IM-007', pa: 'PA-W11-SCORE-07', before: 'underwriting 45 at IM-007 50% and at 90% (saturated transform)', after: 'expense-ratio score 40 at 50%, underwriting 61', note: 'v1.0.0/v2.0.0 compute 100 - min(100, 2 x value); v3.0.0 bands IM-007 on its own family' },
       { input: 'utilities::peRatio', pa: 'PA-W11-SCORE-04', before: 'peRatio read through UM-003-leverage (v1.0.0/v2.0.0)', after: 'valuation banded on UM-PE-RATIO; risk pillar independent of peRatio', note: 'a valuation multiple was scored with a leverage table' },
       { input: 'capital-markets::CM-001', pa: 'PA-W11-SCORE-02', before: 'percentage bands 5/10/15 applied to a rupee-crore amount (saturates the top band)', after: 'franchise 57.5 at 30 crore (lowest INR_CRORE band), 82.5 at 900000 crore', note: 'CM-001 replaced the defective inline bandShare' },
+      { input: 'materials::MM-004', pa: 'PA-PH-A-06 §12.1(2)', before: 'a 16% ROCE scored 40 on the <25 / 25-35 / 35-45 / >=45 ladder', after: '75 on the <8 / 8-14 / 14-20 / >=20 ladder', note: 'v1.0.0/v2.0.0 score typical Indian steel and cement returns at the floor' },
+      { input: 'materials::MM-008', pa: 'PA-PH-A-06 §12.1(1) with PA-W11-SCORE-06', before: 'one undeclared <10 / 10-25 / 25-30 / >=30 multiple for every subsegment', after: 'EV/trailing-EBITDA ladders per subsegment', note: 'the binding is PA-PH-A-06; the ladder values are PA-W11-SCORE-06' },
+      { input: 'materials::MM-007', pa: 'PA-PH-A-19 with PA-W11-SCORE-08', before: 'a 1-4 cost quartile banded ascending, so the lowest-cost producer scored 40', after: 'not read; quality is MM-001 and risk is MM-005', note: 'v1.0.0/v2.0.0 still read it' },
+      { input: 'materials::MM-002', pa: 'PA-B4-NA-10 with PA-W11-SCORE-08', before: 'any subsegment could declare it NOT_APPLICABLE and lift its composite', after: 'accepted for diversified only', note: 'v3.0.0 as first built lacked the refusal v2.0.0 has' },
       { input: 'energy::fcfYield', pa: 'PA-PH-A-03 §9.1(7)', before: 'fcfYield read through EM-006-production-growth (v1.0.0/v2.0.0)', after: 'capitalEfficiency banded on EM-FCF-YIELD; growth pillar independent of fcfYield', note: 'a cash-yield was scored with a production-growth table' },
     ],
     residualScopeFlags: [
@@ -1766,6 +1904,12 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
         field: 'CM-001',
         issue: 'CM-001 is NOT_APPLICABLE for the PA-B4-NA-02 non-AMC subsegments, so franchise renormalises to the CM-006 read alone for those issuers',
         status: 'OPEN, bound-only in the gate (CM-R1); flagged, not approved',
+      },
+      {
+        engine: 'sector.materials',
+        field: 'MM-003',
+        issue: 'keeps the v2.0.0 growth table (mm003-growth-table-v2); no grant has applied the PA-PH-A-06 margin row to v3.0.0',
+        status: 'OPEN, outside every Materials grant; flagged, not approved',
       },
       {
         engine: 'sector.energy',
@@ -1930,6 +2074,10 @@ export function buildScoreLadder(): ScoreLadder {
     }),
     describe('sector.energy', 'EnergyScoreEngineV3', 'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json', loadEnergyCalibrationV3() as never, ENERGY_FAMILIES, {
       authorityInstrument: 'PA-W11-SCORE-05',
+    }),
+    describe('sector.materials', 'MaterialsScoreEngineV3', 'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json', loadMaterialsCalibrationV3() as never, MATERIALS_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-08',
+      declaredFor: (metricId) => materialsSubsegmentDeclared()[metricId] ?? null,
     }),
   ];
 
@@ -2232,11 +2380,11 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA ladders',
+    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19) and limits NOT_APPLICABLE MM-002 to diversified',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
-    'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment',
+    'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment, and a reinstated MM-007 family (PA-W11-SCORE-08)',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
-    'W11-DO / G-3.Materials calibration declaration: the two approved ladders, v2.0.0 weights preserved',
+    'W11-DO / G-3.Materials calibration declaration: the MM-004 and MM-008 ladders, v2.0.0 weights preserved, MM-007 family removed (PA-W11-SCORE-08)',
   'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':
     'W11-DS / G-3.Capital-Markets: CM-001 level ladder replaces the defective bandShare; every other row preserved',
   'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts':
@@ -2696,6 +2844,76 @@ export function buildPinManifestCurrentV16(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 17** — Materials `MM-007` removal, 2026-12-22.
+ *
+ * A **content** revision: the 25 pinned paths and their membership are unchanged from Revision 16.
+ * Three pinned Materials blobs move, for `PA-W11-SCORE-08` (`MM-007` removed per `PA-PH-A-19`;
+ * a NOT_APPLICABLE `MM-002` limited to `diversified`). Their role text is restated to match.
+ * Revision 16 stays frozen in the rev11 directory as the supersession record.
+ *
+ * Nothing here certifies, qualifies or routes anything.
+ */
+export function buildPinManifestCurrentV17(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 16 artifact, never typed. */
+  const REV16_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 17 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV12' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — MATERIALS MM-007 REMOVAL / PA-W11-VER-01 REV 12 / ACCEPTANCE REV 13' as const,
+    supersedes: {
+      digest: REV16_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV11',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-16 and Batch 4 Choice 2a)',
+      'no change to the other 22 A13-pinned v3 engine or calibration files (only the three Materials files move)',
+      'no change to any pillar weight, or to the thresholds or scores of the seven surviving Materials band families',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 17 keeps the exact Revision 16 membership of 25 pinned paths and moves exactly three pinned blobs: MaterialsScoreEngineV3.ts (bd4e1a78 -> 7d976732), MaterialsCalibrationV3.ts (d6be625d -> ffe69e11) and materials-metals-calibration-3.0.0.json (b5d0b779 -> cfd8aefc)',
+      'PA-W11-SCORE-08: MM-007 removed from the v3.0.0 scored path and calibration (PA-PH-A-19), so quality is 100% MM-001 and risk is 100% MM-005; a NOT_APPLICABLE MM-002 is refused outside diversified; the loader refuses a reinstated MM-007 family',
+      'issued as the companion manifest to Acceptance Evidence Revision 13 and Ratified Score Ladder Revision 11 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/',
+      'accompanies PA-W11-VER-01 Gate Revision 12 (sector.materials enrolled, NOT ENTERED; Revision 11 archived byte-for-byte)',
+      'accompanies the EngineRegistry.ts sector.materials v3.0.0 entry and the EngineApiAdapter.ts MaterialsEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 16 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
 /* ------------------------------------------------------------------ */
 /* The LIVE generation — resolved from the artifact of record, not a   */
 /* hand-maintained constant.                                           */
@@ -2706,7 +2924,7 @@ export function buildPinManifestCurrentV16(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV16` and `scripts/w11-de-rev11-evidence.ts`), */
+/* (see `buildPinManifestCurrentV17` and `scripts/w11-de-rev12-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -2716,7 +2934,7 @@ export function buildPinManifestCurrentV16(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

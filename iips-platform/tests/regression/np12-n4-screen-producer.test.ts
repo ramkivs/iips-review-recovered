@@ -1179,7 +1179,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Energy verification (SS16.635, 2026-12-22, PA-W11-VER-01 Rev 9): sector.energy flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS; EN-R1 bound 5.3 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Insurance verification (SS16.638, 2026-12-22, PA-W11-VER-01 Rev 10): sector.insurance flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR insurance-2026-12-22 (VERIFIED WITH LIMITATIONS; IN-R1 bound 0 / IN-R2 bound 5.4 / IN-R3 bound 13.5 / IN-R4 bound 7.6 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Utilities verification (SS16.640, 2026-12-22, PA-W11-VER-01 Rev 11): sector.utilities flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR utilities-2026-12-22 (VERIFIED WITH LIMITATIONS; UT-R1 bound 4.6 / UT-R2 bound 7.7 / UT-R3 bound 4.5 / UT-R4 bound 8.3 / UT-R5 bound 3.3 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All seven v3 entries VERIFIED.
-    approvedBlob: 'b8ea5ac6b0f16b85b95687a103eaae0ceec72916',
+    // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
+    approvedBlob: '67533745acb208c9ce24925ec21454051cc9d80b',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1187,7 +1188,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 1C: ConsumerEngineV3 thin host (agentV3 wrap) added to EngineApiAdapter.ts and 'sector.consumer' registered in ENGINE_FACTORY_V3 — dispatchable under apiVersion '3.0'; posture unchanged (zero CERTIFIED, zero routable, no silent fallback).
     // Wave 2 (Batch 5 finish): HealthcareEngineV3 thin host added and 'sector.healthcare' registered — all seven registered v3 engines now factored.
     // KEC-1 (93991250): WAIVED_BOUNCED end-to-end added the adapter 2.0 guard (54 lines) without re-pinning here; Healthcare E-06 (2026-12-21) re-pins the reviewed live bytes so index == worktree == approvedBlob. No adapter edit in the healthcare act itself.
-    approvedBlob: 'c274e4bede555db420e9b48d1060e144fbe879e8',
+    // G-3.Materials (2026-12-22): MaterialsEngineV3 thin host added and 'sector.materials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
+    approvedBlob: 'c7ec084dce4270f90dfecd15ba372c5394d9bfee',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1306,12 +1308,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '14484a8b67fb63f60b6d44414dfe84243f6346cd',
   // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
+  // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a
+  // NOT_APPLICABLE MM-002 limited to diversified.
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    'bd4e1a7885069b9b9d25728bcb833953f98b60e4',
+    '7d976732b4388a757cf098e22a4ee7b9af2b7f37',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
-    'd6be625d9325d37aef5185dfcb78eb5dcfac64b9',
+    'ffe69e1188d07b1dbea198df25a35e4feb5a5071',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
-    'b5d0b77912cf2d450b9e60a0516ff333e703997b',
+    'cfd8aefc74b3912e9438b98a08467c8368916a89',
   // W11-DS / G-3.Capital-Markets (PHASEA-IMPL-G3-CM-V3, 2026-12-08): Revision 5 admits the
   // Capital Markets v3.0.0 generation. Three additive files; no existing pin moved.
   'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':

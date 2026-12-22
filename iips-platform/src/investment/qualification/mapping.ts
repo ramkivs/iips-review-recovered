@@ -2522,6 +2522,23 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     calibration:
       'The canonical metric is a quartile index where 1 is best, bounded 1–4. The frozen bands ascend with the value and reward ≥8, which is unreachable on a 1–4 quartile scale and reverses the direction (a quartile-1 lowest-cost producer would score 40). Reading the canonical value would invert the score.',
     source: metric('MM_COST_POSITION'),
+    /* PA-W11-SCORE-08 (D6): the certified v1.0.0 engine still reads MM-007, so the row above stands. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'DECOMMISSIONED',
+        bandFamily: 'MM-007',
+        authority: 'PA-W11-SCORE-08',
+        authorityDate: '2026-12-22',
+        effect:
+          'Removed from the `v3.0.0` scored path and from `materials-metals-calibration-3.0.0.json` `bandScores` (`PA-PH-A-19`). Quality is 100% `MM-001` and risk is 100% `MM-005`, with the pillar weights unchanged; a supplied value cannot move any pillar or the composite.',
+        evidence: [
+          'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json',
+          'docs/integration/W11-EW-MATERIALS-V3-SCORE-DECISION-PA-W11-SCORE-08-2026-12-22.md',
+        ],
+      },
+    ],
   },
   {
     field: 'MM-008',
@@ -2536,7 +2553,7 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     scale: '1 = one turn; v3.0.0 subsegment bands — steel/aluminium <5 / 5–7.5 / 7.5–10 / ≥10; cement <8 / 8–12 / 12–16 / ≥16; diversified <5 / 5–8 / 8–11 / ≥11',
     sourceUnit: 'INR enterprise value over INR trailing EBITDA',
     calibration:
-      'Weight 0.6 of valuation and, under Option 59-Pillar-1, 100% of it. G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08) implements PA-PH-A-06 §12.1(1): the field is designated EV_TO_TRAILING_EBITDA_X and the single undeclared 10 / 25 / 30 ladder is replaced by dedicated subsegment ladders (steel & aluminium share one; cement and diversified each have their own), because an EV/EBITDA multiple of 5–16 is normal in Indian metals and cement and the old ladder scored it trivially. The engine refuses to score MM-008 without a declared subsegment rather than defaulting to one.',
+      'Weight 0.6 of valuation and, under Option 59-Pillar-1, 100% of it. G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08) implements PA-PH-A-06 §12.1(1): the field is designated EV_TO_TRAILING_EBITDA_X and the single undeclared 10 / 25 / 30 ladder is replaced by dedicated subsegment ladders (steel & aluminium share one; cement and diversified each have their own), because an EV/EBITDA multiple of 5–16 is normal in Indian metals and cement and the old ladder scored it trivially. The ladder values are ratified by PA-W11-SCORE-06, not by PA-PH-A-06, which approves the binding and enumerates no values. The engine refuses to score MM-008 without a declared subsegment rather than defaulting to one.',
     source: derived('EV_TO_TRAILING_EBITDA_X'),
     period: 'Trailing 1y consolidated EBITDA duration, closing SHARES_OUTSTANDING & W07 capital structure at the same pinned period end, and governed R-6 market price inside policy window',
     freshness: 'freshness-policy/1.0.0: EBITDA within 200 days (PNL), SHARES_OUTSTANDING and W07 components within 250 days (BALANCE_SHEET), and R-6 market price within 7 days of asOf',
@@ -2622,11 +2639,21 @@ const MATERIALS_FIELDS_V2: readonly FieldDeclaration[] = MATERIALS_FIELDS.map((d
           'The subsegment’s own MM_*_PRODUCTION_KT record (dataset schema V5 or later): validation=VALID, sourceClass >= OPERATOR_ENTERED, unit COUNT in thousand tonnes, CONSOLIDATED. The record carries no period length, so a Q4-only figure dated at the fiscal-year end cannot be told apart from the annual one.',
       };
     case 'MM-004':
-      return { ...declaration, scale: '1 = one percentage point; v2.0.0 bands <25 / 25–35 / 35–45 / ≥45' };
+      return {
+        ...declaration,
+        scale: '1 = one percentage point; v2.0.0 bands <25 / 25–35 / 35–45 / ≥45',
+        calibration:
+          'Weight 0.5 of profitability. v2.0.0 bands MM-004 <25 → 40 / 25–35 → 60 / 35–45 → 74.9 / ≥45 → 90; the approved <8 / 8–14 / 14–20 / ≥20 ladder applies to v3.0.0 only. The source is the certified row’s: ROCE_CLOSING_PCT on W07 gross debt, refused unless allowClosingBalanceRatioDerivations is enabled.',
+      };
     case 'MM-005':
       return { ...declaration, scale: '1 = one turn; v2.0.0 bands <3 / 3–5 / 5–9 / ≥9 (descending score)' };
     case 'MM-008':
-      return { ...declaration, scale: '1 = one turn; v2.0.0 bands <10 / 10–25 / 25–30 / ≥30 (descending score)' };
+      return {
+        ...declaration,
+        scale: '1 = one turn; v2.0.0 bands <10 / 10–25 / 25–30 / ≥30 (descending score)',
+        calibration:
+          'The whole valuation pillar (Option 59-Pillar-1). v2.0.0 bands MM-008 <10 → 90 / 10–25 → 74.9 / 25–30 → 60 / ≥30 → 40 for every subsegment; the subsegment EV/EBITDA ladders apply to v3.0.0 only. The source is the certified row’s: EV_TO_TRAILING_EBITDA_X.',
+      };
     default:
       return declaration;
   }

@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrentV16 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV17 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -96,10 +96,10 @@ test('W11-DE — the record template reproduces', () => {
   for (const criterion of template.exit) assert.equal(criterion.status, 'NOT ADJUDICATED');
 });
 
-test('W11-DE — the gate consumes all 77 acceptance criteria (11 x 7 engines)', () => {
+test('W11-DE — the gate consumes all 88 acceptance criteria (11 x 8 engines)', () => {
   const acceptance = buildAcceptanceEvidence();
   const ids = acceptance.engines.flatMap((engine) => engine.criteria.map((criterion) => criterion.id));
-  assert.equal(ids.length, 77);
+  assert.equal(ids.length, 88);
   const covered = new Set(EXIT_CRITERIA.flatMap((criterion) => criterion.covers));
   const uncovered = [...new Set(ids)].filter((id) => !covered.has(id));
   assert.deepEqual(uncovered, [], `uncovered acceptance criteria: ${uncovered.join(', ')}`);
@@ -109,13 +109,13 @@ test('W11-DE — the gate consumes all 77 acceptance criteria (11 x 7 engines)',
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis: the gate binds `buildPinManifestCurrentV16()`, so the test asks the same question the gate
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV17()`, so the test asks the same question the gate
    * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
    * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
-  const manifest = buildPinManifestCurrentV16();
+  const manifest = buildPinManifestCurrentV17();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
-  assert.equal(gate.basis.acceptance.criteria, 77); /* Gate Rev 7: 11 x 7 engines, derived */
+  assert.equal(gate.basis.acceptance.criteria, 88); /* Gate Rev 12: 11 x 8 engines, derived */
   assert.equal(gate.basis.acceptance.open, 0);
   assert.equal(gate.basis.ratification.instrument, SCORE_INSTRUMENT);
   assert.equal(gate.basis.ratification.laddersMatchEmitted, true);
@@ -137,7 +137,7 @@ test('W11-DE — every entry and exit criterion carries a verifiable obligation'
 });
 
 test('W11-DE — the observation floors rise with the sector and never fall below a usable set', () => {
-  assert.equal(OBSERVATION_FLOORS.length, 7); /* 3 original + 4 Wave-3 (Gate Rev 7) */
+  assert.equal(OBSERVATION_FLOORS.length, 8); /* 3 original + 4 Wave-3 (Gate Rev 7) + materials (Gate Rev 12) */
   for (const floor of OBSERVATION_FLOORS) {
     assert.ok(floor.minimumRealIssuerObservations >= 8, `${floor.engineId} floor too low`);
     assert.ok(floor.minimumFiscalYears >= 2, `${floor.engineId} spans one year`);
@@ -234,11 +234,10 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets, Energy, Ins
     /* Gate Rev 7 (Phase 0) / Rev 8 (CM E-06 entry) / Rev 10 (insurance E-06 entry): healthcare
      * entered on 2026-12-21 (W11-EV-HEALTHCARE-E06), capital-markets on 2026-12-22
      * (W11-EV-CAPITAL-MARKETS-E06) and insurance on 2026-12-22 (W11-EV-INSURANCE-E06);
-     * the sole remaining Wave-3 engine (utilities) is blocked by E-06 + E-07 because its
-     * residual UT-R1 is declared but no disposition exists yet — evidence
-     * acquisition, still not paperwork. */
+     * utilities entered at Gate Rev 11 (SS16.640). Gate Rev 12 enrols materials, blocked by E-06 alone
+     * (no corpus yet and no declared residual) — evidence acquisition, still not paperwork. */
     const expectedBlocking: Record<string, string[]> = {
-      'sector.utilities': ['E-06', 'E-07'],
+      'sector.materials': ['E-06'],
     };
     assert.deepEqual(engine.blocking, expectedBlocking[engine.engineId], `${engine.engineId} is blocked by something other than evidence acquisition: ${engine.blocking.join(', ')}`);
     assert.ok(!engine.blocking.includes('E-04'), 'the candidate criterion must not block');
@@ -556,10 +555,10 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: the registry KNOWS about v3; W-R2 then promoted sector.hospitality to
   // VERIFIED (VR v4). CERTIFIED and routing posture must not have moved either way.
-  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 7, 'seven v3 entries exist (3 + Wave-3 four)');
+  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 8, 'eight v3 entries exist (3 + Wave-3 four + materials)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
-  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 7, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 8, '8 v2 + 0 v3 (hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640 — all seven v3 entries VERIFIED)');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 8, 'no v3 entry is routable');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 9, '8 v2 + 1 v3 (materials enrolled PENDING at Gate Rev 12; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640 — all seven v3 entries VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
@@ -656,6 +655,35 @@ test('E-06 — business-model diversity is enforced', () => {
   assert.match(short[0], /1 business model represented; floor 2/);
 });
 
+test('E-06 — materials needs seven families and three subsegments, one of them diversified', () => {
+  const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.materials')!;
+  const calibration = JSON.parse(read('iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json'));
+  assert.equal(
+    floor.minimumBandFamiliesExercised,
+    Object.keys(calibration.bandScores).length + Object.keys(calibration.bandScoresBySubsegment).length,
+    'the floor must equal the families the calibration declares',
+  );
+  const satisfied = {
+    ...satisfiedObservations(),
+    engineId: 'sector.materials',
+    bandFamiliesExercised: 7,
+    subSegmentsExercised: ['steel', 'cement', 'diversified'],
+    notApplicableObservations: [{ genuine: true, reason: 'diversified: no single-commodity volume scale' }],
+  };
+  assert.deepEqual(e06Shortfalls('sector.materials', floor, satisfied), []);
+  for (const subSegmentsExercised of [
+    ['steel', 'cement', 'aluminium'],
+    ['steel', 'diversified'],
+    ['steel', 'Steel', 'diversified'],
+    ['steel', 'diversified', 'copper'],
+    undefined,
+  ]) {
+    const short = e06Shortfalls('sector.materials', floor, { ...satisfied, subSegmentsExercised });
+    assert.equal(short.length, 1, JSON.stringify(subSegmentsExercised));
+    assert.match(short[0], /materials subsegment coverage incomplete/);
+  }
+});
+
 test('E-06 — a missing-evidence record does NOT satisfy the genuine-NA requirement', () => {
   /* The distinction the whole determination rests on: something the issuer did not report is MISSING,
    * and only a metric that is undefined for the business model is NOT_APPLICABLE. A record that presents
@@ -747,10 +775,12 @@ test('E-06 — the live gate reports only evidence-acquisition blockers on every
   assert.equal(gate.certified, 0, 'entry is not certification');
 
   const unentered = gate.engines.filter((engine: any) => engine.entered === false);
-  /* Gate Rev 11: no engine remains unentered (utilities was the last). The loop below now
-   * reads vacuously over an empty set; any future engine enters only via a new E-06 freeze. */
-  assert.equal(unentered.length, 0);
-  const expectedBlocking: Record<string, string[]> = {};
+  /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, blocked
+   * by E-06 alone (no corpus; no declared residual). Evidence acquisition, not paperwork. */
+  assert.deepEqual(unentered.map((engine: any) => engine.engineId), ['sector.materials']);
+  const expectedBlocking: Record<string, string[]> = {
+    'sector.materials': ['E-06'],
+  };
   for (const engine of unentered) {
     assert.deepEqual(engine.blocking, expectedBlocking[engine.engineId], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
   }
@@ -1051,12 +1081,12 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedRev5OnDisk.supersedes.revision, 4);
   assert.equal(archivedRev5OnDisk.supersedes.digest, archivedRev4.digest);
 
-  /* The LIVE gate is Revision 11 and supersedes the archived Revision-10 specification.
+  /* The LIVE gate is Revision 12 and supersedes the archived Revision-11 specification.
    * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 11);
-  assert.equal(live.supersedes.revision, 10);
-  assert.equal(live.supersedes.digest, '4db369a956085803296108e53d998dd528e805077eba62455f82d5db5d5f0f2e');
+  assert.equal(live.revision, 12);
+  assert.equal(live.supersedes.revision, 11);
+  assert.equal(live.supersedes.digest, '848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3');
 });
 
 /* ------------------------------------------------------------------ */
@@ -1161,12 +1191,13 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
     readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_5_GATE_ARTIFACT), 'utf8'),
   ) as any;
   /* Gate Rev 7 supersedes the Rev 6 byte-identity block above: the deltas vs Revision 5 are now
-   * pinned exactly — basis advanced to Acceptance Rev 10 (Rev 12 at Gate Rev 11, utilities NA paths),
+   * pinned exactly — basis advanced to Acceptance Rev 10 (Rev 12 at Gate Rev 11, utilities NA paths;
+   * Rev 13 at Gate Rev 12, materials enrolled),
    * E-01/E-02/E-03 amended, floors/rules/residuals append-only with the original entries byte-identical. */
   assert.notEqual(digestOf(live.basis), digestOf(archivedRev5.basis), 'basis advanced at Gate Rev 7');
-  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev12\.json$/);
-  assert.equal(live.basis.acceptance.criteria, 77);
-  assert.equal(Object.keys(live.basis.ratification.instrumentsByEngine).length, 7);
+  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev13\.json$/);
+  assert.equal(live.basis.acceptance.criteria, 88);
+  assert.equal(Object.keys(live.basis.ratification.instrumentsByEngine).length, 8);
   const differingEntryVsRev5 = live.entryCriteria.filter((c: any, i: number) => digestOf(c) !== digestOf(archivedRev5.entryCriteria[i]));
   assert.deepEqual(differingEntryVsRev5.map((c: any) => c.id), ['E-01', 'E-02', 'E-03'], 'only E-01/E-02/E-03 entry criteria may differ from Revision 5');
   for (const archivedFloor of archivedRev5.observationFloors) {
@@ -1175,8 +1206,8 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   }
   assert.deepEqual(
     live.observationFloors.filter((f: any) => !archivedRev5.observationFloors.some((o: any) => o.engineId === f.engineId)).map((f: any) => f.engineId),
-    ['sector.insurance', 'sector.utilities', 'sector.capital-markets', 'sector.energy'],
-    'Wave-3 floors appended at Gate Rev 7',
+    ['sector.insurance', 'sector.utilities', 'sector.capital-markets', 'sector.energy', 'sector.materials'],
+    'Wave-3 floors appended at Gate Rev 7, materials at Gate Rev 12',
   );
   const rulesVsRev5 = live.observationRules.map((rule: string, i: number) => rule !== archivedRev5.observationRules[i]);
   assert.deepEqual(rulesVsRev5.flatMap((diff: boolean, i: number) => (diff ? [i] : [])), [1, 9], 'only the family-count and G-3 observation rules may differ from Revision 5');
@@ -1198,20 +1229,21 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
     digestOf(criterion) !== digestOf(archived.exitCriteria[index]));
   assert.deepEqual(differingExit.map((criterion: any) => criterion.id), ['V-05', 'V-09', 'V-11', 'V-12'], 'only V-05, V-09, V-11 and V-12 may differ from Revision 1');
   /* PA-W11-VER-01 Rev 5 advanced the live basis to Acceptance Rev 9 / Manifest Rev 14;
-   * Gate Rev 11 advanced it to Acceptance Rev 12 / Manifest Rev 16 (utilities entry). */
+   * Gate Rev 11 advanced it to Acceptance Rev 12 / Manifest Rev 16 (utilities entry), and Gate Rev 12
+   * to Acceptance Rev 13 / Manifest Rev 17 (materials enrolment). */
   assert.notEqual(digestOf(live.basis), digestOf(archived.basis));
-  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev12\.json$/);
-  assert.equal(live.basis.manifest.revision, 16);
+  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev13\.json$/);
+  assert.equal(live.basis.manifest.revision, 17);
   /* `entryCriteria` changed strictly in `evidenceRequired` on E-01, E-02 and E-03 (pointing to the live
-   * Rev 12 / Manifest Rev 16 artifacts). Every other field and criterion must be byte-identical. */
+   * Rev 13 / Manifest Rev 17 / Ladder Rev 11 artifacts). Every other field and criterion must be byte-identical. */
   assert.notEqual(digestOf(live.entryCriteria), digestOf(archived.entryCriteria));
   const differingCriteria = live.entryCriteria.filter((criterion: any, index: number) =>
     digestOf(criterion) !== digestOf(archived.entryCriteria[index]));
   assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-01', 'E-02', 'E-03'], 'only E-01, E-02 and E-03 may differ');
   for (const [id, pattern] of [
-    ['E-01', /v3-acceptance-evidence-rev12\.json/],
-    ['E-02', /v3-a13-pin-manifest-rev16\.json/],
-    ['E-03', /ratified-score-ladder-rev10\.json/],
+    ['E-01', /v3-acceptance-evidence-rev13\.json/],
+    ['E-02', /v3-a13-pin-manifest-rev17\.json/],
+    ['E-03', /ratified-score-ladder-rev11\.json/],
   ] as const) {
     const oldEntry = archived.entryCriteria.find((criterion: any) => criterion.id === id);
     const newEntry = live.entryCriteria.find((criterion: any) => criterion.id === id);
@@ -1229,7 +1261,7 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   const rulesDiffering = live.observationRules.filter((rule: string, index: number) => rule !== archived.observationRules[index]);
   assert.equal(rulesDiffering.length, 2, 'only the band-family definition and the G-3 rule may differ');
   assert.match(rulesDiffering[0], /consumer 7, healthcare 4/);
-  assert.match(rulesDiffering[0], /total 46/);
+  assert.match(rulesDiffering[0], /total 53/);
   assert.match(rulesDiffering[1], /Wave-3/);
   assert.equal(live.observationRules.length, archived.observationRules.length, 'no rule may be added or deleted');
 

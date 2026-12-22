@@ -8,13 +8,15 @@
     "status": "PENDING_VERIFICATION",
     "liveQualificationAllowed": false,
     "certified": false,
-    "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only",
+    "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only; the MM-008 ladder values are ratified by PA-W11-SCORE-06, not by PA-PH-A-06. PA-W11-SCORE-08 (2026-12-22) is the score instrument for this generation and removes MM-007 under PA-PH-A-19",
     "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive",
     "deviations": [
       "MM-004 recalibrated from the v1.0.0/v2.0.0 cyclical <25/25-35/35-45/>=45 ladder to the approved <8/8-14/14-20/>=20 ladder scored 40/60/75/90 (PA-PH-A-06 section 12.1(2))",
-      "MM-008 replaced the undeclared single 10/25/30 multiple with subsegment EV/EBITDA ladders (PA-PH-A-06 section 12.1(1))",
+      "MM-008 replaced the undeclared single 10/25/30 multiple with subsegment EV/EBITDA ladders (binding PA-PH-A-06 section 12.1(1); ladder values PA-W11-SCORE-06)",
       "MM-004 is bound to ROCE_CLOSING_PCT and honours its CLOSING_BALANCE_DENOMINATOR policy gate unchanged; the allowClosingBalanceRatioDerivations default remains false",
-      "MM-003 ebitdaMargin keeps its v2.0.0 growth table unchanged: it is not part of this grant"
+      "MM-003 ebitdaMargin keeps its v2.0.0 growth table unchanged: it is not part of this grant",
+      "MM-007 removed (PA-PH-A-19, PA-W11-SCORE-08): quality is 100% MM-001 and risk is 100% MM-005, pillar weights unchanged, and a supplied MM-007 is ignored",
+      "A declared MM-002 NOT_APPLICABLE is accepted only for subsegment diversified (PA-B4-NA-10, PA-W11-SCORE-08)"
     ]
   },
   "bandScores": {
@@ -135,30 +137,6 @@
       [
         "gte",
         25,
-        90
-      ]
-    ],
-    "MM-007": [
-      [
-        "lt",
-        3,
-        40
-      ],
-      [
-        "range",
-        3,
-        5,
-        60
-      ],
-      [
-        "range",
-        5,
-        8,
-        74.9
-      ],
-      [
-        "gte",
-        8,
         90
       ]
     ]

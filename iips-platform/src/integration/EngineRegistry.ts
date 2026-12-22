@@ -515,6 +515,10 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  * gate work is the `E-06`/`EV-2`/`EV-3` real-filing corpus per engine (see
  * `iips-platform/qualification/wave3-e06-corpus-spec.json`); no entry moves above
  * `PENDING_VERIFICATION` until that corpus is frozen and verified.
+ *
+ * `G-3.Materials` (`IES-020`, 2026-12-22) — enrolled after `PA-W11-SCORE-08` removed `MM-007` and fixed
+ * the generation's score instrument. Same posture as the Wave-3 admissions: `PENDING_VERIFICATION`, not
+ * live-qualifiable, not routable, and dispatched only on an explicit `apiVersion '3.0'` request.
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
@@ -672,6 +676,27 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-011 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR energy-2026-12-22)',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.materials',
+    ies: 'IES-020',
+    iesTitle: 'Materials & Metals Sector Engine',
+    sectorFamily: 'Materials & Metals',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'materials-metals-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-020 v3.0 (PHASEA-IMPL-G3-MATERIALS-V3 MM-004/MM-008 + PA-W11-SCORE-08 / PA-W11-A13-V3-MANIFEST Rev 17)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 17 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (E-06 corpus outstanding)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
     liveQualificationAllowed: false,
     routingEligible: false,
   },

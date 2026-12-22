@@ -1,21 +1,23 @@
 /**
  * Materials Score Engine v3.0.0 — `G-3.Materials` (`PHASEA-IMPL-G3-MATERIALS-V3`), 2026-12-08.
  *
- * What changed against v2.0.0, and only this:
+ * What changed against v2.0.0:
  *  - `MM-004` (ROCE) is banded on the approved cyclical ladder `<8 → 40 / 8–14 → 60 / 14–20 → 75 /
  *    ≥20 → 90`. v1.0.0/v2.0.0 banded it `<25 / 25–35 / 35–45 / ≥45`, which scored most Indian
  *    steel and cement issuers at the floor because typical ROCE there runs 8–22 %.
  *  - `MM-008` (valuation) is banded per subsegment on `EV_TO_TRAILING_EBITDA_X`. v1.0.0/v2.0.0 used
  *    a single `<10 / 10–25 / 25–30 / ≥30` ladder that never declared which multiple it was.
+ *  - `MM-007` is removed (`PA-PH-A-19`, applied under `PA-W11-SCORE-08`, 2026-12-22): quality is
+ *    100 % `MM-001` and risk is 100 % `MM-005`, with the pillar weights unchanged. A supplied
+ *    `MM-007` is ignored.
+ *  - A declared `MM-002` `NOT_APPLICABLE` is accepted only for `diversified` (`PA-B4-NA-10`,
+ *    `PA-W11-SCORE-08`).
  *
- * Everything else is preserved from v2.0.0 deliberately — this grant covers two rows, not a
- * recalibration of the sector:
+ * Everything else is preserved from v2.0.0 deliberately — this is not a recalibration of the sector:
  *  - Option `59-Pillar-1`: `valuation = 100 % MM-008`.
  *  - `MM-003` keeps its v2.0.0 growth table (`mm003-growth-table-v2`), which is *not* the approved
  *    `PA-PH-A-06` row and must not be silently changed by this tranche.
- *  - `MM-007` is still scored with its inverted `1..4` quartile bands. It is `REJECT CURRENT METRIC`
- *    (Batch 6) and out of scope; changing it here would exceed the grant.
- *  - `MM-002` keeps its per-subsegment volume scale and the `PA-B4-NA-10` `diversified` NA guard.
+ *  - `MM-002` keeps its per-subsegment volume scale.
  *
  * A missing input is `NOT_APPLICABLE` and the composite renormalises over the pillars that are
  * present, rather than reaching a neutral default. `v1.0.0` and `v2.0.0` are untouched.
@@ -68,7 +70,8 @@ const SINGLE_COMMODITY_SUBSEGMENTS = new Set(['steel', 'cement', 'aluminium']);
 const ALL_SUBSEGMENTS = new Set(['steel', 'cement', 'aluminium', 'diversified']);
 const ALL_ARCHETYPES = new Set(['integrated', 'producer', 'processor', 'hybrid']);
 const ALLOWED_NA_FIELDS = new Set(['MM-002']);
-const ALL_NUMERIC_FIELDS = ['MM-001', 'MM-002', 'MM-003', 'MM-004', 'MM-005', 'MM-006', 'MM-007', 'MM-008'] as const;
+/** `MM-007` is not listed: it was removed (`PA-PH-A-19`), so a supplied value is never read. */
+const ALL_NUMERIC_FIELDS = ['MM-001', 'MM-002', 'MM-003', 'MM-004', 'MM-005', 'MM-006', 'MM-008'] as const;
 
 /** Metrics whose ladder is chosen by the `subsegment` selector. */
 const SUBSEGMENT_BANDED = new Set(['MM-002', 'MM-008']);
@@ -112,6 +115,13 @@ export class MaterialsScoreEngineV3 {
     const { subsegment, archetype, notApplicableFields } = this.validateGuard(raw, guard);
     const mm002IsNa = notApplicableFields.includes('MM-002');
 
+    /* A single-commodity issuer has a volume scale, so it may not declare MM-002 away. Before
+     * PA-W11-SCORE-08 the declaration was accepted and lifted the composite. */
+    if (mm002IsNa && SINGLE_COMMODITY_SUBSEGMENTS.has(subsegment)) {
+      throw new Error(
+        `na-field-not-permitted-for-subsector: MM-002 is NOT_APPLICABLE only for diversified (got ${subsegment})`,
+      );
+    }
     if (subsegment === 'diversified' && !mm002IsNa) {
       throw new Error(
         `na-guard-required: subsegment=diversified has no single-commodity MM-002 scale and requires notApplicableFields=['MM-002']`,
@@ -168,10 +178,10 @@ export class MaterialsScoreEngineV3 {
     const sMm004 = s('MM-004'); // G-3.Materials: the approved cyclical ROCE ladder
     const sMm005 = s('MM-005');
     const sMm006 = s('MM-006');
-    const sMm007 = s('MM-007'); // REJECT CURRENT METRIC (Batch 6) — unchanged, out of scope
     const sMm008 = s('MM-008'); // G-3.Materials: subsegment EV/EBITDA ladders
 
-    /* Pillar assembly mirrors v2.0.0 exactly, with null-propagation added. */
+    /* Pillar assembly follows v2.0.0 with null-propagation added, except that MM-007 no longer
+     * enters quality or risk. */
     const combine = (...parts: readonly (readonly [number | null, number])[]): number | null => {
       const available = parts.filter((p): p is readonly [number, number] => p[0] !== null);
       if (available.length === 0) return null;
@@ -179,9 +189,9 @@ export class MaterialsScoreEngineV3 {
       return available.reduce((sum, [score, w]) => sum + score * w, 0) / weight;
     };
 
-    const quality = combine([sMm001, 0.6], [sMm007, 0.4]);
+    const quality = sMm001;
     const growth = mm002IsNa ? sMm003 : combine([sMm002, 0.5], [sMm003, 0.5]);
-    const risk = combine([sMm005, 0.7], [sMm007, 0.3]);
+    const risk = sMm005;
     const profitability = combine([sMm003, 0.5], [sMm004, 0.5]);
     const capitalEfficiency = sMm006;
     // Option 59-Pillar-1: valuation is 100 % MM-008.

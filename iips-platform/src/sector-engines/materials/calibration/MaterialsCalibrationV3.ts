@@ -1,12 +1,15 @@
 /**
  * Materials Calibration Loader v3.0.0 — `G-3.Materials` (`PHASEA-IMPL-G3-MATERIALS-V3`), 2026-12-08.
  *
- * This generation implements `PA-PH-A-06 §12.1` for exactly two rows and nothing else:
+ * `G-3.Materials` implemented `PA-PH-A-06 §12.1` for exactly two rows:
  *  - `MM-004` (input `060`) recalibrated to the approved cyclical ladder
  *    `<8 → 40 / 8–14 → 60 / 14–20 → 75 / ≥20 → 90` and bound to `ROCE_CLOSING_PCT`.
  *  - `MM-008` (input `062`) re-specified as `EV_TO_TRAILING_EBITDA_X` with dedicated
  *    `steel`/`aluminium`, `cement` and `diversified` subsegment ladders, replacing a
  *    single undeclared multiple.
+ *
+ * `PA-W11-SCORE-08` (2026-12-22) then removed the `MM-007` family (`PA-PH-A-19`) and is the score
+ * instrument for this generation. The loader refuses a profile that reinstates the family.
  *
  * `v1.0.0` and `v2.0.0` are untouched and remain the frozen generations. This profile is
  * `PENDING_VERIFICATION` with `liveQualificationAllowed: false` — it is not certified,
@@ -57,6 +60,10 @@ export function loadMaterialsCalibrationV3(): MaterialsCalibrationProfileV3 {
   };
 
   const bySubsegment = p.bandScoresBySubsegment ?? {};
+
+  if (p.bandScores['MM-007'] !== undefined || bySubsegment['MM-007'] !== undefined) {
+    throw new Error(`calibration ${p.version} declares MM-007, which PA-PH-A-19 removed from materials v3`);
+  }
 
   /* A metric that has a subsegment ladder must not also carry a flat one: a flat entry would let a
    * caller score `MM-008` without declaring a subsegment and silently get a ladder that belongs to
