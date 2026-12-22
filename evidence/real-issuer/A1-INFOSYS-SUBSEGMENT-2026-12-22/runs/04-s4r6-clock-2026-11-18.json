@@ -260,7 +260,7 @@
     "schemaVersion": 1,
     "mappingVersion": "issuer-engine-mapping/1.0.0",
     "policyVersion": "issuer-engine-qualification/1.0.0",
-    "mappingDigest": "217c009cea9b8e57b7b9bcecba558cc19b6cc341dde60b920da11aff0348346e",
+    "mappingDigest": "b550cac146a671ae101f22bd8adbb7989c0829acd7c2739b038f842aae7da86e",
     "issuerId": "IN:CIN:L85110KA1981PLC013115",
     "legalName": "Infosys Limited",
     "sector": "Technology",

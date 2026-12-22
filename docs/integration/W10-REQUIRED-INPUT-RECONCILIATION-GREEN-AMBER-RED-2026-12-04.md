@@ -50,8 +50,8 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **70** | 61% |
-| 🟡 AMBER | **34** | 30% |
+| 🟢 GREEN | **71** | 62% |
+| 🟡 AMBER | **33** | 29% |
 | 🔴 RED | **11** | 10% |
 | **Total** | **115** | 100% |
 
@@ -78,7 +78,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Energy (`IES-011`) | `productionGrowth`, `transitionMix` |
 | Utilities (`IES-012`) | `saidi` |
 | Industrials (`IES-014`) | `archetype`, `evEbitda`, `roce`, `aftermarketShare` |
-| Technology (`IES-015`) | `grossMargin`, `evRevenue` |
+| Technology (`IES-015`) | `evRevenue` |
 | Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-008` |
 | Auto (`IES-017`) | `AU-001`, `AU-003`, `AU-004`, `AU-005`, `AU-006`, `AU-008` |
 | Materials (`IES-020`) | `MM-001`, `MM-003`, `MM-005`, `MM-006`, `subsegment`, `archetype` |
@@ -96,7 +96,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
 | Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
-| Technology (`IES-015`) | `subsegment`, `archetype`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `rdIntensity`, `customerConcentration`, `capexIntensity` |
+| Technology (`IES-015`) | `subsegment`, `archetype`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `rdIntensity`, `customerConcentration`, `capexIntensity`, `grossMargin` |
 | Materials (`IES-020`) | `MM-004`, `MM-008` |
 
 ---
@@ -114,11 +114,11 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 0 |
 | `sector.consumer` | `IES-013` | 10 | 6 | 2 | 2 | 2 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
-| `sector.technology` | `IES-015` | 13 | 11 | 2 | 0 | 0 |
+| `sector.technology` | `IES-015` | 13 | 12 | 1 | 0 | 0 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 2 | 6 | 2 | 2 |
-| **Total** | | **115** | **70** | **34** | **11** | **11** |
+| **Total** | | **115** | **71** | **33** | **11** | **11** |
 
 Seven engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking and insurance are all GREEN; the other five are GREEN or AMBER.
 
@@ -308,7 +308,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 75 | `operatingMargin` | Operating margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2033` · `DERIVATIONS:OPERATING_MARGIN_PCT` (L102) · `resolve.ts` | w10map · w10qual · w11exec · industrials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 76 | `projectRiskExposure` | Project risk exposure | UNMAPPED → DERIVED | PA 042 `REJECT CURRENT METRIC`; Batch 6 (REJECT); PA-PH-A-16 Option A (replacement) · G-1/G-2 executed | `mapping.ts:2049` · `DERIVATIONS:PROJECT_RISK_EXPOSURE_PCT` (L272) · `resolve.ts` | w10map · w10qual · w11exec · industrials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.10 `sector.technology` — Technology (`IES-015`): 13 required · 🟢 11 · 🟡 2 · 🔴 0
+### 4.10 `sector.technology` — Technology (`IES-015`): 13 required · 🟢 12 · 🟡 1 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -321,7 +321,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 83 | `fcfYield` | Free-cash-flow yield | UNMAPPED → DERIVED | PA 045 `HOLD`; Batch 5 (HOLD); PA-PH-A-03 (common FCF yield) · G-2a band-free wiring | `mapping.ts:2607` · `DERIVATIONS:FCF_YIELD_MCAP_PCT` (L211) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance · phase-a-band-free | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 84 | `recurringRevenuePct` | Recurring revenue share | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2629` · `operatingMetrics.ts:TM_RECURRING_REVENUE_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | B1 ruling (W11-TECHNOLOGY-INTAKE-IT-PHASE0-AUTHORITY-DECISION |
 | 85 | `nrr` | Net revenue retention | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2644` · `operatingMetrics.ts:TM_NRR` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | B1 ruling (W11-TECHNOLOGY-INTAKE-IT-PHASE0-AUTHORITY-DECISION |
-| 86 | `grossMargin` | Gross margin | UNMAPPED → MAPPED | PA 046 `APPROVE WITH RESTRICTIONS`; Batch 3 | `mapping.ts:2659` · `operatingMetrics.ts:TM_GROSS_MARGIN_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | accepted (PA 046 · Batch 3 · 2026-12-05) — conditional (proof check pending) | 🟡 A | PA 046 acceptance reconfirmed conditional on the issuer proof check (W10-62-TECHNOLOGY-FINAL-APPROVALS, 2026-12-21): NA/withheld path satisfied for Infosys (operatingMetrics.json empty; periods.csv carries no COST_OF_REVENUE/COST_OF_SERVICES in any period; INR presentation); `LINE_ITEMS` lacks `COST_OF_REVENUE`/`COST_OF_SERVICES`, and an INR-issuer USD-20F must not receive this mapping until currency and presentation-basis differences are handled. | Value-path proof: Persistent Systems Ltd nominated 2026-12-21 (BSE 533179 / NSE PERSISTENT; backup: HCL Technologies) — filing-format caveat recorded in the PA 046 doc; then run the proof check (unit PERCENT guard · NA/withheld rationale · source_class/source_ref/observed_at chain; never a Schedule III derivation) and close `A → G`. |
+| 86 | `grossMargin` | Gross margin | UNMAPPED → MAPPED | PA 046 `APPROVE WITH RESTRICTIONS`; Batch 3 | `mapping.ts:2659` · `operatingMetrics.ts:TM_GROSS_MARGIN_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | accepted (PA 046 · Batch 3 · 2026-12-05) — closed (PA 046 Option A proof check satisfied 2026-12-22) | 🟢 G | PA 046 Option A (operator ruling 2026-12-22): by-nature filers with no disclosed grossProfit/COST_OF_REVENUE/COST_OF_SERVICES resolve NOT_APPLICABLE (FIELD_METRIC_NOT_REPORTED) via the METRIC_ABSENT applicability rule — no Schedule III substitution, no zero, never a value; a disclosed value resolves with the PERCENT unit, provenance and range guards unchanged (w10-pa046-grossmargin.test.ts; w11-phase0 harness 32/32). `LINE_ITEMS` still lacks COST_OF_REVENUE/COST_OF_SERVICES, and an INR-issuer USD-20F must not receive this mapping until currency and presentation-basis differences are handled. | Closed: A → G. Proof check (unit PERCENT guard · NA/withheld rationale · source_class/source_ref/observed_at chain · never a Schedule III derivation) satisfied by the METRIC_ABSENT rule plus disclosed-value tests on 2026-12-22. |
 | 87 | `rdIntensity` | R&D intensity | UNMAPPED → DERIVED | PA 047 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:2677` · `DERIVATIONS:RD_INTENSITY_PCT` (L198) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Final approval restated 2026-12-21 (W10-62-TECHNOLOGY-FINAL-APPROVALS): PA 047 APPROVE — consolidated R&D via `DERIVATIONS.RD_INTENSITY_PCT` (Batch 3), standalone-only data refused by derivation-input requirements; carried observation (non-blocking): frozen `technology-calibration-1.0.0` `TM-009` floors typical 1-4% Indian IT R&D at 40 (future calibration act, CR-6). | None — PA 047 acceptance closed. |
 | 88 | `customerConcentration` | Customer concentration | UNMAPPED → MAPPED | PA 048 `APPROVE`; Batch 2 | `mapping.ts:2696` · `operatingMetrics.ts:TM_TOP10_CUSTOMER_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 89 | `capexIntensity` | Capex intensity | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2714` · `DERIVATIONS:CAPEX_TO_REVENUE_PCT` (L112) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |

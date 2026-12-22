@@ -62,6 +62,17 @@ export function renderMappingMatrixMarkdown(profiles: readonly EngineQualificati
           .join('; ')}.`,
       );
     }
+    const metricAbsentScoped = profile.fields.filter((field) => field.applicability.kind === 'METRIC_ABSENT');
+    if (metricAbsentScoped.length > 0) {
+      lines.push(
+        `- Metric disclosed-absence applicability (PA 046 Option A): ${metricAbsentScoped
+          .map((field) => {
+            const rule = field.applicability as Extract<FieldApplicability, { kind: 'METRIC_ABSENT' }>;
+            return `\`${field.field}\` is \`NOT_APPLICABLE\` exactly when \`${rule.metricId}\` is absent from the dataset at the target period (a by-nature filer with no disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES); a disclosed value resolves normally and every other refusal keeps its own code (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`)`;
+          })
+          .join('; ')}.`,
+      );
+    }
     lines.push('');
     lines.push('| Field | Label | Requirement | Mapping status | Meaning | Evidence source | Transformation |');
     lines.push('|---|---|---|---|---|---|---|');

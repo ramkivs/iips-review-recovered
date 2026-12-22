@@ -139,3 +139,34 @@ verification of the 2026-12-21 close; and a **PA-level choice** for binding shar
 quarterly/TTM target support (code) versus waiting for the FY27 annual (periodEnd 2027-03-31).
 Dataset schema for refresh builds is `IIPS_INVESTMENT_FUNDAMENTALS_V5` (explicit act: V5 items,
 V5 metrics, V5 issuer archetype).
+
+## 8. Four rulings executed (2026-12-22) — Option A, inputs a–g, NSE verification, quarterly target
+
+Supersedes the "still owed" list in §7 where noted. Full record: tracker §16.612.
+
+1. **PA 046 Option A implemented** (`METRIC_ABSENT` applicability + `FIELD_METRIC_NOT_REPORTED`):
+   by-nature non-disclosure → `NOT_APPLICABLE`; disclosed values keep the PERCENT unit, provenance
+   and range guards. Reconciliation **A → G** (115 | 71 | 33 | 11). New
+   `w10-pa046-grossmargin.test.ts` (6).
+2. **Inputs staged** in `ingest-input-refresh-2026-12-22/` (digests re-hashed): FY26 D&A **4,902**
+   [A p.5 IFRS, incl ROU dep 1,890] · OCF **35,824 IFRS** [A p.5] (Ind AS 33,986 noted) · capex
+   **2,727 net** (gross 2,998 = 2,727 + proceeds 271) · cash **22,201** [A p.1, incl restricted 422,
+   excl current investments 12,950] · Q2 `filed_at` **2026-10-23** (board approval printed on the
+   statement; SEC 6-K filed 2026-10-28) · `TM_GROSS_MARGIN_PCT` **30.18 @FY26** (53,915/178,650) ·
+   price **1,115.00 verified on NSE** (Prev. Close, 2026-12-22 11:02:15 IST) — caveat removed.
+   **(b) NOT ESTABLISHED:** AR 2025-26 Annexure 7 is standalone R&D only →
+   `RD_DEVELOPMENT_CAPITALISED` stays **null, never 0**; rdIntensity stays blocked (owed persists).
+3. **Quarterly/TTM target support shipped** (`qualify.ts`): freshest period at or before `asOf`
+   across ANNUAL/TTM/QUARTER, tie-break ANNUAL > TTM > QUARTER, future quarters ineligible, pins
+   accept quarter ends; YoY derivations refuse non-annual targets (annual prior is not
+   like-for-like). 5 new tests in `w10ScopeSelectionRegression`.
+4. **New run reality (harness 32/32):** runs 01–05 change only where the ruling demands (grossMargin
+   `MISSING`→`NOT_APPLICABLE` + counters + mappingDigest). **run07** targets **Q2 FY27**
+   (2026-09-30, 83d): 6/13 resolved — subsegment, archetype, B1 NA×2, **grossMargin 31.07**,
+   concentration 19.8 — with exactly 7 thin-Q2-row blockers (revenueGrowth hits the annual-only YoY
+   guard; ebitdaMargin/debtEbitda/evRevenue/fcfYield/rdIntensity/capexIntensity). **run08** keeps
+   PIT refusals (grossMargin `INVALID`/observed-in-future).
+
+**Owed now:** a full Q2 FY27 statement transcription (P&L/BS/cash-flow lines) **or** the FY27 annual
+(periodEnd 2027-03-31), plus `RD_DEVELOPMENT_CAPITALISED` (or a consolidated disclosed bound nil).
+Everything from §7's list (D&A, OCF, capex, cash, filed_at, NSE) is staged.

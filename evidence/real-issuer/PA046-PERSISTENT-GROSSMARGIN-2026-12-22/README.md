@@ -82,3 +82,13 @@ correctly remains `MISSING` (`FIELD_METRIC_ABSENT`) for by-nature presentations.
 Open item (PA decision, recorded in `operator-answer.md` §Consequences): whether by-nature Ind AS
 issuers should carry an explicit NOT_REPORTED/NA applicability rule for `grossMargin` instead of a
 permanent `MISSING` blocker. Not ruled in this bundle.
+
+## 7. Ruling executed — PA 046 Option A (2026-12-22)
+
+The escalated PA decision from §6 was ruled **Option A** and implemented the same day: an explicit
+metric-scoped `METRIC_ABSENT` applicability rule makes by-nature non-disclosure
+(`FIELD_METRIC_ABSENT` probe miss) resolve `NOT_APPLICABLE` with `FIELD_METRIC_NOT_REPORTED`, while
+disclosed values keep the PERCENT unit, provenance and range guards (see `operator-answer.md`
+§ "Ruling received"). Evidence: `w10-pa046-grossmargin.test.ts` (6), D1 harness 32/32, real-dataset
+w11exec refusal set 10 → 9, reconciliation **A → G** (115 | 71 | 33 | 11), tracker §16.612.
+No ingest happened here (absence needs none); `technology-calibration-*` and REL-1 untouched.

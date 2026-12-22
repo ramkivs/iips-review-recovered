@@ -56,5 +56,15 @@
     "reportedLinesStaged": "operator-answer.md (verbatim captions + values as presented; no derived figure)",
     "backupNomination": "HCL Technologies — same by-nature verdict; backup path closed, no second extract owed",
     "escalation": "PA decision whether by-nature Ind AS issuers get an explicit NOT_REPORTED/NA applicability rule for grossMargin instead of a permanent MISSING blocker (recorded, not ruled)"
+  },
+  "ruling": {
+    "date": "2026-12-22",
+    "option": "A — explicit not-reported -> NOT_APPLICABLE rule for by-nature Ind AS Schedule III filers without disclosed grossProfit/COST_OF_REVENUE/COST_OF_SERVICES",
+    "implemented": "METRIC_ABSENT applicability (types.ts/resolve.ts/mapping.ts) + FIELD_METRIC_NOT_REPORTED; disclosed values keep PERCENT unit + provenance/range guards; field-reconciliation.csv A -> G (115 | 71 | 33 | 11)",
+    "records": [
+      "W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md",
+      "tracker §16.612",
+      "A1-INFOSYS-SUBSEGMENT-2026-12-22/README.md §8"
+    ]
   }
 }

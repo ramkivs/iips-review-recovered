@@ -55,3 +55,37 @@
 | `recurringRevenuePct`, `nrr` | `G` | **`G`** (unchanged) | B1 NA ruling recorded as remaining action — [intake-IT decision](W11-TECHNOLOGY-INTAKE-IT-PHASE0-AUTHORITY-DECISION-2026-12-21.md) |
 
 **Not done here:** no `mapping.ts`/`qualify.ts` edit, no calibration change, no issuer staging, no corpus, no v3 design, no change to the frozen 2026-12-05 decision record.
+
+## 5. Ruling executed — PA 046 Option A, grossMargin A → G (2026-12-22)
+
+The §3 condition was answered two ways on 2026-12-22 and the operator then ruled **Option A**:
+
+1. **Answer received (absence path):** Persistent (and backup HCLTECH) present expenses by nature —
+   neither `grossProfit` nor `COST_OF_REVENUE`/`COST_OF_SERVICES` exists to transcribe
+   (`PA046-PERSISTENT-GROSSMARGIN-2026-12-22/`, `ANSWERED_ABSENT`). Infosys likewise discloses no
+   FY26 Ind AS gross profit; its IFRS figure is staged only as the D1 refresh metric
+   `TM_GROSS_MARGIN_PCT` 30.18 @ 2026-03-31 (computed from reported lines, PA 046 value path).
+2. **Option A ruling (2026-12-22):** by-nature filers with no disclosed
+   `grossProfit`/`COST_OF_REVENUE`/`COST_OF_SERVICES` now resolve **`NOT_APPLICABLE`**
+   (`FIELD_METRIC_NOT_REPORTED`) through a metric-scoped `METRIC_ABSENT` applicability rule —
+   the B1 `naOnlyWhenAbsent` precedent at metric scope. Probe-only-on-absence means every other
+   refusal keeps its own code; a disclosed value resolves with the **PERCENT unit, provenance and
+   range guards strictly active**; never derived, never a zero, never a Schedule III substitution.
+   Omission safety `SAFE_RENORM_OR_IGNORED` (technology v1.0.0 renorms the quality/profitability
+   pillars — TE-008).
+3. **Proof check (the §3 condition):** unit PERCENT guard · NA/withheld rationale ·
+   `source_class`/`source_ref`/`observed_at` chain · never a Schedule III derivation — satisfied by
+   `tests/investment/w10-pa046-grossmargin.test.ts` (6 cases), the D1 harness (32/32: NA at fresh
+   clocks, STALE before the probe at S4-R6, disclosed 31.07 RESOLVED at capture, PIT refusal at the
+   earlier clock) and the real Infosys V1 dataset (refusal set 10 → 9; NA does not block).
+
+**§4 table correction:** the `grossMargin` row above reads `A → A` (unchanged) as of its 2026-12-21
+authoring; the operative state is **`A → G`** — `field-reconciliation.csv` row 87 and the
+reconciliation matrix now publish GREEN with totals **115 | 71 | 33 | 11** (§4.10 technology
+**13 | 12 | 1 | 0 | 0**), dc-check pins re-cut (96 PASS), mapping doc regenerated. Recorded in
+tracker §16.612. The Persistent value-path nomination stands for future disclosing filers.
+
+**Still not done by this act:** no `technology-calibration-*` change, no v3/corpus work, no
+Schedule III inference, no backdating; rdIntensity remains blocked until
+`RD_DEVELOPMENT_CAPITALISED` is established (AR Annexure 7 is standalone-R&D-only, never a
+consolidated nil).

@@ -1,62 +1,62 @@
 {
-  "note": "A1/C1/D1 input digests (2026-12-22). REL-1 is untouched; these are new files in this bundle. D1 refresh inputs (ingest-input-refresh-2026-12-22/, operator capture 2026-12-22) added same day; runs 07/08 build with datasetSchema IIPS_INVESTMENT_FUNDAMENTALS_V5 (explicit act).",
-  "files": {
-    "ingest-input/roster.json": {
-      "sha256": "0753bb86036226f45688ea38f0ae4ab24aaef795b569d4065edfe8fb0dfc8bce",
-      "derivedFrom": "S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/roster.json (sha256 426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4) with subSegment null -> \"it-services\" (PA-W11-D3 A1)",
-      "sourceRosterSha256": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4"
-    },
-    "ingest-input/periods.csv": {
-      "sha256": "b93f9d03c3acb52a2bb07ab62fde6e00bb92ab8aef98ed7df434fb2127764638",
-      "derivedFrom": "S4-R3 rows (5 periods) + S4-R2 borrowings columns for FY22-FY24",
-      "s4r3PeriodsSha256": "87728ec81892ec08cc707a651a9d00861ef7a0993f65f0db7346da9c55f2b8dd",
-      "s4r2PeriodsSha256": "97d7cf7ca366a049832756b59c6c5396f5166b10ed6ba5f54e88fe2f5260fc83",
-      "perPeriod": [
-        {
-          "periodEnd": "2024-03-31",
-          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
-        },
-        {
-          "periodEnd": "2023-03-31",
-          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
-        },
-        {
-          "periodEnd": "2022-03-31",
-          "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
-        },
-        {
-          "periodEnd": "2025-03-31",
-          "borrowingsFrom": null,
-          "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
-        },
-        {
-          "periodEnd": "2026-03-31",
-          "borrowingsFrom": null,
-          "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
-        }
-      ]
-    },
-    "ingest-input-refresh-2026-12-22/roster.json": {
-      "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c",
-      "derivedFrom": "A1 roster + issuer.archetype \"managed-services\" (closed 9-enum technology-calibration-1.0.0 vocabulary; operator delegated the framework definition; revenueMixPct absent -> no cross-check)"
-    },
-    "ingest-input-refresh-2026-12-22/periods.csv": {
-      "sha256": "efbde0ec7ef6006a374d54dc08fa23161a3ba36e100c287cba986521ab0b3801",
-      "derivedFrom": "A1 periods + FY25/FY26 bound-nil borrowings (operator [B] p.25/p.1) + LEASE_LIABILITIES FY25/FY26 (not borrowings) + RD_EXPENSE_RECOGNISED FY25/FY26 ([B] p.14, INR crore; RD_DEVELOPMENT_CAPITALISED left empty = owed) + Q2 FY27 DISCRETE quarter row (IFRS [A]: revenue 49,244 crore, SHARES_OUTSTANDING 4,050,360,983 @2026-09-30; filed_at owed)"
-    },
-    "ingest-input-refresh-2026-12-22/operating-metrics.csv": {
-      "sha256": "6c6bc35ae2e4437ccf7a404b7a4f6003c05d0f942dad2a730c38596634abcccc",
-      "derivedFrom": "TM_TOP10_CUSTOMER_PCT 20.5 @2026-03-31 ([B] p.25) + 19.8 @2026-09-30 ([C]); TM_GROSS_MARGIN_PCT 31.07 @2026-09-30 ([A] p.2, COMPUTED_FROM_STATEMENTS from reported gross profit/revenue); observed_at = capture 2026-12-22 (never backdated)"
-    },
-    "ingest-input-refresh-2026-12-22/prices.json": {
-      "sha256": "03b0cbe8df32d053bed14ece420f5cc360c73d396e107cb8d767bf21f9192f21",
-      "derivedFrom": "one CLOSE 1115.00 INR @2026-12-21 (operator third-party Trendlyne; verify on NSE caveat carried in sourceRef); replaces the empty REL-1 prices for refresh builds only"
-    }
+ "note": "A1/C1/D1 input digests (2026-12-22). REL-1 is untouched; these are new files in this bundle. D1 refresh inputs (ingest-input-refresh-2026-12-22/, operator capture 2026-12-22) added same day; runs 07/08 build with datasetSchema IIPS_INVESTMENT_FUNDAMENTALS_V5 (explicit act). PA 046 Option A + D1 inputs a-g staged same day (rulings 2026-12-22): FY26 D&A/OCF/capex/cash (IFRS), Q2 filed_at 2026-10-23, FY26 TM_GROSS_MARGIN_PCT 30.18 disclosed, NSE price verification; RD_DEVELOPMENT_CAPITALISED stays NOT ESTABLISHED (null, never 0 — AR Annexure 7 is standalone R&D only).",
+ "files": {
+  "ingest-input/roster.json": {
+   "sha256": "0753bb86036226f45688ea38f0ae4ab24aaef795b569d4065edfe8fb0dfc8bce",
+   "derivedFrom": "S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/roster.json (sha256 426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4) with subSegment null -> \"it-services\" (PA-W11-D3 A1)",
+   "sourceRosterSha256": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4"
   },
-  "rel1Untouched": {
-    "ingest-input/roster.json": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4",
-    "ingest-input/periods.csv": "e2cdba2042a55fc3352e85b8384e014f669e1472deb9011e7be2babd4fbc745c",
-    "dataset-v1/issuers.json": "a5c964c83a3c74b482165000fa0f5d4d5aaa6ee186beba4f27d0d581fa82fa34",
-    "dataset-v1/periods.json": "14f3ee41ae65fa385d70fc2094aee69c397c87c5018181ee98ebee85c56c0346"
+  "ingest-input/periods.csv": {
+   "sha256": "b93f9d03c3acb52a2bb07ab62fde6e00bb92ab8aef98ed7df434fb2127764638",
+   "derivedFrom": "S4-R3 rows (5 periods) + S4-R2 borrowings columns for FY22-FY24",
+   "s4r3PeriodsSha256": "87728ec81892ec08cc707a651a9d00861ef7a0993f65f0db7346da9c55f2b8dd",
+   "s4r2PeriodsSha256": "97d7cf7ca366a049832756b59c6c5396f5166b10ed6ba5f54e88fe2f5260fc83",
+   "perPeriod": [
+    {
+     "periodEnd": "2024-03-31",
+     "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+    },
+    {
+     "periodEnd": "2023-03-31",
+     "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+    },
+    {
+     "periodEnd": "2022-03-31",
+     "borrowingsFrom": "S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv"
+    },
+    {
+     "periodEnd": "2025-03-31",
+     "borrowingsFrom": null,
+     "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
+    },
+    {
+     "periodEnd": "2026-03-31",
+     "borrowingsFrom": null,
+     "note": "no borrowings transcription in any committed input; empty cells parse as NOT_REPORTED (owed)"
+    }
+   ]
+  },
+  "ingest-input-refresh-2026-12-22/roster.json": {
+   "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c",
+   "derivedFrom": "A1 roster + issuer.archetype \"managed-services\" (closed 9-enum technology-calibration-1.0.0 vocabulary; operator delegated the framework definition; revenueMixPct absent -> no cross-check)"
+  },
+  "ingest-input-refresh-2026-12-22/periods.csv": {
+   "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60",
+   "derivedFrom": "A1 periods + FY25/FY26 bound-nil borrowings (operator [B] p.25/p.1) + LEASE_LIABILITIES FY25/FY26 (not borrowings) + RD_EXPENSE_RECOGNISED FY25/FY26 ([B] p.14, INR crore; RD_DEVELOPMENT_CAPITALISED left empty = owed) + Q2 FY27 DISCRETE quarter row (IFRS [A]: revenue 49,244 crore, SHARES_OUTSTANDING 4,050,360,983 @2026-09-30; filed_at owed) + D1 inputs (rulings 2026-12-22): FY26 DEPRECIATION_AND_AMORTISATION 4902 ([A] p.5 IFRS, incl ROU dep 1,890 p.26), OPERATING_CASH_FLOW 35824 ([A] p.5 IFRS; Ind AS statement shows 33,986), CAPITAL_EXPENDITURE 2727 net (gross 2,998 = 2,727 + proceeds 271, [A] p.24), CASH_AND_CASH_EQUIVALENTS 22201 ([A] p.1 IFRS, incl restricted 422, excl current investments 12,950); Q2 filed_at 2026-10-23 (board approval printed on the statement; SEC 6-K filed 2026-10-28)"
+  },
+  "ingest-input-refresh-2026-12-22/operating-metrics.csv": {
+   "sha256": "56cacd652a3676c77debab52979e8f0c8c5cd13700179414e66f8061953f08de",
+   "derivedFrom": "TM_TOP10_CUSTOMER_PCT 20.5 @2026-03-31 ([B] p.25) + 19.8 @2026-09-30 ([C]); TM_GROSS_MARGIN_PCT 31.07 @2026-09-30 ([A] p.2, COMPUTED_FROM_STATEMENTS from reported gross profit/revenue); observed_at = capture 2026-12-22 (never backdated) + TM_GROSS_MARGIN_PCT 30.18 @2026-03-31 ([A] p.2 IFRS FY26: gross profit 53,915 / revenue 178,650, COMPUTED_FROM_STATEMENTS, PA 046 Option A value path; observed_at 2026-12-22)"
+  },
+  "ingest-input-refresh-2026-12-22/prices.json": {
+   "sha256": "47e1647958668dd73c077e17bfea27164731508b5d2fdb6cc53c3fb99151a274",
+   "derivedFrom": "one CLOSE 1115.00 INR @2026-12-21; VERIFIED 2026-12-22 against the NSE INFY quote page Prev. Close INR 1,115.00 (timestamp 2026-12-22 11:02:15 IST, search-stored copy) — supersedes the Trendlyne verify-on-NSE caveat; replaces the empty REL-1 prices for refresh builds only"
   }
+ },
+ "rel1Untouched": {
+  "ingest-input/roster.json": "426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4",
+  "ingest-input/periods.csv": "e2cdba2042a55fc3352e85b8384e014f669e1472deb9011e7be2babd4fbc745c",
+  "dataset-v1/issuers.json": "a5c964c83a3c74b482165000fa0f5d4d5aaa6ee186beba4f27d0d581fa82fa34",
+  "dataset-v1/periods.json": "14f3ee41ae65fa385d70fc2094aee69c397c87c5018181ee98ebee85c56c0346"
+ }
 }

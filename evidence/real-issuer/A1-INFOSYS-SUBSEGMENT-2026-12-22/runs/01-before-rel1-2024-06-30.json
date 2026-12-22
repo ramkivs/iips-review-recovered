@@ -23,7 +23,6 @@
     "fcfYield",
     "recurringRevenuePct",
     "nrr",
-    "grossMargin",
     "rdIntensity",
     "customerConcentration"
   ],
@@ -134,11 +133,11 @@
     },
     "grossMargin": {
       "requirement": "REQUIRED",
-      "outcome": "MISSING",
+      "outcome": "NOT_APPLICABLE",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_METRIC_ABSENT"
+        "FIELD_METRIC_NOT_REPORTED"
       ]
     },
     "rdIntensity": {
@@ -240,10 +239,10 @@
     "fieldsResolved": 3,
     "fieldsUnsupported": 1,
     "fieldsConflicting": 0,
-    "fieldsMissing": 7,
+    "fieldsMissing": 6,
     "fieldsStale": 0,
     "fieldsInvalid": 3,
-    "fieldsNotApplicable": 0,
+    "fieldsNotApplicable": 1,
     "fieldsNotEvaluated": 0,
     "fieldsOptionalAbsent": 9
   },
@@ -251,7 +250,7 @@
     "schemaVersion": 1,
     "mappingVersion": "issuer-engine-mapping/1.0.0",
     "policyVersion": "issuer-engine-qualification/1.0.0",
-    "mappingDigest": "217c009cea9b8e57b7b9bcecba558cc19b6cc341dde60b920da11aff0348346e",
+    "mappingDigest": "b550cac146a671ae101f22bd8adbb7989c0829acd7c2739b038f842aae7da86e",
     "issuerId": "IN:CIN:L85110KA1981PLC013115",
     "legalName": "Infosys Limited",
     "sector": "Technology",
@@ -666,14 +665,30 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "MISSING",
+            "outcome": "NOT_APPLICABLE",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_METRIC_ABSENT"
+              "FIELD_METRIC_NOT_REPORTED"
             ],
-            "evidence": null,
-            "note": "No TM_GROSS_MARGIN_PCT record exists for this issuer; the canonical metric is not populated, and absence is not zero."
+            "evidence": {
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "TM_GROSS_MARGIN_PCT"
+              },
+              "filingRef": null,
+              "filedAt": null,
+              "sourceClass": null,
+              "sourceValue": null,
+              "components": []
+            },
+            "note": "TM_GROSS_MARGIN_PCT is absent from this dataset at 2024-03-31: CONSOLIDATED by-nature reporting without disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES has no governed record — PA 046 Option A (operator ruling 2026-12-22, W10-62): an Ind AS Schedule III by-nature filer that discloses neither grossProfit nor COST_OF_REVENUE/COST_OF_SERVICES cannot produce a governed gross-margin record, so the input is NOT_APPLICABLE by disclosed-absence (B1 precedent, metric-scoped). A disclosed TM_GROSS_MARGIN_PCT still resolves normally with the PERCENT unit, provenance and range guards intact; every other refusal (stale, post-dated, unit, period) keeps its own code. v1.0.0 renorms the quality/profitability pillars on omission (TE-008), so the omission is safe."
           },
           {
             "engineId": "sector.technology",
@@ -927,10 +942,10 @@
       "fieldsResolved": 3,
       "fieldsUnsupported": 1,
       "fieldsConflicting": 0,
-      "fieldsMissing": 7,
+      "fieldsMissing": 6,
       "fieldsStale": 0,
       "fieldsInvalid": 3,
-      "fieldsNotApplicable": 0,
+      "fieldsNotApplicable": 1,
       "fieldsNotEvaluated": 0,
       "fieldsOptionalAbsent": 9
     },
@@ -940,7 +955,8 @@
       "Statement-derived ratios carry basis=DERIVED. The frozen engine bands were calibrated on as-reported metrics; each derivation’s formula and declared deviation are published on the field that uses it.",
       "Closing-balance ROA/ROE derivations are DISABLED by policy: a required ROA/ROE input therefore refuses with FIELD_DERIVATION_NOT_PERMITTED rather than substituting a period-end denominator.",
       "W07 capital-structure safeguards are consumed unchanged: gross debt comes from capital-structure/1.0.0, net debt is never substituted, and a missing CURRENT_INVESTMENTS (KEC L-039) or PREFERENCE_CAPITAL (Marico L-038) blocks exactly what W07 blocks.",
-      "No evaluated engine declares an index signature."
+      "No evaluated engine declares an index signature.",
+      "One or more required inputs resolved to NOT_APPLICABLE from closed issuer subSegment rules: no value or zero was fabricated, and W11 refuses v1.0.0 execution wherever omitting an inapplicable field would trigger a v1.0.0 neutral default or runtime error."
     ],
     "note": "Readiness only: this report states whether each certified engine’s declared inputs are resolvable from governed IID evidence at the evaluated period. It publishes no score, verdict or recommendation, and it does not execute any engine."
   }

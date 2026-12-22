@@ -2875,10 +2875,17 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     scale: '1 = one percentage point; frozen bands <30 / 30–50 / 50–70 / ≥70',
     sourceUnit: 'PERCENT; canonical TM_GROSS_MARGIN_PCT range −100…100 (V5)',
     calibration:
-      'Quality (weight 0.30) and profitability (weight 0.50). Mapped under dataset schema V5 to canonical TM_GROSS_MARGIN_PCT per PA 046; Schedule III does not report functional COGS, so undisclosed issuers remain MISSING (`FIELD_METRIC_ABSENT`) rather than approximated.',
+      'Quality (weight 0.30) and profitability (weight 0.50). Mapped under dataset schema V5 to canonical TM_GROSS_MARGIN_PCT per PA 046; Schedule III does not report functional COGS, so an issuer that discloses neither grossProfit nor COST_OF_REVENUE/COST_OF_SERVICES is explicitly NOT_APPLICABLE (PA 046 Option A, operator ruling 2026-12-22) — never approximated from nature-of-expense items, never a zero — while a disclosed value resolves through the single-metric path with unit, provenance and range guards unchanged.',
+    applicability: {
+      kind: 'METRIC_ABSENT',
+      metricId: 'TM_GROSS_MARGIN_PCT',
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      rationale:
+        'PA 046 Option A (operator ruling 2026-12-22, W10-62): an Ind AS Schedule III by-nature filer that discloses neither grossProfit nor COST_OF_REVENUE/COST_OF_SERVICES cannot produce a governed gross-margin record, so the input is NOT_APPLICABLE by disclosed-absence (B1 precedent, metric-scoped). A disclosed TM_GROSS_MARGIN_PCT still resolves normally with the PERCENT unit, provenance and range guards intact; every other refusal (stale, post-dated, unit, period) keeps its own code. v1.0.0 renorms the quality/profitability pillars on omission (TE-008), so the omission is safe.',
+    },
     source: metric('TM_GROSS_MARGIN_PCT'),
     dataQuality:
-      'Canonical TM_GROSS_MARGIN_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, disclosed gross margin only',
+      'Canonical TM_GROSS_MARGIN_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, disclosed gross margin only; absent record = NOT_APPLICABLE (PA 046 Option A)',
   },
   {
     field: 'rdIntensity',

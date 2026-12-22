@@ -167,7 +167,12 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     assert.equal(blockers.get('fcfYield')?.outcome, 'DERIVATION_BLOCKED', 'fcfYield is a closed derivation whose inputs are absent from the V1 dataset');
     assert.ok((blockers.get('fcfYield')?.codes ?? []).includes('FIELD_DERIVATION_INPUT_MISSING'));
     assert.equal(blockers.get('archetype')?.outcome, 'SELECTOR_UNRESOLVED', 'V1 Infosys dataset lacks V5 archetype governance attribute');
-    assert.equal(blockers.get('grossMargin')?.outcome, 'MISSING', 'PA 046 maps grossMargin to V5 TM_GROSS_MARGIN_PCT; absent in real Infosys V1 dataset');
+    // PA 046 Option A (operator ruling 2026-12-22): grossMargin carries the METRIC_ABSENT rule, so
+    // this real by-nature filer with no disclosed TM_GROSS_MARGIN_PCT resolves NOT_APPLICABLE
+    // (FIELD_METRIC_NOT_REPORTED) instead of MISSING — NA does not block, so the field must be
+    // absent from the refusals entirely. The rule's unit/provenance/range guards are proven in
+    // w10-pa046-grossmargin.test.ts; no value, zero or Schedule III substitute is ever produced.
+    assert.ok(!blockers.has('grossMargin'), 'PA 046 Option A: absent disclosed gross margin is NOT_APPLICABLE, not a blocker');
     assert.equal(blockers.get('rdIntensity')?.outcome, 'DERIVATION_BLOCKED', 'PA 047 derives rdIntensity from V5 R&D line items; absent in real Infosys V1 dataset');
     assert.equal(blockers.get('customerConcentration')?.outcome, 'MISSING', 'PA 048 maps customerConcentration to TM_TOP10_CUSTOMER_PCT; real Infosys dataset lacks top-10 disclosure');
     assert.deepEqual(blockers.get('customerConcentration')?.codes, ['FIELD_METRIC_ABSENT']);
@@ -180,7 +185,8 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'SELECTOR_UNRESOLVED');
     assert.ok((blockers.get('recurringRevenuePct')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
     // 11 -> 10: PA 049 Option A removed usageGrowth (OPTIONAL) from the blocking set.
-    assert.equal(refusal.fieldRefusals.length, 10);
+    // 10 -> 9: PA 046 Option A moved the absent disclosed gross margin to NOT_APPLICABLE (non-blocking).
+    assert.equal(refusal.fieldRefusals.length, 9);
 
     // The actual dataset provenance is preserved in the report.
     assert.match(report.contentDigest, /^sha256:[0-9a-f]{64}$/);

@@ -10,35 +10,27 @@
     },
     "periods": {
       "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv",
-      "sha256": "efbde0ec7ef6006a374d54dc08fa23161a3ba36e100c287cba986521ab0b3801"
+      "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60"
     }
   },
   "requiredInputs": 13,
-  "requiredResolved": 0,
+  "requiredResolved": 4,
   "blockingRequiredFields": [
-    "subsegment",
-    "archetype",
     "ebitdaMargin",
     "revenueGrowth",
     "debtEbitda",
     "evRevenue",
     "fcfYield",
-    "recurringRevenuePct",
-    "nrr",
-    "grossMargin",
     "rdIntensity",
-    "customerConcentration",
     "capexIntensity"
   ],
   "fields": {
     "subsegment": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
-      "value": null,
-      "unit": null,
-      "codes": [
-        "FIELD_STALE"
-      ]
+      "outcome": "RESOLVED",
+      "value": "it-services",
+      "unit": "ENUM",
+      "codes": []
     },
     "subsegments": {
       "requirement": "CONDITIONAL",
@@ -60,119 +52,113 @@
     },
     "archetype": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
-      "value": null,
-      "unit": null,
-      "codes": [
-        "FIELD_STALE"
-      ]
+      "outcome": "RESOLVED",
+      "value": "managed-services",
+      "unit": "ENUM",
+      "codes": []
     },
     "hybridDominant": {
       "requirement": "CONDITIONAL",
-      "outcome": "STALE",
+      "outcome": "OPTIONAL_ABSENT",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_CONDITIONAL_INPUT_DEFAULTED"
       ]
     },
     "ebitdaMargin": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "revenueGrowth": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "debtEbitda": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "evRevenue": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "fcfYield": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "recurringRevenuePct": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "NOT_APPLICABLE",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_SUBSECTOR_NOT_APPLICABLE"
       ]
     },
     "nrr": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "NOT_APPLICABLE",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_SUBSECTOR_NOT_APPLICABLE"
       ]
     },
     "grossMargin": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
-      "value": null,
-      "unit": null,
-      "codes": [
-        "FIELD_STALE"
-      ]
+      "outcome": "RESOLVED",
+      "value": 31.07,
+      "unit": "PERCENT",
+      "codes": []
     },
     "rdIntensity": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "customerConcentration": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
-      "value": null,
-      "unit": null,
-      "codes": [
-        "FIELD_STALE"
-      ]
+      "outcome": "RESOLVED",
+      "value": 19.8,
+      "unit": "PERCENT",
+      "codes": []
     },
     "capexIntensity": {
       "requirement": "REQUIRED",
-      "outcome": "STALE",
+      "outcome": "DERIVATION_BLOCKED",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_STALE"
+        "FIELD_DERIVATION_INPUT_MISSING"
       ]
     },
     "usageGrowth": {
@@ -246,27 +232,27 @@
     "enginesNotQualified": 1,
     "enginesNotApplicable": 0,
     "fieldsEvaluated": 23,
-    "fieldsResolved": 0,
+    "fieldsResolved": 4,
     "fieldsUnsupported": 1,
     "fieldsConflicting": 0,
     "fieldsMissing": 0,
-    "fieldsStale": 14,
-    "fieldsInvalid": 0,
-    "fieldsNotApplicable": 0,
+    "fieldsStale": 0,
+    "fieldsInvalid": 7,
+    "fieldsNotApplicable": 2,
     "fieldsNotEvaluated": 0,
-    "fieldsOptionalAbsent": 8
+    "fieldsOptionalAbsent": 9
   },
   "report": {
     "schemaVersion": 1,
     "mappingVersion": "issuer-engine-mapping/1.0.0",
     "policyVersion": "issuer-engine-qualification/1.0.0",
-    "mappingDigest": "217c009cea9b8e57b7b9bcecba558cc19b6cc341dde60b920da11aff0348346e",
+    "mappingDigest": "b550cac146a671ae101f22bd8adbb7989c0829acd7c2739b038f842aae7da86e",
     "issuerId": "IN:CIN:L85110KA1981PLC013115",
     "legalName": "Infosys Limited",
     "sector": "Technology",
     "asOf": "2026-12-22",
     "datasetVersion": null,
-    "periodEnd": "2026-03-31",
+    "periodEnd": "2026-09-30",
     "statementScope": "CONSOLIDATED",
     "engines": [
       {
@@ -281,7 +267,7 @@
           "ENGINE_REQUIRED_INPUT_UNRESOLVED"
         ],
         "requiredInputs": 13,
-        "requiredResolved": 0,
+        "requiredResolved": 4,
         "fields": [
           {
             "engineId": "sector.technology",
@@ -290,27 +276,28 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match",
-            "outcome": "STALE",
-            "value": null,
-            "unit": null,
-            "codes": [
-              "FIELD_STALE"
-            ],
+            "outcome": "RESOLVED",
+            "value": "it-services",
+            "unit": "ENUM",
+            "codes": [],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
-              "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
-              "sourceValue": null,
+              "sourceValue": "it-services",
               "components": []
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (Classification change is a dataset version change)."
+            "note": "Issuer classification 'it-services' normalised to 'it-services', an exact member of the engine vocabulary."
           },
           {
             "engineId": "sector.technology",
@@ -351,27 +338,28 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid)",
-            "outcome": "STALE",
-            "value": null,
-            "unit": null,
-            "codes": [
-              "FIELD_STALE"
-            ],
+            "outcome": "RESOLVED",
+            "value": "managed-services",
+            "unit": "ENUM",
+            "codes": [],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
-              "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.archetype"
+              },
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
-              "sourceValue": null,
+              "sourceValue": "managed-services",
               "components": []
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "Technology archetype resolved to 'managed-services' within closed technology-calibration-1.0.0 vocabulary (PA 043)."
           },
           {
             "engineId": "sector.technology",
@@ -380,27 +368,14 @@
             "requirement": "CONDITIONAL",
             "status": "MAPPED",
             "transformation": "resolved only when Technology archetype = hybrid: case/separator normalisation of hybridDominant against closed 8-enum atomic archetype vocabulary; OPTIONAL_ABSENT when non-hybrid",
-            "outcome": "STALE",
+            "outcome": "OPTIONAL_ABSENT",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_CONDITIONAL_INPUT_DEFAULTED"
             ],
-            "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
-              "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
-              "sourceClass": null,
-              "sourceValue": null,
-              "components": []
-            },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "evidence": null,
+            "note": "Technology archetype is 'managed-services'; conditional hybridDominant is not invoked."
           },
           {
             "engineId": "sector.technology",
@@ -409,27 +384,48 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × EBITDA ÷ REVENUE_FROM_OPERATIONS, EBITDA = PROFIT_BEFORE_TAX + FINANCE_COSTS + DEPRECIATION_AND_AMORTISATION (the canonical EBITDA derivation)",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "EBITDA_MARGIN_PCT cannot run: input(s) EBITDA are not present as numbers in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -438,27 +434,38 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × (REVENUE_FROM_OPERATIONS_t − REVENUE_FROM_OPERATIONS_t−1) ÷ REVENUE_FROM_OPERATIONS_t−1",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "REVENUE_GROWTH_YOY_PCT cannot run: REVENUE_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is QUARTER 2026-09-30; an annual prior is not a like-for-like base for a shorter period."
           },
           {
             "engineId": "sector.technology",
@@ -467,27 +474,38 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "GROSS_DEBT ÷ EBITDA, where GROSS_DEBT is the W07 `capital-structure/1.0.0` aggregate (short-term borrowings + current maturities of long-term debt + long-term borrowings + lease liabilities at one instant)",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the balance-sheet window is 250 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "GROSS_DEBT_TO_EBITDA_X cannot run: EBITDA is not present as a number in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -496,27 +514,48 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "((price × SHARES_OUTSTANDING) + netDebt + NON_CONTROLLING_INTEREST + PREFERENCE_CAPITAL − associatesAndJV) ÷ EBITDA at one pinned consolidated period end",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "EBITDA",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": null,
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "SHARES_OUTSTANDING",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the balance-sheet window is 250 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "EV_TO_TRAILING_EBITDA_X cannot run: EBITDA is not present as a finite number in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -525,27 +564,68 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 closing price × SHARES_OUTSTANDING), closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted, PA 036), signed free cash flow preserved (PA-PH-A-03)",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "SHARES_OUTSTANDING",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                },
+                {
+                  "name": "MARKET_PRICE",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 1115,
+                  "periodEnd": "2026-12-21",
+                  "basis": "AS_FILED",
+                  "sourceRef": "MARKET_PRICE:Trendlyne INFY close 2026-12-21 (operator-supplied third-party); VERIFIED 2026-12-22 against NSE INFY quote page Prev. Close INR 1,115.00, timestamp 2026-12-22 11:02:15 IST (search-stored copy)",
+                  "filingRef": null
+                },
+                {
+                  "name": "OPERATING_CASH_FLOW",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "CAPITAL_EXPENDITURE",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "FCF_YIELD_MCAP_PCT cannot run: OPERATING_CASH_FLOW is not present as a finite number in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -554,27 +634,30 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "STALE",
+            "outcome": "NOT_APPLICABLE",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_SUBSECTOR_NOT_APPLICABLE"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
-              "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
-              "sourceValue": null,
+              "sourceValue": "it-services",
               "components": []
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "Field 'recurringRevenuePct' is NOT_APPLICABLE for governed subSegment 'it-services' (normalised 'it-services'): B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): recurring revenue is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_RECURRING_REVENUE_PCT is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the profitability pillar on absence, so the omission is safe."
           },
           {
             "engineId": "sector.technology",
@@ -583,27 +666,30 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "STALE",
+            "outcome": "NOT_APPLICABLE",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_SUBSECTOR_NOT_APPLICABLE"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
-              "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "periodEnd": null,
+              "periodStart": null,
+              "statementScope": null,
+              "basis": null,
+              "presence": null,
+              "reason": null,
+              "source": {
+                "kind": "DATASET",
+                "ref": "roster.subSegment"
+              },
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
-              "sourceValue": null,
+              "sourceValue": "it-services",
               "components": []
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "Field 'nrr' is NOT_APPLICABLE for governed subSegment 'it-services' (normalised 'it-services'): B1 (W10-62-PA-W11-D3-2026-12-21, 2026-12-21): net revenue retention is an it-services-family disclosure under the PA 044/046 family governance, and an it-services-family issuer with no disclosed TM_NRR is NOT APPLICABLE for this input (CR-5 disclosed-absence class — no value, zero or proxy is fabricated). Any disclosed value still resolves normally. Subsegments outside both lists fail closed to SELECTOR_UNRESOLVED until their family governs the metric, and v1.0.0 renorms the growth pillar on absence, so the omission is safe."
           },
           {
             "engineId": "sector.technology",
@@ -612,27 +698,39 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "STALE",
-            "value": null,
-            "unit": null,
-            "codes": [
-              "FIELD_STALE"
-            ],
+            "outcome": "RESOLVED",
+            "value": 31.07,
+            "unit": "PERCENT",
+            "codes": [],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
-              "sourceClass": null,
-              "sourceValue": null,
-              "components": []
+              "basis": "DERIVED",
+              "presence": "PRESENT",
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)"
+              },
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
+              "sourceClass": "COMPUTED_FROM_STATEMENTS",
+              "sourceValue": 31.07,
+              "components": [
+                {
+                  "name": "TM_GROSS_MARGIN_PCT",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 31.07,
+                  "periodEnd": "2026-09-30",
+                  "basis": "DERIVED",
+                  "sourceRef": "OPERATOR_ENTRY:[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)",
+                  "filingRef": null
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "Canonical TM_GROSS_MARGIN_PCT (PERCENT) from COMPUTED_FROM_STATEMENTS, validation=VALID, statement scope CONSOLIDATED."
           },
           {
             "engineId": "sector.technology",
@@ -641,27 +739,58 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse)",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "RD_EXPENSE_RECOGNISED",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "RD_DEVELOPMENT_CAPITALISED",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "RD_INTENSITY_PCT cannot run: RD_EXPENSE_RECOGNISED is not present in 2026-09-30; omitted R&D disclosures are never silently coerced to zero."
           },
           {
             "engineId": "sector.technology",
@@ -670,27 +799,39 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "STALE",
-            "value": null,
-            "unit": null,
-            "codes": [
-              "FIELD_STALE"
-            ],
+            "outcome": "RESOLVED",
+            "value": 19.8,
+            "unit": "PERCENT",
+            "codes": [],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
-              "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
-              "sourceClass": null,
-              "sourceValue": null,
-              "components": []
+              "presence": "PRESENT",
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "[C] exv99w04 top-ten client share Q2 FY27 (quarter)"
+              },
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
+              "sourceClass": "OPERATOR_ENTERED",
+              "sourceValue": 19.8,
+              "components": [
+                {
+                  "name": "TM_TOP10_CUSTOMER_PCT",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 19.8,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "OPERATOR_ENTRY:[C] exv99w04 top-ten client share Q2 FY27 (quarter)",
+                  "filingRef": null
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "Canonical TM_TOP10_CUSTOMER_PCT (PERCENT) from OPERATOR_ENTERED, validation=VALID, statement scope CONSOLIDATED."
           },
           {
             "engineId": "sector.technology",
@@ -699,27 +840,48 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × CAPITAL_EXPENDITURE ÷ REVENUE_FROM_OPERATIONS",
-            "outcome": "STALE",
+            "outcome": "DERIVATION_BLOCKED",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_STALE"
+              "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
-              "basis": "AS_FILED",
-              "presence": "MISSING",
-              "reason": "PERIOD_NOT_COVERED",
+              "basis": "DERIVED",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
               "source": null,
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
-              "components": []
+              "components": [
+                {
+                  "name": "CAPITAL_EXPENDITURE",
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
+                },
+                {
+                  "name": "REVENUE_FROM_OPERATIONS",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                }
+              ]
             },
-            "note": "The latest period end 2026-03-31 is 266 days before 2026-12-22; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end)."
+            "note": "CAPEX_TO_REVENUE_PCT cannot run: capital expenditure is not present as a number in 2026-09-30; a missing capex is not nil capex."
           },
           {
             "engineId": "sector.technology",
@@ -843,15 +1005,15 @@
       "enginesNotQualified": 1,
       "enginesNotApplicable": 0,
       "fieldsEvaluated": 23,
-      "fieldsResolved": 0,
+      "fieldsResolved": 4,
       "fieldsUnsupported": 1,
       "fieldsConflicting": 0,
       "fieldsMissing": 0,
-      "fieldsStale": 14,
-      "fieldsInvalid": 0,
-      "fieldsNotApplicable": 0,
+      "fieldsStale": 0,
+      "fieldsInvalid": 7,
+      "fieldsNotApplicable": 2,
       "fieldsNotEvaluated": 0,
-      "fieldsOptionalAbsent": 8
+      "fieldsOptionalAbsent": 9
     },
     "limitations": [
       "Qualification is a readiness statement about inputs only. It is not an investment decision, a score, a verdict or a recommendation, and this module never executes a sector engine.",
@@ -859,7 +1021,8 @@
       "Statement-derived ratios carry basis=DERIVED. The frozen engine bands were calibrated on as-reported metrics; each derivation’s formula and declared deviation are published on the field that uses it.",
       "Closing-balance ROA/ROE derivations are DISABLED by policy: a required ROA/ROE input therefore refuses with FIELD_DERIVATION_NOT_PERMITTED rather than substituting a period-end denominator.",
       "W07 capital-structure safeguards are consumed unchanged: gross debt comes from capital-structure/1.0.0, net debt is never substituted, and a missing CURRENT_INVESTMENTS (KEC L-039) or PREFERENCE_CAPITAL (Marico L-038) blocks exactly what W07 blocks.",
-      "No evaluated engine declares an index signature."
+      "No evaluated engine declares an index signature.",
+      "One or more required inputs resolved to NOT_APPLICABLE from closed issuer subSegment rules: no value or zero was fabricated, and W11 refuses v1.0.0 execution wherever omitting an inapplicable field would trigger a v1.0.0 neutral default or runtime error."
     ],
     "note": "Readiness only: this report states whether each certified engine’s declared inputs are resolvable from governed IID evidence at the evaluated period. It publishes no score, verdict or recommendation, and it does not execute any engine."
   }

@@ -10,13 +10,14 @@
     },
     "periods": {
       "path": "evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv",
-      "sha256": "efbde0ec7ef6006a374d54dc08fa23161a3ba36e100c287cba986521ab0b3801"
+      "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60"
     }
   },
   "requiredInputs": 13,
-  "requiredResolved": 3,
+  "requiredResolved": 2,
   "blockingRequiredFields": [
     "ebitdaMargin",
+    "revenueGrowth",
     "debtEbitda",
     "evRevenue",
     "fcfYield",
@@ -78,10 +79,12 @@
     },
     "revenueGrowth": {
       "requirement": "REQUIRED",
-      "outcome": "RESOLVED",
-      "value": 9.607951,
-      "unit": "PERCENT",
-      "codes": []
+      "outcome": "DERIVATION_BLOCKED",
+      "value": null,
+      "unit": null,
+      "codes": [
+        "FIELD_DERIVATION_INPUT_MISSING"
+      ]
     },
     "debtEbitda": {
       "requirement": "REQUIRED",
@@ -130,11 +133,11 @@
     },
     "grossMargin": {
       "requirement": "REQUIRED",
-      "outcome": "PERIOD_MISMATCH",
+      "outcome": "INVALID",
       "value": null,
       "unit": null,
       "codes": [
-        "FIELD_PERIOD_MISMATCH"
+        "FIELD_OBSERVED_IN_FUTURE"
       ]
     },
     "rdIntensity": {
@@ -235,12 +238,12 @@
     "enginesNotQualified": 1,
     "enginesNotApplicable": 0,
     "fieldsEvaluated": 23,
-    "fieldsResolved": 3,
+    "fieldsResolved": 2,
     "fieldsUnsupported": 1,
     "fieldsConflicting": 0,
-    "fieldsMissing": 1,
+    "fieldsMissing": 0,
     "fieldsStale": 0,
-    "fieldsInvalid": 7,
+    "fieldsInvalid": 9,
     "fieldsNotApplicable": 2,
     "fieldsNotEvaluated": 0,
     "fieldsOptionalAbsent": 9
@@ -249,13 +252,13 @@
     "schemaVersion": 1,
     "mappingVersion": "issuer-engine-mapping/1.0.0",
     "policyVersion": "issuer-engine-qualification/1.0.0",
-    "mappingDigest": "217c009cea9b8e57b7b9bcecba558cc19b6cc341dde60b920da11aff0348346e",
+    "mappingDigest": "b550cac146a671ae101f22bd8adbb7989c0829acd7c2739b038f842aae7da86e",
     "issuerId": "IN:CIN:L85110KA1981PLC013115",
     "legalName": "Infosys Limited",
     "sector": "Technology",
     "asOf": "2026-10-17",
     "datasetVersion": null,
-    "periodEnd": "2026-03-31",
+    "periodEnd": "2026-09-30",
     "statementScope": "CONSOLIDATED",
     "engines": [
       {
@@ -270,7 +273,7 @@
           "ENGINE_REQUIRED_INPUT_UNRESOLVED"
         ],
         "requiredInputs": 13,
-        "requiredResolved": 3,
+        "requiredResolved": 2,
         "fields": [
           {
             "engineId": "sector.technology",
@@ -394,8 +397,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -420,15 +423,15 @@
                   "name": "REVENUE_FROM_OPERATIONS",
                   "presence": "PRESENT",
                   "reason": null,
-                  "value": 1786500000000,
-                  "periodEnd": "2026-03-31",
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
                   "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY26",
-                  "filingRef": "INFY-INDAS-CONSOL-FY26"
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
                 }
               ]
             },
-            "note": "EBITDA_MARGIN_PCT cannot run: input(s) EBITDA are not present as numbers in 2026-03-31."
+            "note": "EBITDA_MARGIN_PCT cannot run: input(s) EBITDA are not present as numbers in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -437,23 +440,22 @@
             "requirement": "REQUIRED",
             "status": "DERIVED",
             "transformation": "100 × (REVENUE_FROM_OPERATIONS_t − REVENUE_FROM_OPERATIONS_t−1) ÷ REVENUE_FROM_OPERATIONS_t−1",
-            "outcome": "RESOLVED",
-            "value": 9.607951,
-            "unit": "PERCENT",
-            "codes": [],
+            "outcome": "DERIVATION_BLOCKED",
+            "value": null,
+            "unit": null,
+            "codes": [
+              "FIELD_DERIVATION_INPUT_MISSING"
+            ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
-              "presence": "DERIVED",
-              "reason": null,
-              "source": {
-                "kind": "DERIVED",
-                "ref": "w10-derivation/REVENUE_GROWTH_YOY_PCT"
-              },
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "presence": "NOT_COMPUTABLE",
+              "reason": "DERIVATION_NOT_SUPPORTED",
+              "source": null,
+              "filingRef": null,
+              "filedAt": null,
               "sourceClass": null,
               "sourceValue": null,
               "components": [
@@ -461,25 +463,15 @@
                   "name": "REVENUE_FROM_OPERATIONS",
                   "presence": "PRESENT",
                   "reason": null,
-                  "value": 1786500000000,
-                  "periodEnd": "2026-03-31",
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
                   "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY26",
-                  "filingRef": "INFY-INDAS-CONSOL-FY26"
-                },
-                {
-                  "name": "REVENUE_FROM_OPERATIONS",
-                  "presence": "PRESENT",
-                  "reason": null,
-                  "value": 1629900000000,
-                  "periodEnd": "2025-03-31",
-                  "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY25",
-                  "filingRef": "INFY-INDAS-CONSOL-FY25"
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
                 }
               ]
             },
-            "note": "100 × (1786500000000 − 1629900000000) ÷ 1629900000000 across 2025-03-31 → 2026-03-31."
+            "note": "REVENUE_GROWTH_YOY_PCT cannot run: REVENUE_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is QUARTER 2026-09-30; an annual prior is not a like-for-like base for a shorter period."
           },
           {
             "engineId": "sector.technology",
@@ -495,8 +487,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -519,7 +511,7 @@
                 }
               ]
             },
-            "note": "GROSS_DEBT_TO_EBITDA_X cannot run: EBITDA is not present as a number in 2026-03-31."
+            "note": "GROSS_DEBT_TO_EBITDA_X cannot run: EBITDA is not present as a number in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -535,8 +527,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -559,17 +551,17 @@
                 },
                 {
                   "name": "SHARES_OUTSTANDING",
-                  "presence": "MISSING",
-                  "reason": "NOT_REPORTED",
-                  "value": null,
-                  "periodEnd": "2026-03-31",
-                  "basis": null,
-                  "sourceRef": null,
-                  "filingRef": null
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
                 }
               ]
             },
-            "note": "EV_TO_TRAILING_EBITDA_X cannot run: EBITDA is not present as a finite number in 2026-03-31."
+            "note": "EV_TO_TRAILING_EBITDA_X cannot run: EBITDA is not present as a finite number in 2026-09-30."
           },
           {
             "engineId": "sector.technology",
@@ -585,8 +577,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -599,17 +591,27 @@
               "components": [
                 {
                   "name": "SHARES_OUTSTANDING",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 4050360983,
+                  "periodEnd": "2026-09-30",
+                  "basis": "AS_FILED",
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
+                },
+                {
+                  "name": "MARKET_PRICE",
                   "presence": "MISSING",
-                  "reason": "NOT_REPORTED",
+                  "reason": "PRICE_UNAVAILABLE",
                   "value": null,
-                  "periodEnd": "2026-03-31",
+                  "periodEnd": null,
                   "basis": null,
                   "sourceRef": null,
                   "filingRef": null
                 }
               ]
             },
-            "note": "FCF_YIELD_MCAP_PCT cannot run: SHARES_OUTSTANDING is not present as a finite number in 2026-03-31; DILUTED_SHARES is never substituted (PA 036)."
+            "note": "FCF_YIELD_MCAP_PCT cannot run: no R-6 price observation is available for IN:ISIN:INE009A01021 on or before 2026-10-17."
           },
           {
             "engineId": "sector.technology",
@@ -682,14 +684,41 @@
             "requirement": "REQUIRED",
             "status": "MAPPED",
             "transformation": "identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation",
-            "outcome": "PERIOD_MISMATCH",
+            "outcome": "INVALID",
             "value": null,
             "unit": null,
             "codes": [
-              "FIELD_PERIOD_MISMATCH"
+              "FIELD_OBSERVED_IN_FUTURE"
             ],
-            "evidence": null,
-            "note": "TM_GROSS_MARGIN_PCT exists only for period(s) 2026-09-30; the qualified period is 2026-03-31. A metric from another period is not substituted."
+            "evidence": {
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
+              "statementScope": "CONSOLIDATED",
+              "basis": "DERIVED",
+              "presence": "PRESENT",
+              "reason": null,
+              "source": {
+                "kind": "OPERATING_METRIC",
+                "ref": "[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)"
+              },
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
+              "sourceClass": "COMPUTED_FROM_STATEMENTS",
+              "sourceValue": 31.07,
+              "components": [
+                {
+                  "name": "TM_GROSS_MARGIN_PCT",
+                  "presence": "PRESENT",
+                  "reason": null,
+                  "value": 31.07,
+                  "periodEnd": "2026-09-30",
+                  "basis": "DERIVED",
+                  "sourceRef": "OPERATOR_ENTRY:[A] p.2 IFRS Q2 FY27: gross profit 15,301 / revenue 49,244 = 31.07% (operator-computed from reported lines)",
+                  "filingRef": null
+                }
+              ]
+            },
+            "note": "TM_GROSS_MARGIN_PCT was observed at 2026-12-22, after the evaluation clock 2026-10-17."
           },
           {
             "engineId": "sector.technology",
@@ -705,8 +734,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -719,20 +748,20 @@
               "components": [
                 {
                   "name": "RD_EXPENSE_RECOGNISED",
-                  "presence": "PRESENT",
-                  "reason": null,
-                  "value": 18320000000,
-                  "periodEnd": "2026-03-31",
-                  "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY26",
-                  "filingRef": "INFY-INDAS-CONSOL-FY26"
+                  "presence": "MISSING",
+                  "reason": "NOT_REPORTED",
+                  "value": null,
+                  "periodEnd": "2026-09-30",
+                  "basis": null,
+                  "sourceRef": null,
+                  "filingRef": null
                 },
                 {
                   "name": "RD_DEVELOPMENT_CAPITALISED",
                   "presence": "MISSING",
                   "reason": "NOT_REPORTED",
                   "value": null,
-                  "periodEnd": "2026-03-31",
+                  "periodEnd": "2026-09-30",
                   "basis": null,
                   "sourceRef": null,
                   "filingRef": null
@@ -741,15 +770,15 @@
                   "name": "REVENUE_FROM_OPERATIONS",
                   "presence": "PRESENT",
                   "reason": null,
-                  "value": 1786500000000,
-                  "periodEnd": "2026-03-31",
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
                   "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY26",
-                  "filingRef": "INFY-INDAS-CONSOL-FY26"
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
                 }
               ]
             },
-            "note": "RD_INTENSITY_PCT cannot run: RD_DEVELOPMENT_CAPITALISED is not present in 2026-03-31; omitted R&D disclosures are never silently coerced to zero."
+            "note": "RD_INTENSITY_PCT cannot run: RD_EXPENSE_RECOGNISED is not present in 2026-09-30; omitted R&D disclosures are never silently coerced to zero."
           },
           {
             "engineId": "sector.technology",
@@ -765,29 +794,29 @@
               "FIELD_OBSERVED_IN_FUTURE"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "AS_FILED",
               "presence": "PRESENT",
               "reason": null,
               "source": {
                 "kind": "OPERATING_METRIC",
-                "ref": "[B] p.25 top-ten client share FY26 (annual)"
+                "ref": "[C] exv99w04 top-ten client share Q2 FY27 (quarter)"
               },
-              "filingRef": "INFY-INDAS-CONSOL-FY26",
-              "filedAt": "2026-04-23",
+              "filingRef": "INFY-IFRS-CONSOL-FY27-Q2",
+              "filedAt": "2026-10-23",
               "sourceClass": "OPERATOR_ENTERED",
-              "sourceValue": 20.5,
+              "sourceValue": 19.8,
               "components": [
                 {
                   "name": "TM_TOP10_CUSTOMER_PCT",
                   "presence": "PRESENT",
                   "reason": null,
-                  "value": 20.5,
-                  "periodEnd": "2026-03-31",
+                  "value": 19.8,
+                  "periodEnd": "2026-09-30",
                   "basis": "AS_FILED",
-                  "sourceRef": "OPERATOR_ENTRY:[B] p.25 top-ten client share FY26 (annual)",
+                  "sourceRef": "OPERATOR_ENTRY:[C] exv99w04 top-ten client share Q2 FY27 (quarter)",
                   "filingRef": null
                 }
               ]
@@ -808,8 +837,8 @@
               "FIELD_DERIVATION_INPUT_MISSING"
             ],
             "evidence": {
-              "periodEnd": "2026-03-31",
-              "periodStart": "2025-04-01",
+              "periodEnd": "2026-09-30",
+              "periodStart": "2026-07-01",
               "statementScope": "CONSOLIDATED",
               "basis": "DERIVED",
               "presence": "NOT_COMPUTABLE",
@@ -825,7 +854,7 @@
                   "presence": "MISSING",
                   "reason": "NOT_REPORTED",
                   "value": null,
-                  "periodEnd": "2026-03-31",
+                  "periodEnd": "2026-09-30",
                   "basis": null,
                   "sourceRef": null,
                   "filingRef": null
@@ -834,15 +863,15 @@
                   "name": "REVENUE_FROM_OPERATIONS",
                   "presence": "PRESENT",
                   "reason": null,
-                  "value": 1786500000000,
-                  "periodEnd": "2026-03-31",
+                  "value": 492440000000,
+                  "periodEnd": "2026-09-30",
                   "basis": "AS_FILED",
-                  "sourceRef": "FILING:INFY-INDAS-CONSOL-FY26",
-                  "filingRef": "INFY-INDAS-CONSOL-FY26"
+                  "sourceRef": "FILING:INFY-IFRS-CONSOL-FY27-Q2",
+                  "filingRef": "INFY-IFRS-CONSOL-FY27-Q2"
                 }
               ]
             },
-            "note": "CAPEX_TO_REVENUE_PCT cannot run: capital expenditure is not present as a number in 2026-03-31; a missing capex is not nil capex."
+            "note": "CAPEX_TO_REVENUE_PCT cannot run: capital expenditure is not present as a number in 2026-09-30; a missing capex is not nil capex."
           },
           {
             "engineId": "sector.technology",
@@ -966,12 +995,12 @@
       "enginesNotQualified": 1,
       "enginesNotApplicable": 0,
       "fieldsEvaluated": 23,
-      "fieldsResolved": 3,
+      "fieldsResolved": 2,
       "fieldsUnsupported": 1,
       "fieldsConflicting": 0,
-      "fieldsMissing": 1,
+      "fieldsMissing": 0,
       "fieldsStale": 0,
-      "fieldsInvalid": 7,
+      "fieldsInvalid": 9,
       "fieldsNotApplicable": 2,
       "fieldsNotEvaluated": 0,
       "fieldsOptionalAbsent": 9

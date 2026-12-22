@@ -139,6 +139,7 @@ export type QualificationCode =
   | 'FIELD_CROSS_FIELD_VIOLATION'
   | 'FIELD_SELECTOR_UNRESOLVED'
   | 'FIELD_SUBSECTOR_NOT_APPLICABLE'
+  | 'FIELD_METRIC_NOT_REPORTED'
   | 'FIELD_DECISION_FLAG_UNSUPPORTED'
   | 'FIELD_WAIVED_BY_GOVERNANCE'
   | 'FIELD_CONDITIONAL_INPUT_DEFAULTED';
@@ -175,6 +176,7 @@ export const QUALIFICATION_CODE_SEVERITY: Readonly<Record<QualificationCode, 'BL
   FIELD_CROSS_FIELD_VIOLATION: 'BLOCKING',
   FIELD_SELECTOR_UNRESOLVED: 'BLOCKING',
   FIELD_SUBSECTOR_NOT_APPLICABLE: 'LIMITATION',
+  FIELD_METRIC_NOT_REPORTED: 'LIMITATION',
   FIELD_DECISION_FLAG_UNSUPPORTED: 'LIMITATION',
   FIELD_WAIVED_BY_GOVERNANCE: 'LIMITATION',
   FIELD_CONDITIONAL_INPUT_DEFAULTED: 'LIMITATION',
@@ -235,9 +237,33 @@ export interface SubsectorApplicabilityRule {
   readonly rationale: string;
 }
 
+/**
+ * PA 046 Option A (operator ruling 2026-12-22, W10-62): an Ind AS Schedule III
+ * by-nature filer that discloses neither `grossProfit` nor
+ * `COST_OF_REVENUE`/`COST_OF_SERVICES` cannot produce a governed gross-margin
+ * record, so a metric whose record is genuinely absent is explicitly
+ * `NOT_APPLICABLE` — never a zero, never an approximate COGS, never a value
+ * substitution. The rule is metric-scoped (not subsector-scoped): it fires only
+ * after a real `FIELD_METRIC_ABSENT` probe miss, so every other refusal keeps
+ * its own code (stale, post-dated, unit, scope, period) and a filer that DOES
+ * disclose gross profit resolves through the normal single-metric path with the
+ * PERCENT unit, provenance and range guards unchanged. This mirrors the B1
+ * disclosed-absence ruling (`naOnlyWhenAbsent`) at metric level, and the field
+ * is consumed as omitted — `engineOmissionSafety` records the technology
+ * engine's proven multi-pillar renormalisation (TE-008) rather than a neutral
+ * default.
+ */
+export interface MetricAbsentApplicabilityRule {
+  readonly kind: 'METRIC_ABSENT';
+  readonly metricId: MetricId;
+  readonly engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' | 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT';
+  readonly rationale: string;
+}
+
 export type FieldApplicability =
   | { readonly kind: 'ALWAYS' }
-  | SubsectorApplicabilityRule;
+  | SubsectorApplicabilityRule
+  | MetricAbsentApplicabilityRule;
 
 /** How the field's value is obtained from the dataset, if at all. */
 export type FieldSource =

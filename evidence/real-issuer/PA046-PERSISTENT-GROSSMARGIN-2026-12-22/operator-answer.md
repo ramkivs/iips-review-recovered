@@ -54,3 +54,28 @@ No Schedule III grouping, no functional-cost reclassification, no derived substi
 staged before the operator's answer, no filing ingested (an ABSENT verdict needs no ingest —
 `onArrival`'s new-bundle + re-run step applies to a value-path extract, which did not arrive).
 `technology-calibration-*` untouched; REL-1 / S4-R2 / S4-R3 untouched.
+
+## Ruling received — PA 046 Option A APPROVED (2026-12-22)
+
+The operator ruled on the escalated PA decision recorded above: **Option A — add an explicit
+"not reported → `NOT_APPLICABLE`" rule** for Ind AS Schedule III by-nature filers that disclose
+neither `grossProfit` nor `COST_OF_REVENUE`/`COST_OF_SERVICES`, matching the B1 `naOnlyWhenAbsent`
+precedent at metric scope. Consequence 2 above is now **ruled and executed**:
+
+- `qualification/types.ts` gains `MetricAbsentApplicabilityRule` (`kind: 'METRIC_ABSENT'`) and the
+  code `FIELD_METRIC_NOT_REPORTED` (LIMITATION); `resolve.ts` probes the rule's metric with no
+  freshness window and returns NA **only** on a genuine `FIELD_METRIC_ABSENT` — every other refusal
+  keeps its own code, and a disclosed value resolves with the **PERCENT unit, provenance and range
+  guards strictly active** (never derived, never a zero, never a Schedule III substitution).
+- technology `grossMargin` carries the rule (`mapping.ts`; omission safety `SAFE_RENORM_OR_IGNORED`,
+  TE-008 multi-pillar renorm), published by `render.ts`.
+- Proof: `tests/investment/w10-pa046-grossmargin.test.ts` (6 cases) + the D1 harness (32/32):
+  fresh clocks → NA, S4-R6 clock → STALE before the probe, disclosed FY26 30.18 → RESOLVED, and
+  the real Infosys V1 dataset's refusal set drops grossMargin (NA does not block).
+- `field-reconciliation.csv` row 87 + the reconciliation matrix: **A → G** (totals 115 | 71 | 33 | 11);
+  recorded in `W10-62-TECHNOLOGY-FINAL-APPROVALS-2026-12-21.md` and tracker §16.612.
+
+The Persistent (backup HCLTECH) **value-path nomination stands** for any future filer that does
+disclose a gross margin — the disclosed-value path and its guards are exactly what the ruling keeps
+active. The ABSENT verdict for by-nature presentations is now a governed `NOT_APPLICABLE`, not a
+permanent `MISSING` blocker.
