@@ -59,12 +59,15 @@ function mappingDigest(profiles: readonly EngineQualificationProfile[]): string 
   return createHash('sha256').update(canonicalJson(profiles)).digest('hex');
 }
 
-// Bind context to the same annual record that produced the selected view, never a
-// same-date quarter, other scope or as-filed record ahead of a selected restatement.
+// Bind context to the same record that produced the selected view, never a
+// same-date record of a different period type, other scope or as-filed record
+// ahead of a selected restatement. The period type must match the view so a
+// quarter target binds its own quarter record (and a derived TTM view, which has
+// no content record, binds null) instead of borrowing an annual row.
 function selectedPeriod(content: DatasetContent, issuerId: string, view: FinancialPeriodView | null): NormalizedPeriod | null {
   if (view === null) return null;
   return content.periods.find((period) =>
-    period.issuerId === issuerId && period.period.periodType === 'ANNUAL' &&
+    period.issuerId === issuerId && period.period.periodType === view.periodType &&
     period.period.statementScope === view.statementScope && period.period.periodStart === view.periodStart &&
     period.period.periodEnd === view.periodEnd && period.basis === view.basis &&
     period.filingRef === view.filingRef && period.filedAt === view.filedAt,
@@ -147,9 +150,31 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
   // assessment selector's default consolidated preference is unchanged.
   const series = selectSeries(content.periods.filter((period) => period.period.statementScope === policy.requiredStatementScope), issuerId);
   const pinned = request.periodEnd ?? null;
-  const chosen = pinned === null
-    ? series.annual.find((view) => view.statementScope === policy.requiredStatementScope) ?? null
-    : series.annual.find((view) => view.periodEnd === pinned && view.statementScope === policy.requiredStatementScope) ?? null;
+  // Target selection (operator ruling 2026-12-22: quarterly/TTM target support approved):
+  // the freshest governed period at or before the evaluation date is the target, across
+  // ANNUAL, derived TTM and QUARTER rows. On a tie (Q4 shares its end date with the fiscal
+  // year's annual record) ANNUAL wins, then TTM, then QUARTER, so every pinned annual request
+  // and every restated-annual-beats-same-date-quarter case keeps its exact legacy outcome. A
+  // future quarter or TTM is never a candidate — an evaluation cannot target a period that has
+  // not ended — while annuals keep their legacy no-date-filter semantics unchanged. Assessment
+  // (scoring) remains annual-target-only; this change is qualification's.
+  const targetRank: Record<string, number> = { ANNUAL: 0, TTM: 1, QUARTER: 2 };
+  const inPolicyScope = (view: FinancialPeriodView) => view.statementScope === policy.requiredStatementScope;
+  const eligible = (view: FinancialPeriodView) =>
+    inPolicyScope(view) &&
+    (pinned === null || view.periodEnd === pinned) &&
+    (view.periodType === 'ANNUAL' || view.periodEnd <= asOf);
+  const candidates = [
+    ...series.annual,
+    ...(series.ttm === null ? [] : [series.ttm]),
+    ...series.quarterly,
+  ].filter(eligible);
+  candidates.sort((a, b) =>
+    a.periodEnd === b.periodEnd
+      ? targetRank[a.periodType]! - targetRank[b.periodType]!
+      : a.periodEnd < b.periodEnd ? 1 : -1,
+  );
+  const chosen = candidates[0] ?? null;
   if (pinned !== null && chosen === null) {
     throw new IssuerQualificationError(
       'REQUEST_INVALID',
