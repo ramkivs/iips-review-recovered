@@ -17,7 +17,8 @@
  *  3. Mapping status — 13 technology field rows, grossMargin MAPPED with
  *     engineOmissionSafety SAFE_RENORM_OR_IGNORED, rdIntensity MAPPED (execution stays blocked
  *     until RD_DEVELOPMENT_CAPITALISED is established — never 0), nrr present.
- *  4. Reconciliation status — field-reconciliation.csv totals 115 | 71 | 33 | 11 with the
+ *  4. Reconciliation status — field-reconciliation.csv totals 115 | 75 | 29 | 11 (live; the
+ *     Materials Phase 1a suite moved four Materials rows A → G after this wave) with the
  *     grossMargin row closed A → G under Option A; the official gates re-run green
  *     (w10-reconciliation-check, w11-dc-check, w11-phase0 harness 32/32,
  *     w10-pa046-grossmargin.test.ts, roster lint).
@@ -244,7 +245,7 @@ for (const c of rows) {
   else if (s === 'A') tally.A += 1;
   else if (s === 'R') tally.R += 1;
 }
-check('CSV totals 115 | G 71 | A 33 | R 11', tally.total === 115 && tally.G === 71 && tally.A === 33 && tally.R === 11);
+check('CSV totals 115 | G 75 | A 29 | R 11', tally.total === 115 && tally.G === 75 && tally.A === 29 && tally.R === 11);
 const techRows = rows.filter((c) => (c[engineIdx] ?? '') === 'sector.technology');
 check('technology roster has 13 CSV rows', techRows.length === 13);
 const gmCsv = rows.find((c) => (c[inputIdx] ?? '').trim() === 'grossMargin');

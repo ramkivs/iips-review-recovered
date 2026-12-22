@@ -21,6 +21,12 @@ colours; `w10-reconciliation-check` validates them against the registry.
 tests. **Live GRA: `61 / 37 / 18`.** The `58 / 37 / 21` and `60 / 37 / 19` figures elsewhere in this document are
 the state at their dates and are preserved as written.
 
+**Materials Phase 1a (2026-12-22) moved `MM-003`, `MM-005`, `MM-006` and `subsegment` from AMBER to GREEN.** The
+sector suite `tests/regression/materials-acceptance.test.ts` removes the only reason those four rows carried.
+`MM-001` (`APPROVE IN PRINCIPLE`) and `archetype` (consumer not accepted) stay AMBER, `MM-002` and `MM-007` stay
+RED, and no mapping, engine or calibration changed. **Live GRA: `75 / 29 / 11`.** Earlier figures in this document
+are the state at their dates and are preserved as written.
+
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
 ---
@@ -50,8 +56,8 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **71** | 62% |
-| 🟡 AMBER | **33** | 29% |
+| 🟢 GREEN | **75** | 65% |
+| 🟡 AMBER | **29** | 25% |
 | 🔴 RED | **11** | 10% |
 | **Total** | **115** | 100% |
 
@@ -81,7 +87,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Technology (`IES-015`) | `evRevenue` |
 | Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-008` |
 | Auto (`IES-017`) | `AU-001`, `AU-003`, `AU-004`, `AU-005`, `AU-006`, `AU-008` |
-| Materials (`IES-020`) | `MM-001`, `MM-003`, `MM-005`, `MM-006`, `subsegment`, `archetype` |
+| Materials (`IES-020`) | `MM-001`, `archetype` |
 
 ### 1.3 GREEN inputs (closed at the contract layer)
 
@@ -97,7 +103,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
 | Technology (`IES-015`) | `subsegment`, `archetype`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `rdIntensity`, `customerConcentration`, `capexIntensity`, `grossMargin` |
-| Materials (`IES-020`) | `MM-004`, `MM-008` |
+| Materials (`IES-020`) | `MM-003`, `MM-004`, `MM-005`, `MM-006`, `MM-008`, `subsegment` |
 
 ---
 
@@ -117,8 +123,8 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.technology` | `IES-015` | 13 | 12 | 1 | 0 | 0 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
-| `sector.materials` | `IES-020` | 10 | 2 | 6 | 2 | 2 |
-| **Total** | | **115** | **71** | **33** | **11** | **11** |
+| `sector.materials` | `IES-020` | 10 | 6 | 2 | 2 | 2 |
+| **Total** | | **115** | **75** | **29** | **11** | **11** |
 
 Seven engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking and insurance are all GREEN; the other five are GREEN or AMBER.
 
@@ -352,19 +358,19 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 104 | `AU-007` | Dealer network | UNMAPPED → UNMAPPED | PA 057 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:631` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 057 REJECT CURRENT METRIC; `PA-PH-A-18` removal approved (policy); removal unimplemented. |
 | 105 | `AU-008` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:647` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 
-### 4.13 `sector.materials` — Materials (`IES-020`): 10 required · 🟢 2 · 🟡 6 · 🔴 2
+### 4.13 `sector.materials` — Materials (`IES-020`): 10 required · 🟢 6 · 🟡 2 · 🔴 2
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | 106 | `MM-001` | Commodity price trend | UNMAPPED → MAPPED | PA 058 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:2250` · `operatingMetrics.ts:MM_COMMODITY_PRICE_INDEX` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 | 107 | `MM-002` | Production volume | UNMAPPED → CONFLICT | PA 059 `APPROVE WITH RESTRICTIONS`; Batch 3 | `mapping.ts:2268` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 059 APPROVE WITH RESTRICTIONS; `PA-B4-CAL-059` / `PA-B4-NA-10` approved; blocked pending Materials v2.0.0 acceptance and the diversified `NOT_APPLICABLE` path. |
-| 108 | `MM-003` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2286` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
+| 108 | `MM-003` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2286` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · materials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 109 | `MM-004` | ROCE | UNMAPPED → DERIVED | `G-3.Materials` / `PHASEA-IMPL-G3-MATERIALS-V3` (2026-12-08) implementing `PA-PH-A-06 §12.1(2)` | `mapping.ts` `MM-004` → `DERIVED ROCE_CLOSING_PCT`; `MaterialsScoreEngineV3.ts` band `MM-004` | g3-materials-mm004-mm008 (32 tests, pinned) | implemented · v3.0.0 calibration · PENDING_VERIFICATION | 🟢 G | Approved cyclical ladder `<8:40 / 8–14:60 / 14–20:75 / ≥20:90` bound to `ROCE_CLOSING_PCT` under the granted tranche. | None at the contract layer. Engine not routable; refuses until `allowClosingBalanceRatioDerivations=true`. |
-| 110 | `MM-005` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2317` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
-| 111 | `MM-006` | Reserve life | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2334` · `operatingMetrics.ts:MM_RESERVE_LIFE` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
+| 110 | `MM-005` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2317` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · materials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
+| 111 | `MM-006` | Reserve life | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2334` · `operatingMetrics.ts:MM_RESERVE_LIFE` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · materials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 112 | `MM-007` | Cost position | CONFLICT → CONFLICT | PA 061 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:2349` · `operatingMetrics.ts:MM_COST_POSITION` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 061 REJECT CURRENT METRIC; `PA-PH-A-19` Option B clean removal approved (policy); removal unimplemented. |
 | 113 | `MM-008` | Valuation | UNMAPPED → DERIVED | `G-3.Materials` / `PHASEA-IMPL-G3-MATERIALS-V3` (2026-12-08) implementing `PA-PH-A-06 §12.1(1)` | `mapping.ts` `MM-008` → `DERIVED EV_TO_TRAILING_EBITDA_X`; `MaterialsScoreEngineV3.ts` subsegment bands | g3-materials-mm004-mm008 (32 tests, pinned) | implemented · v3.0.0 calibration · PENDING_VERIFICATION | 🟢 G | Undeclared single multiple replaced by subsegment EV/EBITDA ladders (steel/aluminium, cement, diversified). | None at the contract layer. Engine not routable; `MM-008` refuses without a declared subsegment. |
-| 114 | `subsegment` | Materials subsegment | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2381` · `fundamentals/types.ts` (subsector) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
+| 114 | `subsegment` | Materials subsegment | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2381` · `fundamentals/types.ts` (subsector) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · materials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 115 | `archetype` | Materials archetype | CONDITIONAL/UNMAPPED → MAPPED | `PA-PH-A-20(a)` (marks the row REQUIRED) + `G-2c` execution grant | `mapping.ts:2400` · `fundamentals/types.ts` (archetype) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · phase-a-materials-archetype | grant-scoped · implemented · tested | 🟡 A | Authorised by `PA-PH-A-20(a)` and executed under `G-2c`; the resolver is tested, but its consumer (the v2.0.0 Materials engine) is `PENDING_VERIFICATION` and the engine still carries MM-002/004/007/008. | Fold into the v2.0.0/v3.0.0 acceptance step; no separate resolver work remains. |
 
 ---
@@ -408,7 +414,7 @@ So the architecture is **approved and physically realised, and deliberately unre
 | 3 | **Batch 4 corrections approved, implementation unauthorised** (`TL-005`, `AU-002`, `MM-002`) | 3 rows | Explicit Batch 4 implementation authorisation + `v2.0.0` acceptance | **DC** |
 | 4 | **Batch 6 replacements/removals** — 3 approved but not enacted, 3 unresolved | 6 rows | Enact `A-16`..`A-19`; rule 016, 030, 049 | **DD** |
 | 5 | **No accepted real-issuer result anywhere** | all 115 | EV corpora + issuer qualification; `EV-1` alone is still unassembled | **DE** (EV-1 capture) |
-| 6 | **Three engines have no sector acceptance suite** (`telecom`, `auto`, `materials`) | 13 AMBER rows | Add `<sector>-acceptance` suites or record why the pinned Batch 4 test suffices | **DF** |
+| 6 | **Two engines have no sector acceptance suite** (`telecom`, `auto`; `materials` gained one 2026-12-22) | 8 AMBER rows | Add `<sector>-acceptance` suites or record why the pinned Batch 4 test suffices | **DF** |
 | 7 | **`v2.0.0` not accepted** — `8/8` `PENDING_VERIFICATION`; `PA-B4-QUAL-01` not passed | 8 engines | Part D qualification gate | **DG** |
 
 **Sequencing.** `DA` and `DD` are methodology; `DB`/`DC`/`DG` are implementation-and-acceptance; `DE` is evidence. Only `DE` touches the numeric problem the whole exercise exists to solve, and it is the one item that cannot be done inside this repository.

@@ -126,11 +126,12 @@ check(
 /* The live totals row tracks the registry: 116 | 68 | 36 | 12 at Wave-1C; b9415743 (Phase-0)
  * moved archetype + rdIntensity A -> G (70 / 34 / 12); the PA 049 Option A flip of 2026-12-22
  * retired the usageGrowth required row (115 | 70 | 34 | 11, blocked 12 -> 11). PA 046 Option A
- * (2026-12-22) closed grossMargin A -> G (115 | 71 | 33 | 11). */
+ * (2026-12-22) closed grossMargin A -> G (115 | 71 | 33 | 11). The Materials sector suite (Phase 1a,
+ * 2026-12-22) closed MM-003, MM-005, MM-006 and subsegment A -> G (115 | 75 | 29 | 11). */
 check('reconciliation still publishes 115 required', /\*\*Total\*\* \| \| \*\*115\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-PA-046-Option-A totals 115 / 71 / 33 / 11',
-  /\| \*\*115\*\* \| \*\*71\*\* \| \*\*33\*\* \| \*\*11\*\* \|/.test(recon),
+  'reconciliation publishes the post-Materials-Phase-1a totals 115 / 75 / 29 / 11',
+  /\| \*\*115\*\* \| \*\*75\*\* \| \*\*29\*\* \| \*\*11\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
