@@ -42,7 +42,7 @@ import {
   stateViolations,
 } from './lib/w11deGate';
 import {
-  buildPinManifestCurrentV14,
+  buildPinManifestCurrentV15,
   livePinManifestArtifact,
   stableStringify,
 } from './lib/w11dcEvidence';
@@ -398,7 +398,7 @@ function main(): void {
     revision: number;
     entries: ReadonlyArray<{ path: string; sha256: string }>;
   }>(livePinManifestArtifact().path);
-  const manifestLive = buildPinManifestCurrentV14();
+  const manifestLive = buildPinManifestCurrentV15();
   const manifestPinChecks = liveManifestFile.entries.map((entry) => {
     const actual = sha256File(entry.path);
     return {

@@ -1337,6 +1337,12 @@ function insuranceDescriptor(): Wave3Descriptor {
   const general: Record<string, unknown> = { ...INS_LIFE };
   delete general['IM-003'];
   delete general['IM-004'];
+  /* Rev-10 governed NA shapes (PA act 2026-12-22): R1 life without IM-001; R2 non-life without
+   * IM-001's pair-mates IM-003/IM-004 and without IM-005 (IM-001 stays scored for non-life). */
+  const lifeNoCombined: Record<string, unknown> = { ...INS_LIFE };
+  delete lifeNoCombined['IM-001'];
+  const generalNoPersist: Record<string, unknown> = { ...general };
+  delete generalNoPersist['IM-005'];
   return {
     engineId: 'sector.insurance',
     engineClass: 'InsuranceScoreEngineV3',
@@ -1375,6 +1381,20 @@ function insuranceDescriptor(): Wave3Descriptor {
         dropped: ['IM-003', 'IM-004'],
         input: general,
         raw: { subSegment: 'general', notApplicableFields: ['IM-003', 'IM-004'] },
+      },
+      {
+        /* R1 (Rev-10): life insurer, IM-001 NOT_APPLICABLE — underwriting reads the expense band
+         * alone; every pillar stays active and the composite renormalises over 1.00. */
+        dropped: ['IM-001'],
+        input: lifeNoCombined,
+        raw: { subSegment: 'life', notApplicableFields: ['IM-001'] },
+      },
+      {
+        /* R2 (Rev-10): non-life insurer, IM-005 NOT_APPLICABLE with the pair — growth and
+         * persistency omitted, profitability reads bandRoe(9) alone, composite over 0.65. */
+        dropped: ['IM-003', 'IM-004', 'IM-005'],
+        input: generalNoPersist,
+        raw: { subSegment: 'general', notApplicableFields: ['IM-003', 'IM-004', 'IM-005'] },
       },
     ],
     defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
@@ -2481,6 +2501,82 @@ export function buildPinManifestCurrentV14(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 15** — Rev-10 insurance E-06 entry, 2026-12-22.
+ *
+ * Revision 15 is a **content** revision, not a membership revision: the 25 pinned paths and their roles
+ * are unchanged from Revision 14. Exactly one pinned blob moves: `InsuranceScoreEngineV3.ts`, for the
+ * governed NOT_APPLICABLE extension (R1 life `IM-001`; R2 non-life `IM-005` with the pair) admitted by
+ * the PA act of 2026-12-22 and bounded in the gate as IN-R3 (13.5) / IN-R4 (7.6). Scored paths are
+ * value-identical — the acceptance descriptor's pair-only NA composite is unchanged (75.6) — so this
+ * reissue moves the guard surface only. Revision 14 stays frozen in the rev5 directory as the
+ * supersession record; it is never rewritten.
+ *
+ * Scope honesty: nothing here certifies, qualifies or routes anything. `sector.insurance` moves to
+ * VERIFIED only through its own verification record under Gate Revision 10, never by this pin.
+ */
+export function buildPinManifestCurrentV15(): PinManifestRev5 {
+  /* Revision 15 supersedes Revision 14. The digest of record is READ from the frozen Revision 14
+   * artifact, never typed. Revision 14 stays byte-identical on disk as the supersession record. */
+  const REV14_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 15 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV10' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — INSURANCE NA GOVERNANCE R1/R2 / PA-W11-VER-01 REV 10 / ACCEPTANCE REV 11' as const,
+    supersedes: {
+      digest: REV14_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV5',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-14 and Batch 4 Choice 2a)',
+      'no change to the other 24 A13-pinned v3 engine or calibration files (only InsuranceScoreEngineV3.ts moves, for the R1/R2 governed NOT_APPLICABLE extension)',
+      'no change to band thresholds, score values, pillar weights, or ratified ladders in any sector calibration',
+      'no waiver or relaxation of V-08 (RD-01), V-09 HM-010-fee-mix (RD-02), or V-10 (RD-04) — those real-data/cohort gaps remain strictly unwaived',
+      'insurance-calibration-3.0.0.json is NOT modified and remains frozen history',
+      'no engine is certified, qualified or routable by this manifest: registry posture moves only through verification records under the gate (sector.insurance is VERIFIED by its own record, not by this pin)',
+    ],
+    appliedChanges: [
+      'Revision 15 keeps the exact Revision 14 membership of 25 pinned paths and moves exactly one pinned blob: InsuranceScoreEngineV3.ts (7bdd795b -> 019c03cd, SHA-256 019c03cd010a035afa2956293c2dee120718fe7bc1914a1d31ab1bbc9c5c89dd)',
+      'R1/R2 governed NOT_APPLICABLE extension: the guard admits exactly [], [IM-001] (life combined-ratio absent; underwriting reads the expense band alone, IN-R3 bound 13.5), [IM-003, IM-004] (non-life pair, renormalised over 0.80) and [IM-003, IM-004, IM-005] (non-life persistency absent; persistency omitted, profitability reads bandRoe(9) alone, composite over 0.65, IN-R4 bound 7.6); every other combination fails closed as ungoverned-na-shape. Scored paths are value-identical to Revision 14 content',
+      'issued as the companion manifest to Acceptance Evidence Revision 11 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/',
+      'accompanies PA-W11-VER-01 Gate Revision 10 (sector.insurance E-06 entry: 8 sealed observations, dataset aa3cedcd…; IN-R1 BOUNDED 0, IN-R2 BOUNDED 5.4, IN-R3 BOUNDED 13.5, IN-R4 BOUNDED 7.6; Revision 9 archived byte-for-byte)',
+      'accompanies EngineRegistry.ts v3 metadata update (sector.insurance VERIFIED via verification-record-insurance-2026-12-22 under Gate Revision 10), re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 14 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
 /* ------------------------------------------------------------------ */
 /* The LIVE generation — resolved from the artifact of record, not a   */
 /* hand-maintained constant.                                           */
@@ -2491,7 +2587,7 @@ export function buildPinManifestCurrentV14(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV14` and `scripts/w11-de-rev5-evidence.ts`), */
+/* (see `buildPinManifestCurrentV15` and `scripts/w11-de-rev10-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -2501,7 +2597,7 @@ export function buildPinManifestCurrentV14(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

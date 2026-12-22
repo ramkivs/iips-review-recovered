@@ -5,9 +5,10 @@
  * Verifies the four clean G-3 v3 generations end to end through the governed adapter:
  *   - W-R2 registry posture: four new CERTIFIED_ENGINES_V3 entries on
  *     PA-W11-VER-01 — sector.capital-markets entered VERIFIED at Revision 8
- *     (VR capital-markets-2026-12-22) and sector.energy VERIFIED at Revision 9
- *     (VR energy-2026-12-22, SS16.635), the other two remain
- *     PENDING_VERIFICATION; zero CERTIFIED among them, every v3 entry
+ *     (VR capital-markets-2026-12-22), sector.energy VERIFIED at Revision 9
+ *     (VR energy-2026-12-22, SS16.635) and sector.insurance VERIFIED at
+ *     Revision 10 (VR insurance-2026-12-22, SS16.638); sector.utilities
+ *     remains PENDING_VERIFICATION; zero CERTIFIED among them, every v3 entry
  *     non-routable and non-live-qualifiable; sector.hospitality keeps its
  *     VERIFIED (VR v4) posture untouched.
  *   - listEngines('3.0') lists the seven registered v3 entries.
@@ -20,9 +21,10 @@
  *     '1.0' behaviour for these sectors is unchanged.
  *
  * Registration + wiring is NOT verification: no Wave-3 entry here is CERTIFIED, and
- * liveQualificationAllowed stays false even for the VERIFIED entries; the two
- * PENDING_VERIFICATION entries remain unverified until PA-W11-VER-01 passes
- * on a frozen E-06/EV-2/EV-3 corpus (see qualification/wave3-e06-corpus-spec.json).
+ * liveQualificationAllowed stays false even for the VERIFIED entries; the one
+ * PENDING_VERIFICATION entry (sector.utilities) remains unverified until
+ * PA-W11-VER-01 passes on a frozen E-06/EV-2/EV-3 corpus (see
+ * qualification/wave3-e06-corpus-spec.json).
  */
 
 import { test } from 'node:test';
@@ -39,7 +41,7 @@ import {
 const adapter = new EngineApiAdapter();
 
 const WAVE3 = [
-  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
+  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'VERIFIED' as const },
   { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'PENDING_VERIFICATION' as const },
   { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const },
   { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'VERIFIED' as const },
@@ -67,7 +69,7 @@ const EN_UPSTREAM: Record<string, unknown> = {
   roce: 15, evEbitda: 9,
 };
 
-test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED (Rev 9), two PENDING_VERIFICATION entries on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
+test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED (Rev 9), insurance VERIFIED (Rev 10), one PENDING_VERIFICATION entry on PA-W11-VER-01, nothing CERTIFIED or routable', () => {
   for (const expected of WAVE3) {
     const entry = getEngineEntryV3(expected.engineId);
     assert.ok(entry, `${expected.engineId} must be registered in CERTIFIED_ENGINES_V3`);
@@ -119,7 +121,7 @@ test("execute '3.0' on sector.insurance runs the v3 plugin (life book, IM-007 ba
   });
   assert.equal(res.state, 'COMPLETED');
   assert.equal(res.engineVersion, '3.0.0', 'the answer comes from v3.0.0, never a v1/v2 substitute');
-  assert.equal(res.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(res.verificationStatus, 'VERIFIED', 'sector.insurance flipped VERIFIED under PA-W11-VER-01 Rev 10 (SS16.638)');
   assert.equal(res.provenance.calibrationProfile, 'insurance-calibration-3.0.0');
   assert.equal(res.composite, 75);
   assert.equal(res.verdict, 'Buy');

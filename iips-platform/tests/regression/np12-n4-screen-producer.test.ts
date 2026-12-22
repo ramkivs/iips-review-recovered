@@ -1177,7 +1177,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Healthcare E-06 (W11-EV-HEALTHCARE-E06, 2026-12-21): sector.healthcare flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR healthcare-2026-12-21 (VERIFIED WITH LIMITATIONS; HC-R1 bound 90 / HC-R2 bound 25 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Capital-markets E-06 (W11-EV-CAPITAL-MARKETS-E06, 2026-12-22, PA-W11-VER-01 Rev 8): sector.capital-markets flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR capital-markets-2026-12-22 (VERIFIED WITH LIMITATIONS; CMK-R1 bound 3.0 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Energy verification (SS16.635, 2026-12-22, PA-W11-VER-01 Rev 9): sector.energy flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS; EN-R1 bound 5.3 / LIM-V09-SINGLE-SIDED bound 1 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: 'd3da19e2c74ee317428809cc99f0db574865773c',
+    // Insurance verification (SS16.638, 2026-12-22, PA-W11-VER-01 Rev 10): sector.insurance flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR insurance-2026-12-22 (VERIFIED WITH LIMITATIONS; IN-R1 bound 0 / IN-R2 bound 5.4 / IN-R3 bound 13.5 / IN-R4 bound 7.6 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: 'b907e6c5a9b1ff3856afa4398a1736c0c91b1a21',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1341,7 +1342,7 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // v3.0.0 generation for `IM-007` only. Three additive files; no existing pin moved. This is the first
   // membership change since Revision 6 — Revision 7 and Revision 8 were content-only.
   'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts':
-    '41795a6976848a7ab23b986669dc00bd3267f3c4',
+    'cd94e7ae54c6a8a9b9028d2e42148d5511fd3c6d', /* Gate Rev 10 (2026-12-22): NA-guard extension (`[]`/`[IM-001]`/`[IM-003,IM-004,IM-005]` admitted; manifest Rev 15) */
   'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts':
     '67e0a5278e387092a3442a61fd98c10481be80d1',
   'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':

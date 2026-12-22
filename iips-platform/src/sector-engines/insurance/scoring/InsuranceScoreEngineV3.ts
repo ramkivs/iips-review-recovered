@@ -17,6 +17,22 @@
  *  - every refusal: absent or non-finite input, negative input, a contradictory subSegment, an unauthorised
  *    NA field, and a lone half of the paired NA declaration.
  *
+ * ## Governed NOT_APPLICABLE extension (Rev-10 insurance E-06 entry, PA act 2026-12-22)
+ *
+ * Two further governed shapes, admitted by the guard and bounded in the gate as IN-R3 / IN-R4:
+ *
+ *  - **R1 life** — `IM-001` declared `NOT_APPLICABLE` (a life insurer has no combined ratio): the
+ *    underwriting pillar reads the expense band alone instead of `0.60 × combined + 0.40 × expense`.
+ *    Bound IN-R3 = 13.5 (0.30 × 0.60 × max rung gap 75).
+ *  - **R2 non-life** — `IM-005` declared `NOT_APPLICABLE` alongside the pair (persistency undisclosed
+ *    for the general line): the persistency pillar is omitted, profitability reads `bandRoe(9)` alone,
+ *    and the composite renormalises over 0.65. Bound IN-R4 = 7.6 on the sealed ICICIGI set.
+ *
+ * The guard admits *exactly* these shapes — `[]`, `[IM-001]`, `[IM-003, IM-004]`,
+ * `[IM-003, IM-004, IM-005]` — and refuses every other combination as `ungoverned-na-shape`, so no
+ * omission renormalises silently. Scored paths (empty NA set; the original pair-only set) are
+ * value-identical to the pre-extension engine.
+ *
  * ## What v3.0.0 deliberately does NOT carry forward
  *
  * v1.0.0 substitutes a **neutral `50`** when `IM-007` is absent. v3.0.0 **refuses** instead. A missing input
@@ -41,7 +57,7 @@ export interface InsurancePillarsV3 {
   underwriting: number;
   solvency: number;
   growth: number | null;
-  persistency: number;
+  persistency: number | null;
   profitability: number;
 }
 
@@ -123,7 +139,7 @@ const NA_SUBSECTORS = new Set([
   'multi-line',
   'composite-non-life',
 ]);
-const ALLOWED_NA_FIELDS = new Set(['IM-003', 'IM-004']);
+const ALLOWED_NA_FIELDS = new Set(['IM-001', 'IM-003', 'IM-004', 'IM-005']);
 
 export class InsuranceScoreEngineV3 {
   constructor(private readonly calibration: InsuranceCalibrationProfileV3) {}
@@ -134,7 +150,23 @@ export class InsuranceScoreEngineV3 {
     guard?: InsuranceGuardContextV3,
   ): InsuranceScoreResultV3 {
     const { notApplicableFields } = this.validateGuard(rawInput, guard);
-    const nonLifeNa = notApplicableFields.length === 2; // ['IM-003', 'IM-004']
+    /* Governed NOT_APPLICABLE shapes on sector.insurance (validateGuard admits exactly these):
+     *   []                                  scored (life or non-life by supplied fields)
+     *   ['IM-001']                          R1 life — the combined ratio is structurally absent for a
+     *                                       life insurer; underwriting reads the expense band alone
+     *   ['IM-003', 'IM-004']                non-life pair — growth omitted, renormalise over 0.80
+     *   ['IM-003', 'IM-004', 'IM-005']      R2 non-life — persistency omitted too; profitability reads
+     *                                       bandRoe(9) alone and the weights renormalise over 0.65   */
+    const nonLifeNa = notApplicableFields.includes('IM-003'); // the pair is validated whole
+    const lifeCombinedNa = notApplicableFields.includes('IM-001');
+    const persistencyNa = notApplicableFields.includes('IM-005');
+
+    if (lifeCombinedNa && (rawInput['IM-001'] !== undefined || metrics['IM-001'] !== undefined)) {
+      throw new Error('na-field-value-contradiction: IM-001 declared NOT_APPLICABLE but a value was supplied');
+    }
+    if (persistencyNa && (rawInput['IM-005'] !== undefined || metrics['IM-005'] !== undefined)) {
+      throw new Error('na-field-value-contradiction: IM-005 declared NOT_APPLICABLE but a value was supplied');
+    }
 
     const requireFinite = (id: string): number => {
       const v = metrics[id];
@@ -144,25 +176,29 @@ export class InsuranceScoreEngineV3 {
       return v;
     };
 
-    const im001 = requireFinite('IM-001');
+    const im001 = lifeCombinedNa ? undefined : requireFinite('IM-001');
     const im002 = requireFinite('IM-002');
-    const im005 = requireFinite('IM-005');
+    const im005 = persistencyNa ? undefined : requireFinite('IM-005');
     const im007 = requireFinite('IM-007');
 
-    if (im001 < 0) throw new Error(`invalid-negative IM-001: ${im001}`);
+    if (im001 !== undefined && im001 < 0) throw new Error(`invalid-negative IM-001: ${im001}`);
     if (im002 < 0) throw new Error(`invalid-negative IM-002: ${im002}`);
     if (im007 < 0) throw new Error(`invalid-negative IM-007: ${im007}`);
 
-    const combined = bandCombined(im001);
+    const combined = im001 === undefined ? null : bandCombined(im001);
     const solvency = bandSolvency(im002);
-    const persist = bandPersist(im005);
+    const persist = im005 === undefined ? null : bandPersist(im005);
 
     /* PA-W11-SCORE-07. This is the ONLY expression that differs from v2.0.0. The frozen transform
      * `100 - Math.min(100, im007 * 2)` is not called, not approximated and not preserved here. */
     const expense = this.band(this.calibration.expenseRatioFamily, im007);
 
-    const underwriting = r2(0.6 * combined + 0.4 * expense);
-    const profitability = r2(0.6 * bandRoe(9) + 0.4 * persist);
+    /* R1: with IM-001 NOT_APPLICABLE there is no combined band to blend — underwriting is the expense
+     * band alone (the IM-007 family this generation exists to read). R2: with IM-005 NOT_APPLICABLE
+     * there is no persistency band to blend — profitability is the constant bandRoe(9) alone. Both
+     * readings are the diagnosed distortion the gate bounds as IN-R3 / IN-R4; neither is silent. */
+    const underwriting = combined === null ? r2(expense) : r2(0.6 * combined + 0.4 * expense);
+    const profitability = persist === null ? r2(bandRoe(9)) : r2(0.6 * bandRoe(9) + 0.4 * persist);
 
     if (nonLifeNa) {
       if (
@@ -173,32 +209,38 @@ export class InsuranceScoreEngineV3 {
       ) {
         throw new Error('na-field-value-contradiction: IM-003 and IM-004 declared NOT_APPLICABLE but values were supplied');
       }
+      const persistScore = persist === null ? null : r2(persist);
       const pillars: InsurancePillarsV3 = {
         underwriting,
         solvency: r2(solvency),
         growth: null,
-        persistency: r2(persist),
+        persistency: persistScore,
         profitability,
       };
-      // Paired PA-B4-NA-05/06: omit growth (0.20) and renormalise remaining 4 weights over 0.80.
-      const composite = r2(
-        (pillars.underwriting * 0.3 +
-          pillars.solvency * 0.2 +
-          pillars.persistency * 0.15 +
-          pillars.profitability * 0.15) /
-          0.8,
-      );
+      /* Paired PA-B4-NA-05/06: omit growth (0.20) and renormalise the remaining 4 weights over 0.80.
+       * R2 (IM-005 also NOT_APPLICABLE): persistency (0.15) is omitted too — profitability already
+       * reads bandRoe(9) alone above — and the remaining weights renormalise over 0.65. */
+      const composite =
+        persistScore === null
+          ? r2((pillars.underwriting * 0.3 + pillars.solvency * 0.2 + pillars.profitability * 0.15) / 0.65)
+          : r2(
+              (pillars.underwriting * 0.3 +
+                pillars.solvency * 0.2 +
+                persistScore * 0.15 +
+                pillars.profitability * 0.15) /
+                0.8,
+            );
       return deepFreeze({
         pillars,
         activeScores: {
           underwriting: pillars.underwriting,
           solvency: pillars.solvency,
-          persistency: pillars.persistency,
+          ...(persistScore === null ? {} : { persistency: persistScore }),
           profitability: pillars.profitability,
         },
         composite,
-        notApplicableFields: ['IM-003', 'IM-004'],
-        omittedPillars: ['growth'],
+        notApplicableFields: persistScore === null ? ['IM-003', 'IM-004', 'IM-005'] : ['IM-003', 'IM-004'],
+        omittedPillars: persistScore === null ? ['growth', 'persistency'] : ['growth'],
         expenseRatioScore: expense,
       });
     }
@@ -212,11 +254,18 @@ export class InsuranceScoreEngineV3 {
     const vnbScore = marginPct >= 20 ? 90 : marginPct >= 10 ? 70 : marginPct >= 0 ? 50 : 20;
     const growth = r2(0.5 * ape + 0.5 * vnbScore);
 
+    /* Persistency omission is governed only inside the non-life R2 set, which returned above; the
+     * life path (scored, or R1 with IM-001 NOT_APPLICABLE) always carries a scored IM-005. */
+    if (persist === null) {
+      throw new Error('ungoverned-persistency-omission: IM-005 NOT_APPLICABLE outside the R2 non-life set');
+    }
+    const persistScore = r2(persist);
+
     const pillars: InsurancePillarsV3 = {
       underwriting,
       solvency: r2(solvency),
       growth,
-      persistency: r2(persist),
+      persistency: persistScore,
       profitability,
     };
 
@@ -224,7 +273,7 @@ export class InsuranceScoreEngineV3 {
       pillars.underwriting * 0.3 +
         pillars.solvency * 0.2 +
         growth * 0.2 +
-        pillars.persistency * 0.15 +
+        persistScore * 0.15 +
         pillars.profitability * 0.15,
     );
 
@@ -234,11 +283,11 @@ export class InsuranceScoreEngineV3 {
         underwriting: pillars.underwriting,
         solvency: pillars.solvency,
         growth,
-        persistency: pillars.persistency,
+        persistency: persistScore,
         profitability: pillars.profitability,
       },
       composite,
-      notApplicableFields: [],
+      notApplicableFields: lifeCombinedNa ? ['IM-001'] : [],
       omittedPillars: [],
       expenseRatioScore: expense,
     });
@@ -335,18 +384,30 @@ export class InsuranceScoreEngineV3 {
         throw new Error(`unauthorized-na-field: ${field} is not authorized on sector.insurance`);
       }
     }
-    if (effectiveNa.length === 1) {
+    const hasIm003 = effectiveNa.includes('IM-003');
+    const hasIm004 = effectiveNa.includes('IM-004');
+    if (hasIm003 !== hasIm004) {
       throw new Error(
         `paired-na-fields-required: IM-003 and IM-004 must BOTH be declared NOT_APPLICABLE together (got [${effectiveNa.join(', ')}])`,
       );
     }
-    if (effectiveNa.length > 0) {
+    if (hasIm003) {
       if (resolvedSub === null) {
         throw new Error('selector-missing: subSegment required when declaring IM-003/IM-004 NOT_APPLICABLE');
       }
       if (!NA_SUBSECTORS.has(resolvedSub)) {
         throw new Error(`na-field-not-permitted-for-subsector: IM-003/IM-004 are NOT_APPLICABLE only for non-life subsegments (got ${resolvedSub})`);
       }
+    }
+    /* The governed shapes (Rev-10 insurance E-06 entry, PA act 2026-12-22): exactly [], [IM-001]
+     * (R1 life), [IM-003, IM-004] (non-life pair) or [IM-003, IM-004, IM-005] (R2 non-life). Any
+     * other combination is an ungoverned omission and fails closed rather than renormalising
+     * silently — the distortion of each governed shape is bounded in the gate (IN-R3 / IN-R4). */
+    const governedShape = effectiveNa.join(',');
+    if (!['', 'IM-001', 'IM-003,IM-004', 'IM-003,IM-004,IM-005'].includes(governedShape)) {
+      throw new Error(
+        `ungoverned-na-shape: [${effectiveNa.join(', ')}] is not a governed NOT_APPLICABLE set on sector.insurance`,
+      );
     }
 
     return { subSegment: resolvedSub, notApplicableFields: effectiveNa };

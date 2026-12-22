@@ -1,0 +1,53 @@
+{
+  "summaryId": "insurance-e06-summary",
+  "status": "STAGED_AT_FLOOR",
+  "sealedAt": "2026-12-22",
+  "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json",
+  "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
+  "observations": 8,
+  "composites": {
+    "LIC-FY23": 71.5,
+    "LIC-FY24": 71.5,
+    "LIC-FY25": 79,
+    "LIC-FY26": 81,
+    "ICICIGI-FY23": 61.4,
+    "ICICIGI-FY24": 61.4,
+    "ICICIGI-FY25": 61.4,
+    "ICICIGI-FY26": 61.4
+  },
+  "floorsActual": {
+    "observations": 8,
+    "fiscalYears": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+    ],
+    "familiesExercised": 6,
+    "subSegments": [
+      "life",
+      "general"
+    ],
+    "genuineNotApplicableRecords": 8,
+    "genuineNotApplicableFieldInstances": 16
+  },
+  "blockers": [],
+  "residuals": {
+    "IN-R1": {
+      "bound": 0,
+      "combos": 72
+    },
+    "IN-R2": {
+      "bound": 5.4,
+      "empiricalVsConstantMaximum": 2.7
+    },
+    "IN-R3": {
+      "bound": 13.5,
+      "empiricalEqualsStructural": true
+    },
+    "IN-R4": {
+      "bound": 7.6
+    }
+  },
+  "readinessVerdict": "READY_FOR_REV10_FREEZE"
+}
