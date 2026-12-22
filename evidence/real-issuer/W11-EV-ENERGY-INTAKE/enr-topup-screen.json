@@ -1,0 +1,192 @@
+{
+  "screenId": "ENR-TOPUP-SCREEN-2026-12-22",
+  "actRefs": [
+    "ENR-BASIS-ACT-2026-12-22 (R1-R5)",
+    "ENR-DOWNSTREAM-SCOPE-2026-12-22 (upstream_only)"
+  ],
+  "date": "2026-12-22",
+  "method": "Web screen (SS16.604 shape): print-presence evidence from issuer/result sources before custody spend; custody itself operator-executed to evidence branch successor with SHA-256 pins (F1).",
+  "poolArithmetic": {
+    "alreadySwept": "5 INCLUDED_PENDING_PRICE (ONG-FY24/FY26, OIL-FY24/25/26) - SS16.613",
+    "primarySlots": 7,
+    "floorNeed": 12,
+    "primaryTotalIfAllCustodyPass": 12,
+    "reserves": "HOEC-FY26 (upstream backup) > HOEC-FY25 > HOEC-FY24 > VOGL-FY25 > Reliance (FAIL_SCREEN, last resort with RRR proof)",
+    "failClosedRule": "custody failures counted honestly; reserves enter in order; if scored total <12 after reserves, return to PA - no silent floor cut (topup_captures ruling SS16.612)"
+  },
+  "slots": [
+    {
+      "slot": "ONG-FY21",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "pattern proven FY24-26 books (MD&A combined MMTOE + comparatives); FY21 book custody to bind",
+        "reserveReplacement": "ONGC chairman-letter RRR print every vintage FY24 1.15/FY25 1.01/FY26 1.17; FY21 custody to bind",
+        "liftingCost": "NA via R3 integrated declaration (no print needed)",
+        "transitionNumerator": "ONGC solar-plant investment amounts printed (FY24: Rs277.9m pdfp103 pattern); FY21 custody to bind"
+      },
+      "custodySource": "ONGC AR FY21 (BSE/IR listing) -> evidence/energy-intake-raw successor"
+    },
+    {
+      "slot": "ONG-FY22",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "as ONG-FY21",
+        "reserveReplacement": "as ONG-FY21",
+        "liftingCost": "NA via R3",
+        "transitionNumerator": "as ONG-FY21 - custody to bind"
+      },
+      "custodySource": "ONGC AR FY22 (BSE/IR)"
+    },
+    {
+      "slot": "ONG-FY23",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "FY23 combined 53.0 MMTOE already print-visible as comparative in FY24 book pdfp188; FY23 vintage book custody still required (act consequences)",
+        "reserveReplacement": "custody to bind (pattern proven)",
+        "liftingCost": "NA via R3",
+        "transitionNumerator": "custody to bind"
+      },
+      "custodySource": "ONGC AR FY23 (BSE/IR)"
+    },
+    {
+      "slot": "OIL-FY21",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "pattern proven (crude/gas/O+OEG prints + comparatives FY24-26 books)",
+        "reserveReplacement": "pattern proven (0.97/0.94/1.02 FY24-26); FY21 custody to bind",
+        "liftingCost": "NA via R3",
+        "transitionNumerator": "renewable-sale note pattern (FY23 Rs2.00cr comparative visible in FY24 book); FY21 custody to bind"
+      },
+      "custodySource": "Oil India AR FY21 (BSE/IR)"
+    },
+    {
+      "slot": "OIL-FY22",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "as OIL-FY21",
+        "reserveReplacement": "as OIL-FY21 (FY22 RRR value also appears as comparative pattern)",
+        "liftingCost": "NA via R3",
+        "transitionNumerator": "as OIL-FY21 - custody to bind"
+      },
+      "custodySource": "Oil India AR FY22 (BSE/IR)"
+    },
+    {
+      "slot": "OIL-FY23",
+      "segmentProposed": "integrated",
+      "verdict": "PRIMARY_SCREEN_PASS",
+      "fieldPrintEvidence": {
+        "productionLevels": "FY23 crude 3.176 MMT + gas 3,180 MMSCM print-visible as comparatives in FY24 book pdfp41; vintage custody required",
+        "reserveReplacement": "custody to bind",
+        "liftingCost": "NA via R3",
+        "transitionNumerator": "FY23 renewable-sale Rs2.00cr print-visible as previous-year comparative in FY24 book note (pdfp212/373); vintage custody required"
+      },
+      "custodySource": "Oil India AR FY23 (BSE/IR)"
+    },
+    {
+      "slot": "VOGL-FY26",
+      "segmentProposed": "upstream",
+      "verdict": "PRIMARY_SCREEN_PASS_CONDITIONAL",
+      "fieldPrintEvidence": {
+        "productionLevels": "gross operated production series printed (FY26 87.2 kboepd vs FY25 103.2, -16% - results coverage of listed entity Vedanta Oil and Gas Ltd, NSE:VOGL/BSE:544782)",
+        "reserveReplacement": "UNPROVEN - no RRR print surfaced in screen; custody of FY26 AR decides (Cairn historically reported reserves additions)",
+        "liftingCost": "operating-cost prints proven: Rajasthan $16.4/bbl FY26 ($16.6 FY25), oil&gas opex $15.5/boe FY26 - label equivalence to EM-007 liftingCost is a custody-stage ruling to record",
+        "transitionNumerator": "UNPROVEN - custody to bind"
+      },
+      "custodySource": "VOGL AR FY26 (NSE/BSE 544782 listing; entity demerged+listed 2026, pure upstream)",
+      "role": "SEGMENT-COVERAGE CARRIER (upstream) + EM-007 family"
+    },
+    {
+      "slot": "HOEC-FY26",
+      "segmentProposed": "upstream",
+      "verdict": "RESERVE_1",
+      "fieldPrintEvidence": {
+        "productionLevels": "proven (FY26 consolidated 1.92 mmboe; FY24 AR MD&A levels print)",
+        "reserveReplacement": "UNPROVEN (2P reserves 62.32 MMBOE stated; RRR ratio print not surfaced)",
+        "liftingCost": "PRINT PROVEN: FY26 USD28.4/bbl (FY25 USD28.6) via results coverage; FY26 AR custody to bind",
+        "transitionNumerator": "UNPROVEN"
+      },
+      "custodySource": "HOEC AR FY26 (hoec.com) - reserve custody only on primary failure",
+      "role": "upstream-segment backup carrier"
+    },
+    {
+      "slot": "HOEC-FY25",
+      "segmentProposed": "upstream",
+      "verdict": "RESERVE_2",
+      "fieldPrintEvidence": {
+        "productionLevels": "proven pattern",
+        "reserveReplacement": "UNPROVEN",
+        "liftingCost": "USD28.6/bbl FY25 (results coverage)",
+        "transitionNumerator": "UNPROVEN"
+      },
+      "custodySource": "HOEC AR FY25 (hoec.com)"
+    },
+    {
+      "slot": "HOEC-FY24",
+      "segmentProposed": "upstream",
+      "verdict": "RESERVE_3",
+      "fieldPrintEvidence": {
+        "productionLevels": "proven from AR text (3.73 BCF gas + 0.24 mmbbl oil FY24 MD&A)",
+        "reserveReplacement": "UNPROVEN",
+        "liftingCost": "custody to bind",
+        "transitionNumerator": "UNPROVEN"
+      },
+      "custodySource": "https://hoec.com/wp-content/uploads/2024/09/HOEC-Annual-Report-2023-24-Final.pdf"
+    },
+    {
+      "slot": "VOGL-FY25",
+      "segmentProposed": "upstream",
+      "verdict": "RESERVE_4",
+      "fieldPrintEvidence": {
+        "productionLevels": "Vedanta Ltd O&G ops review prints FY25 103 kboepd (entity-scope: pre-demerger segment disclosure, not VOGL vintage book)",
+        "reserveReplacement": "UNPROVEN",
+        "liftingCost": "Rajasthan operating cost $16.6 FY25 printed (Vedanta ops review)",
+        "transitionNumerator": "UNPROVEN; standalone VOGL FY25 vintage book existence unproven post-listing"
+      },
+      "custodySource": "VOGL FY26 AR carve-out comparatives only - reserve, vintage-citation discipline applies"
+    },
+    {
+      "slot": "VEDL-CONSOL-FY24/FY25/FY26",
+      "segmentProposed": "integrated",
+      "verdict": "FAIL_ENTITY_SCOPE",
+      "fieldPrintEvidence": {
+        "note": "Vedanta Ltd consolidated is a mining+power+oil&gas conglomerate (O&G ~12.5% of revenue FY24); entity-scope mismatch for energy observations. Not pursued - superseded by listed pure-upstream VOGL."
+      },
+      "custodySource": "n/a"
+    },
+    {
+      "slot": "RELIANCE-FY24/FY25/FY26",
+      "segmentProposed": "integrated",
+      "verdict": "FAIL_SCREEN",
+      "fieldPrintEvidence": {
+        "reserveReplacement": "no RRR print surfaced in screen searches (generic US studies only); production levels print but RRR wall unproven",
+        "note": "Not pursued unless primary+reserves yield <7; would need RRR print proof at custody."
+      },
+      "custodySource": "n/a"
+    }
+  ],
+  "operatorCustodyTaskList": {
+    "pdfs": [
+      "ONGC AR FY21",
+      "ONGC AR FY22",
+      "ONGC AR FY23",
+      "Oil India AR FY21",
+      "Oil India AR FY22",
+      "Oil India AR FY23",
+      "VOGL AR FY26"
+    ],
+    "destination": "evidence/energy-intake-raw successor branch (append raw/ + manifest entries + SHA-256 pins, ABSL-addendum pattern)",
+    "priceObservationsR4": [
+      "ONGC closes: 31Mar2021, 31Mar2022, 31Mar2023, 28Mar2024, 31Mar2025, 31Mar2026",
+      "OIL closes: same six dates",
+      "VOGL close: 31Mar2026 (if scored)",
+      "source: exchange bhavcopy closes with date+source recorded per observation"
+    ]
+  },
+  "boundaries": "Screen only - no custody taken, no scoring attempted on screened candidates; sealed sweep/extraction bytes untouched; spec v0.8.0 untouched; energy remains NOT ENTERED (E-06+E-07).",
+  "fingerprint": "5bbeb8493f3eca34c8250e1f0eace8e58f586ac3d8a8bda3e1d2a21581b08961"
+}
