@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-22",
+  "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
+  "observationFiles": [
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/hdfcamc_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/hdfcamc_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/motilalofs_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/nipponindia_fy2024_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/nipponindia_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/nipponindia_fy2026_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/abslamc_fy2025_observation_01.json",
+    "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/abslamc_fy2026_observation_01.json"
+  ],
+  "floors": {
+    "realIssuerObservations": 8,
+    "fiscalYears": 3,
+    "bandFamiliesExercised": 5,
+    "distinctSubSegments": 2,
+    "subSegmentsExercised": [
+      "asset-management",
+      "brokerage"
+    ],
+    "cmkR1NaPathObservations": 1,
+    "estimatedObservations": 0
+  },
+  "genuineNotApplicable": [
+    {
+      "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+      "field": "CM-001",
+      "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT"
+    },
+    {
+      "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+      "field": "CM-002",
+      "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT"
+    }
+  ],
+  "cmkR1": {
+    "bound": 3,
+    "detail": [
+      "MOTILALOFS-FY2026-OBSERVATION-01: franchise(NA)=60 == CM-006 band 60; counterfactual AMC-top composite=73.6; bound=|90-60|/2 x 0.2 = 3 (empirical delta 3)"
+    ]
+  },
+  "composites": [
+    {
+      "recordId": "HDFCAMC-FY2025-OBSERVATION-01",
+      "composite": 84.6,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 82.5,
+        "profitability": 78,
+        "franchise": 82.5,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "HDFCAMC-FY2026-OBSERVATION-01",
+      "composite": 83.1,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 75,
+        "profitability": 78,
+        "franchise": 82.5,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+      "composite": 70.6,
+      "pillars": {
+        "earnings-quality": 70,
+        "growth": 60,
+        "profitability": 78,
+        "franchise": 60,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "NIPPONINDIA-FY2024-OBSERVATION-01",
+      "composite": 80.1,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 75,
+        "profitability": 78,
+        "franchise": 67.5,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "NIPPONINDIA-FY2025-OBSERVATION-01",
+      "composite": 81.6,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 75,
+        "profitability": 78,
+        "franchise": 75,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "NIPPONINDIA-FY2026-OBSERVATION-01",
+      "composite": 80.1,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 67.5,
+        "profitability": 78,
+        "franchise": 75,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "ABSLAMC-FY2025-OBSERVATION-01",
+      "composite": 78.6,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 67.5,
+        "profitability": 78,
+        "franchise": 67.5,
+        "operating-efficiency": 90
+      },
+      "na": []
+    },
+    {
+      "recordId": "ABSLAMC-FY2026-OBSERVATION-01",
+      "composite": 78.6,
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 67.5,
+        "profitability": 78,
+        "franchise": 67.5,
+        "operating-efficiency": 90
+      },
+      "na": []
+    }
+  ],
+  "derivationsRecomputed": 23,
+  "directValues": 15,
+  "totalExtractions": 38
+}
