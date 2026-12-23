@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto` at calibration `v3.0.0` — nine engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, and auto at Revision 14, 2026-12-23; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom` at calibration `v3.0.0` — ten engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14 and telecom at Revision 15, 2026-12-23; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -747,3 +747,27 @@ Two differences are **not** on D4's list:
 Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): 12 carmaker company-years over 2 fiscal years; a Tata Motors year, or an `AU-006` waiver under `V-09`.
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials` and `sector.auto` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.
+
+## Revision 15 (2026-12-23 — Telecom Enrolment)
+
+- **Authority:** user decision — defaults approved 2026-12-23 (Telecom `v3.0.0` local build; tracker §16.645). This revision enrols the tenth engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`** (`revision: 15`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`28f2b6f4ca34e96cee201628c21d459496d75299831f1c53279bdf8b14836810`** (`gateRevision: 15`).
+- **Superseded Revision 14 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev14-71e8b9aa.json` — canonical digest **`71e8b9aa866952794c52c73b85feb04d4baf002e6e2314e8347a3c8b472f29a6`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 15):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-acceptance-evidence-rev15.json` — digest `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (`110/110 PASS` = 11 criteria × 10 engines; `67` band families; `29` NOT_APPLICABLE paths).
+- **Live pin manifest (Revision 19):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-a13-pin-manifest-rev19.json` — digest `93808781011bc0578039d20e9bea3d9661bdefa61d6892baa3b7dfbf4a9dd54e` (`31` entries, `0` barrels). Adds `TelecomScoreEngineV3.ts`, `TelecomCalibrationV3.ts` and `telecommunications-calibration-3.0.0.json`; no existing pin moved. Supersedes frozen Revision 18 `27410f40…`.
+- **Live score ladder (Revision 13):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/ratified-score-ladder-rev13.json` — digest `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da`. Adds `sector.telecom`.
+- **Live validation evidence (Revision 15):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/validation-evidence-rev15.json` — digest `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`.
+- **State re-point:** `verification-state.json` advances `revision: 14 → 15` with one note sentence. No observation, disposition, role or entry block changed.
+
+### Summary of Revision 15 changes (vs Revision 14)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.telecom` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. |
+| `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 15, Manifest Revision 19 and Ladder Revision 13. `E-03` reads the `governance.authority` user-decision citation for telecom; the zero-`NOT_APPLICABLE` rules are probed as a refusal under `AC-06`. |
+| — | Observation floor | `sector.telecom`: 12 observations, 2 fiscal years, 7 band families. No genuine `NOT_APPLICABLE` is required, because the engine's zero-NA guard refuses every declaration. The nine earlier floors are unchanged. |
+| — | Downstream rules | The band-family rule (total `60 → 67`) and the admission rules name telecom. |
+| — | Residuals | None declared for telecom. The table of 17 is unchanged. |
+
+- **Posture:** the seven entered engines are unchanged. `sector.materials`, `sector.auto` and `sector.telecom` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.

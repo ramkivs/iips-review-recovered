@@ -1321,7 +1321,7 @@
       "signed": true
     }
   ],
-  "revision": 14,
+  "revision": 15,
   "roles": [
     {
       "applicability": "FILLED",
@@ -1358,7 +1358,7 @@
   ],
   "stateStatus": "ENTERED — sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance and sector.utilities (E-06) frozen and returned",
   "updatedAt": "2026-12-23",
-  "updatedBy": "Implementation agent, under the PA approval of the Auto v3 plan decisions (2026-12-23): Gate Revision 14 reissue (SS16.643)",
+  "updatedBy": "Implementation agent, under the user decision — defaults approved 2026-12-23 (Telecom v3 local build): Gate Revision 15 reissue (sector.telecom enrolled, NOT ENTERED)",
   "utilitiesE06Entry": {
     "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
     "engineId": "sector.utilities",
