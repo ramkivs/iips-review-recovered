@@ -173,7 +173,7 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
   // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001, so the register stood at 18
   // (7 UNMAPPED + 11 CONFLICT). W11-EQ (G-3.Insurance) resolved IM-007 -> 13 (6 UNMAPPED + 7 CONFLICT). The
   // W11-DB dispositions this suite guards are unchanged; only the downstream total moved.
-  test('the blocked-required count is 11 (5 UNMAPPED + 6 CONFLICT) after the PA 049 usageGrowth flip', () => {
+  test('the blocked-required count is 10 (4 UNMAPPED + 6 CONFLICT) after the Telecom v3.0.0 TL-006 move', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     // PA 049 Option A (contract flip executed 2026-12-22) moved technology usageGrowth
@@ -182,9 +182,10 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
     // W11-DO/DS/ED moved 21 -> 18. W11-EL moved energy roce and evEbitda to DERIVED: 18 -> 15.
     // W11-EN moved energy fcfYield (the last Energy row): 15 -> 14. W11-EQ moved insurance IM-007
     // (the last Insurance row): 14 -> 13. W11-EU moved consumer peRatio: 13 -> 12. PA 049 removed
-    // usageGrowth from the required set entirely: 12 -> 11 (5 UNMAPPED + 6 CONFLICT).
-    assert.equal(blocked.length, 11);
-    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 5);
+    // usageGrowth from the required set entirely: 12 -> 11 (5 UNMAPPED + 6 CONFLICT). The Telecom
+    // v3.0.0 local build (2026-12-23) then moved TL-006 to DERIVED: 11 -> 10 (4 UNMAPPED + 6 CONFLICT).
+    assert.equal(blocked.length, 10);
+    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 4);
     assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 6);
   });
 });

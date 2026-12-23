@@ -78,6 +78,8 @@ import { MaterialsScoreEngineV3 } from '../sector-engines/materials/scoring/Mate
 import { loadMaterialsCalibrationV3 } from '../sector-engines/materials/calibration/MaterialsCalibrationV3';
 import { AutoScoreEngineV3 } from '../sector-engines/auto/scoring/AutoScoreEngineV3';
 import { AUTO_V3_FIELDS, loadAutoCalibrationV3 } from '../sector-engines/auto/calibration/AutoCalibrationV3';
+import { TelecomScoreEngineV3 } from '../sector-engines/telecom/scoring/TelecomScoreEngineV3';
+import { loadTelecomCalibrationV3 } from '../sector-engines/telecom/calibration/TelecomCalibrationV3';
 
 import {
   CERTIFIED_ENGINES,
@@ -960,8 +962,106 @@ export class AutoEngineV3 implements SectorPlugin {
         verificationStatus: registryVerificationStatusV3(this.identity.engineId),
         notApplicableFields: [...score.notApplicableFields],
         omittedPillars: [...score.omittedPillars],
+
       },
     };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
+/**
+ * Telecom Sector Plugin v3.0.0 (IES-016, local build 2026-12-23) — host over
+ * the `TelecomScoreEngineV3` + `telecommunications-calibration-3.0.0` pair.
+ * `TL-007` is not a v3 input; `quality = 100% TL-001`, `valuation = 100% TL-008`,
+ * `TL-002` is banded in millions, and `TL-005` carries the v2.0.0 `51-A`
+ * ladder verbatim. The verdict is a pure read of the calibration bands,
+ * plus the one `51-A` decision rule carried from v2.0.0: `TL-005 >= 5.5`
+ * caps the verdict at `'Watch'` (uniform `leverageAlert = 5.5`).
+ */
+export class TelecomEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.telecom',
+    sectorFamily: 'Telecommunications',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.telecom',
+    sectorFamily: 'Telecommunications',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-016 v3.0' },
+  };
+
+  private readonly calibration = loadTelecomCalibrationV3();
+  private readonly scoreEngine = new TelecomScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const guardNa = Array.isArray(raw.notApplicableFields) ? (raw.notApplicableFields as string[]) : undefined;
+    const score = this.scoreEngine.score(raw, {
+      ...(guardNa !== undefined ? { notApplicableFields: guardNa } : {}),
+    });
+    let verdict = verdictFromMinMaxBands(this.calibration.verdictMapping, score.composite);
+    const overridesApplied: string[] = [];
+    const tl005 = typeof raw['TL-005'] === 'number' ? (raw['TL-005'] as number) : undefined;
+    if (tl005 !== undefined && tl005 >= this.leverageAlert(raw)) {
+      // Cap only: a worse verdict (Watch / Avoid) is never raised by the alert.
+      if (verdict === 'Strong Buy' || verdict === 'Buy' || verdict === 'Accumulate' || verdict === 'Hold') {
+        verdict = 'Watch';
+        overridesApplied.push('leverage-alert');
+      }
+    }
+
+    const metrics = finiteMetrics(raw, ['TL-001', 'TL-002', 'TL-003', 'TL-004', 'TL-005', 'TL-006', 'TL-008']);
+    const snapshotScores: Record<string, number> = { composite: score.composite };
+    for (const [pillar, value] of Object.entries(score.pillars)) {
+      if (typeof value === 'number') snapshotScores[pillar] = value;
+    }
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      snapshotScores,
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+        overridesApplied,
+      },
+    };
+  }
+
+  /** Uniform `leverageAlert = 5.5` in every segment (51-A, carried from v2.0.0). */
+  private leverageAlert(raw: Record<string, unknown>): number {
+    const segment = typeof raw.segment === 'string' ? raw.segment : undefined;
+    const alert = segment ? this.calibration.segments[segment]?.leverageAlert : undefined;
+    if (alert !== undefined) return alert;
+    return Object.values(this.calibration.segments)[0]?.leverageAlert ?? 5.5;
   }
 
   onComplete(): void { /* no-op */ }
@@ -977,6 +1077,7 @@ const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.energy': () => new EnergyEngineV3(),
   'sector.materials': () => new MaterialsEngineV3(),
   'sector.auto': () => new AutoEngineV3(),
+  'sector.telecom': () => new TelecomEngineV3(),
 };
 
 export function makeRegisteredEngineV3(engineId: string): SectorPlugin {

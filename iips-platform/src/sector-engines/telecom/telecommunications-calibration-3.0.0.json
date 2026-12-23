@@ -1,0 +1,264 @@
+{
+  "profile": "telecommunications-calibration-3.0.0",
+  "standard": "IES-016",
+  "version": "3.0.0",
+  "program": "Local v3.0.0 build (2026-12-23)",
+  "contractVersion": "IES-016 v3.0.0 (TL-002 millions; TL-006 <0/0-3/3-6/>=6 scores 40/60/75/90; TL-007 removed; TL-005 51-A carry-forward)",
+  "bandScores": {
+    "TL-001": [
+      [
+        "lt",
+        50,
+        40
+      ],
+      [
+        "range",
+        50,
+        65,
+        60
+      ],
+      [
+        "range",
+        65,
+        80,
+        68.4
+      ],
+      [
+        "gte",
+        80,
+        90
+      ]
+    ],
+    "TL-002": [
+      [
+        "lt",
+        100,
+        40
+      ],
+      [
+        "range",
+        100,
+        200,
+        60
+      ],
+      [
+        "range",
+        200,
+        350,
+        75
+      ],
+      [
+        "gte",
+        350,
+        90
+      ]
+    ],
+    "TL-003": [
+      [
+        "lt",
+        5,
+        40
+      ],
+      [
+        "range",
+        5,
+        10,
+        60
+      ],
+      [
+        "range",
+        10,
+        20,
+        68.4
+      ],
+      [
+        "gte",
+        20,
+        90
+      ]
+    ],
+    "TL-004": [
+      [
+        "lt",
+        15,
+        40
+      ],
+      [
+        "range",
+        15,
+        25,
+        60
+      ],
+      [
+        "range",
+        25,
+        40,
+        68.4
+      ],
+      [
+        "gte",
+        40,
+        90
+      ]
+    ],
+    "TL-005": [
+      [
+        "lt",
+        2.0,
+        90
+      ],
+      [
+        "range",
+        2.0,
+        3.5,
+        75
+      ],
+      [
+        "range",
+        3.5,
+        5.5,
+        55
+      ],
+      [
+        "gte",
+        5.5,
+        30
+      ]
+    ],
+    "TL-006": [
+      [
+        "lt",
+        0,
+        40
+      ],
+      [
+        "range",
+        0,
+        3,
+        60
+      ],
+      [
+        "range",
+        3,
+        6,
+        75
+      ],
+      [
+        "gte",
+        6,
+        90
+      ]
+    ],
+    "TL-008": [
+      [
+        "lt",
+        2,
+        40
+      ],
+      [
+        "range",
+        2,
+        4,
+        60
+      ],
+      [
+        "range",
+        4,
+        10,
+        68.4
+      ],
+      [
+        "gte",
+        10,
+        90
+      ]
+    ]
+  },
+  "weights": {
+    "quality": 0.22,
+    "growth": 0.18,
+    "risk": 0.2,
+    "profitability": 0.2,
+    "capitalEfficiency": 0.1,
+    "valuation": 0.1
+  },
+  "segments": {
+    "integrated": {
+      "weights": {
+        "quality": 0.22,
+        "growth": 0.18,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.1
+      },
+      "leverageAlert": 5.5
+    },
+    "wireless": {
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.2,
+        "risk": 0.15,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.1
+      },
+      "leverageAlert": 5.5
+    },
+    "wireline": {
+      "weights": {
+        "quality": 0.2,
+        "growth": 0.15,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.15,
+        "valuation": 0.1
+      },
+      "leverageAlert": 5.5
+    }
+  },
+  "verdictMapping": [
+    {
+      "min": 80,
+      "max": 100,
+      "verdict": "Strong Buy"
+    },
+    {
+      "min": 70,
+      "max": 80,
+      "verdict": "Buy"
+    },
+    {
+      "min": 60,
+      "max": 70,
+      "verdict": "Accumulate"
+    },
+    {
+      "min": 50,
+      "max": 60,
+      "verdict": "Hold"
+    },
+    {
+      "min": 40,
+      "max": 50,
+      "verdict": "Watch"
+    },
+    {
+      "min": 0,
+      "max": 40,
+      "verdict": "Avoid"
+    }
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "assumptions": [
+      "TL-002 input is in MILLIONS of subscribers (issuer-reported subscriber base as filed: active where the filing states active, else total subscriber base; scope as filed). Bands: <100:40, 100-<200:60, 200-<350:75, >=350:90.",
+      "TL-006 scores 40/60/75/90 for <0 / 0-3 / 3-6 / >=6 percent; signed-negative FCF yield falls in the lowest band.",
+      "TL-007 removed in v3.0.0: quality = 100% TL-001, valuation = 100% TL-008, top-level pillar weights unchanged. A supplied TL-007 value is ignored (not scored, not required).",
+      "TL-005 carried forward verbatim from v2.0.0 (51-A): <2.0:90, 2.0-<3.5:75, 3.5-<5.5:55, >=5.5:30; leverageAlert 5.5."
+    ],
+    "authority": "User decision — defaults approved 2026-12-23 (Phase 1 Quick Design Calls, Order 13 / Wave 5): TL-002 millions bands; TL-006 DERIVED on TELECOM_FCF_YIELD_MCAP_PCT scores 40/60/75/90; TL-007 removed (quality = 100% TL-001, valuation = 100% TL-008); TL-005 51-A carried verbatim from v2.0.0. Local build only; no signed grant instrument exists for this generation."
+  }
+}
