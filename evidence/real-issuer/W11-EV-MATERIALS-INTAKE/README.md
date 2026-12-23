@@ -13,7 +13,7 @@ The PDFs are on the branch `evidence/materials-intake-raw` (commit `a5c2accf`), 
 | `MAT-ULTRACEMCO-FY25.pdf` | 266 | `EE6A023DFC36B389` |
 | `MAT-VEDL-FY25.pdf` | 328 | `F7832B1486831E05` |
 
-These were computed from the pushed copies. They are **not yet compared with the originals** (the hash lines the push script prints). The download page and date of each file are not recorded either.
+These were computed from the pushed copies and match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The page and date each file came from are not recorded. The manifest does not say how the files marked `OK` were downloaded (`W05` D1 allows manual download only).
 
 `materials-extraction.json` holds one read per report, with PDF page numbers. Choices worth checking, each noted beside its value:
 
