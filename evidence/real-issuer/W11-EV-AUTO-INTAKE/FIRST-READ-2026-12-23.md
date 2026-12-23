@@ -4,8 +4,8 @@
 Source: branch `evidence/auto-intake-raw`, commit `4fcd5e27578272eee65a8f19b2c6a64f861d2421`, 16 files. Every file was
 re-hashed from GitHub and matches the operator's SHA-256.
 
-**Result: 12 company-years, which is exactly the floor, with no spare.** Eleven have all seven fields. The twelfth, Hyundai FY23,
-needs decision 1 below. Every field falls on both sides of at least one score threshold (`V-09`).
+**Result: 12 company-years, which is exactly the floor, with no spare.** All have seven fields; Hyundai FY23
+rests on decision 1 below. Every field falls on both sides of at least one score threshold (`V-09`).
 
 | Company-year | Made | Capacity use | Growth | EBITDA margin | Market share | R&D | Debt / EBITDA |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,26 +18,27 @@ needs decision 1 below. Every field falls on both sides of at least one score th
 | Tata Motors FY21 | 866,620 | 35.95% | -4.34% | 7.81% | 42.45% † | 5.28% | 7.34 |
 | Tata Motors FY22 | 1,089,899 | 43.4% | 11.45% | 9.49% | 12.51% † | 5.41% | 5.58 |
 | Tata Motors FY23 | 1,435,020 | 56.82% | 24.46% | 11.0% | 14.33% † | 5.63% | 3.54 |
-| Atul Auto FY18 | 42,660 | 71.1% | 7.03% | 13.19% | 6.19% † | 0.57% | 0.0 |
-| Atul Auto FY19 | 50,153 | 83.59% | 17.11% | 13.25% | 6.35% † | 0.31% | 0.0 |
+| Atul Auto FY18 | 42,660 | 71.1% | 16.97% ‡ | 13.19% | 6.19% † | 0.57% | 0.0 |
+| Atul Auto FY19 | 50,153 | 83.59% | 19.92% ‡ | 13.25% | 6.35% † | 0.31% | 0.0 |
 | Atul Auto FY20 | 43,408 | 72.35% | -6.21% | 11.91% | 6.4% † | 0.71% | 0.01 |
 
 † Calculated from two numbers in one filing (`DERIVED_SAME_FILING`): 100 × domestic units ÷ industry domestic units.
 
+‡ Excise duty left out of both years (decision 2).
+
 EBITDA is the repository formula: profit before tax + finance costs + depreciation. It includes other income. Debt includes leases.
 All years use consolidated accounts, except Atul (standalone) and the Maruti R&D amount (standalone, the only one printed).
 
-## Decisions needed
+## Decisions (settled by the PA, 2026-12-23)
 
-1. **Hyundai FY23 R&D: accept the expensed part only (0.05%)?** The capital part is not printed. It cannot change the score:
-   even if all plant and intangible spending that year were R&D, the figure would be 3.8%, still under 5%. *Proposed:* yes.
-   Without it the set is 11, under the floor.
-2. **Atul revenue growth: leave out excise duty?** FY18 revenue includes excise duty until June 2017; GST is never in
-   revenue. As filed, growth is 7.0% (FY18) and 17.1% (FY19). Without excise it is 17.0% and 19.9%, and both score one band
-   higher. *Proposed:* yes, because the years are then on the same basis. The table shows the as-filed figures.
-3. **Maruti FY24 capacity: use 2,050,000?** That is the accounts figure (1,300,000) plus the Gujarat plant (750,000), the basis already
-   accepted for FY25 and FY26. Page 8 also says "about 2.35 million". Use is 96.8% or 84.5%, scoring 90 or 75.
-   *Proposed:* yes.
+1. **Hyundai FY23 R&D is the expensed part only, 0.05%.** The capital part is not printed. Upper-bound check: even if all plant
+   and intangible spending that year were R&D, the figure would be 3.8%, still under the 5% line, so the score cannot change.
+2. **Atul revenue growth leaves out excise duty,** so all years are on the same basis: 17.0% (FY18) and 19.9% (FY19). As filed,
+   the figures were 7.0% and 17.1%. This applies to growth only. Leaving excise out of FY18 revenue would also move the EBITDA
+   margin from 13.2% to 13.5% and R&D from 0.57% to 0.58%; neither score changes.
+3. **Maruti FY24 capacity is 2,050,000,** giving 96.8% use (scores 90): 1,300,000 in the accounts plus 750,000 for the Gujarat plant,
+   the basis used for FY25 and FY26. **Disclosed and not used:** the same report (PDF p. 8) says overall capability is
+   "about 2.35 million", which would give 84.5% (scores 75).
 
 ## For the second reader
 
@@ -234,7 +235,8 @@ number appears on the page cited; it does not replace the second read.
 | Market share | 39333 ÷ 635698 | `AUTO-ATUL-FY18.pdf` 33 |
 | R&D | 322.21 | `AUTO-ATUL-FY18.pdf` 109 |
 
-- Revenue is as filed and includes excise duty until June 2017. Without excise, growth would be 17.0% and score 60 instead of 40.
+- Revenue above is as filed and includes excise duty until June 2017: 1,335.38 (FY18) and 5,658.75 (FY17), PDF p. 86. Growth leaves it out:
+  55,597.89 against 47,532.68 = 16.97%, scoring 60. As filed it is 7.03%, scoring 40.
 - R&D is the figure in the accounts, repeated in the FY19 report. The directors report says 583.37 (1.02%, PDF p. 66). Both score 40.
 
 ### Atul Auto FY19 (INR lakh)
@@ -252,7 +254,7 @@ number appears on the page cited; it does not replace the second read.
 | Market share | 44,513 ÷ 701011 | `AUTO-ATUL-FY19.pdf` 32 |
 | R&D | 209.37 | `AUTO-ATUL-FY19.pdf` 62 |
 
-- Without FY18 excise duty, growth would be 19.9% and score 71.6 instead of 60.
+- Growth leaves out FY18 excise duty of 1,335.38 (PDF p. 83): 66,675.70 against 55,597.89 = 19.92%, scoring 71.6. As filed it is 17.11%, scoring 60.
 
 ### Atul Auto FY20 (INR lakh)
 

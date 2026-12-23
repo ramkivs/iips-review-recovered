@@ -199,7 +199,7 @@ supplier is judged by the common `V-04` rule.
 7. Settled (PA, 2026-12-23): Tata's FY23 capacity table is accepted as printed, 56.8%, with its China joint venture noted.
 8. Settled (PA, 2026-12-23): Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000, noted as not dated to the year end;
    Maruti's FY24 share may come from Hyundai's prospectus if its own report has none (it does: 41.7%).
-9. First read done: 12 company-years, exactly the floor. Three decisions and the second read are open; see the
+9. First read done: 12 company-years, exactly the floor. Its three decisions are settled (PA, 2026-12-23); the second read is open. See the
    [first read](../../evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md).
 
 The `V-04` ruling is also settled (§6.4); it applies when Auto is adjudicated, not at the freeze.

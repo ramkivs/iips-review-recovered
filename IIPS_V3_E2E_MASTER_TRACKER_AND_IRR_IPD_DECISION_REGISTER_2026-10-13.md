@@ -30035,6 +30035,6 @@ Next free line: §16.648.
 
 - The operator pushed 11 more filings (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). All were re-hashed from GitHub and match.
 - PA rulings: Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000 with a date note; Maruti's FY24 share may come from Hyundai's prospectus (not needed).
-- First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Hyundai FY23 depends on an open decision about R&D.
-- Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Every field has a value under the rulings below.
+- PA rulings on the first read: Hyundai FY23 R&D is the expensed part, 0.05% (upper bound 3.8%, under the 5% line); Atul growth leaves out excise duty (FY18 17.0%, FY19 19.9%); Maruti FY24 capacity is 2,050,000 (96.8%), with the report's "about 2.35 million" (84.5%) logged and not used. Record: `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
 - No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open until a second read by a different reader.

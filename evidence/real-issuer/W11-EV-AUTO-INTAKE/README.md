@@ -172,7 +172,8 @@ The 2.35 and 2.60 million press figures and the 2.9 million dated 30 July 2026 a
 4. Maruti's FY24 share may come from Hyundai's prospectus (41.8%). Not needed: Maruti's own report gives 41.7%.
 5. Hyundai's FY23 capacity is 770,000, noted as not dated to the year end.
 
-Three small decisions are open in the [first read](FIRST-READ-2026-12-23.md).
+6. Hyundai FY23 R&D, Atul growth without excise duty, and Maruti FY24 capacity of 2,050,000: see the
+   [first read](FIRST-READ-2026-12-23.md).
 
 ## Push
 
