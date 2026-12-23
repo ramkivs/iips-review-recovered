@@ -78,3 +78,5 @@ evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY20.htm -text -whit
 evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY21.htm -text -whitespace
 evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY22.htm -text -whitespace
 evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY23.htm -text -whitespace
+# W11 Materials E-06 intake: the operator's download manifest, kept as produced on Windows (BOM, CRLF).
+evidence/real-issuer/W11-EV-MATERIALS-INTAKE/materials-operator-manifest.json -text -whitespace
