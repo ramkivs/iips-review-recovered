@@ -30014,3 +30014,27 @@ The 2026-11-17 requirement that this repository stay private (§16.290, §16.292
 **Gate Revision 15.** Acceptance rev15 `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (110/110, 67 band families, 29 NA paths), validation rev15 `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`, ladder rev13 `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da`, manifest rev19 `93808781011bc0578039d20e9bea3d9661bdefa61d6892baa3b7dfbf4a9dd54e` (31 entries, 0 barrels, three added, none moved), gate spec rev15 `a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`, template rev15 `28f2b6f4ca34e96cee201628c21d459496d75299831f1c53279bdf8b14836810`. Rev14 is archived byte-identical as `verification-gate-rev14-71e8b9aa.json`. `sector.telecom` is the tenth engine, admission only and NOT ENTERED (E-06 only): TL-002 banded in millions (issuer-reported subscriber base as filed), TL-006 DERIVED on `TELECOM_FCF_YIELD_MCAP_PCT` with scores 40/60/75/90, TL-007 removed (quality 100% TL-001, valuation 100% TL-008), TL-005 51-A carried verbatim from v2.0.0; zero-NA guard retained (a NOT_APPLICABLE declaration is refused fail-closed, probed under AC-06). Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. Gate IN PROGRESS, 7 of 10 entered; `sector.telecom` NOT ENTERED (E-06 only). No certification, routing or live qualification granted (2026-12-23).
 
 Next free line: §16.646.
+
+## 16.646 — Auto D9 revised: market share may be calculated from one filing (PA session reply, 2026-12-23)
+
+`AU-005` may be calculated when the issuer's domestic units and the SIAM industry total are in the same filing, on matching scope and period; it is tagged `DERIVED_SAME_FILING` with the formula and page or table references (W11-EY §2.2). This is a corpus rule: no engine, mapping, gate or digest changes. PR #895 merged as `c820450e`. The Auto intake list now records perimeter and conflict notes from partial online reading. **SML:** Mahindra & Mahindra became the parent on 2025-08-01; SML's own reporting scope is unchanged. **Tata FY23:** the China joint venture is in JLR capacity and not stated for production; both readings score 40. **Hyundai FY24:** year-end capacity settled at 824,000. **Maruti FY25:** year-end capacity still needs the annual report, and it changes the score (75 or 90). **Open for the PA:** Tata's main SIAM category (14.3% scores 40; 40.8% scores 71.6), and acceptance of Tata's capacity table as printed. **Main risk:** SML lacks production, filed capacity, domestic units and R&D; without SML the set is below 12. No filing was downloaded: W05 D1 and D3 require manual download by the operator. Nothing is admitted, scored, verified or certified; `sector.auto` remains NOT ENTERED.
+
+Next free line: §16.647.
+
+## 16.647 — Auto: five filings received and first read; two Tata rulings (PA session reply, 2026-12-23)
+
+- The operator pushed five filings to `evidence/auto-intake-raw` (`e02077195fc993089818fa7c7b9646f8ffcf669f`). All five were re-hashed from GitHub and match.
+- PA rulings: Tata's main SIAM category is the one with more domestic units that year; Tata's FY23 capacity table is accepted as printed (56.8%) with its China joint venture noted.
+- First read: Hyundai FY24 and Tata FY23 have all seven fields. SML FY25 lacks production, capacity and domestic units. The file named `AUTO-MARUTI-FY25.pdf` is the FY2025-26 report.
+- Proposed: replace SML with Atul Auto. Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open.
+
+Next free line: §16.648.
+
+## 16.648 — Auto: second batch received; first read complete at 12 company-years (PA session reply, 2026-12-23)
+
+- The operator pushed 11 more filings (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). All were re-hashed from GitHub and match.
+- PA rulings: Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000 with a date note; Maruti's FY24 share may come from Hyundai's prospectus (not needed).
+- First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Every field has a value under the rulings below.
+- PA rulings on the first read: Hyundai FY23 R&D is the expensed part, 0.05% (upper bound 3.8%, under the 5% line); Atul growth leaves out excise duty (FY18 17.0%, FY19 19.9%); Maruti FY24 capacity is 2,050,000 (96.8%), with the report's "about 2.35 million" (84.5%) logged and not used. Record: `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open until a second read by a different reader.
