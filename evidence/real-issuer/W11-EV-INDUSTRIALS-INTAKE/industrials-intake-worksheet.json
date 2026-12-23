@@ -1,0 +1,84 @@
+{
+  "workItem": "W11-EV-INDUSTRIALS-INTAKE",
+  "status": "PROPOSED",
+  "engineId": "sector.industrials",
+  "engineVersion": "3.0.0",
+  "standard": "IES-014",
+  "plan": "INTAKE-PLAN-ISSUER2-2026-12-23.md",
+  "floor": {
+    "observations": 12,
+    "fiscalYears": 2,
+    "bandFamilies": 11,
+    "subsegmentsMin": 2,
+    "subsegmentsMustInclude": ["transportation"],
+    "genuineNA": "backlog (IM-006) on transportation",
+    "alwaysRequired": ["aftermarketShare (IM-008)", "projectRiskExposure (IM-012)"]
+  },
+  "corpusStatus": "NOT_ASSEMBLED until custody hashes verify (manifest SHA-256 + intake checker)",
+  "primaryIssuers": [
+    {
+      "name": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE049A01027",
+      "proposedSubsegment": "capital-goods",
+      "fiscalYearEnds": ["2023-03-31", "2024-03-31", "2025-03-31", "2026-03-31"],
+      "aftermarketExpectation": "RESOLVED if AR/MD&A prints aftermarket % with locator; else NOT_DISCLOSED proof -> GOV-WAIVER-03 candidate"
+    },
+    {
+      "name": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": null,
+      "isinNote": "verify from filing cover at intake; do not copy from secondary sources",
+      "proposedSubsegment": "electrical-equipment",
+      "fiscalYearEnds": ["2023-09-30", "2024-09-30", "2025-09-30", "2026-09-30"],
+      "aftermarketExpectation": "NOT_DISCLOSED likely (services nested in segments) -> GOV-WAIVER-03 candidate under own PA act"
+    },
+    {
+      "name": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": null,
+      "isinNote": "verify from filing cover at intake; do not copy from secondary sources",
+      "proposedSubsegment": "transportation",
+      "fiscalYearEnds": ["2023-03-31", "2024-03-31", "2025-03-31", "2026-03-31"],
+      "aftermarketExpectation": "DECISION POINT D-INT-1: no natural aftermarket in services model; PA ruling (waiver tuple vs taxonomy analog) required before download"
+    }
+  ],
+  "reserves": [
+    { "name": "Thermax Ltd", "proposedSubsegment": "capital-goods" },
+    { "name": "KEI Industries Ltd", "proposedSubsegment": "electrical-equipment" },
+    { "name": "ABB India Ltd", "proposedSubsegment": "electrical-equipment" },
+    { "name": "Jupiter Wagons Ltd", "proposedSubsegment": "transportation", "note": "OEM: backlog scored; swap only with D-INT-1 alternative for the NA path" },
+    { "name": "Delhivery Ltd", "proposedSubsegment": "transportation", "note": "services: same D-INT-1 pinch as TCI" }
+  ],
+  "optionalExtension": {
+    "issuer": "KEC International Ltd",
+    "issuerId": "IN:CIN:L45200MH2005PLC152061",
+    "subsegment": "eandc",
+    "fiscalYearEnds": ["2024-03-31", "2025-03-31", "2026-03-31"],
+    "condition": "hardening complete (fresh R-6 anchor; KEC-3/KEC-4/H1-FY27 dispositions); aftermarket under existing GOV-WAIVER-02 (3.0.0 tuple)"
+  },
+  "bhavcopyRequirement": {
+    "source": "NSE daily BhavCopy CSVs, operator-downloaded primary files, SHA-256 in manifest (SS16.557 pattern)",
+    "anchorRule": "close within 7 days of observation periodEnd (selectPrice rule); archived KEC anchor Rs 511.30 @ 2026-03-30 is probe-only, superseded for live use",
+    "windows": "around 2023/2024/2025/2026-03-31 (Cummins, TCI) and 2023/2024/2025/2026-09-30 (Siemens)"
+  },
+  "expectedFiles": [
+    { "name": "IND-CUMMINS-FY23.pdf", "issuer": "Cummins India Ltd", "kind": "annual-report", "periodEnd": "2023-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-CUMMINS-FY24.pdf", "issuer": "Cummins India Ltd", "kind": "annual-report", "periodEnd": "2024-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-CUMMINS-FY25.pdf", "issuer": "Cummins India Ltd", "kind": "annual-report", "periodEnd": "2025-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-CUMMINS-FY26.pdf", "issuer": "Cummins India Ltd", "kind": "annual-report", "periodEnd": "2026-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-SIEMENS-FY23.pdf", "issuer": "Siemens Ltd", "kind": "annual-report", "periodEnd": "2023-09-30", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-SIEMENS-FY24.pdf", "issuer": "Siemens Ltd", "kind": "annual-report", "periodEnd": "2024-09-30", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-SIEMENS-FY25.pdf", "issuer": "Siemens Ltd", "kind": "annual-report", "periodEnd": "2025-09-30", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-SIEMENS-FY26.pdf", "issuer": "Siemens Ltd", "kind": "annual-report", "periodEnd": "2026-09-30", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-TCI-FY23.pdf", "issuer": "Transport Corporation of India Ltd", "kind": "annual-report", "periodEnd": "2023-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-TCI-FY24.pdf", "issuer": "Transport Corporation of India Ltd", "kind": "annual-report", "periodEnd": "2024-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-TCI-FY25.pdf", "issuer": "Transport Corporation of India Ltd", "kind": "annual-report", "periodEnd": "2025-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null },
+    { "name": "IND-TCI-FY26.pdf", "issuer": "Transport Corporation of India Ltd", "kind": "annual-report", "periodEnd": "2026-03-31", "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)", "sha256": null, "bytes": null }
+  ],
+  "notes": [
+    "sha256/bytes stay null until the operator manifest verifies at intake; the manifest is the ground truth, this worksheet is the expected-set scaffold.",
+    "BhavCopy window filenames are the operator's choice at download (recorded in the manifest); the requirement is coverage of the periodEnd windows in bhavcopyRequirement.",
+    "No figure in this worksheet is extracted data; extraction is the later two-read step."
+  ]
+}
