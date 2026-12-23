@@ -24,7 +24,7 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV16,
+  buildPinManifestCurrentV17,
   buildScoreLadder,
   livePinManifestArtifact,
   stableStringify,
@@ -124,27 +124,29 @@ const manifestV10Frozen = JSON.parse(read(MANIFEST_V10));
  * Revision 5 stays frozen and is asserted by digest of record only. */
 /* PA-W11-VER-01 Rev 4 (2026-12-17) issues the live generation at Revision 8 (manifest Revision 13);
  * Revision 7 stays frozen in `w11-dw-2026-12-04/`. */
-const liveLadder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/ratified-score-ladder-rev10.json'));
-const liveEvidence = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-acceptance-evidence-rev12.json'));
+const liveLadder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ratified-score-ladder-rev11.json'));
+const liveEvidence = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-acceptance-evidence-rev13.json'));
 const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifestCurrentV16();
+const freshManifest = buildPinManifestCurrentV17();
 const freshLadder = buildScoreLadder();
 /* `buildValidationEvidence` is W11-DD's instrument and names the Revision 5 manifest. W11-ED changes no
  * validation measurement, so the frozen artifact is asserted as recorded and is NOT rebuilt against the
  * live Revision 6 manifest — rebuilding would silently re-attribute W11-DD's measurements to W11-ED. */
 const frozenValidation = JSON.parse(read(VALIDATION_V5));
 
-/* The live acceptance evidence is Revision 12 (Gate Revision 11, seven engines); Revisions 11, 10, 9, 8, 7
- * and 5 are frozen and asserted by digest. Revision 11 stays frozen at its recorded digest: Rev 11
- * reissues the acceptance evidence for the utilities R1-R4 NA paths (governed paths extended; scored content
- * unchanged — the legacy ipp-merchant pair composite is identical). */
-check('Revision 12 acceptance evidence reproduces its digest', liveEvidence.digest === freshEvidence.digest, liveEvidence.digest);
-check('Revision 12 acceptance evidence reproduces byte for byte', stableStringify(liveEvidence) === stableStringify(freshEvidence));
+/* The live acceptance evidence is Revision 13 (Gate Revision 12, eight engines: sector.materials
+ * enrolled); Revisions 12, 11, 10, 9, 8, 7 and 5 are frozen and asserted by digest. */
+check('Revision 13 acceptance evidence reproduces its digest', liveEvidence.digest === freshEvidence.digest, liveEvidence.digest);
+check('Revision 13 acceptance evidence reproduces byte for byte', stableStringify(liveEvidence) === stableStringify(freshEvidence));
+check('Revision 12 acceptance evidence remains frozen at its recorded digest',
+  JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-acceptance-evidence-rev12.json')).digest === 'b60d599acf4052718736168ff183feb3623ed8cc1fbf39ca9116d402fa6d31b6');
 check('Revision 11 acceptance evidence remains frozen at its recorded digest',
   JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-acceptance-evidence-rev11.json')).digest === 'd0b153a3e0b0818fd6fcdda38ab8bd4b3d7fc57b88ef31e113b783e2e8d10665');
+check('Revision 10 score ladder remains frozen at its recorded digest',
+  JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/ratified-score-ladder-rev10.json')).digest === '2e5125649cec4fe47d6158788fc2dfcc20dab5d7129a7d361d33389a93bbf7e5');
 check('Revision 10 acceptance evidence remains frozen at its recorded digest',
   JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev7-2026-12-21/v3-acceptance-evidence-rev10.json')).digest === '57b5c1aa0ea86404c2251fd75ac183c998f88e4096952767331a19115e2c359c');
 check('Revision 9 acceptance evidence remains frozen at its recorded digest',
@@ -157,17 +159,22 @@ check('Revision 7 acceptance evidence remains frozen at its recorded digest',
   JSON.parse(read('docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json')).digest === '67200263dd87598ac63b7ac61b1bc38447cd803e14908e1bfd4250fcdfeebaf7');
 check('live pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
 check('live pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
-check('live (Revision 10) score ladder reproduces its digest', liveLadder.digest === freshLadder.digest, liveLadder.digest);
+check('live (Revision 11) score ladder reproduces its digest', liveLadder.digest === freshLadder.digest, liveLadder.digest);
 check('Revision 5 validation evidence retains its recorded digest', validation.digest === frozenValidation.digest, validation.digest);
 check('Revision 5 validation evidence is unchanged from the frozen artifact', stableStringify(validation) === stableStringify(frozenValidation));
-/* Revision 16 supersedes Revision 15; the frozen artifacts must still name their own predecessors. */
+/* Revision 17 supersedes Revision 16; the frozen artifacts must still name their own predecessors. */
+const manifestV16Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev11-2026-12-22/v3-a13-pin-manifest-rev16.json'));
 const manifestV15Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev10-2026-12-22/v3-a13-pin-manifest-rev15.json'));
 const manifestV14Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json'));
 const manifestV13Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-a13-pin-manifest-rev13.json'));
 const manifestV12Frozen = JSON.parse(read('docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json'));
 const manifestV11Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json'));
-check('Revision 16 manifest supersedes the Revision 15 digest of record',
-  manifest.supersedes?.digest === manifestV15Frozen.digest, manifest.supersedes?.digest);
+check('Revision 17 manifest supersedes the Revision 16 digest of record',
+  manifest.supersedes?.digest === manifestV16Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 16 artifact retains its recorded digest',
+  manifestV16Frozen.digest === 'a7eb347bb71d7b3c847b5a00d5845e5669dc512c6ae4c633a2a08272a73e98b1', manifestV16Frozen.digest);
+check('the frozen Revision 16 artifact still supersedes the Revision 15 digest of record',
+  manifestV16Frozen.supersedes?.digest === manifestV15Frozen.digest, manifestV16Frozen.supersedes?.digest);
 check('the frozen Revision 15 artifact retains its recorded digest',
   manifestV15Frozen.digest === '38d82cfa9d468d7a18f60fbda9755b5ac6342da8b8bcd1b0719d6b8b8442b082', manifestV15Frozen.digest);
 check('the frozen Revision 15 artifact still supersedes the Revision 14 digest of record',
@@ -233,9 +240,9 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 16', manifest.revision === 16, String(manifest.revision));
+check('manifest is Revision 17', manifest.revision === 17, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
-check('manifest status is recorded', manifest.status === 'CONTENT — UTILITIES NA GOVERNANCE R1-R4 / PA-W11-VER-01 REV 11 / ACCEPTANCE REV 12', manifest.status);
+check('manifest status is recorded', manifest.status === 'CONTENT — MATERIALS MM-007 REMOVAL / PA-W11-VER-01 REV 12 / ACCEPTANCE REV 13', manifest.status);
 check('manifest carries twenty-five entries', manifest.entries.length === 25, String(manifest.entries.length));  // PA-W11-VER-02: membership revision, 24 -> 25
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
@@ -291,15 +298,15 @@ for (const path of CALIBRATIONS) {
  */
 const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
-check('the registry holds exactly seven v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 7,
+check('the registry holds exactly eight v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 8,
   String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('eight registry entries are PENDING_VERIFICATION (8 v2 + 0 v3; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640)', pendingFieldCount === 8, `${pendingFieldCount}`);
-check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 7);
-check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 15);
+check('nine registry entries are PENDING_VERIFICATION (8 v2 + 1 v3: materials; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640)', pendingFieldCount === 9, `${pendingFieldCount}`);
+check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 8);
+check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 16);
 check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));
-check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 7);
+check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 8);
 check('D-1 is applied: an unrecognised version throws rather than falling through',
   /unrecognised engine version/.test(registry));
 check('no certification constant was added', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

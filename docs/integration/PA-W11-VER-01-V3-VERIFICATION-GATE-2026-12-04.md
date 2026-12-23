@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy` at calibration `v3.0.0` — seven engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21; see the Revision 7 section) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials` at calibration `v3.0.0` — eight engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, and materials at Revision 11, 2026-12-22; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -656,3 +656,30 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 | — | Specification | `GATE_REVISION 10 → 11`; supersedes chain re-pointed to the archived Revision 10 artifact (read from bytes); basis advances to Acceptance Revision 12 / Manifest Revision 16 / Validation Revision 12; ladder unchanged (not re-emitted). Entry/exit criteria, floors and role slots are byte-identical to Revision 10. |
 
 - **Posture:** `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.capital-markets`, `sector.energy` and `sector.insurance` remain `ENTERED` (unchanged blocks); `sector.utilities` is **`ENTERED`** and adjudicated `VERIFIED WITH LIMITATIONS` under `verification-record-utilities-2026-12-22.json` (UT-R1 bound 4.6, UT-R2 bound 7.7, UT-R3 bound 4.5, UT-R4 bound 8.3, UT-R5 bound 3.3 and the combined all-NA 21.5 carried; the verifier states plainly that no utilities quality read on this set carries an O&M-efficiency or SAIDI leg, no regulated-electric composite carries a rate-base growth leg, and no composite carries a market-valuation leg). **All seven engines are entered.** Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0` at gate level (registry eligibility is the separate W-R2 event, already effected per-engine by VR). Nothing in this revision certifies, qualifies or routes any engine.
+
+## Revision 12 (2026-12-22 — Materials Enrolment)
+
+- **Authority:** `PA-W11-SCORE-08` (`W11-EW`), applying `PA-PH-A-19`, with the Materials v3 plan decisions D3, D5, D6 and D7 (tracker §16.641). This revision enrols the eighth engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`** (`revision: 12`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`0cd4aa97f77ca0d7b068c68da60e388e22d16f3086f13f10e578168a35b474be`** (`gateRevision: 12`). Filled records of earlier revisions are preserved byte-identical as history.
+- **Superseded Revision 11 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev11-848b416c.json` — canonical digest **`848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3`** (`revision: 11`). Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 13):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-acceptance-evidence-rev13.json` — digest `b1e49550c4da85a286acf0b918879eb6b33b87917c9f9c9192cc664bec0c1d8d` (`88/88 PASS` = 11 criteria × 8 engines; `53` band families; `28` NOT_APPLICABLE paths). The seven earlier engine blocks are identical to Revision 12.
+- **Live pin manifest (Revision 17):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json` — digest `5537d5ee0ee28d4fe7df05403a43ddbfedef126929459c40589607778bcd7fbf` (`25` entries, `0` barrels; exactly **3** blobs moved: `MaterialsScoreEngineV3.ts` `bd4e1a78` → `7d976732`, `MaterialsCalibrationV3.ts` `d6be625d` → `ffe69e11`, `materials-metals-calibration-3.0.0.json` `b5d0b779` → `cfd8aefc`; supersedes frozen Revision 16 `a7eb347b…`).
+- **Live score ladder (Revision 11):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ratified-score-ladder-rev11.json` — digest `0695bc591d7e09ed88ca819d95866374ca58ef1ddfc491bd509e1ef23cf40772`. Adds `sector.materials`; the seven earlier engine ladders are identical to Revision 10.
+- **Live validation evidence (Revision 13):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/validation-evidence-rev13.json` — digest `736c8bf6f06fdfaaf0783a86ec53cb755e1ea5c254f645fc9347294dd45861aa`.
+- **State re-point:** `verification-state.json` advances `revision: 11 → 12` with one note sentence. No observation, disposition, role or entry block changed.
+
+### Summary of Revision 12 changes (vs Revision 11)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.materials` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. |
+| `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 13, Manifest Revision 17 and Ladder Revision 11. `E-03` reads `PA-W11-SCORE-08` for materials. |
+| — | Observation floor | `sector.materials`: 12 observations, 2 fiscal years, 7 band families; at least three subsegments including `diversified` (new rule `materials-subsegment-coverage`); one genuine NOT_APPLICABLE. The seven earlier floors are unchanged. |
+| — | Observation and downstream rules | The band-family rule (total `46 → 53`) and the admission rule name materials; one downstream sentence does the same. |
+| — | Residuals | None declared for materials. The table of 17 is unchanged. |
+| — | Specification | `GATE_REVISION 11 → 12`; supersedes chain re-pointed to the archived Revision 11 artifact (read from bytes). Exit criteria and role slots are unchanged. |
+
+`D4` (how `V-12` applies to Materials) is **not** part of this revision. It must be applied before the Materials `E-06` corpus is assembled.
+
+- **Posture:** the seven entered engines are unchanged. `sector.materials` (`E-06`) is **`NOT ENTERED`**. Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification; registry eligibility (`W-R2`) and routing (`W-R5`) are unaffected.
