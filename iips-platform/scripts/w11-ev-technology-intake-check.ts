@@ -26,10 +26,11 @@ const violations: string[] = [];
 const { commit, path } = worksheet.corpusStatus.rawFiles;
 const git = (...args: string[]): Buffer =>
   execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
-let hashState = `${worksheet.expectedFiles.length} files match`;
+const files = [...worksheet.expectedFiles, ...worksheet.releaseFiles];
+let hashState = `${files.length} files match`;
 try {
   git('cat-file', '-e', `${commit}^{commit}`);
-  for (const file of worksheet.expectedFiles) {
+  for (const file of files) {
     const sha = createHash('sha256').update(git('show', `${commit}:${path}${file.fileName}`)).digest('hex');
     if (sha !== file.sha256) violations.push(`${file.fileName}: SHA-256 differs from the worksheet`);
   }
@@ -41,6 +42,7 @@ try {
 let presentCount = 0;
 type Metrics = Record<string, Record<string, number | string>>;
 const metrics: Metrics = {};
+const bounded: string[] = [];
 for (const record of extraction.records) {
   const [one, two] = record.reads.map((read: any) => read.values);
   for (const field of new Set([...Object.keys(one), ...Object.keys(two)])) {
@@ -48,6 +50,26 @@ for (const record of extraction.records) {
       violations.push(`${record.slotId}.${field}: the two reads differ`);
     }
     if (one[field]?.presence === 'PRESENT') presentCount += 1;
+  }
+
+  // A figure read from a results release must name a file on the hashed list.
+  for (const [field, cell] of Object.entries<any>(one)) {
+    for (const name of [cell.document, ...(cell.quarters ?? []).map((q: any) => q.document)]) {
+      if (name !== undefined && !files.some((file: any) => file.fileName === name)) {
+        violations.push(`${record.slotId}.${field}: ${name} is not a listed file`);
+      }
+    }
+  }
+
+  // Tech Mahindra publishes the top-10 share by quarter only. The year's ten largest customers cannot exceed the
+  // revenue-weighted average of the quarterly shares, so that average (at the top of its rounding) is an upper bound.
+  const topTen = one.topTenCustomersPct;
+  if (topTen.presence === 'UPPER_BOUND') {
+    const total = topTen.quarters.reduce((sum: number, q: any) => sum + q.revenue, 0);
+    const bound = topTen.quarters.reduce((sum: number, q: any) => sum + (q.topTenPct + 0.05) * q.revenue, 0) / total;
+    if (total !== one.revenueFromOperations.value) violations.push(`${record.slotId}: quarterly revenue does not add up to the year`);
+    if (Math.abs(bound - topTen.value) > 0.005) violations.push(`${record.slotId}: top-10 upper bound recomputes to ${bound}`);
+    bounded.push(record.slotId);
   }
 
   // 3. Metrics. A nil counts as zero; a missing input leaves the metric missing.
@@ -72,7 +94,7 @@ for (const record of extraction.records) {
     'TM-005 fcfYield': (100 * (v('operatingCashFlow') - v('capitalExpenditure'))) / marketCap,
     'TM-008 grossMargin': 100 * (1 - v('costOfSales') / revenue),
     'TM-009 rdIntensity': (100 * (v('rdExpenseRecognised') + v('rdDevelopmentCapitalised'))) / revenue,
-    'TM-010 topTenCustomers': v('topTenCustomersPct'),
+    'TM-010 topTenCustomers': topTen.presence === 'UPPER_BOUND' ? topTen.value : v('topTenCustomersPct'),
     'TM-011 capexIntensity': (100 * v('capitalExpenditure')) / revenue,
   };
   metrics[record.slotId] = Object.fromEntries(
@@ -93,35 +115,23 @@ console.log(`two reads   : ${presentCount} printed figures in ${extraction.recor
 for (const [slot, row] of Object.entries(metrics)) {
   console.log(
     slot.padEnd(21) +
-      Object.entries(row).map(([n, x]) => `${n.split(' ')[1]}=${typeof x === 'number' ? x.toFixed(2) : x}`).join('  '),
+      Object.entries(row).map(([n, x]) => `${n.split(' ')[1]}=${n.startsWith('TM-010') && bounded.includes(slot) ? 'at most ' : ''}${typeof x === 'number' ? x.toFixed(2) : x}`).join('  '),
   );
 }
-const report = (title: string, table: Metrics): void => {
-  console.log(`\n${title}: observations per band, low value to high`);
-  for (const name of Object.keys(Object.values(table)[0])) {
-    const family = name.split(' ')[0];
-    const values = Object.values(table).map((row) => row[name]);
-    const counts: number[] = bands[family].map(
-      (_: unknown, i: number) => values.filter((x) => typeof x === 'number' && bandOf(family, x) === i).length,
-    );
-    const missing = Object.entries(table).filter(([, row]) => row[name] === 'missing').map(([slot]) => slot.slice(5));
-    console.log(
-      `  ${name.padEnd(24)} ${counts.join(' / ').padEnd(16)} ${counts.filter((n) => n > 0).length > 1 ? 'covered' : 'ONE-SIDED'}` +
-        (missing.length > 0 ? `; missing: ${missing.join(', ')}` : ''),
-    );
-  }
-};
-report('annual reports only', metrics);
-
-// 5. The same table with figures from company results releases. Those files are not in the repository.
-const withReleases: Metrics = structuredClone(metrics);
-for (const read of extraction.investorReleaseReads.reads) {
-  const row = withReleases[read.slotId];
-  row['TM-008 grossMargin'] = (100 * read.grossProfit) / read.revenue;
-  if (read.topTenCustomersPct !== null) row['TM-010 topTenCustomers'] = read.topTenCustomersPct;
-  console.log(`release: ${read.slotId.padEnd(20)} grossMargin=${(row['TM-008 grossMargin'] as number).toFixed(2)}  topTen=${read.topTenCustomersPct ?? 'not annual'}`);
+console.log('\nobservations per band, low value to high');
+for (const name of Object.keys(Object.values(metrics)[0])) {
+  if (name.startsWith('TM-009')) continue; // left out of the IT services score, decision of 2026-12-23
+  const family = name.split(' ')[0];
+  const values = Object.values(metrics).map((row) => row[name]);
+  const counts: number[] = bands[family].map(
+    (_: unknown, i: number) => values.filter((x) => typeof x === 'number' && bandOf(family, x) === i).length,
+  );
+  const missing = Object.entries(metrics).filter(([, row]) => row[name] === 'missing').map(([slot]) => slot.slice(5));
+  console.log(
+    `  ${name.padEnd(24)} ${counts.join(' / ').padEnd(16)} ${counts.filter((n) => n > 0).length > 1 ? 'covered' : 'ONE-SIDED'}` +
+      (missing.length > 0 ? `; missing: ${missing.join(', ')}` : ''),
+  );
 }
-report('with results releases (accepted; files still to be supplied)', withReleases);
 console.log('\nTM-006 recurringRevenue, TM-007 nrr: not disclosed by any issuer; TM-012 usageGrowth: unscored\nTM-009 rdIntensity: left out of the IT services score (decision of 2026-12-23)');
 if (violations.length > 0) {
   for (const violation of violations) console.error(`  x ${violation}`);

@@ -30098,8 +30098,9 @@ Next free line: §16.650.
 ## 16.663 — Technology (IES-015): v1.0.0 isolated, IT services filings read (PA session replies, 2026-12-23)
 
 - v1.0.0 is labelled superseded in the registry and API text, and tests pin its isolation from the V3 engines. No engine, calibration or score changes.
-- Filings: 12 company-years (Infosys, Persistent, HCLTech and Tech Mahindra, FY24–FY26) are read from 15 hashed files on `evidence/technology-intake-raw` (`6b9cdce0`). All 200 printed figures match a second, scripted read by the same agent. Figures: `evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/technology-extraction.json`; check: `iips-platform/scripts/w11-ev-technology-intake-check.ts`.
+- Filings: 12 company-years (Infosys, Persistent, HCLTech and Tech Mahindra, FY24–FY26) are read from 32 hashed files on `evidence/technology-intake-raw` (`d4a6f5d3`): 12 annual reports, 3 price files and 17 results releases. All 212 printed figures match a second, scripted read by the same agent. Figures: `evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/technology-extraction.json`; check: `iips-platform/scripts/w11-ev-technology-intake-check.ts`.
 - PA decisions: company results releases are accepted for top-10 customer share and gross margin; R&D intensity is left out of the IT services score, being incomplete for nine of the twelve company-years.
-- Open: the 12 release files listed in the worksheet (`releaseFiles`). Nothing is scored, frozen or entered at the gate.
+- Every input for the IT services score is present for all 12. Tech Mahindra publishes its top-10 share by quarter only, so FY25 and FY26 are recorded as upper bounds (24.72 and 24.56), below the threshold of 25.
+- Open: `TM-003` (debt/EBITDA) and `TM-011` (capex) fall in one band for all 12, and `TM-006` (recurring revenue) and `TM-007` (NRR) are not disclosed by any of the four. Nothing is scored, frozen or entered at the gate.
 
 Next free line: §16.664.

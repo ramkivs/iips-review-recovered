@@ -17,14 +17,14 @@
   },
   "corpusStatus": {
     "admissibleObservations": 12,
-    "filesReceived": 15,
-    "filesExpected": 15,
+    "filesReceived": 32,
+    "filesExpected": 32,
     "rawFiles": {
       "branch": "evidence/technology-intake-raw",
-      "commit": "6b9cdce041b50694aa5297d57897c2368a379b30",
+      "commit": "d4a6f5d386fbc58193c33be4f696265964860771",
       "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/"
     },
-    "note": "All 12 reports match their issuer CIN and year; all 3 price files match their date. The figures are in technology-extraction.json. Nothing is scored or frozen yet."
+    "note": "12 annual reports, 3 price files and 17 results releases, all hash-checked. The figures are in technology-extraction.json. Nothing is scored or frozen yet."
   },
   "primaryIssuers": [
     {
