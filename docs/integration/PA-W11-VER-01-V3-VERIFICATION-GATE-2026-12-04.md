@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials` at calibration `v3.0.0` — eight engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, and materials at Revision 11, 2026-12-22; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials` at calibration `v3.0.0` — eight engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, and materials at Revision 12, 2026-12-22; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -683,3 +683,38 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 `D4` (how `V-12` applies to Materials) is **not** part of this revision. It must be applied before the Materials `E-06` corpus is assembled.
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials` (`E-06`) is **`NOT ENTERED`**. Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification; registry eligibility (`W-R2`) and routing (`W-R5`) are unaffected.
+
+## Revision 13 (2026-12-23 — Materials `V-12`, plan decision D4)
+
+- **Authority:** plan decision D4, approved with D1–D7 on 2026-12-22 (`PA-W11-SCORE-08` §5) and applied on the PA's Phase 3 instruction (tracker §16.642). It changes how `V-12` is judged for `sector.materials`. It enters, verifies, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`2d6134837e61777da17358261c4feda05b69aa56a976b082736b70af3c1599ef`** (`revision: 13`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`3d8291bb5d9fe9e870a15a2db701a135695b9b9f1dbb93a9328ec73245a545cc`** (`gateRevision: 13`). Filled records of earlier revisions are preserved byte-identical as history.
+- **Superseded Revision 12 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`** (`revision: 12`). Earlier revisions and the Revision-2 waiver remain immutable.
+- **Basis:** unchanged from Revision 12. No acceptance, validation, ladder or manifest artifact is re-emitted and no file under `iips-platform/src/` changes.
+- **State re-point:** `verification-state.json` advances `revision: 12 → 13` with one note sentence. No observation, disposition, role or entry block changed.
+
+### `V-12` for `sector.materials`
+
+The common rule is unchanged for the seven other engines. For materials, "no observation scores higher" is replaced by the following, run by `iips-platform/scripts/lib/w11deMaterialsV12.ts`:
+
+1. No `v3.0.0` cell is higher than its `v1.0.0` cell on `MM-001`, `MM-003`, `MM-005` or `MM-006`. Each of these ladders is probed at every boundary, not only at the observed values.
+2. Each observation's composite difference is attributed to the changes below, applied cumulatively in this order. The `v1.0.0` engine must equal the starting point, and the `v3.0.0` engine must equal the end point cell by cell, pillar by pillar and at the composite.
+
+| Step | Change | Instrument | May raise |
+| :-: | :--- | :--- | :-: |
+| 1 | `MM-007` removed | `PA-PH-A-19`, `PA-W11-SCORE-08` §2 | yes |
+| 2 | `MM-002` subsegment volume ladders | `PA-B4-CAL-059`, `PA-W11-SCORE-08` §4 | yes |
+| 3 | `MM-004` ROCE ladder | `PA-PH-A-06` §12.1(2) boundaries, `PA-W11-SCORE-01` scores | yes |
+| 4 | `MM-005` ladder `3/8/9` → `3/5/9` | `PA-W11-SCORE-08` §4 | no |
+| 5 | `MM-008` subsegment EV/EBITDA ladders | `PA-PH-A-06` §12.1(1) binding, `PA-W11-SCORE-06` values | yes |
+| 6 | Valuation = 100% `MM-008` | `PA-B4-CAL-059` (`59-Pillar-1`) | yes |
+| 7 | Pillar renormalisation | plan decision D4 | yes |
+
+3. If an observation's composite rose, these steps must account for the whole rise. A `v3.0.0` refusal is listed with its error and has no score to compare; `V-12` also needs at least one scored observation.
+
+Two differences are **not** on D4's list:
+
+- **`MM-005`.** `v1.0.0` breaks at 3, 8 and 9, `v3.0.0` at 3, 5 and 9. The change only lowers scores. It is attributed as its own step, so its reduction cannot absorb an unexplained rise. `PA-W11-SCORE-08` §4 ratifies the `v3.0.0` ladder that contains it and records it as carried from `v2.0.0`; no earlier instrument approving the change was located.
+- **Per-pillar rounding.** `v3.0.0` rounds each pillar before the composite; `v1.0.0` rounds only the composite. This moves a composite by at most 0.1. It is reported separately and is not a ratified change, so a rise that depends on it fails. On one set of hypothetical steel inputs the composite goes 64.9 → 65.8, and 0.1 of that is rounding.
+
+**What this rule does not bound.** Renormalisation is on the list, so an observation with missing inputs can rise a long way and still pass: with only `MM-001` = 80, a cement producer scores 22.5 under `v1.0.0` and 90 under `v3.0.0`. No minimum coverage is set (`PA-W11-SCORE-08` §6).

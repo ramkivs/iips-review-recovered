@@ -76,6 +76,7 @@ export const REVISION_8_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-re
 export const REVISION_9_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev9-12ef09b0.json`;
 export const REVISION_10_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev10-4db369a9.json`;
 export const REVISION_11_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev11-848b416c.json`;
+export const REVISION_12_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev12-257e8a11.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -216,6 +217,17 @@ export function archivedRevision11Gate(): { readonly revision: number; readonly 
   return { revision: 11, digest: archived.digest };
 }
 
+export function archivedRevision12Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_12_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 12 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_12_GATE_ARTIFACT} is not a Revision 12 gate artifact`);
+  }
+  return { revision: 12, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
  * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
@@ -276,7 +288,11 @@ export const GATE_ID = 'PA-W11-VER-01';
  * families, with subsegment coverage and a genuine NOT_APPLICABLE; no residual is declared. The basis
  * moves to Acceptance Revision 13 / Ladder Revision 11 / Manifest Revision 17. The seven entered
  * engines' floors, residuals and frozen datasets are unchanged. */
-export const GATE_REVISION = 12;
+/* PA-W11-VER-01 Rev 13 (2026-12-23): the gate moves to Revision 13 (superseding archived Revision 12,
+ * `verification-gate-rev12-257e8a11.json`). Applies plan decision D4: `V-12` gains a `sector.materials`
+ * form that attributes each observation's v1.0.0 to v3.0.0 difference to the ratified changes
+ * (`scripts/lib/w11deMaterialsV12.ts`). Nothing else changes; the basis is the Revision 12 basis. */
+export const GATE_REVISION = 13;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -586,11 +602,14 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     id: 'V-12',
     title: 'No score inflation against v1.0.0',
     procedure:
-      'Score the observation set through the v1.0.0 engine and the active v3 engine, holding the inputs constant. Where the legacy v1.0.0 engine refuses an observation by throwing on a missing or retired input (such as hospitality v3.1.0 retired demandQualityMix or absent gopMargin, or consumer v3.0.0 absent optional metrics / retired brandLoyalty), evaluate every populated, non-retired metric cell through its paired v1.0.0 vs active v3 band scorer on the identical input and record both the full-engine throws and the exact rational round-half-to-even composite check.',
+      'Score the observation set through the v1.0.0 engine and the active v3 engine, holding the inputs constant. Where the legacy v1.0.0 engine refuses an observation by throwing on a missing or retired input (such as hospitality v3.1.0 retired demandQualityMix or absent gopMargin, or consumer v3.0.0 absent optional metrics / retired brandLoyalty), evaluate every populated, non-retired metric cell through its paired v1.0.0 vs active v3 band scorer on the identical input and record both the full-engine throws and the exact rational round-half-to-even composite check.' +
+      ' (for sector.materials, under plan decision D4: run scripts/lib/w11deMaterialsV12.ts over the observation set. It reconstructs each observation\'s v1.0.0 to v3.0.0 composite difference one change at a time (MM-007 removal; MM-002 subsegment volume ladders; MM-004 ladder; MM-005 ladder; MM-008 subsegment ladders; valuation 100% MM-008; pillar renormalisation) and requires the v3.0.0 engine to equal that reconstruction cell by cell, pillar by pillar and at the composite.)',
     passCondition:
-      'The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).',
+      'The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).' +
+      ' (for sector.materials, under plan decision D4, the no-higher-score requirement is replaced by: no v3.0.0 cell is higher than its v1.0.0 cell on MM-001, MM-003, MM-005 or MM-006, and every composite increase is reconstructed in full from the ratified changes (the MM-002, MM-004 and MM-008 ladders, valuation as 100% MM-008, renormalisation and the MM-007 removal). Any part of an increase those changes do not explain fails, including v3.0.0 per-pillar rounding. The MM-005 ladder change may only lower a score. A v3.0.0 refusal is listed with its error and has no score to compare.)',
     evidenceRequired:
-      'Paired scoring table with the delta column; when v1.0.0 throws on missing or retired inputs, the full throw list plus the populated-cell paired band-score table and delta column.',
+      'Paired scoring table with the delta column; when v1.0.0 throws on missing or retired inputs, the full throw list plus the populated-cell paired band-score table and delta column.' +
+      ' (for sector.materials: the per-observation attribution table — v1.0.0, v3.0.0, delta, one column per ratified change, pillar rounding and residual — with any refusals.)',
     covers: ['AC-05'],
   },
   {
@@ -2297,13 +2316,13 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 12 supersedes the archived Revision 11 specification. Both fields are read from the
+    /* Revision 13 supersedes the archived Revision 12 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 11,
-      digest: archivedRevision11Gate().digest,
-      artifact: REVISION_11_GATE_ARTIFACT,
-      note: 'Revision 11 (848b416c…, archived) superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged.',
+      revision: 12,
+      digest: archivedRevision12Gate().digest,
+      artifact: REVISION_12_GATE_ARTIFACT,
+      note: 'Revision 12 (257e8a11…, archived) superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) applies plan decision D4: V-12 gains a sector.materials form under which every v1.0.0 to v3.0.0 composite increase must be reconstructed per observation from the ratified changes. No basis artifact, entry criterion, floor, observation rule, residual, role or other exit criterion changes. All other Revision 12 semantics are carried forward unchanged.',
     },
     basis: {
       acceptance: {
