@@ -1,122 +1,272 @@
-# Auto `E-06`: first read of the five filings
+# Auto `E-06`: first read of the filings
 
-**Status: first read only, 2026-12-23.** Nothing is scored or frozen. A second read is still required.
-Source: branch `evidence/auto-intake-raw`, commit `e02077195fc993089818fa7c7b9646f8ffcf669f`. All five files were
-re-hashed from GitHub and match the operator's sizes and SHA-256.
+**Status: first read done, 2026-12-23. Nothing is scored or frozen. A second read by someone else is still required.**
+Source: branch `evidence/auto-intake-raw`, commit `4fcd5e27578272eee65a8f19b2c6a64f861d2421`, 16 files. Every file was
+re-hashed from GitHub and matches the operator's SHA-256.
 
-"PDF p." is the page of the file. EBITDA is the repository's formula (`mapping.ts`): profit before tax + finance costs +
-depreciation and amortisation. **It includes other income.** Debt includes lease liabilities.
+**Result: 12 company-years, which is exactly the floor, with no spare.** Eleven have all seven fields. The twelfth, Hyundai FY23,
+needs decision 1 below. Every field falls on both sides of at least one score threshold (`V-09`).
 
-## Findings
+| Company-year | Made | Capacity use | Growth | EBITDA margin | Market share | R&D | Debt / EBITDA |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hyundai Motor India FY23 | 727,300 | 94.45% | 27.29% | 14.39% | 14.6% | 0.05% | 0.14 |
+| Hyundai Motor India FY24 | 787,500 | 95.57% | 15.79% | 15.19% | 14.6% | 0.08% | 0.08 |
+| Hyundai Motor India FY25 | 762,900 | 92.58% | -0.91% | 14.2% | 13.92% † | 0.09% | 0.09 |
+| Hyundai Motor India FY26 | 769,280 | 77.39% | 2.27% | 13.49% | 12.6% † | 0.1% | 0.11 |
+| Maruti Suzuki FY24 | 1,984,579 | 96.81% | 19.8% | 16.12% | 41.72% † | 0.64% | 0.01 |
+| Tata Motors FY20 | 980,298 | 40.44% | -13.34% | 6.59% | 42.97% † | 7.71% | 7.3 |
+| Tata Motors FY21 | 866,620 | 35.95% | -4.34% | 7.81% | 42.45% † | 5.28% | 7.34 |
+| Tata Motors FY22 | 1,089,899 | 43.4% | 11.45% | 9.49% | 12.51% † | 5.41% | 5.58 |
+| Tata Motors FY23 | 1,435,020 | 56.82% | 24.46% | 11.0% | 14.33% † | 5.63% | 3.54 |
+| Atul Auto FY18 | 42,660 | 71.1% | 7.03% | 13.19% | 6.19% † | 0.57% | 0.0 |
+| Atul Auto FY19 | 50,153 | 83.59% | 17.11% | 13.25% | 6.35% † | 0.31% | 0.0 |
+| Atul Auto FY20 | 43,408 | 72.35% | -6.21% | 11.91% | 6.4% † | 0.71% | 0.01 |
 
-1. **`AUTO-MARUTI-FY25.pdf` is the 2025-26 report, not 2024-25.** Its page footers say "Annual Integrated Report 2025-26".
-   SHA-256 `b4319a11bf00c1649ad26e40f6d19374a014f29ef6c464eeb747087140299ced`. Treat it as Maruti **FY26**. The FY25 report is still needed.
-2. **Hyundai FY24 has all seven fields.** No calculation beyond the standard formulas is needed.
-3. **Tata FY23 has all seven fields** under the two rulings of 2026-12-23. Its R&D has to be calculated (below).
-4. **SML cannot be used.** Production, capacity and domestic units are not in its FY25 report.
-5. **Maruti's capacity conflict is settled.** The accounts give 2,400,000 for both FY25 and FY26.
+† Calculated from two numbers in one filing (`DERIVED_SAME_FILING`): 100 × domestic units ÷ industry domestic units.
 
-## Fields read
-
-| Field | Hyundai FY24 | Tata FY23 | Maruti FY26 | SML FY25 |
-| :--- | :--- | :--- | :--- | :--- |
-| `AU-001` production | 787,500 | 1,435,020 | 2,347,792 | **Missing** |
-| `AU-002` capacity use | 787,500 ÷ 824,000 = 95.6% | 1,435,020 ÷ 2,525,400 = 56.8% | 2,347,792 ÷ 2,400,000 = 97.8% | **Missing** |
-| `AU-003` revenue growth | 15.8% | 24.5% | 19.9% | 9.2% |
-| `AU-004` EBITDA margin | 15.2% | 11.0% | 14.2% | 10.03% |
-| `AU-005` market share | 14.6%, printed | 538,518 ÷ 3,757,703 = 14.3%, `DERIVED_SAME_FILING` | **Missing** | **Missing** |
-| `AU-006` R&D | 0.08% | 5.6% | 0.4% net, 1.0% gross | 0.94%, printed |
-| `AU-008` debt / EBITDA | 0.08 | 3.54 | under 0.01 | 1.35 |
-
-### Sources and inputs
-
-- **Hyundai FY24** (₹ million, consolidated).
-  - Annual report: production and capacity "as of March 31, 2024", PDF p. 4; R&D 553.82 (capital 186.32, revenue 367.50), PDF p. 14.
-  - Accounts: revenue 698,290.57 (603,075.80), profit before tax 82,398.74, finance costs 1,580.79, depreciation 22,079.31.
-    Debt: borrowings 6,227.97 + 1,451.18, leases 557.68 + 95.58.
-  - Prospectus: SIAM share chart p. 151 (PDF p. 156), table p. 169 (PDF p. 174), and plant table PDF p. 205.
-  - The annual report prints R&D as 0.09% of turnover; the amounts give 0.08%. Both score 40.
-  - The EBITDA margin is close to the 15% line. Without other income it would be 13.1% and score 60 instead of 71.6.
-- **Tata FY23** (₹ million, consolidated).
-  - Form 20-F: capacity p. 88, units p. 56, accounts and notes 14, 16B and 33.
-  - Revenue 3,442,205.3 (2,765,766.9), profit before tax 35,201.2, interest 102,392.3, depreciation 240,885.7.
-    Debt 1,256,496.6 + leases 84,529.7.
-- **Maruti FY26** (₹ million).
-  - Note 44 (PDF p. 215): capacity and production, FY26 2,400,000 / 2,347,792 and FY25 2,400,000 / 2,102,808.
-    Capacity is certified by management.
-  - Consolidated accounts (PDF p. 222): revenue 1,833,160 (1,529,130), profit before tax 191,185, finance costs 2,387,
-    depreciation 67,417. Leases 1,025, no borrowings.
-  - R&D, note 43, standalone: 17,581 before contract research income of 10,818, 6,763 after. Both score 40.
-- **SML FY25** (₹ lakh).
-  - Revenue 239,899.28 (219,593.38), profit before tax 16,237.68, finance costs 2,987.90, depreciation 4,835.31.
-    Borrowings 6,255.36 + 25,922.61, long-term leases 249.09. R&D 2,253.34, PDF p. 51.
-
-### Tata R&D (`AU-006`)
-
-The filing prints only the expensed part, 3.1% of revenue. The rule also counts capitalised development, so it is calculated:
-
-| Capitalised amount used | FY23 | FY22 |
-| :--- | ---: | ---: |
-| **Additions to intangibles under development (proposed)** | (106,619.6 + 87,254.4) = **5.6%** | (92,095.0 + 57,488.3) = **5.4%** |
-| Same, without allocated central overheads | 5.4% | 5.2% |
-| Amount moved to completed development | 5.0% (5.04) | 7.5% |
-
-All score 60. This column may include some intangibles that are not product development, so the second reader must check it.
-The 5.9% quoted earlier came from a search extract and is not in this filing.
-
-### Why Maruti's share is missing
-
-The FY26 report prints only a **retail** share, "about 40%" (PDF p. 131). It also gives an industry total rounded to
-"around 4.7 million", and domestic units that include vehicles made for other carmakers. None of these meets D9.
-For FY24, Hyundai's prospectus prints Maruti's SIAM share as 41.8% (p. 151): see decision 2.
-
-### SML
-
-R&D is found. The report gives sales only (14,221, buses 10,006 and trucks 4,215), with no domestic/export split.
-Energy use per vehicle is rounded, so production cannot be worked back from it.
-The pages without text (PDF pp. 2, 198–201) were viewed: they are covers and blank note pages.
-
-### Hyundai FY23
-
-Production 727,300, share 14.6% (printed), growth 27.3%, EBITDA margin 14.4%, debt / EBITDA 0.14. Still open:
-
-- **Capacity:** the prospectus gives 770,000 for the year, not a year-end figure. Use is 94.5%, or 88.3% on the later 824,000. Both score 90.
-- **R&D:** the expensed part is 328.85 million. The capital part for FY23 is not in these files.
-
-## New plan for the set
-
-Replace SML with **Atul Auto**, a small three-wheeler maker. Its FY21 annual report prints, for each year, vehicles made,
-capacity use and an installed capacity of 60,000. These were read online and are not evidence until the files are in.
-
-| Atul Auto | FY18 | FY19 | FY20 |
-| :--- | ---: | ---: | ---: |
-| Vehicles made | 42,660 | 50,153 | 43,408 |
-| Capacity use | 71.1% | 83.6% | 72.35% |
-| Domestic units | 39,333 | 44,513 | 40,711 or 41,005 (the report gives both) |
-| Domestic three-wheeler industry | to find | to find | 637,065 |
-
-FY19 is just above the 50,000 line and the other two are below it, so Atul alone can cover both sides for `AU-001`. FY21 and FY22 had negative
-EBITDA, so the engine refuses them (D7). Still to find: R&D for each year, and the industry total for FY18 and FY19.
-
-| Company | Years | Count | Open point |
-| :--- | :--- | ---: | :--- |
-| Hyundai | FY23–FY26 | 4 | FY23 capacity and R&D |
-| Tata Motors | FY20–FY23 | 4 | FY20–FY22 forms not yet read |
-| Atul Auto | FY18–FY20 | 3 | R&D, two industry totals |
-| Maruti | FY24–FY26 | up to 3 | Market share |
-| **Total** | | **11 to 14** | Floor is 12 |
-
-So at least one Maruti year is needed, or Tata FY18 as a reserve. Tata FY19 had a very large JLR impairment and may have
-negative EBITDA; check before downloading it.
-
-**Market share above 20% (`V-09`)** no longer rests on Maruti alone. Under the ruling on Tata's main category, any year in which
-Tata sold more commercial than passenger vehicles uses its commercial share, which was over 40% in FY22 and FY23.
-FY20 and FY21 are likely to be such years; confirm in the forms.
+EBITDA is the repository formula: profit before tax + finance costs + depreciation. It includes other income. Debt includes leases.
+All years use consolidated accounts, except Atul (standalone) and the Maruti R&D amount (standalone, the only one printed).
 
 ## Decisions needed
 
-1. **Replace SML with Atul Auto?** *Proposed:* yes.
-2. **May Maruti's FY24 share come from Hyundai's prospectus** (41.8%, source SIAM)? D9 says "an issuer filing" without saying
-   whose. *Proposed:* yes for FY24 only, with the source named, if Maruti's own FY24 report prints none.
-3. **Accept 770,000 as Hyundai's FY23 capacity?** *Proposed:* yes, with a note that it is not dated to the year end. The score is the same on
-   either figure.
+1. **Hyundai FY23 R&D: accept the expensed part only (0.05%)?** The capital part is not printed. It cannot change the score:
+   even if all plant and intangible spending that year were R&D, the figure would be 3.8%, still under 5%. *Proposed:* yes.
+   Without it the set is 11, under the floor.
+2. **Atul revenue growth: leave out excise duty?** FY18 revenue includes excise duty until June 2017; GST is never in
+   revenue. As filed, growth is 7.0% (FY18) and 17.1% (FY19). Without excise it is 17.0% and 19.9%, and both score one band
+   higher. *Proposed:* yes, because the years are then on the same basis. The table shows the as-filed figures.
+3. **Maruti FY24 capacity: use 2,050,000?** That is the accounts figure (1,300,000) plus the Gujarat plant (750,000), the basis already
+   accepted for FY25 and FY26. Page 8 also says "about 2.35 million". Use is 96.8% or 84.5%, scoring 90 or 75.
+   *Proposed:* yes.
+
+## For the second reader
+
+- **Tata R&D** is calculated: expensed R&D + additions to intangibles under development. The filing prints only the expensed
+  part (3.1% in FY23). The additions may include items that are not product development.
+- **Tata FY21 R&D is close to the 5% line:** 5.28%, or 4.95% without allocated central overheads.
+- **Hyundai FY24 EBITDA margin is close to the 15% line:** 15.2%, or 13.1% without other income.
+- **Atul FY19 production is close to the 50,000 line:** 50,153.
+
+## Not used
+
+- **Maruti FY25 and FY26:** no usable market share. The reports give a retail share and a rounded industry total.
+  The other fields are available if this changes.
+- **SML FY25:** no production, capacity or domestic units. Atul Auto replaces it.
+
+## Inputs and pages
+
+Pages are PDF pages for `.pdf` files and printed pages for the Tata forms. Brackets mean a loss. A check confirmed that each printed
+number appears on the page cited; it does not replace the second read.
+
+### Hyundai Motor India FY23 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 727,300 | `AUTO-HYUNDAI-RHP-2024.pdf` 205 |
+| Capacity | 770,000 | `AUTO-HYUNDAI-RHP-2024.pdf` 205 |
+| Revenue | 603,075.80 | `AUTO-HYUNDAI-RHP-2024.pdf` 99 |
+| Prior-year revenue | 473,784.32 | `AUTO-HYUNDAI-RHP-2024.pdf` 99 |
+| Profit before tax | 63,455.75 | `AUTO-HYUNDAI-RHP-2024.pdf` 99 |
+| Finance costs | 1,424.01 | `AUTO-HYUNDAI-RHP-2024.pdf` 99 |
+| Depreciation | 21,898.66 | `AUTO-HYUNDAI-RHP-2024.pdf` 99 |
+| Debt and leases | 7,065.66 + 4,520.34 + 267.23 + 40.24 | `AUTO-HYUNDAI-RHP-2024.pdf` 98 |
+| Market share | 14.6 | `AUTO-HYUNDAI-RHP-2024.pdf` 156 |
+| R&D | 328.54 + 0.31 | `AUTO-HYUNDAI-RHP-2024.pdf` 304 |
+
+- Capacity is the figure for the year, not dated to 31 March 2023 (accepted by the PA, 2026-12-23).
+- R&D is the expensed part only; the capitalised part is not printed. It cannot matter: expensed R&D plus every rupee paid for fixed and intangible assets that year (22,609.82, PDF p. 338) is 3.8% of revenue, still under the 5% line.
+
+### Hyundai Motor India FY24 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 7,87,500 | `AUTO-HYUNDAI-FY24.pdf` 4 |
+| Capacity | 824,000 | `AUTO-HYUNDAI-FY24.pdf` 4 |
+| Revenue | 698,290.57 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Prior-year revenue | 603,075.80 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Profit before tax | 82,398.74 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Finance costs | 1,580.79 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Depreciation | 22,079.31 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Debt and leases | 6,227.97 + 1,451.18 + 557.68 + 95.58 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Market share | 14.6 | `AUTO-HYUNDAI-RHP-2024.pdf` 156 |
+| R&D | 553.82 | `AUTO-HYUNDAI-FY24.pdf` 14 |
+
+- Market share is printed in the prospectus of the same company.
+
+### Hyundai Motor India FY25 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 762,900 | `AUTO-HYUNDAI-FY25.pdf` 19 |
+| Capacity | 824,000 | `AUTO-HYUNDAI-FY25.pdf` 33 |
+| Revenue | 691,928.88 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Prior-year revenue | 698,290.57 | `AUTO-HYUNDAI-FY24.pdf` 51 |
+| Profit before tax | 75,913.49 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Finance costs | 1,272.00 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Depreciation | 21,052.58 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Debt and leases | 5,359.88 + 2,558.37 + 474.38 + 109.67 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Market share | 598,666 ÷ 43,01,848 | `AUTO-HYUNDAI-FY26.pdf` 78, `AUTO-HYUNDAI-FY26.pdf` 76 |
+| R&D | 624.34 | `AUTO-HYUNDAI-FY25.pdf` 74 |
+
+- Market share uses the FY25 columns of the FY26 report, which prints both numbers in full.
+
+### Hyundai Motor India FY26 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 7,69,280 | `AUTO-HYUNDAI-FY26.pdf` 59 |
+| Capacity | 9,94,000 | `AUTO-HYUNDAI-FY26.pdf` 82 |
+| Revenue | 707,633.34 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Prior-year revenue | 691,928.88 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Profit before tax | 72,430.57 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Finance costs | 1,064.68 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Depreciation | 21,979.96 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Debt and leases | 4,549.65 + 5,415.39 + 796.33 + 214.25 | `AUTO-HYUNDAI-FY26.pdf` 158 |
+| Market share | 584,906 ÷ 46,43,439 | `AUTO-HYUNDAI-FY26.pdf` 78, `AUTO-HYUNDAI-FY26.pdf` 76 |
+| R&D | 678.90 | `AUTO-HYUNDAI-FY26.pdf` 73 |
+
+- Year-end capacity includes the Pune plant, which ran for only part of the year. On the Chennai plant alone use would be higher.
+
+### Maruti Suzuki FY24 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 1,984,579 | `AUTO-MARUTI-FY26.pdf` 136 |
+| Capacity | 1,300,000 + 0.75 million | `AUTO-MARUTI-FY24.pdf` 187, `AUTO-MARUTI-FY24.pdf` 8 |
+| Revenue | 1,418,582 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Prior-year revenue | 1,184,099 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Profit before tax | 174,245 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Finance costs | 1,936 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Depreciation | 52,558 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Debt and leases | 331 + 677 + 178 | `AUTO-MARUTI-FY24.pdf` 194 |
+| Market share | 1,759,881 ÷ 42,18,746 | `AUTO-MARUTI-FY24.pdf` 114, `AUTO-MARUTI-FY24.pdf` 113 |
+| R&D | 9,135 | `AUTO-MARUTI-FY24.pdf` 186 |
+
+- Capacity is note 46 (Haryana plants) plus the Gujarat subsidiary, the same basis the PA accepted for FY25 and FY26. Page 8 also says "about 2.35 million" overall; on that figure use would be 84.5% and score 75 instead of 90. The Haryana plants alone give 89.1% (1,158,897 on 1,300,000).
+- Hyundai prospectus prints 41.8% for the same year, which agrees.
+- R&D is net of 2,555 contract research income; before it, 0.82%. Both score 40.
+
+### Tata Motors FY20 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 424,453 + 521,289 + 5,662 + 28,894 | `AUTO-TATAMOTORS-FY20.htm` 77 |
+| Capacity | 1,454,900 + 848,000 + 21,200 + 100,000 | `AUTO-TATAMOTORS-FY20.htm` 77 |
+| Revenue | 2,594,251.2 | `AUTO-TATAMOTORS-FY20.htm` F-11 |
+| Prior-year revenue | 2,993,662.4 | `AUTO-TATAMOTORS-FY20.htm` F-11 |
+| Profit before tax | (109,339.6) | `AUTO-TATAMOTORS-FY20.htm` F-11 |
+| Finance costs | 72,553.1 | `AUTO-TATAMOTORS-FY20.htm` F-11 |
+| Depreciation | 207,632.1 | `AUTO-TATAMOTORS-FY20.htm` F-11 |
+| Debt and leases | 1,187,997 + 59,771.2 | `AUTO-TATAMOTORS-FY20.htm` F-108, `AUTO-TATAMOTORS-FY20.htm` F-44 |
+| Market share | 312,267 ÷ 726,762 | `AUTO-TATAMOTORS-FY20.htm` 48 |
+| R&D | 41,884.9 + 158,030.8 | `AUTO-TATAMOTORS-FY20.htm` F-71, `AUTO-TATAMOTORS-FY20.htm` F-48 |
+
+- Commercial vehicles are the main category: 312,267 against 131,796 passenger.
+- Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year).
+
+### Tata Motors FY21 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 427,200 + 402,420 + 5,688 + 31,312 | `AUTO-TATAMOTORS-FY21.htm` 71 |
+| Capacity | 1,450,700 + 839,000 + 21,200 + 100,000 | `AUTO-TATAMOTORS-FY21.htm` 71 |
+| Revenue | 2,481,631.4 | `AUTO-TATAMOTORS-FY21.htm` F-12 |
+| Prior-year revenue | 2,594,251.2 | `AUTO-TATAMOTORS-FY21.htm` F-12 |
+| Profit before tax | (116,727.3) | `AUTO-TATAMOTORS-FY21.htm` F-12 |
+| Finance costs | 80,840.5 | `AUTO-TATAMOTORS-FY21.htm` F-12 |
+| Depreciation | 229,638.1 | `AUTO-TATAMOTORS-FY21.htm` F-12 |
+| Debt and leases | 1,358,937 + 62,260.6 | `AUTO-TATAMOTORS-FY21.htm` F-110, `AUTO-TATAMOTORS-FY21.htm` F-47 |
+| Market share | 241,668 ÷ 569,307 | `AUTO-TATAMOTORS-FY21.htm` 45 |
+| R&D | 52,266.2 + 78,662.6 | `AUTO-TATAMOTORS-FY21.htm` F-72, `AUTO-TATAMOTORS-FY21.htm` F-49 |
+
+- Commercial vehicles are the main category: 241,668 against 222,074 passenger.
+- R&D is close to the 5% line. Without 8,061.2 of allocated central overheads it is 4.95% and scores 40 instead of 60.
+- Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year).
+
+### Tata Motors FY22 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 619,497 + 333,581 + 10,840 + 125,981 | `AUTO-TATAMOTORS-FY22.htm` 86 |
+| Capacity | 1,502,000 + 797,000 + 12,185 + 200,000 | `AUTO-TATAMOTORS-FY22.htm` 86 |
+| Revenue | 2,765,766.9 | `AUTO-TATAMOTORS-FY22.htm` F-10 |
+| Prior-year revenue | 2,481,631.4 | `AUTO-TATAMOTORS-FY22.htm` F-10 |
+| Profit before tax | (70,167.3) | `AUTO-TATAMOTORS-FY22.htm` F-10 |
+| Finance costs | 93,263.1 | `AUTO-TATAMOTORS-FY22.htm` F-10 |
+| Depreciation | 239,317.1 | `AUTO-TATAMOTORS-FY22.htm` F-10 |
+| Debt and leases | 1,396,662.2 + 67,719.8 | `AUTO-TATAMOTORS-FY22.htm` F-100, `AUTO-TATAMOTORS-FY22.htm` F-31 |
+| Market share | 370,354 ÷ 2,960,047 | `AUTO-TATAMOTORS-FY22.htm` 53 |
+| R&D | 92,095.0 + 57,488.3 | `AUTO-TATAMOTORS-FY22.htm` F-61, `AUTO-TATAMOTORS-FY22.htm` 35 |
+
+- Passenger vehicles are the main category: 370,354 against 322,682 commercial.
+- Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year).
+
+### Tata Motors FY23 (INR million)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 408,018 + 386,506 + 453,800 + 10,648 + 176,048 | `AUTO-TATAMOTORS-FY23.htm` 88 |
+| Capacity | 1,016,000 + 469,200 + 828,000 + 12,200 + 200,000 | `AUTO-TATAMOTORS-FY23.htm` 88 |
+| Revenue | 3,442,205.3 | `AUTO-TATAMOTORS-FY23.htm` 10 |
+| Prior-year revenue | 2,765,766.9 | `AUTO-TATAMOTORS-FY23.htm` 10 |
+| Profit before tax | 35,201.2 | `AUTO-TATAMOTORS-FY23.htm` 10 |
+| Finance costs | 102,392.3 | `AUTO-TATAMOTORS-FY23.htm` 10 |
+| Depreciation | 240,885.7 | `AUTO-TATAMOTORS-FY23.htm` 10 |
+| Debt and leases | 1,256,496.6 + 84,529.7 | `AUTO-TATAMOTORS-FY23.htm` F-103, `AUTO-TATAMOTORS-FY23.htm` F-98 |
+| Market share | 538,518 ÷ 3,757,703 | `AUTO-TATAMOTORS-FY23.htm` 56 |
+| R&D | 106,619.6 + 87,254.4 | `AUTO-TATAMOTORS-FY23.htm` F-7, `AUTO-TATAMOTORS-FY23.htm` 35 |
+
+- Passenger vehicles are the main category: 538,518 against 392,911 commercial.
+- Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year).
+
+### Atul Auto FY18 (INR lakh)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 42660 | `AUTO-ATUL-FY18.pdf` 17 |
+| Capacity | 60,000 | `AUTO-ATUL-FY18.pdf` 17 |
+| Revenue | 56,933.27 | `AUTO-ATUL-FY18.pdf` 86 |
+| Prior-year revenue | 53,191.43 | `AUTO-ATUL-FY18.pdf` 86 |
+| Profit before tax | 6,943.15 | `AUTO-ATUL-FY18.pdf` 86 |
+| Finance costs | 42.16 | `AUTO-ATUL-FY18.pdf` 86 |
+| Depreciation | 526.21 | `AUTO-ATUL-FY18.pdf` 86 |
+| Debt and leases | nil | `AUTO-ATUL-FY18.pdf` 46 |
+| Market share | 39333 ÷ 635698 | `AUTO-ATUL-FY18.pdf` 33 |
+| R&D | 322.21 | `AUTO-ATUL-FY18.pdf` 109 |
+
+- Revenue is as filed and includes excise duty until June 2017. Without excise, growth would be 17.0% and score 60 instead of 40.
+- R&D is the figure in the accounts, repeated in the FY19 report. The directors report says 583.37 (1.02%, PDF p. 66). Both score 40.
+
+### Atul Auto FY19 (INR lakh)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 50,153 | `AUTO-ATUL-FY19.pdf` 21 |
+| Capacity | 60,000 | `AUTO-ATUL-FY19.pdf` 21 |
+| Revenue | 66,675.70 | `AUTO-ATUL-FY19.pdf` 83 |
+| Prior-year revenue | 56,933.27 | `AUTO-ATUL-FY19.pdf` 83 |
+| Profit before tax | 8,195.33 | `AUTO-ATUL-FY19.pdf` 83 |
+| Finance costs | 86.49 | `AUTO-ATUL-FY19.pdf` 83 |
+| Depreciation | 553.52 | `AUTO-ATUL-FY19.pdf` 83 |
+| Debt and leases | nil | `AUTO-ATUL-FY19.pdf` 44 |
+| Market share | 44,513 ÷ 701011 | `AUTO-ATUL-FY19.pdf` 32 |
+| R&D | 209.37 | `AUTO-ATUL-FY19.pdf` 62 |
+
+- Without FY18 excise duty, growth would be 19.9% and score 71.6 instead of 60.
+
+### Atul Auto FY20 (INR lakh)
+
+| Input | As printed | File, page |
+| :--- | :--- | :--- |
+| Made | 43,408 | `AUTO-ATUL-FY20.pdf` 19 |
+| Capacity | 60,000 | `AUTO-ATUL-FY20.pdf` 19 |
+| Revenue | 62,534 | `AUTO-ATUL-FY20.pdf` 84 |
+| Prior-year revenue | 66,676 | `AUTO-ATUL-FY20.pdf` 84 |
+| Profit before tax | 6,703 | `AUTO-ATUL-FY20.pdf` 84 |
+| Finance costs | 103 | `AUTO-ATUL-FY20.pdf` 84 |
+| Depreciation | 640 | `AUTO-ATUL-FY20.pdf` 84 |
+| Debt and leases | 32 + 42 | `AUTO-ATUL-FY20.pdf` 82, `AUTO-ATUL-FY20.pdf` 83 |
+| Market share | 40,711 ÷ 6,36,569 | `AUTO-ATUL-FY20.pdf` 26 |
+| R&D | 444.21 | `AUTO-ATUL-FY20.pdf` 58 |
+
+- Domestic units also appear as 41,005 (PDF p. 18). The share is 6.4% either way.

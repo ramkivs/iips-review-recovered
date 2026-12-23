@@ -1,8 +1,8 @@
 # Auto (`IES-017`) `E-06` filing intake: download list
 
-**Status: five files received, 2026-12-23.** Nothing is scored or frozen. **The [first read](FIRST-READ-2026-12-23.md)
-replaces this page wherever they differ**, including the company set: SML has gaps that cannot be filled, and the
-Maruti file received is the FY26 report. Scope is carmakers only (`W11-EY` §6.3).
+**Status: all 16 files received and first read, 2026-12-23.** Nothing is scored or frozen. **The [first read](FIRST-READ-2026-12-23.md)
+replaces this page wherever they differ**, including the company set: Atul Auto
+replaces SML. Scope is carmakers only (`W11-EY` §6.3).
 The figures below come from web search extracts and partial online reading (updated 2026-12-23). They are for
 planning and are not evidence until read from the downloaded file.
 
@@ -16,7 +16,7 @@ planning and are not evidence until read from the downloaded file.
 | `AUTO-TATAMOTORS-FY20.htm`, `-FY21.htm`, `-FY22.htm` | Forms 20-F | Links in the first list, below |
 | `AUTO-HYUNDAI-FY25.pdf`, `-FY26.pdf` | Annual reports | Links in the first list, below |
 
-**Downloaded by the operator on 2026-12-23**, all 11 files. To push them, see [Push](#push).
+**Received**, all 11 files; see [Push](#push).
 
 ## First list (before the files were read)
 
@@ -168,7 +168,11 @@ The 2.35 and 2.60 million press figures and the 2.9 million dated 30 July 2026 a
 1. Tata's main SIAM category is the one with more domestic units **that year**: passenger in FY22 and FY23.
 2. Tata's FY23 capacity table is accepted as printed (56.8%), with the China joint-venture note.
 
-Three new decisions are at the end of the [first read](FIRST-READ-2026-12-23.md).
+3. Atul Auto replaces SML.
+4. Maruti's FY24 share may come from Hyundai's prospectus (41.8%). Not needed: Maruti's own report gives 41.7%.
+5. Hyundai's FY23 capacity is 770,000, noted as not dated to the year end.
+
+Three small decisions are open in the [first read](FIRST-READ-2026-12-23.md).
 
 ## Push
 
@@ -176,13 +180,6 @@ The repository is public, and the PA has accepted that (`W05-D2-REVISION-PUBLIC-
 
 - **First batch: done** (commit `e0207719`). Do not run `scripts\push-auto-intake.ps1` again: it would put the 2025-26
   Maruti report back under the FY25 name.
-- **Second batch: 11 files**, hash-checked against the operator manifest of 2026-12-23. From the repository root:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\push-auto-intake-batch2.ps1 -WhatIf
-powershell -ExecutionPolicy Bypass -File scripts\push-auto-intake-batch2.ps1
-```
-
-The script adds one commit to `evidence/auto-intake-raw`. It does not switch branches, force or merge. The operator's
-`AUTO-TATA-FYxx.htm` files are stored as `AUTO-TATAMOTORS-FYxx.htm`; the bytes are unchanged. The real 2024-25 Maruti
-report replaces the wrong file under `AUTO-MARUTI-FY25.pdf`, and the 2025-26 report is stored as `AUTO-MARUTI-FY26.pdf`.
+- **Second batch: done** (commit `4fcd5e27`), 11 files. Nothing is left to push. The Tata files are stored as
+  `AUTO-TATAMOTORS-FYxx.htm`. The 2024-25 Maruti report is now under `AUTO-MARUTI-FY25.pdf` and the 2025-26 report under
+  `AUTO-MARUTI-FY26.pdf`.

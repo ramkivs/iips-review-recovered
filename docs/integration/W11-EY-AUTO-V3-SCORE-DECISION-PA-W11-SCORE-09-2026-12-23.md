@@ -197,7 +197,9 @@ supplier is judged by the common `V-04` rule.
 6. Settled (PA, 2026-12-23): Tata's main SIAM category is the one with more domestic units that year. FY23 is passenger
    vehicles, 14.3% (scores 40).
 7. Settled (PA, 2026-12-23): Tata's FY23 capacity table is accepted as printed, 56.8%, with its China joint venture noted.
-8. SML lacks production, capacity and domestic units. Replacing it with Atul Auto is proposed; see the
+8. Settled (PA, 2026-12-23): Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000, noted as not dated to the year end;
+   Maruti's FY24 share may come from Hyundai's prospectus if its own report has none (it does: 41.7%).
+9. First read done: 12 company-years, exactly the floor. Three decisions and the second read are open; see the
    [first read](../../evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md).
 
 The `V-04` ruling is also settled (§6.4); it applies when Auto is adjudicated, not at the freeze.

@@ -30022,3 +30022,13 @@ Next free line: §16.646.
 - First read: Hyundai FY24 and Tata FY23 have all seven fields. SML FY25 lacks production, capacity and domestic units. The file named `AUTO-MARUTI-FY25.pdf` is the FY2025-26 report.
 - Proposed: replace SML with Atul Auto. Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
 - No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open.
+
+Next free line: §16.647.
+
+## 16.647 — Auto: second batch received; first read complete at 12 company-years (PA session reply, 2026-12-23)
+
+- The operator pushed 11 more filings (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). All were re-hashed from GitHub and match.
+- PA rulings: Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000 with a date note; Maruti's FY24 share may come from Hyundai's prospectus (not needed).
+- First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Hyundai FY23 depends on an open decision about R&D.
+- Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open until a second read by a different reader.
