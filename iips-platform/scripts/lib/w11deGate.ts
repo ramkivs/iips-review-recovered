@@ -2301,6 +2301,17 @@ export function assertSectorSpecificRulesImplemented(
 
 assertSectorSpecificRulesImplemented();
 
+/**
+ * `OD-4` (PA, 2026-12-23): `sector.materials` reserve life (`MM-006`) is waived for twelve months, because none
+ * of the filings read prints an exact year count. A materials set that declares it, sealed on or before the
+ * expiry, needs the other six band families and cannot claim seven. Nothing else is waived.
+ */
+export const MATERIALS_MM006_WAIVER = Object.freeze({
+  engineId: 'sector.materials',
+  bandFamily: 'MM-006',
+  expiresOn: '2027-12-23',
+});
+
 export function e06Shortfalls(
   engineId: string,
   floor: ObservationFloor | undefined,
@@ -2332,14 +2343,26 @@ export function e06Shortfalls(
     problems.push('observations claimed with no archived path');
   }
 
-  /* 2. Band-family coverage. Cannot exceed the families the engine declares. */
-  if (families < floor.minimumBandFamiliesExercised) {
-    problems.push(`${families} band families exercised; floor ${floor.minimumBandFamiliesExercised}`);
-  }
-  if (families > floor.minimumBandFamiliesExercised) {
+  /* 2. Band-family coverage. Cannot exceed the families the engine declares, less a waived one. */
+  const waived = arr(observations?.waivedBandFamilies);
+  const sealedAt = typeof observations?.sealedAt === 'string' ? observations.sealedAt : '';
+  const waiverApplies =
+    engineId === MATERIALS_MM006_WAIVER.engineId &&
+    waived.length === 1 &&
+    waived[0] === MATERIALS_MM006_WAIVER.bandFamily &&
+    /^\d{4}-\d{2}-\d{2}$/.test(sealedAt) &&
+    sealedAt <= MATERIALS_MM006_WAIVER.expiresOn;
+  if (waived.length > 0 && !waiverApplies) {
     problems.push(
-      `${families} band families claimed but ${engineId} declares ${floor.minimumBandFamiliesExercised}`,
+      `band-family waiver not applicable: only ${MATERIALS_MM006_WAIVER.bandFamily} of ${MATERIALS_MM006_WAIVER.engineId}, in a set sealed by ${MATERIALS_MM006_WAIVER.expiresOn}`,
     );
+  }
+  const requiredFamilies = floor.minimumBandFamiliesExercised - (waiverApplies ? 1 : 0);
+  if (families < requiredFamilies) {
+    problems.push(`${families} band families exercised; floor ${requiredFamilies}`);
+  }
+  if (families > requiredFamilies) {
+    problems.push(`${families} band families claimed but ${engineId} declares ${requiredFamilies}`);
   }
 
   /* 3. Fiscal-year coverage. */

@@ -377,8 +377,14 @@
           "question": "Reserve life (MM-006): no report prints it. What should happen?",
           "option": "Waive it (recommended): Materials scores lose the capital-efficiency pillar (10–15% of weight). I record your ruling now and build the waiver with the next step."
         },
-        "appliedAs": "MM-006 (reserve life) is not required for the listed years of the six issuers, in qualification or in the E-06 gate floor. The capital-efficiency pillar, which is MM-006 alone, drops out and the composite is re-weighted over the other five. OD-3 still holds: reserve life is never computed from reserves and production.",
-        "notYetBuilt": "There is no waivers.ts entry and no gate instrument yet, so qualification would still return NOT_QUALIFIED. Both are needed before corpus freeze."
+        "appliedAs": "MM-006 (reserve life) is not required: the E-06 gate floor needs the other six band families. The capital-efficiency pillar, which is MM-006 alone, drops out and the composite is re-weighted over the other five. OD-3 still holds: reserve life is never computed from reserves and production.",
+        "expiresOn": "2027-12-23",
+        "expiryRuling": {
+          "question": "Should it expire after 12 months, like the one existing waiver?",
+          "ruling": "Yes.",
+          "record": "Tracker §16.657"
+        },
+        "builtAs": "MATERIALS_MM006_WAIVER in iips-platform/scripts/lib/w11deGate.ts. No waivers.ts entry: Materials v3.0.0 has no qualification profile, so nothing would read one."
       },
       {
         "id": "OD-5",

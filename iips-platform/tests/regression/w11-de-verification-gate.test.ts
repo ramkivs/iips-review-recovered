@@ -709,6 +709,29 @@ test('E-06 — materials needs seven families and three subsegments, one of them
   }
 });
 
+test('E-06 — materials reserve life is waived (OD-4): six families, in a set sealed by 2027-12-23', () => {
+  const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.materials')!;
+  const waived = {
+    ...satisfiedObservations(),
+    engineId: 'sector.materials',
+    bandFamiliesExercised: 6,
+    waivedBandFamilies: ['MM-006'],
+    sealedAt: '2027-12-23',
+    subSegmentsExercised: ['steel', 'cement', 'diversified'],
+    notApplicableObservations: [{ genuine: true, reason: 'diversified: no single-commodity volume scale' }],
+  };
+  const problems = (change: object): string => e06Shortfalls('sector.materials', floor, { ...waived, ...change }).join('; ');
+  assert.equal(problems({}), '');
+  assert.match(problems({ sealedAt: '2027-12-24' }), /waiver not applicable/);
+  assert.match(problems({ sealedAt: undefined }), /waiver not applicable/);
+  assert.match(problems({ waivedBandFamilies: ['MM-005'] }), /waiver not applicable/);
+  assert.match(problems({ waivedBandFamilies: ['MM-006', 'MM-005'], bandFamiliesExercised: 5 }), /waiver not applicable/);
+  assert.match(problems({ bandFamiliesExercised: 5 }), /5 band families exercised; floor 6/);
+  assert.match(problems({ bandFamiliesExercised: 7 }), /7 band families claimed/);
+  const consumer = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.consumer')!;
+  assert.match(e06Shortfalls('sector.consumer', consumer, waived).join('; '), /waiver not applicable/);
+});
+
 test('E-06 — the first auto freeze needs seven families and admits carmakers only', () => {
   const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.auto')!;
   const calibration = JSON.parse(read('iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json'));

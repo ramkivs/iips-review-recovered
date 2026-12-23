@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.655). `MM-001` is derived for all 17 company-years (§16.656). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.654).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656).
+**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.655). `MM-001` is derived for all 17 company-years (§16.656). Reserve life is waived until 2027-12-23 (`OD-4`, §16.657).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656, §16.657).
 
 ## Issuers
 
@@ -101,11 +101,11 @@ No report prints an exact reserve-life year count, so all 17 records are `MISSIN
 
 "Not found" means a text search of every page; figures drawn as images would be missed.
 
-The PA waived it on 2026-12-23. The waiver is still to be built, before the corpus is frozen:
+The PA waived it on 2026-12-23 for twelve months, to 2027-12-23.
 
-- **Qualification.** `MM-006` is `REQUIRED`, so each materials issuer stays `NOT_QUALIFIED` until the waiver registry (`iips-platform/src/investment/qualification/waivers.ts`) has an entry for it.
-- **`E-06` gate.** The floor counts seven band families, `MM-006` among them. It needs a numbered waiver instrument like the hospitality `HM-008` one (gate Revision 2), and the code to apply it.
+- **`E-06` gate.** A materials set declares `waivedBandFamilies: ['MM-006']` and its `sealedAt` date, and needs the other six band families (`MATERIALS_MM006_WAIVER` in `iips-platform/scripts/lib/w11deGate.ts`).
 - **Score.** `MM-006` is the whole capital-efficiency pillar (weight: steel 0.15, diversified 0.13, cement and aluminium 0.10). Without it the composite is renormalised over the other five. The engine still reports the pillar as 0 and lists it in `notApplicablePillars`.
+- No `waivers.ts` entry is needed: `v3.0.0` has no qualification profile, so nothing would read one.
 
 ## Check
 
@@ -126,7 +126,7 @@ The first covers custody, the reads and the count floors. It does not check band
 | OD-1 | `MM-001` is the share of the 60 monthly values ending at period end that are at or below the fiscal-year average; revenue-weighted for diversified |
 | OD-2 | Issuers, subsegments and years as listed; no Hindalco for now |
 | OD-3 | No exact reserve-life year count, or wording such as "25+ years": `MISSING` |
-| OD-4 | Reserve life (`MM-006`) **waived**; the waiver is not built yet |
+| OD-4 | Reserve life (`MM-006`) **waived** to 2027-12-23 |
 | OD-5 | Second reader **waived** (single-user, local, non-production), for this intake only. One read is recorded as one read |
 | OD-6 | Shree Cement volume (`MM-002`) uses India production only |
 | OD-7 | Steel series: the WPI long and flat mild-steel groups together, by their index weights |
@@ -137,7 +137,5 @@ The first covers custody, the reads and the count floors. It does not check band
 
 | Question | Needed by |
 | :--- | :--- |
-| Build the `MM-006` waiver (`OD-4`): the `waivers.ts` entries and the gate instrument | corpus freeze |
-| The source page and download date of each file | custody record (`W05` D1) |
-| Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
-| The gate `V-09` audit (at least 20 % of inputs re-derived, 100 % agreement) is not covered by `OD-5`. For utilities you examined the observations yourself | verification record |
+| Each issuer's archetype. Proposed: `integrated` for all six, as each runs from mine to product. Only `producer` changes a score, multiplying the risk weight by 1.1 | scoring |
+| At least 20 % of inputs re-derived with 100 % agreement (`E-06`, `V-09`). The agent will do this at freeze time and record it as its own re-check | corpus freeze |
