@@ -4,9 +4,8 @@
 
 ## Do these first
 
-1. **Make the repository private.** It is public now. Your `W05` D2 decision (2026-11-17) requires private, so that third-party filing material is not publicly accessible. Do not push anything below until it is.
-2. **Confirm the issuers, their subsegments and archetypes** (table below).
-3. **Decide the `MM-001` percentile formula** (OD-1). No formula is declared, so `MM-001` cannot be computed yet.
+1. **Confirm the issuers, their subsegments and archetypes** (table below).
+2. **Decide the `MM-001` percentile formula** (OD-1). No formula is declared, so `MM-001` cannot be computed yet.
 
 ## Files (22)
 
@@ -33,7 +32,9 @@ Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01
 
 If a download is a different file type, keep its extension and say so.
 
-## Push (only once the repository is private)
+## Push
+
+The repository is public, so anything pushed can be downloaded by anyone. The PA accepted this on 2026-12-23 (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
 
 Put the files in `G:\W05_Filings\MATERIALS\raw`. In PowerShell at the repository root, run with `-WhatIf` first:
 

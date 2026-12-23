@@ -30005,4 +30005,8 @@ STATE: pool 13 observations admitted to the staged dataset (floors 12 obs / 2 FY
 
 **Validation on `210073f7` (main after PR #891) plus this change.** `tsc` clean; unit 40/40; integration 105/105; investment 2685 pass + 1 skip; regression 967/967; `w10-reconciliation-check` and `w11-dc/dd/de-check` pass. Measured on `bdecf7a` before the renumbering: seven other `w11-*` checks, not run in CI, fail with and without this change (`da-b5`, `df`, `dg`, `dh`, `di`, `dj-identity-03`, `ee`).
 
-Next free line: §16.644.
+## 16.644 — W05 D2 revised: a public repository is acceptable (PA session reply, 2026-12-23)
+
+The 2026-11-17 requirement that this repository stay private (§16.290, §16.292) is superseded for every sector; issuer filings and figures taken from them may be held here while it is public. GitHub reported `isPrivate: false` on 2026-12-23; no setting was changed. The Materials `E-06` intake checker no longer refuses content on repository visibility, which also closes the "must be private" item in §16.642; its custody, hash, two-reader and floor checks are unchanged. D1 (manual download from official sources) and D3 (no automated retrieval) are unchanged, and no third-party right to republish is claimed. Nothing is admitted, scored, verified or certified. Record: `docs/integration/W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`.
+
+Next free line: §16.645.
