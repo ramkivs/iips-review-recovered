@@ -1,0 +1,638 @@
+{
+ "artifactId": "auto-verification-probes",
+ "date": "2026-12-23",
+ "engineId": "sector.auto",
+ "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
+ "calibrationSha256": "5e7d388820dcb4e52c4c35f8477a61b5e7f283817caf6899c012cf462486479a",
+ "weights": {
+  "quality": 0.22,
+  "growth": 0.18,
+  "risk": 0.2,
+  "profitability": 0.2,
+  "capitalEfficiency": 0.1,
+  "valuation": 0.1
+ },
+ "weightSum": 1,
+ "replication": [
+  {
+   "recordId": "HYUNDAI-FY23",
+   "composite": 69.5,
+   "byHand": 69.5
+  },
+  {
+   "recordId": "HYUNDAI-FY24",
+   "composite": 69.1,
+   "byHand": 69.12
+  },
+  {
+   "recordId": "HYUNDAI-FY25",
+   "composite": 65,
+   "byHand": 65
+  },
+  {
+   "recordId": "HYUNDAI-FY26",
+   "composite": 63.6,
+   "byHand": 63.65
+  },
+  {
+   "recordId": "MARUTI-FY24",
+   "composite": 73.6,
+   "byHand": 73.64
+  },
+  {
+   "recordId": "TATA-FY20",
+   "composite": 55.1,
+   "byHand": 55.076
+  },
+  {
+   "recordId": "TATA-FY21",
+   "composite": 55.1,
+   "byHand": 55.076
+  },
+  {
+   "recordId": "TATA-FY22",
+   "composite": 53.4,
+   "byHand": 53.4
+  },
+  {
+   "recordId": "TATA-FY23",
+   "composite": 63.8,
+   "byHand": 63.816
+  },
+  {
+   "recordId": "ATUL-FY18",
+   "composite": 56.1,
+   "byHand": 56.1
+  },
+  {
+   "recordId": "ATUL-FY19",
+   "composite": 61.7,
+   "byHand": 61.694
+  },
+  {
+   "recordId": "ATUL-FY20",
+   "composite": 54.3,
+   "byHand": 54.3
+  }
+ ],
+ "switches": [
+  {
+   "field": "AU-001",
+   "found": [
+    50000,
+    100000,
+    150000
+   ],
+   "boundary": [
+    {
+     "cut": 50000,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 100000,
+     "below": 60,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 150000,
+     "below": 71.6,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-002",
+   "found": [
+    60,
+    75,
+    85
+   ],
+   "boundary": [
+    {
+     "cut": 60,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 75,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 85,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-003",
+   "found": [
+    10,
+    18,
+    25
+   ],
+   "boundary": [
+    {
+     "cut": 10,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 18,
+     "below": 60,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 25,
+     "below": 71.6,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-004",
+   "found": [
+    10,
+    15,
+    22
+   ],
+   "boundary": [
+    {
+     "cut": 10,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 15,
+     "below": 60,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 22,
+     "below": 71.6,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-005",
+   "found": [
+    20,
+    35,
+    55
+   ],
+   "boundary": [
+    {
+     "cut": 20,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 35,
+     "below": 60,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 55,
+     "below": 71.6,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-006",
+   "found": [
+    5,
+    8,
+    12
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 8,
+     "below": 60,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 12,
+     "below": 71.6,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "field": "AU-008",
+   "found": [
+    1.5,
+    2,
+    4
+   ],
+   "boundary": [
+    {
+     "cut": 1.5,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 2,
+     "below": 75,
+     "at": 71.6,
+     "above": 71.6
+    },
+    {
+     "cut": 4,
+     "below": 71.6,
+     "at": 40,
+     "above": 40
+    }
+   ]
+  }
+ ],
+ "refusals": [
+  {
+   "name": "MARUTI-FY24 without AU-001",
+   "message": "missing-or-invalid required field AU-001: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-002",
+   "message": "missing-or-invalid required field AU-002: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-003",
+   "message": "missing-or-invalid required field AU-003: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-004",
+   "message": "missing-or-invalid required field AU-004: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-005",
+   "message": "missing-or-invalid required field AU-005: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-006",
+   "message": "missing-or-invalid required field AU-006: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 without AU-008",
+   "message": "missing-or-invalid required field AU-008: must be finite number"
+  },
+  {
+   "name": "MARUTI-FY24 with AU-001 NOT_APPLICABLE",
+   "message": "na-field-not-permitted-for-subsector: AU-001 is required for oem"
+  },
+  {
+   "name": "MARUTI-FY24 without a segment",
+   "message": "selector-missing: subSegment must be oem or supplier"
+  },
+  {
+   "name": "MARUTI-FY24 with negative leverage",
+   "message": "invalid-negative AU-008: -1 must be >= 0"
+  },
+  {
+   "name": "MARUTI-FY26 as filed (market share not disclosed)",
+   "message": "missing-or-invalid required field AU-005: must be finite number"
+  }
+ ],
+ "nilDebtRecords": [
+  "ATUL-FY18",
+  "ATUL-FY19"
+ ],
+ "defects": [
+  {
+   "recordId": "HYUNDAI-FY26",
+   "capacityUse": 77.392354,
+   "v1": 90,
+   "v3": 75
+  },
+  {
+   "recordId": "TATA-FY20",
+   "capacityUse": 40.439668,
+   "v1": 90,
+   "v3": 40
+  },
+  {
+   "recordId": "TATA-FY21",
+   "capacityUse": 35.945912,
+   "v1": 90,
+   "v3": 40
+  },
+  {
+   "recordId": "TATA-FY22",
+   "capacityUse": 43.40178,
+   "v1": 90,
+   "v3": 40
+  },
+  {
+   "recordId": "TATA-FY23",
+   "capacityUse": 56.823474,
+   "v1": 90,
+   "v3": 40
+  },
+  {
+   "recordId": "ATUL-FY18",
+   "capacityUse": 71.1,
+   "v1": 90,
+   "v3": 60
+  },
+  {
+   "recordId": "ATUL-FY19",
+   "capacityUse": 83.588333,
+   "v1": 90,
+   "v3": 75
+  },
+  {
+   "recordId": "ATUL-FY20",
+   "capacityUse": 72.346667,
+   "v1": 90,
+   "v3": 60
+  }
+ ],
+ "emitted": [
+  40,
+  60,
+  71.6,
+  75,
+  90
+ ],
+ "coverage": [
+  {
+   "field": "AU-001",
+   "rungs": [
+    40,
+    60,
+    90
+   ]
+  },
+  {
+   "field": "AU-002",
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ]
+  },
+  {
+   "field": "AU-003",
+   "rungs": [
+    40,
+    60,
+    71.6,
+    90
+   ]
+  },
+  {
+   "field": "AU-004",
+   "rungs": [
+    40,
+    60,
+    71.6
+   ]
+  },
+  {
+   "field": "AU-005",
+   "rungs": [
+    40,
+    71.6
+   ]
+  },
+  {
+   "field": "AU-006",
+   "rungs": [
+    40,
+    60
+   ]
+  },
+  {
+   "field": "AU-008",
+   "rungs": [
+    40,
+    71.6,
+    90
+   ]
+  }
+ ],
+ "inflation": [
+  {
+   "recordId": "HYUNDAI-FY23",
+   "v1": 69.5,
+   "v3": 69.5,
+   "delta": 0,
+   "lowerFields": []
+  },
+  {
+   "recordId": "HYUNDAI-FY24",
+   "v1": 69.1,
+   "v3": 69.1,
+   "delta": 0,
+   "lowerFields": []
+  },
+  {
+   "recordId": "HYUNDAI-FY25",
+   "v1": 65,
+   "v3": 65,
+   "delta": 0,
+   "lowerFields": []
+  },
+  {
+   "recordId": "HYUNDAI-FY26",
+   "v1": 65,
+   "v3": 63.6,
+   "delta": -1.4,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "MARUTI-FY24",
+   "v1": 73.6,
+   "v3": 73.6,
+   "delta": 0,
+   "lowerFields": []
+  },
+  {
+   "recordId": "TATA-FY20",
+   "v1": 59.6,
+   "v3": 55.1,
+   "delta": -4.5,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "TATA-FY21",
+   "v1": 59.6,
+   "v3": 55.1,
+   "delta": -4.5,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "TATA-FY22",
+   "v1": 57.9,
+   "v3": 53.4,
+   "delta": -4.5,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "TATA-FY23",
+   "v1": 68.3,
+   "v3": 63.8,
+   "delta": -4.5,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "ATUL-FY18",
+   "v1": 58.8,
+   "v3": 56.1,
+   "delta": -2.7,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "ATUL-FY19",
+   "v1": 63,
+   "v3": 61.7,
+   "delta": -1.3,
+   "lowerFields": [
+    "AU-002"
+   ]
+  },
+  {
+   "recordId": "ATUL-FY20",
+   "v1": 57,
+   "v3": 54.3,
+   "delta": -2.7,
+   "lowerFields": [
+    "AU-002"
+   ]
+  }
+ ],
+ "limits": {
+  "tataExpensedRdOnly": [
+   {
+    "recordId": "TATA-FY20",
+    "change": {
+     "AU-006": 1.6145275368861733
+    },
+    "frozen": 55.1,
+    "other": 51.5,
+    "delta": 3.6
+   },
+   {
+    "recordId": "TATA-FY21",
+    "change": {
+     "AU-006": 2.106122609505989
+    },
+    "frozen": 55.1,
+    "other": 51.5,
+    "delta": 3.6
+   },
+   {
+    "recordId": "TATA-FY22",
+    "change": {
+     "AU-006": 3.3298178526903337
+    },
+    "frozen": 53.4,
+    "other": 49.8,
+    "delta": 3.6
+   },
+   {
+    "recordId": "TATA-FY23",
+    "change": {
+     "AU-006": 3.097421295586292
+    },
+    "frozen": 63.8,
+    "other": 60.2,
+    "delta": 3.6
+   }
+  ],
+  "tataFy21WithoutOverheads": {
+   "recordId": "TATA-FY21",
+   "change": {
+    "AU-006": 4.951081776286357
+   },
+   "frozen": 55.1,
+   "other": 51.5,
+   "delta": 3.6
+  },
+  "marutiFy24CapacityAbout2350000": {
+   "recordId": "MARUTI-FY24",
+   "change": {
+    "AU-002": 84.45017021276595
+   },
+   "frozen": 73.6,
+   "other": 72.3,
+   "delta": 1.3
+  },
+  "hyundaiFy23RdUpperBound": {
+   "recordId": "HYUNDAI-FY23",
+   "change": {
+    "AU-006": 3.8036130781570074
+   },
+   "frozen": 69.5,
+   "other": 69.5,
+   "delta": 0
+  },
+  "hyundaiFy24WithoutOtherIncome": {
+   "recordId": "HYUNDAI-FY24",
+   "change": {
+    "AU-004": 13.07853262288792
+   },
+   "frozen": 69.1,
+   "other": 66.8,
+   "delta": 2.3
+  },
+  "atulFy18GrowthAsFiled": {
+   "recordId": "ATUL-FY18",
+   "change": {
+    "AU-003": 7.034667050688426
+   },
+   "frozen": 56.1,
+   "other": 54.3,
+   "delta": 1.8
+  },
+  "atulFy19GrowthAsFiled": {
+   "recordId": "ATUL-FY19",
+   "change": {
+    "AU-003": 17.11201552273389
+   },
+   "frozen": 61.7,
+   "other": 60.6,
+   "delta": 1.1
+  }
+ },
+ "digest": "0f2e41fe1113d16c901b2b1cbc9ee1fdaac171c2fd1a24d9422f46a8dd0fb061"
+}

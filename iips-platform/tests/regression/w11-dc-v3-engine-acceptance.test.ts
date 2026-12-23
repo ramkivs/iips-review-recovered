@@ -31,7 +31,7 @@ import { resolve } from 'node:path';
 import { digestOf, livePinManifest, livePinManifestArtifact, livePinManifestRevision, readPinManifestRevision } from '../../scripts/lib/w11dcEvidence';
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV20,
+  buildPinManifestCurrentV21,
   buildPinManifestRev5,
   buildScoreLadder,
   buildValidationEvidence,
@@ -56,7 +56,7 @@ const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev5.json`;
 const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev5.json`;
 /* The LIVE generation the gate binds to. Kept beside the Revision 5 paths above so the migration from
  * "Revision 5 is live" to "Revision 5 is frozen, Revision 10 is live" is visible in one place. */
-const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json';
+const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json';
 /* PA-W11-VER-02 (2026-12-04) re-ratified the live acceptance generation at Revision 6 on the hospitality
  * 3.1.0 basis. The Revision 5 artifacts above stay frozen with their digests of record and are never
  * rewritten: a supersession is a new artifact, not an overwrite. */
@@ -161,7 +161,7 @@ const fresh = buildAcceptanceEvidence();
  * reproduction nor the live manifest, and six assertions it fed could not hold. That name is now RETIRED.
  * Revision 5 has its own historical builder, `buildPinManifestRev5()`, whose membership is frozen; the
  * first test in the `W11-DS` block below asserts that it reproduces the ratified artifact exactly. */
-const freshPinsLive = buildPinManifestCurrentV20();     // the live generation the gate binds to
+const freshPinsLive = buildPinManifestCurrentV21();     // the live generation the gate binds to
 const freshLadder = buildScoreLadder();
 /** The frozen Revision 5 pin manifest, as ratified and written to disk by W11-DS. */
 const frozenPinsV5: {
@@ -179,7 +179,7 @@ const criterion = (id: string, criterionId: string) => engine(id).criteria.find(
 
 describe('W11-DD — the committed evidence is the evidence', () => {
   test('the evidence artifact is not stale: it equals a fresh build, byte for byte', () => {
-    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-de-rev16-evidence.ts`');
+    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-de-rev17-evidence.ts`');
     assert.equal(stableStringify(committedEvidence), stableStringify(fresh));
   });
 
@@ -188,7 +188,7 @@ describe('W11-DD — the committed evidence is the evidence', () => {
      * the live generation, and the ladder against its ratifying builder. The Revision 5 pin manifest is
      * frozen history and is asserted separately, by digest of record, in the W11-DS block. */
     const liveManifest = JSON.parse(readFileSync(resolve(REPO, LIVE_PINS_PATH), 'utf8'));
-    assert.equal(liveManifest.digest, freshPinsLive.digest, 're-run `npx tsx scripts/w11-de-rev16-evidence.ts`');
+    assert.equal(liveManifest.digest, freshPinsLive.digest, 're-run `npx tsx scripts/w11-de-rev17-evidence.ts`');
     assert.equal(committedLadder.digest, freshLadder.digest);
   });
 
@@ -514,7 +514,7 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
     assert.equal(frozenPinsV5.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
     /* The frozen artifact must still be reproducible from the live files it pins: those 15 files have
      * not changed, so a mismatch would mean a pinned file was edited after ratification. */
-    const livePinned = new Set((buildPinManifestCurrentV20().entries ?? []).map((entry) => entry.path));
+    const livePinned = new Set((buildPinManifestCurrentV21().entries ?? []).map((entry) => entry.path));
     const superseded: string[] = [];
     for (const entry of frozenPinsV5.entries) {
       if (entry.sha256 === sha256(entry.path)) continue;
@@ -668,7 +668,7 @@ describe('W11-DD — layering and non-invasiveness', () => {
     assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
     assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 10, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 10, '8 v2 + 2 v3 (materials enrolled PENDING at Rev 12, auto at Rev 14; sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640); sector.telecom flipped VERIFIED under VR telecom-2026-12-23 (PA-W11-VER-01 Rev 16) — eight v3 entries VERIFIED)');
+    assert.equal(pending, 9, '8 v2 + 1 v3 (materials enrolled PENDING at Rev 12; sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640); sector.auto flipped VERIFIED under VR auto-2026-12-23 (SS16.649); sector.telecom flipped VERIFIED under VR telecom-2026-12-23 (PA-W11-VER-01 Rev 16) — nine v3 entries VERIFIED)');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

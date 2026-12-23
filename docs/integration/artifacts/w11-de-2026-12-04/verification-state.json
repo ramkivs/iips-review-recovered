@@ -1219,6 +1219,21 @@
     "SUBSCRIBER-SCOPE-AS-FILED",
     "LEASE-PRINCIPAL-MOVEMENT-TABLE"
    ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 7,
+   "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
+   "engineId": "sector.auto",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
+   "fiscalYears": 9,
+   "notApplicableObservations": [],
+   "realIssuerObservations": 12,
+   "subSegmentsExercised": [
+    "oem"
+   ]
   }
  ],
  "residualDispositions": [
@@ -1448,7 +1463,7 @@
    "signed": true
   }
  ],
- "revision": 16,
+ "revision": 17,
  "roles": [
   {
    "applicability": "FILLED",
@@ -1483,9 +1498,9 @@
    "title": "Sector Reviewer"
   }
  ],
- "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities and sector.telecom (E-06) frozen and returned",
+ "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities, sector.auto and sector.telecom (E-06) frozen and returned",
  "updatedAt": "2026-12-23",
- "updatedBy": "Principal / Program Authority (Ramki) \u2014 PA-W11-VER-01 Gate Revision 16 (sector.telecom E-06 entered)",
+ "updatedBy": "Principal / Program Authority (Ramki) \u2014 PA-W11-VER-01 Gate Revision 17 (sector.telecom E-06 entered; sector.auto E-06 entry SS16.649 admitted from main)",
  "utilitiesE06Entry": {
   "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
   "engineId": "sector.utilities",
@@ -1502,6 +1517,15 @@
   "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-TELECOM-E06 dataset freeze (Gate Revision 15, 2026-12-23)",
   "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json",
   "observationCount": 13,
+  "status": "ENTERED"
+ },
+ "autoE06Entry": {
+  "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
+  "engineId": "sector.auto",
+  "enteredAt": "2026-12-23",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-AUTO-E06 dataset freeze (SS16.649, 2026-12-23)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
+  "observationCount": 12,
   "status": "ENTERED"
  }
 }

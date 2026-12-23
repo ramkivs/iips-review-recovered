@@ -30013,8 +30013,47 @@ The 2026-11-17 requirement that this repository stay private (§16.290, §16.292
 
 **Gate Revision 15.** Acceptance rev15 `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (110/110, 67 band families, 29 NA paths), validation rev15 `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`, ladder rev13 `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da`, manifest rev19 `93808781011bc0578039d20e9bea3d9661bdefa61d6892baa3b7dfbf4a9dd54e` (31 entries, 0 barrels, three added, none moved), gate spec rev15 `a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`, template rev15 `28f2b6f4ca34e96cee201628c21d459496d75299831f1c53279bdf8b14836810`. Rev14 is archived byte-identical as `verification-gate-rev14-71e8b9aa.json`. `sector.telecom` is the tenth engine, admission only and NOT ENTERED (E-06 only): TL-002 banded in millions (issuer-reported subscriber base as filed), TL-006 DERIVED on `TELECOM_FCF_YIELD_MCAP_PCT` with scores 40/60/75/90, TL-007 removed (quality 100% TL-001, valuation 100% TL-008), TL-005 51-A carried verbatim from v2.0.0; zero-NA guard retained (a NOT_APPLICABLE declaration is refused fail-closed, probed under AC-06). Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. Gate IN PROGRESS, 7 of 10 entered; `sector.telecom` NOT ENTERED (E-06 only). No certification, routing or live qualification granted (2026-12-23).
 
-## 16.646 — Telecom E-06 ENTERED under PA-W11-VER-01 Gate Revision 16 (2026-12-23)
+Next free line: §16.646.
+
+## 16.646 — Auto D9 revised: market share may be calculated from one filing (PA session reply, 2026-12-23)
+
+`AU-005` may be calculated when the issuer's domestic units and the SIAM industry total are in the same filing, on matching scope and period; it is tagged `DERIVED_SAME_FILING` with the formula and page or table references (W11-EY §2.2). This is a corpus rule: no engine, mapping, gate or digest changes. PR #895 merged as `c820450e`. The Auto intake list now records perimeter and conflict notes from partial online reading. **SML:** Mahindra & Mahindra became the parent on 2025-08-01; SML's own reporting scope is unchanged. **Tata FY23:** the China joint venture is in JLR capacity and not stated for production; both readings score 40. **Hyundai FY24:** year-end capacity settled at 824,000. **Maruti FY25:** year-end capacity still needs the annual report, and it changes the score (75 or 90). **Open for the PA:** Tata's main SIAM category (14.3% scores 40; 40.8% scores 71.6), and acceptance of Tata's capacity table as printed. **Main risk:** SML lacks production, filed capacity, domestic units and R&D; without SML the set is below 12. No filing was downloaded: W05 D1 and D3 require manual download by the operator. Nothing is admitted, scored, verified or certified; `sector.auto` remains NOT ENTERED.
+
+Next free line: §16.647.
+
+## 16.647 — Auto: five filings received and first read; two Tata rulings (PA session reply, 2026-12-23)
+
+- The operator pushed five filings to `evidence/auto-intake-raw` (`e02077195fc993089818fa7c7b9646f8ffcf669f`). All five were re-hashed from GitHub and match.
+- PA rulings: Tata's main SIAM category is the one with more domestic units that year; Tata's FY23 capacity table is accepted as printed (56.8%) with its China joint venture noted.
+- First read: Hyundai FY24 and Tata FY23 have all seven fields. SML FY25 lacks production, capacity and domestic units. The file named `AUTO-MARUTI-FY25.pdf` is the FY2025-26 report.
+- Proposed: replace SML with Atul Auto. Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open.
+
+Next free line: §16.648.
+
+## 16.648 — Auto: second batch received; first read complete at 12 company-years (PA session reply, 2026-12-23)
+
+- The operator pushed 11 more filings (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). All were re-hashed from GitHub and match.
+- PA rulings: Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000 with a date note; Maruti's FY24 share may come from Hyundai's prospectus (not needed).
+- First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Every field has a value under the rulings below.
+- PA rulings on the first read: Hyundai FY23 R&D is the expensed part, 0.05% (upper bound 3.8%, under the 5% line); Atul growth leaves out excise duty (FY18 17.0%, FY19 19.9%); Maruti FY24 capacity is 2,050,000 (96.8%), with the report's "about 2.35 million" (84.5%) logged and not used. Record: `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open until a second read by a different reader.
+
+## 16.649 — Auto (IES-017) v3.0.0 entered and verified with limitations, carmakers only (user request, 2026-12-23)
+
+- `E-06`: 12 carmaker company-years frozen under dataset `886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84`. `sector.auto` is ENTERED under `PA-W11-VER-01` Gate Revision 15. This is a state-only entry: the gate digest stays `a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`. Eight of ten engines are entered; `sector.materials` and `sector.telecom` remain NOT ENTERED.
+- `V-01` to `V-13` are met. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-auto-2026-12-23.json`, VERIFIED WITH LIMITATIONS. Registry status is now `VERIFIED`; live qualification and routing stay off and nothing is CERTIFIED.
+- Limits: supplier scoring is unverified and still reports `PENDING_VERIFICATION`; close input judgements move a score by up to 3.6 points; both reads were done by the same agent.
+- Raw filings stay on `evidence/auto-intake-raw` (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). Keep that branch.
+
+Next free line: §16.650.
+
+## 16.650 — Telecom E-06 ENTERED under PA-W11-VER-01 Gate Revision 16 (2026-12-23)
 
 **Gate Revision 16.** Acceptance rev15 `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (110/110, 67 band families, 29 NA paths) re-emitted under the rev16 directory; validation rev15 `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`; ladder rev13 `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da`; manifest rev20 `a62eaa4143a44cd316f0f9007037f5152f5edd368a5e67936aa1e08ebea44f03` (31 entries, 0 barrels, no blob moved — reissue only to resolve the live generation unambiguously); gate spec rev16 `4dd07b300b2a779f2f7892415d68e646789ec3f4c3072ba02e8137de73368702`, template rev16 `1ccf2bd223c51dd8e27fa6f3cb0df80cc71fec1fb5bfaca5cd976683e60d3228`. Rev15 is archived byte-identical as `verification-gate-rev15-a395d72c.json`. `sector.telecom` ENTERED (8/8): 13 frozen real-issuer observations under dataset `96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe` (BHARTIARTL FY22–FY26, IDEA FY23–FY26, TATACOMM FY23–FY26; 6 scored — composites 82/85/82.8/83.5/90/65.8 — 7 refused fail-closed on MISSING inputs: IDEA FY23–FY25 TL-001, TATACOMM TL-001/TL-002/TL-004/TL-005; zero NOT_APPLICABLE; TL-005 5 below / 4 at-or-above 5.5x; audit 100/100). V-04 gains a sector.telecom zero-NA form and V-12 gains a sector.telecom form (v1.0.0 TL-002 scale never declared; TL-005/TL-006 deltas attributed to ratified ladders). State Rev 16 carries `telecomE06Entry`. Gate IN PROGRESS, 8 of 10 entered; `sector.materials` and `sector.auto` remain NOT ENTERED (E-06 only). No certification, routing or live qualification granted (2026-12-23).
 
-Next free line: §16.647.
+## 16.651 — Gate Revision 17: sector.telecom and sector.auto both entered (merge of the parallel E-06 entries, 2026-12-23)
+
+**Gate Revision 17.** Acceptance rev15 `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (110/110, 67 band families, 29 NA paths), validation rev15 `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`, ladder rev13 `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da`, manifest rev21 `07a633214c6a1411f228b78193d027046d6720b96d1ce7ecd56f219c01b27bf2` (31 entries, 0 barrels, no blob moved — reissue only to resolve the live generation unambiguously); gate spec rev17 `1a2a8dd8c8468a7609f7ac8324a326980b955629654a239d97b370148bad86e9`, template rev17 `3e7d837ac17e1e7a4b3930f3e18a40998e917d8bce34692f4d2d2b87222987a3`. Rev16 is archived byte-identical as `verification-gate-rev16-4dd07b30.json`. Nine engines entered: `sector.auto` (dataset `886f50b0…`, SS16.649, entered on main under Revision 15) and `sector.telecom` (dataset `96493662…`, Revision 16) both admitted; `sector.materials` remains NOT ENTERED (E-06 only). State Rev 17 carries both `autoE06Entry` and `telecomE06Entry`. No certification, routing or live qualification granted (2026-12-23).
+
+Next free line: §16.652.

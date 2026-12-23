@@ -32,7 +32,7 @@ qualification. It introduces **no new threshold and no new score value**.
 | D6 | A supplier's valuation pillar is omitted and the other weights are divided by 0.90; the possible rise against `v1.0.0` is disclosed (§5) | scorer |
 | D7 | Segment must be `oem` or `supplier`; `AU-001` is required for an OEM and refused for a supplier; a negative `AU-008` is refused and zero is valid; no leverage override | scorer |
 | D8 | `AU-001` is production only. An issuer that discloses only dispatches is missing it | `mapping.ts`, `operatingMetrics.ts` |
-| D9 | `AU-005` is the domestic unit share in the issuer's main SIAM category, quoted in an issuer filing. For a supplier it is a named product market with a primary source. Anything else is missing. A company-defined niche never qualifies | `E-06` corpus rule |
+| D9 | `AU-005` is the domestic unit share in the issuer's main SIAM category, quoted in an issuer filing **or calculated from two numbers in the same filing (§2.2, revised 2026-12-23)**. For a supplier it is a named product market with a primary source. Anything else is missing. A company-defined niche never qualifies | `E-06` corpus rule |
 | D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families. **Revised 2026-12-23: the first freeze is carmakers (`oem`) only** (§6.3). It first required both segments and one genuine NOT_APPLICABLE | Gate Revision 14 |
 | D11 | On `v1.0.0`, `AU-002` stays `CONFLICT` and `AU-007` stays `UNMAPPED`. The `AU-006` approval is final | `mapping.ts`, reconciliation |
 | D12 | Opt-in `apiVersion: '3.0'`, `PENDING_VERIFICATION`, live flags off | registry, adapter |
@@ -44,6 +44,21 @@ companies." The denominator is the installed capacity on the last day of the fis
 time-weighted capacity are not used, and a disclosed percentage counts only if it is on the year-end basis. An
 issuer that adds capacity late in the year therefore looks less busy than it was. That is accepted in return for
 one rule that applies to every issuer.
+
+### 2.2 `AU-005` calculated from the same filing
+
+Decided by the Principal on 2026-12-23: "allow calculated market share for AU-005 when both the company's domestic
+units and the total industry/SIAM segment units appear in the same filing on matching scope and period (tag as
+DERIVED_SAME_FILING with formula and page/table ref, not a printed percentage)."
+
+`AU-005 = 100 × issuer domestic units ÷ industry domestic units`. All of these must hold, or the field is missing:
+
+- both numbers are in one filing, for the same fiscal year and the same vehicle category;
+- both are domestic. Exports, and vehicles made for other carmakers, are not in the issuer's number;
+- the record carries the tag `DERIVED_SAME_FILING`, both numbers, the formula, and a page or table reference for each.
+  It is never presented as a percentage the issuer printed.
+
+The tag is a corpus-record label. No engine, mapping or gate file changes.
 
 ## 3. The ratified `v3.0.0` ladder
 
@@ -178,6 +193,14 @@ supplier is judged by the common `V-04` rule.
 4. Prove `AU-001` production on a real issuer. The Hyundai Motor India engineer's certificate gives FY22–FY24
    output and capacity.
 5. Collect at least 12 carmaker company-years over 2 fiscal years, each with a market share from an issuer filing.
+
+6. Settled (PA, 2026-12-23): Tata's main SIAM category is the one with more domestic units that year. FY23 is passenger
+   vehicles, 14.3% (scores 40).
+7. Settled (PA, 2026-12-23): Tata's FY23 capacity table is accepted as printed, 56.8%, with its China joint venture noted.
+8. Settled (PA, 2026-12-23): Atul Auto replaces SML; Hyundai's FY23 capacity is 770,000, noted as not dated to the year end;
+   Maruti's FY24 share may come from Hyundai's prospectus if its own report has none (it does: 41.7%).
+9. First read done: 12 company-years, exactly the floor. Its three decisions are settled (PA, 2026-12-23); the second read is open. See the
+   [first read](../../evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md).
 
 The `V-04` ruling is also settled (§6.4); it applies when Auto is adjudicated, not at the freeze.
 
