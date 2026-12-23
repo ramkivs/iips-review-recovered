@@ -50,7 +50,7 @@ The hashes were computed from the pushed copies. Fifteen match the operator's SH
 ## Price and series files
 
 - **Prices.** The NSE capital-market bhavcopies of 28 March 2024, 28 March 2025 and 30 March 2026. Each has all six issuers in series `EQ`, and the ISINs match the reports wherever one prints it.
-- **Pink Sheet.** Updated 2 December 2026. April 2019 to March 2026 is complete for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver. It has a hidden "Mismatch Details" tab comparing a "current" and an "uploaded" copy of the data. The file was last saved by a World Bank analyst who co-authors the Pink Sheet, so it is taken as published.
+- **Pink Sheet.** Updated 2 December 2026. April 2019 to March 2026 is complete for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver. It has a hidden "Mismatch Details" tab comparing a "current" and an "uploaded" copy of the data. The file was last saved by a World Bank analyst who co-writes the Bank's Pink Sheet blog, so it is taken as published.
 - **WPI: not counted.** `MAT-SERIES-WPI.xlsx` in `dac2accb` is an extract: it was written by `openpyxl`, a Python library, on 23 December, and holds only 41 items, all with "cement" or "steel" in the name, for April 2019 to March 2026. The spec bars re-saved files. It has no hot-rolled or cold-rolled coil, no mild-steel wire rods or bars, no pig iron, sponge iron or ferro alloys, and no electricity.
 
 ## Reads
