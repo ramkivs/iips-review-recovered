@@ -1,0 +1,58 @@
+{
+ "summaryId": "telecom-e06-summary",
+ "status": "STAGED_AT_FLOOR",
+ "sealedAt": "2026-12-23",
+ "datasetPath": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json",
+ "datasetDigest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe",
+ "observations": 13,
+ "scored": 6,
+ "refused": 7,
+ "composites": {
+  "TL-BHARTIARTL-FY22": 82,
+  "TL-BHARTIARTL-FY23": 85,
+  "TL-BHARTIARTL-FY24": 82.8,
+  "TL-BHARTIARTL-FY25": 83.5,
+  "TL-BHARTIARTL-FY26": 90,
+  "TL-IDEA-FY26": 65.8
+ },
+ "refusals": {
+  "TL-IDEA-FY25": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-TATACOMM-FY25": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-TATACOMM-FY26": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-IDEA-FY23": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-TATACOMM-FY23": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-IDEA-FY24": "missing-or-invalid required field TL-001: must be finite number",
+  "TL-TATACOMM-FY24": "missing-or-invalid required field TL-001: must be finite number"
+ },
+ "floorsActual": {
+  "observations": 13,
+  "fiscalYears": [
+   "FY22",
+   "FY23",
+   "FY24",
+   "FY25",
+   "FY26"
+  ],
+  "familiesExercised": [
+   "TL-001",
+   "TL-002",
+   "TL-003",
+   "TL-004",
+   "TL-005",
+   "TL-006",
+   "TL-008"
+  ],
+  "issuers": [
+   "BHARTIARTL",
+   "IDEA",
+   "TATACOMM"
+  ],
+  "tl005BelowAlert": 5,
+  "tl005AtOrAboveAlert": 4,
+  "genuineNotApplicable": 0,
+  "estimatedObservations": 0
+ },
+ "blockers": [],
+ "readinessVerdict": "READY_FOR_E06_FREEZE",
+ "digest": "8cedc2bd3cc8ed4c9e0b3ab2136be5db295e8178acffc0856a803d3db05c8896"
+}

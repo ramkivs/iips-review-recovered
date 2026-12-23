@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV17, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV19, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -95,7 +95,7 @@ check('the record template reproduces its digest', template.digest === freshTemp
 check('eight entry criteria', gate.entryCriteria.length === 8, String(gate.entryCriteria.length));
 check('thirteen exit criteria', gate.exitCriteria.length === 13, String(gate.exitCriteria.length));
 check('four named role slots', gate.roles.length === 4, String(gate.roles.length));
-check('eight observation floors', gate.observationFloors.length === 8, String(gate.observationFloors.length));
+check('ten observation floors', gate.observationFloors.length === 10, String(gate.observationFloors.length));
 check('seventeen residual treatments', gate.residualTreatments.length === 17, String(gate.residualTreatments.length));
 
 const acceptance = buildAcceptanceEvidence();
@@ -120,9 +120,9 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports every criterion passing with 0 open / 0 fail', gate.basis.acceptance.pass === gate.basis.acceptance.criteria && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV17();
+const manifest = buildPinManifestCurrentV19();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
-check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 8);
+check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 10);
 
 /* 4. The state cannot outrun the evidence ------------------------------------- */
 const state = JSON.parse(read(STATE_ARTIFACT));
@@ -133,12 +133,13 @@ const capitalMarketsObs = state.observations.find((entry: any) => entry.engineId
 const energyObs = state.observations.find((entry: any) => entry.engineId === 'sector.energy');
 const insuranceObs = state.observations.find((entry: any) => entry.engineId === 'sector.insurance');
 const utilitiesObs = state.observations.find((entry: any) => entry.engineId === 'sector.utilities');
+const telecomObs = state.observations.find((entry: any) => entry.engineId === 'sector.telecom');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy and insurance',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities and telecom',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -160,8 +161,11 @@ check(
     utilitiesObs?.realIssuerObservations === 12 &&
     utilitiesObs?.datasetDigest === state.utilitiesE06Entry?.datasetDigest &&
     state.utilitiesE06Entry?.status === 'ENTERED' &&
+    telecomObs?.realIssuerObservations === 13 &&
+    telecomObs?.datasetDigest === state.telecomE06Entry?.datasetDigest &&
+    state.telecomE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.telecom'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -178,8 +182,8 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy and eight insurance records, and nothing else',
-    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 7 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy, eight insurance, twelve utilities and thirteen telecom records, and nothing else',
+    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 8 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
@@ -197,7 +201,15 @@ check(
     insuranceObs?.realIssuerObservations === 8 &&
     insuranceObs?.estimatedObservations === 0 &&
     insuranceObs?.auditSamplePercent === 100 &&
-    insuranceObs?.auditAgreementPercent === 100,
+    insuranceObs?.auditAgreementPercent === 100 &&
+    utilitiesObs?.realIssuerObservations === 12 &&
+    utilitiesObs?.estimatedObservations === 0 &&
+    utilitiesObs?.auditSamplePercent === 100 &&
+    utilitiesObs?.auditAgreementPercent === 100 &&
+    telecomObs?.realIssuerObservations === 13 &&
+    telecomObs?.estimatedObservations === 0 &&
+    telecomObs?.auditSamplePercent === 100 &&
+    telecomObs?.auditAgreementPercent === 100,
 );
 /*
  * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
@@ -307,9 +319,9 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the one unentered engine (materials) records a blocking criterion',
-  unenteredEngines.length === 1 &&
-    unenteredEngines.every((e: any) => e.engineId === 'sector.materials' && e.blocking.length > 0),
+  'the three unentered engines (materials, auto, telecom) each record a blocking criterion',
+  unenteredEngines.length === 3 &&
+    unenteredEngines.every((e: any) => ['sector.materials', 'sector.auto', 'sector.telecom'].includes(e.engineId) && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
@@ -317,10 +329,18 @@ check(
   JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.materials')?.blocking) === JSON.stringify(['E-06']),
 );
 check(
+  'sector.auto is enrolled, not entered, and blocked by E-06 alone',
+  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.auto')?.blocking) === JSON.stringify(['E-06']),
+);
+check(
+  'sector.telecom is enrolled, not entered, and blocked by E-06 alone',
+  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.telecom')?.blocking) === JSON.stringify(['E-06']),
+);
+check(
   'evidence acquisition is the only thing still blocking the unentered engines',
-  /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials,
-   * blocked by E-06 alone (no corpus; no declared residual). Entry is by corpus freeze, never
-   * by paperwork. */
+  /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, Rev 14 sector.auto
+   * and Rev 15 sector.telecom, all blocked by E-06 alone (no corpus; no declared residual). Entry is by corpus
+   * freeze, never by paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
@@ -383,12 +403,12 @@ const registry = read(REGISTRY);
  * entries must exist AND all be non-certified AND non-routable AND on the v3 gate.
  */
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
-check('the registry holds exactly eight v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 8);
+check('the registry holds exactly ten v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 10);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('nine registry entries remain PENDING_VERIFICATION (8 v2 + 1 v3: materials; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640)', pendingFields === 9, String(pendingFields));
+check('eleven registry entries remain PENDING_VERIFICATION (8 v2 + 3 v3: materials, auto, telecom; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640)', pendingFields === 11, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
-check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 8);
-check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 8);
+check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 10);
+check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 10);
 check('the v3 entries are named by getEngineEntryByVersion and getEngineEntryV3', /function getEngineEntryV3\b/.test(registry) && /engineVersion === '3\.0\.0'/.test(registry));
 check('D-1 holds: an unrecognised version refuses rather than downgrading', /unrecognised engine version/.test(registry));
 check('no certification constant exists', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
@@ -403,12 +423,12 @@ check('the tracker carries §16.446', /^## 16\.446 /m.test(tracker));
 /* The gate digest is cited by the LIVE entry, not only by the entry that first published the gate.
  * W11-EQ moved the digest and re-pointed this check at §16.474; PA-W11-VER-02 moves it again and points
  * at §16.531. Reading the live section means a reissue that forgets the tracker fails here. */
-const liveEntry = tracker.slice(tracker.indexOf('## 16.641 '));
+const liveEntry = tracker.slice(tracker.indexOf('## 16.645 '));
 check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
 check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
 check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
-check('the tracker next free line advanced past §16.540', /Next free line: §16\.(54[1-9]|5[5-9]\d|[6-9]\d\d)\d?\./.test(tracker));
+check('the tracker next free line advanced past §16.645', /Next free line: §16\.(64[6-9]|6[5-9]\d|[7-9]\d\d)\d?\./.test(tracker));
 check('the tracker §16.446, §16.530 and §16.531 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker) && /^## 16\.531 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */

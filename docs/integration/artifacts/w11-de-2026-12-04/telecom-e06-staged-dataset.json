@@ -1,0 +1,820 @@
+{
+ "datasetId": "telecom-e06-staged-dataset",
+ "status": "STAGED_AT_FLOOR",
+ "sealedAt": "2026-12-23",
+ "engineId": "sector.telecom",
+ "calibrationVersion": "3.0.0",
+ "authority": "Gate Revision 15 / Manifest Revision 19 (user decision — defaults approved 2026-12-23)",
+ "floors": {
+  "minimumObservations": 12,
+  "minimumFiscalYears": 2,
+  "minimumBandFamilies": 7,
+  "genuineNotApplicable": 0
+ },
+ "records": [
+  {
+   "recordId": "TL-BHARTIARTL-FY22",
+   "issuer": "BHARTIARTL",
+   "fiscalYear": "FY22",
+   "identity": {
+    "cin": "L74899HR1995PLC095967",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-BHARTIARTL-FY22.pdf",
+    "sha256": "4104629f20a7d009c442132f3337a0417618bd35f39a7bf3293b11b64e81acb1",
+    "bytes": 15086290
+   },
+   "extractionPages": {
+    "revenueFromOperations": 160,
+    "priorYearRevenueFromOperations": 160,
+    "ebitda": 65,
+    "borrowingsCurrent": 160,
+    "borrowingsNonCurrent": 160,
+    "leaseLiabilitiesCurrent": 160,
+    "leaseLiabilitiesNonCurrent": 160,
+    "operatingCashFlow": 162,
+    "capitalExpenditure": 162,
+    "leasePrincipalPaid": 162,
+    "arpuMonthly": 11,
+    "subscriberBaseMillions": 49,
+    "sharesOutstanding": 161
+   },
+   "inputs": {
+    "TL-001": 178,
+    "TL-002": 326,
+    "TL-003": 15.833597,
+    "TL-004": 49.860013,
+    "TL-005": 2.919928,
+    "TL-006": 4.689688,
+    "TL-008": 22.772463
+   },
+   "grossDebt": 1696779,
+   "price": {
+    "value": 754.95,
+    "date": "2022-03-31",
+    "file": "TL-PRICE-20220331.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 72.03,
+    "risk": 81,
+    "profitability": 82.5,
+    "capitalEfficiency": 75,
+    "valuation": 90
+   },
+   "composite": 82,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-BHARTIARTL-FY23",
+   "issuer": "BHARTIARTL",
+   "fiscalYear": "FY23",
+   "identity": {
+    "cin": "L74899HR1995PLC095967",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-BHARTIARTL-FY23.pdf",
+    "sha256": "489fd6f7b8d3d027a241a33641081ef5113560a1934ef7202b21ad9cfe844262",
+    "bytes": 11975535
+   },
+   "extractionPages": {
+    "revenueFromOperations": 168,
+    "priorYearRevenueFromOperations": 168,
+    "ebitda": 66,
+    "borrowingsCurrent": 168,
+    "borrowingsNonCurrent": 168,
+    "leaseLiabilitiesCurrent": 168,
+    "leaseLiabilitiesNonCurrent": 168,
+    "operatingCashFlow": 170,
+    "capitalExpenditure": 170,
+    "leasePrincipalPaid": 170,
+    "arpuMonthly": 9,
+    "subscriberBaseMillions": 67,
+    "sharesOutstanding": 169
+   },
+   "inputs": {
+    "TL-001": 193,
+    "TL-002": 335,
+    "TL-003": 19.389533,
+    "TL-004": 51.552771,
+    "TL-005": 3.150855,
+    "TL-006": 7.085512,
+    "TL-008": 18.726248
+   },
+   "grossDebt": 2260203,
+   "price": {
+    "value": 749,
+    "date": "2023-03-31",
+    "file": "TL-PRICE-20230331.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 72.03,
+    "risk": 81,
+    "profitability": 90,
+    "capitalEfficiency": 90,
+    "valuation": 90
+   },
+   "composite": 85,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-BHARTIARTL-FY24",
+   "issuer": "BHARTIARTL",
+   "fiscalYear": "FY24",
+   "identity": {
+    "cin": "L74899HR1995PLC095967",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-BHARTIARTL-FY24.pdf",
+    "sha256": "7b35fbd367b874cabdcc92c297d19bbf9ed071ab5991a2fee606e82b8cb681e2",
+    "bytes": 23315442
+   },
+   "extractionPages": {
+    "revenueFromOperations": 183,
+    "priorYearRevenueFromOperations": 183,
+    "ebitda": 79,
+    "borrowingsCurrent": 183,
+    "borrowingsNonCurrent": 183,
+    "leaseLiabilitiesCurrent": 183,
+    "leaseLiabilitiesNonCurrent": 183,
+    "operatingCashFlow": 185,
+    "capitalExpenditure": 185,
+    "leasePrincipalPaid": 185,
+    "arpuMonthly": 45,
+    "subscriberBaseMillions": 79,
+    "sharesOutstanding": 184
+   },
+   "inputs": {
+    "TL-001": 209,
+    "TL-002": 352.3,
+    "TL-003": 7.788721,
+    "TL-004": 52.703384,
+    "TL-005": 2.727435,
+    "TL-006": 4.421583,
+    "TL-008": 25.463988
+   },
+   "grossDebt": 2155923,
+   "price": {
+    "value": 1228.6,
+    "date": "2024-03-28",
+    "file": "TL-PRICE-20240328.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 76.5,
+    "risk": 81,
+    "profitability": 82.5,
+    "capitalEfficiency": 75,
+    "valuation": 90
+   },
+   "composite": 82.8,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-BHARTIARTL-FY25",
+   "issuer": "BHARTIARTL",
+   "fiscalYear": "FY25",
+   "identity": {
+    "cin": "L74899HR1995PLC095967",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-BHARTIARTL-FY25.pdf",
+    "sha256": "64fb4bc1b52315f95f6547c1654e6ca165ae4e71ec2365fdaf5e446f452a144d",
+    "bytes": 20458186
+   },
+   "extractionPages": {
+    "revenueFromOperations": 201,
+    "priorYearRevenueFromOperations": 201,
+    "ebitda": 116,
+    "borrowingsCurrent": 201,
+    "borrowingsNonCurrent": 201,
+    "leaseLiabilitiesCurrent": 201,
+    "leaseLiabilitiesNonCurrent": 201,
+    "operatingCashFlow": 203,
+    "capitalExpenditure": 203,
+    "leasePrincipalPaid": 203,
+    "arpuMonthly": 92,
+    "subscriberBaseMillions": 92,
+    "sharesOutstanding": 202
+   },
+   "inputs": {
+    "TL-001": 245,
+    "TL-002": 361.6,
+    "TL-003": 15.337,
+    "TL-004": 54.483794,
+    "TL-005": 2.266786,
+    "TL-006": 5.042654,
+    "TL-008": 21.91384
+   },
+   "grossDebt": 2136421,
+   "price": {
+    "value": 1733.4,
+    "date": "2025-03-28",
+    "file": "TL-PRICE-20250328.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 80.28000000000002,
+    "risk": 81,
+    "profitability": 82.5,
+    "capitalEfficiency": 75,
+    "valuation": 90
+   },
+   "composite": 83.5,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-BHARTIARTL-FY26",
+   "issuer": "BHARTIARTL",
+   "fiscalYear": "FY26",
+   "identity": {
+    "cin": "L74899HR1995PLC095967",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-BHARTIARTL-FY26.pdf",
+    "sha256": "b24a90e9e4aad5fd4b325f4643a221e814ece66ca43f77aade475609c16602a2",
+    "bytes": 20123126
+   },
+   "extractionPages": {
+    "revenueFromOperations": 214,
+    "priorYearRevenueFromOperations": 214,
+    "ebitda": 90,
+    "borrowingsCurrent": 214,
+    "borrowingsNonCurrent": 214,
+    "leaseLiabilitiesCurrent": 214,
+    "leaseLiabilitiesNonCurrent": 214,
+    "operatingCashFlow": 216,
+    "capitalExpenditure": 216,
+    "leasePrincipalPaid": 216,
+    "arpuMonthly": 90,
+    "subscriberBaseMillions": 92,
+    "sharesOutstanding": 215
+   },
+   "inputs": {
+    "TL-001": 257,
+    "TL-002": 373.2,
+    "TL-003": 21.960029,
+    "TL-004": 51.165837,
+    "TL-005": 1.810273,
+    "TL-006": 6.474877,
+    "TL-008": 21.412997
+   },
+   "grossDebt": 1954117,
+   "price": {
+    "value": 1782.4,
+    "date": "2026-03-30",
+    "file": "TL-PRICE-20260330.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 90,
+    "risk": 90,
+    "profitability": 90,
+    "capitalEfficiency": 90,
+    "valuation": 90
+   },
+   "composite": 90,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-IDEA-FY25",
+   "issuer": "IDEA",
+   "fiscalYear": "FY25",
+   "identity": {
+    "cin": "L32100GJ1996PLC030976",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-IDEA-FY25.pdf",
+    "sha256": "f33568faa6eb977d47c501c8ceb37d628107d4767db27b1da616b158e63b1d53",
+    "bytes": 4694545
+   },
+   "extractionPages": {
+    "revenueFromOperations": 282,
+    "priorYearRevenueFromOperations": 282,
+    "ebitda": 47,
+    "borrowingsCurrent": 281,
+    "borrowingsNonCurrent": 281,
+    "leaseLiabilitiesCurrent": 281,
+    "leaseLiabilitiesNonCurrent": 281,
+    "operatingCashFlow": 286,
+    "capitalExpenditure": 286,
+    "leasePrincipalPaid": 333,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": 38,
+    "sharesOutstanding": 313
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": 198.2,
+    "TL-003": 2.156069,
+    "TL-004": 43.944523,
+    "TL-005": 12.180825,
+    "TL-006": -28.844674,
+    "TL-008": 22.962363
+   },
+   "grossDebt": 2332287,
+   "price": {
+    "value": 6.8,
+    "date": "2025-03-28",
+    "file": "TL-PRICE-20250328.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-TATACOMM-FY25",
+   "issuer": "TATACOMM",
+   "fiscalYear": "FY25",
+   "identity": {
+    "cin": "L64200MH1986PLC039266",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-TATACOMM-FY25.pdf",
+    "sha256": "1aa0605a0351227401abb749a2d7c63fa9612e6a1bbdf9e46cc5aacc6471ec3b",
+    "bytes": 8501227
+   },
+   "extractionPages": {
+    "revenueFromOperations": 139,
+    "priorYearRevenueFromOperations": 139,
+    "ebitda": null,
+    "borrowingsCurrent": 139,
+    "borrowingsNonCurrent": 139,
+    "leaseLiabilitiesCurrent": 139,
+    "leaseLiabilitiesNonCurrent": 139,
+    "operatingCashFlow": 141,
+    "capitalExpenditure": 141,
+    "leasePrincipalPaid": 182,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": null,
+    "sharesOutstanding": 140
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": null,
+    "TL-003": 11.180879,
+    "TL-004": null,
+    "TL-005": null,
+    "TL-006": 6.809223,
+    "TL-008": 9.544459
+   },
+   "grossDebt": 1235732,
+   "price": {
+    "value": 1578.2,
+    "date": "2025-03-28",
+    "file": "TL-PRICE-20250328.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-IDEA-FY26",
+   "issuer": "IDEA",
+   "fiscalYear": "FY26",
+   "identity": {
+    "cin": "L32100GJ1996PLC030976",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-IDEA-FY26.pdf",
+    "sha256": "fa137e78f38b1bf381bf7628f40a4e99abe41fcd6eb3f348fbe975280d9ca15f",
+    "bytes": 6690752
+   },
+   "extractionPages": {
+    "revenueFromOperations": 263,
+    "priorYearRevenueFromOperations": 263,
+    "ebitda": 31,
+    "borrowingsCurrent": 262,
+    "borrowingsNonCurrent": 262,
+    "leaseLiabilitiesCurrent": 262,
+    "leaseLiabilitiesNonCurrent": 262,
+    "operatingCashFlow": 267,
+    "capitalExpenditure": 267,
+    "leasePrincipalPaid": 269,
+    "arpuMonthly": 6,
+    "subscriberBaseMillions": 6,
+    "sharesOutstanding": 204
+   },
+   "inputs": {
+    "TL-001": 190,
+    "TL-002": 192.8,
+    "TL-003": 2.985862,
+    "TL-004": 43.55403,
+    "TL-005": 9.851003,
+    "TL-006": -19.379633,
+    "TL-008": 24.466829
+   },
+   "grossDebt": 19252800,
+   "price": {
+    "value": 8.53,
+    "date": "2026-03-30",
+    "file": "TL-PRICE-20260330.zip"
+   },
+   "status": "SCORED",
+   "pillars": {
+    "quality": 90,
+    "growth": 51,
+    "risk": 54,
+    "profitability": 65,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 65.8,
+   "refusal": null
+  },
+  {
+   "recordId": "TL-TATACOMM-FY26",
+   "issuer": "TATACOMM",
+   "fiscalYear": "FY26",
+   "identity": {
+    "cin": "L64200MH1986PLC039266",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-TATACOMM-FY26.pdf",
+    "sha256": "70597a7883a390a7ce52e4770b6a0c834ee63d93d427d72eda8c9d9f7973c6df",
+    "bytes": 15529093
+   },
+   "extractionPages": {
+    "revenueFromOperations": 129,
+    "priorYearRevenueFromOperations": 129,
+    "ebitda": null,
+    "borrowingsCurrent": 129,
+    "borrowingsNonCurrent": 129,
+    "leaseLiabilitiesCurrent": 129,
+    "leaseLiabilitiesNonCurrent": 129,
+    "operatingCashFlow": 131,
+    "capitalExpenditure": 131,
+    "leasePrincipalPaid": 177,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": null,
+    "sharesOutstanding": 130
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": null,
+    "TL-003": 7.33117,
+    "TL-004": null,
+    "TL-005": null,
+    "TL-006": 38.376526,
+    "TL-008": 9.810134
+   },
+   "grossDebt": 1224890,
+   "price": {
+    "value": 1347.9,
+    "date": "2026-03-30",
+    "file": "TL-PRICE-20260330.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-IDEA-FY23",
+   "issuer": "IDEA",
+   "fiscalYear": "FY23",
+   "identity": {
+    "cin": "L32100GJ1996PLC030976",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-IDEA-FY23.pdf",
+    "sha256": "36943786db3864c41ebb02ba70d2b6dff9e5d17e9f7b2199ec305c74d87f75d4",
+    "bytes": 6584081
+   },
+   "extractionPages": {
+    "revenueFromOperations": 258,
+    "priorYearRevenueFromOperations": 258,
+    "ebitda": 15,
+    "borrowingsCurrent": 257,
+    "borrowingsNonCurrent": 257,
+    "leaseLiabilitiesCurrent": 257,
+    "leaseLiabilitiesNonCurrent": 257,
+    "operatingCashFlow": 262,
+    "capitalExpenditure": 262,
+    "leasePrincipalPaid": 308,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": 68,
+    "sharesOutstanding": 289
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": 225.9,
+    "TL-003": 9.507082,
+    "TL-004": 40.61033,
+    "TL-005": 13.881471,
+    "TL-006": 24.872655,
+    "TL-008": 9.346756
+   },
+   "grossDebt": 2377660,
+   "price": {
+    "value": 5.8,
+    "date": "2023-03-31",
+    "file": "TL-PRICE-20230331.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-TATACOMM-FY23",
+   "issuer": "TATACOMM",
+   "fiscalYear": "FY23",
+   "identity": {
+    "cin": "L64200MH1986PLC039266",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-TATACOMM-FY23.pdf",
+    "sha256": "111797bf58a0f518d59718bb27062aa0f59cafdfdcaf001e2558f7238e6314c7",
+    "bytes": 10548724
+   },
+   "extractionPages": {
+    "revenueFromOperations": 155,
+    "priorYearRevenueFromOperations": 155,
+    "ebitda": null,
+    "borrowingsCurrent": 155,
+    "borrowingsNonCurrent": 155,
+    "leaseLiabilitiesCurrent": 155,
+    "leaseLiabilitiesNonCurrent": 155,
+    "operatingCashFlow": 156,
+    "capitalExpenditure": 156,
+    "leasePrincipalPaid": 191,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": null,
+    "sharesOutstanding": 157
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": null,
+    "TL-003": 6.657985,
+    "TL-004": null,
+    "TL-005": null,
+    "TL-006": 71.514716,
+    "TL-008": 8.370435
+   },
+   "grossDebt": 857664,
+   "price": {
+    "value": 1245.5,
+    "date": "2023-03-31",
+    "file": "TL-PRICE-20230331.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-IDEA-FY24",
+   "issuer": "IDEA",
+   "fiscalYear": "FY24",
+   "identity": {
+    "cin": "L32100GJ1996PLC030976",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-IDEA-FY24.pdf",
+    "sha256": "4452b819cb1f8a9a00039605c59ec8eec74e4e055b2b73e3fd33e6ffdab4bb89",
+    "bytes": 5860221
+   },
+   "extractionPages": {
+    "revenueFromOperations": 286,
+    "priorYearRevenueFromOperations": 286,
+    "ebitda": 51,
+    "borrowingsCurrent": 285,
+    "borrowingsNonCurrent": 285,
+    "leaseLiabilitiesCurrent": 285,
+    "leaseLiabilitiesNonCurrent": 285,
+    "operatingCashFlow": 290,
+    "capitalExpenditure": 290,
+    "leasePrincipalPaid": 336,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": 44,
+    "sharesOutstanding": 225
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": 212.6,
+    "TL-003": 1.125015,
+    "TL-004": 40.418553,
+    "TL-005": 14.14271,
+    "TL-006": 15.808757,
+    "TL-008": 3.783905
+   },
+   "grossDebt": 2438090,
+   "price": {
+    "value": 13.25,
+    "date": "2024-03-28",
+    "file": "TL-PRICE-20240328.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  },
+  {
+   "recordId": "TL-TATACOMM-FY24",
+   "issuer": "TATACOMM",
+   "fiscalYear": "FY24",
+   "identity": {
+    "cin": "L64200MH1986PLC039266",
+    "isin": "",
+    "lei": null
+   },
+   "source": {
+    "file": "TL-TATACOMM-FY24.pdf",
+    "sha256": "667cbdbd2c24a448f5b1d8425893efcb46a2ed580867ee0022a9c55835ac6e87",
+    "bytes": 15794441
+   },
+   "extractionPages": {
+    "revenueFromOperations": 133,
+    "priorYearRevenueFromOperations": 133,
+    "ebitda": null,
+    "borrowingsCurrent": 133,
+    "borrowingsNonCurrent": 133,
+    "leaseLiabilitiesCurrent": 133,
+    "leaseLiabilitiesNonCurrent": 133,
+    "operatingCashFlow": 134,
+    "capitalExpenditure": 134,
+    "leasePrincipalPaid": 173,
+    "arpuMonthly": null,
+    "subscriberBaseMillions": null,
+    "sharesOutstanding": 135
+   },
+   "inputs": {
+    "TL-001": null,
+    "TL-002": null,
+    "TL-003": 17.549694,
+    "TL-004": null,
+    "TL-005": null,
+    "TL-006": 12.599744,
+    "TL-008": 9.930649
+   },
+   "grossDebt": 1126317,
+   "price": {
+    "value": 2010.4,
+    "date": "2024-03-28",
+    "file": "TL-PRICE-20240328.zip"
+   },
+   "status": "REFUSED_FAIL_CLOSED",
+   "pillars": null,
+   "composite": null,
+   "refusal": "missing-or-invalid required field TL-001: must be finite number"
+  }
+ ],
+ "missingObservations": [
+  {
+   "field": "TL-001",
+   "recordId": "TL-IDEA-FY25",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-TATACOMM-FY25",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-002",
+   "recordId": "TL-TATACOMM-FY25",
+   "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+  },
+  {
+   "field": "TL-004",
+   "recordId": "TL-TATACOMM-FY25",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-005",
+   "recordId": "TL-TATACOMM-FY25",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-TATACOMM-FY26",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-002",
+   "recordId": "TL-TATACOMM-FY26",
+   "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+  },
+  {
+   "field": "TL-004",
+   "recordId": "TL-TATACOMM-FY26",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-005",
+   "recordId": "TL-TATACOMM-FY26",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-IDEA-FY23",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-TATACOMM-FY23",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-002",
+   "recordId": "TL-TATACOMM-FY23",
+   "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+  },
+  {
+   "field": "TL-004",
+   "recordId": "TL-TATACOMM-FY23",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-005",
+   "recordId": "TL-TATACOMM-FY23",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-IDEA-FY24",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-001",
+   "recordId": "TL-TATACOMM-FY24",
+   "reason": "No numeric blended monthly ARPU printed in the filing"
+  },
+  {
+   "field": "TL-002",
+   "recordId": "TL-TATACOMM-FY24",
+   "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+  },
+  {
+   "field": "TL-004",
+   "recordId": "TL-TATACOMM-FY24",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  },
+  {
+   "field": "TL-005",
+   "recordId": "TL-TATACOMM-FY24",
+   "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+  }
+ ],
+ "limitations": [
+  {
+   "id": "TATACOMM-CONSOLIDATED-EBITDA-NOT-PRINTED",
+   "detail": "Tata Communications prints only standalone EBITDA; TL-004/TL-005 are MISSING on all four records and the engine refuses them fail-closed. No EBITDA was reconstructed from the P&L."
+  },
+  {
+   "id": "IDEA-ARPU-NOT-PRINTED-FY23-FY25",
+   "detail": "Vodafone Idea prints no numeric blended monthly ARPU in FY23-FY25 (growth percentages only); TL-001 is MISSING and the engine refuses those records. FY26 Q4-exit ARPU 190 is as printed."
+  },
+  {
+   "id": "TATACOMM-NO-SUBSCRIBER-BASE",
+   "detail": "Tata Communications is an enterprise/service-provider issuer; no subscriber base is printed. TL-002 is MISSING on all four records."
+  },
+  {
+   "id": "SUBSCRIBER-SCOPE-AS-FILED",
+   "detail": "BHARTIARTL TL-002 is the India mobile-services customer base as printed; IDEA TL-002 is the reported-basis subscriber count (TRAI count also printed, not used)."
+  },
+  {
+   "id": "LEASE-PRINCIPAL-MOVEMENT-TABLE",
+   "detail": "Lease principal is the lease-liability movement-table Payments line (interest accretion shown separately), never the combined cash-flow line."
+  }
+ ],
+ "boundaries": {
+  "intakeChecker": "w11-ev-telecom-intake-check.ts: 13 records accepted, 5 below / 4 at-or-above 5.5x, all 7 families, floor shortfalls: none",
+  "twoReaderAgreement": "re-asserted at freeze for every field of every record",
+  "prices": "OD-1 EQ closes on the trading days downloaded, pinned by worksheet SHA-256"
+ },
+ "digest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe"
+}
