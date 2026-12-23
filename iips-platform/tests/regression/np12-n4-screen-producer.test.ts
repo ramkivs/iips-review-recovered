@@ -1180,7 +1180,10 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Insurance verification (SS16.638, 2026-12-22, PA-W11-VER-01 Rev 10): sector.insurance flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR insurance-2026-12-22 (VERIFIED WITH LIMITATIONS; IN-R1 bound 0 / IN-R2 bound 5.4 / IN-R3 bound 13.5 / IN-R4 bound 7.6 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Utilities verification (SS16.640, 2026-12-22, PA-W11-VER-01 Rev 11): sector.utilities flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR utilities-2026-12-22 (VERIFIED WITH LIMITATIONS; UT-R1 bound 4.6 / UT-R2 bound 7.7 / UT-R3 bound 4.5 / UT-R4 bound 8.3 / UT-R5 bound 3.3 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All seven v3 entries VERIFIED.
     // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
-    approvedBlob: '67533745acb208c9ce24925ec21454051cc9d80b',
+    // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
+    // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
+    // Telecom verification (PA-W11-VER-01 Rev 16, 2026-12-23): sector.telecom flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 (VERIFIED WITH LIMITATIONS; TL-001 bound 4.8 / TL-004 bound 2.2 / coverage bound 0 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Eight v3 entries VERIFIED; materials and auto remain PENDING_VERIFICATION.
+    approvedBlob: 'e81e3c35414d32a728f4d61d33696697ddce80ec',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1189,7 +1192,9 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 2 (Batch 5 finish): HealthcareEngineV3 thin host added and 'sector.healthcare' registered — all seven registered v3 engines now factored.
     // KEC-1 (93991250): WAIVED_BOUNCED end-to-end added the adapter 2.0 guard (54 lines) without re-pinning here; Healthcare E-06 (2026-12-21) re-pins the reviewed live bytes so index == worktree == approvedBlob. No adapter edit in the healthcare act itself.
     // G-3.Materials (2026-12-22): MaterialsEngineV3 thin host added and 'sector.materials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
-    approvedBlob: 'c7ec084dce4270f90dfecd15ba372c5394d9bfee',
+    // G-3.Auto (2026-12-23): AutoEngineV3 thin host added and 'sector.auto' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
+    // Telecom v3.0.0 (local build, 2026-12-23): TelecomEngineV3 host added and 'sector.telecom' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
+    approvedBlob: '2c326e5b28e98b415ac4f8777b5b481091f1ef8b',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1352,6 +1357,22 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '67e0a5278e387092a3442a61fd98c10481be80d1',
   'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
     'e6caf8c02997cfabdfa2c28ec510754bb85deead',
+  // G-3.Auto (PA-W11-SCORE-09, 2026-12-23): Revision 18 admits the Auto v3.0.0 generation. Three
+  // additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts':
+    'f44da16b09362cc00609fa95294f78c1b6d5518f',
+  'iips-platform/src/sector-engines/auto/calibration/AutoCalibrationV3.ts':
+    '8a892decaed2ccc8a17d99d1190ad37f8466a55c',
+  'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json':
+    '28084871aa0e41990ec13b166438e6452e2d8836',
+  // Telecom v3.0.0 (local build, user decision — defaults approved 2026-12-23): Revision 19 admits
+  // the Telecom v3.0.0 generation. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts':
+    'f836ce626ef6654737c85caab5f884be856e39fb',
+  'iips-platform/src/sector-engines/telecom/calibration/TelecomCalibrationV3.ts':
+    '68234d462117f5974279620ee4fc60b6632de986',
+  'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
+    '8a590d710ee120234a53c11bfa426850bfdddb7e',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1396,11 +1417,12 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, A13_LIVE_MANIFEST.revision, 'the declared revision must be the revision the live manifest artifact records');
   assert.match(A13_LIVE_MANIFEST.digest, /^[0-9a-f]{64}$/, 'the live manifest digest must be a sha256');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, A13_LIVE_MANIFEST.manifestId, 'the manifest id must be the id the live artifact records');
-  /* PA-W11-VER-02: Revision 11 adds hospitality-calibration-3.1.0.json, so membership moves 24 -> 25.
+  /* PA-W11-VER-02: Revision 11 adds hospitality-calibration-3.1.0.json, so membership moves 24 -> 25;
+   * Revision 18 adds the three Auto v3.0.0 files, 25 -> 28.
    * The assertion is not a literal the guard trusts blindly: A13_W11_A13_V3_MANIFEST is derived from the
    * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
    * revision that silently kept a stale count still fails. */
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 25, 'PA-W11-A13-V3-MANIFEST Revision 11 admits the hospitality 3.1.0 generation — 24 Revision 9 paths plus hospitality-calibration-3.1.0.json');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 31, 'PA-W11-A13-V3-MANIFEST Revision 19 admits the Telecom v3.0.0 generation — 28 Revision 18 paths plus three Telecom files');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
