@@ -1,0 +1,1251 @@
+{
+  "workItem": "W11-EV-INDUSTRIALS-INTAKE",
+  "read": "READ1 (first read)",
+  "reader": "Arena agent, 2026-12-23 (operator-downloaded primary PDFs; text-layer extraction via pypdf/PyMuPDF)",
+  "status": "FIRST_READ_COMPLETE_WITH_GAPS - corpus NOT READY for freeze",
+  "derivationPrecedent": "KEC WI8 + delta-v2 (SS16.547-16.566) and canonical derivations in qualification/mapping.ts (PA 036 EV, PA 037 ROCE closing, PA-PH-A-03 FCF yield, PA-PH-A-16 contract assets, PA 038 backlog). EBITDA=PBT+Finance+Depreciation; EBIT=PBT+Finance; gross debt = BS borrowings (NC+current as presented, leases excluded per KEC-2 treatment); EV per PA 036 with recorded components.",
+  "custodyRef": "evidence/industrials-intake-raw @87f20edb (+ report 12bcc11); worksheet INTAKE_VERIFIED (5a281a1); checker scripts/w11-ev-industrials-intake-check.ts (5da0b21) - 24 files verified, 1 R-6 violation open",
+  "observations": [
+    {
+      "issuer": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE298A01020",
+      "subsegmentProposed": "capital-goods",
+      "archetypeProposed": "oem",
+      "archetypeRisk": 1.2,
+      "periodEnd": "2023-03-31",
+      "scale": "CRORE",
+      "sourceFile": "IND-CUMMINS-FY23.pdf",
+      "locators": {
+        "PL": "FY23 AR PDF p272",
+        "BS": "FY24 AR PDF p275 (comparative)",
+        "CF": "FY24 AR PDF p277 (comparative)"
+      },
+      "revenue": 7772.09,
+      "revenuePrior": 6170.92,
+      "pbt": 1591.29,
+      "finance": 16.24,
+      "depreciation": 142.04,
+      "equity": 5758.24,
+      "grossDebt": 350.04,
+      "debtNote": "current borrowings only; no non-current borrowings line presented",
+      "cash": 396.69,
+      "currentInvestments": 1047.92,
+      "otherBankBalances": 989.54,
+      "nci": 0,
+      "preference": 0,
+      "assocJV": 409.52,
+      "opsCF": 819.66,
+      "capex": 162.06,
+      "contractAssets": 0.86,
+      "shares": 277200000,
+      "r6close": 1629.6,
+      "r6date": "2023-03-31",
+      "orders": null,
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 22.51,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-011": {
+          "value": 20.68,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-003": {
+          "value": 0.2,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 26.32,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 90
+        },
+        "IM-002": {
+          "value": 25.95,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 24.39,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 1.46,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 0.01,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "full-text search: order narrative without Rs values in any of 4 ARs"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "same search"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "no intake values printed"
+        }
+      }
+    },
+    {
+      "issuer": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE298A01020",
+      "subsegmentProposed": "capital-goods",
+      "archetypeProposed": "oem",
+      "archetypeRisk": 1.2,
+      "periodEnd": "2024-03-31",
+      "scale": "CRORE",
+      "sourceFile": "IND-CUMMINS-FY24.pdf",
+      "locators": {
+        "PL": "PDF p276",
+        "BS": "PDF p275",
+        "CF": "PDF p277"
+      },
+      "revenue": 9000.2,
+      "revenuePrior": 7772.09,
+      "pbt": 2204.61,
+      "finance": 27.4,
+      "depreciation": 159.18,
+      "equity": 6612.32,
+      "grossDebt": 100.0,
+      "debtNote": "current borrowings; no non-current borrowings line presented",
+      "cash": 299.89,
+      "currentInvestments": 1178.19,
+      "otherBankBalances": 1212.89,
+      "nci": 0,
+      "preference": 0,
+      "assocJV": 463.31,
+      "opsCF": 1285.34,
+      "capex": 286.02,
+      "contractAssets": 2.14,
+      "shares": 277200000,
+      "r6close": 3006.25,
+      "r6date": "2024-03-28",
+      "orders": null,
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 26.57,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 90
+        },
+        "IM-011": {
+          "value": 24.8,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-003": {
+          "value": 0.04,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 33.25,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 90
+        },
+        "IM-002": {
+          "value": 15.8,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 33.57,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 1.2,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 0.02,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "full-text search: order narrative without Rs values in any of 4 ARs"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "same search"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "no intake values printed"
+        }
+      }
+    },
+    {
+      "issuer": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE298A01020",
+      "subsegmentProposed": "capital-goods",
+      "archetypeProposed": "oem",
+      "archetypeRisk": 1.2,
+      "periodEnd": "2025-03-31",
+      "scale": "CRORE",
+      "sourceFile": "IND-CUMMINS-FY25.pdf",
+      "locators": {
+        "PL": "PDF p270",
+        "BS": "FY26 AR PDF p273 (comparative)",
+        "CF": "FY26 AR PDF p276 (comparative)"
+      },
+      "revenue": 10390.69,
+      "revenuePrior": 9000.2,
+      "pbt": 2592.81,
+      "finance": 15.85,
+      "depreciation": 185.07,
+      "equity": 7561.4,
+      "grossDebt": 0,
+      "debtNote": "no borrowings line presented on BS face (bound-nil candidate)",
+      "cash": 234.99,
+      "currentInvestments": 932.12,
+      "otherBankBalances": 2275.3,
+      "nci": 0,
+      "preference": 0,
+      "assocJV": 550.15,
+      "opsCF": 1682.59,
+      "capex": 226.04,
+      "contractAssets": 8.85,
+      "shares": 277200000,
+      "r6close": 3051.85,
+      "r6date": "2025-03-28",
+      "orders": null,
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 26.89,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 90
+        },
+        "IM-011": {
+          "value": 25.11,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-003": {
+          "value": 0.0,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 34.5,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 90
+        },
+        "IM-002": {
+          "value": 15.45,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 28.85,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 1.72,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 0.09,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "full-text search: order narrative without Rs values in any of 4 ARs"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "same search"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "no intake values printed"
+        }
+      }
+    },
+    {
+      "issuer": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE298A01020",
+      "subsegmentProposed": "capital-goods",
+      "archetypeProposed": "oem",
+      "archetypeRisk": 1.2,
+      "periodEnd": "2026-03-31",
+      "scale": "CRORE",
+      "sourceFile": "IND-CUMMINS-FY26.pdf",
+      "locators": {
+        "PL": "PDF p274",
+        "BS": "PDF p272-273",
+        "CF": "PDF p276"
+      },
+      "revenue": 12143.19,
+      "revenuePrior": 10390.69,
+      "pbt": 3085.95,
+      "finance": 12.41,
+      "depreciation": 198.56,
+      "equity": 8475.16,
+      "grossDebt": 0,
+      "debtNote": "no borrowings line presented on BS face (bound-nil candidate)",
+      "cash": 500.01,
+      "currentInvestments": 1548.43,
+      "otherBankBalances": 1874.06,
+      "nci": 0,
+      "preference": 0,
+      "assocJV": 602.09,
+      "opsCF": 1734.26,
+      "capex": 251.71,
+      "contractAssets": 74.12,
+      "shares": 277200000,
+      "r6close": 4500.1,
+      "r6date": "2026-03-30",
+      "orders": null,
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 27.15,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 90
+        },
+        "IM-011": {
+          "value": 25.52,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-003": {
+          "value": 0.0,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 36.56,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 90
+        },
+        "IM-002": {
+          "value": 16.87,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 36.46,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 1.19,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 0.61,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "full-text search: order narrative without Rs values in any of 4 ARs"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "same search"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
+          "derivation": "no intake values printed"
+        }
+      }
+    },
+    {
+      "issuer": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": "INE003A01024",
+      "subsegmentProposed": "electrical-equipment",
+      "archetypeProposed": "diversified",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2023-09-30",
+      "scale": "MILLION",
+      "sourceFile": "IND-SIEMENS-FY23.pdf",
+      "locators": {
+        "PL": "PDF p198 (consolidated notes-format)",
+        "BS": "PDF p196-197",
+        "CF": "PDF p200"
+      },
+      "revenue": 195538,
+      "revenuePrior": 161378,
+      "pbt": 26397,
+      "finance": 228,
+      "depreciation": 3208,
+      "equity": 130957,
+      "grossDebt": 0,
+      "debtNote": "no borrowings lines presented (bound-nil candidate); leases excluded per KEC-2 precedent",
+      "cash": 11917,
+      "currentInvestments": 0,
+      "otherBankBalances": 64590,
+      "nci": 86,
+      "preference": 0,
+      "assocJV": 13,
+      "opsCF": 14000,
+      "capex": 2020,
+      "contractAssets": 17176,
+      "shares": 356000000,
+      "r6close": 3672.5,
+      "r6date": "2023-09-29",
+      "orders": {
+        "basis": "STANDALONE (Directors report highlights p7)",
+        "intake": 463829,
+        "backlog": 455227
+      },
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 15.26,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-011": {
+          "value": 13.62,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-003": {
+          "value": 0.0,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 20.33,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 21.17,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 41.26,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 0.92,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 8.78,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": 2.33,
+          "basis": "STANDALONE (Directors report highlights p7)",
+          "derivation": "OrderBacklog/Revenue - BASIS CAVEAT: standalone highlights vs consolidated revenue",
+          "indicativeBandScore": 75
+        },
+        "IM-007": {
+          "value": 2.37,
+          "basis": "STANDALONE (Directors report highlights p7)",
+          "derivation": "OrderIntake/Revenue (unscored pillar input, validated only)"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_PRIOR_INTAKE",
+          "derivation": "prior-year intake print not in corpus window (first obs)"
+        }
+      }
+    },
+    {
+      "issuer": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": "INE003A01024",
+      "subsegmentProposed": "electrical-equipment",
+      "archetypeProposed": "diversified",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2024-09-30",
+      "scale": "MILLION",
+      "sourceFile": "IND-SIEMENS-FY24.pdf",
+      "locators": {
+        "PL": "PDF p226",
+        "BS": "PDF p224",
+        "CF": "PDF p228"
+      },
+      "revenue": 222397,
+      "revenuePrior": 195538,
+      "pbt": 36392,
+      "finance": 605,
+      "depreciation": 3296,
+      "equity": 153661,
+      "grossDebt": 0,
+      "debtNote": "no borrowings lines presented (bound-nil candidate)",
+      "cash": 18359,
+      "currentInvestments": 0,
+      "otherBankBalances": 77320,
+      "nci": 94,
+      "preference": 0,
+      "assocJV": 13,
+      "opsCF": 16695,
+      "capex": 3423,
+      "contractAssets": 30835,
+      "shares": 356000000,
+      "r6close": 7250.0,
+      "r6date": "2024-09-30",
+      "orders": {
+        "basis": "STANDALONE (Directors report highlights p7)",
+        "intake": 235641,
+        "backlog": 482639
+      },
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 18.12,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 75
+        },
+        "IM-011": {
+          "value": 16.64,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-003": {
+          "value": 0.0,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 24.08,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 13.74,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 61.68,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": 0.51,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 13.86,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": 2.17,
+          "basis": "STANDALONE (Directors report highlights p7)",
+          "derivation": "OrderBacklog/Revenue - BASIS CAVEAT: standalone highlights vs consolidated revenue",
+          "indicativeBandScore": 75
+        },
+        "IM-007": {
+          "value": 1.06,
+          "basis": "STANDALONE (Directors report highlights p7)",
+          "derivation": "OrderIntake/Revenue (unscored pillar input, validated only)"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": -49.2,
+          "indicativeBandScore": 40,
+          "basis": "STANDALONE (Directors report highlights p7)",
+          "derivation": "100*(intake_t-intake_t-1)/intake_t-1 - BASIS CAVEAT standalone"
+        }
+      }
+    },
+    {
+      "issuer": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": "INE003A01024",
+      "subsegmentProposed": "electrical-equipment",
+      "archetypeProposed": "diversified",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2025-09-30",
+      "scale": "MILLION",
+      "sourceFile": "IND-SIEMENS-FY25.pdf (WRONG ENTITY - Siemens AG fiscal 2025 report in custody)",
+      "locators": {
+        "PL": "ABSENT - supplied PDF is Siemens AG group report (EUR), not Siemens Limited India"
+      },
+      "revenue": null,
+      "revenuePrior": null,
+      "pbt": null,
+      "finance": null,
+      "depreciation": null,
+      "equity": null,
+      "grossDebt": null,
+      "debtNote": "statement core missing: correct Siemens Ltd AR 2025 to download",
+      "cash": null,
+      "currentInvestments": null,
+      "otherBankBalances": null,
+      "nci": null,
+      "preference": null,
+      "assocJV": null,
+      "opsCF": null,
+      "capex": null,
+      "contractAssets": null,
+      "shares": 356000000,
+      "r6close": null,
+      "r6date": null,
+      "orders": null,
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-002": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-003": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-004": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF",
+          "note": "No annual period exists; wrong-entity PDF in custody. Sep-2025 BhavCopy window also missing - only relevant if PA admits the stub period."
+        },
+        "IM-005": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-006": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-009": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF",
+          "note": "No annual period exists; wrong-entity PDF in custody. Sep-2025 BhavCopy window also missing - only relevant if PA admits the stub period."
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-011": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        },
+        "IM-012": {
+          "value": null,
+          "status": "MISSING_WRONG_ENTITY_PDF"
+        }
+      },
+      "periodExistenceFinding": "NO Siemens Ltd annual period ended 2025-09-30 exists. Siemens changed its financial year Sep->Mar; FY2024-26 is one 18-month transitional period (2024-10-01..2026-03-31). Siemens India annual-reports index lists Annual Report 2026 then Annual Report 2024 (no 2025). Custody PDF IND-SIEMENS-FY25.pdf is the Siemens AG (Germany) fiscal-2025 group report in EUR - wrong entity, wrong currency, wrong perimeter. Do NOT download a \"correct AR 2025\"; PA must rule on corpus re-cut (3 Siemens annual obs, or governed use of exchange Q4-2025 audited results as a stub period, or a reserve top-up to restore the 12-observation floor)."
+    },
+    {
+      "issuer": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": "INE003A01024",
+      "subsegmentProposed": "electrical-equipment",
+      "archetypeProposed": "diversified",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2026-03-31",
+      "scale": "MILLION",
+      "sourceFile": "IND-SIEMENS-FY26.pdf",
+      "locators": {
+        "PL": "PDF p242 (18m continuing + discontinued)",
+        "BS": "PDF p240-241",
+        "CF": "PDF p245"
+      },
+      "revenue": 248456,
+      "revenuePrior": null,
+      "pbt": 30540,
+      "pbtDiscontinued": 6302,
+      "pbtTotal": 36842,
+      "finance": 338,
+      "financeTotal": 413,
+      "depreciation": 4151,
+      "depreciationTotal": 4422,
+      "equity": 138514,
+      "grossDebt": 0,
+      "debtNote": "no borrowings lines presented (bound-nil candidate)",
+      "cash": 16935,
+      "currentInvestments": 0,
+      "otherBankBalances": 39183,
+      "nci": 112,
+      "preference": 0,
+      "assocJV": 13,
+      "opsCF": -5354,
+      "capex": 5525,
+      "contractAssets": 28832,
+      "shares": 356000000,
+      "r6close": 2935.0,
+      "r6date": "2026-03-30",
+      "orders": {
+        "basis": "STANDALONE highlights (18m intake)",
+        "intake": 338678,
+        "backlog": 434298
+      },
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 14.1,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-011": {
+          "value": 12.43,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-003": {
+          "value": 0.0,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 22.29,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-004": {
+          "value": 28.23,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 40
+        },
+        "IM-009": {
+          "value": -1.04,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 11.6,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": 1.75,
+          "basis": "STANDALONE highlights (18m intake)",
+          "derivation": "OrderBacklog/Revenue - BASIS CAVEAT: standalone highlights vs consolidated revenue",
+          "indicativeBandScore": 60
+        },
+        "IM-007": {
+          "value": 1.36,
+          "basis": "STANDALONE highlights (18m intake)",
+          "derivation": "OrderIntake/Revenue (unscored pillar input, validated only)"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": 43.73,
+          "indicativeBandScore": 90,
+          "basis": "STANDALONE highlights (18m intake)",
+          "derivation": "100*(intake_t-intake_t-1)/intake_t-1 - BASIS CAVEAT standalone"
+        },
+        "IM-002": {
+          "value": null,
+          "status": "NOT_COMPARABLE_18M_VS_12M",
+          "derivation": "FY2024-26 is 18 months vs prior 12-month FY2023-24; YoY growth across unequal durations is not computed. FY26 AR comparative is restated CONTINUING revenue 151,457 (12m) vs original FY24 total consolidated 222,397 - basis ruling D-INT-6 required before any growth value."
+        }
+      },
+      "basisAlerts": [
+        "DURATION: 18-month transitional period (2024-10-01..2026-03-31) vs 12-month priors; IM-002 not computed; IM-010 (+43.73) divides 18m intake by 12m intake - flagged, not freeze-ready.",
+        "PERIMETER: Energy business demerged to Siemens Energy India Ltd effective 2025-03-25 (appointed date 2025-03-01) inside this period; Low Voltage Motors held for sale. READ1 FY26 inputs use CONTINUING ops (rev 248,456; PBT 30,540; fin 338; dep 4,151) while FY23/FY24 READ1 inputs use TOTAL pre-demerger consolidated (incl. Energy). Total-basis FY26 alternative (rev 289,276 = 248,456 + Energy 25,608 + LVM 15,212; PBT 36,842; fin 413; dep 4,422) moves IM-005 ROCE 22.29 (band 75) -> 26.90 (band 90); other statement-core bands unchanged. PA ruling D-INT-6 required.",
+        "RESTATED COMPARATIVE: FY26 AR re-presents FY24 as continuing (rev 151,457; PBT 26,192; fin 431; dep 2,464). On a consistent continuing basis FY24 IM-012 becomes 19.51 (band 75) vs READ1 total-basis 13.86 (band 90), IM-006 backlog/rev 3.19 (90) vs 2.17 (75) - material. Numerator perimeters (Sep-24 backlog incl. Energy orders) must be ruled with the denominator basis.",
+        "ORDERS BASIS: intake/backlog prints are standalone Directors-report highlights; consolidated-revenue denominators used in READ1. PA basis ruling still open."
+      ]
+    },
+    {
+      "issuer": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": "INE688A01022",
+      "subsegmentProposed": "transportation",
+      "archetypeProposed": "distributor",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2023-03-31",
+      "scale": "MILLION",
+      "sourceFile": "IND-TCI-FY23.pdf",
+      "locators": {
+        "PL": "PDF p215; PBT(VII) via FY24 AR p256 comparative",
+        "BS": "FY24 AR PDF p255 (comparative)",
+        "CF": "FY24 AR PDF p257 (comparative)"
+      },
+      "revenue": 37825.73,
+      "revenuePrior": 32588.05,
+      "pbt": 3640.29,
+      "finance": 98.21,
+      "depreciation": 1214.07,
+      "equity": 17017.88,
+      "grossDebt": 625.22,
+      "debtNote": "NC 395.58 + current 229.64 (BS presentation incl. current maturities as bundled)",
+      "cash": 1699.36,
+      "currentInvestments": 881.83,
+      "otherBankBalances": 146.45,
+      "nci": 301.17,
+      "preference": 0,
+      "assocJV": 1977.13,
+      "opsCF": 3611.58,
+      "capex": 1560.38,
+      "contractAssets": 1102.92,
+      "shares": 77563450,
+      "r6close": 626.85,
+      "r6date": "2023-03-31",
+      "orders": "services-no-order-book",
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 13.09,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-011": {
+          "value": 9.88,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 40
+        },
+        "IM-003": {
+          "value": 0.13,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 21.19,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 16.07,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 9.05,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 75
+        },
+        "IM-009": {
+          "value": 4.22,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 60
+        },
+        "IM-012": {
+          "value": 2.92,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "derivation": "transportation: sole NA path (PA-B4-NA-04); services model, no order book printed"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake concept in freight/SCS model; unscored input"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake series in services model - PA ruling needed (NA guard allows only backlog)"
+        }
+      }
+    },
+    {
+      "issuer": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": "INE688A01022",
+      "subsegmentProposed": "transportation",
+      "archetypeProposed": "distributor",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2024-03-31",
+      "scale": "MILLION",
+      "sourceFile": "IND-TCI-FY24.pdf",
+      "locators": {
+        "PL": "PDF p256",
+        "BS": "PDF p255",
+        "CF": "PDF p257"
+      },
+      "revenue": 40242.64,
+      "revenuePrior": 37825.73,
+      "pbt": 3880.89,
+      "finance": 132.71,
+      "depreciation": 1284.5,
+      "equity": 20038.23,
+      "grossDebt": 1503.35,
+      "debtNote": "NC 1020.98 + current 482.37",
+      "cash": 830.71,
+      "currentInvestments": 3306.08,
+      "otherBankBalances": 125.25,
+      "nci": 332.63,
+      "preference": 0,
+      "assocJV": 2120.6,
+      "opsCF": 2993.1,
+      "capex": 2426.57,
+      "contractAssets": 1203.8,
+      "shares": 77745000,
+      "r6close": 811.6,
+      "r6date": "2024-03-28",
+      "orders": "services-no-order-book",
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 13.17,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-011": {
+          "value": 9.97,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 40
+        },
+        "IM-003": {
+          "value": 0.28,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 18.63,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 6.39,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 75
+        },
+        "IM-004": {
+          "value": 11.05,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 75
+        },
+        "IM-009": {
+          "value": 0.9,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 2.99,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "derivation": "transportation: sole NA path (PA-B4-NA-04); services model, no order book printed"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake concept in freight/SCS model; unscored input"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake series in services model - PA ruling needed (NA guard allows only backlog)"
+        }
+      }
+    },
+    {
+      "issuer": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": "INE688A01022",
+      "subsegmentProposed": "transportation",
+      "archetypeProposed": "distributor",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2025-03-31",
+      "scale": "MILLION",
+      "sourceFile": "IND-TCI-FY25.pdf",
+      "locators": {
+        "PL": "PDF p200",
+        "BS": "FY26 AR PDF p221 (comparative)",
+        "CF": "FY26 AR PDF p223 (comparative)"
+      },
+      "revenue": 44917.76,
+      "revenuePrior": 40242.64,
+      "pbt": 4593.99,
+      "finance": 201.56,
+      "depreciation": 1178.25,
+      "equity": 21547.49,
+      "grossDebt": 1552.49,
+      "debtNote": "NC 1021.79 + current 530.70",
+      "cash": 510.11,
+      "currentInvestments": 1711.38,
+      "otherBankBalances": 338.86,
+      "nci": 363.09,
+      "preference": 0,
+      "assocJV": 2400.37,
+      "opsCF": 3591.9,
+      "capex": 3540.31,
+      "contractAssets": 1470.77,
+      "shares": 76610000,
+      "r6close": 1102.5,
+      "r6date": "2025-03-28",
+      "orders": "services-no-order-book",
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 13.3,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-011": {
+          "value": 10.68,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-003": {
+          "value": 0.26,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 20.76,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 11.62,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 90
+        },
+        "IM-004": {
+          "value": 13.63,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 60
+        },
+        "IM-009": {
+          "value": 0.06,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 3.27,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "derivation": "transportation: sole NA path (PA-B4-NA-04); services model, no order book printed"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake concept in freight/SCS model; unscored input"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake series in services model - PA ruling needed (NA guard allows only backlog)"
+        }
+      }
+    },
+    {
+      "issuer": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": "INE688A01022",
+      "subsegmentProposed": "transportation",
+      "archetypeProposed": "distributor",
+      "archetypeRisk": 1.0,
+      "periodEnd": "2026-03-31",
+      "scale": "MILLION",
+      "sourceFile": "IND-TCI-FY26.pdf",
+      "locators": {
+        "PL": "PDF p222",
+        "BS": "PDF p221",
+        "CF": "PDF p223"
+      },
+      "revenue": 49167.73,
+      "revenuePrior": 44917.76,
+      "pbt": 4998.97,
+      "finance": 227.93,
+      "depreciation": 1272.97,
+      "equity": 25659.89,
+      "grossDebt": 2186.88,
+      "debtNote": "NC 1428.26 + current 758.62",
+      "cash": 932.43,
+      "currentInvestments": 2014.93,
+      "otherBankBalances": 200.05,
+      "nci": 393.24,
+      "preference": 0,
+      "assocJV": 2850.9,
+      "opsCF": 4443.91,
+      "capex": 4135.48,
+      "contractAssets": 1448.79,
+      "shares": 76745000,
+      "r6close": 923.0,
+      "r6date": "2026-03-30",
+      "orders": "services-no-order-book",
+      "aftermarket": null,
+      "inputsREAD1": {
+        "IM-001": {
+          "value": 13.22,
+          "derivation": "100*EBITDA/Rev, EBITDA=PBT+Fin+Dep (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-011": {
+          "value": 10.63,
+          "derivation": "100*EBIT/Rev, EBIT=PBT+Fin (canonical)",
+          "indicativeBandScore": 60
+        },
+        "IM-003": {
+          "value": 0.34,
+          "derivation": "GrossDebt/EBITDA; grossDebt=BS borrowings NC+current (leases excluded); 0 = no borrowings line presented (bound-nil candidate)",
+          "indicativeBandScore": 90
+        },
+        "IM-005": {
+          "value": 18.77,
+          "derivation": "100*EBIT/(TotalEquity+GrossDebt) closing balance (PA 037)",
+          "indicativeBandScore": 75
+        },
+        "IM-002": {
+          "value": 9.46,
+          "derivation": "YoY revenue growth on printed prior-year column",
+          "indicativeBandScore": 75
+        },
+        "IM-004": {
+          "value": 10.37,
+          "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
+          "indicativeBandScore": 75
+        },
+        "IM-009": {
+          "value": 0.44,
+          "derivation": "PA-PH-A-03: 100*(OpsCF-Capex)/(R6 close x closing shares), signed",
+          "indicativeBandScore": 40
+        },
+        "IM-012": {
+          "value": 2.95,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
+          "indicativeBandScore": 90
+        },
+        "IM-006": {
+          "value": null,
+          "status": "NOT_APPLICABLE",
+          "derivation": "transportation: sole NA path (PA-B4-NA-04); services model, no order book printed"
+        },
+        "IM-007": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake concept in freight/SCS model; unscored input"
+        },
+        "IM-008": {
+          "value": null,
+          "status": "NOT_DISCLOSED_CANDIDATE",
+          "derivation": "full-text search: no aftermarket/spares revenue % printed (Cummins narrative only + single-segment note; Siemens 0 hits; TCI services model). Needs own waiver tuple(s) under PA act - D-INT-1"
+        },
+        "IM-010": {
+          "value": null,
+          "status": "MISSING_NO_ORDER_CONCEPT",
+          "derivation": "no order intake series in services model - PA ruling needed (NA guard allows only backlog)"
+        }
+      }
+    }
+  ],
+  "corpusAssessment": {
+    "usableStatementCore": "11 of 12 observations (Siemens FY25 missing: wrong-entity PDF in custody)",
+    "perIssuerFamilyGaps": {
+      "Cummins India": "IM-006/007/010 MISSING (no order values printed in 4 ARs), IM-008 NOT_DISCLOSED_CANDIDATE (single-segment Engines note; aftermarket narrative only). Obs cannot complete 11 families -> recommend D-INT-4 swap to Thermax reserve (capital-goods) for freeze corpus.",
+      "Siemens Ltd": "IM-008 NOT_DISCLOSED_CANDIDATE (aftermarket 0 hits; spares = cost line). IM-006/007/010 RESOLVED only on STANDALONE Directors-report basis vs consolidated revenue - PA basis ruling needed. FY25: NO annual period exists (18m FY2024-26 transition; custody PDF is Siemens AG group report) - corpus re-cut ruling required (D-INT-6), not a re-download. FY26 is 18-month with demerged Energy perimeter; READ1 continuing-vs-total inconsistency flagged in basisAlerts.",
+      "TCI": "IM-006 NOT_APPLICABLE (genuine, transportation). IM-010 MISSING_NO_ORDER_CONCEPT, IM-007 unscored missing, IM-008 NOT_DISCLOSED_CANDIDATE (D-INT-1: waiver tuple vs analog ruling)."
+    },
+    "floorImpact": "12-observation floor not met: Siemens contributes only 3 annual observations (FY23, FY24, FY26-18m) unless PA admits the Sep-2025 stub/results period or a reserve top-up is ruled - usable obs 11. AND no issuer currently completes 11 families without PA waiver/ruling acts. Freeze blocked on: (1) Siemens corpus re-cut ruling D-INT-6 (period existence + continuing/total basis + 18m duration treatment; Sep-25 BhavCopy only if stub admitted); (2) Cummins->Thermax swap decision D-INT-4 (user); (3) waiver tuples for IM-008 per issuer (PA acts, GOV-WAIVER-03 sequence); (4) Siemens standalone-order basis ruling; (5) TCI IM-010 treatment ruling.",
+    "bandCoverageNote": "Indicative band scores computed in inputsREAD1. Both-sides coverage vs KEC single-sided fields is broadly achieved on statement-core families (IM-001 Cummins >=25 band vs KEC <8; IM-012 TCI/Siemens <15 vs KEC >=50; IM-004 Cummins deep >=16 vs KEC 11.26 boundary) - formal coverage audit at freeze once gaps close."
+  },
+  "nextSteps": [
+    "PA RULING D-INT-6 (Siemens period/perimeter): choose (a) 3 annual Siemens obs + top-up elsewhere to restore 12, (b) governed admission of Siemens Ltd exchange results for year ended 2025-09-30 as a stub observation (needs operator download of that filing + BhavCopy_NSE_CM_0_0_0_20250930 zip/csv via manifest rerun), or (c) other governed re-cut. Also rule continuing-vs-total basis consistently across FY24/FY26 and 18m IM-002/IM-010 treatment. Do NOT download Siemens AG or Siemens Energy reports as substitutes.",
+    "OPERATOR (only if D-INT-6(b) chosen): download Siemens Ltd audited financial results for quarter/year ended 2025-09-30 (standalone + consolidated, incl. statement of assets/liabilities and cash flow if published) from BSE/NSE filing; replace IND-SIEMENS-FY25.pdf with correct bytes + manifest row (Bytes/SHA256/Source), rerun push script; add BhavCopy window 2025-09-30 (BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip + csv) rows, rerun; then intake checker must PASS 0 violations.",
+    "READ2 (second reader, different from READ1 agent): re-verify every RESOLVED locator + numeric parse (Siemens FY23/FY24 PL heads confirmed by continuation agent - see READ2-HEAD-CHECK note), exact closing share counts (TCI/Siemens from share-capital notes), Cummins finance-cost FY25 (15.85 comparative vs FY25 AR P&L), borrowings-note decomposition vs BS presentation.",
+    "PA/USER RULINGS: D-INT-1 TCI IM-008 disposition; D-INT-4 Cummins swap (Thermax); D-INT-5 archetypes (Cummins oem 1.2 / Siemens diversified 1.0 proposals); D-INT-6 Siemens FY26 basis; Siemens standalone-order basis; TCI IM-010 treatment; GOV-WAIVER-03-family tuples per issuer on NOT_DISCLOSED proofs (full-document greps appended at freeze).",
+    "Then: intake checker PASS (0 violations) -> extraction freeze -> E-06 entry (gate reissue sequenced with PR #902 resolution)."
+  ],
+  "read2HeadVerification": {
+    "date": "2026-12-23",
+    "reader": "continuation agent (same agent family as READ1; NOT an independent second read - freeze still requires a different reader)",
+    "siemensFY23ConsolidatedPL": "CONFIRMED PDF p198: revenue 195,538 / PBT 26,397 / finance 228 / depreciation 3,208 (INR m). Standalone contrast PDF p118: revenue 179,651 / PBT 25,451. Consolidated BS PDF p196-197 total equity 130,957 incl. NCI 86.",
+    "siemensFY24ConsolidatedPL": "CONFIRMED PDF p226: revenue 222,397 / PBT 36,392 / finance 605 / depreciation 3,296. Standalone contrast PDF p130: revenue 204,966 / PBT 35,177.",
+    "siemensFY26ConsolidatedPL": "CONFIRMED PDF p242: continuing revenue 248,456 / continuing PBT 30,540 / discontinued PBT 6,302 / total PBT 36,842; CF PDF p245 finance total 413 / depreciation total 4,422. READ1 used CONTINUING basis for FY26 while FY23/FY24 use pre-demerger TOTAL consolidated basis - inconsistent pending D-INT-6.",
+    "finding": "See READ2-HEAD-CHECK-SIEMENS-FY25-FINDING-2026-12-23.md"
+  }
+}
