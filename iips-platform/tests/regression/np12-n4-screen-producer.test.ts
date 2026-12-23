@@ -1183,7 +1183,7 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification; gate enrolment held for A13 Rev 19). Posture unchanged: zero CERTIFIED, zero routable.
+    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification). Phase 2V C6 (2026-12-23, PA-W11-VER-01 Rev 16 / A13 Rev 20): sector.industrials enrolled in the gate, NOT ENTERED; this entry is unchanged — liveQualificationAllowed/routingEligible stay false. Posture unchanged: zero CERTIFIED, zero routable.
     approvedBlob: '3dff60b0e8f423b4f4162741d59dbefbaa8f4c24',
   },
   {
@@ -1376,6 +1376,17 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '68234d462117f5974279620ee4fc60b6632de986',
   'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
     '8a590d710ee120234a53c11bfa426850bfdddb7e',
+  // Industrials v3.0.0 (Phase 2V C6, user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23):
+  // Revision 20 admits the Industrials v3.0.0 generation clone of v2.0.0. Four additive files;
+  // no existing pin moved.
+  'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts':
+    '1891bc60b3363f23f0b4df37b8e6ab7317372959',
+  'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts':
+    '7a2c5ccd4eff8cc0725b44710f02b22b2b69ee92',
+  'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json':
+    '35a7f9179111694b49df4b03b1b64e43bb32ec60',
+  'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
+    '1acac6f71d854004b1b991cdb32c28d362f5390c',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1425,7 +1436,7 @@ function assertA13Policy(policy: A13Policy): void {
    * The assertion is not a literal the guard trusts blindly: A13_W11_A13_V3_MANIFEST is derived from the
    * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
    * revision that silently kept a stale count still fails. */
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 31, 'PA-W11-A13-V3-MANIFEST Revision 19 admits the Telecom v3.0.0 generation — 28 Revision 18 paths plus three Telecom files');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 35, 'PA-W11-A13-V3-MANIFEST Revision 20 admits the Industrials v3.0.0 generation — 31 Revision 19 paths plus four Industrials files');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

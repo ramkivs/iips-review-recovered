@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom` at calibration `v3.0.0` — ten engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14 and telecom at Revision 15, 2026-12-23; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom`, `sector.industrials` at calibration `v3.0.0` — eleven engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14 and telecom at Revision 15, 2026-12-23, industrials at Revision 16, 2026-12-23; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -775,3 +775,27 @@ Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): 12 carmaker company
 ### State update under Revision 15 (2026-12-23 — Auto entry and verification)
 
 The specification is unchanged, so this is not a new revision. `sector.auto` is **`ENTERED`** with 12 carmaker observations (dataset `886f50b0…`) and is **`VERIFIED WITH LIMITATIONS`** under `verification-record-auto-2026-12-23.json`. Supplier scoring is unverified and still reports `PENDING_VERIFICATION`. `enginesEntered: 8`; `sector.materials` and `sector.telecom` remain **`NOT ENTERED`** (`E-06`). Nothing is certified, live or routable (tracker §16.649).
+
+## Revision 16 (2026-12-23 — Industrials Enrolment, Phase 2V C6)
+
+- **Authority:** user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (`IES-014` built as the `v3.0.0` generation clone of `v2.0.0` under `PA-W11-VER-01`, not a promotion of `v2.0.0` in place; `docs/integration/W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23.md` Rev 2 §9). This revision enrols the eleventh engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`9f23da66b8571fa8febf1eac1dd61502d002bc993eea21ab8d9f0f11f2a0852c`** (`revision: 16`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`1ccf2bd223c51dd8e27fa6f3cb0df80cc71fec1fb5bfaca5cd976683e60d3228`** (`gateRevision: 16`).
+- **Superseded Revision 15 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev15-a395d72c.json` — canonical digest **`a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 16):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-acceptance-evidence-rev16.json` — digest `03f3384050bad5675dd110000403532c093337a3518a8e5616fb4bd2cfa5720f` (`121/121 PASS` = 11 criteria × 11 engines; `78` band families; `30` NOT_APPLICABLE paths).
+- **Live pin manifest (Revision 20):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json` — digest `920bb4ecec16bcb3c4e916feb0fe67f72ff837f9db89d4a0467a3538855fd862` (`35` entries, `0` barrels). Adds `IndustrialsScoreEngineV3.ts`, `IndustrialsCalibrationV3.ts`, `industrials-calibration-3.0.0.json` and `IndustrialsEvidenceV3.ts`; no existing pin moved. Supersedes frozen Revision 19 `93808781…`.
+- **Live score ladder (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/ratified-score-ladder-rev14.json` — digest `14abeb8beb403af79376291c34d3d6ce2f89d24b65b942ff6c2aead04a296395`. Adds `sector.industrials`.
+- **Live validation evidence (Revision 16):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/validation-evidence-rev16.json` — digest `674b33b516e45b1f97e0d2b5d5073bc7d19ae0a7b939f1a3df02dfd0414447d4`.
+- **State re-point:** `verification-state.json` advances `revision: 15 → 16` with one note sentence. No observation, disposition, role or entry block changed.
+
+### Summary of Revision 16 changes (vs Revision 15)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.industrials` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION` with `liveQualificationAllowed: false` and `routingEligible: false` unchanged; dispatched only on `apiVersion '3.0'`. |
+| `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 16, Manifest Revision 20 and Ladder Revision 14. `E-03` reads the `governance.authority` user-decision citation for industrials. |
+| — | Observation floor | `sector.industrials`: 12 observations, 2 fiscal years, **11 scored band families** (IM-001/002/003/004/005/006/008/009/010/011/012), subsegment coverage of at least two of the closed six including `transportation`, and a genuine `backlog` NOT_APPLICABLE. `IM-007` (`bookToBill`) is validated against its ladder but scored into no pillar in every generation — carried verbatim from `v2.0.0`, flagged in the acceptance evidence, and not counted as a band family; scoring or removing it is its own ruled act. `aftermarketShare` and `projectRiskExposure` stay ALWAYS-required. The ten earlier floors are unchanged. |
+| — | Observation rules | The band-family rule (total `67 → 78`) names industrials' eleven scored families. |
+| — | Residuals | None declared for industrials in the gate table; the `IM-007` unread read is flagged in the acceptance evidence (`residualScopeFlags`), not approved. |
+
+- **Posture:** the eight entered engines are unchanged. `sector.materials`, `sector.auto`, `sector.telecom` and `sector.industrials` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 8`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.

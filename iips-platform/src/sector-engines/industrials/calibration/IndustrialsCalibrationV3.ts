@@ -13,7 +13,19 @@ import calibrationProfileV3 from '../industrials-calibration-3.0.0.json';
 import calibrationProfileV2 from '../industrials-calibration-2.0.0.json';
 import type { IndustrialsCalibrationProfile, VerdictBand } from './IndustrialsCalibration';
 
-export type IndustrialsCalibrationProfileV3 = IndustrialsCalibrationProfile;
+export interface IndustrialsCalibrationGovernanceV3 {
+  readonly status?: string;
+  readonly liveQualificationAllowed?: boolean;
+  readonly certified?: boolean;
+  readonly authority?: string;
+  readonly assumptions?: readonly string[];
+}
+
+/** The v3.0.0 profile adds the declared governance posture to the shared profile shape; the
+ *  v1/v2 shared loader (`IndustrialsCalibration.ts`) is untouched. */
+export type IndustrialsCalibrationProfileV3 = IndustrialsCalibrationProfile & {
+  readonly governance?: IndustrialsCalibrationGovernanceV3;
+};
 
 interface IndustrialsCalibrationJson {
   profile: string;
@@ -22,6 +34,7 @@ interface IndustrialsCalibrationJson {
   segments: Record<string, { w: number[]; leverageAlert: number }>;
   archetypeRisk: Record<string, number>;
   verdictMapping: VerdictBand[];
+  governance?: IndustrialsCalibrationProfileV3['governance'];
 }
 
 const CARRIED_SECTIONS = ['bandScores', 'segments', 'archetypeRisk', 'verdictMapping'] as const;
@@ -61,5 +74,6 @@ export function loadIndustrialsCalibrationV3(): IndustrialsCalibrationProfileV3 
     segments: p.segments,
     archetypeRisk: p.archetypeRisk,
     verdictMapping: p.verdictMapping,
+    governance: p.governance,
   });
 }
