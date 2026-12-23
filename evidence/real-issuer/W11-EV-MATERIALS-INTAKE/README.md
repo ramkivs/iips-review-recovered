@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: 21 of the 22 files are in custody: the 17 annual reports (read once), the three price files and the Pink Sheet. The WPI series is still awaited, because the file pushed is an extract (tracker §16.648). `OD-4` needs a decision.** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.645).
+**Status: 21 of the 22 files are in custody: the 17 annual reports (read once), the three price files and the Pink Sheet. The WPI series is still awaited, because the file pushed is an extract (tracker §16.648). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.649).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.645, §16.649).
 
 ## Issuers
 
@@ -45,7 +45,7 @@ The files are on the branch `evidence/materials-intake-raw`, not in this folder.
 
 The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The manifest has no hash for the FY26 files of Tata Steel and National Aluminium (it lists a saved HTML page for one and a failed download for the other). Those two match the byte counts and the first 16 SHA-256 characters that the push script printed from the operator's folder for commit `98a23e8f`. `MAT-VEDL-FY24.pdf` holds the financial statements only. The manifest does not cover the price and series files.
 
-**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. Nothing records how the other 14 reports or the price and series files were downloaded, and no source page or date is recorded for any file.
+**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. On 2026-12-23 the operator stated that the reports, price files and Pink Sheet were all downloaded by hand, in a browser, from the exchange, company or publisher page; the worksheet records `acquisitionMethod: MANUAL_PERSONAL_LOCAL` for the 21 pinned files. No source page or download date is recorded for any file.
 
 ## Price and series files
 
@@ -57,7 +57,7 @@ The hashes were computed from the pushed copies. Fifteen match the operator's SH
 
 `materials-extraction.json` holds one read per report (`OD-5`), with PDF page numbers. Choices worth checking, most also noted beside the value:
 
-- **Shree Cement production is India only** (33,976, 33,520 and 33,380 kt). The output of its UAE subsidiary is not printed. The `MM-002` cement bands change at 35,000 kt: India alone scores 75, and a group figure at or above 35,000 would score 90.
+- **Shree Cement production is India only** (33,976, 33,520 and 33,380 kt), by PA ruling `OD-6`. The output of its UAE subsidiary is not printed. The `MM-002` cement bands change at 35,000 kt: India alone scores 75, and a total of 35,000 or more would score 90.
 - UltraTech production is the group grey-cement figure (115.84, 131.64 and 148.85 MMT). The narrower India and standalone figures printed alongside fall in the same band.
 - National Aluminium D&A leaves out the impairment printed under the same heading.
 - UltraTech's 63.51 of redeemable preference shares (FY25) sits inside current borrowings, so it is not counted again as preference capital.
@@ -65,7 +65,7 @@ The hashes were computed from the pushed copies. Fifteen match the operator's SH
 - Vedanta's FY24 share count is printed only in crore (372), so it is recorded rounded.
 - **Each year is recorded as first filed.** Later reports show FY24 differently in places: Shree revenue (20,520.98, later 20,403.80), Vedanta profit before tax (20,363, later 20,365), and two small Tata Steel balance-sheet figures.
 
-## Reserve life (`MM-006`), for `OD-4`
+## Reserve life (`MM-006`): waived (`OD-4`)
 
 No report prints an exact reserve-life year count, so all 17 records are `MISSING` under `OD-3`. It is the only missing field.
 
@@ -80,11 +80,11 @@ No report prints an exact reserve-life year count, so all 17 records are `MISSIN
 
 "Not found" means a text search of every page; figures drawn as images would be missed.
 
-What the gap affects:
+The PA waived it on 2026-12-23. The waiver is still to be built, before the corpus is frozen:
 
-- **Qualification.** `MM-006` is `REQUIRED`, so each materials issuer would be `NOT_QUALIFIED` unless the waiver registry (`iips-platform/src/investment/qualification/waivers.ts`) has an entry for it.
-- **`E-06` gate.** The floor counts seven band families, `MM-006` among them. Waiving one takes an explicit PA instrument.
-- **Score.** `MM-006` is the whole capital-efficiency pillar (weight: steel 0.15, diversified 0.13, cement and aluminium 0.10). Without it the composite is renormalised over the other five.
+- **Qualification.** `MM-006` is `REQUIRED`, so each materials issuer stays `NOT_QUALIFIED` until the waiver registry (`iips-platform/src/investment/qualification/waivers.ts`) has an entry for it.
+- **`E-06` gate.** The floor counts seven band families, `MM-006` among them. It needs a numbered waiver instrument like the hospitality `HM-008` one (gate Revision 2), and the code to apply it.
+- **Score.** `MM-006` is the whole capital-efficiency pillar (weight: steel 0.15, diversified 0.13, cement and aluminium 0.10). Without it the composite is renormalised over the other five. The engine still reports the pillar as 0 and lists it in `notApplicablePillars`.
 
 ## File still to come (1)
 
@@ -138,16 +138,16 @@ The check covers custody, the reads and the count floors. It does not check band
 | OD-1 | `MM-001` is the share of the 60 monthly values ending at period end that are at or below the fiscal-year average; revenue-weighted for diversified |
 | OD-2 | Issuers, subsegments and years as listed; no Hindalco for now |
 | OD-3 | No exact reserve-life year count, or wording such as "25+ years": `MISSING` |
-| OD-4 | `MM-006` threshold coverage: **deferred** until the four FY25 reports are reviewed |
+| OD-4 | Reserve life (`MM-006`) **waived**; the waiver is not built yet |
 | OD-5 | Second reader **waived** (single-user, local, non-production), for this intake only. One read is recorded as one read |
+| OD-6 | Shree Cement volume (`MM-002`) uses India production only |
 
 ## Still open
 
 | Question | Needed by |
 | :--- | :--- |
-| `MM-006` (`OD-4`). The reports it was waiting on are read; see above | corpus freeze |
-| How the files were downloaded, and the source page and date of each | custody record (`W05` D1) |
-| Shree Cement production: a group figure from another filing, or India only | Shree `MM-002` |
+| Build the `MM-006` waiver (`OD-4`): the `waivers.ts` entries and the gate instrument | corpus freeze |
+| The source page and download date of each file | custody record (`W05` D1) |
 | Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
 | Vedanta segments with no Pink Sheet series, such as power. The full WPI file should give electricity, pig iron and ferro alloys; whether that basket is defensible is open (PA record 058) | Vedanta `MM-001` |
 | Steel and cement series: item names, codes and base year, to be recorded from the full WPI file | `MM-001` |

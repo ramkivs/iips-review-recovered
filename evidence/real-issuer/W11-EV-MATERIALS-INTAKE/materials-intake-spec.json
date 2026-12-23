@@ -335,9 +335,16 @@
       },
       {
         "id": "OD-4",
-        "status": "DEFERRED",
-        "ruling": "Defer decision until the first four FY25 reports (TATASTEEL, ULTRACEMCO, NATIONALUM, VEDL) are reviewed.",
-        "blocks": "corpus freeze"
+        "status": "WAIVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.649",
+        "ruling": "Waive it.",
+        "chosenFrom": {
+          "question": "Reserve life (MM-006): no report prints it. What should happen?",
+          "option": "Waive it (recommended): Materials scores lose the capital-efficiency pillar (10–15% of weight). I record your ruling now and build the waiver with the next step."
+        },
+        "appliedAs": "MM-006 (reserve life) is not required for the listed years of the six issuers, in qualification or in the E-06 gate floor. The capital-efficiency pillar, which is MM-006 alone, drops out and the composite is re-weighted over the other five. OD-3 still holds: reserve life is never computed from reserves and production.",
+        "notYetBuilt": "There is no waivers.ts entry and no gate instrument yet, so qualification would still return NOT_QUALIFIED. Both are needed before corpus freeze."
       },
       {
         "id": "OD-5",
@@ -359,6 +366,19 @@
             "Gate PA-W11-VER-01 V-09: at least 20 % of inputs re-derived at 100 % agreement."
           ]
         }
+      },
+      {
+        "id": "OD-6",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.649",
+        "ruling": "India only.",
+        "chosenFrom": {
+          "question": "Shree Cement prints production for India only. What should its volume score use?",
+          "option": "India only: About 33–34 million tonnes, scores 75. Noted as a limitation."
+        },
+        "appliedAs": "Shree Cement MM-002 uses India production: 33,976, 33,520 and 33,380 kt for FY24 to FY26, each in the 15,000 to 35,000 kt band (75).",
+        "notCovered": "The output of the UAE subsidiary, which none of the three reports prints. A total of 35,000 kt or more would score 90."
       }
     ]
   }
