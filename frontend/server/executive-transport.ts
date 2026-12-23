@@ -305,7 +305,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engines + CSIP) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified) + CSIP over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -358,7 +358,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engines + CSIP) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified) + CSIP over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -396,7 +396,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: 'certified v2.0 platform (CSIP NormalizedHolding quality/valuation + certified engine outputs) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified) + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -507,7 +507,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: 'certified v2.0 platform (CSIP cross-sector engine) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified) + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -546,7 +546,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
       compositeScore: d.composite,
     },
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engine (not V3-verified) over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',

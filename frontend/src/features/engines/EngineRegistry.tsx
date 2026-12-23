@@ -42,12 +42,15 @@ export function EngineRegistry() {
     return <UnavailableState />;
   }
 
+  // Only the v1.0.0 generation is certified (Program v1.1). The 2.0 and 3.0 listings state their own status per row.
+  const isV1 = data.apiVersion === '1.0';
+
   return (
     <section aria-label="Engine registry">
       <header style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <h1 style={{ fontSize: 24, margin: 0 }}>Certified Engine Registry</h1>
-          <CertifiedBadge />
+          <h1 style={{ fontSize: 24, margin: 0 }}>{isV1 ? 'Certified Engine Registry' : 'Engine Registry'}</h1>
+          {isV1 && <CertifiedBadge />}
           <FreshnessBadge state="snapshot" />
           <span role="group" aria-label="API version" style={{ display: 'inline-flex', gap: 4 }}>
             {API_VERSIONS.map((v) => (
@@ -86,7 +89,7 @@ export function EngineRegistry() {
           { key: 'sector', header: 'Sector', render: (r: { sectorFamily: string }) => r.sectorFamily },
           { key: 'ies', header: 'IES', render: (r: { ies: string; iesTitle: string }) => <span title={r.iesTitle}>{r.ies}</span> },
           { key: 'version', header: 'Engine Version', render: (r: { engineVersion: string }) => r.engineVersion },
-          { key: 'status', header: 'Verification', render: (r: { verificationStatus?: string }) => r.verificationStatus ?? '—' },
+          { key: 'status', header: 'Verification', render: (r: { verificationStatus?: string; engineVersion: string }) => r.verificationStatus ?? `Not V3-verified (${r.engineVersion})` },
           { key: 'calibration', header: 'Calibration', render: (r: { calibrationProfile: string }) => <code style={{ fontSize: 12 }}>{r.calibrationProfile}</code> },
           { key: 'capabilities', header: 'Capabilities', render: (r: { capabilities: readonly string[] }) => r.capabilities.join(', ') },
         ]}
@@ -101,11 +104,11 @@ export function EngineRegistry() {
           calibrationVersion: e.calibrationVersion,
           capabilities: e.capabilities,
         }))}
-        emptyLabel="No certified engines available"
+        emptyLabel="No engines available"
       />
 
       <div style={{ marginTop: 16, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>Explore a certified result:</span>
+        <span style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>Explore a v1.0.0 reference result:</span>
         {data.engines.map((e) => (
           <Link key={e.engineId} to={`/research/company/${e.sectorFamily}`} style={{ fontSize: 13 }}>
             {e.sectorFamily} →

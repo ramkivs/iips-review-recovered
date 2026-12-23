@@ -148,7 +148,7 @@ describe('Product transport (E2E Product HTTP)', () => {
     expect(body.decisions.length).toBe(13);
     expect(body.provenance.freshness).toBe('SNAPSHOT');
     expect(body.provenance.calibratedAt).toBe('2026-08-09T00:00:00.000Z');
-    expect(body.provenance.dataSource).toMatch(/certified v2\.0 platform/);
+    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\)/);
     expect(body.provenance.transportSemantics).toMatch(/1:1 mapping/);
     const sectors = body.decisions.map((d) => d.sector);
     // All 13 certified sectors present
@@ -310,12 +310,21 @@ describe('Product transport (E2E Product HTTP)', () => {
 // Protects every unrelated response and the raw nullable reference projection, not just scores.
 describe('Stage A strict import closure — unchanged certified reference values', () => {
   const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  // The baseline was captured under these source labels. Restoring them before hashing keeps the original pins,
+  // so the label is the only thing that may differ from the baseline.
+  const V1 = 'v1.0.0 sector engine';
+  const overBaseline = 'over frozen v1.1 Replay Baseline';
+  const hashAsCaptured = (dto: unknown, current: string, captured: string) => {
+    const { provenance } = dto as { provenance: { dataSource: string } };
+    expect(provenance.dataSource).toBe(`${current} ${overBaseline} reference inputs`);
+    return hash({ ...(dto as object), provenance: { ...provenance, dataSource: `certified v2.0 platform (${captured}) ${overBaseline} inputs` } });
+  };
   it('preserves complete reference and CSIP bytes against the starting baseline', () => {
-    expect(hash(computeCertifiedExecutive())).toBe('4823dd63fe58db10045387b5c69d55bdd67c28fb63139d756cbb797f77a3eb21');
-    expect(hash(computeCertifiedPortfolio())).toBe('e06d6d84d02ce5ff928fb037acc32bcfc4453222dff1395a2de3c5cbf93edcd6');
-    expect(hash(computeCertifiedCrossSector())).toBe('ede27a1d594ade216bd90cb10b64f7ba72619a7d6a110ac20068f898dae27c98');
-    expect(hash(computeCertifiedDecisionMatrix())).toBe('8ed24d7c3220c6459bfce04e6fc79e176f73ec774d173333d8eecb7f3a145dc0');
-    expect(hash(computeCertifiedCompany('Banking'))).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
+    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified) + CSIP`, 'frozen sector engines + CSIP')).toBe('4823dd63fe58db10045387b5c69d55bdd67c28fb63139d756cbb797f77a3eb21');
+    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified) + CSIP`, 'frozen sector engines + CSIP')).toBe('e06d6d84d02ce5ff928fb037acc32bcfc4453222dff1395a2de3c5cbf93edcd6');
+    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified) + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('ede27a1d594ade216bd90cb10b64f7ba72619a7d6a110ac20068f898dae27c98');
+    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified) + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('8ed24d7c3220c6459bfce04e6fc79e176f73ec774d173333d8eecb7f3a145dc0');
+    expect(hashAsCaptured(computeCertifiedCompany('Banking'), `${V1} (not V3-verified)`, 'frozen sector engine')).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
     const platform = computeCertifiedPlatform();
     expect(hash(platform.engineOutputs)).toBe('c95ba5f4c4416d17a99e6b7d4e3bf299aaaad111abbec1bddf1b00e958d5d2b8');
     expect(hash(platform.csip)).toBe('3f4b7b848f2f0b52f63a1e7d2834885104bffc8774e3dcc40ac98dfc55aa59c7');

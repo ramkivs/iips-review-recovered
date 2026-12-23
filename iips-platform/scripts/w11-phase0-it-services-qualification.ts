@@ -3,7 +3,8 @@
  * (A1 subsegment amendment, C1 debt/EBITDA re-run, D1 freshness census, B1 disclosed-absence NA,
  * and the PA 049 Option A usageGrowth contract flip), executed 2026-12-22.
  *
- * Usage (from `iips-platform/`):  npx tsx scripts/w11-phase0-it-services-qualification.ts
+ * Usage (from `iips-platform/`):  npx tsx scripts/w11-phase0-it-services-qualification.ts [--check]
+ *   --check  runs every check without rewriting the committed run files.
  *
  * Seven qualification runs over committed evidence only — no network, no synthesis:
  *   01 before-rel1-2024-06-30          REL-1 input (null subSegment, no borrowings) at the REL-1 clock
@@ -33,6 +34,7 @@ const REL1 = resolve(REPO, 'evidence/real-issuer/REL-1-INFOSYS-2026-11-06');
 const S4R2 = resolve(REPO, 'evidence/real-issuer/S4-R2-INFOSYS-BORROWINGS-2026-11-17');
 const BUNDLE = resolve(REPO, 'evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22');
 const RUNS = resolve(BUNDLE, 'runs');
+const CHECK_ONLY = process.argv.includes('--check');
 const ISSUER = 'IN:CIN:L85110KA1981PLC013115';
 const ENGINE = 'sector.technology';
 
@@ -116,8 +118,10 @@ function run(
     summary: report.summary,
     report,
   };
-  mkdirSync(RUNS, { recursive: true });
-  writeFileSync(resolve(RUNS, `${name}.json`), `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  if (!CHECK_ONLY) {
+    mkdirSync(RUNS, { recursive: true });
+    writeFileSync(resolve(RUNS, `${name}.json`), `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  }
   return { name, report, blocking };
 }
 
@@ -340,9 +344,9 @@ const lines = [
   `                lastFresh required=${lastFresh.report.engines[0]!.requiredInputs} blocking=[${lastFresh.blocking.join(', ')}]`,
   '',
 ];
-writeFileSync(resolve(RUNS, '06-verification.txt'), lines.join('\n'), 'utf8');
+if (!CHECK_ONLY) writeFileSync(resolve(RUNS, '06-verification.txt'), lines.join('\n'), 'utf8');
 
 const failed = checks.filter((line) => line.startsWith('FAIL'));
 for (const line of checks) console.log(line);
-console.log(`\n${checks.length - failed.length}/${checks.length} checks passed; runs written to ${relative(RUNS)}/`);
+console.log(`\n${checks.length - failed.length}/${checks.length} checks passed; ${CHECK_ONLY ? 'check only, nothing written' : `runs written to ${relative(RUNS)}/`}`);
 if (failed.length > 0) process.exitCode = 1;
