@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.654). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653).
+**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.654). `MM-001` is derived for all 17 company-years (§16.655). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653, §16.655).
 
 ## Issuers
 
@@ -46,7 +46,7 @@ The files are on the branch `evidence/materials-intake-raw`, not in this folder.
 
 The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The manifest has no hash for the FY26 files of Tata Steel and National Aluminium (it lists a saved HTML page for one and a failed download for the other). Those two match the byte counts and the first 16 SHA-256 characters that the push script printed from the operator's folder for commit `98a23e8f`. `MAT-VEDL-FY24.pdf` holds the financial statements only. The manifest does not cover the price and series files.
 
-**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. On 2026-12-23 the operator stated that the reports, price files and Pink Sheet were all downloaded by hand, in a browser, from the exchange, company or publisher page; the worksheet records `acquisitionMethod: MANUAL_PERSONAL_LOCAL` for those 21 files. The WPI file was pushed afterwards, and how it was downloaded is not recorded. No source page or download date is recorded for any file.
+**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. On 2026-12-23 the operator stated that the reports, price files and Pink Sheet were all downloaded by hand, in a browser, from the exchange, company or publisher page; the worksheet records `acquisitionMethod: MANUAL_PERSONAL_LOCAL` for those 21 files. The WPI file was pushed afterwards; the operator stated separately that it was saved by hand in a browser from `eaindustry.nic.in`, and it is recorded the same way. No exact source page or download date is recorded for any file.
 
 ## Price and series files
 
@@ -55,19 +55,24 @@ The hashes were computed from the pushed copies. Fifteen match the operator's SH
 - **WPI.** `MAT-SERIES-WPI.xls` is the Office of the Economic Adviser's monthly index, 2011-12 series: 869 item and group rows, April 2012 to April 2026, no blank cells. It is an Excel workbook authored `nic` and last saved on 15 July 2026. April 2019 to March 2026 is complete.
   - The base year is not printed in the file. The publisher offers its 2011-12 index from April 2012, and February 2026 All Commodities (158.4) matches its April 2026 press release.
   - The 2022-23 series that replaced it starts in April 2023, so it cannot cover the window.
+  - March 2026 may still be provisional: the publisher marks its latest two months so, and the file stops at April 2026. Only the FY26 steel and cement values use it, and a revision of up to 10 % either way would leave both in the same band.
   - No licence is printed in the file, and no terms page was found on `eaindustry.nic.in`.
   - The earlier extract, `MAT-SERIES-WPI.xlsx` (`dac2accb`), stays on the branch unused. All 3,444 of its values match this file.
 
-### Series for `MM-001`: not yet chosen
+## `MM-001` (commodity price trend): derived
 
-| Subsegment | Candidates (WPI item codes) |
-| :--- | :--- |
-| steel | Long (`1314040000`) and flat (`1314050000`) mild-steel groups together, or hot-rolled coil (`1314050001`) alone |
-| cement | Cement, lime and plaster group (`1313050000`), or ordinary Portland cement (`1313050003`) |
-| aluminium | Pink Sheet aluminium |
-| diversified | Pink Sheet metals, oil, gas and iron ore; WPI steel, pig iron (`1314020001`), ferro alloys (`1314010002`–`1314010006`) and, if accepted, electricity (`1203000001`) |
+For each fiscal year, the share of the 60 monthly prices ending in March that are at or below that April–March average (`OD-1`). `materials-series-reads.json` holds the monthly values and their cells; `materials-mm001.json` holds the results, with the Vedanta basket line by line. It is an input to scoring, not a score.
 
-MS slabs (`1314030002`) are unchanged in 35 of 83 months, so they are not a candidate. No `MM-001` value has been computed.
+| Issuer | Series | FY24 | FY25 | FY26 |
+| :--- | :--- | ---: | ---: | ---: |
+| Tata Steel, SAIL | WPI mild steel, long and flat (`OD-7`) | 55.00 | 33.33 | 16.67 |
+| UltraTech, Shree Cement | WPI cement, lime and plaster (`OD-8`) | 76.67 | 53.33 | 45.00 |
+| National Aluminium | Pink Sheet aluminium | 55.00 | 70.00 | 78.33 |
+| Vedanta | Revenue-weighted basket (`OD-9`) | 54.95 | 61.60 | |
+
+- The value measures the commodity, not the company, so issuers in one subsegment share it.
+- Vedanta's basket covers 93.1 % (FY24) and 92.4 % (FY25) of the product table, rescaled to 100 %. Power, Others and metallurgical coke are left out.
+- The oil and gas series are the agent's choice under `OD-9`: Brent because the reports price Rajasthan crude off it, Japan LNG because it is the Asian hub they name. The Pink Sheet's average crude, its gas index, or US or European gas would move a Vedanta value by 0.6 points at most.
 
 ## Reads
 
@@ -105,12 +110,14 @@ The PA waived it on 2026-12-23. The waiver is still to be built, before the corp
 ## Check
 
 ```
-cd iips-platform && npx tsx scripts/w11-ev-materials-intake-check.ts
+cd iips-platform
+npx tsx scripts/w11-ev-materials-intake-check.ts
+npx tsx scripts/w11-ev-materials-mm001.ts
 ```
 
 In a clone without the evidence branch, run `git fetch origin evidence/materials-intake-raw` first.
 
-The check covers custody, the reads and the count floors. It does not check band-family coverage (`V-09`); that belongs to the corpus step, which is not written yet.
+The first covers custody, the reads and the count floors. It does not check band-family coverage (`V-09`); that belongs to the corpus step, which is not written yet. The second re-derives `MM-001` from the recorded series values. It does not re-read the two spreadsheets, because the platform has no spreadsheet reader: they were read with `openpyxl` and `xlrd`, the Pink Sheet values were matched against the file's raw XML, and the steel and cement groups against the earlier extract.
 
 ## PA rulings (2026-12-23)
 
@@ -122,6 +129,9 @@ The check covers custody, the reads and the count floors. It does not check band
 | OD-4 | Reserve life (`MM-006`) **waived**; the waiver is not built yet |
 | OD-5 | Second reader **waived** (single-user, local, non-production), for this intake only. One read is recorded as one read |
 | OD-6 | Shree Cement volume (`MM-002`) uses India production only |
+| OD-7 | Steel series: the WPI long and flat mild-steel groups together, by their index weights |
+| OD-8 | Cement series: the WPI cement, lime and plaster group |
+| OD-9 | Vedanta basket: every priced revenue line except power |
 
 ## Still open
 
@@ -130,6 +140,4 @@ The check covers custody, the reads and the count floors. It does not check band
 | Build the `MM-006` waiver (`OD-4`): the `waivers.ts` entries and the gate instrument | corpus freeze |
 | The source page and download date of each file | custody record (`W05` D1) |
 | Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
-| Which steel and cement series to use, and whether Vedanta's basket is defensible (PA record 058); power is 3 % of its revenue | `MM-001` |
-| How the WPI file was downloaded | custody record (`W05` D1) |
 | The gate `V-09` audit (at least 20 % of inputs re-derived, 100 % agreement) is not covered by `OD-5`. For utilities you examined the observations yourself | verification record |

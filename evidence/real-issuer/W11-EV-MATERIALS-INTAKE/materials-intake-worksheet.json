@@ -1,15 +1,26 @@
 {
   "worksheetId": "W11-EV-MAT-WORKSHEET-001",
   "stagingDir": "G:\\W05_Filings\\MATERIALS\\raw",
-  "acquisitionStatement": {
-    "statedBy": "Operator (Ramki)",
-    "statedOn": "2026-12-23",
-    "record": "Tracker §16.653",
-    "question": "How did you get the reports, price files and Pink Sheet? Only manual download is allowed.",
-    "answer": "All by hand: saved in a browser from the exchange, company or publisher page.",
-    "covers": "The 17 reports, three price files and Pink Sheet (21 files). Not the WPI file, pushed later.",
-    "notStated": "The source page (sourceUrl) and download date (downloadedOn) of each file."
-  },
+  "acquisitionStatements": [
+    {
+      "statedBy": "Operator (Ramki)",
+      "statedOn": "2026-12-23",
+      "record": "Tracker §16.653",
+      "question": "How did you get the reports, price files and Pink Sheet? Only manual download is allowed.",
+      "answer": "All by hand: saved in a browser from the exchange, company or publisher page.",
+      "covers": "The 17 reports, three price files and Pink Sheet (21 files).",
+      "notStated": "The source page (sourceUrl) and download date (downloadedOn) of each file."
+    },
+    {
+      "statedBy": "Operator (Ramki)",
+      "statedOn": "2026-12-23",
+      "record": "Tracker §16.655",
+      "question": "How did you get the WPI file? Only manual download is allowed.",
+      "answer": "By hand: saved in a browser from eaindustry.nic.in.",
+      "covers": "MAT-SERIES-WPI.xls.",
+      "notStated": "The source page (sourceUrl) and download date (downloadedOn) of each file."
+    }
+  ],
   "slots": [
     {
       "slotId": "MAT-TATASTEEL-FY24",
@@ -408,6 +419,7 @@
       "fileName": "MAT-SERIES-WPI.xls",
       "sourceUrl": null,
       "downloadedOn": null,
+      "acquisitionMethod": "MANUAL_PERSONAL_LOCAL",
       "bytes": 1339904,
       "sha256": "3265d404b82f5911660797d270a4f813e33b3aa48184dae234478b044bc91d59",
       "custody": {

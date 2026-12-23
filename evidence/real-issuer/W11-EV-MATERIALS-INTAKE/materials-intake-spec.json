@@ -327,7 +327,7 @@
             "1203000001 Electricity"
           ]
         },
-        "selection": "Not yet ruled."
+        "selection": "Ruled by OD-7, OD-8 and OD-9; see commodityIndex."
       }
     }
   ],
@@ -413,7 +413,89 @@
         },
         "appliedAs": "Shree Cement MM-002 uses India production: 33,976, 33,520 and 33,380 kt for FY24 to FY26, each in the 15,000 to 35,000 kt band (75).",
         "notCovered": "The output of the UAE subsidiary, which none of the three reports prints. A total of 35,000 kt or more would score 90."
+      },
+      {
+        "id": "OD-7",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.655",
+        "ruling": "Long + flat mild steel.",
+        "chosenFrom": {
+          "question": "Which steel price series should score Tata Steel and SAIL?",
+          "option": "Long + flat mild steel (recommended): The two WPI mild-steel groups, weighted as the index weights them. Both companies sell both."
+        },
+        "appliedAs": "Steel (Tata Steel, SAIL and Vedanta's steel line) uses WPI groups 1314040000 (long, weight 1.08063) and 1314050000 (flat, weight 1.14442), combined month by month by those weights.",
+        "notCovered": "Tata Steel's operations outside India are priced on the Indian index too."
+      },
+      {
+        "id": "OD-8",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.655",
+        "ruling": "Cement group index.",
+        "chosenFrom": {
+          "question": "Which cement price series should score UltraTech and Shree?",
+          "option": "Cement group index (recommended): The publisher's own 'cement, lime and plaster' total: by weight about 79% cement, 19% clinker, 2% lime."
+        },
+        "appliedAs": "UltraTech and Shree Cement use WPI group 1313050000."
+      },
+      {
+        "id": "OD-9",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.655",
+        "ruling": "All priced lines except power.",
+        "chosenFrom": {
+          "question": "Which of Vedanta's revenue lines should its price basket cover? An indefensible basket must be refused.",
+          "option": "All priced lines except power (recommended): Metals, oil, gas, ore, steel, pig iron, ferro alloys: 92–93% of revenue, rescaled. A national power index may not match its tariffs."
+        },
+        "appliedAs": "Each line's OD-1 figure, weighted by that year's revenue of the included lines. Aluminium, zinc, copper, lead, silver and iron ore use the Pink Sheet. Oil uses Pink Sheet Brent, because the reports price Rajasthan crude off Brent (FY25 p238, FY24 p104). Gas uses Pink Sheet liquefied natural gas, Japan, the Asian one of the three regional hubs the reports name (with Henry Hub and NBP; FY25 p239, FY24 p105); they do not say which one Vedanta's gas follows. Steel uses the OD-7 series, pig iron WPI 1314020001 and ferro alloys WPI ferrochrome 1314010002, which FACOR makes (FY25 p10). Power, Others and Metallurgical coke are left out.",
+        "notCovered": "NALCO also sells alumina; its aluminium subsector series is the Pink Sheet aluminium price."
       }
     ]
+  },
+  "commodityIndex": {
+    "record": "Tracker §16.655",
+    "rulings": [
+      "OD-1",
+      "OD-7",
+      "OD-8",
+      "OD-9"
+    ],
+    "reads": "materials-series-reads.json",
+    "composites": {
+      "WPI_STEEL": {
+        "parts": [
+          "WPI_1314040000",
+          "WPI_1314050000"
+        ],
+        "weighting": "Each part by its WPI weight (COMM_WT), month by month."
+      }
+    },
+    "bySubSegment": {
+      "steel": "WPI_STEEL",
+      "cement": "WPI_1313050000",
+      "aluminium": "PINK_ALUMINIUM"
+    },
+    "diversified": {
+      "lines": {
+        "Aluminium products": "PINK_ALUMINIUM",
+        "Zinc metal": "PINK_ZINC",
+        "Copper products": "PINK_COPPER",
+        "Lead metal": "PINK_LEAD",
+        "Silver metals and bars": "PINK_SILVER",
+        "Iron ore": "PINK_IRON_ORE",
+        "Oil": "PINK_BRENT",
+        "Gas": "PINK_LNG_JAPAN",
+        "Steel products": "WPI_STEEL",
+        "Pig iron": "WPI_1314020001",
+        "Ferro alloys": "WPI_1314010002"
+      },
+      "excluded": {
+        "Power": "OD-9.",
+        "Others": "No single commodity.",
+        "Metallurgical coke": "Not among the lines OD-9 prices."
+      }
+    }
   }
 }
