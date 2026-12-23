@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: frozen and entered at `E-06` (tracker §16.658), not yet verified.** 17 company-years are built from 22 files in custody: 17 annual reports (read once), three price files, the Pink Sheet and the WPI series. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656–§16.658).
+**Status: frozen and entered at `E-06` (tracker §16.660), not yet verified.** 17 company-years are built from 22 files in custody: 17 annual reports (read once), three price files, the Pink Sheet and the WPI series. `materials-intake-spec.json` holds the rules and the rulings (§16.652, §16.656, §16.658–§16.660).
 
 ## Frozen dataset
 

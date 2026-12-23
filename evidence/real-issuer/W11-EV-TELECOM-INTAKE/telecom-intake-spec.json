@@ -1,0 +1,251 @@
+{
+  "specId": "W11-EV-TEL-INTAKE-001",
+  "status": "PROPOSED \u2014 ISSUER SLATE CONFIRMED BY USER 2026-12-23 (INDIAN LISTED ONLY); FILINGS NOT DOWNLOADED",
+  "prepared": "2026-12-23",
+  "engine": {
+    "engineId": "sector.telecom",
+    "ies": "IES-016",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0"
+  },
+  "gate": {
+    "gateId": "PA-W11-VER-01",
+    "revision": 15
+  },
+  "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
+  "preconditions": [
+    "Download by hand from the company or exchange (W05 D1). The agent sandbox cannot download filings.",
+    "Tranche 1 files settle the print conventions (ARPU basis, subscriber scope, EBITDA definition, gross-debt split) before tranche 2 is read.",
+    "No observation is scored, frozen or written to verification-state.json by this intake."
+  ],
+  "floor": {
+    "observations": 12,
+    "fiscalYears": 2,
+    "bandFamilies": 7,
+    "tl005LeverageAlert": 5.5,
+    "tl005BothSides": true,
+    "genuineNotApplicable": 0,
+    "notes": "Gate Revision 15 floor (scripts/lib/w11deGate.ts OBSERVATION_FLOORS). The zero-NA guard refuses every NOT_APPLICABLE declaration at scoring, so no genuine NOT_APPLICABLE is required or accepted; TL-005 must appear on both sides of the 5.5x alert (telecom-tl-005-51a-ladder)."
+  },
+  "issuers": [
+    {
+      "nseSymbol": "BHARTIARTL",
+      "legalName": "Bharti Airtel Limited",
+      "fiscalYears": [
+        "FY22",
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "IDEA",
+      "legalName": "Vodafone Idea Limited",
+      "fiscalYears": [
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "TATACOMM",
+      "legalName": "Tata Communications Limited",
+      "fiscalYears": [
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "nseSymbol": null,
+      "reason": "Indus Towers is a tower company: it prints no subscriber base (TL-002), and the engine refuses a NOT_APPLICABLE declaration. Not a scored-path issuer."
+    },
+    {
+      "nseSymbol": "RELIANCE",
+      "reason": "Jio is a segment of Reliance Industries; segment reporting does not print standalone carrier ARPU/subscribers on the as-filed basis TL-001/TL-002 require."
+    },
+    {
+      "nseSymbol": null,
+      "reason": "BSNL and MTNL are unlisted; no primary filing route."
+    }
+  ],
+  "fiscalYears": {
+    "FY22": {
+      "periodEnd": "2022-03-31",
+      "priceDate": "2022-03-31"
+    },
+    "FY23": {
+      "periodEnd": "2023-03-31",
+      "priceDate": "2023-03-31"
+    },
+    "FY24": {
+      "periodEnd": "2024-03-31",
+      "priceDate": "2024-03-28"
+    },
+    "FY25": {
+      "periodEnd": "2025-03-31",
+      "priceDate": "2025-03-28"
+    },
+    "FY26": {
+      "periodEnd": "2026-03-31",
+      "priceDate": "2026-03-30"
+    }
+  },
+  "statementScope": "CONSOLIDATED annual, audited, amounts in INR crore unless the filing prints another unit (record the unit as printed). Subscriber base in MILLIONS as filed. ARPU in INR per month as printed.",
+  "extractionFields": [
+    {
+      "field": "revenueFromOperations",
+      "feeds": [
+        "TL-003",
+        "TL-004",
+        "TL-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Consolidated statement of profit and loss, revenue from operations, as filed. Current year."
+    },
+    {
+      "field": "priorYearRevenueFromOperations",
+      "feeds": [
+        "TL-003"
+      ],
+      "appliesTo": "all",
+      "definition": "Comparative-column revenue from operations for the immediately preceding fiscal year, from the same filing. TL-003 = 100 x (current - prior) / prior (resolve.ts REVENUE_GROWTH_YOY_PCT)."
+    },
+    {
+      "field": "ebitda",
+      "feeds": [
+        "TL-004",
+        "TL-005"
+      ],
+      "appliesTo": "all",
+      "definition": "EBITDA as reported in the filing (MD&A or notes). Record the definition as printed; do not reconstruct from profit before tax plus finance costs unless the filing gives no EBITDA figure \u2014 then record MISSING and note it."
+    },
+    {
+      "field": "borrowingsCurrent",
+      "feeds": [
+        "TL-005"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet, current Borrowings, at period end (all current borrowings, including current maturities of long-term debt and current portion). One of the W07 gross-debt components (resolve.ts GROSS_DEBT_TO_EBITDA_X); the corpus step splits note-level detail if it needs it."
+    },
+    {
+      "field": "borrowingsNonCurrent",
+      "feeds": [
+        "TL-005"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet, non-current Borrowings, at period end. Second W07 gross-debt component."
+    },
+    {
+      "field": "leaseLiabilitiesCurrent",
+      "feeds": [
+        "TL-005"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet, current lease liabilities (Ind AS 116), at period end. Third W07 gross-debt component."
+    },
+    {
+      "field": "leaseLiabilitiesNonCurrent",
+      "feeds": [
+        "TL-005"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet, non-current lease liabilities (Ind AS 116), at period end. Fourth W07 gross-debt component."
+    },
+    {
+      "field": "operatingCashFlow",
+      "feeds": [
+        "TL-006"
+      ],
+      "appliesTo": "all",
+      "definition": "Cash flow statement, net cash generated from operating activities, as filed. A declared nil is not a figure (resolve.ts TELECOM_FCF_YIELD_MCAP_PCT)."
+    },
+    {
+      "field": "capitalExpenditure",
+      "feeds": [
+        "TL-006",
+        "TL-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Capital expenditure as filed (cash-flow investing outflow / capex note). A missing capex is not nil capex."
+    },
+    {
+      "field": "leasePrincipalPaid",
+      "feeds": [
+        "TL-006"
+      ],
+      "appliesTo": "all",
+      "definition": "Ind AS 116 lease principal outflow, as filed. Deducted in TELECOM_FCF_YIELD_MCAP_PCT; never assumed to be zero."
+    },
+    {
+      "field": "arpuMonthly",
+      "feeds": [
+        "TL-001"
+      ],
+      "appliesTo": "all",
+      "definition": "Blended monthly ARPU as printed (INR/month). If the filing prints only segment ARPUs, record the blended figure if given, else MISSING with the segment figures in the reason."
+    },
+    {
+      "field": "subscriberBaseMillions",
+      "feeds": [
+        "TL-002"
+      ],
+      "appliesTo": "all",
+      "definition": "Issuer-reported subscriber base as filed, in MILLIONS. Active where the filing states active, else total subscriber base; scope as filed (user decision, 2026-12-23). Convert to millions and record the as-filed unit in the page note."
+    },
+    {
+      "field": "sharesOutstanding",
+      "feeds": [
+        "TL-006"
+      ],
+      "appliesTo": "all",
+      "definition": "Shares outstanding at period end, as filed. Record the unit as printed (crore shares or count). TL-006 market cap = price (OD-1) x shares outstanding."
+    }
+  ],
+  "priceFile": {
+    "source": "NSE capital-market bhavcopy (daily equity prices), downloaded by hand",
+    "rule": "One price file per period end, for the trading day actually downloaded: FY22 2022-03-31, FY23 2023-03-31, FY24 2024-03-28 (29 March 2024 was Good Friday, an NSE holiday), FY25 2025-03-28, FY26 2026-03-30 (OD-1). The manifest-TL-20261223-163324.csv dates are ground truth for this batch.",
+    "feeds": [
+      "TL-006"
+    ]
+  },
+  "rules": [
+    "Zero NOT_APPLICABLE: the v3.0.0 engine refuses every NOT_APPLICABLE declaration (unauthorized-na-field). A field the filing does not print is MISSING with a reason, or NIL_BY_DISCLOSURE only where the filing states nil. NOT_APPLICABLE in an extraction record is a violation.",
+    "TL-007 is not extracted: removed from the v3.0.0 scored path (user decision, 2026-12-23).",
+    "All four W07 gross-debt components (current and non-current Borrowings, current and non-current lease liabilities) must be at the same period-end instant as the EBITDA, or TL-005 is refused at the corpus step (resolve.ts PERIOD_MISMATCH).",
+    "Two reads by two different readers, agreeing on presence, value and unit for every field. Disagreement is a violation, not a tie-break.",
+    "The gate counts company-years, not companies. The slate carries one spare (BHARTIARTL FY22); the floor is 12."
+  ],
+  "openDecisions": [
+    {
+      "id": "OD-1",
+      "question": "Price-date rule for TL-006 (R-6 alignment)",
+      "proposal": "Last NSE trading day on or before periodEnd, recorded at download. Confirm before the corpus step; the live resolver takes the latest price on or before its asOf date."
+    },
+    {
+      "id": "OD-2",
+      "question": "ARPU basis (blended vs segment) and subscriber scope as filed",
+      "proposal": "As filed, blended where printed. Confirm in the tranche-1 files (BHARTIARTL FY26, IDEA FY25, TATACOMM FY25)."
+    },
+    {
+      "id": "OD-3",
+      "question": "Vodafone Idea gross-debt print",
+      "proposal": "If any W07 component is not printed, record MISSING, never zero. If TL-005 cannot be computed for IDEA, the set may lose its >= 5.5 side; decide after tranche 1."
+    },
+    {
+      "id": "OD-4",
+      "question": "Tata Communications subscriber scope",
+      "proposal": "As filed (retail broadband / enterprise customer counts as printed). Confirm in TATACOMM FY25."
+    },
+    {
+      "id": "OD-5",
+      "question": "Who is the second reader",
+      "proposal": "A separate agent session, or the user."
+    }
+  ]
+}

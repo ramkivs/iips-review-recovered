@@ -205,7 +205,7 @@ export function buildMaterialsDataset() {
     engineVersion: '3.0.0',
     calibrationVersion: calibration.version,
     mappingVersion: ISSUER_QUALIFICATION_MAPPING_VERSION,
-    authority: 'PA rulings OD-1 to OD-10 of 2026-12-23 (materials-intake-spec.json; tracker 16.650, 16.654, 16.656-16.658)',
+    authority: 'PA rulings OD-1 to OD-10 of 2026-12-23 (materials-intake-spec.json; tracker 16.652, 16.656, 16.658-16.660)',
     source: {
       directory: INTAKE,
       files: ['materials-extraction.json', 'materials-intake-spec.json', 'materials-series-reads.json', 'materials-price-reads.json', 'materials-exceptional-items.json'],

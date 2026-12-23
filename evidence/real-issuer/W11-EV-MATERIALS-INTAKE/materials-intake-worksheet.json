@@ -5,7 +5,7 @@
     {
       "statedBy": "Operator (Ramki)",
       "statedOn": "2026-12-23",
-      "record": "Tracker §16.654",
+      "record": "Tracker §16.656",
       "question": "How did you get the reports, price files and Pink Sheet? Only manual download is allowed.",
       "answer": "All by hand: saved in a browser from the exchange, company or publisher page.",
       "covers": "The 17 reports, three price files and Pink Sheet (21 files).",
@@ -14,7 +14,7 @@
     {
       "statedBy": "Operator (Ramki)",
       "statedOn": "2026-12-23",
-      "record": "Tracker §16.656",
+      "record": "Tracker §16.658",
       "question": "How did you get the WPI file? Only manual download is allowed.",
       "answer": "By hand: saved in a browser from eaindustry.nic.in.",
       "covers": "MAT-SERIES-WPI.xls.",

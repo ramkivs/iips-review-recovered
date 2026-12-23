@@ -6,7 +6,7 @@
  "engineVersion": "3.0.0",
  "calibrationVersion": "3.0.0",
  "mappingVersion": "issuer-engine-mapping/1.0.0",
- "authority": "PA rulings OD-1 to OD-10 of 2026-12-23 (materials-intake-spec.json; tracker 16.650, 16.654, 16.656-16.658)",
+ "authority": "PA rulings OD-1 to OD-10 of 2026-12-23 (materials-intake-spec.json; tracker 16.652, 16.656, 16.658-16.660)",
  "source": {
   "directory": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE",
   "files": [
@@ -3833,5 +3833,5 @@
    }
   }
  ],
- "digest": "02fcb014b58b937a806473647507de6b78a6638f79a22eceb22e0adde4c7e716"
+ "digest": "6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50"
 }

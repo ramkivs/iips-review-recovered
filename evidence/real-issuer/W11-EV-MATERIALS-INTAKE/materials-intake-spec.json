@@ -346,7 +346,7 @@
   "paRulings": {
     "ruledBy": "Principal / Program Authority (Ramki)",
     "ruledOn": "2026-12-23",
-    "record": "Tracker §16.650",
+    "record": "Tracker §16.652",
     "rulings": [
       {
         "id": "OD-1",
@@ -371,7 +371,7 @@
         "id": "OD-4",
         "status": "WAIVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.654",
+        "record": "Tracker §16.656",
         "ruling": "Waive it.",
         "chosenFrom": {
           "question": "Reserve life (MM-006): no report prints it. What should happen?",
@@ -382,7 +382,7 @@
         "expiryRuling": {
           "question": "Should it expire after 12 months, like the one existing waiver?",
           "ruling": "Yes.",
-          "record": "Tracker §16.657"
+          "record": "Tracker §16.659"
         },
         "builtAs": "MATERIALS_MM006_WAIVER in iips-platform/scripts/lib/w11deGate.ts. No waivers.ts entry: Materials v3.0.0 has no qualification profile, so nothing would read one."
       },
@@ -411,7 +411,7 @@
         "id": "OD-6",
         "status": "APPROVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.654",
+        "record": "Tracker §16.656",
         "ruling": "India only.",
         "chosenFrom": {
           "question": "Shree Cement prints production for India only. What should its volume score use?",
@@ -424,7 +424,7 @@
         "id": "OD-7",
         "status": "APPROVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.656",
+        "record": "Tracker §16.658",
         "ruling": "Long + flat mild steel.",
         "chosenFrom": {
           "question": "Which steel price series should score Tata Steel and SAIL?",
@@ -437,7 +437,7 @@
         "id": "OD-8",
         "status": "APPROVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.656",
+        "record": "Tracker §16.658",
         "ruling": "Cement group index.",
         "chosenFrom": {
           "question": "Which cement price series should score UltraTech and Shree?",
@@ -449,7 +449,7 @@
         "id": "OD-9",
         "status": "APPROVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.656",
+        "record": "Tracker §16.658",
         "ruling": "All priced lines except power.",
         "chosenFrom": {
           "question": "Which of Vedanta's revenue lines should its price basket cover? An indefensible basket must be refused.",
@@ -462,7 +462,7 @@
         "id": "OD-10",
         "status": "APPROVED",
         "ruledOn": "2026-12-23",
-        "record": "Tracker §16.658",
+        "record": "Tracker §16.660",
         "ruling": "Archetype `integrated` for all six issuers.",
         "chosenFrom": {
           "question": "The agent asked about each issuer's archetype after showing a preview of the scores.",
@@ -474,7 +474,7 @@
     ]
   },
   "commodityIndex": {
-    "record": "Tracker §16.656",
+    "record": "Tracker §16.658",
     "rulings": [
       "OD-1",
       "OD-7",

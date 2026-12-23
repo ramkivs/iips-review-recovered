@@ -1182,8 +1182,9 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
-    // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: 'b7d763374ad38999302def222fa9d072e064a3ed',
+    // Telecom verification (PA-W11-VER-01 Rev 16, 2026-12-23): sector.telecom flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 (VERIFIED WITH LIMITATIONS; TL-001 bound 4.8 / TL-004 bound 2.2 / coverage bound 0 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Nine v3 entries VERIFIED; materials remains PENDING_VERIFICATION.
+    approvedBlob: 'ea2b316c26c2614b417d71ac079aab84d34a122c',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
