@@ -1,0 +1,344 @@
+{
+  "specId": "W11-EV-MAT-INTAKE-001",
+  "status": "PROPOSED_AWAITING_PA_CONFIRMATION",
+  "prepared": "2026-12-23",
+  "engine": {
+    "engineId": "sector.materials",
+    "ies": "IES-020",
+    "engineVersion": "3.0.0",
+    "calibrationVersion": "3.0.0"
+  },
+  "gate": {
+    "gateId": "PA-W11-VER-01",
+    "revision": 13
+  },
+  "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
+  "preconditions": [
+    "The PA confirms the issuer slate, each subsegment and each archetype."
+  ],
+  "floor": {
+    "observations": 12,
+    "fiscalYears": 2,
+    "bandFamilies": 7,
+    "subSegments": 3,
+    "mustInclude": "diversified",
+    "genuineNotApplicable": 1
+  },
+  "issuers": [
+    {
+      "nseSymbol": "TATASTEEL",
+      "legalName": "Tata Steel Limited",
+      "subSegment": "steel",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "SAIL",
+      "legalName": "Steel Authority of India Limited",
+      "subSegment": "steel",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "ULTRACEMCO",
+      "legalName": "UltraTech Cement Limited",
+      "subSegment": "cement",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "SHREECEM",
+      "legalName": "Shree Cement Limited",
+      "subSegment": "cement",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "NATIONALUM",
+      "legalName": "National Aluminium Company Limited",
+      "subSegment": "aluminium",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ]
+    },
+    {
+      "nseSymbol": "VEDL",
+      "legalName": "Vedanta Limited",
+      "subSegment": "diversified",
+      "archetype": null,
+      "fiscalYears": [
+        "FY24",
+        "FY25"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "nseSymbol": "VEDL",
+      "fiscalYear": "FY26",
+      "reason": "Four-way demerger effective 2026-05-01; do not use the FY26 accounts."
+    }
+  ],
+  "fiscalYears": {
+    "FY24": {
+      "periodEnd": "2024-03-31",
+      "priceDate": "2024-03-28"
+    },
+    "FY25": {
+      "periodEnd": "2025-03-31",
+      "priceDate": "2025-03-28"
+    },
+    "FY26": {
+      "periodEnd": "2026-03-31",
+      "priceDate": "2026-03-30"
+    }
+  },
+  "statementScope": "CONSOLIDATED annual, audited, amounts in INR crore unless the filing prints another unit (record the unit as printed).",
+  "extractionFields": [
+    {
+      "field": "revenueFromOperations",
+      "feeds": [
+        "MM-003"
+      ],
+      "appliesTo": "all",
+      "definition": "Consolidated statement of profit and loss, as filed."
+    },
+    {
+      "field": "profitBeforeTax",
+      "feeds": [
+        "MM-003",
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "As filed, after exceptional items; no adjustment."
+    },
+    {
+      "field": "financeCosts",
+      "feeds": [
+        "MM-003",
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "As filed."
+    },
+    {
+      "field": "depreciationAndAmortisation",
+      "feeds": [
+        "MM-003",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "As filed."
+    },
+    {
+      "field": "totalEquity",
+      "feeds": [
+        "MM-004"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet at period end."
+    },
+    {
+      "field": "borrowingsCurrent",
+      "feeds": [
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Current borrowings including current maturities of long-term debt, as printed."
+    },
+    {
+      "field": "borrowingsNonCurrent",
+      "feeds": [
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Non-current borrowings."
+    },
+    {
+      "field": "leaseLiabilitiesCurrent",
+      "feeds": [
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Current lease liabilities."
+    },
+    {
+      "field": "leaseLiabilitiesNonCurrent",
+      "feeds": [
+        "MM-004",
+        "MM-005",
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Non-current lease liabilities."
+    },
+    {
+      "field": "cashAndCashEquivalents",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet at period end."
+    },
+    {
+      "field": "currentInvestments",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet at period end."
+    },
+    {
+      "field": "otherBankBalances",
+      "feeds": [],
+      "appliesTo": "all",
+      "definition": "Recorded so the choice is visible. Not netted: the net-debt aggregate does not read it."
+    },
+    {
+      "field": "nonControllingInterest",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Balance sheet at period end."
+    },
+    {
+      "field": "preferenceCapital",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Nil only when the share capital note says so."
+    },
+    {
+      "field": "investmentsInAssociatesAndJointVentures",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Carrying value at period end."
+    },
+    {
+      "field": "sharesOutstanding",
+      "feeds": [
+        "MM-008"
+      ],
+      "appliesTo": "all",
+      "definition": "Closing equity share count at period end. Never the diluted or weighted-average count."
+    },
+    {
+      "field": "productionKt",
+      "feeds": [
+        "MM-002"
+      ],
+      "appliesTo": "all",
+      "definition": "Crude steel, cement or primary aluminium production in kt, as printed. Sales volume is not production. NOT_APPLICABLE for diversified."
+    },
+    {
+      "field": "reserveLifeYears",
+      "feeds": [
+        "MM-006"
+      ],
+      "appliesTo": "all",
+      "definition": "Reserve or mine life in years, as printed. Not computed from reserves and production."
+    },
+    {
+      "field": "revenueByCommodity",
+      "feeds": [
+        "MM-001"
+      ],
+      "appliesTo": "diversified",
+      "definition": "Segment revenue by commodity, for the basket weights. The value is an object of commodity to amount."
+    }
+  ],
+  "priceFile": {
+    "source": "NSE capital-market bhavcopy, downloaded by hand",
+    "use": "CLOSE, series EQ, on priceDate"
+  },
+  "commoditySeries": [
+    {
+      "file": "MAT-SERIES-PINKSHEET",
+      "source": "World Bank Pink Sheet, monthly historical workbook (CC BY 4.0)",
+      "covers": "aluminium, copper, iron ore, lead, silver, zinc, crude oil; no steel products and no cement"
+    },
+    {
+      "file": "MAT-SERIES-WPI",
+      "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser (GODL-India)",
+      "covers": "steel and cement items; record the base year and item codes"
+    }
+  ],
+  "seriesWindow": {
+    "from": "2019-04",
+    "to": "2026-03"
+  },
+  "rules": [
+    "Nothing estimated, interpolated, annualised, converted at an unrecorded rate or taken from a data vendor. One such value disqualifies the whole set.",
+    "Every PRESENT value carries its page number. NIL_BY_DISCLOSURE carries the issuer wording. MISSING and NOT_APPLICABLE carry a reason.",
+    "A missing value never becomes zero or NOT_APPLICABLE.",
+    "Two independent reads of each annual report must match exactly. A disagreement is settled by going back to the page, never by averaging.",
+    "A file counts only after it is re-hashed from the pushed copy. Do not compress, re-save, split or re-print a file.",
+    "ROCE uses closing balances, so the corpus records allowClosingBalanceRatioDerivations=true (PA-PH-A-06 §12.1(3))."
+  ],
+  "openDecisions": [
+    {
+      "id": "OD-1",
+      "question": "What is the MM-001 percentile formula? None is declared (W10 PA record 058).",
+      "proposal": "Share of the 60 monthly values ending at period end that are at or below the fiscal-year average, times 100. For diversified, the revenue-weighted mean of the component percentiles; refuse MM-001 if a material component has no series.",
+      "blocks": "MM-001 extraction"
+    },
+    {
+      "id": "OD-2",
+      "question": "Confirm each subsegment and archetype. Is Hindalco to be added as aluminium or as diversified?",
+      "proposal": "Subsegments as listed; add Hindalco only if a second aluminium issuer is wanted.",
+      "blocks": "extraction"
+    },
+    {
+      "id": "OD-3",
+      "question": "What if a filing prints reserves and production but no reserve life, or a bound such as \"25+ years\"?",
+      "proposal": "Record MISSING.",
+      "blocks": "MM-006 extraction"
+    },
+    {
+      "id": "OD-4",
+      "question": "If MM-006 cannot be exercised on both sides of a threshold, what is the remedy (V-09)?",
+      "proposal": "Decide after the first four reports show what is printed.",
+      "blocks": "corpus freeze"
+    },
+    {
+      "id": "OD-5",
+      "question": "Who is the second reader? Two passes by one agent session are not independent.",
+      "proposal": "A separate agent session that does not see the first read, or the PA.",
+      "blocks": "record acceptance"
+    }
+  ]
+}

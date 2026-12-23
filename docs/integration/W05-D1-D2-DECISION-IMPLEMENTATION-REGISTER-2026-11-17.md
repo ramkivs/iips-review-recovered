@@ -4,6 +4,9 @@
 **Scope:** W05 statement-source selection (D1), repository visibility/public reproduction (D2), and current publication-surface verification.
 **Authority:** Principal’s direct instruction in this work item, read with existing `PA-01` (2026-11-15), the W05 source-rights/exposure assessment (2026-11-17), its authorization reference, and the prior decision/implementation receipt at master tracker §16.290. This addendum records the current decision wording and checks; it creates no broader rights, issuer admission, dataset installation, or W05 acceptance.
 
+> **D2 was revised on 2026-12-23:** a public repository is acceptable. See
+> [`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`](W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md). The text below is the 2026-11-17 record, unchanged.
+
 ## Decisions
 
 | Decision | State | Operative wording and scope |
