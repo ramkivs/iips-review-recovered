@@ -1,6 +1,6 @@
 {
   "specId": "W11-EV-MAT-INTAKE-001",
-  "status": "PA_RULED_TRANCHE_1_READ_AWAITING_REMAINING_FILINGS",
+  "status": "PA_RULED_ANNUAL_REPORTS_READ_AWAITING_PRICE_AND_SERIES_FILES",
   "prepared": "2026-12-23",
   "engine": {
     "engineId": "sector.materials",

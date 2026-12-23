@@ -1,54 +1,82 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: the four FY25 reports are in custody and read once (tracker §16.646). 18 files are still awaited. `OD-4` is due.** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.645).
+**Status: all 17 annual reports are in custody and read once (tracker §16.647). Five files are still awaited: three price files and two series files. `OD-4` needs a decision.** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.645).
 
-## Custody and reads so far
+## Issuers
 
-The PDFs are on the branch `evidence/materials-intake-raw` (commit `a5c2accf`), not in this folder. **Keep that branch:** the check reads and re-hashes them from it.
+| Issuer | Symbol | Subsegment | Years |
+| :--- | :--- | :--- | :--- |
+| Tata Steel Limited | `TATASTEEL` | steel | FY24–FY26 |
+| Steel Authority of India Limited | `SAIL` | steel | FY24–FY26 |
+| UltraTech Cement Limited | `ULTRACEMCO` | cement | FY24–FY26 |
+| Shree Cement Limited | `SHREECEM` | cement | FY24–FY26 |
+| National Aluminium Company Limited | `NATIONALUM` | aluminium | FY24–FY26 |
+| Vedanta Limited | `VEDL` | diversified | FY24–FY25 |
 
-| File | Pages | SHA-256, first 16 characters |
-| :--- | ---: | :--- |
-| `MAT-NATIONALUM-FY25.pdf` | 288 | `A2F688E0D2CF4625` |
-| `MAT-TATASTEEL-FY25.pdf` | 550 | `40FE520D35A1B277` |
-| `MAT-ULTRACEMCO-FY25.pdf` | 266 | `EE6A023DFC36B389` |
-| `MAT-VEDL-FY25.pdf` | 328 | `F7832B1486831E05` |
+Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01.
 
-These were computed from the pushed copies and match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The page and date each file came from are not recorded. The manifest does not say how the files marked `OK` were downloaded (`W05` D1 allows manual download only).
+## Reports in custody
 
-`materials-extraction.json` holds one read per report, with PDF page numbers. Choices worth checking, each noted beside its value:
+The PDFs are on the branch `evidence/materials-intake-raw`, not in this folder. **Keep that branch:** the check reads and re-hashes them from it.
 
-- National Aluminium D&A leaves out 28.52 of impairment printed under the same heading.
-- UltraTech production is the group grey-cement figure, 131.64 MMT (p8). India (127.44) and standalone (124.79) are also printed; all three are in the same band.
-- UltraTech's 63.51 of redeemable preference shares sits inside current borrowings, so it is not counted again as preference capital.
-- Vedanta's commodity revenue is the product table (p221), not the segment rows.
+| File | Pages | SHA-256, first 16 characters | Pushed in |
+| :--- | ---: | :--- | :--- |
+| `MAT-TATASTEEL-FY24.pdf` | 581 | `128706186E05B5FE` | `893e8dd3` |
+| `MAT-TATASTEEL-FY25.pdf` | 550 | `40FE520D35A1B277` | `a5c2accf` |
+| `MAT-TATASTEEL-FY26.pdf` | 582 | `6CC3E65AC9D045E2` | `98a23e8f` |
+| `MAT-SAIL-FY24.pdf` | 364 | `B9476EF399F20690` | `893e8dd3` |
+| `MAT-SAIL-FY25.pdf` | 420 | `EE91ED384A8B4E2C` | `893e8dd3` |
+| `MAT-SAIL-FY26.pdf` | 424 | `C71A6FEF0C077B52` | `893e8dd3` |
+| `MAT-ULTRACEMCO-FY24.pdf` | 241 | `BA44A17149B78D48` | `893e8dd3` |
+| `MAT-ULTRACEMCO-FY25.pdf` | 266 | `EE6A023DFC36B389` | `a5c2accf` |
+| `MAT-ULTRACEMCO-FY26.pdf` | 327 | `45A82EB845121871` | `893e8dd3` |
+| `MAT-SHREECEM-FY24.pdf` | 199 | `8848925B82A2B407` | `893e8dd3` |
+| `MAT-SHREECEM-FY25.pdf` | 243 | `59932C87B3CB2648` | `893e8dd3` |
+| `MAT-SHREECEM-FY26.pdf` | 239 | `793854E96F0E4AE7` | `893e8dd3` |
+| `MAT-NATIONALUM-FY24.pdf` | 284 | `40CBC9BD7A951479` | `893e8dd3` |
+| `MAT-NATIONALUM-FY25.pdf` | 288 | `A2F688E0D2CF4625` | `a5c2accf` |
+| `MAT-NATIONALUM-FY26.pdf` | 320 | `4C9B97844771CA23` | `98a23e8f` |
+| `MAT-VEDL-FY24.pdf` | 126 | `693064379D8F6B5F` | `893e8dd3` |
+| `MAT-VEDL-FY25.pdf` | 328 | `F7832B1486831E05` | `a5c2accf` |
+
+The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The two FY26 files of Tata Steel and National Aluminium have nothing to compare with: the manifest lists a saved HTML page for one and a failed download for the other. `MAT-VEDL-FY24.pdf` holds the financial statements only.
+
+**Download method (`W05` D1 allows manual download only).** The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. Nothing records how the other 14 were downloaded. The page and date each file came from are not recorded.
+
+## Reads
+
+`materials-extraction.json` holds one read per report (`OD-5`), with PDF page numbers. Choices worth checking, most also noted beside the value:
+
+- **Shree Cement production is India only** (33,976, 33,520 and 33,380 kt). The output of its UAE subsidiary is not printed. The `MM-002` cement bands change at 35,000 kt: India alone scores 75, and a group figure at or above 35,000 would score 90.
+- UltraTech production is the group grey-cement figure (115.84, 131.64 and 148.85 MMT). The narrower India and standalone figures printed alongside fall in the same band.
+- National Aluminium D&A leaves out the impairment printed under the same heading.
+- UltraTech's 63.51 of redeemable preference shares (FY25) sits inside current borrowings, so it is not counted again as preference capital.
+- Vedanta's commodity revenue is the product table (FY24 p23, FY25 p221), not the segment rows.
+- Vedanta's FY24 share count is printed only in crore (372), so it is recorded rounded.
+- **Each year is recorded as first filed.** Later reports show FY24 differently in places: Shree revenue (20,520.98, later 20,403.80), Vedanta profit before tax (20,363, later 20,365), and two small Tata Steel balance-sheet figures.
 
 ## Reserve life (`MM-006`), for `OD-4`
 
-No report prints an exact reserve-life year count, so all four are `MISSING` under `OD-3`.
+No report prints an exact reserve-life year count, so all 17 records are `MISSING` under `OD-3`. It is the only missing field.
 
-| Issuer | What the report prints |
+| Issuer | What the reports print |
 | :--- | :--- |
 | Tata Steel | No reserve or mine life found |
+| SAIL | No reserve life. A mining restriction puts "approximately 35%" (FY25, p65) or "about 40%" (FY26, p59) of iron ore reserves out of reach |
 | UltraTech | No reserve or mine life found |
-| National Aluminium | No reserve life. Mining leases run to 2029 and 2032, which are lease dates |
-| Vedanta | Bounds only: "25+ years mine life" (Zinc India, p9, p113), "20+ years" (Zinc International, p9), "more than 25 years" (p31) |
+| Shree Cement | No reserve life. FY24 prints "approximate 2,800 Million Tonnes of limestone reserves" (p33) |
+| National Aluminium | No reserve life. Lease end dates (2029, 2032) and a 75 million MT mineable reserve (FY24, p21) |
+| Vedanta | FY25 gives bounds only: "25+ years mine life" (Zinc India, p9, p113), "20+ years" (Zinc International, p9), "more than 25 years" (p31). The FY24 file has no business review |
 
-"Not found" means a text search of every page; figures drawn as images would be missed. The gate floor counts seven band families, `MM-006` among them, and waiving one takes an explicit PA instrument (`PA-W11-VER-01` `V-09`).
+"Not found" means a text search of every page; figures drawn as images would be missed.
 
-## Files (22)
+What the gap affects:
 
-Annual or integrated report with audited **consolidated** statements, downloaded by hand (no scripted retrieval, `W05` D1). Name each `MAT-<symbol>-<FY>.pdf`. **The four marked ① are in**; the rest are still to fetch.
+- **Qualification.** `MM-006` is `REQUIRED`, so each materials issuer would be `NOT_QUALIFIED` unless the waiver registry (`iips-platform/src/investment/qualification/waivers.ts`) has an entry for it.
+- **`E-06` gate.** The floor counts seven band families, `MM-006` among them. Waiving one takes an explicit PA instrument.
+- **Score.** `MM-006` is the whole capital-efficiency pillar (weight: steel 0.15, diversified 0.13, cement and aluminium 0.10). Without it the composite is renormalised over the other five.
 
-| Issuer | Symbol | Subsegment | FY24 | FY25 | FY26 |
-| :--- | :--- | :--- | :-: | :-: | :-: |
-| Tata Steel Limited | `TATASTEEL` | steel | yes | ① | yes |
-| Steel Authority of India Limited | `SAIL` | steel | yes | yes | yes |
-| UltraTech Cement Limited | `ULTRACEMCO` | cement | yes | ① | yes |
-| Shree Cement Limited | `SHREECEM` | cement | yes | yes | yes |
-| National Aluminium Company Limited | `NATIONALUM` | aluminium | yes | ① | yes |
-| Vedanta Limited | `VEDL` | diversified | yes | ① | **no** |
-
-Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01.
+## Files still to come (5)
 
 | File | What it is |
 | :--- | :--- |
@@ -58,29 +86,13 @@ Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01
 | `MAT-SERIES-PINKSHEET.xlsx` | World Bank Pink Sheet, monthly history (aluminium, other metals, crude) |
 | `MAT-SERIES-WPI.xlsx` | India WPI, monthly, steel and cement items, April 2019 to March 2026 |
 
-If a download is a different file type, keep its extension and say so.
+Download them by hand (`W05` D1). If a download is a different file type, keep its extension and say so. Note the page and date for each.
 
 ## Push
 
 The repository is public, so anything pushed can be downloaded by anyone. The PA accepted this on 2026-12-23 (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
 
-Put the files in `G:\W05_Filings\MATERIALS\raw`. In PowerShell at the repository root, run with `-WhatIf` first.
-
-**First tranche, the four FY25 reports (pushed).** The files were named one by one, so nothing else in the folder went with them:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\push-utilities-intake.ps1 `
-  -SourceDir 'G:\W05_Filings\MATERIALS\raw' `
-  -BundleDir 'evidence\real-issuer\W11-EV-MATERIALS-INTAKE\raw' `
-  -BranchName 'evidence/materials-intake-raw' `
-  -CommitMessage 'Materials E-06 intake: first four FY25 reports (operator-supplied)' `
-  -Files 'MAT-TATASTEEL-FY25.pdf','MAT-ULTRACEMCO-FY25.pdf','MAT-NATIONALUM-FY25.pdf','MAT-VEDL-FY25.pdf'
-```
-
-Their SHA-256 and byte counts match the operator manifest (`materials-operator-manifest.json`).
-
-**Second tranche, eleven reports (downloaded, not yet pushed).** Run in the same clone, from its root. They are named one by one because the folder also holds a `MAT-NATIONALUM-FY26.pdf` that failed (0 bytes).
+Put the files in `G:\W05_Filings\MATERIALS\raw`. In PowerShell, at the root of the clone:
 
 ```powershell
 git fetch origin
@@ -92,30 +104,23 @@ $push = @{
   SourceDir     = 'G:\W05_Filings\MATERIALS\raw'
   BundleDir     = 'evidence\real-issuer\W11-EV-MATERIALS-INTAKE\raw'
   BranchName    = 'evidence/materials-intake-raw'
-  CommitMessage = 'Materials E-06 intake: eleven more reports (operator-supplied)'
-  Files         = 'MAT-TATASTEEL-FY24.pdf',
-                  'MAT-SAIL-FY24.pdf', 'MAT-SAIL-FY25.pdf', 'MAT-SAIL-FY26.pdf',
-                  'MAT-ULTRACEMCO-FY24.pdf', 'MAT-ULTRACEMCO-FY26.pdf',
-                  'MAT-SHREECEM-FY24.pdf', 'MAT-SHREECEM-FY25.pdf', 'MAT-SHREECEM-FY26.pdf',
-                  'MAT-NATIONALUM-FY24.pdf', 'MAT-VEDL-FY24.pdf'
+  CommitMessage = 'Materials E-06 intake: price and series files (operator-supplied)'
+  Files         = 'MAT-PRICE-20240328.zip', 'MAT-PRICE-20250328.zip', 'MAT-PRICE-20260330.zip',
+                  'MAT-SERIES-PINKSHEET.xlsx', 'MAT-SERIES-WPI.xlsx'
 }
 .\scripts\push-utilities-intake.ps1 @push -WhatIf    # dry run
 .\scripts\push-utilities-intake.ps1 @push
 
-git log -1 --oneline                                 # the new commit, "eleven more reports"
+git log -1 --oneline                                 # the new commit
 git ls-remote origin evidence/materials-intake-raw   # must start with the same id
 git checkout main
 ```
 
-The script prints `Done` even when git rejects the push, so compare the two ids.
-
-**Still to download:** `MAT-TATASTEEL-FY26.pdf` (the saved `.html` only links to it), `MAT-NATIONALUM-FY26.pdf`, the three price files and the two series files.
-
-GitHub rejects files over 100 MB: tell the agent rather than compressing, which changes the hash.
+The script prints `Done` even when git rejects the push, so compare the two ids. GitHub rejects files over 100 MB: tell the agent rather than compressing, which changes the hash.
 
 ## After a push
 
-The agent re-hashes each file from the branch, records it in `materials-intake-worksheet.json` with its git object, adds one read per report to `materials-extraction.json` (`OD-5`), and runs:
+The agent re-hashes each file from the branch, records it in `materials-intake-worksheet.json` with its git object, and runs:
 
 ```
 cd iips-platform && npx tsx scripts/w11-ev-materials-intake-check.ts
@@ -139,9 +144,10 @@ The check covers custody, the reads and the count floors. It does not check band
 
 | Question | Needed by |
 | :--- | :--- |
+| `MM-006` (`OD-4`). The reports it was waiting on are read; see above | corpus freeze |
+| How the other 14 reports were downloaded | custody record |
+| Shree Cement production: a group figure from another filing, or India only | Shree `MM-002` |
 | Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
 | Vedanta segments with no price series, such as power. As it stands, `MM-001` is refused if the basket is not defensible (PA record 058) | Vedanta `MM-001` |
+| Whether the two series files cover every commodity `MM-001` needs | `MM-001` |
 | The gate `V-09` audit (at least 20 % of inputs re-derived, 100 % agreement) is not covered by `OD-5`. For utilities you examined the observations yourself | verification record |
-| `MM-006` threshold coverage (`OD-4`). The four reports are reviewed, above | corpus freeze |
-
-Filings are retrieved by hand (`W05` D1).

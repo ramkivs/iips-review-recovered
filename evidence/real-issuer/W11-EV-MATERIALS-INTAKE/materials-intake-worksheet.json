@@ -11,8 +11,14 @@
       "fileName": "MAT-TATASTEEL-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 25690663,
+      "sha256": "128706186e05b5fe07e6e9184252e423340634e22fbc2edb5e9423db4cffd232",
+      "pages": 581,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "60694061d8cb5b694ee08d2163830985c2df9866"
+      }
     },
     {
       "slotId": "MAT-TATASTEEL-FY25",
@@ -41,8 +47,14 @@
       "fileName": "MAT-TATASTEEL-FY26.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 34574951,
+      "sha256": "6cc3e65ac9d045e2d64831305d178d8ad30602b03040be4ad58a2ef38c47fea5",
+      "pages": 582,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "98a23e8fba42b915bb9e9b89016e5a55e9d24a94",
+        "gitBlob": "dbce1eaf76e7918f81c66f92c1a492155d3f4d46"
+      }
     },
     {
       "slotId": "MAT-SAIL-FY24",
@@ -53,8 +65,14 @@
       "fileName": "MAT-SAIL-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 9614945,
+      "sha256": "b9476ef399f2069048116283e3903db2b442f405bedf3ec59c9756b7048977ae",
+      "pages": 364,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "9713c757117bcd2b20f5ff6ca93ec55c309b029d"
+      }
     },
     {
       "slotId": "MAT-SAIL-FY25",
@@ -65,8 +83,14 @@
       "fileName": "MAT-SAIL-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 9271779,
+      "sha256": "ee91ed384a8b4e2cb3c7c43990884bdbba2f3f5fa36cf8f08898307b064ca7ce",
+      "pages": 420,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "efd4884d5621adcde9e3217a1f34b5524dc88b22"
+      }
     },
     {
       "slotId": "MAT-SAIL-FY26",
@@ -77,8 +101,14 @@
       "fileName": "MAT-SAIL-FY26.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 11080872,
+      "sha256": "c71a6fef0c077b5214d75a67a1eb56c86079b279d2a9278d26fc071695b3913b",
+      "pages": 424,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "77f4208d82c86df2453e6613edd8269a91ae205a"
+      }
     },
     {
       "slotId": "MAT-ULTRACEMCO-FY24",
@@ -89,8 +119,14 @@
       "fileName": "MAT-ULTRACEMCO-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 29791394,
+      "sha256": "ba44a17149b78d4870f44d5792bdc8243e317422076bca8a4b92411992efb110",
+      "pages": 241,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "211ae54ecded22849c06c49337bfec1785d3c9eb"
+      }
     },
     {
       "slotId": "MAT-ULTRACEMCO-FY25",
@@ -119,8 +155,14 @@
       "fileName": "MAT-ULTRACEMCO-FY26.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 20670730,
+      "sha256": "45a82eb8451218715d9f889f3d55b79bc026059bb83bb2f7541a1f8bae16520c",
+      "pages": 327,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "5b0b04533ea53f079ac16ecb99fb0ab517523dee"
+      }
     },
     {
       "slotId": "MAT-SHREECEM-FY24",
@@ -131,8 +173,14 @@
       "fileName": "MAT-SHREECEM-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 9472968,
+      "sha256": "8848925b82a2b407f895b06d527257ecf648b3521168cd50918a6e19ebe350a6",
+      "pages": 199,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "ef92424b97469ef0e1e448050c851c42a210e4af"
+      }
     },
     {
       "slotId": "MAT-SHREECEM-FY25",
@@ -143,8 +191,14 @@
       "fileName": "MAT-SHREECEM-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 16617915,
+      "sha256": "59932c87b3cb2648135c0045f3c27de0e61bae4f3d3eaa1400adb6d652944b86",
+      "pages": 243,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "528f3caf5f2432f9a307ecd86230d6868a2cf7bf"
+      }
     },
     {
       "slotId": "MAT-SHREECEM-FY26",
@@ -155,8 +209,14 @@
       "fileName": "MAT-SHREECEM-FY26.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 15627016,
+      "sha256": "793854e96f0e4ae7653c61b7cdf3f629ffd794a68811803a52aae077526216af",
+      "pages": 239,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "4f2bd1e9f3f60634c32c533f2a73e785644d5d8e"
+      }
     },
     {
       "slotId": "MAT-NATIONALUM-FY24",
@@ -167,8 +227,14 @@
       "fileName": "MAT-NATIONALUM-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 35579333,
+      "sha256": "40cbc9bd7a951479675801858fab2b466078c9db4470a6a017e4246be2be5e24",
+      "pages": 284,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "c80f60328445d8671108e953ccfcf1c92c7a1ca3"
+      }
     },
     {
       "slotId": "MAT-NATIONALUM-FY25",
@@ -197,8 +263,14 @@
       "fileName": "MAT-NATIONALUM-FY26.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 19731355,
+      "sha256": "4c9b97844771ca234658df8ea8d58da8576ffb93a8b665020067d61c8c6193c6",
+      "pages": 320,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "98a23e8fba42b915bb9e9b89016e5a55e9d24a94",
+        "gitBlob": "8e24725a28f028161e9a33d5f88a8203844cf9ee"
+      }
     },
     {
       "slotId": "MAT-VEDL-FY24",
@@ -209,8 +281,14 @@
       "fileName": "MAT-VEDL-FY24.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 2026993,
+      "sha256": "693064379d8f6b5f43e8459784c5ee093a527c9ca2cdcef4f084230a7ce8825d",
+      "pages": 126,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "893e8dd3ac6c702434fd500e43616db481f97c25",
+        "gitBlob": "f5baf6a75080057e1fb28307e839f47ba7da1a91"
+      }
     },
     {
       "slotId": "MAT-VEDL-FY25",
