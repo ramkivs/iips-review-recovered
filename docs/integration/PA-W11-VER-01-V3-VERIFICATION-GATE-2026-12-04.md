@@ -830,3 +830,6 @@ The specification is unchanged, so this is not a new revision. `sector.auto` is 
 | — | Criteria | No exit criterion, floor, observation rule or residual changes. |
 | — | Posture | Ten engines entered. Gate outcome stays `IN PROGRESS`. Entry is not verification and not a certification. |
 
+### State update under Revision 18 (2026-12-23 — Materials verification)
+
+The specification is unchanged, so this is not a new revision. `sector.materials` is **`VERIFIED WITH LIMITATIONS`** under `verification-record-materials-2026-12-23.json` (candidate `2fcb1da9`, dataset `6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50`). Nothing is certified, live or routable (tracker §16.662).

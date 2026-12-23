@@ -1921,3 +1921,20 @@ test('SS16.649 — the auto verification record is sealed, complete, and limited
   assert.ok(body.limitations.some((limitation: any) => limitation.id === 'LIM-AUTO-SUPPLIER'), 'V-04 requires this limitation');
   assert.equal(body.verifier.independenceAttested, false);
 });
+
+test('SS16.662 — the materials verification record is sealed, complete, and states its limits', () => {
+  const record = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-materials-2026-12-23.json'));
+  const { digest, ...body } = record;
+  assert.equal(digest, digestOf(body));
+  assert.deepEqual(Object.keys(record).sort(), Object.keys(buildVerificationRecordTemplate()).sort());
+  assert.equal(body.engineId, 'sector.materials');
+  assert.equal(body.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(body.observations.datasetDigest, state.materialsE06Entry.datasetDigest);
+  assert.deepEqual(body.entry.map((entry: any) => entry.id), gate.entryCriteria.map((criterion: any) => criterion.id));
+  assert.deepEqual(body.exit.map((entry: any) => entry.id), gate.exitCriteria.map((criterion: any) => criterion.id));
+  assert.ok(body.entry.every((entry: any) => entry.satisfied === true) && body.exit.every((entry: any) => entry.status === 'SATISFIED'));
+  for (const id of ['LIM-MAT-RESERVE-LIFE', 'LIM-MAT-SAME-READER']) {
+    assert.ok(body.limitations.some((limitation: any) => limitation.id === id), `${id} must be carried`);
+  }
+  assert.equal(body.verifier.independenceAttested, false);
+});
