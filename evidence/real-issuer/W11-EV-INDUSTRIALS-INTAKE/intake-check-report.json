@@ -1,0 +1,212 @@
+﻿{
+    "workItem":  "W11-EV-INDUSTRIALS-INTAKE",
+    "generatedAt":  "2026-12-23T23:13:48+05:30",
+    "mode":  "verify",
+    "dryRun":  false,
+    "sourceDir":  "G:\\W05_Filings\\INDUSTRIALS\\raw",
+    "bundleDir":  "evidence\\real-issuer\\W11-EV-INDUSTRIALS-INTAKE\\raw",
+    "branch":  "evidence/industrials-intake-raw",
+    "baseBranch":  "arena/25134a6d-iips-review-recovered",
+    "manifest":  "G:\\W05_Filings\\INDUSTRIALS\\raw\\MANIFEST-INDUSTRIALS.csv",
+    "files":  [
+                  {
+                      "name":  "IND-CUMMINS-FY23.pdf",
+                      "bytes":  5804176,
+                      "sha256":  "2cd35387709a8d5c8d9ae6209105a4877e755e3418c629954d7446b90496b5a4",
+                      "source":  "https://www.cummins.com/sites/default/files/india/Legal/se-intimation-annual-report.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-CUMMINS-FY24.pdf",
+                      "bytes":  18700493,
+                      "sha256":  "4fa137edb259956f2a869558e7a2f038c264fcb9ea473f326e1ced0f72ece768",
+                      "source":  "https://nsearchives.nseindia.com/annual_reports/AR_24461_CUMMINSIND_2023_2024_1207202421331.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-CUMMINS-FY25.pdf",
+                      "bytes":  11672337,
+                      "sha256":  "0a484782a1ea145dd9a7c8a9cbe5c9fb6275384d1eb78c1521f27291e42628a7",
+                      "source":  "https://www.cummins.com/sites/default/files/india/Legal/cummins-india-limited-ar-2024-25.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-CUMMINS-FY26.pdf",
+                      "bytes":  14503202,
+                      "sha256":  "5524525f662b112874b8f251a5254753e0dd036a1afa010241a21303527c93f5",
+                      "source":  "https://www.cummins.com/sites/default/files/india/Legal/cummins-india_annual-report_2025_26.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-SIEMENS-FY23.pdf",
+                      "bytes":  16583933,
+                      "sha256":  "fec87281719ab7152b0d0fd909baaf97f36b4854186cb25ecac6b3942082f6ce",
+                      "source":  "https://assets.new.siemens.com/siemens/assets/api/uuid:50c93fca-eac6-49f2-8c8b-c376daf9230a/siemens-ar-2023-final.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-SIEMENS-FY24.pdf",
+                      "bytes":  11104293,
+                      "sha256":  "b71466b171c1c40dd66f91643bf47592e3c01eb73c366a691a10a6595561a61c",
+                      "source":  "https://assets.new.siemens.com/siemens/assets/api/uuid:b00f75f6-a8c8-484a-97b8-6fbb7e7b8d1f/Siemens-Limited-Annual-Report-2024.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-SIEMENS-FY26.pdf",
+                      "bytes":  20723969,
+                      "sha256":  "abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
+                      "source":  "https://assets.new.siemens.com/siemens/assets/api/uuid:6d32b927-bec4-43f3-bbee-d617b2888331/Annual-Report-Siemens-Limited-2024-26.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-TCI-FY23.pdf",
+                      "bytes":  10012989,
+                      "sha256":  "8719ed5ec2a458f1b822a87769a915bbd5d18d1188405ba5d9a2792139d27362",
+                      "source":  "https://cdn.tcil.in/website/tcil/corporate-announcements/other-corporate-announcement/Intimation%20to%20SE%20for%20submission%20of%20Annual%20Report_2022-23.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-TCI-FY24.pdf",
+                      "bytes":  6889364,
+                      "sha256":  "29aa6da2d6cd46b94f1f950bf80092938590faadda7f6918cf06bf4ff09f6ab4",
+                      "source":  "https://nsearchives.nseindia.com/corporate/TCI_05072024160138_AnnualReport.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-TCI-FY25.pdf",
+                      "bytes":  23887328,
+                      "sha256":  "ece36d845f0b4a2077d93e08b62d14a3525dde449fa71a60b575336cfeb64728",
+                      "source":  "https://annualreport.tcil.com/pdf/home/Annual-Report-2024-25.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-TCI-FY26.pdf",
+                      "bytes":  9742506,
+                      "sha256":  "5e4906b56a2502324b4ffa9cef5874e177db27b87b8fe0aecdeb9817940b5c66",
+                      "source":  "https://nsearchives.nseindia.com/annual_reports/AR_29848_TCI_2025_2026_U_9742506_17072026131440.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm31MAR2023bhav.csv.zip",
+                      "bytes":  89736,
+                      "sha256":  "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm31MAR2023bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm31MAR2023bhav.csv",
+                      "bytes":  222817,
+                      "sha256":  "00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm31MAR2023bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm29SEP2023bhav.csv.zip",
+                      "bytes":  94151,
+                      "sha256":  "93a73164dd27a671b30e1080b36d05982a78193497c92a4cf867f14ed14fad81",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/SEP/cm29SEP2023bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm29SEP2023bhav.csv",
+                      "bytes":  234630,
+                      "sha256":  "4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/SEP/cm29SEP2023bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm28MAR2024bhav.csv.zip",
+                      "bytes":  102751,
+                      "sha256":  "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/MAR/cm28MAR2024bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\cm28MAR2024bhav.csv",
+                      "bytes":  254012,
+                      "sha256":  "70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0",
+                      "source":  "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/MAR/cm28MAR2024bhav.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+                      "bytes":  170547,
+                      "sha256":  "15f46efae1d939cdac21ea5597f0df1b5b9efff439ba0148ed91c7127e29f607",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+                      "bytes":  503617,
+                      "sha256":  "5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+                      "bytes":  170152,
+                      "sha256":  "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+                      "bytes":  518722,
+                      "sha256":  "817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+                      "bytes":  192223,
+                      "sha256":  "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+                      "bytes":  589844,
+                      "sha256":  "82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "IND-SIEMENS-FY25.pdf",
+                      "bytes":  6199134,
+                      "sha256":  "a702335f2c2d4f18d3ead4053df2fc3a9be3ad69b062bedd938f3b2551213b27",
+                      "source":  "https://www.siemens.com/applications/b09c49eb-3a14-73b3-9f71-e30e3c2dfdbd/assets/pdfs/en/Siemens_Report_FY2025.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  }
+              ],
+    "problems":  [
+
+                 ],
+    "worksheetGaps":  [
+
+                      ],
+    "outcome":  "PUSHED"
+}
