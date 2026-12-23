@@ -28,7 +28,15 @@ import {
   qualifyIssuerToEngines,
   type IssuerEngineQualificationReport,
 } from '../../src/investment/qualification';
-import { prepareEngineExecution } from '../../src/investment/execution';
+import {
+  apiVersionForEngineVersion,
+  certifiedEngineExecutor,
+  executeIssuerEngine,
+  executePortfolioEngines,
+  prepareEngineExecution,
+  versionAwareEngineExecutor,
+  type PortfolioHoldingEvidence,
+} from '../../src/investment/execution';
 import { EngineApiAdapter } from '../../src/integration/EngineApiAdapter';
 import { IndustrialsScoreEngineV2 } from '../../src/sector-engines/industrials/scoring/IndustrialsScoreEngineV2';
 import { loadIndustrialsCalibrationV2 } from '../../src/sector-engines/industrials/calibration/IndustrialsCalibrationV2';
@@ -475,5 +483,160 @@ describe('KEC-1 v3 — qualification under TRACKED_ENGINE_PROFILES_V3', () => {
     assert.deepEqual([...(prepared.waivedFields ?? [])], ['aftermarketShare']);
     assert.equal('aftermarketShare' in prepared.inputs, false);
     assert.ok(prepared.omittedInputs.some((f) => f.field === 'aftermarketShare' && f.outcome === 'WAIVED'));
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/*  Wave 4 Order 9 Rev 2 (Phase 2V C4) — version-aware execution.     */
+/*  The frozen certified executor stays at apiVersion '1.0'            */
+/*  (byte-identical); the opt-in version-aware executor dispatches     */
+/*  the generation the qualification plan was built under and         */
+/*  forwards governance-waiver declarations.                          */
+/* ------------------------------------------------------------------ */
+
+describe('KEC-1 v3 — version-aware executor (Phase 2V C4)', () => {
+  const kecHolding: PortfolioHoldingEvidence = {
+    holdingIndex: 0,
+    securityId: 'SEC-TEST-1',
+    isin: 'IN0000000038',
+    series: 'EQ',
+    issuerId: KEC_ID,
+    identityState: 'RESOLVED',
+    resolutionBasis: 'ISIN',
+    assessable: true,
+    reason: null,
+    weightPercentage: 5,
+  };
+  const kecPortfolioRef = { portfolioId: 'pf-kec-v3', revision: 1, readSource: 'test-read', observedAt: '2026-03-31' } as const;
+
+  const FULL_INPUT: Record<string, unknown> = {
+    subsegment: 'capital-goods', archetype: 'oem',
+    ebitdaMargin: 18, revenueGrowth: 8, debtEbitda: 2.0, evEbitda: 12, roce: 18,
+    backlog: 2.5, bookToBill: 1.05, aftermarketShare: 35, fcfYield: 5,
+    orderGrowth: 7, operatingMargin: 15, projectRiskExposure: 20,
+  };
+  const KEC_INPUT: Record<string, unknown> = {
+    subsegment: 'eandc', archetype: 'epc',
+    ebitdaMargin: 7.02, revenueGrowth: 7.59, debtEbitda: 3.26, evEbitda: 11.26, roce: 12.59,
+    backlog: 1.5429, bookToBill: 1.0755, fcfYield: -5.46, orderGrowth: 2.39,
+    operatingMargin: 6.18, projectRiskExposure: 51.59,
+  };
+
+  test('apiVersionForEngineVersion maps each generation; anything else falls to the frozen 1.0', () => {
+    assert.equal(apiVersionForEngineVersion('3.0.0'), '3.0');
+    assert.equal(apiVersionForEngineVersion('2.0.0'), '2.0');
+    assert.equal(apiVersionForEngineVersion('1.0.0'), '1.0');
+    assert.equal(apiVersionForEngineVersion('9.9.9'), '1.0');
+  });
+
+  test('versionAwareEngineExecutor dispatches 3.0 for a 3.0.0 plan — identical to the direct 3.0 adapter call', () => {
+    const outcome = versionAwareEngineExecutor().execute({
+      engineId: 'sector.industrials', requestId: 'c4-v3-full', inputs: { ...FULL_INPUT }, engineVersion: '3.0.0',
+    });
+    assert.equal(outcome.state, 'COMPLETED');
+    assert.equal(outcome.composite, 73.8);
+    assert.equal(outcome.verdict, 'Buy');
+    const direct = new EngineApiAdapter().execute({ apiVersion: '3.0', engineId: 'sector.industrials', requestId: 'c4-v3-full', inputs: { ...FULL_INPUT } });
+    assert.equal(outcome.composite, direct.composite);
+    assert.equal(outcome.verdict, direct.verdict);
+  });
+
+  test('versionAware forwards waivedFields: KEC-shaped waived input completes Watch-capped; undeclared absence fails closed', () => {
+    const executor = versionAwareEngineExecutor();
+    const waived = executor.execute({
+      engineId: 'sector.industrials', requestId: 'c4-v3-kec',
+      inputs: { ...KEC_INPUT }, engineVersion: '3.0.0', waivedFields: ['aftermarketShare'],
+    });
+    assert.equal(waived.state, 'COMPLETED');
+    assert.equal(waived.composite, 55.8, 'kec1-shaped fixture composite, identical across generations');
+    assert.equal(waived.verdict, 'Watch', 'leverage-breach cap (debtEbitda 3.26 ≥ eandc alert 3.0)');
+    const undeclared = executor.execute({
+      engineId: 'sector.industrials', requestId: 'c4-v3-kec-nodecl', inputs: { ...KEC_INPUT }, engineVersion: '3.0.0',
+    });
+    assert.equal(undeclared.state, 'FAILED');
+    assert.match(String(undeclared.reason ?? ''), /aftermarketShare/);
+  });
+
+  test('certifiedEngineExecutor stays frozen at 1.0 — outcome equals the direct 1.0 adapter call', () => {
+    const outcome = certifiedEngineExecutor().execute({
+      engineId: 'sector.industrials', requestId: 'c4-frozen-full', inputs: { ...FULL_INPUT },
+      engineVersion: '3.0.0', apiVersion: '3.0', waivedFields: ['aftermarketShare'],
+    });
+    const direct = new EngineApiAdapter().execute({ apiVersion: '1.0', engineId: 'sector.industrials', requestId: 'c4-frozen-full', inputs: { ...FULL_INPUT } });
+    assert.equal(direct.state, 'COMPLETED');
+    assert.equal(outcome.state, direct.state);
+    assert.equal(outcome.composite, direct.composite);
+    assert.equal(outcome.verdict, direct.verdict);
+  });
+
+  test('executeIssuerEngine threads plan generation + waiver declaration into the executor request', () => {
+    const seen: Array<Record<string, unknown>> = [];
+    const stub = {
+      execute(request: Record<string, unknown>) {
+        seen.push({ ...request });
+        return Object.freeze({ state: 'COMPLETED' as const, verdict: 'Watch', composite: 55.8, provenance: Object.freeze({ via: 'stub' }) });
+      },
+    };
+    const result = executeIssuerEngine({
+      content: kecDataset() as never,
+      issuerId: KEC_ID,
+      asOf: '2026-03-31',
+      portfolio: { ...kecPortfolioRef },
+      holding: kecHolding,
+      profiles: TRACKED_ENGINE_PROFILES_V3,
+      policy: CLOSING,
+      executor: stub,
+    });
+    assert.equal(result.refusal, null);
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0]!.engineVersion, '3.0.0');
+    assert.equal(seen[0]!.apiVersion, '3.0');
+    assert.deepEqual([...(seen[0]!.waivedFields as string[])], ['aftermarketShare']);
+    assert.equal('aftermarketShare' in (seen[0]!.inputs as Record<string, unknown>), false);
+  });
+
+  test('end-to-end: KEC dataset + V3 profiles + versionAware executor executes at 3.0.0, parity with direct 3.0 dispatch', () => {
+    const result = executeIssuerEngine({
+      content: kecDataset() as never,
+      issuerId: KEC_ID,
+      asOf: '2026-03-31',
+      portfolio: { ...kecPortfolioRef },
+      holding: kecHolding,
+      profiles: TRACKED_ENGINE_PROFILES_V3,
+      policy: CLOSING,
+      executor: versionAwareEngineExecutor(),
+    });
+    assert.equal(result.refusal, null);
+    const record = result.record!;
+    assert.equal(record.engineVersion, '3.0.0');
+    const plan = prepareEngineExecution({
+      content: kecDataset() as never, issuerId: KEC_ID, asOf: '2026-03-31',
+      engineId: 'sector.industrials', profiles: TRACKED_ENGINE_PROFILES_V3, policy: CLOSING,
+    });
+    assert.equal(plan.kind, 'PREPARED');
+    if (plan.kind !== 'PREPARED') return;
+    const direct = new EngineApiAdapter().execute({
+      apiVersion: '3.0', engineId: 'sector.industrials', requestId: plan.requestId,
+      inputs: { ...plan.inputs }, waivedFields: [...(plan.waivedFields ?? [])],
+    });
+    assert.equal(direct.state, 'COMPLETED');
+    assert.equal(record.output.composite, direct.composite);
+    assert.equal(record.output.verdict, direct.verdict);
+    assert.equal(record.output.verdict, 'Watch', 'leverage-breach cap on the evidenced KEC inputs');
+    assert.equal(record.output.composite, 56.4, '§16.566 ruled-probe composite reproduced exactly at 3.0.0');
+  });
+
+  test('portfolio path threads profiles too (executePortfolioEngines)', () => {
+    const report = executePortfolioEngines({
+      content: kecDataset() as never,
+      portfolio: { ...kecPortfolioRef, holdings: [kecHolding] },
+      asOf: '2026-03-31',
+      profiles: TRACKED_ENGINE_PROFILES_V3,
+      policy: CLOSING,
+      executor: versionAwareEngineExecutor(),
+    });
+    assert.equal(report.summary.executed, 1);
+    assert.equal(report.executions[0]!.engineVersion, '3.0.0');
+    assert.equal(report.executions[0]!.output.verdict, 'Watch');
   });
 });

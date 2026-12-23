@@ -19,7 +19,7 @@
  * golden value or certified contract.
  */
 import type { DatasetContent } from '../fundamentals/types';
-import type { QualificationPolicy } from '../qualification/types';
+import type { EngineQualificationProfile, QualificationPolicy } from '../qualification/types';
 
 export const W11_EXECUTION_SCHEMA_VERSION = 'w11-issuer-engine-execution/1.0.0';
 
@@ -130,6 +130,16 @@ export interface EngineExecutor {
     readonly engineId: string;
     readonly requestId: string;
     readonly inputs: Readonly<Record<string, unknown>>;
+    /** Engine generation the qualification plan was built under (e.g. `3.0.0`). Absent on hand-built requests. */
+    readonly engineVersion?: string;
+    /**
+     * Adapter generation to dispatch on (`'1.0' | '2.0' | '3.0'`), derived from `engineVersion` by the
+     * caller. Generation-aware executors honour it; the frozen certified executor ignores it and always
+     * dispatches `'1.0'` (unchanged behaviour).
+     */
+    readonly apiVersion?: string;
+    /** Fields the plan declares WAIVED_BOUNDED under a governance waiver — declarations only, never values. */
+    readonly waivedFields?: readonly string[];
   }): EngineExecutionOutcome;
 }
 
@@ -255,6 +265,13 @@ export interface PortfolioExecutionRequest {
   readonly datasetVersion?: string | null;
   /** Qualification policy overrides (for example enabling the declared closing-balance ratio deviation). */
   readonly policy?: Partial<QualificationPolicy>;
+  /**
+   * Qualification profile override (mirrors `QualificationRequest.profiles`; defaults to the certified
+   * v1 track). Passing the v3 track (`TRACKED_ENGINE_PROFILES_V3`) yields plans stamped `engineVersion`
+   * `3.0.0` carrying any governance-waiver declarations; pair with `versionAwareEngineExecutor()` so the
+   * dispatch generation follows the plan.
+   */
+  readonly profiles?: readonly EngineQualificationProfile[];
   readonly executor?: EngineExecutor;
 }
 
