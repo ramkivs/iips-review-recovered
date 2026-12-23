@@ -371,7 +371,8 @@ describe('G-3.Utilities — mapping row and scope', () => {
       // `brandLoyalty` is still UNMAPPED and `fcfYield` is still CONFLICT, so the engine is not clean.
       ['sector.consumer', 'peRatio', 'DERIVED'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],
-      ['sector.telecom', 'TL-006', 'UNMAPPED'],
+      // Telecom v3.0.0 (local build, 2026-12-23) moved TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT.
+      ['sector.telecom', 'TL-006', 'DERIVED'],
     ];
     for (const [engineId, field, status] of stillHeld) {
       assert.equal(row(engineId, field).status, status, `${engineId}::${field} moved`);

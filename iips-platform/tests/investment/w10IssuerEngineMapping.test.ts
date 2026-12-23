@@ -211,10 +211,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // (FCF_YIELD_MCAP_PCT): 101 -> 102, 15 -> 14. W11-EQ resolves insurance IM-007 (IM_EXPENSE_RATIO_PCT):
     // 102 -> 103, 14 -> 13 (6 UNMAPPED + 7 CONFLICT). W11-EU (G-3.Consumer, 2026-12-08) resolves
     // consumer peRatio to DERIVED (PE_RATIO_X): 103 -> 104, 13 -> 12 (6 UNMAPPED + 6 CONFLICT).
-    assert.equal(totals.requiredMappedOrDerived, 104);
-    // 104 unchanged by the PA 049 flip (usageGrowth was UNMAPPED, never mapped-or-derived); the
-    // blocked remainder moves 12 -> 11 because usageGrowth left the REQUIRED set (5 UNMAPPED + 6 CONFLICT).
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 11);
+    // Telecom v3.0.0 (local build, 2026-12-23) resolves TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT:
+    // 104 -> 105, 11 -> 10 (4 UNMAPPED + 6 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 105);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 10);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -268,6 +268,20 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.deepEqual(energyFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
     const consumerFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.consumer' && candidate.field === 'fcfYield');
     assert.equal(consumerFcf?.status, 'CONFLICT');
+
+    // Telecom v3.0.0 (local build, 2026-12-23): TL-006 resolves UNMAPPED -> DERIVED on
+    // TELECOM_FCF_YIELD_MCAP_PCT. TL-002 stays CONFLICT in the certified (v1) contract;
+    // its v3.0.0 millions unit/bands and TL-007's removal are laterVersions dispositions.
+    const tl006 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-006');
+    assert.equal(tl006?.status, 'DERIVED');
+    assert.deepEqual(tl006?.source, { kind: 'DERIVATION', derivationId: 'TELECOM_FCF_YIELD_MCAP_PCT' });
+    const tl002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-002');
+    assert.equal(tl002?.status, 'CONFLICT');
+    assert.equal(tl002?.laterVersions?.[0]?.engineVersion, '3.0.0');
+    assert.equal(tl002?.laterVersions?.[0]?.disposition, 'SCORED');
+    const tl007 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-007');
+    assert.equal(tl007?.status, 'UNMAPPED');
+    assert.equal(tl007?.laterVersions?.[0]?.disposition, 'DECOMMISSIONED');
 
     const rdTech = MAPPINGS.find((candidate) => candidate.engineId === 'sector.technology' && candidate.field === 'rdIntensity');
     assert.equal(rdTech?.status, 'DERIVED');

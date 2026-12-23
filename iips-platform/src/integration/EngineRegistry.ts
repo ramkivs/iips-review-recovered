@@ -721,6 +721,28 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     liveQualificationAllowed: false,
     routingEligible: false,
   },
+  {
+    engineId: 'sector.telecom',
+    ies: 'IES-016',
+    iesTitle: 'Telecommunications Sector Engine',
+    sectorFamily: 'Telecommunications',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'telecommunications-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-016 v3.0.0 (local build 2026-12-23: TL-002 millions bands, TL-006 DERIVED 40/60/75/90, TL-007 removed, TL-005 51-A carry-forward)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'Local v3.0.0 build (2026-12-23) — no v3.0.0 freeze manifest',
+    readinessCertificate: 'Local v3.0.0 build (2026-12-23) — PENDING_VERIFICATION',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'Local v3.0.0 build (2026-12-23)',
+
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
 ] as const;
 
 export function isRegisteredEngineV3(engineId: string): boolean {
