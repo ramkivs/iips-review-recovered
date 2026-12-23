@@ -811,3 +811,22 @@ The specification is unchanged, so this is not a new revision. `sector.auto` is 
 | — | `sector.telecom` | **ENTERED** (carried from Revision 16). |
 | — | `sector.auto` | **ENTERED** (carried from the Revision 15 state update, SS16.649). |
 | — | Posture | Nine engines entered. `sector.materials` remains **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 9`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Entry is not verification and not a certification. |
+
+## Revision 18 (2026-12-23 — Materials `v3.0.0` requires every input but reserve life)
+
+- **Authority:** PA session replies, 2026-12-23 (`PA-W11-SCORE-08` §7; tracker §16.661). This revision records one engine change to `sector.materials`. It certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`07046043e4e9e8988d0562f72090ed7c5eea1f15c8f5ee276de173a0b20f7e35`** (`revision: 18`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`8cfd27367510a3c815c8a27835279a207dc1f26aae83fe13eb6733a3cdae0e58`** (`gateRevision: 18`).
+- **Superseded Revision 17 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev17-1a2a8dd8.json` — canonical digest **`1a2a8dd8c8468a7609f7ac8324a326980b955629654a239d97b370148bad86e9`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Basis:** Acceptance Revision 15 `194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394` (110/110), score ladder Revision 13 `84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da` and validation Revision 15 `06f3598d6dc6d7b3153cc3d2f4652fdf8d26946827bcb86e9ae93a8ad89165b0`, all rebuilt unchanged under `w11-de-pa-w11-ver-01-rev18-2026-12-23/`. Pin manifest Revision 22 `d8c7f803b2df437ebb6196f33cb60ba534770b9f40549226085718d0811d20f3` (31 entries, 0 barrels) moves one blob, `MaterialsScoreEngineV3.ts`.
+- **State re-point:** `verification-state.json` advances `revision: 17 → 18`; no observation, disposition or role changed.
+
+### Summary of Revision 18 changes (vs Revision 17)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.materials` engine | `MM-001`, `MM-003`, `MM-004`, `MM-005` and `MM-008` are required, as is `MM-002` outside `diversified`; only `MM-006` may be left out. The frozen dataset `6c234881…` and its 17 composites are unchanged. |
+| `E-01`–`E-03` | Entry criteria | Evidence paths move to the Revision 18 directory. |
+| — | Criteria | No exit criterion, floor, observation rule or residual changes. |
+| — | Posture | Ten engines entered. Gate outcome stays `IN PROGRESS`. Entry is not verification and not a certification. |
+

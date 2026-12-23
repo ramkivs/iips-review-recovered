@@ -1,0 +1,3825 @@
+{
+ "artifactId": "materials-second-read",
+ "date": "2026-12-23",
+ "datasetDigest": "6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50",
+ "reader": "agent",
+ "independent": false,
+ "method": "Every printed figure looked up on its cited page against its label; every input rebuilt from the pinned files.",
+ "summary": {
+  "records": 17,
+  "figuresChecked": 285,
+  "disclosedNilsChecked": 30,
+  "pricesChecked": 18,
+  "seriesChecked": 13,
+  "inputsRebuilt": 100,
+  "inputsInDataset": 100,
+  "agreementPercent": 100
+ },
+ "sources": {
+  "MAT-NATIONALUM-FY24": "40cbc9bd7a951479675801858fab2b466078c9db4470a6a017e4246be2be5e24",
+  "MAT-NATIONALUM-FY25": "a2f688e0d2cf46251be937cd553ae7185ce6efe6234b2d48bf24d1557ce79e2e",
+  "MAT-NATIONALUM-FY26": "4c9b97844771ca234658df8ea8d58da8576ffb93a8b665020067d61c8c6193c6",
+  "MAT-PRICE-20240328": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+  "MAT-PRICE-20250328": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+  "MAT-PRICE-20260330": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+  "MAT-SAIL-FY24": "b9476ef399f2069048116283e3903db2b442f405bedf3ec59c9756b7048977ae",
+  "MAT-SAIL-FY25": "ee91ed384a8b4e2cb3c7c43990884bdbba2f3f5fa36cf8f08898307b064ca7ce",
+  "MAT-SAIL-FY26": "c71a6fef0c077b5214d75a67a1eb56c86079b279d2a9278d26fc071695b3913b",
+  "MAT-SERIES-PINKSHEET": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+  "MAT-SERIES-WPI": "3265d404b82f5911660797d270a4f813e33b3aa48184dae234478b044bc91d59",
+  "MAT-SHREECEM-FY24": "8848925b82a2b407f895b06d527257ecf648b3521168cd50918a6e19ebe350a6",
+  "MAT-SHREECEM-FY25": "59932c87b3cb2648135c0045f3c27de0e61bae4f3d3eaa1400adb6d652944b86",
+  "MAT-SHREECEM-FY26": "793854e96f0e4ae7653c61b7cdf3f629ffd794a68811803a52aae077526216af",
+  "MAT-TATASTEEL-FY24": "128706186e05b5fe07e6e9184252e423340634e22fbc2edb5e9423db4cffd232",
+  "MAT-TATASTEEL-FY25": "40fe520d35a1b277e3d20eaf1c10ecc5115425f3f678145efcc7c62c28a93dfa",
+  "MAT-TATASTEEL-FY26": "6cc3e65ac9d045e2d64831305d178d8ad30602b03040be4ad58a2ef38c47fea5",
+  "MAT-ULTRACEMCO-FY24": "ba44a17149b78d4870f44d5792bdc8243e317422076bca8a4b92411992efb110",
+  "MAT-ULTRACEMCO-FY25": "ee6a023dfc36b3899d42f01b262cfe67db91d57f6ab959de0dd17ff8e496e4d9",
+  "MAT-ULTRACEMCO-FY26": "45a82eb8451218715d9f889f3d55b79bc026059bb83bb2f7541a1f8bae16520c",
+  "MAT-VEDL-FY24": "693064379d8f6b5f43e8459784c5ee093a527c9ca2cdcef4f084230a7ce8825d",
+  "MAT-VEDL-FY25": "f7832b1486831e05d37185b711e6035b04da2e187dd86fafa5c0301d7bc798c8"
+ },
+ "figures": [
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "revenueFromOperations",
+   "value": 16787.63,
+   "page": 223,
+   "lines": [
+    "I Revenue from operations 28 16,787.63 13,149.15"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "profitBeforeTax",
+   "value": 7078.37,
+   "page": 223,
+   "lines": [
+    "VIII Profit before tax (V-VI + VII) 7,078.37 2,712.08"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "financeCosts",
+   "value": 58.97,
+   "page": 223,
+   "lines": [
+    "(e) Finance costs 33 58.97 17.21"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 699.06,
+   "page": 223,
+   "lines": [
+    "(i) Property Plant and Equipment - Depreciation 5 650.00 728.69",
+    "(iii) Intangible Assets - Amortisation 7 49.06 32.58"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "totalEquity",
+   "value": 17805.44,
+   "page": 222,
+   "lines": [
+    "Total equity 17,805.44 14,388.09"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "borrowingsCurrent",
+   "value": 124.22,
+   "page": 222,
+   "lines": [
+    "(i) Borrowings 20 124.22 39.16"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 6.58,
+   "page": 222,
+   "lines": [
+    "(ii) Lease liabilities 19 6.58 6.22"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 50.94,
+   "page": 222,
+   "lines": [
+    "(i) Lease liabilities 19 50.94 51.00"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 121.4,
+   "page": 222,
+   "lines": [
+    "(iii) Cash and cash equivalents 16 121.40 43.49"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "currentInvestments",
+   "value": 514.92,
+   "page": 222,
+   "lines": [
+    "(i) Investments 9 514.92 172.91"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "otherBankBalances",
+   "value": 5305.33,
+   "page": 222,
+   "lines": [
+    "(iv) Bank balances other than (iii) above 16 5,305.33 2,531.66"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 259.26,
+   "page": 222,
+   "lines": [
+    "(a) Investments in joint ventures 9 259.26 168.65"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "sharesOutstanding",
+   "value": 1836631787,
+   "page": 251,
+   "lines": [
+    "1,83,66,31,787 fully paid-up equity shares of ₹ 5 each"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "productionKt",
+   "value": 460.137,
+   "page": 15,
+   "lines": [
+    "Aluminium MT 4,60,137 4,63,428"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "revenueFromOperations",
+   "value": 218542.51,
+   "page": 406,
+   "lines": [
+    "I Revenue from operations 28 F225 2,18,542.51 2,29,170.78"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "profitBeforeTax",
+   "value": 8412.87,
+   "page": 406,
+   "lines": [
+    "VIII Profit/(loss) before tax (VI+VII) 8,412.87 (1,147.04)"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "financeCosts",
+   "value": 7340.95,
+   "page": 406,
+   "lines": [
+    "(e) Finance costs 31 F227 7,340.95 7,507.57"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 10421.33,
+   "page": 406,
+   "lines": [
+    "(f ) Depreciation and amortisation expense 32 F227 10,421.33 9,882.16"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "totalEquity",
+   "value": 91352.78,
+   "page": 405,
+   "lines": [
+    "Total equity 91,352.78 92,432.74"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "borrowingsCurrent",
+   "value": 20412.0,
+   "page": 405,
+   "lines": [
+    "(i) Borrowings 22 F211 20,412.00 29,997.19"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "borrowingsNonCurrent",
+   "value": 68551.81,
+   "page": 405,
+   "lines": [
+    "(i) Borrowings 22 F211 68,551.81 51,576.73"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 1004.53,
+   "page": 405,
+   "lines": [
+    "(ii) Lease liabilities 1,004.53 969.50"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 4832.71,
+   "page": 405,
+   "lines": [
+    "(ii) Lease liabilities 4,832.71 4,538.70"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 9604.96,
+   "page": 404,
+   "lines": [
+    "(iii) Cash and cash equivalents 16 F199 9,604.96 7,080.84"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "currentInvestments",
+   "value": 442.65,
+   "page": 404,
+   "lines": [
+    "(i) Investments 8 F186 442.65 731.23"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "otherBankBalances",
+   "value": 2042.02,
+   "page": 404,
+   "lines": [
+    "(iv) Other balances with banks 17 F200 2,042.02 1,596.88"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "nonControllingInterest",
+   "value": 183.15,
+   "page": 405,
+   "lines": [
+    "(c) Non-controlling interests 21 F209 183.15 396.98"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 2970.86,
+   "page": 404,
+   "lines": [
+    "(g) Equity accounted investments 7 F184 2,970.86 2,947.15"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "sharesOutstanding",
+   "value": 12471847611,
+   "page": 455,
+   "lines": [
+    "12,47,18,47,611** Ordinary Shares of I1 each fully paid up 1,247.19 1,247.19"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "productionKt",
+   "value": 30920,
+   "page": 132,
+   "lines": [
+    "30.92 MT which was higher by 3% (FY2023-24: 29.94 MT)."
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "revenueFromOperations",
+   "value": 75955.13,
+   "page": 209,
+   "lines": [
+    "Revenue from Operations 25 75,955.13 70,908.14"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "profitBeforeTax",
+   "value": 7528.13,
+   "page": 209,
+   "lines": [
+    "Profit before Tax Expense 7,528.13 9,422.22"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "financeCosts",
+   "value": 1650.54,
+   "page": 209,
+   "lines": [
+    "Finance Costs 31 1,650.54 968.00"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 4014.95,
+   "page": 209,
+   "lines": [
+    "Depreciation and Amortisation Expense 32 4,014.95 3,145.30"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "totalEquity",
+   "value": 73892.8,
+   "page": 209,
+   "lines": [
+    "Other Equity 16 (b) 70,411.53 59,938.78 / Non-Controlling Interest 3,186.59 55.94 / 73,892.80 60,283.41"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "borrowingsCurrent",
+   "value": 7250.22,
+   "page": 209,
+   "lines": [
+    "Borrowings 22 7,250.22 4,990.61"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "borrowingsNonCurrent",
+   "value": 15780.77,
+   "page": 209,
+   "lines": [
+    "Borrowings 17 15,780.77 5,307.78"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 202.98,
+   "page": 209,
+   "lines": [
+    "Lease Liabilities 3(B) 202.98 162.45"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 868.21,
+   "page": 209,
+   "lines": [
+    "Lease Liabilities 3(B) 868.21 942.11"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 467.21,
+   "page": 209,
+   "lines": [
+    "Cash and Cash Equivalents 13 467.21 553.58"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "currentInvestments",
+   "value": 2859.07,
+   "page": 209,
+   "lines": [
+    "Investments 11 2,859.07 5,484.80"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "otherBankBalances",
+   "value": 1206.11,
+   "page": 209,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 14 1,206.11 229.63"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "nonControllingInterest",
+   "value": 3186.59,
+   "page": 209,
+   "lines": [
+    "Non-Controlling Interest 3,186.59 55.94"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 300.12,
+   "page": 209,
+   "lines": [
+    "Investments Accounted using Equity Method 4 300.12 968.94"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "sharesOutstanding",
+   "value": 294677410,
+   "page": 228,
+   "lines": [
+    "Equity Shares of ` 10 each fully paid-up 29,46,77,410 294.68 28,86,92,005 288.69"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "productionKt",
+   "value": 131640,
+   "page": 8,
+   "lines": [
+    "557 / Grey cement production (MMT) / 131.64"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueFromOperations",
+   "value": 152968,
+   "page": 205,
+   "lines": [
+    "Total revenue from operations 1,52,968 1,43,727"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "profitBeforeTax",
+   "value": 26877,
+   "page": 205,
+   "lines": [
+    "Profit before tax 26,877 20,365"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "financeCosts",
+   "value": 9914,
+   "page": 205,
+   "lines": [
+    "Finance costs 34 9,914 9,465"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 11096,
+   "page": 205,
+   "lines": [
+    "Depreciation, depletion and amortisation expense 6 11,096 10,723"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "totalEquity",
+   "value": 53753,
+   "page": 205,
+   "lines": [
+    "Total Equity 53,753 42,069"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "borrowingsCurrent",
+   "value": 21141,
+   "page": 205,
+   "lines": [
+    "Borrowings 19B 21,141 21,125"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "borrowingsNonCurrent",
+   "value": 52712,
+   "page": 205,
+   "lines": [
+    "Borrowings 19A 52,712 50,633"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 761,
+   "page": 205,
+   "lines": [
+    "Lease liabilities 23 761 477"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 572,
+   "page": 205,
+   "lines": [
+    "Lease liabilities 23 572 536"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 3993,
+   "page": 205,
+   "lines": [
+    "Cash and cash equivalents 13 3,993 2,812"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "currentInvestments",
+   "value": 12909,
+   "page": 205,
+   "lines": [
+    "Investments 7B 12,909 10,882"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "otherBankBalances",
+   "value": 3847,
+   "page": 205,
+   "lines": [
+    "Other bank balances 14 3,847 1,515"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "nonControllingInterest",
+   "value": 12541,
+   "page": 205,
+   "lines": [
+    "Non-controlling interests 17 12,541 11,347"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 27,
+   "page": 225,
+   "lines": [
+    "1 (listed holding)",
+    "3 (listed holding)",
+    "2 (listed holding)",
+    "0 (listed holding)",
+    "0 (listed holding)",
+    "23 (listed holding)",
+    "-2 (less impairment)"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "sharesOutstanding",
+   "value": 3910686689,
+   "page": 128,
+   "lines": [
+    "Paid up Share Capital 3,91,06,86,689#"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Zinc metal",
+   "value": 25799,
+   "page": 221,
+   "lines": [
+    "Zinc metal 25,799 21,483"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Lead metal",
+   "value": 4643,
+   "page": 221,
+   "lines": [
+    "Lead metal 4,643 4,889"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Silver metals and bars",
+   "value": 6264,
+   "page": 221,
+   "lines": [
+    "Silver metals and bars 6,264 5,503"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Oil",
+   "value": 8312,
+   "page": 221,
+   "lines": [
+    "Oil 8,312 14,873"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Gas",
+   "value": 2790,
+   "page": 221,
+   "lines": [
+    "Gas 2,790 2,885"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Aluminium products",
+   "value": 55968,
+   "page": 221,
+   "lines": [
+    "Aluminium products 55,968 46,943"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Copper products",
+   "value": 22368,
+   "page": 221,
+   "lines": [
+    "Copper products 22,368 19,328"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Iron ore",
+   "value": 2384,
+   "page": 221,
+   "lines": [
+    "Iron ore 2,384 5,400"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Metallurgical coke",
+   "value": 197,
+   "page": 221,
+   "lines": [
+    "Metallurgical coke 197 232"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Pig iron",
+   "value": 3772,
+   "page": 221,
+   "lines": [
+    "Pig iron 3,772 4,089"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Power",
+   "value": 4515,
+   "page": 221,
+   "lines": [
+    "Power 4,515 4,574"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Steel products",
+   "value": 6008,
+   "page": 221,
+   "lines": [
+    "Steel products 6,008 6,438"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Ferro alloys",
+   "value": 921,
+   "page": 221,
+   "lines": [
+    "Ferro alloys 921 806"
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "revenueByCommodity.Others",
+   "value": 6736,
+   "page": 221,
+   "lines": [
+    "Others 6,736 5,070"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "revenueFromOperations",
+   "value": 229170.78,
+   "page": 433,
+   "lines": [
+    "I Revenue from operations 28 F218 2,29,170.78 2,43,352.69"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "profitBeforeTax",
+   "value": -1147.04,
+   "page": 433,
+   "lines": [
+    "VIII Profit/(loss) before tax (VI+VII) (1,147.04) 18,235.12"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "financeCosts",
+   "value": 7507.57,
+   "page": 433,
+   "lines": [
+    "(e) Finance costs 31 F220 7,507.57 6,298.70"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 9882.16,
+   "page": 433,
+   "lines": [
+    "(f ) Depreciation and amortisation expense 32 F220 9,882.16 9,335.20"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "totalEquity",
+   "value": 92432.74,
+   "page": 432,
+   "lines": [
+    "Total equity 92,432.74 1,05,175.21"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "borrowingsCurrent",
+   "value": 29997.19,
+   "page": 432,
+   "lines": [
+    "(i) Borrowings 22 F205 29,997.19 26,571.37"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "borrowingsNonCurrent",
+   "value": 51576.73,
+   "page": 432,
+   "lines": [
+    "(i) Borrowings 22 F205 51,576.73 51,446.33"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 969.5,
+   "page": 432,
+   "lines": [
+    "(ii) Lease Liabilities 969.50 1,064.27"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 4538.7,
+   "page": 432,
+   "lines": [
+    "(ii) Lease Liabilities 4,538.70 5,811.08"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 7080.84,
+   "page": 431,
+   "lines": [
+    "(iii) Cash and cash equivalents 16 F192 7,080.84 12,129.90"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "currentInvestments",
+   "value": 731.22,
+   "page": 431,
+   "lines": [
+    "(i) Investments 8 F179 731.22 3,630.06"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "otherBankBalances",
+   "value": 1596.88,
+   "page": 431,
+   "lines": [
+    "(iv) Other balances with banks 17 F193 1,596.88 1,227.36"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "nonControllingInterest",
+   "value": 396.98,
+   "page": 432,
+   "lines": [
+    "(c) Non-controlling interests 21 F203 396.98 2,093.11"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 2947.16,
+   "page": 431,
+   "lines": [
+    "(g) Equity accounted investments 7 F177 2,947.16 3,233.33"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "sharesOutstanding",
+   "value": 12471847611,
+   "page": 481,
+   "lines": [
+    "12,47,18,47,611** Ordinary Shares of H1 each fully paid up 1,247.19 1,220.99"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "productionKt",
+   "value": 29940,
+   "page": 157,
+   "lines": [
+    "29.94 MT as against 30.65 MT of FY2022-23, a marginal"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "revenueFromOperations",
+   "value": 232139.94,
+   "page": 422,
+   "lines": [
+    "I Revenue from operations 28 F216 2,32,139.94 2,18,542.51"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "profitBeforeTax",
+   "value": 15968.69,
+   "page": 422,
+   "lines": [
+    "VIII Profit/(loss) before tax (VI+VII) 15,968.69 8,412.87"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "financeCosts",
+   "value": 7167.06,
+   "page": 422,
+   "lines": [
+    "(e) Finance costs 31 F218 7,167.06 7,340.95"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "depreciationAndAmortisation",
+   "value": 11954.51,
+   "page": 422,
+   "lines": [
+    "(f ) Depreciation and amortisation expense 32 F218 11,954.51 10,421.33"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "totalEquity",
+   "value": 103780.45,
+   "page": 421,
+   "lines": [
+    "Total equity 1,03,780.45 91,352.78"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "borrowingsCurrent",
+   "value": 21202.72,
+   "page": 421,
+   "lines": [
+    "(i) Borrowings 22 F204 21,202.72 20,412.00"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "borrowingsNonCurrent",
+   "value": 63753.67,
+   "page": 421,
+   "lines": [
+    "(i) Borrowings 22 F204 63,753.67 68,551.81"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 1192.3,
+   "page": 421,
+   "lines": [
+    "(ii) Lease liabilities 1,192.30 1,004.53"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 6232.99,
+   "page": 421,
+   "lines": [
+    "(ii) Lease liabilities 6,232.99 4,832.71"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "cashAndCashEquivalents",
+   "value": 8884.95,
+   "page": 420,
+   "lines": [
+    "(iii) Cash and cash equivalents 16 F192 8,884.95 9,604.96"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "currentInvestments",
+   "value": 1003.54,
+   "page": 420,
+   "lines": [
+    "(i) Investments 8 F179 1,003.54 442.65"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "otherBankBalances",
+   "value": 1172.58,
+   "page": 420,
+   "lines": [
+    "(iv) Other balances with banks 17 F193 1,172.58 2,042.02"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "nonControllingInterest",
+   "value": 1612.8,
+   "page": 421,
+   "lines": [
+    "(c) Non-controlling interests 21 F202 1,612.80 183.15"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 2943.47,
+   "page": 420,
+   "lines": [
+    "(g) Equity accounted investments 7 F177 2,943.47 2,970.86"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "sharesOutstanding",
+   "value": 12471847611,
+   "page": 472,
+   "lines": [
+    "12,47,18,47,611** Ordinary Shares of ₹1 each fully paid up 1,247.19 1,247.19"
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "productionKt",
+   "value": 31670,
+   "page": 136,
+   "lines": [
+    "for Tata Steel Group (‘TSG’) was 31.67 MT which was"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "revenueFromOperations",
+   "value": 105378.33,
+   "page": 231,
+   "lines": [
+    "revenue from operations 35 105378.33 104447.72"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "profitBeforeTax",
+   "value": 4061.81,
+   "page": 231,
+   "lines": [
+    "Profit before tax 4061.81 2892.44"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "financeCosts",
+   "value": 2473.86,
+   "page": 231,
+   "lines": [
+    "Finance costs 40 2473.86 2037.47"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 5278.37,
+   "page": 231,
+   "lines": [
+    "depreciation and amortisation expense 5278.37 4963.54"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "totalEquity",
+   "value": 57101.23,
+   "page": 230,
+   "lines": [
+    "(b) other equity 23 52970.69 50616.14 / (c) non-controlling interest 0.01 0.01 / 57101.23 54746.68"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "borrowingsCurrent",
+   "value": 21032.76,
+   "page": 230,
+   "lines": [
+    "(i) Borrowings 29 21032.76 19549.20"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "borrowingsNonCurrent",
+   "value": 9568.21,
+   "page": 230,
+   "lines": [
+    "(i) Borrowings 24 9568.21 6112.58"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 486.43,
+   "page": 230,
+   "lines": [
+    "(ia) Lease liabilities 486.43 374.52"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 5235.25,
+   "page": 230,
+   "lines": [
+    "(ia) Lease liabilities 5235.25 4737.13"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 69.38,
+   "page": 230,
+   "lines": [
+    "(ii) Cash and cash equivalents 17 (i) 69.38 57.09"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "otherBankBalances",
+   "value": 603.57,
+   "page": 230,
+   "lines": [
+    "(iii) Bank balances other than (ii) above 17 (ii) 603.57 493.55"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "nonControllingInterest",
+   "value": 0.01,
+   "page": 230,
+   "lines": [
+    "(c) non-controlling interest 0.01 0.01"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 4278.55,
+   "page": 230,
+   "lines": [
+    "(f ) investments accounted for using the equity method 4278.55 3967.50"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "sharesOutstanding",
+   "value": 4130525289,
+   "page": 254,
+   "lines": [
+    "(4130525289 equity shares of ` 10 each fully paid up) 4130.53 4130.53"
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "productionKt",
+   "value": 19240,
+   "page": 7,
+   "lines": [
+    "by producing 20.5 million tonnes (Mt), 19.24 Mt, and 18.44"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "revenueFromOperations",
+   "value": 102479.06,
+   "page": 267,
+   "lines": [
+    "Revenue from operations 35 102479.06 105378.33"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "profitBeforeTax",
+   "value": 3251.53,
+   "page": 267,
+   "lines": [
+    "Profit before tax 3251.53 4061.81"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "financeCosts",
+   "value": 2793.17,
+   "page": 267,
+   "lines": [
+    "Finance costs 40 2793.17 2473.86"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 5650.68,
+   "page": 267,
+   "lines": [
+    "Depreciation and amortisation expense 5650.68 5278.37"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "totalEquity",
+   "value": 58905.6,
+   "page": 266,
+   "lines": [
+    "(b) Other equity 23 54775.08 52970.69 / (c) Non-controlling interest (0.01) 0.01 / 58905.60 57101.23"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "borrowingsCurrent",
+   "value": 19710.17,
+   "page": 266,
+   "lines": [
+    "(i) Borrowings 29 19710.17 21032.76"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "borrowingsNonCurrent",
+   "value": 10100.95,
+   "page": 266,
+   "lines": [
+    "(i) Borrowings 24 10100.95 9568.21"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 569.4,
+   "page": 266,
+   "lines": [
+    "(ia) Lease liabilities 569.40 486.43"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 6553.42,
+   "page": 266,
+   "lines": [
+    "(ia) Lease liabilities 6553.42 5235.25"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 291.58,
+   "page": 266,
+   "lines": [
+    "(ii) Cash and cash equivalents 17 (i) 291.58 69.38"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "otherBankBalances",
+   "value": 675.3,
+   "page": 266,
+   "lines": [
+    "(iii) Bank balances other than (ii) above 17 (ii) 675.30 603.57"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "nonControllingInterest",
+   "value": -0.01,
+   "page": 266,
+   "lines": [
+    "(c) Non-controlling interest (0.01) 0.01"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 4603.25,
+   "page": 266,
+   "lines": [
+    "(f ) Investments accounted for using the equity method 4603.25 4278.55"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "sharesOutstanding",
+   "value": 4130525289,
+   "page": 291,
+   "lines": [
+    "(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53"
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "productionKt",
+   "value": 19170,
+   "page": 4,
+   "lines": [
+    "19.17 million tonnes and saleable steel sales of around 18"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "revenueFromOperations",
+   "value": 110810.84,
+   "page": 271,
+   "lines": [
+    "Revenue from operations 35 110810.84 102479.06"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "profitBeforeTax",
+   "value": 4505.51,
+   "page": 271,
+   "lines": [
+    "Profit before tax 4505.51 3251.53"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "financeCosts",
+   "value": 2158.15,
+   "page": 271,
+   "lines": [
+    "Finance costs 40 2158.15 2793.17"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "depreciationAndAmortisation",
+   "value": 5987.68,
+   "page": 271,
+   "lines": [
+    "Depreciation and amortisation expense 5987.68 5650.68"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "totalEquity",
+   "value": 60355.89,
+   "page": 270,
+   "lines": [
+    "(b) Other equity 23 56225.35 54775.08 / (c) Non-controlling interest 0.01 (0.01) / 60355.89 58905.60"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "borrowingsCurrent",
+   "value": 14450.26,
+   "page": 270,
+   "lines": [
+    "(i) Borrowings 29 14450.26 19710.17"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "borrowingsNonCurrent",
+   "value": 7219.03,
+   "page": 270,
+   "lines": [
+    "(i) Borrowings 24 7219.03 10100.95"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 721.78,
+   "page": 270,
+   "lines": [
+    "(ia) Lease liabilities 49.8 721.78 569.40"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 9536.64,
+   "page": 270,
+   "lines": [
+    "(ia) Lease liabilities 49.8 9536.64 6553.42"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "cashAndCashEquivalents",
+   "value": 28.66,
+   "page": 270,
+   "lines": [
+    "(ii) Cash and cash equivalents 17 (i) 28.66 291.58"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "otherBankBalances",
+   "value": 703.85,
+   "page": 270,
+   "lines": [
+    "(iii) Bank balances other than (ii) above 17 (ii) 703.85 675.30"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "nonControllingInterest",
+   "value": 0.01,
+   "page": 270,
+   "lines": [
+    "(c) Non-controlling interest 0.01 (0.01)"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 3825.33,
+   "page": 270,
+   "lines": [
+    "(f ) Investments accounted for using the equity method 44F 3825.33 4603.25"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "sharesOutstanding",
+   "value": 4130525289,
+   "page": 297,
+   "lines": [
+    "(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53"
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "productionKt",
+   "value": 19430,
+   "page": 5,
+   "lines": [
+    "rates, recording best-ever Crude Steel production of 19.43"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "revenueFromOperations",
+   "value": 70908.14,
+   "page": 187,
+   "lines": [
+    "Revenue from Operations 25 70,908.14 63,239.98"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "profitBeforeTax",
+   "value": 9422.22,
+   "page": 187,
+   "lines": [
+    "Profit before Tax Expense 9,422.22 7,416.25"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "financeCosts",
+   "value": 968.0,
+   "page": 187,
+   "lines": [
+    "Finance Costs 31 968.00 822.72"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 3145.3,
+   "page": 187,
+   "lines": [
+    "Depreciation and Amortisation Expense 32 3,145.30 2,887.99"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "totalEquity",
+   "value": 60283.41,
+   "page": 187,
+   "lines": [
+    "Other Equity 16 (b) 59,938.78 54,035.85 / Non-Controlling Interest 55.94 55.63 / 60,283.41 54,380.17"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "borrowingsCurrent",
+   "value": 4990.61,
+   "page": 187,
+   "lines": [
+    "Borrowings 22 4,990.61 4,544.37"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "borrowingsNonCurrent",
+   "value": 5307.78,
+   "page": 187,
+   "lines": [
+    "Borrowings 17 5,307.78 5,356.41"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 162.45,
+   "page": 187,
+   "lines": [
+    "Lease Liabilities 3(B) 162.45 146.31"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 942.11,
+   "page": 187,
+   "lines": [
+    "Lease Liabilities 3(B) 942.11 1,010.65"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 553.58,
+   "page": 187,
+   "lines": [
+    "Cash and Cash Equivalents 13 553.58 370.37"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "currentInvestments",
+   "value": 5484.8,
+   "page": 187,
+   "lines": [
+    "Investments 11 5,484.80 5,836.60"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "otherBankBalances",
+   "value": 229.63,
+   "page": 187,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 14 229.63 779.22"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "nonControllingInterest",
+   "value": 55.94,
+   "page": 187,
+   "lines": [
+    "Non-Controlling Interest 55.94 55.63"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 968.94,
+   "page": 187,
+   "lines": [
+    "Investments Accounted using Equity Method 4 968.94 876.01"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "sharesOutstanding",
+   "value": 288692005,
+   "page": 204,
+   "lines": [
+    "Equity Shares of ` 10 each fully paid-up 28,86,92,005 288.69 28,86,86,345 288.69"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "productionKt",
+   "value": 115840,
+   "page": 15,
+   "lines": [
+    "Production (MMT) / 80.92 / 115.84"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "revenueFromOperations",
+   "value": 88511.53,
+   "page": 259,
+   "lines": [
+    "Revenue from Operations 25 88,511.53 75,955.13"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "profitBeforeTax",
+   "value": 10927.19,
+   "page": 259,
+   "lines": [
+    "Profit before Tax Expense 10,927.19 7,528.13"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "financeCosts",
+   "value": 1871.71,
+   "page": 259,
+   "lines": [
+    "Finance Costs 31 1,871.71 1,650.54"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "depreciationAndAmortisation",
+   "value": 4644.46,
+   "page": 259,
+   "lines": [
+    "Depreciation and Amortisation Expense 32 4,644.46 4,014.95"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "totalEquity",
+   "value": 80712.44,
+   "page": 259,
+   "lines": [
+    "Other Equity 16 (b) 76,328.86 70,411.53 / Non-Controlling Interest 4,088.90 3,186.59 / 80,712.44 73,892.80"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "borrowingsCurrent",
+   "value": 7761.84,
+   "page": 259,
+   "lines": [
+    "Borrowings 22 7,761.84 7,250.22"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "borrowingsNonCurrent",
+   "value": 15018.82,
+   "page": 259,
+   "lines": [
+    "Borrowings 17 15,018.82 15,780.77"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 222.71,
+   "page": 259,
+   "lines": [
+    "Lease Liabilities 3(B) 222.71 202.98"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 751.72,
+   "page": 259,
+   "lines": [
+    "Lease Liabilities 3(B) 751.72 868.21"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "cashAndCashEquivalents",
+   "value": 354.48,
+   "page": 259,
+   "lines": [
+    "Cash and Cash Equivalents 13 354.48 467.21"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "currentInvestments",
+   "value": 3735.62,
+   "page": 259,
+   "lines": [
+    "Investments 11 3,735.62 2,859.07"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "otherBankBalances",
+   "value": 1029.87,
+   "page": 259,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 14 1,029.87 1,206.11"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "nonControllingInterest",
+   "value": 4088.9,
+   "page": 259,
+   "lines": [
+    "Non-Controlling Interest 4,088.90 3,186.59"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 319.41,
+   "page": 259,
+   "lines": [
+    "Investments Accounted using Equity Method 4 319.41 300.12"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "sharesOutstanding",
+   "value": 294679171,
+   "page": 280,
+   "lines": [
+    "Equity Shares of ` 10 each fully paid-up 29,46,79,171 294.68 29,46,77,410 294.68"
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "productionKt",
+   "value": 148850,
+   "page": 34,
+   "lines": [
+    "Grey cement production 148.85"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "revenueFromOperations",
+   "value": 20520.98,
+   "page": 138,
+   "lines": [
+    "Revenue from Operations 28 20,520.98 17,852.33"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "profitBeforeTax",
+   "value": 2959.2,
+   "page": 138,
+   "lines": [
+    "PROFIT BEFORE TAX 2,959.20 1,495.04"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "financeCosts",
+   "value": 258.34,
+   "page": 138,
+   "lines": [
+    "Finance Costs 34 258.34 262.87"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 1897.32,
+   "page": 138,
+   "lines": [
+    "Depreciation and Amortisation Expenses 7,8 & 9 1,897.32 1,660.67"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "totalEquity",
+   "value": 20744.04,
+   "page": 137,
+   "lines": [
+    "Total Equity 20,744.04 18,676.96"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "borrowingsCurrent",
+   "value": 761.84,
+   "page": 137,
+   "lines": [
+    "Borrowings 26 761.84 1,958.97"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "borrowingsNonCurrent",
+   "value": 713.08,
+   "page": 137,
+   "lines": [
+    "Borrowings 23 713.08 580.87"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 38.98,
+   "page": 137,
+   "lines": [
+    "Lease Liabilities 38.98 47.17"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 141.65,
+   "page": 137,
+   "lines": [
+    "Lease Liabilities 141.65 137.66"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 262.36,
+   "page": 137,
+   "lines": [
+    "Cash and Cash Equivalents 19 262.36 46.17"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "currentInvestments",
+   "value": 5264.04,
+   "page": 137,
+   "lines": [
+    "Investments 17 5,264.04 3,397.89"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "otherBankBalances",
+   "value": 159.45,
+   "page": 137,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 20 159.45 114.76"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "nonControllingInterest",
+   "value": 41.12,
+   "page": 137,
+   "lines": [
+    "Non Controlling Interest 41.12 40.56"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "sharesOutstanding",
+   "value": 36080748,
+   "page": 153,
+   "lines": [
+    "3,60,80,748 (As at 31.03.2023 : 3,60,80,748 ) Equity Shares of ₹10/- each fully"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "productionKt",
+   "value": 33976,
+   "page": 14,
+   "lines": [
+    "339.76 Lac Tonnes"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "revenueFromOperations",
+   "value": 19282.83,
+   "page": 193,
+   "lines": [
+    "Revenue from Operations 28 19,282.83 20,403.80"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "profitBeforeTax",
+   "value": 1311.51,
+   "page": 193,
+   "lines": [
+    "PROFIT BEFORE TAX 1,311.51 2,959.20"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "financeCosts",
+   "value": 204.96,
+   "page": 193,
+   "lines": [
+    "Finance Costs 34 204.96 258.34"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "depreciationAndAmortisation",
+   "value": 3006.78,
+   "page": 193,
+   "lines": [
+    "Depreciation and Amortisation Expenses 7,8 & 9 3,006.78 1,897.32"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "totalEquity",
+   "value": 21578.52,
+   "page": 193,
+   "lines": [
+    "Total Equity 21,578.52 20,744.04"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "borrowingsCurrent",
+   "value": 90.32,
+   "page": 193,
+   "lines": [
+    "Borrowings 26 90.32 761.84"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "borrowingsNonCurrent",
+   "value": 726.6,
+   "page": 193,
+   "lines": [
+    "Borrowings 23 726.60 713.08"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 44.91,
+   "page": 193,
+   "lines": [
+    "Lease Liabilities 44.91 38.98"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 184.3,
+   "page": 193,
+   "lines": [
+    "Lease Liabilities 184.30 141.65"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "cashAndCashEquivalents",
+   "value": 141.15,
+   "page": 193,
+   "lines": [
+    "Cash and Cash Equivalents 19 141.15 262.36"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "currentInvestments",
+   "value": 6452.56,
+   "page": 193,
+   "lines": [
+    "Investments 17 6,452.56 5,264.04"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "otherBankBalances",
+   "value": 152.43,
+   "page": 193,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 20 152.43 159.45"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "nonControllingInterest",
+   "value": 40.77,
+   "page": 193,
+   "lines": [
+    "Non Controlling Interest 40.77 41.12"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "sharesOutstanding",
+   "value": 36080748,
+   "page": 211,
+   "lines": [
+    "75.00 75.00 / Issued, Subscribed and Paid-up / 3,60,80,748 (As at 31st March, 2024: 3,60,80,748 ) / Equity Shares of ` 10/- each fully paid-up"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "productionKt",
+   "value": 33520,
+   "page": 36,
+   "lines": [
+    "Total - 335.2 Lakh Tonnes"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "revenueFromOperations",
+   "value": 20943.47,
+   "page": 188,
+   "lines": [
+    "Revenue from Operations 28 20,943.47 19,282.83"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "profitBeforeTax",
+   "value": 2293.01,
+   "page": 188,
+   "lines": [
+    "PROFIT BEFORE TAX 2,293.01 1,311.51"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "financeCosts",
+   "value": 211.72,
+   "page": 188,
+   "lines": [
+    "Finance Costs 34 211.72 204.96"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "depreciationAndAmortisation",
+   "value": 2793.96,
+   "page": 188,
+   "lines": [
+    "Depreciation and Amortisation Expenses 7,8 & 9 2,793.96 3,006.78"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "totalEquity",
+   "value": 23314.11,
+   "page": 188,
+   "lines": [
+    "Total Equity 23,314.11 21,578.52"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "borrowingsCurrent",
+   "value": 864.84,
+   "page": 188,
+   "lines": [
+    "Borrowings 26 864.84 90.32"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "borrowingsNonCurrent",
+   "value": 728.88,
+   "page": 188,
+   "lines": [
+    "Borrowings 23 728.88 726.60"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 13.35,
+   "page": 188,
+   "lines": [
+    "Lease Liabilities 13.35 44.91"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 261.07,
+   "page": 188,
+   "lines": [
+    "Lease Liabilities 261.07 184.30"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "cashAndCashEquivalents",
+   "value": 114.92,
+   "page": 188,
+   "lines": [
+    "Cash and Cash Equivalents 19 114.92 141.15"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "currentInvestments",
+   "value": 8352.6,
+   "page": 188,
+   "lines": [
+    "Investments 17 8,352.60 6,452.56"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "otherBankBalances",
+   "value": 226.87,
+   "page": 188,
+   "lines": [
+    "Bank Balances other than Cash and Cash Equivalents 20 226.87 152.43"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "nonControllingInterest",
+   "value": 46.58,
+   "page": 188,
+   "lines": [
+    "Non-Controlling Interest 46.58 40.77"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "sharesOutstanding",
+   "value": 36080748,
+   "page": 206,
+   "lines": [
+    "3,60,80,748 (As at 31st March, 2025: 3,60,80,748) Equity Shares of"
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "productionKt",
+   "value": 33380,
+   "page": 62,
+   "lines": [
+    "33.38 Million Tonnes"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "revenueFromOperations",
+   "value": 13149.15,
+   "page": 217,
+   "lines": [
+    "I Revenue from operations 29 13,149.15 14,256.85"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "profitBeforeTax",
+   "value": 2712.08,
+   "page": 217,
+   "lines": [
+    "VIII Profit before tax (V-VI + VII) 2,712.08 1,845.16"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "financeCosts",
+   "value": 17.21,
+   "page": 217,
+   "lines": [
+    "(e) Finance costs 34 17.21 12.92"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 761.27,
+   "page": 217,
+   "lines": [
+    "(i) Property Plant and Equipment - Depreciation 5 728.69 584.24",
+    "(iii) Intangible Assets - Amortisation 7 32.58 31.25"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "totalEquity",
+   "value": 14388.09,
+   "page": 216,
+   "lines": [
+    "Total equity 14,388.09 13,126.37"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "borrowingsCurrent",
+   "value": 39.16,
+   "page": 216,
+   "lines": [
+    "(i) Borrowings 21 39.16 47.75"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 6.22,
+   "page": 216,
+   "lines": [
+    "(ii) Lease liabilities 20 6.22 5.87"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 51.0,
+   "page": 216,
+   "lines": [
+    "(i) Lease liabilities 20 51.00 50.99"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 43.49,
+   "page": 216,
+   "lines": [
+    "(iii) Cash and cash equivalents 16 43.49 63.29"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "currentInvestments",
+   "value": 172.91,
+   "page": 216,
+   "lines": [
+    "(i) Investments 9 172.91 145.58"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "otherBankBalances",
+   "value": 2531.66,
+   "page": 216,
+   "lines": [
+    "(iv) Bank balances other than (iii) above 16 2,531.66 2,054.21"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 168.65,
+   "page": 216,
+   "lines": [
+    "(a) Investments in joint ventures 9 168.65 213.14"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "sharesOutstanding",
+   "value": 1836631787,
+   "page": 247,
+   "lines": [
+    "Balance as at 01.04.2022 1,83,66,31,787 918.32"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "productionKt",
+   "value": 463.428,
+   "page": 16,
+   "lines": [
+    "(c) Aluminium Smelter plant achieved highest ever cast metal production of 4,63,428 MT in the financial year 2023-24."
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "revenueFromOperations",
+   "value": 17843.05,
+   "page": 257,
+   "lines": [
+    "I Revenue from operations 28 17,843.05 16,787.63"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "profitBeforeTax",
+   "value": 7748.7,
+   "page": 257,
+   "lines": [
+    "VIII Profit before tax (V-VI + VII) 7,748.70 7,078.37"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "financeCosts",
+   "value": 99.8,
+   "page": 257,
+   "lines": [
+    "(e) Fin ance costs 33 99.80 58.97"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "depreciationAndAmortisation",
+   "value": 751.06,
+   "page": 257,
+   "lines": [
+    "(i) P roperty Plant and Equipment - Depreciation 5 697.47 650.00",
+    "(iii) I ntangible Assets - Amortisation 7 53.59 49.06"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "totalEquity",
+   "value": 21603.71,
+   "page": 256,
+   "lines": [
+    "Total equity 21,603.71 17,805.44"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 7.43,
+   "page": 256,
+   "lines": [
+    "(ii) L ease liabilities 19 7.43 6.58"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 52.4,
+   "page": 256,
+   "lines": [
+    "(i) L ease liabilities 19 52.40 50.94"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "cashAndCashEquivalents",
+   "value": 153.45,
+   "page": 256,
+   "lines": [
+    "(iii) C ash and cash equivalents 16 153.45 121.40"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "currentInvestments",
+   "value": 292.93,
+   "page": 256,
+   "lines": [
+    "(i) Investments 9 292.93 514.92"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "otherBankBalances",
+   "value": 8254.29,
+   "page": 256,
+   "lines": [
+    "(iv) B ank balances other than (iii) above 16 8,254.29 5,305.33"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 240.53,
+   "page": 256,
+   "lines": [
+    "(e) I nvestment Accounted for using Equity Method 9 240.53 259.26"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "sharesOutstanding",
+   "value": 1836631787,
+   "page": 285,
+   "lines": [
+    "1,83,66,31,787 fully paid-up equity shares of ₹ 5 each"
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "productionKt",
+   "value": 471.701,
+   "page": 29,
+   "lines": [
+    "Aluminium MT 4,71,701 4,60,137"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueFromOperations",
+   "value": 143727,
+   "page": 7,
+   "lines": [
+    "Revenue from operations 27 1,41,793 1,45,404",
+    "Other operating income 28 1,934 1,904"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "profitBeforeTax",
+   "value": 20363,
+   "page": 7,
+   "lines": [
+    "Profit before tax 20,363 20,276"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "financeCosts",
+   "value": 9465,
+   "page": 7,
+   "lines": [
+    "Finance costs 34 9,465 6,225"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "depreciationAndAmortisation",
+   "value": 10723,
+   "page": 7,
+   "lines": [
+    "Depreciation, depletion and amortisation expense 6 10,723 10,555"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "totalEquity",
+   "value": 42069,
+   "page": 7,
+   "lines": [
+    "Total Equity 42,069 49,427"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "borrowingsCurrent",
+   "value": 21125,
+   "page": 7,
+   "lines": [
+    "Borrowings 19B 21,125 22,706"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "borrowingsNonCurrent",
+   "value": 50633,
+   "page": 7,
+   "lines": [
+    "Borrowings 19A 50,633 43,476"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "leaseLiabilitiesCurrent",
+   "value": 477,
+   "page": 7,
+   "lines": [
+    "Lease liabilities 23 477 302"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "leaseLiabilitiesNonCurrent",
+   "value": 536,
+   "page": 7,
+   "lines": [
+    "Lease liabilities 23 536 144"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "cashAndCashEquivalents",
+   "value": 2812,
+   "page": 7,
+   "lines": [
+    "Cash and cash equivalents 13 2,812 6,926"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "currentInvestments",
+   "value": 10882,
+   "page": 7,
+   "lines": [
+    "Investments 7B 10,882 12,636"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "otherBankBalances",
+   "value": 1515,
+   "page": 7,
+   "lines": [
+    "Other bank balances 14 1,515 2,328"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "nonControllingInterest",
+   "value": 11347,
+   "page": 7,
+   "lines": [
+    "Non-controlling interests 17 11,347 10,004"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "value": 3,
+   "page": 26,
+   "lines": [
+    "1 (listed holding)",
+    "2 (listed holding)",
+    "2 (listed holding)",
+    "0 (listed holding)",
+    "0 (listed holding)",
+    "-2 (less impairment)"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "sharesOutstanding",
+   "value": 3720000000,
+   "page": 28,
+   "lines": [
+    "Equity shares of C 1 each with voting rights a, b 372 372 372 372"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Zinc metal",
+   "value": 21483,
+   "page": 23,
+   "lines": [
+    "Zinc metal 21,483 29,002"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Lead metal",
+   "value": 4889,
+   "page": 23,
+   "lines": [
+    "Lead metal 4,889 4,821"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Silver metals and bars",
+   "value": 5503,
+   "page": 23,
+   "lines": [
+    "Silver metals and bars 5,503 4,577"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Oil",
+   "value": 14873,
+   "page": 23,
+   "lines": [
+    "Oil 14,873 12,448"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Gas",
+   "value": 2885,
+   "page": 23,
+   "lines": [
+    "Gas 2,885 2,807"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Aluminium products",
+   "value": 46943,
+   "page": 23,
+   "lines": [
+    "Aluminium products 46,943 52,356"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Copper products",
+   "value": 19328,
+   "page": 23,
+   "lines": [
+    "Copper products 19,328 17,070"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Iron ore",
+   "value": 5400,
+   "page": 23,
+   "lines": [
+    "Iron ore 5,400 2,328"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Metallurgical coke",
+   "value": 232,
+   "page": 23,
+   "lines": [
+    "Metallurgical coke 232 463"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Pig iron",
+   "value": 4089,
+   "page": 23,
+   "lines": [
+    "Pig iron 4,089 4,059"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Power",
+   "value": 4574,
+   "page": 23,
+   "lines": [
+    "Power 4,574 5,288"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Steel products",
+   "value": 6438,
+   "page": 23,
+   "lines": [
+    "Steel products 6,438 6,272"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Ferro alloys",
+   "value": 806,
+   "page": 23,
+   "lines": [
+    "Ferro alloys 806 768"
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "revenueByCommodity.Others",
+   "value": 5070,
+   "page": 23,
+   "lines": [
+    "Others 5,070 3,725"
+   ]
+  }
+ ],
+ "nils": [
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "borrowingsNonCurrent",
+   "quotes": [
+    {
+     "quote": "The Company does not have any borrowings/debt except bill discounting (refer Note 20).",
+     "page": 281
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "nonControllingInterest",
+   "quotes": [
+    {
+     "quote": "The Company does not have any subsidiaries or associates.",
+     "page": 150
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares having par value of ₹ 5 each.",
+     "page": 252
+    }
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2025.",
+     "page": 455
+    }
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of Equity Shares",
+     "page": 228
+    }
+   ]
+  },
+  {
+   "record": "VEDL-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "Authorised preference share capital",
+     "page": 227
+    },
+    {
+     "quote": "B) Issued, subscribed and paid up",
+     "page": 227
+    },
+    {
+     "quote": "Equity shares of ₹1 each with voting rights",
+     "page": 227
+    },
+    {
+     "quote": "Total 391 391 372 372",
+     "page": 227
+    }
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2024.",
+     "page": 481
+    }
+   ]
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2026.",
+     "page": 472
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "currentInvestments",
+   "quotes": [
+    {
+     "quote": "(i) Trade receivables",
+     "page": 230
+    },
+    {
+     "quote": "(ii) Cash and cash equivalents",
+     "page": 230
+    },
+    {
+     "quote": "(iii) Bank balances other than (ii) above",
+     "page": 230
+    },
+    {
+     "quote": "(iv) Loans",
+     "page": 230
+    },
+    {
+     "quote": "(v) Other financial assets",
+     "page": 230
+    },
+    {
+     "quote": "Equity instruments - 313.70 - - 239.79 -",
+     "page": 265
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "Authorised capital",
+     "page": 254
+    },
+    {
+     "quote": "(5000000000 equity shares of ₹10 each) 5000.00 5000.00",
+     "page": 254
+    },
+    {
+     "quote": "Issued and subscribed capital & fully paid-up",
+     "page": 254
+    },
+    {
+     "quote": "(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53",
+     "page": 254
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "currentInvestments",
+   "quotes": [
+    {
+     "quote": "(i) Trade receivables",
+     "page": 266
+    },
+    {
+     "quote": "(ii) Cash and cash equivalents",
+     "page": 266
+    },
+    {
+     "quote": "(iii) Bank balances other than (ii) above",
+     "page": 266
+    },
+    {
+     "quote": "(iv) Loans",
+     "page": 266
+    },
+    {
+     "quote": "(v) Other financial assets",
+     "page": 266
+    },
+    {
+     "quote": "Equity instruments - 375.57 - - 313.70 -",
+     "page": 302
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "Authorised capital",
+     "page": 291
+    },
+    {
+     "quote": "(5000000000 equity shares of ₹10 each) 5000.00 5000.00",
+     "page": 291
+    },
+    {
+     "quote": "Issued and subscribed capital & fully paid-up",
+     "page": 291
+    },
+    {
+     "quote": "(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53",
+     "page": 291
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "currentInvestments",
+   "quotes": [
+    {
+     "quote": "(i) Trade receivables",
+     "page": 270
+    },
+    {
+     "quote": "(ii) Cash and cash equivalents",
+     "page": 270
+    },
+    {
+     "quote": "(iii) Bank balances other than (ii) above",
+     "page": 270
+    },
+    {
+     "quote": "(iv) Loans",
+     "page": 270
+    },
+    {
+     "quote": "(v) Other financial assets",
+     "page": 270
+    },
+    {
+     "quote": "Equity instruments - 516.99 - - 375.57 -",
+     "page": 308
+    }
+   ]
+  },
+  {
+   "record": "SAIL-FY26",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "Authorised capital",
+     "page": 297
+    },
+    {
+     "quote": "(5000000000 equity shares of ₹10 each) 5000.00 5000.00",
+     "page": 297
+    },
+    {
+     "quote": "Issued and subscribed capital & fully paid-up",
+     "page": 297
+    },
+    {
+     "quote": "(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53",
+     "page": 297
+    }
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of Equity Shares",
+     "page": 205
+    }
+   ]
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of Equity Shares",
+     "page": 280
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares",
+     "page": 153
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "quotes": [
+    {
+     "quote": "The Company does not have associates or joint ventures.",
+     "page": 103
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares",
+     "page": 211
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "quotes": [
+    {
+     "quote": "The Company does not have associates or joint ventures.",
+     "page": 153
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares",
+     "page": 206
+    }
+   ]
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "field": "investmentsInAssociatesAndJointVentures",
+   "quotes": [
+    {
+     "quote": "had not commenced its operations and further no capital contribution or transactions were undertaken",
+     "page": 223
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "borrowingsNonCurrent",
+   "quotes": [
+    {
+     "quote": "The Company does not have any borrowings/debt except bill discounting (refer Note 21).",
+     "page": 275
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "nonControllingInterest",
+   "quotes": [
+    {
+     "quote": "The Company does not have any subsidiaries or associates",
+     "page": 142
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares having par value of ₹ 5 each.",
+     "page": 247
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "borrowingsCurrent",
+   "quotes": [
+    {
+     "quote": "(i) Borrowings 20 - 124.22",
+     "page": 256
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "borrowingsNonCurrent",
+   "quotes": [
+    {
+     "quote": "The Company does not have any borrowings/debt except bill discounting (refer Note 20).",
+     "page": 313
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "nonControllingInterest",
+   "quotes": [
+    {
+     "quote": "The Company does not have any subsidiary as on date.",
+     "page": 158
+    }
+   ]
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "The Company has only one class of equity shares having par value of ₹ 5 each.",
+     "page": 285
+    }
+   ]
+  },
+  {
+   "record": "VEDL-FY24",
+   "field": "preferenceCapital",
+   "quotes": [
+    {
+     "quote": "Authorised preference share capital",
+     "page": 28
+    },
+    {
+     "quote": "B) Issued, subscribed and paid up",
+     "page": 28
+    },
+    {
+     "quote": "Equity shares of ₹1 each with voting rights",
+     "page": 28
+    },
+    {
+     "quote": "Total 372 372 372 372",
+     "page": 28
+    }
+   ]
+  }
+ ],
+ "prices": [
+  {
+   "record": "TATASTEEL-FY24",
+   "close": 155.85,
+   "isin": "INE081A01020",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "SAIL-FY24",
+   "close": 134.25,
+   "isin": "INE114A01011",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "close": 9749.15,
+   "isin": "INE481G01011",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "close": 25682.85,
+   "isin": "INE070A01015",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "close": 152.55,
+   "isin": "INE139A01034",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "VEDL-FY24",
+   "close": 271.65,
+   "isin": "INE205A01025",
+   "slotId": "MAT-PRICE-20240328"
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "close": 154.24,
+   "isin": "INE081A01020",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "SAIL-FY25",
+   "close": 115.18,
+   "isin": "INE114A01011",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "close": 11509.55,
+   "isin": "INE481G01011",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "close": 30502.95,
+   "isin": "INE070A01015",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "close": 175.53,
+   "isin": "INE139A01034",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "VEDL-FY25",
+   "close": 463.4,
+   "isin": "INE205A01025",
+   "slotId": "MAT-PRICE-20250328"
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "close": 191.86,
+   "isin": "INE081A01020",
+   "slotId": "MAT-PRICE-20260330"
+  },
+  {
+   "record": "SAIL-FY26",
+   "close": 151.42,
+   "isin": "INE114A01011",
+   "slotId": "MAT-PRICE-20260330"
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "close": 10745.0,
+   "isin": "INE481G01011",
+   "slotId": "MAT-PRICE-20260330"
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "close": 23020.0,
+   "isin": "INE070A01015",
+   "slotId": "MAT-PRICE-20260330"
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "close": 386.1,
+   "isin": "INE139A01034",
+   "slotId": "MAT-PRICE-20260330"
+  },
+  {
+   "record": "VEDL-FY26",
+   "close": 654.8,
+   "isin": "INE205A01025",
+   "slotId": "MAT-PRICE-20260330"
+  }
+ ],
+ "series": [
+  {
+   "id": "PINK_ALUMINIUM",
+   "cells": "BK718:BK801",
+   "months": 84
+  },
+  {
+   "id": "PINK_ZINC",
+   "cells": "BQ718:BQ801",
+   "months": 84
+  },
+  {
+   "id": "PINK_COPPER",
+   "cells": "BM718:BM801",
+   "months": 84
+  },
+  {
+   "id": "PINK_LEAD",
+   "cells": "BN718:BN801",
+   "months": 84
+  },
+  {
+   "id": "PINK_SILVER",
+   "cells": "BT718:BT801",
+   "months": 84
+  },
+  {
+   "id": "PINK_IRON_ORE",
+   "cells": "BL718:BL801",
+   "months": 84
+  },
+  {
+   "id": "PINK_BRENT",
+   "cells": "C718:C801",
+   "months": 84
+  },
+  {
+   "id": "PINK_LNG_JAPAN",
+   "cells": "J718:J801",
+   "months": 84
+  },
+  {
+   "id": "WPI_1314040000",
+   "cells": "CJ566:FO566",
+   "months": 84
+  },
+  {
+   "id": "WPI_1314050000",
+   "cells": "CJ571:FO571",
+   "months": 84
+  },
+  {
+   "id": "WPI_1313050000",
+   "cells": "CJ533:FO533",
+   "months": 84
+  },
+  {
+   "id": "WPI_1314020001",
+   "cells": "CJ561:FO561",
+   "months": 84
+  },
+  {
+   "id": "WPI_1314010002",
+   "cells": "CJ555:FO555",
+   "months": 84
+  }
+ ],
+ "inputs": [
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-001",
+   "frozen": 55,
+   "rebuilt": 55.0
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-002",
+   "frozen": 29940,
+   "rebuilt": 29940
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-003",
+   "frozen": 7.087592056893116,
+   "rebuilt": 7.087592056893116
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-004",
+   "frozen": 3.543177428319862,
+   "rebuilt": 3.543177428319862
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-005",
+   "frozen": 5.361311457646486,
+   "rebuilt": 5.361311457646486
+  },
+  {
+   "record": "TATASTEEL-FY24",
+   "input": "MM-008",
+   "frozen": 16.690192635421536,
+   "rebuilt": 16.690192635421536
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-001",
+   "frozen": 33.33,
+   "rebuilt": 33.33
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-002",
+   "frozen": 30920,
+   "rebuilt": 30920
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-003",
+   "frozen": 11.977143485722754,
+   "rebuilt": 11.977143485722754
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-004",
+   "frozen": 8.462796602143506,
+   "rebuilt": 8.462796602143506
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-005",
+   "frozen": 3.621795863634019,
+   "rebuilt": 3.621795863634019
+  },
+  {
+   "record": "TATASTEEL-FY25",
+   "input": "MM-008",
+   "frozen": 10.480608804612926,
+   "rebuilt": 10.480608804612926
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-001",
+   "frozen": 16.67,
+   "rebuilt": 16.67
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-002",
+   "frozen": 31670,
+   "rebuilt": 31670
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-003",
+   "frozen": 15.115994257601686,
+   "rebuilt": 15.115994257601686
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-004",
+   "frozen": 11.794197993262001,
+   "rebuilt": 11.794197993262001
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-005",
+   "frozen": 2.6326872471164364,
+   "rebuilt": 2.6326872471164364
+  },
+  {
+   "record": "TATASTEEL-FY26",
+   "input": "MM-008",
+   "frozen": 9.132089310955406,
+   "rebuilt": 9.132089310955406
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-001",
+   "frozen": 55,
+   "rebuilt": 55.0
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-002",
+   "frozen": 19240,
+   "rebuilt": 19240
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-003",
+   "frozen": 11.211071574203158,
+   "rebuilt": 11.211071574203158
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-004",
+   "frozen": 6.9957167268154565,
+   "rebuilt": 6.9957167268154565
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-005",
+   "frozen": 3.074532505391889,
+   "rebuilt": 3.074532505391889
+  },
+  {
+   "record": "SAIL-FY24",
+   "input": "MM-008",
+   "frozen": 7.400265447283485,
+   "rebuilt": 7.400265447283485
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-001",
+   "frozen": 33.33,
+   "rebuilt": 33.33
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-002",
+   "frozen": 19170,
+   "rebuilt": 19170
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-003",
+   "frozen": 11.412458310995437,
+   "rebuilt": 11.412458310995437
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-004",
+   "frozen": 6.307104562480163,
+   "rebuilt": 6.307104562480163
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-005",
+   "frozen": 3.157994011310449,
+   "rebuilt": 3.157994011310449
+  },
+  {
+   "record": "SAIL-FY25",
+   "input": "MM-008",
+   "frozen": 6.80734531744176,
+   "rebuilt": 6.80734531744176
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-001",
+   "frozen": 16.67,
+   "rebuilt": 16.67
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-002",
+   "frozen": 19430,
+   "rebuilt": 19430
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-003",
+   "frozen": 11.417059919408606,
+   "rebuilt": 11.417059919408606
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-004",
+   "frozen": 7.220849641756498,
+   "rebuilt": 7.220849641756498
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-005",
+   "frozen": 2.5236623156124174,
+   "rebuilt": 2.5236623156124174
+  },
+  {
+   "record": "SAIL-FY26",
+   "input": "MM-008",
+   "frozen": 7.162730898548138,
+   "rebuilt": 7.162730898548138
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-001",
+   "frozen": 76.67,
+   "rebuilt": 76.67
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-002",
+   "frozen": 115840,
+   "rebuilt": 115840
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-003",
+   "frozen": 19.08880983198826,
+   "rebuilt": 19.08880983198826
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-004",
+   "frozen": 14.493998579367119,
+   "rebuilt": 14.493998579367119
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-005",
+   "frozen": 0.8424463928980933,
+   "rebuilt": 0.8424463928980933
+  },
+  {
+   "record": "ULTRACEMCO-FY24",
+   "input": "MM-008",
+   "frozen": 21.122331174168043,
+   "rebuilt": 21.122331174168043
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-001",
+   "frozen": 53.33,
+   "rebuilt": 53.33
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-002",
+   "frozen": 131640,
+   "rebuilt": 131640
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-003",
+   "frozen": 17.370281638646393,
+   "rebuilt": 17.370281638646393
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-004",
+   "frozen": 9.366469588544229,
+   "rebuilt": 9.366469588544229
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-005",
+   "frozen": 1.8268056833530146,
+   "rebuilt": 1.8268056833530146
+  },
+  {
+   "record": "ULTRACEMCO-FY25",
+   "input": "MM-008",
+   "frozen": 27.49986799881686,
+   "rebuilt": 27.499867998816857
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-001",
+   "frozen": 45,
+   "rebuilt": 45.0
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-002",
+   "frozen": 148850,
+   "rebuilt": 148850
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-003",
+   "frozen": 19.707443764671112,
+   "rebuilt": 19.707443764671112
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-004",
+   "frozen": 12.2515579721278,
+   "rebuilt": 12.2515579721278
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-005",
+   "frozen": 1.3618414112877335,
+   "rebuilt": 1.3618414112877335
+  },
+  {
+   "record": "ULTRACEMCO-FY26",
+   "input": "MM-008",
+   "frozen": 19.4955128621722,
+   "rebuilt": 19.495512862172202
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-001",
+   "frozen": 76.67,
+   "rebuilt": 76.67
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-002",
+   "frozen": 33976,
+   "rebuilt": 33976
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-003",
+   "frozen": 24.925027947008378,
+   "rebuilt": 24.925027947008378
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-004",
+   "frozen": 14.364280774782038,
+   "rebuilt": 14.364280774782038
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-005",
+   "frozen": 0.3236745482769812,
+   "rebuilt": 0.3236745482769812
+  },
+  {
+   "record": "SHREECEM-FY24",
+   "input": "MM-008",
+   "frozen": 17.36820047414396,
+   "rebuilt": 17.368200474143965
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-001",
+   "frozen": 53.33,
+   "rebuilt": 53.33
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-002",
+   "frozen": 33520,
+   "rebuilt": 33520
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-003",
+   "frozen": 23.45739707294002,
+   "rebuilt": 23.45739707294002
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-004",
+   "frozen": 6.702733522949526,
+   "rebuilt": 6.702733522949526
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-005",
+   "frozen": 0.23127839495937658,
+   "rebuilt": 0.23127839495937658
+  },
+  {
+   "record": "SHREECEM-FY25",
+   "input": "MM-008",
+   "frozen": 23.113936930450453,
+   "rebuilt": 23.113936930450457
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-001",
+   "frozen": 45,
+   "rebuilt": 45.0
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-002",
+   "frozen": 33380,
+   "rebuilt": 33380
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-003",
+   "frozen": 25.29996223166457,
+   "rebuilt": 25.29996223166457
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-004",
+   "frozen": 9.946410666243088,
+   "rebuilt": 9.946410666243088
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-005",
+   "frozen": 0.35256638905087856,
+   "rebuilt": 0.35256638905087856
+  },
+  {
+   "record": "SHREECEM-FY26",
+   "input": "MM-008",
+   "frozen": 14.438489871270068,
+   "rebuilt": 14.438489871270068
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-001",
+   "frozen": 55,
+   "rebuilt": 55.0
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-002",
+   "frozen": 463.428,
+   "rebuilt": 463.428
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-003",
+   "frozen": 26.545898404079352,
+   "rebuilt": 26.545898404079352
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-004",
+   "frozen": 18.84287101978878,
+   "rebuilt": 18.84287101978878
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-005",
+   "frozen": 0.027611615328199484,
+   "rebuilt": 0.027611615328199484
+  },
+  {
+   "record": "NATIONALUM-FY24",
+   "input": "MM-008",
+   "frozen": 7.9440398992382315,
+   "rebuilt": 7.9440398992382315
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-001",
+   "frozen": 70,
+   "rebuilt": 70.0
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-002",
+   "frozen": 460.137,
+   "rebuilt": 460.137
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-003",
+   "frozen": 46.679608735717906,
+   "rebuilt": 46.679608735717906
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-004",
+   "frozen": 39.680149973481115,
+   "rebuilt": 39.680149973481115
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-005",
+   "frozen": 0.02319177173191772,
+   "rebuilt": 0.02319177173191772
+  },
+  {
+   "record": "NATIONALUM-FY25",
+   "input": "MM-008",
+   "frozen": 4.022836730796157,
+   "rebuilt": 4.022836730796157
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-001",
+   "frozen": 78.33,
+   "rebuilt": 78.33
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-002",
+   "frozen": 471.701,
+   "rebuilt": 471.701
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-003",
+   "frozen": 48.19557194537929,
+   "rebuilt": 48.19557194537929
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-004",
+   "frozen": 36.22907428795109,
+   "rebuilt": 36.22907428795109
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-005",
+   "frozen": 0.006957332700742829,
+   "rebuilt": 0.006957332700742829
+  },
+  {
+   "record": "NATIONALUM-FY26",
+   "input": "MM-008",
+   "frozen": 8.17312435706827,
+   "rebuilt": 8.173124357068271
+  },
+  {
+   "record": "VEDL-FY24",
+   "input": "MM-001",
+   "frozen": 54.95,
+   "rebuilt": 54.95
+  },
+  {
+   "record": "VEDL-FY24",
+   "input": "MM-003",
+   "frozen": 28.213905529232502,
+   "rebuilt": 28.213905529232502
+  },
+  {
+   "record": "VEDL-FY24",
+   "input": "MM-004",
+   "frozen": 25.97352838732149,
+   "rebuilt": 25.97352838732149
+  },
+  {
+   "record": "VEDL-FY24",
+   "input": "MM-005",
+   "frozen": 1.7945550048087593,
+   "rebuilt": 1.7945550048087593
+  },
+  {
+   "record": "VEDL-FY24",
+   "input": "MM-008",
+   "frozen": 4.2286207491800445,
+   "rebuilt": 4.2286207491800445
+  },
+  {
+   "record": "VEDL-FY25",
+   "input": "MM-001",
+   "frozen": 61.6,
+   "rebuilt": 61.6
+  },
+  {
+   "record": "VEDL-FY25",
+   "input": "MM-003",
+   "frozen": 31.30524031169918,
+   "rebuilt": 31.30524031169918
+  },
+  {
+   "record": "VEDL-FY25",
+   "input": "MM-004",
+   "frozen": 28.533647693870744,
+   "rebuilt": 28.533647693870744
+  },
+  {
+   "record": "VEDL-FY25",
+   "input": "MM-005",
+   "frozen": 1.5700712093052394,
+   "rebuilt": 1.5700712093052394
+  },
+  {
+   "record": "VEDL-FY25",
+   "input": "MM-008",
+   "frozen": 5.262789925621984,
+   "rebuilt": 5.262789925621984
+  }
+ ]
+}

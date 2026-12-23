@@ -30082,4 +30082,10 @@ Next free line: §16.650.
 - Audit, by the agent on its own read and not independent: 6 of 17 records matched line by line against the pinned filings (35 %), with every figure agreeing. One page citation was wrong and is corrected (National Aluminium FY25 preference capital, p251 to p252), and nine nil records now quote the printed lines.
 - Not adjudicated: `V-01` to `V-13` are open, the registry stays `PENDING_VERIFICATION`, and nothing is CERTIFIED or routable. No entry was added to `wave3-e06-corpus-spec.json`, which covers the four Wave-3 engines only.
 
-Next free line: §16.661.
+## 16.661 — Gate Revision 18: materials (IES-020) v3.0.0 requires every input but reserve life (PA session replies, 2026-12-23)
+
+- The remaining checks found that a missing input was skipped and its weight shared out. Leaving `MM-002` out lifted 6 of 15 single-commodity composites although declaring it NOT_APPLICABLE was refused, and the PA chose "Fix this one first". The re-check then found that leaving `MM-008` out lifted 12 composites, five of them to at least the score the earlier valuation ladder would give, and the PA chose "Require all figures".
+- `MaterialsScoreEngineV3` now refuses a missing `MM-001`, `MM-003`, `MM-004`, `MM-005` or `MM-008`, and a missing `MM-002` for steel, cement and aluminium. `MM-006` stays optional (`OD-4`). `PA-W11-SCORE-08` §7 records the ruling. No calibration, threshold or frozen composite changes.
+- `PA-W11-VER-01` moves to Gate Revision 18, digest `07046043e4e9e8988d0562f72090ed7c5eea1f15c8f5ee276de173a0b20f7e35` (Revision 17 archived). Manifest Revision 22 moves the scorer alone; acceptance, ladder and validation rebuild unchanged. Ten engines are entered. This entry verifies and certifies nothing.
+
+Next free line: §16.662.

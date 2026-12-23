@@ -1184,7 +1184,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom verification (PA-W11-VER-01 Rev 16, 2026-12-23): sector.telecom flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 (VERIFIED WITH LIMITATIONS; TL-001 bound 4.8 / TL-004 bound 2.2 / coverage bound 0 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Nine v3 entries VERIFIED; materials remains PENDING_VERIFICATION.
-    approvedBlob: 'ea2b316c26c2614b417d71ac079aab84d34a122c',
+    // Materials verification (SS16.662, 2026-12-23, PA-W11-VER-01 Rev 18): sector.materials flipped PENDING_VERIFICATION -> VERIFIED under VR materials-2026-12-23 (VERIFIED WITH LIMITATIONS; every input but reserve life is required, PA-W11-SCORE-08 §7; reserve life is optional and in no record, bound 5.8); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All ten v3 entries VERIFIED.
+    approvedBlob: '70fb5a40a6a3063cbd89955a8eb36d44b7d81d2e',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1317,8 +1318,10 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a
   // NOT_APPLICABLE MM-002 limited to diversified.
+  // PA-W11-SCORE-08 §7 (2026-12-23, Manifest Revision 22) re-pins the scorer alone: every input except
+  // MM-006 (reserve life) is required.
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    '7d976732b4388a757cf098e22a4ee7b9af2b7f37',
+    'd7eb6efcf20ce600b78373867764b53dfb22527b',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
     'ffe69e1188d07b1dbea198df25a35e4feb5a5071',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
