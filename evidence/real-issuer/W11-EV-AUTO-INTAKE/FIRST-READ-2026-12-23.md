@@ -1,6 +1,7 @@
 # Auto `E-06`: first read of the filings
 
-**Status: first read done, 2026-12-23. Nothing is scored or frozen. A second read by someone else is still required.**
+**Status: read once and scored for personal use, 2026-12-23. No second read is planned (user decision).** To see the scores, run
+`npx tsx scripts/auto-scores.ts` from `iips-platform`. The inputs are in `auto-inputs.json`.
 Source: branch `evidence/auto-intake-raw`, commit `4fcd5e27578272eee65a8f19b2c6a64f861d2421`, 16 files. Every file was
 re-hashed from GitHub and matches the operator's SHA-256.
 
@@ -40,7 +41,7 @@ All years use consolidated accounts, except Atul (standalone) and the Maruti R&D
    the basis used for FY25 and FY26. **Disclosed and not used:** the same report (PDF p. 8) says overall capability is
    "about 2.35 million", which would give 84.5% (scores 75).
 
-## For the second reader
+## Close calls worth knowing
 
 - **Tata R&D** is calculated: expensed R&D + additions to intangibles under development. The filing prints only the expensed
   part (3.1% in FY23). The additions may include items that are not product development.
@@ -57,7 +58,7 @@ All years use consolidated accounts, except Atul (standalone) and the Maruti R&D
 ## Inputs and pages
 
 Pages are PDF pages for `.pdf` files and printed pages for the Tata forms. Brackets mean a loss. A check confirmed that each printed
-number appears on the page cited; it does not replace the second read.
+number appears on the page cited; it is not a second read.
 
 ### Hyundai Motor India FY23 (INR million)
 
