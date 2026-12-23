@@ -245,7 +245,7 @@ for (const c of rows) {
   else if (s === 'A') tally.A += 1;
   else if (s === 'R') tally.R += 1;
 }
-check('CSV totals 115 | G 75 | A 29 | R 11', tally.total === 115 && tally.G === 75 && tally.A === 29 && tally.R === 11);
+check('CSV totals 115 | G 80 | A 24 | R 11', tally.total === 115 && tally.G === 80 && tally.A === 24 && tally.R === 11);
 const techRows = rows.filter((c) => (c[engineIdx] ?? '') === 'sector.technology');
 check('technology roster has 13 CSV rows', techRows.length === 13);
 const gmCsv = rows.find((c) => (c[inputIdx] ?? '').trim() === 'grossMargin');

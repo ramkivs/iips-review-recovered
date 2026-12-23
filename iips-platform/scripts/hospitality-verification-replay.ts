@@ -53,7 +53,7 @@ import {
   period,
   tradingPeriodValues,
 } from '../tests/investment/w10Fixtures';
-import { buildPinManifestCurrentV17, livePinManifestArtifact, stableStringify } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV18, livePinManifestArtifact, stableStringify } from './lib/w11dcEvidence';
 import {
   GATE_ARTIFACT,
   REVISION_3_GATE_ARTIFACT,
@@ -414,7 +414,7 @@ function main(): void {
   const manifestRev13 = readJson<{ digest: string; revision: number; entries: ReadonlyArray<{ path: string; sha256: string }> }>(
     livePinManifestArtifact().path,
   );
-  const manifestLive = buildPinManifestCurrentV17();
+  const manifestLive = buildPinManifestCurrentV18();
   const manifestPinChecks = manifestRev13.entries.map((entry) => {
     const actual = sha256File(entry.path);
     return {

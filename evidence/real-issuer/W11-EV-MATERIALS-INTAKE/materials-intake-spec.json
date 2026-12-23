@@ -1,6 +1,6 @@
 {
   "specId": "W11-EV-MAT-INTAKE-001",
-  "status": "PA_RULED_AWAITING_PRIVATE_REPOSITORY_AND_FILINGS",
+  "status": "PA_RULED_AWAITING_FILINGS",
   "prepared": "2026-12-23",
   "engine": {
     "engineId": "sector.materials",
@@ -14,7 +14,6 @@
   },
   "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
   "preconditions": [
-    "The repository is private before any Materials filing, exchange file, price series or extracted figure is pushed or committed (W05 D2, 2026-11-17).",
     "Each issuer's archetype is ruled by the PA before scoring. The issuer slate and subsegments are confirmed (OD-2)."
   ],
   "floor": {
@@ -313,7 +312,7 @@
   "paRulings": {
     "ruledBy": "Principal / Program Authority (Ramki)",
     "ruledOn": "2026-12-23",
-    "record": "Tracker §16.643",
+    "record": "Tracker §16.645",
     "rulings": [
       {
         "id": "OD-1",
@@ -357,7 +356,6 @@
             "A page number for every PRESENT value, and the wording or reason for every other one.",
             "The SHA-256 re-hash of every file from the pushed copy.",
             "The ban on estimated, interpolated and vendor values.",
-            "The private-repository precondition (W05 D2).",
             "Gate PA-W11-VER-01 V-09: at least 20 % of inputs re-derived at 100 % agreement."
           ]
         }

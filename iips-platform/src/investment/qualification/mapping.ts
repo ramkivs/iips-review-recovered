@@ -588,13 +588,13 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     optional: true,
     requirement: 'REQUIRED',
     status: 'MAPPED',
-    meaning: 'Annual OEM vehicle production or wholesale dispatch count in raw units (OEM issuers only; suppliers/auto-components are NOT_APPLICABLE).',
+    meaning: 'Annual OEM vehicle production count in raw units; wholesale dispatches are not production and do not qualify (OEM issuers only; suppliers/auto-components are NOT_APPLICABLE).',
     engineUnit: 'COUNT',
     currency: null,
     scale: '1 = one produced vehicle; frozen bands <50,000 / 50,000–100,000 / 100,000–150,000 / ≥150,000',
     sourceUnit: 'COUNT; canonical AU_PRODUCTION_VOLUME range 0+ (V5)',
     calibration:
-      'Feeds quality (weight 0.5, paired with market share) and valuation (weight 0.5). Mapped under dataset schema V5 to canonical AU_PRODUCTION_VOLUME in raw annual vehicle production/dispatch units (PA 054). Applies to OEM subsegments only; auto-component / supplier issuers resolve to NOT_APPLICABLE (never proxy SKU component volume), and W11 refuses v1.0.0 execution when omitted because AutoScoreEngine drops 50% of quality and valuation weight without governed v2.0.0 handling.',
+      'Feeds quality (weight 0.5, paired with market share) and valuation (weight 0.5). Mapped under dataset schema V5 to canonical AU_PRODUCTION_VOLUME in raw annual vehicle production units (PA 054, production only). Applies to OEM subsegments only; auto-component / supplier issuers resolve to NOT_APPLICABLE (never proxy SKU component volume), and W11 refuses v1.0.0 execution when omitted because AutoScoreEngine drops 50% of quality and valuation weight without governed v2.0.0 handling.',
     applicability: Object.freeze({
       kind: 'SUBSECTOR',
       applicableSubsectors: Object.freeze(['oem']),
@@ -604,7 +604,7 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     }),
     source: metric('AU_PRODUCTION_VOLUME'),
     missing:
-      'An absent AU_PRODUCTION_VOLUME observation for an OEM is MISSING, never zero; supplier / auto-component subsegments resolve to NOT_APPLICABLE without substituting component SKU counts.',
+      'An absent AU_PRODUCTION_VOLUME observation for an OEM is MISSING, never zero, and an issuer that discloses only dispatches is MISSING too; supplier / auto-component subsegments resolve to NOT_APPLICABLE without substituting component SKU counts.',
     dataQuality:
       'Canonical AU_PRODUCTION_VOLUME record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit COUNT (raw units, not thousands/lakhs), observedAt not after asOf',
   },
@@ -623,6 +623,23 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     calibration:
       'Feeds the growth pillar (weight 0.5, with revenue growth). The frozen bands are `<5`, `5–7`, `7–10`, `≥10`, which cannot be a percentage of installed capacity: any realistic utilisation (e.g. 78%) lands in the top band and scores 90 regardless of the issuer. The canonical metric’s own range (0–100 PERCENT) confirms the mismatch.',
     source: metric('AU_CAPACITY_UTILISATION'),
+    /* PA-W11-SCORE-09 (D3, D11): the certified v1.0.0 bands are still wrong, so the row above stands. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'SCORED',
+        bandFamily: 'AU-002',
+        authority: 'PA-W11-SCORE-09',
+        authorityDate: '2026-12-23',
+        effect:
+          'Scored on the approved percentage bands <60 / 60–75 / 75–85 / ≥85 → 40 / 60 / 75 / 90 (`PA-B4-CAL-055`), so the certified row’s band conflict does not carry over. Source: AU_CAPACITY_UTILISATION, annual and consolidated: a disclosed consolidated percentage, or output ÷ installed capacity for the same plants and period, including a chartered engineer’s certificate published with a prospectus. Capacity is the installed capacity at the fiscal year end, for every issuer; a disclosed percentage counts only if it is on that basis (`PA-W11-SCORE-09`, D3). Later-dated capacity, single-process utilisation and press figures do not qualify. A missing value is refused, never renormalised.',
+        evidence: [
+          'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json',
+          'docs/integration/W11-EY-AUTO-V3-SCORE-DECISION-PA-W11-SCORE-09-2026-12-23.md',
+        ],
+      },
+    ],
   },
   {
     field: 'AU-003',
@@ -704,6 +721,23 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     calibration:
       'Feeds the profitability pillar (weight 0.4, with EBITDA margin). A distribution count is not a financial-statement item and has no canonical operating metric.',
     source: none('no canonical network-size metric'),
+    /* PA-W11-SCORE-09 (D2, D11): the certified v1.0.0 engine still reads AU-007, so the row above stands. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'DECOMMISSIONED',
+        bandFamily: 'AU-007',
+        authority: 'PA-W11-SCORE-09',
+        authorityDate: '2026-12-23',
+        effect:
+          'Removed from the `v3.0.0` scored path and from `automobile-calibration-3.0.0.json` `bandScores` (`PA-PH-A-18`). Profitability is 100% `AU-004`, with the pillar weights unchanged; a supplied value cannot move any pillar or the composite.',
+        evidence: [
+          'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json',
+          'docs/integration/W11-EY-AUTO-V3-SCORE-DECISION-PA-W11-SCORE-09-2026-12-23.md',
+        ],
+      },
+    ],
   },
   {
     field: 'AU-008',
@@ -726,6 +760,37 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
   flag('supplyShock', 'Supply shock', 'Auto decision `supplyShock` override'),
   flag('recall', 'Product recall', 'Auto decision `recall` override'),
 ];
+
+/**
+ * The Auto field contract `AutoScoreEngineV2` reads (PA-W11-SCORE-09, D3). Only `AU-002` changes: the
+ * `v2.0.0` bands are percentages of installed capacity, so the row has a source. The `v1.0.0` row stays
+ * `CONFLICT`, and `AU-007` stays `UNMAPPED` because the `v2.0.0` scorer still requires it.
+ */
+const AUTO_FIELDS_V2: readonly FieldDeclaration[] = AUTO_FIELDS.map((declaration) =>
+  declaration.field !== 'AU-002'
+    ? declaration
+    : {
+        ...declaration,
+        status: 'MAPPED' as const,
+        meaning: 'Annual output as a share of installed capacity, for the same plants and the same period.',
+        scale: '1 = one percentage point; v2.0.0 bands <60 / 60–75 / 75–85 / ≥85',
+        sourceUnit: 'PERCENT; canonical AU_CAPACITY_UTILISATION range 0–100, never clamped',
+        calibration: 'Weight 0.5 of growth, with revenue growth, on the PA-B4-CAL-055 Candidate 55-A bands.',
+        source: subsectorMetric(
+          Object.fromEntries(
+            ['oem', 'supplier', 'auto-component', 'auto-components', 'components', 'tier-1', 'tier-2'].map((segment) => [
+              segment,
+              'AU_CAPACITY_UTILISATION' as const,
+            ]),
+          ),
+        ),
+        period: 'Fiscal-year utilisation at the pinned ANNUAL period end; a quarterly or TTM target refuses',
+        scope: 'CONSOLIDATED only; a standalone qualification refuses this row',
+        missing: 'Absent is MISSING and blocks; it is never estimated, renormalised or taken from another period.',
+        dataQuality:
+          'AU_CAPACITY_UTILISATION record: validation=VALID, sourceClass >= OPERATOR_ENTERED, unit PERCENT, CONSOLIDATED. The operator must take it from a disclosed consolidated percentage, or output ÷ installed capacity for the same plants and period (a chartered engineer’s certificate published with a prospectus counts). Capacity is the installed capacity at the fiscal year end, for every issuer; a disclosed percentage counts only if it is on that basis (`PA-W11-SCORE-09`, D3). Later-dated capacity, single-process utilisation and press figures do not qualify; the record’s sourceRef must show which basis was used, because the resolver cannot check it.',
+      },
+);
 
 /* ============================================================== BANKING ==== */
 
@@ -3540,7 +3605,7 @@ function profileV2(
 }
 
 /**
- * The `v2.0.0` W10 qualification profiles (Wave 4, order 9: Industrials; Materials Phase 1c, D2).
+ * The `v2.0.0` W10 qualification profiles (Wave 4, order 9: Industrials; Materials Phase 1c, D2; Auto, PA-W11-SCORE-09 D3).
  *
  * Industrials is the first Batch-4 sector to carry a v2 profile: `IndustrialsEngineV2`
  * already exists and scores under `apiVersion: '2.0'`, but until now every W10 profile
@@ -3554,10 +3619,12 @@ function profileV2(
  * The Materials profile cannot return QUALIFIED while `MM-007` is `CONFLICT` under `v2.0.0`, so
  * nothing executes from it. Before it ever can, the W11 executor — which dispatches
  * `apiVersion: '1.0'` — must dispatch `2.0.0`, or kt volumes would be read on the `v1.0.0` scale.
+ * The Auto profile is in the same position: `AU-007` is `UNMAPPED` and required under `v2.0.0`.
  */
 export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] = Object.freeze([
   profileV2('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V2),
   profileV2('sector.materials', 'Materials', 'iips-platform/src/sector-engines/materials/metrics/MaterialsMetrics.ts', true, MATERIALS_FIELDS_V2),
+  profileV2('sector.auto', 'Auto', 'iips-platform/src/sector-engines/auto/metrics/AutoMetrics.ts', true, AUTO_FIELDS_V2),
 ]);
 
 export function getEngineProfileV2(engineId: string): EngineQualificationProfile | undefined {

@@ -16,7 +16,7 @@ const INTAKE = resolve(__dirname, '../../../evidence/real-issuer/W11-EV-MATERIAL
 const readJson = (dir: string, name: string): any => JSON.parse(readFileSync(join(dir, name), 'utf8'));
 const writeJson = (dir: string, name: string, body: unknown): void => writeFileSync(join(dir, name), JSON.stringify(body));
 
-/** A throw-away copy of the scaffold with the repository recorded private and one steel report pinned. */
+/** A throw-away copy of the scaffold with one steel report pinned. */
 const staged = (): string => {
   const dir = mkdtempSync(join(tmpdir(), 'mat-intake-'));
   cpSync(INTAKE, dir, { recursive: true });
@@ -25,7 +25,6 @@ const staged = (): string => {
   const bytes = 'placeholder, not a filing';
   writeFileSync(join(dir, 'raw/MAT-TATASTEEL-FY25.pdf'), bytes);
   const worksheet = readJson(dir, 'materials-intake-worksheet.json');
-  worksheet.repositoryPrivate = { confirmed: true, confirmedOn: 'test' };
   worksheet.slots.find((s: any) => s.slotId === 'MAT-TATASTEEL-FY25').sha256 = createHash('sha256').update(bytes).digest('hex');
   writeJson(dir, 'materials-intake-worksheet.json', worksheet);
   return dir;
@@ -64,17 +63,13 @@ test('W11-EV — the committed materials intake is consistent and claims nothing
   }
 });
 
-test('W11-EV — materials intake refuses content before the repository is private, and a changed file', () => {
+test('W11-EV — materials intake refuses a changed file', () => {
   const dir = staged();
   try {
-    const worksheet = readJson(dir, 'materials-intake-worksheet.json');
-    worksheet.repositoryPrivate.confirmed = false;
-    writeJson(dir, 'materials-intake-worksheet.json', worksheet);
     writeFileSync(join(dir, 'raw/MAT-TATASTEEL-FY25.pdf'), 'different bytes');
     const report = checkMaterialsIntake(dir);
-    assert.equal(report.violations.length, 2, report.violations.join('\n'));
-    assert.match(report.violations[0], /not recorded as private/);
-    assert.match(report.violations[1], /MAT-TATASTEEL-FY25.*hashes to/);
+    assert.equal(report.violations.length, 1, report.violations.join('\n'));
+    assert.match(report.violations[0], /MAT-TATASTEEL-FY25.*hashes to/);
     assert.deepEqual(report.verifiedFiles, []);
   } finally {
     rmSync(dir, { recursive: true, force: true });

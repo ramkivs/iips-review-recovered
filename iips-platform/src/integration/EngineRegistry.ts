@@ -700,6 +700,27 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     liveQualificationAllowed: false,
     routingEligible: false,
   },
+  {
+    engineId: 'sector.auto',
+    ies: 'IES-017',
+    iesTitle: 'Automobile Sector Engine',
+    sectorFamily: 'Automobile',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'automobile-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-017 v3.0 (G-3.Auto + PA-W11-SCORE-09 / PA-W11-A13-V3-MANIFEST Rev 18)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 18 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED (E-06 corpus outstanding)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
 ] as const;
 
 export function isRegisteredEngineV3(engineId: string): boolean {

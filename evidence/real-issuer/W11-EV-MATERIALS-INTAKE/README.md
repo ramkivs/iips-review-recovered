@@ -1,10 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: PA rulings `OD-1`–`OD-5` recorded (tracker §16.643).** Nothing is downloaded, pushed, scored or frozen. `materials-intake-spec.json` holds the rules and the rulings.
-
-## Before you push anything
-
-**Make the repository private.** It is public now, and in a public repository every branch is public, the evidence branch included. Your `W05` D2 decision (2026-11-17) requires private, so that third-party filing material is not publicly accessible. Nothing stops a push to a public repository; the intake check only reports it afterwards.
+**Status: PA rulings `OD-1`–`OD-5` recorded (tracker §16.645).** Nothing is downloaded, pushed, scored or frozen. `materials-intake-spec.json` holds the rules and the rulings.
 
 ## Files (22)
 
@@ -31,7 +27,9 @@ Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01
 
 If a download is a different file type, keep its extension and say so.
 
-## Push (only once the repository is private)
+## Push
+
+The repository is public, so anything pushed can be downloaded by anyone. The PA accepted this on 2026-12-23 (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
 
 Put the files in `G:\W05_Filings\MATERIALS\raw`. In PowerShell at the repository root, run with `-WhatIf` first.
 

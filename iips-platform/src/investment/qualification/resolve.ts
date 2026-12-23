@@ -720,7 +720,7 @@ export class FieldResolver {
       return refuse(
         'PERIOD_MISMATCH',
         'FIELD_PERIOD_MISMATCH',
-        `${metricId} is an annual volume; the qualified period is ${target.periodType} ending ${target.periodEnd}.`,
+        `${metricId} is an annual figure; the qualified period is ${target.periodType} ending ${target.periodEnd}.`,
       );
     }
     if (target.statementScope !== 'CONSOLIDATED') {
