@@ -30113,3 +30113,13 @@ Next free line: §16.657.
 - Guardrails unchanged: corpus **NOT_ASSEMBLED**, `liveQualificationAllowed:false`, `routingEligible:false` (gated until assembly/freeze passes `w11-de-check` on the re-emitted basis).
 
 Next free line: §16.658.
+
+## 16.658 — PR #902 full-history merge-base found (b629d4f2); merge-tree dry-run = 17 conflicts, all on predicted gate surface; Rev 19 re-emission checklist staged; re-gate PASS (2026-12-24)
+
+- **Single-user simplification (PA instruction 2026-12-24):** signature formalities dropped — work proceeds in chat without the form ritual. Substantive D-INT-6/4/1 defaults remain **unapplied** (no stub admission, no waiver wiring, no swap) until an option is picked in chat; prep/restructuring proceeds regardless.
+- **Full history fetched** (`git fetch --unshallow` main + arena + evidence; repo no longer shallow). **Merge-base = `b629d4f2…` (Merge PR #899, 2026-12-23).** Divergence: main `1478fabe` **+37** commits (Telecom Rev 16 → auto+telecom Rev 17 → Materials Rev 18; tracker §16.662); arena `0c99b04` **+17** (Industrials line §§16.650–16.657).
+- **Dry-run (non-destructive):** `git merge-tree --write-tree main arena` → exit 1, **17 conflicts**: 14 content (tracker, gate doc, verification-gate/template/state, `w11dcEvidence.ts`, `w11deGate.ts`, dc/dd/de checks, np12 + dc/de/dg tests) + 3 add/add (`verification-gate-rev15-a395d72c.json`, `v3-a13-pin-manifest-rev20.json`, `w11-de-rev16-evidence.ts`). No conflict outside the predicted gate surface. **No renumber dry-run tooling exists** (rev16 emitter has no argv/dry-run mode; writes directly) — Rev 19 emitter to be authored at execution. **Final rebase/force-lease remains explicitly gated** on PA go-ahead; nothing rebased, renumbered, or merged this turn.
+- **Rev 19+ checklist staged** in `PR902-RENUMBER-PREP-2026-12-24.md` (gate block, acceptance 121/11 merged digest, ladder, Manifest Rev 23 = main 22 + 4 Industrials paths, validation reissue, tracker renumber above main-tip §16.662, merged-tree battery).
+- **Re-gate exact counts:** `w11-de-check` **PASS 130 checks** (Rev 16 basis reproduced; 8/11 entered; nothing certified). Intake checker report-bound vs evidence `81eb71d7` (arena worksheet bound): **PASS exit 0 — 26 verified, 0 awaited, 7 dated BhavCopy windows, 0 violations.** Corpus still **NOT_ASSEMBLED**; `liveQualificationAllowed:false`, `routingEligible:false`.
+
+Next free line: §16.659 (on this branch line; main already at §16.662 — renumber at merge per checklist).
