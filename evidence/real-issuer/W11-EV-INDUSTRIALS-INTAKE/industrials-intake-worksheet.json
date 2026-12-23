@@ -19,7 +19,7 @@
       "projectRiskExposure (IM-012)"
     ]
   },
-  "corpusStatus": "INTAKE_VERIFIED_26 (custody recomputation PASS 26/26 at evidence tip 28bce300; custodied push report STALE - see custody) - extraction NOT_ASSEMBLED pending PA rulings D-INT-1/4/5/6 + independent READ2",
+  "corpusStatus": "INTAKE_VERIFIED_26_REPORT_BOUND (evidence tip 81eb71d7; checker PASS 26/26, 0 violations) - extraction NOT_ASSEMBLED pending PA rulings D-INT-1/4/5/6 + independent READ2",
   "primaryIssuers": [
     {
       "name": "Cummins India Ltd",
@@ -291,20 +291,21 @@
     "BhavCopy window filenames are the operator's choice at download (recorded in the manifest); the requirement is coverage of the periodEnd windows in bhavcopyRequirement.",
     "No figure in this worksheet is extracted data; extraction is the later two-read step.",
     "Siemens FY26 periodEnd corrected 2026-09-30 -> 2026-03-31 (18-month report). Siemens 2025-09-30 R-6 BhavCopy window NOW in custody (BhavCopy_NSE_CM_0_0_0_20250930 zip+csv @28bce300); IND-SIEMENS-FY25.pdf replaced with the Nov-2025 12M board-outcome pack (unaudited limited-review stub filing). Stub ADMISSIBILITY remains PA ruling D-INT-6(b) - custody/checker PASS does not admit it as an audited annual observation.",
-    "Push-report binding: intake-check-report.json custodied on the evidence branch is STALE (24 entries incl. superseded Siemens AG FY25 hash a702335f..; no 20250930 rows). Intake checker report-binding therefore FAILS until the operator reruns scripts/push-industrials-intake.ps1 and commits the regenerated report (26 entries, outcome PUSHED). Recomputation-only checker run (report absent) PASSes 26/26 with 0 R-6 violations."
+    "Push-report binding RESOLVED at evidence tip 81eb71d7: intake-check-report.json refreshed (26 entries incl. IND-SIEMENS-FY25.pdf 5e89ac71.. + 20250930 bhav rows, outcome PUSHED); report-bound intake checker PASS 26/26 with 0 violations (SS16.656)."
   ],
   "custody": {
     "evidenceBranch": "evidence/industrials-intake-raw",
-    "evidenceTip": "28bce300ffff00fb900a8e94c035601b6e7f2898",
+    "evidenceTip": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
     "evidenceCommits": [
       "19196ab2 (23 files)",
       "87f20edb (+IND-SIEMENS-FY25.pdf AG - superseded)",
       "12bcc11 (JSON check report - superseded)",
-      "28bce300 (26 files: correct Siemens Nov-2025 12M pack + Sep-2025 BhavCopy window)"
+      "28bce300 (26 files: correct Siemens Nov-2025 12M pack + Sep-2025 BhavCopy window)",
+      "81eb71d7 (intake-check-report.json refreshed for 28bce300 - 26 entries)"
     ],
     "verifiedAt": "2026-12-23",
-    "verification": "Independent recompute at 28bce300 (2026-12-23): 26/26 raw files byte+SHA-256 match operator manifest values (incl. IND-SIEMENS-FY25.pdf 6,821,647B sha256 5e89ac71..969a1 - Nov-2025 12M board-outcome pack, 17 pp.; BhavCopy 20250930 zip 175,937B 74106e28..c64f9 + csv 539,800B 4d583ed2..06632). Attached Sep-2025 csv independently hashed (match) and read: SIEMENS EQ close 3129.20 @2025-09-30 (ISIN INE003A01024). R-6 coverage: 7 dated CSV windows cover all 12 primary periodEnds incl. Siemens 2025-09-30 (exact-date hit).",
+    "verification": "Independent recompute at 28bce300 + refreshed report at 81eb71d7 (2026-12-23): 26/26 raw files byte+SHA-256 match operator manifest values (incl. IND-SIEMENS-FY25.pdf 6,821,647B sha256 5e89ac71..969a1 - Nov-2025 12M board-outcome pack, 17 pp.; BhavCopy 20250930 zip 175,937B 74106e28..c64f9 + csv 539,800B 4d583ed2..06632). Attached Sep-2025 csv independently hashed (match) and read: SIEMENS EQ close 3129.20 @2025-09-30 (ISIN INE003A01024). R-6 coverage: 7 dated CSV windows cover all 12 primary periodEnds incl. Siemens 2025-09-30 (exact-date hit).",
     "manifest": "MANIFEST-INDUSTRIALS.csv (+ identical .json twin), operator-held at G:\\W05_Filings\\INDUSTRIALS\\raw",
-    "checkReport": "intake-check-report.json on evidence branch is STALE (24 entries, pre-replacement; generatedAt 2026-12-23T23:13:48+05:30 predates 28bce300 raw swap). Operator to rerun push script and commit regenerated 26-entry report; until then checker report-binding FAILs while recomputation-only PASSes."
+    "checkReport": "intake-check-report.json refreshed at evidence tip 81eb71d7 (26 entries, outcome PUSHED) - report-bound checker PASS (see tracker SS16.656)."
   }
 }

@@ -1,0 +1,39 @@
+{
+  "workItem": "W11-EV-INDUSTRIALS-INTAKE",
+  "status": "DRAFT_TEMPLATES_NOT_SIGNED - no tuple in this file is applied in code (waivers.ts unchanged); PA act required per tuple",
+  "engineId": "sector.industrials",
+  "engineVersion": "3.0.0",
+  "field": "IN_AFTERMARKET_SHARE_PCT",
+  "family": "IM-008",
+  "proxyUsed": false,
+  "modelledOn": "GOV-WAIVER-02 (KEC aftermarketShare, sector.industrials@3.0.0)",
+  "tuples": [
+    {
+      "id": "GW3-CUM",
+      "issuer": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "periodEnds": ["2023-03-31", "2024-03-31", "2025-03-31", "2026-03-31"],
+      "basis": "READ1+READ2 full-text proof: no aftermarket % printed in any of the 4 ARs; single-segment (Engines) disclosure; aftermarket narrative without values. NOTE: tuple only needed if Cummins is retained (D-INT-4 swap to Thermax preferred in PA package)."
+    },
+    {
+      "id": "GW3-SIE",
+      "issuer": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "periodEnds": ["2023-09-30", "2024-09-30", "2026-03-31"],
+      "basis": "READ1+READ2 proof: 'aftermarket' 0 hits in FY23/FY24/FY26 ARs; spares appear only as cost/inventory lines; services nested inside segments without a revenue %. Stub period 2025-09-30 to be appended ONLY if D-INT-6(b) admits the stub."
+    },
+    {
+      "id": "GW3-TCI",
+      "issuer": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "periodEnds": ["2023-03-31", "2024-03-31", "2025-03-31", "2026-03-31"],
+      "basis": "D-INT-1 route (a): freight/SCS services model has no aftermarket concept or printed % in any of the 4 ARs (narrative mentions only)."
+    }
+  ],
+  "openItems": [
+    "PA to set expiry per tuple (GOV-WAIVER-02 precedent: 2027-12-21)",
+    "PA to confirm scored treatment mechanics identical to GOV-WAIVER-02",
+    "GW3-SIE stub period conditional on D-INT-6(b); GW3-CUM conditional on retaining Cummins under D-INT-4",
+    "Cummins IM-006/IM-010 order gaps are NOT waiver-tuple candidates in this draft (swap cure preferred)"
+  ]
+}

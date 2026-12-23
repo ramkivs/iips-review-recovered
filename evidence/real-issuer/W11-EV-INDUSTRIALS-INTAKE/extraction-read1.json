@@ -137,7 +137,7 @@
       "assocJV": 463.31,
       "opsCF": 1285.34,
       "capex": 286.02,
-      "contractAssets": 2.14,
+      "contractAssets": 2.85,
       "shares": 277200000,
       "r6close": 3006.25,
       "r6date": "2024-03-28",
@@ -180,9 +180,9 @@
           "indicativeBandScore": 40
         },
         "IM-012": {
-          "value": 0.02,
-          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)",
-          "indicativeBandScore": 90
+          "value": 0.03,
+          "indicativeBandScore": 90,
+          "derivation": "PA-PH-A-16: 100*ContractAssets/Revenue (Siemens NC+current summed)"
         },
         "IM-006": {
           "value": null,
@@ -204,7 +204,8 @@
           "status": "MISSING_NOT_DISCLOSED_AS_VALUES",
           "derivation": "no intake values printed"
         }
-      }
+      },
+      "read2Corrigendum": "READ2: FY24 contract assets corrected 2.14 (standalone note FY24 AR PDF p218) -> 2.85 (CONSOLIDATED note FY24 AR PDF p309: 2.85 FY24 / 0.86 FY23). IM-012 0.02->0.03, band 90 unchanged."
     },
     {
       "issuer": "Cummins India Ltd",
@@ -438,7 +439,7 @@
       "opsCF": 14000,
       "capex": 2020,
       "contractAssets": 17176,
-      "shares": 356000000,
+      "shares": 356120255,
       "r6close": 3672.5,
       "r6date": "2023-09-29",
       "orders": {
@@ -474,7 +475,7 @@
           "indicativeBandScore": 90
         },
         "IM-004": {
-          "value": 41.26,
+          "value": 41.28,
           "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
           "indicativeBandScore": 40
         },
@@ -509,7 +510,8 @@
           "status": "MISSING_PRIOR_INTAKE",
           "derivation": "prior-year intake print not in corpus window (first obs)"
         }
-      }
+      },
+      "read2CorrigendumShares": "READ2: closing shares corrected 356,000,000 -> exact subscribed/paid-up per share-capital note (FY24 AR: 356,120,505 @Sep24, 356,120,255 @Sep23; FY26 AR distribution total 356,120,505 @Mar26). IM-004/IM-009 recomputed; bands unchanged."
     },
     {
       "issuer": "Siemens Ltd",
@@ -543,7 +545,7 @@
       "opsCF": 16695,
       "capex": 3423,
       "contractAssets": 30835,
-      "shares": 356000000,
+      "shares": 356120505,
       "r6close": 7250.0,
       "r6date": "2024-09-30",
       "orders": {
@@ -579,7 +581,7 @@
           "indicativeBandScore": 90
         },
         "IM-004": {
-          "value": 61.68,
+          "value": 61.7,
           "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
           "indicativeBandScore": 40
         },
@@ -615,7 +617,8 @@
           "basis": "STANDALONE (Directors report highlights p7)",
           "derivation": "100*(intake_t-intake_t-1)/intake_t-1 - BASIS CAVEAT standalone"
         }
-      }
+      },
+      "read2CorrigendumShares": "READ2: closing shares corrected 356,000,000 -> exact subscribed/paid-up per share-capital note (FY24 AR: 356,120,505 @Sep24, 356,120,255 @Sep23; FY26 AR distribution total 356,120,505 @Mar26). IM-004/IM-009 recomputed; bands unchanged."
     },
     {
       "issuer": "Siemens Ltd",
@@ -776,7 +779,7 @@
           "capex": 3804,
           "contractAssets": 28886,
           "backlogPressRelease": 422530,
-          "sharesUsed": 356000000,
+          "sharesUsed": 356120505,
           "r6Close": 3129.2,
           "r6Date": "2025-09-30"
         },
@@ -786,7 +789,7 @@
           "IM-002": 7.97,
           "IM-002_note": "vs pack-presented FY24 continuing 160,817 (incl. LVM; FY26 AR restates FY24 continuing differently - D-INT-6)",
           "IM-003": 0.0,
-          "IM-004": 40.64,
+          "IM-004": 40.65,
           "IM-005": 17.35,
           "IM-006": 2.43,
           "IM-007": "MISSING full-year intake not printed in pack (Q4-only new orders INR 4,800 cr)",
@@ -842,7 +845,7 @@
       "opsCF": -5354,
       "capex": 5525,
       "contractAssets": 28832,
-      "shares": 356000000,
+      "shares": 356120505,
       "r6close": 2935.0,
       "r6date": "2026-03-30",
       "orders": {
@@ -873,7 +876,7 @@
           "indicativeBandScore": 75
         },
         "IM-004": {
-          "value": 28.23,
+          "value": 28.24,
           "derivation": "PA036: (mktcap+netDebt+NCI+pref-assocJV)/EBITDA; netDebt=gross-carried cash components as recorded; assocJV=investments carrying (TCI upper-bound mixed investments)",
           "indicativeBandScore": 40
         },
@@ -920,7 +923,8 @@
         "PERIMETER: Energy business demerged to Siemens Energy India Ltd effective 2025-03-25 (appointed date 2025-03-01) inside this period; Low Voltage Motors held for sale. READ1 FY26 inputs use CONTINUING ops (rev 248,456; PBT 30,540; fin 338; dep 4,151) while FY23/FY24 READ1 inputs use TOTAL pre-demerger consolidated (incl. Energy). Total-basis FY26 alternative (rev 289,276 = 248,456 + Energy 25,608 + LVM 15,212; PBT 36,842; fin 413; dep 4,422) moves IM-005 ROCE 22.29 (band 75) -> 26.90 (band 90); other statement-core bands unchanged. PA ruling D-INT-6 required.",
         "RESTATED COMPARATIVE: FY26 AR re-presents FY24 as continuing (rev 151,457; PBT 26,192; fin 431; dep 2,464). On a consistent continuing basis FY24 IM-012 becomes 19.51 (band 75) vs READ1 total-basis 13.86 (band 90), IM-006 backlog/rev 3.19 (90) vs 2.17 (75) - material. Numerator perimeters (Sep-24 backlog incl. Energy orders) must be ruled with the denominator basis.",
         "ORDERS BASIS: intake/backlog prints are standalone Directors-report highlights; consolidated-revenue denominators used in READ1. PA basis ruling still open."
-      ]
+      ],
+      "read2CorrigendumShares": "READ2: closing shares corrected 356,000,000 -> exact subscribed/paid-up per share-capital note (FY24 AR: 356,120,505 @Sep24, 356,120,255 @Sep23; FY26 AR distribution total 356,120,505 @Mar26). IM-004/IM-009 recomputed; bands unchanged."
     },
     {
       "issuer": "Transport Corporation of India Ltd",
