@@ -1,6 +1,6 @@
 # Issuer-2 PA rulings — STAGED TEMPLATES (not signed, not applied)
 
-Status of every block below: **PROPOSED — awaiting PA signature in session.**
+Status: **D-INT-6 / D-INT-4 / D-INT-1+IM-010 / order-basis / GOV-WAIVER-03 remain PROPOSED (options unmarked in the 2026-12-24 PA form — see `PA-DECISION-SIGNOFF-2026-12-24.md`). READ2 independence exception (item 6) WAIVED by PA for local non-prod scope; PR #902 Rev 19+ renumber prep AUTHORIZED (item 7, prep staged in `PR902-RENUMBER-PREP-2026-12-24.md`).**
 Nothing in this file changes code, waivers, mapping, or corpus status.
 Evidence basis: custody 26/26 at `81eb71d7` (checker PASS report-bound);
 `extraction-read1.json` as corrected by READ2 (`READ2-SIGNOFF-2026-12-23.md`).

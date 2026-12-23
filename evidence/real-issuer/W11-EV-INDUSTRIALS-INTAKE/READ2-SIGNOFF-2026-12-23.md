@@ -44,3 +44,12 @@ Cummins shares 277,200,000; all R-6 closes re-read from custodied csvs in READ1 
 - READ1 file digest at sign-off: see git blob of `extraction-read1.json` at commit
   carrying this sign-off (recompute `sha256sum` on the committed blob; corrigenda
   E-C1/E-S1 are included in that blob).
+
+## PA disposition (2026-12-24)
+
+PA Decision & Sign-Off form (`PA-DECISION-SIGNOFF-2026-12-24.md`), item 6:
+**READ2 independence exception WAIVED / NOT REQUIRED** for this local, single-user,
+non-production, zero-distribution build. The same-agent-family limitation recorded
+above is therefore accepted at PA level for this build scope; the limitation text is
+retained for provenance and must be revisited if scope changes (any external
+distribution, production use, or live qualification).
