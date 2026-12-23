@@ -44,9 +44,10 @@
         "2023-09-30",
         "2024-09-30",
         "2025-09-30",
-        "2026-09-30"
+        "2026-03-31"
       ],
-      "aftermarketExpectation": "NOT_DISCLOSED likely (services nested in segments) -> GOV-WAIVER-03 candidate under own PA act"
+      "aftermarketExpectation": "NOT_DISCLOSED likely (services nested in segments) -> GOV-WAIVER-03 candidate under own PA act",
+      "note": "FY26 is the 18-month transition report (2024-10-01 to 2026-03-31, Siemens year-end moved Sep->Mar); periodEnd 2026-03-31 per manifest Note. FY25 separate AR periodEnd 2025-09-30 (confirm from PDF cover at extraction)."
     },
     {
       "name": "Transport Corporation of India Ltd",
@@ -233,7 +234,7 @@
       "name": "IND-SIEMENS-FY26.pdf",
       "issuer": "Siemens Ltd",
       "kind": "annual-report",
-      "periodEnd": "2026-09-30",
+      "periodEnd": "2026-03-31",
       "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
       "sha256": "abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
       "bytes": 20723969
@@ -278,7 +279,8 @@
   "notes": [
     "sha256/bytes filled 2026-12-23 from custody verification against evidence branch 87f20edb (see custody); extraction still records its own locators at freeze.",
     "BhavCopy window filenames are the operator's choice at download (recorded in the manifest); the requirement is coverage of the periodEnd windows in bhavcopyRequirement.",
-    "No figure in this worksheet is extracted data; extraction is the later two-read step."
+    "No figure in this worksheet is extracted data; extraction is the later two-read step.",
+    "Siemens FY26 periodEnd corrected 2026-09-30 -> 2026-03-31 (18-month report). R-6 BhavCopy window for Siemens 2025-09-30 not yet in custody - intake checker fails closed on it until downloaded + manifest-rowed."
   ],
   "custody": {
     "evidenceBranch": "evidence/industrials-intake-raw",
