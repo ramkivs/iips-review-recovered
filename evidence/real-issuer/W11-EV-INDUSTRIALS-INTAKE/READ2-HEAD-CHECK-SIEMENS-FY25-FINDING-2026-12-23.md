@@ -87,3 +87,43 @@ In all paths the PA must also rule: continuing-vs-total basis applied consistent
   the Siemens order-basis ruling, TCI IM-010, and GOV-WAIVER-03-family tuples.
 - `liveQualificationAllowed: false` / `routingEligible: false` unchanged.
   PR #902 sequencing vs `main` (Gate Rev 17 / Manifest Rev 21) still pending.
+
+## 6. Operator submission 2026-12-23 — hashes verified, file identity corrected
+
+- Attached `IND-SIEMENS-FY25.pdf`: 9,030,702 bytes, SHA-256
+  `d118d32fc1c22dfc67fa410f5bd595300a95a2f4a082f81047b1b42eb1e3fd9d` — matches the
+  operator-reported hash exactly. Identity (13 pp.): Siemens Limited board-meeting
+  outcome dated 2025-08-08 enclosing **Q3 FY2025 unaudited** standalone + consolidated
+  results for the quarter/nine months ended **2025-06-30**. It contains no
+  year-ended 2025-09-30 statements and must not be custodied as `IND-SIEMENS-FY25.pdf`.
+- BhavCopy (operator-reported, files not attached — unverified in sandbox):
+  zip 175,937 bytes `74106e28…2c64f9`; csv 539,800 bytes `4d583ed2…8066632`.
+  The attached manifest snapshot still has 23 rows with neither of these rows nor a
+  Siemens FY25 row; the operator must add all three rows (PDF + zip + csv) and rerun
+  `push-industrials-intake.ps1` (26 rows total).
+- Correct stub filing identified at Siemens' primary asset host (board outcome
+  2025-11-14, unaudited/limited-review twelve months ended 2025-09-30 with
+  consolidated assets/liabilities + cash flows). Pre-extracted consolidated
+  twelve-month figures (₹m): continuing revenue 173,642; PBT continuing 22,819 /
+  discontinued 5,585; total equity 132,381; cash 21,504 + other bank 45,242;
+  contract assets 2,761 + 26,125; OpsCF 3,747; capex 3,804; backlog ₹42,253 cr.
+  Recorded in `extraction-read1.json` as NOT_ADMITTED pending D-INT-6(b).
+
+## 7. Custody 26 confirmed at evidence `28bce300` (2026-12-23)
+
+- Bundle recomputed in sandbox from evidence tip `28bce300ffff00fb900a8e94c035601b6e7f2898`:
+  **26/26 files byte+SHA-256 match** (12 PDFs + 14 BhavCopy). `IND-SIEMENS-FY25.pdf`
+  is now the Nov-2025 twelve-month pack: 6,821,647 bytes,
+  `5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1` (17 pp.).
+  Sep-2025 BhavCopy zip `74106e28…c64f9` / csv `4d583ed2…06632` both match; the
+  attached csv was independently hashed (match) and read: **SIEMENS close ₹3,129.20
+  @2025-09-30**.
+- Intake checker: recomputation-only **PASS 26/26, 0 violations, 7 dated windows**
+  (2025-09-30 R-6 failure cleared, exact-date hit). With the custodied
+  `intake-check-report.json` it FAILs 5 **report-binding** violations only — that
+  report is stale (24 entries, superseded Siemens AG hash, no Sep-2025 rows).
+  Operator to rerun the push script and commit the regenerated 26-entry report.
+- Worksheet custody bound to `28bce300` (FY25 hash/bytes, Sep-2025 verifiedFiles,
+  corpusStatus `INTAKE_VERIFIED_26`). Stub inputs pre-extracted in
+  `extraction-read1.json` (`stubInputsNotAdmitted`, continuing + total bases) —
+  admissibility unchanged: **D-INT-6(b) PA ruling required**.

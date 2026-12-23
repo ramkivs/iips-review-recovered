@@ -704,7 +704,107 @@
           "status": "MISSING_WRONG_ENTITY_PDF"
         }
       },
-      "periodExistenceFinding": "NO Siemens Ltd annual period ended 2025-09-30 exists. Siemens changed its financial year Sep->Mar; FY2024-26 is one 18-month transitional period (2024-10-01..2026-03-31). Siemens India annual-reports index lists Annual Report 2026 then Annual Report 2024 (no 2025). Custody PDF IND-SIEMENS-FY25.pdf is the Siemens AG (Germany) fiscal-2025 group report in EUR - wrong entity, wrong currency, wrong perimeter. Do NOT download a \"correct AR 2025\"; PA must rule on corpus re-cut (3 Siemens annual obs, or governed use of exchange Q4-2025 audited results as a stub period, or a reserve top-up to restore the 12-observation floor)."
+      "periodExistenceFinding": "NO Siemens Ltd annual period ended 2025-09-30 exists. Siemens changed its financial year Sep->Mar; FY2024-26 is one 18-month transitional period (2024-10-01..2026-03-31). Siemens India annual-reports index lists Annual Report 2026 then Annual Report 2024 (no 2025). Custody PDF IND-SIEMENS-FY25.pdf is the Siemens AG (Germany) fiscal-2025 group report in EUR - wrong entity, wrong currency, wrong perimeter. Do NOT download a \"correct AR 2025\"; PA must rule on corpus re-cut (3 Siemens annual obs, or governed use of exchange Q4-2025 audited results as a stub period, or a reserve top-up to restore the 12-observation floor).",
+      "operatorSubmission": {
+        "date": "2026-12-23",
+        "attachedPdfVerified": "IND-SIEMENS-FY25.pdf 9,030,702 bytes SHA-256 d118d32fc1c22dfc67fa410f5bd595300a95a2f4a082f81047b1b42eb1e3fd9d (matches operator hash exactly). Identity: Siemens Limited Board-meeting outcome 2025-08-08 - Q3 FY2025 UNAUDITED standalone+consolidated results for quarter/nine months ended 2025-06-30 (13 pp., incl. press release). NOT a year-ended 2025-09-30 filing; no Sep-2025 BS/CF. Do NOT custody under IND-SIEMENS-FY25.pdf.",
+        "bhavcopyOperatorReported": {
+          "zip": {
+            "bytes": 175937,
+            "sha256": "74106e2890f573b3f98e8b775f803ca0223e0878536386a30c4fedb35b2c64f9",
+            "expectedName": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+            "status": "VERIFIED at evidence 28bce300 (recompute match)"
+          },
+          "csv": {
+            "bytes": 539800,
+            "sha256": "4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632",
+            "expectedName": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+            "status": "VERIFIED at evidence 28bce300 (recompute match); attached csv hash-match + SIEMENS close 3129.20 @2025-09-30 read in sandbox"
+          }
+        },
+        "attachedManifest": "MANIFEST-INDUSTRIALS.csv/.json as received = 23 rows (11 PDFs + 12 bhavcopy); NO Siemens FY25 row and NO 20250930 bhavcopy rows - stale vs operator disk. Operator must add rows and rerun push script.",
+        "correctFilingIdentified": {
+          "source": "https://assets.new.siemens.com/siemens/assets/api/uuid:91644d9e-6f80-41c9-801e-a0306b858520/SL-Outcome-of-Board-Meeting-Nov-2025.pdf",
+          "identity": "Siemens Limited Board-meeting outcome 2025-11-14: unaudited (limited review, Price Waterhouse) standalone + consolidated results for quarter and TWELVE MONTHS ended 2025-09-30, incl. statement of assets & liabilities and cash-flow statement (consolidated + standalone) and Q4 FY25 press release.",
+          "consolidatedTwelveMonthsEnded2025-09-30_RsMillion": {
+            "revenueContinuing": 173642,
+            "otherIncome": 5703,
+            "financeContinuing": 151,
+            "depreciationContinuing": 2803,
+            "pbtContinuing": 22819,
+            "pbtDiscontinued": 5585,
+            "pbtTotal": 28404,
+            "financeTotalCF": 212,
+            "depreciationTotalCF": 2950,
+            "totalEquity": 132381,
+            "nci": 105,
+            "grossDebt": 0,
+            "cash": 21504,
+            "otherBankBalances": 45242,
+            "currentInvestments": 0,
+            "assocJV_investmentsNC": 14,
+            "contractAssetsNC": 2761,
+            "contractAssetsC": 26125,
+            "opsCF": 3747,
+            "capex": 3804,
+            "pressRelease": "Q4 new orders INR 4,800 cr; order backlog INR 42,253 cr at 2025-09-30 (continuing)"
+          },
+          "status": "PRE-EXTRACTED_FROM_PRIMARY_WEB_SOURCE_FOR_D-INT-6(b)_READINESS_ONLY - NOT_ADMITTED, not in custody, unaudited/limited-review (not audited annual statements). Admissibility is the PA D-INT-6 ruling."
+        }
+      },
+      "custodyVerified": {
+        "evidenceTip": "28bce300ffff00fb900a8e94c035601b6e7f2898 (evidence/industrials-intake-raw)",
+        "file": "IND-SIEMENS-FY25.pdf 6,821,647 bytes SHA-256 5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1 (17 pp. Nov-2025 board-outcome pack, twelve months ended 2025-09-30, unaudited limited review)",
+        "bhavcopySep2025": "zip 175,937B 74106e28..c64f9 + csv 539,800B 4d583ed2..06632 - both recomputed match at 28bce300; attached csv independently hashed in sandbox (match) and read: SIEMENS EQ close 3129.20 @2025-09-30 (prev 3105.20, ISIN INE003A01024)",
+        "checker": "Recomputation-only PASS 26/26, 0 violations, 7 dated BhavCopy windows (R-6 Sep-2025 cleared, exact-date). Custodied intake-check-report.json is STALE (24 entries, old AG hash) - 5 report-binding violations until operator reruns push script + commits regenerated report."
+      },
+      "stubInputsNotAdmitted": {
+        "status": "NOT_ADMITTED pending PA D-INT-6(b). Unaudited limited-review pack - NOT audited annual statements. Values pre-extracted from custodied PDF (consolidated statements for twelve months ended 2025-09-30).",
+        "continuingBasis_RsMillion": {
+          "revenue": 173642,
+          "pbt": 22819,
+          "finance": 151,
+          "depreciation": 2803,
+          "totalEquity": 132381,
+          "nci": 105,
+          "grossDebt": 0,
+          "cash": 21504,
+          "otherBankBalances": 45242,
+          "currentInvestments": 0,
+          "assocJV": 14,
+          "opsCF": 3747,
+          "capex": 3804,
+          "contractAssets": 28886,
+          "backlogPressRelease": 422530,
+          "sharesUsed": 356000000,
+          "r6Close": 3129.2,
+          "r6Date": "2025-09-30"
+        },
+        "computed": {
+          "IM-001": 14.84,
+          "IM-011": 13.23,
+          "IM-002": 7.97,
+          "IM-002_note": "vs pack-presented FY24 continuing 160,817 (incl. LVM; FY26 AR restates FY24 continuing differently - D-INT-6)",
+          "IM-003": 0.0,
+          "IM-004": 40.64,
+          "IM-005": 17.35,
+          "IM-006": 2.43,
+          "IM-007": "MISSING full-year intake not printed in pack (Q4-only new orders INR 4,800 cr)",
+          "IM-009": -0.01,
+          "IM-010": "MISSING full-year intake not printed in pack",
+          "IM-012": 16.64
+        },
+        "totalBasisAlternative": {
+          "revenue": 199250,
+          "computed": {
+            "IM-001_ebitdaMargin": 15.84,
+            "IM-011_opMargin": 14.36,
+            "IM-005_roce": 21.62,
+            "IM-012_contractAssetsPct": 14.5
+          },
+          "note": "IM-001 flips band 60->75 and IM-012 flips 75->90 vs continuing basis - basis ruling is material at the stub too"
+        }
+      }
     },
     {
       "issuer": "Siemens Ltd",
@@ -1224,18 +1324,18 @@
     }
   ],
   "corpusAssessment": {
-    "usableStatementCore": "11 of 12 observations (Siemens FY25 missing: wrong-entity PDF in custody)",
+    "usableStatementCore": "12 planned slots now custodied; usable AUDITED annual statement core = 11 observations (Cummins x4, Siemens FY23/FY24/FY26-18m, TCI x4) + 1 UNAUDITED stub (Siemens 12M ended 2025-09-30, NOT_ADMITTED pending D-INT-6(b))",
     "perIssuerFamilyGaps": {
       "Cummins India": "IM-006/007/010 MISSING (no order values printed in 4 ARs), IM-008 NOT_DISCLOSED_CANDIDATE (single-segment Engines note; aftermarket narrative only). Obs cannot complete 11 families -> recommend D-INT-4 swap to Thermax reserve (capital-goods) for freeze corpus.",
       "Siemens Ltd": "IM-008 NOT_DISCLOSED_CANDIDATE (aftermarket 0 hits; spares = cost line). IM-006/007/010 RESOLVED only on STANDALONE Directors-report basis vs consolidated revenue - PA basis ruling needed. FY25: NO annual period exists (18m FY2024-26 transition; custody PDF is Siemens AG group report) - corpus re-cut ruling required (D-INT-6), not a re-download. FY26 is 18-month with demerged Energy perimeter; READ1 continuing-vs-total inconsistency flagged in basisAlerts.",
       "TCI": "IM-006 NOT_APPLICABLE (genuine, transportation). IM-010 MISSING_NO_ORDER_CONCEPT, IM-007 unscored missing, IM-008 NOT_DISCLOSED_CANDIDATE (D-INT-1: waiver tuple vs analog ruling)."
     },
-    "floorImpact": "12-observation floor not met: Siemens contributes only 3 annual observations (FY23, FY24, FY26-18m) unless PA admits the Sep-2025 stub/results period or a reserve top-up is ruled - usable obs 11. AND no issuer currently completes 11 families without PA waiver/ruling acts. Freeze blocked on: (1) Siemens corpus re-cut ruling D-INT-6 (period existence + continuing/total basis + 18m duration treatment; Sep-25 BhavCopy only if stub admitted); (2) Cummins->Thermax swap decision D-INT-4 (user); (3) waiver tuples for IM-008 per issuer (PA acts, GOV-WAIVER-03 sequence); (4) Siemens standalone-order basis ruling; (5) TCI IM-010 treatment ruling.",
+    "floorImpact": "Count floor (12) is met ONLY if D-INT-6(b) admits the unaudited Siemens stub; without admission usable obs = 11 < 12. No issuer completes 11 families without PA waiver/ruling acts. Freeze blocked on: (1) D-INT-6 Siemens stub admission + basis/duration rules; (2) D-INT-4 Cummins->Thermax; (3) IM-008 waiver tuples (GOV-WAIVER-03 family); (4) Siemens standalone-order basis (band-insensitive - evidence in PA package); (5) TCI IM-010 ruling; (6) operator regenerated push report (custody binding only); (7) independent READ2.",
     "bandCoverageNote": "Indicative band scores computed in inputsREAD1. Both-sides coverage vs KEC single-sided fields is broadly achieved on statement-core families (IM-001 Cummins >=25 band vs KEC <8; IM-012 TCI/Siemens <15 vs KEC >=50; IM-004 Cummins deep >=16 vs KEC 11.26 boundary) - formal coverage audit at freeze once gaps close."
   },
   "nextSteps": [
     "PA RULING D-INT-6 (Siemens period/perimeter): choose (a) 3 annual Siemens obs + top-up elsewhere to restore 12, (b) governed admission of Siemens Ltd exchange results for year ended 2025-09-30 as a stub observation (needs operator download of that filing + BhavCopy_NSE_CM_0_0_0_20250930 zip/csv via manifest rerun), or (c) other governed re-cut. Also rule continuing-vs-total basis consistently across FY24/FY26 and 18m IM-002/IM-010 treatment. Do NOT download Siemens AG or Siemens Energy reports as substitutes.",
-    "OPERATOR (only if D-INT-6(b) chosen): download Siemens Ltd audited financial results for quarter/year ended 2025-09-30 (standalone + consolidated, incl. statement of assets/liabilities and cash flow if published) from BSE/NSE filing; replace IND-SIEMENS-FY25.pdf with correct bytes + manifest row (Bytes/SHA256/Source), rerun push script; add BhavCopy window 2025-09-30 (BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip + csv) rows, rerun; then intake checker must PASS 0 violations.",
+    "OPERATOR: rerun scripts/push-industrials-intake.ps1 (verify mode, 26-row manifest) to regenerate intake-check-report.json (26 entries incl. IND-SIEMENS-FY25.pdf 5e89ac71.. + 20250930 bhav rows, outcome PUSHED) and commit ONLY that report on evidence/industrials-intake-raw. No new downloads needed. Agent reruns intake checker with report bound -> expect PASS 0 violations. (Recomputation-only run already PASSes 26/26.)",
     "READ2 (second reader, different from READ1 agent): re-verify every RESOLVED locator + numeric parse (Siemens FY23/FY24 PL heads confirmed by continuation agent - see READ2-HEAD-CHECK note), exact closing share counts (TCI/Siemens from share-capital notes), Cummins finance-cost FY25 (15.85 comparative vs FY25 AR P&L), borrowings-note decomposition vs BS presentation.",
     "PA/USER RULINGS: D-INT-1 TCI IM-008 disposition; D-INT-4 Cummins swap (Thermax); D-INT-5 archetypes (Cummins oem 1.2 / Siemens diversified 1.0 proposals); D-INT-6 Siemens FY26 basis; Siemens standalone-order basis; TCI IM-010 treatment; GOV-WAIVER-03-family tuples per issuer on NOT_DISCLOSED proofs (full-document greps appended at freeze).",
     "Then: intake checker PASS (0 violations) -> extraction freeze -> E-06 entry (gate reissue sequenced with PR #902 resolution)."
