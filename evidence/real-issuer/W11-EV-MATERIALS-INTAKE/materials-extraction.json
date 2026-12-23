@@ -22,5 +22,2210 @@
       }
     ]
   },
-  "records": []
+  "records": [
+    {
+      "slotId": "MAT-NATIONALUM-FY25",
+      "identity": {
+        "cin": "L27203OR1981GOI000920",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 16787.63,
+              "unit": "INR crore",
+              "page": 223
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 7078.37,
+              "unit": "INR crore",
+              "page": 223
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 58.97,
+              "unit": "INR crore",
+              "page": 223
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 699.06,
+              "unit": "INR crore",
+              "page": 223,
+              "note": "Sum of the printed sub-lines: PPE depreciation 650.00 and intangible amortisation 49.06. PPE impairment of 28.52, printed under the same heading, is left out."
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 17805.44,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 124.22,
+              "unit": "INR crore",
+              "page": 222,
+              "note": "Bill discounting."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 281,
+              "reason": "No non-current borrowings line on the balance sheet (p222). Consolidated notes: \"The Company does not have any borrowings/debt except bill discounting (refer Note 20).\""
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 6.58,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 50.94,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 121.4,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 514.92,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 5305.33,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "nonControllingInterest": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 150,
+              "reason": "\"The Company does not have any subsidiaries or associates.\" The consolidation is of joint ventures only."
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 252,
+              "reason": "\"The Company has only one class of equity shares having par value of ₹ 5 each.\" Authorised and issued capital are equity only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 259.26,
+              "unit": "INR crore",
+              "page": 222
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 1836631787,
+              "unit": "shares",
+              "page": 251
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 460.137,
+              "unit": "kt",
+              "page": 15,
+              "printed": "Aluminium 4,60,137 MT"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed. Mining-lease end dates (19.07.2029, 16.11.2032, p204) are lease terms, not reserve life."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY25",
+      "identity": {
+        "cin": "L27100MH1907PLC000260",
+        "isin": "INE081A01020",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 218542.51,
+              "unit": "INR crore",
+              "page": 406
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 8412.87,
+              "unit": "INR crore",
+              "page": 406,
+              "note": "After exceptional items of (854.64)."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 7340.95,
+              "unit": "INR crore",
+              "page": 406
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 10421.33,
+              "unit": "INR crore",
+              "page": 406
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 91352.78,
+              "unit": "INR crore",
+              "page": 405,
+              "note": "Includes non-controlling interests."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 20412.0,
+              "unit": "INR crore",
+              "page": 405,
+              "note": "Includes current maturities (p465)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 68551.81,
+              "unit": "INR crore",
+              "page": 405
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 1004.53,
+              "unit": "INR crore",
+              "page": 405
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 4832.71,
+              "unit": "INR crore",
+              "page": 405
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 9604.96,
+              "unit": "INR crore",
+              "page": 404
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 442.65,
+              "unit": "INR crore",
+              "page": 404
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 2042.02,
+              "unit": "INR crore",
+              "page": 404
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 183.15,
+              "unit": "INR crore",
+              "page": 405
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 455,
+              "reason": "\"'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2025.\""
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 2970.86,
+              "unit": "INR crore",
+              "page": 404,
+              "note": "Line \"Equity accounted investments\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 12471847611,
+              "unit": "shares",
+              "page": 455,
+              "note": "Fully paid ordinary shares; excludes 1,16,83,930 held by a wholly-owned subsidiary."
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 30920,
+              "unit": "kt",
+              "page": 132,
+              "printed": "Consolidated crude steel production 30.92 MT (million tonnes)"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY25",
+      "identity": {
+        "cin": "L26940MH2000PLC128420",
+        "isin": "INE481G01011",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 75955.13,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 7528.13,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 1650.54,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 4014.95,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 73892.8,
+              "unit": "INR crore",
+              "page": 209,
+              "note": "Includes non-controlling interest; excludes share application money of 0.56."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 7250.22,
+              "unit": "INR crore",
+              "page": 209,
+              "note": "Includes current maturities of 593.43 and 7.3% redeemable preference shares of 63.51 (Note 22, p232)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 15780.77,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 202.98,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 868.21,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 467.21,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 2859.07,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 1206.11,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 3186.59,
+              "unit": "INR crore",
+              "page": 209
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 228,
+              "reason": "\"The Company has only one class of Equity Shares\" (Note 16(f)). The 7.3% redeemable preference shares of 63.51 issued in the Kesoram scheme are presented within current borrowings (p232) and are counted there, so they are not added a second time."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 300.12,
+              "unit": "INR crore",
+              "page": 209,
+              "note": "Line \"Investments Accounted using Equity Method\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 294677410,
+              "unit": "shares",
+              "page": 228
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 131640,
+              "unit": "kt",
+              "page": 8,
+              "printed": "Grey cement production 131.64 MMT",
+              "note": "Group highlights page, beside consolidated net revenue; the page does not use the word consolidated. Also printed: 127.44 MMT for India (p81) and 124.79 MnT standalone (p80). All three fall in the same MM-002 band."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-VEDL-FY25",
+      "identity": {
+        "cin": "L13209MH1965PLC291394",
+        "isin": "INE205A01025",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 152968,
+              "unit": "INR crore",
+              "page": 205,
+              "note": "Total revenue from operations, including other operating income of 2,243."
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 26877,
+              "unit": "INR crore",
+              "page": 205,
+              "note": "After net exceptional gain of 1,868."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 9914,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 11096,
+              "unit": "INR crore",
+              "page": 205,
+              "note": "Printed as \"Depreciation, depletion and amortisation expense\"."
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 53753,
+              "unit": "INR crore",
+              "page": 205,
+              "note": "Includes non-controlling interests."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 21141,
+              "unit": "INR crore",
+              "page": 205,
+              "note": "Operational buyers' and suppliers' credit (16,293) is a separate line and is not borrowings as printed."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 52712,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 761,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 572,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 3993,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 12909,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 3847,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 12541,
+              "unit": "INR crore",
+              "page": 205
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 227,
+              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only. Printed: \"Authorised preference share capital\"; under \"B) Issued, subscribed and paid up\" the only line is \"Equity shares of ₹1 each with voting rights\", \"Total 391 391 372 372\"."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 27,
+              "unit": "INR crore",
+              "page": 225,
+              "note": "Sum of the listed associate and joint-venture holdings (1+3+2+0+0+23) less impairment 2. Cross-check: investments 1,623 + 12,909 less 14,505 in the financial-instruments table, which excludes equity-accounted holdings (p236)."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 3910686689,
+              "unit": "shares",
+              "page": 128,
+              "note": "Paid-up shares, including 2,98,632 in abeyance and 50,83,517 held by the ESOS trust. The balance-sheet note prints only 391 crore."
+            },
+            "productionKt": {
+              "presence": "NOT_APPLICABLE",
+              "value": null,
+              "reason": "Diversified issuer: no single crude steel, cement or aluminium output represents it (PA-W11-SCORE-08 D1)."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "page": 9,
+              "reason": "Only bounds are printed: Zinc India \"25+ years mine life\" (p9, p113) and \"more than 25 years\" (p31); Zinc International \"20+ years mine life\" (p9). OD-3 treats these as MISSING."
+            },
+            "revenueByCommodity": {
+              "presence": "PRESENT",
+              "value": {
+                "Zinc metal": 25799,
+                "Lead metal": 4643,
+                "Silver metals and bars": 6264,
+                "Oil": 8312,
+                "Gas": 2790,
+                "Aluminium products": 55968,
+                "Copper products": 22368,
+                "Iron ore": 2384,
+                "Metallurgical coke": 197,
+                "Pig iron": 3772,
+                "Power": 4515,
+                "Steel products": 6008,
+                "Ferro alloys": 921,
+                "Others": 6736
+              },
+              "unit": "INR crore",
+              "page": 221,
+              "note": "Disaggregated revenue from contracts with customers (total 1,50,677), used because segment rows such as Zinc India mix three metals. It excludes contingent rents and provisional-pricing adjustments."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY24",
+      "identity": {
+        "cin": "L27100MH1907PLC000260",
+        "isin": "INE081A01020",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 229170.78,
+              "unit": "INR crore",
+              "page": 433
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": -1147.04,
+              "unit": "INR crore",
+              "page": 433,
+              "note": "A loss. After exceptional items of (7,814.08) and the share of joint ventures and associates (57.98)."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 7507.57,
+              "unit": "INR crore",
+              "page": 433
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 9882.16,
+              "unit": "INR crore",
+              "page": 433
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 92432.74,
+              "unit": "INR crore",
+              "page": 432,
+              "note": "Includes non-controlling interests."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 29997.19,
+              "unit": "INR crore",
+              "page": 432,
+              "note": "Includes current maturities of long-term borrowings of 16,439.24 (p492)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 51576.73,
+              "unit": "INR crore",
+              "page": 432
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 969.5,
+              "unit": "INR crore",
+              "page": 432
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 4538.7,
+              "unit": "INR crore",
+              "page": 432
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 7080.84,
+              "unit": "INR crore",
+              "page": 431
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 731.22,
+              "unit": "INR crore",
+              "page": 431,
+              "note": "The FY25 report restates it as 731.23."
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 1596.88,
+              "unit": "INR crore",
+              "page": 431
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 396.98,
+              "unit": "INR crore",
+              "page": 432
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 481,
+              "reason": "\"'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2024.\""
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 2947.16,
+              "unit": "INR crore",
+              "page": 431,
+              "note": "Line \"Equity accounted investments\". The FY25 report restates it as 2,947.15."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 12471847611,
+              "unit": "shares",
+              "page": 481,
+              "note": "Fully paid ordinary shares; excludes 1,16,83,930 held by a wholly-owned subsidiary."
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 29940,
+              "unit": "kt",
+              "page": 157,
+              "printed": "consolidated crude steel production for Tata Steel Group ('TSG') was 29.94 MT"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY26",
+      "identity": {
+        "cin": "L27100MH1907PLC000260",
+        "isin": "INE081A01020",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 232139.94,
+              "unit": "INR crore",
+              "page": 422
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 15968.69,
+              "unit": "INR crore",
+              "page": 422,
+              "note": "After exceptional items of (1,032.46)."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 7167.06,
+              "unit": "INR crore",
+              "page": 422
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 11954.51,
+              "unit": "INR crore",
+              "page": 422
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 103780.45,
+              "unit": "INR crore",
+              "page": 421,
+              "note": "Includes non-controlling interests."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 21202.72,
+              "unit": "INR crore",
+              "page": 421,
+              "note": "Includes current maturities of 395.28 and 5,119.51 (p482). Acceptances of 297.76 are a separate line and are not borrowings as printed."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 63753.67,
+              "unit": "INR crore",
+              "page": 421
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 1192.3,
+              "unit": "INR crore",
+              "page": 421
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 6232.99,
+              "unit": "INR crore",
+              "page": 421
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 8884.95,
+              "unit": "INR crore",
+              "page": 420
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 1003.54,
+              "unit": "INR crore",
+              "page": 420
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 1172.58,
+              "unit": "INR crore",
+              "page": 420
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 1612.8,
+              "unit": "INR crore",
+              "page": 421
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 472,
+              "reason": "\"'A' Ordinary Shares and Preference Shares included within the authorised share capital are for disclosure purposes and have not yet been issued by the Company as on March 31, 2026.\""
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 2943.47,
+              "unit": "INR crore",
+              "page": 420,
+              "note": "Line \"Equity accounted investments\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 12471847611,
+              "unit": "shares",
+              "page": 472,
+              "note": "Fully paid ordinary shares; excludes 1,16,83,930 held by a wholly-owned subsidiary."
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 31670,
+              "unit": "kt",
+              "page": 136,
+              "printed": "consolidated crude steel production for Tata Steel Group ('TSG') was 31.67 MT"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SAIL-FY24",
+      "identity": {
+        "cin": "L27109DL1973GOI006454",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 105378.33,
+              "unit": "INR crore",
+              "page": 231
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 4061.81,
+              "unit": "INR crore",
+              "page": 231,
+              "note": "After exceptional items and the share of joint ventures and associates."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 2473.86,
+              "unit": "INR crore",
+              "page": 231
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 5278.37,
+              "unit": "INR crore",
+              "page": 231
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 57101.23,
+              "unit": "INR crore",
+              "page": 230,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 21032.76,
+              "unit": "INR crore",
+              "page": 230,
+              "note": "Includes current maturities of 1090.96 (p258)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 9568.21,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 486.43,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 5235.25,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 69.38,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "currentInvestments": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 265,
+              "reason": "No current-investments line on the balance sheet (p230). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 313.70, which is the whole of the non-current investments note before impairment (p249). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p230); the only investments row of the financial-instruments table is \"Equity instruments - 313.70 - - 239.79 -\"."
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 603.57,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 0.01,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 254,
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 4278.55,
+              "unit": "INR crore",
+              "page": 230
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 4130525289,
+              "unit": "shares",
+              "page": 254
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 19240,
+              "unit": "kt",
+              "page": 7,
+              "printed": "19.24 MT ... Crude Steel"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SAIL-FY25",
+      "identity": {
+        "cin": "L27109DL1973GOI006454",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 102479.06,
+              "unit": "INR crore",
+              "page": 267
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 3251.53,
+              "unit": "INR crore",
+              "page": 267,
+              "note": "After exceptional items and the share of joint ventures and associates."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 2793.17,
+              "unit": "INR crore",
+              "page": 267
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 5650.68,
+              "unit": "INR crore",
+              "page": 267
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 58905.6,
+              "unit": "INR crore",
+              "page": 266,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 19710.17,
+              "unit": "INR crore",
+              "page": 266,
+              "note": "Includes current maturities of 724.50 (p295)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 10100.95,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 569.4,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 6553.42,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 291.58,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "currentInvestments": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 302,
+              "reason": "No current-investments line on the balance sheet (p266). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 375.57, which is the whole of the non-current investments note before impairment (p286). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p266); the only investments row of the financial-instruments table is \"Equity instruments - 375.57 - - 313.70 -\"."
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 675.3,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": -0.01,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 291,
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 4603.25,
+              "unit": "INR crore",
+              "page": 266
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 4130525289,
+              "unit": "shares",
+              "page": 291
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 19170,
+              "unit": "kt",
+              "page": 4,
+              "printed": "Crude Steel production of 19.17 million tonnes"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life year count is printed. A mining restriction \"limits access to approximately 35% of SAIL's total Iron ore reserves\"; that is a share of reserves, not a life.",
+              "page": 65
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SAIL-FY26",
+      "identity": {
+        "cin": "L27109DL1973GOI006454",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 110810.84,
+              "unit": "INR crore",
+              "page": 271
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 4505.51,
+              "unit": "INR crore",
+              "page": 271,
+              "note": "After exceptional items and the share of joint ventures and associates."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 2158.15,
+              "unit": "INR crore",
+              "page": 271
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 5987.68,
+              "unit": "INR crore",
+              "page": 271
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 60355.89,
+              "unit": "INR crore",
+              "page": 270,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 14450.26,
+              "unit": "INR crore",
+              "page": 270,
+              "note": "Includes current maturities of 4047.99 (p302)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 7219.03,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 721.78,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 9536.64,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 28.66,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "currentInvestments": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 308,
+              "reason": "No current-investments line on the balance sheet (p270). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 516.99, which is the whole of the non-current investments note before impairment (p292). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p270); the only investments row of the financial-instruments table is \"Equity instruments - 516.99 - - 375.57 -\"."
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 703.85,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 0.01,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 297,
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 3825.33,
+              "unit": "INR crore",
+              "page": 270
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 4130525289,
+              "unit": "shares",
+              "page": 297
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 19430,
+              "unit": "kt",
+              "page": 5,
+              "printed": "best-ever Crude Steel production of 19.43 million tonnes"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life year count is printed. A restriction \"renders about 40% of SAIL's total iron ore reserves inaccessible\"; that is a share of reserves, not a life.",
+              "page": 59
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY24",
+      "identity": {
+        "cin": "L26940MH2000PLC128420",
+        "isin": "INE481G01011",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 70908.14,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 9422.22,
+              "unit": "INR crore",
+              "page": 187,
+              "note": "After an exceptional item of 72.00 and the share of associates and joint venture, 22.01."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 968.0,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 3145.3,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 60283.41,
+              "unit": "INR crore",
+              "page": 187,
+              "note": "Includes non-controlling interest; excludes share application money of 0.01."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 4990.61,
+              "unit": "INR crore",
+              "page": 187,
+              "note": "Includes current maturities of 17.48 and 531.90 (Note 22, p208)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 5307.78,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 162.45,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 942.11,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 553.58,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 5484.8,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 229.63,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 55.94,
+              "unit": "INR crore",
+              "page": 187
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 205,
+              "reason": "\"The Company has only one class of Equity Shares\" (Note 16(f))."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 968.94,
+              "unit": "INR crore",
+              "page": 187,
+              "note": "Line \"Investments Accounted using Equity Method\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 288692005,
+              "unit": "shares",
+              "page": 204
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 115840,
+              "unit": "kt",
+              "page": 15,
+              "printed": "Production (MMT) FY 2023-24 115.84",
+              "note": "Group grey cement, as in the FY25 record. The chart labels it cement; the FY26 report (p34) calls 115.84 grey cement production. India (111.63, p69) is also printed; same MM-002 band."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY26",
+      "identity": {
+        "cin": "L26940MH2000PLC128420",
+        "isin": "INE481G01011",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 88511.53,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 10927.19,
+              "unit": "INR crore",
+              "page": 259,
+              "note": "After exceptional items (50.07 and 88.48) and the share of associates and joint venture, (15.83)."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 1871.71,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 4644.46,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 80712.44,
+              "unit": "INR crore",
+              "page": 259,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 7761.84,
+              "unit": "INR crore",
+              "page": 259,
+              "note": "Includes current maturities of 662.18 and 511.24 (Note 22, p284)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 15018.82,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 222.71,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 751.72,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 354.48,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 3735.62,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 1029.87,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 4088.9,
+              "unit": "INR crore",
+              "page": 259
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 280,
+              "reason": "\"The Company has only one class of Equity Shares\" (Note 16(f)). The prior year's redeemable preference shares in current borrowings show nil at 31.03.2026 (p284)."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 319.41,
+              "unit": "INR crore",
+              "page": 259,
+              "note": "Line \"Investments Accounted using Equity Method\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 294679171,
+              "unit": "shares",
+              "page": 280
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 148850,
+              "unit": "kt",
+              "page": 34,
+              "printed": "Grey cement production 148.85 (MMT)",
+              "note": "Group grey cement, as in the FY25 record. India (143.83, p124) and standalone (133.53, p122) are also printed; all three are in the same MM-002 band."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY24",
+      "identity": {
+        "cin": "L26943RJ1979PLC001935",
+        "isin": "INE070A01015",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 20520.98,
+              "unit": "INR crore",
+              "page": 138,
+              "note": "Net of GST recovered, as filed. The FY25 report shows FY24 as 20,403.80."
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 2959.2,
+              "unit": "INR crore",
+              "page": 138
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 258.34,
+              "unit": "INR crore",
+              "page": 138
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 1897.32,
+              "unit": "INR crore",
+              "page": 138
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 20744.04,
+              "unit": "INR crore",
+              "page": 137,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 761.84,
+              "unit": "INR crore",
+              "page": 137,
+              "note": "Includes current maturities of long-term debt of 285.92 (p155)."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 713.08,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 38.98,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 141.65,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 262.36,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 5264.04,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 159.45,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 41.12,
+              "unit": "INR crore",
+              "page": 137
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 153,
+              "reason": "\"The Company has only one class of equity shares\" (Note 21.3). Preference shares are authorised, but the issued and paid-up capital is equity shares only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 103,
+              "reason": "\"The Company does not have associates or joint ventures.\" No equity-accounted line on the consolidated balance sheet (p137)."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 36080748,
+              "unit": "shares",
+              "page": 153
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 33976,
+              "unit": "kt",
+              "page": 14,
+              "printed": "Total - 339.76 Lac Tonnes",
+              "note": "India (standalone) cement production, the same page as standalone revenue. The output of the UAE subsidiary (Union Cement, 98% or more owned) is not printed, so there is no group figure. The MM-002 cement band edge is 35,000 kt: India output is below it, and group output could be above it."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life year count is printed. A quantity only: \"approximate 2,800 Million Tonnes of limestone reserves\".",
+              "page": 33
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY25",
+      "identity": {
+        "cin": "L26943RJ1979PLC001935",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 19282.83,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 1311.51,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 204.96,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 3006.78,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 21578.52,
+              "unit": "INR crore",
+              "page": 193,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 90.32,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 726.6,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 44.91,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 184.3,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 141.15,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 6452.56,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 152.43,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 40.77,
+              "unit": "INR crore",
+              "page": 193
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 211,
+              "reason": "\"The Company has only one class of equity shares\" (Note 21.3). Preference shares are authorised, but the issued and paid-up capital is equity shares only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 153,
+              "reason": "\"The Company does not have associates or joint ventures.\" No equity-accounted line on the consolidated balance sheet (p193)."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 36080748,
+              "unit": "shares",
+              "page": 211
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 33520,
+              "unit": "kt",
+              "page": 36,
+              "printed": "Total - 335.2 Lakh Tonnes",
+              "note": "India (standalone) cement production. The output of the UAE subsidiary (Union Cement, 98% or more owned) is not printed, so there is no group figure. The MM-002 cement band edge is 35,000 kt: India output is below it, and group output could be above it."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY26",
+      "identity": {
+        "cin": "L26943RJ1979PLC001935",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 20943.47,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 2293.01,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 211.72,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 2793.96,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 23314.11,
+              "unit": "INR crore",
+              "page": 188,
+              "note": "Includes non-controlling interest."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 864.84,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 728.88,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 13.35,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 261.07,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 114.92,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 8352.6,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 226.87,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 46.58,
+              "unit": "INR crore",
+              "page": 188
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 206,
+              "reason": "\"The Company has only one class of equity shares\" (Note 21.3). Preference shares are authorised, but the issued and paid-up capital is equity shares only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 223,
+              "reason": "The only associate is Suratgarh Ash Handling LLP, incorporated 18 February 2026: \"had not commenced its operations and further no capital contribution or transactions were undertaken\"."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 36080748,
+              "unit": "shares",
+              "page": 206
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 33380,
+              "unit": "kt",
+              "page": 62,
+              "printed": "33.38 Million Tonnes Cement Production in India in 2025-26",
+              "note": "Printed as India production. The output of the UAE subsidiary (Union Cement, 98% or more owned) is not printed, so there is no group figure. The MM-002 cement band edge is 35,000 kt: India output is below it, and group output could be above it."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY24",
+      "identity": {
+        "cin": "L27203OR1981GOI000920",
+        "isin": "INE139A01034",
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 13149.15,
+              "unit": "INR crore",
+              "page": 217
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 2712.08,
+              "unit": "INR crore",
+              "page": 217,
+              "note": "Includes the exceptional item printed as (426.81), which the statement subtracts, and the share of joint ventures, (71.49)."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 17.21,
+              "unit": "INR crore",
+              "page": 217
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 761.27,
+              "unit": "INR crore",
+              "page": 217,
+              "note": "Sum of the printed sub-lines: PPE depreciation 728.69 and intangible amortisation 32.58. The impairment line, (11.62), is left out."
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 14388.09,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 39.16,
+              "unit": "INR crore",
+              "page": 216,
+              "note": "Bill discounting."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 275,
+              "reason": "No non-current borrowings line on the balance sheet (p216). Consolidated notes: \"The Company does not have any borrowings/debt except bill discounting (refer Note 21).\""
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 6.22,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 51.0,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 43.49,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 172.91,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 2531.66,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "nonControllingInterest": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 142,
+              "reason": "\"The Company does not have any subsidiaries or associates\" The consolidation is of joint ventures only."
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 247,
+              "reason": "\"The Company has only one class of equity shares having par value of ₹ 5 each.\" Authorised and issued capital are equity only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 168.65,
+              "unit": "INR crore",
+              "page": 216
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 1836631787,
+              "unit": "shares",
+              "page": 247
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 463.428,
+              "unit": "kt",
+              "page": 16,
+              "printed": "cast metal production of 4,63,428 MT"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life year count is printed. Mining-lease end dates (19.07.2029, 16.11.2032, p194) are lease terms; \"mineable reserve of 75 million MT\" (Pottangi, p21) is a quantity."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY26",
+      "identity": {
+        "cin": "L27203OR1981GOI000920",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 17843.05,
+              "unit": "INR crore",
+              "page": 257
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 7748.7,
+              "unit": "INR crore",
+              "page": 257
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 99.8,
+              "unit": "INR crore",
+              "page": 257
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 751.06,
+              "unit": "INR crore",
+              "page": 257,
+              "note": "Sum of the printed sub-lines: PPE depreciation 697.47 and intangible amortisation 53.59. The impairment line, (5.70), is left out."
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 21603.71,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "borrowingsCurrent": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 256,
+              "reason": "The balance sheet prints '-' for current borrowings at 31.03.2026 (Note 20). Printed: \"(i) Borrowings 20 - 124.22\"."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 313,
+              "reason": "No non-current borrowings line on the balance sheet (p256). Consolidated notes: \"The Company does not have any borrowings/debt except bill discounting (refer Note 20).\""
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 7.43,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 52.4,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 153.45,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 292.93,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 8254.29,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "nonControllingInterest": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 158,
+              "reason": "\"The Company does not have any subsidiary as on date.\" The consolidation is of joint ventures only."
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 285,
+              "reason": "\"The Company has only one class of equity shares having par value of ₹ 5 each.\" Authorised and issued capital are equity only."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 240.53,
+              "unit": "INR crore",
+              "page": 256
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 1836631787,
+              "unit": "shares",
+              "page": 285
+            },
+            "productionKt": {
+              "presence": "PRESENT",
+              "value": 471.701,
+              "unit": "kt",
+              "page": 29,
+              "printed": "Aluminium MT 4,71,701"
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-VEDL-FY24",
+      "identity": {
+        "cin": "L13209MH1965PLC291394",
+        "isin": null,
+        "lei": null
+      },
+      "reads": [
+        {
+          "reader": "agent",
+          "values": {
+            "revenueFromOperations": {
+              "presence": "PRESENT",
+              "value": 143727,
+              "unit": "INR crore",
+              "page": 7,
+              "note": "Revenue 1,41,793 plus other operating income 1,934, two printed lines, on the same basis as the FY25 record. The FY25 report prints the same total."
+            },
+            "profitBeforeTax": {
+              "presence": "PRESENT",
+              "value": 20363,
+              "unit": "INR crore",
+              "page": 7,
+              "note": "As filed: after net exceptional gain of 2,803 and before the share of joint ventures and associates (2), which this filing adds after tax. The FY25 report restates FY24 as 20,365."
+            },
+            "financeCosts": {
+              "presence": "PRESENT",
+              "value": 9465,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "depreciationAndAmortisation": {
+              "presence": "PRESENT",
+              "value": 10723,
+              "unit": "INR crore",
+              "page": 7,
+              "note": "Printed as \"Depreciation, depletion and amortisation expense\"."
+            },
+            "totalEquity": {
+              "presence": "PRESENT",
+              "value": 42069,
+              "unit": "INR crore",
+              "page": 7,
+              "note": "Includes non-controlling interests."
+            },
+            "borrowingsCurrent": {
+              "presence": "PRESENT",
+              "value": 21125,
+              "unit": "INR crore",
+              "page": 7,
+              "note": "Operational buyers' and suppliers' credit (14,935) is a separate line and is not borrowings as printed."
+            },
+            "borrowingsNonCurrent": {
+              "presence": "PRESENT",
+              "value": 50633,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "leaseLiabilitiesCurrent": {
+              "presence": "PRESENT",
+              "value": 477,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "leaseLiabilitiesNonCurrent": {
+              "presence": "PRESENT",
+              "value": 536,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "cashAndCashEquivalents": {
+              "presence": "PRESENT",
+              "value": 2812,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "currentInvestments": {
+              "presence": "PRESENT",
+              "value": 10882,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "otherBankBalances": {
+              "presence": "PRESENT",
+              "value": 1515,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "nonControllingInterest": {
+              "presence": "PRESENT",
+              "value": 11347,
+              "unit": "INR crore",
+              "page": 7
+            },
+            "preferenceCapital": {
+              "presence": "NIL_BY_DISCLOSURE",
+              "value": null,
+              "page": 28,
+              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only. Printed: \"Authorised preference share capital\"; under \"B) Issued, subscribed and paid up\" the only line is \"Equity shares of ₹1 each with voting rights\", \"Total 372 372 372 372\"."
+            },
+            "investmentsInAssociatesAndJointVentures": {
+              "presence": "PRESENT",
+              "value": 3,
+              "unit": "INR crore",
+              "page": 26,
+              "note": "Sum of the listed associate and joint-venture holdings (1+2+2+0+0) less impairment 2. Cross-check: investments 987 + 10,882 less 11,866 in the financial-instruments table (p36), which excludes equity-accounted holdings."
+            },
+            "sharesOutstanding": {
+              "presence": "PRESENT",
+              "value": 3720000000,
+              "unit": "shares",
+              "page": 28,
+              "printed": "372 (number in crore)",
+              "note": "Rounded to the nearest crore as printed, not an exact count. Neither this filing nor the FY25 report prints the exact number at 31.03.2024. Includes 2,98,632 shares in abeyance and 78,66,397 held by the ESOS trust."
+            },
+            "productionKt": {
+              "presence": "NOT_APPLICABLE",
+              "value": null,
+              "reason": "Diversified issuer: no single crude steel, cement or aluminium output represents it (PA-W11-SCORE-08 D1)."
+            },
+            "reserveLifeYears": {
+              "presence": "MISSING",
+              "value": null,
+              "reason": "No reserve-life or mine-life year count is printed. This file holds the statements only, without the business review."
+            },
+            "revenueByCommodity": {
+              "presence": "PRESENT",
+              "value": {
+                "Zinc metal": 21483,
+                "Lead metal": 4889,
+                "Silver metals and bars": 5503,
+                "Oil": 14873,
+                "Gas": 2885,
+                "Aluminium products": 46943,
+                "Copper products": 19328,
+                "Iron ore": 5400,
+                "Metallurgical coke": 232,
+                "Pig iron": 4089,
+                "Power": 4574,
+                "Steel products": 6438,
+                "Ferro alloys": 806,
+                "Others": 5070
+              },
+              "unit": "INR crore",
+              "page": 23,
+              "note": "Disaggregated revenue from contracts with customers (total 1,42,513), on the same basis as the FY25 record. It excludes contingent rents and provisional-pricing adjustments."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pageBasis": "1-based page of the PDF file, not the printed page number"
 }

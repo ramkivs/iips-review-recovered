@@ -12,6 +12,9 @@
  *    `MM-007` is ignored.
  *  - A declared `MM-002` `NOT_APPLICABLE` is accepted only for `diversified` (`PA-B4-NA-10`,
  *    `PA-W11-SCORE-08`).
+ *  - Every input except `MM-006` is required (PA ruling 2026-12-23, `PA-W11-SCORE-08` §7). Leaving a
+ *    figure out renormalised its weight away, which could restore a score the ratified ladders had
+ *    lowered. `diversified` still declares `MM-002` `NOT_APPLICABLE` instead of supplying it.
  *
  * Everything else is preserved from v2.0.0 deliberately — this is not a recalibration of the sector:
  *  - Option `59-Pillar-1`: `valuation = 100 % MM-008`.
@@ -19,8 +22,8 @@
  *    `PA-PH-A-06` row and must not be silently changed by this tranche.
  *  - `MM-002` keeps its per-subsegment volume scale.
  *
- * A missing input is `NOT_APPLICABLE` and the composite renormalises over the pillars that are
- * present, rather than reaching a neutral default. `v1.0.0` and `v2.0.0` are untouched.
+ * A missing `MM-006` (reserve life) is `NOT_APPLICABLE` and the composite renormalises over the other
+ * pillars, rather than reaching a neutral default. `v1.0.0` and `v2.0.0` are untouched.
  */
 import type { MaterialsInput } from '../metrics/MaterialsMetrics';
 import type { MaterialsCalibrationProfileV3 } from '../calibration/MaterialsCalibrationV3';
@@ -72,6 +75,8 @@ const ALL_ARCHETYPES = new Set(['integrated', 'producer', 'processor', 'hybrid']
 const ALLOWED_NA_FIELDS = new Set(['MM-002']);
 /** `MM-007` is not listed: it was removed (`PA-PH-A-19`), so a supplied value is never read. */
 const ALL_NUMERIC_FIELDS = ['MM-001', 'MM-002', 'MM-003', 'MM-004', 'MM-005', 'MM-006', 'MM-008'] as const;
+/** All of them but reserve life (`MM-006`). `MM-002` is not asked of a `diversified` issuer. */
+const REQUIRED_FIELDS = ['MM-001', 'MM-002', 'MM-003', 'MM-004', 'MM-005', 'MM-008'] as const;
 
 /** Metrics whose ladder is chosen by the `subsegment` selector. */
 const SUBSEGMENT_BANDED = new Set(['MM-002', 'MM-008']);
@@ -128,8 +133,17 @@ export class MaterialsScoreEngineV3 {
       );
     }
 
-    /* Collect the finite numbers. A field that is absent, null or non-finite is NOT_APPLICABLE
-     * rather than an error: the pillar renormalises and the absence stays visible to the caller. */
+    /* A figure left out used to drop its weight and could lift the composite, so it is refused
+     * (PA-W11-SCORE-08 §7). */
+    for (const field of REQUIRED_FIELDS) {
+      if (field === 'MM-002' && mm002IsNa) continue;
+      if (!Number.isFinite(raw[field])) {
+        throw new Error(`missing-or-invalid required field ${field}: must be finite number`);
+      }
+    }
+
+    /* Collect the finite numbers. Only MM-006 can be absent here: it is NOT_APPLICABLE rather than an
+     * error, the pillar renormalises and the absence stays visible to the caller. */
     const nums: Record<string, number> = {};
     const absent: string[] = [];
     const warnings: string[] = [];

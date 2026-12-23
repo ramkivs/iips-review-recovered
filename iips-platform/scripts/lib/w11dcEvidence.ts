@@ -2568,7 +2568,7 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19) and limits NOT_APPLICABLE MM-002 to diversified',
+    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19), limits NOT_APPLICABLE MM-002 to diversified and requires every input except MM-006 (§7)',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
     'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment, and a reinstated MM-007 family (PA-W11-SCORE-08)',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
@@ -3364,6 +3364,64 @@ export function buildPinManifestCurrentV21(): PinManifestRev5 {
       'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/',
       'accompanies PA-W11-VER-01 Gate Revision 17 (nine engines entered; Revision 16 archived byte-for-byte)',
       'Revision 20 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV22(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 21 artifact, never typed. */
+  const REV21_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 22 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV18' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — MATERIALS V3 REQUIRED INPUTS / PA-W11-VER-01 REV 18 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV21_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV17',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-21)',
+      'no change to the other 30 pinned paths of Revision 21: they are byte-identical',
+      'no new threshold or score value in any pinned calibration; no calibration file moves',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 22 keeps the exact Revision 21 membership of 31 pinned paths and moves one blob: MaterialsScoreEngineV3.ts (PA-W11-SCORE-08 §7: every v3.0.0 input except MM-006 is required, so a figure left out can no longer lift a composite)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13, both rebuilt unchanged, under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 18 (ten engines entered; Revision 17 archived byte-for-byte)',
+      'Revision 21 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves by this manifest',
     ],
   };

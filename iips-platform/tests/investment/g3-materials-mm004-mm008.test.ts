@@ -133,18 +133,14 @@ describe('G-3.Materials — MM-004 approved ladder', () => {
     assert.throws(() => score({ 'MM-004': -1 }), /invalid-negative MM-004/);
   });
 
-  test('a missing ROCE makes profitability NOT_APPLICABLE and renormalises', () => {
-    const result = score({ 'MM-004': undefined });
-    assert.ok(result.notApplicableFields.includes('MM-004'));
-    // profitability is 0.5*MM-003 + 0.5*MM-004, so it survives on MM-003 alone rather than erroring.
-    assert.ok(!result.notApplicablePillars.includes('profitability'));
-    assert.ok(Number.isFinite(result.composite));
+  /* PA-W11-SCORE-08 §7: renormalising a missing figure away could lift the composite. */
+  test('a missing ROCE is refused, not renormalised away', () => {
+    assert.throws(() => score({ 'MM-004': undefined }), /missing-or-invalid required field MM-004/);
   });
 
-  test('a non-finite ROCE is treated as absent, never as zero', () => {
+  test('a non-finite ROCE is refused, never scored as zero', () => {
     for (const bad of [null, Number.NaN, Number.POSITIVE_INFINITY, '16']) {
-      const result = score({ 'MM-004': bad });
-      assert.ok(result.notApplicableFields.includes('MM-004'), `${String(bad)} was not treated as absent`);
+      assert.throws(() => score({ 'MM-004': bad }), /missing-or-invalid required field MM-004/, String(bad));
     }
   });
 });
@@ -225,11 +221,8 @@ describe('G-3.Materials — MM-008 approved subsegment ladders', () => {
     assert.throws(() => score({ subsegment: 'paper' }), /unknown materials subsegment: paper/);
   });
 
-  test('a missing MM-008 makes valuation NOT_APPLICABLE and renormalises', () => {
-    const result = score({ 'MM-008': undefined });
-    assert.ok(result.notApplicableFields.includes('MM-008'));
-    assert.ok(result.notApplicablePillars.includes('valuation'));
-    assert.ok(Number.isFinite(result.composite));
+  test('a missing MM-008 is refused, not renormalised away', () => {
+    assert.throws(() => score({ 'MM-008': undefined }), /missing-or-invalid required field MM-008/);
   });
 
   test('a negative EV/EBITDA is refused', () => {

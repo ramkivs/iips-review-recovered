@@ -12,11 +12,12 @@ const report = checkMaterialsIntake(resolve(__dirname, '../../evidence/real-issu
 console.log(`files verified   : ${report.verifiedFiles.length}`);
 console.log(`files awaited    : ${report.awaitingFiles.length}`);
 for (const id of report.awaitingFiles) console.log(`  - ${id}`);
-console.log(`records accepted : ${report.acceptedRecords.length}`);
+console.log(`second read      : ${report.secondReadWaived ? 'waived (OD-5)' : 'required'}`);
+console.log(`records accepted : ${report.acceptedRecords.length} (${report.singleReadRecords.length} on a single read)`);
 console.log(`floor shortfalls : ${report.floorShortfalls.join('; ') || 'none'}`);
 if (report.violations.length > 0) {
   console.error(`FAIL — ${report.violations.length} violation(s)`);
   for (const violation of report.violations) console.error(`  x ${violation}`);
   process.exit(1);
 }
-console.log('PASS — intake consistent (nothing scored, nothing frozen)');
+console.log('PASS — intake consistent (this check scores and freezes nothing)');
