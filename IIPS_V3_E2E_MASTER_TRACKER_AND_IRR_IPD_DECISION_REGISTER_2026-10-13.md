@@ -30061,3 +30061,11 @@ Next free line: §16.651.
 - **Intake script** (`scripts/push-industrials-intake.ps1`, modeled on `scripts\push-telecom-intake.ps1` from PR #900): manifest mandatory (no pdf fallback), per-row Status/Bytes/SHA-256/Source verified before any copy, `-GenerateManifest` from a source map (refuses overwrite, invents no Source), worksheet gap reporting (`-RequireWorksheetSet` aborts), `-WhatIf` dry-run and opt-in JSON check report written also on abort. Syntax statically verified in-sandbox (pwsh unavailable there); confirm with `-WhatIf` on Windows before first real run.
 
 Next free line: §16.652.
+
+## 16.652 — Industrials Issuer-2 intake executed: 24 files in custody on evidence branch (corpus NOT_ASSEMBLED)
+
+- Operator ran `scripts\push-industrials-intake.ps1` (manifest `MANIFEST-INDUSTRIALS.csv`, Status `PRESENT`): evidence branch `evidence/industrials-intake-raw` commits `19196ab2` (23 files) + `87f20edb` (+`IND-SIEMENS-FY25.pdf`, found in the raw folder after the first run and appended as manifest row 24). Bundle: 12 annual reports (Cummins FY23–FY26, Siemens FY23–FY26 incl. the 18-month FY26 report to 2026-03-31, TCI FY23–FY26) + 12 NSE BhavCopy files (zip + extracted csv per window) under `evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/`.
+- **Custody independently verified 2026-12-23:** SHA-256 recomputed from git blobs at `87f20edb` match all 23 attached-manifest rows (byte counts too; `bhavcopy\` vs `bhavcopy/` separators normalized); the 24th file `IND-SIEMENS-FY25.pdf` is 6,199,134 bytes, SHA-256 `a702335f…b27`, distinct from the FY26 18-month report. Worksheet hashes/bytes filled on this branch (`industrials-intake-worksheet.json` → status `INTAKE_VERIFIED`); the JSON check report remains operator-held (only `raw/` is staged by design).
+- Corpus remains **`NOT_ASSEMBLED`**: next are the fail-closed intake checker, two-read extraction (incl. the D-INT-1 `aftermarketShare` disposition for TCI and any `GOV-WAIVER-03` tuples), then freeze → E-06 entry. Nothing scored. PR #902 sequencing (Rev 16/20 vs main's Rev 17/21) still pending.
+
+Next free line: §16.653.
