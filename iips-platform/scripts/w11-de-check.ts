@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV22, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV23, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -95,7 +95,7 @@ check('the record template reproduces its digest', template.digest === freshTemp
 check('eight entry criteria', gate.entryCriteria.length === 8, String(gate.entryCriteria.length));
 check('thirteen exit criteria', gate.exitCriteria.length === 13, String(gate.exitCriteria.length));
 check('four named role slots', gate.roles.length === 4, String(gate.roles.length));
-check('ten observation floors', gate.observationFloors.length === 10, String(gate.observationFloors.length));
+check('eleven observation floors', gate.observationFloors.length === 11, String(gate.observationFloors.length));
 check('seventeen residual treatments', gate.residualTreatments.length === 17, String(gate.residualTreatments.length));
 
 const acceptance = buildAcceptanceEvidence();
@@ -120,9 +120,9 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports every criterion passing with 0 open / 0 fail', gate.basis.acceptance.pass === gate.basis.acceptance.criteria && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV22();
+const manifest = buildPinManifestCurrentV23();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
-check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 10);
+check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 11);
 
 /* 4. The state cannot outrun the evidence ------------------------------------- */
 const state = JSON.parse(read(STATE_ARTIFACT));
@@ -336,9 +336,14 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'no engine is left unentered',
-  unenteredEngines.length === 0,
+  'the sole unentered engine (industrials, enrolled at Gate Revision 19) records a blocking criterion',
+  unenteredEngines.length === 1 &&
+    unenteredEngines.every((e: any) => ['sector.industrials'].includes(e.engineId) && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
+);
+check(
+  'sector.industrials is enrolled, not entered, and blocked by E-06 alone',
+  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.industrials')?.blocking) === JSON.stringify(['E-06']),
 );
 check(
   'sector.materials is entered with reserve life (MM-006) waived, never counted as exercised',
@@ -361,7 +366,7 @@ check(
   'evidence acquisition is the only thing still blocking the unentered engines',
   /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, Rev 14 sector.auto
    * and Rev 15 sector.telecom, all blocked by E-06 alone (no corpus; no declared residual). Revision 16
-   * enters sector.telecom and sector.materials follows under Revision 17 (SS16.660), so none is unentered. Entry is by corpus freeze, never by paperwork. */
+   * enters sector.telecom and sector.materials follows under Revision 17 (SS16.660). Gate Revision 19 enrols sector.industrials (PR #902 resolution), blocked by E-06 alone like the earlier enrolments. Entry is by corpus freeze, never by paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
@@ -424,12 +429,12 @@ const registry = read(REGISTRY);
  * entries must exist AND all be non-certified AND non-routable AND on the v3 gate.
  */
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
-check('the registry holds exactly ten v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 10);
+check('the registry holds exactly eleven v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 11);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('eight registry entries remain PENDING_VERIFICATION (8 v2 + 0 v3; materials VERIFIED via VR materials-2026-12-23 SS16.662, hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640, auto VERIFIED via VR auto-2026-12-23 SS16.649, telecom VERIFIED via VR telecom-2026-12-23 SS16.650)', pendingFields === 8, String(pendingFields));
+check('nine registry entries remain PENDING_VERIFICATION (8 v2 + 1 v3: industrials, enrolled NOT ENTERED at Gate Revision 19; materials VERIFIED via VR materials-2026-12-23 SS16.662, hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640, auto VERIFIED via VR auto-2026-12-23 SS16.649, telecom VERIFIED via VR telecom-2026-12-23 SS16.650)', pendingFields === 9, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
-check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 10);
-check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 10);
+check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 11);
+check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 11);
 check('the v3 entries are named by getEngineEntryByVersion and getEngineEntryV3', /function getEngineEntryV3\b/.test(registry) && /engineVersion === '3\.0\.0'/.test(registry));
 check('D-1 holds: an unrecognised version refuses rather than downgrading', /unrecognised engine version/.test(registry));
 check('no certification constant exists', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
@@ -449,7 +454,7 @@ check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
 check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
 check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
-check('the tracker next free line advanced past §16.645', /Next free line: §16\.(64[6-9]|6[5-9]\d|[7-9]\d\d)\d?\./.test(tracker));
+check('the tracker next free line advanced past §16.662', /Next free line: §16\.(6[6-9]\d|[7-9]\d\d)\d?\./.test(tracker));
 check('the tracker §16.446, §16.530 and §16.531 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker) && /^## 16\.531 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */

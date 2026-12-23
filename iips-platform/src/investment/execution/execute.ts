@@ -57,6 +57,59 @@ export function certifiedEngineExecutor(): EngineExecutor {
   });
 }
 
+/** Maps a qualification profile's `engineVersion` to the dispatch generation it scores under. */
+export function apiVersionForEngineVersion(engineVersion: string): '1.0' | '2.0' | '3.0' {
+  switch (engineVersion) {
+    case '3.0.0':
+      return '3.0';
+    case '2.0.0':
+      return '2.0';
+    default:
+      return '1.0';
+  }
+}
+
+/**
+ * Generation-aware variant of the certified dispatch path (Wave 4 Order 9, Phase 2V C4). Where
+ * `certifiedEngineExecutor()` is frozen at `apiVersion '1.0'`, this executor dispatches the generation
+ * the qualification plan was built under (`engineVersion` → `apiVersion`, honouring an explicit
+ * `apiVersion` when the caller supplied one) and forwards the plan's governance-waiver declarations
+ * (`waivedFields`) as declarations — never values. Routing to a generation that does not register the
+ * engine fails loudly at the adapter (422 / DENIED), never silently at another generation: there is no
+ * cross-generation fallback in either direction. Opt-in: callers that inject no executor keep the frozen
+ * certified behaviour above.
+ */
+export function versionAwareEngineExecutor(): EngineExecutor {
+  const adapter = new EngineApiAdapter();
+  return Object.freeze({
+    execute(request: {
+      engineId: string;
+      requestId: string;
+      inputs: Readonly<Record<string, unknown>>;
+      engineVersion?: string;
+      apiVersion?: string;
+      waivedFields?: readonly string[];
+    }): EngineExecutionOutcome {
+      const response = adapter.execute({
+        apiVersion: request.apiVersion ?? apiVersionForEngineVersion(request.engineVersion ?? '1.0.0'),
+        engineId: request.engineId,
+        requestId: request.requestId,
+        inputs: { ...request.inputs },
+        ...(request.waivedFields !== undefined && request.waivedFields.length > 0 ? { waivedFields: [...request.waivedFields] } : {}),
+      });
+      return Object.freeze({
+        state: response.state,
+        ...(response.verdict === undefined ? {} : { verdict: response.verdict }),
+        ...(response.composite === undefined ? {} : { composite: response.composite }),
+        ...(response.snapshotRef === undefined ? {} : { snapshotRef: response.snapshotRef }),
+        ...(response.evidenceRef === undefined ? {} : { evidenceRef: response.evidenceRef }),
+        provenance: response.provenance as unknown as Readonly<Record<string, unknown>>,
+        ...(response.reason === undefined ? {} : { reason: response.reason }),
+      });
+    },
+  });
+}
+
 const EMPTY_FIELDS = Object.freeze([]) as readonly { readonly field: string; readonly outcome: string; readonly codes: readonly string[] }[];
 
 function makeRefusal(
@@ -205,6 +258,7 @@ export function executeIssuerEngine(request: {
   readonly datasetVersion?: string | null;
   readonly expectedDatasetDigest?: string | null;
   readonly policy?: PortfolioExecutionRequest['policy'];
+  readonly profiles?: PortfolioExecutionRequest['profiles'];
   readonly executor?: EngineExecutor;
 }): ExecuteIssuerResult {
   const { content, issuerId, asOf, portfolio, holding } = request;
@@ -215,6 +269,7 @@ export function executeIssuerEngine(request: {
     asOf,
     ...(request.expectedDatasetDigest === undefined ? {} : { expectedDatasetDigest: request.expectedDatasetDigest }),
     ...(request.policy === undefined ? {} : { policy: request.policy }),
+    ...(request.profiles === undefined ? {} : { profiles: request.profiles }),
   });
   if (plan.kind === 'REFUSED') {
     return { record: null, refusal: makeRefusal(plan.refusal.code, plan.refusal.detail, { ...plan.refusal, holdingIndex: holding.holdingIndex }) };
@@ -229,7 +284,14 @@ export function executeIssuerEngine(request: {
   const executor = request.executor ?? certifiedEngineExecutor();
   let outcome: EngineExecutionOutcome;
   try {
-    outcome = executor.execute({ engineId: plan.engineId, requestId: plan.requestId, inputs: plan.inputs });
+    outcome = executor.execute({
+      engineId: plan.engineId,
+      requestId: plan.requestId,
+      inputs: plan.inputs,
+      engineVersion: plan.engineVersion,
+      apiVersion: apiVersionForEngineVersion(plan.engineVersion),
+      ...(plan.waivedFields === undefined ? {} : { waivedFields: plan.waivedFields }),
+    });
   } catch (error) {
     return {
       record: null,
@@ -339,6 +401,7 @@ export function executePortfolioEngines(request: PortfolioExecutionRequest): Por
       executor,
       ...(request.datasetVersion === undefined ? {} : { datasetVersion: request.datasetVersion }),
       ...(request.policy === undefined ? {} : { policy: request.policy }),
+      ...(request.profiles === undefined ? {} : { profiles: request.profiles }),
     });
 
     if (result.record === null) {

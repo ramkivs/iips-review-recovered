@@ -743,6 +743,33 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     liveQualificationAllowed: false,
     routingEligible: false,
   },
+  /* Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip) — IES-014 v3.0.0 generation clone of
+   * v2.0.0 (PA-B4-NA-04 methodology identical; calibration body deep-equal to
+   * industrials-calibration-2.0.0). Enrolled PENDING_VERIFICATION under
+   * PA-W11-VER-01; gate enrolment + A13 Rev 19 promotion are held (Phase 2V C6).
+   * Same posture as the Materials admission: nameable, not live-qualifiable,
+   * not routable, dispatched only on an explicit apiVersion '3.0' request. */
+  {
+    engineId: 'sector.industrials',
+    ies: 'IES-014',
+    iesTitle: 'Industrials Sector Engine',
+    sectorFamily: 'Industrials',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'industrials-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-014 v3.0.0 (Wave 4 Order 9 Rev 2 D1: generation clone of v2.0.0 PA-B4-NA-04; bands/weights/leverageAlerts identical)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'Local v3.0.0 build (2026-12-23) — no v3.0.0 freeze manifest; A13 Rev 19 held (Phase 2V C6)',
+    readinessCertificate: 'Local v3.0.0 build (2026-12-23) — PENDING_VERIFICATION',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'Local v3.0.0 build (2026-12-23) — calibration body identical to industrials-calibration-2.0.0',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
 ] as const;
 
 export function isRegisteredEngineV3(engineId: string): boolean {

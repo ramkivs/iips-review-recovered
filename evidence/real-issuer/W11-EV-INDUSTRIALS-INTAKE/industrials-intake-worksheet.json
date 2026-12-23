@@ -1,0 +1,311 @@
+{
+  "workItem": "W11-EV-INDUSTRIALS-INTAKE",
+  "status": "INTAKE_VERIFIED",
+  "engineId": "sector.industrials",
+  "engineVersion": "3.0.0",
+  "standard": "IES-014",
+  "plan": "INTAKE-PLAN-ISSUER2-2026-12-23.md",
+  "floor": {
+    "observations": 12,
+    "fiscalYears": 2,
+    "bandFamilies": 11,
+    "subsegmentsMin": 2,
+    "subsegmentsMustInclude": [
+      "transportation"
+    ],
+    "genuineNA": "backlog (IM-006) on transportation",
+    "alwaysRequired": [
+      "aftermarketShare (IM-008)",
+      "projectRiskExposure (IM-012)"
+    ]
+  },
+  "corpusStatus": "INTAKE_VERIFIED_26_REPORT_BOUND (evidence tip 81eb71d7; checker PASS 26/26, 0 violations) - extraction NOT_ASSEMBLED pending PA rulings D-INT-1/4/5/6 + independent READ2",
+  "primaryIssuers": [
+    {
+      "name": "Cummins India Ltd",
+      "ticker": "CUMMINSIND",
+      "isin": "INE049A01027",
+      "proposedSubsegment": "capital-goods",
+      "fiscalYearEnds": [
+        "2023-03-31",
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "aftermarketExpectation": "RESOLVED if AR/MD&A prints aftermarket % with locator; else NOT_DISCLOSED proof -> GOV-WAIVER-03 candidate"
+    },
+    {
+      "name": "Siemens Ltd",
+      "ticker": "SIEMENS",
+      "isin": null,
+      "isinNote": "verify from filing cover at intake; do not copy from secondary sources",
+      "proposedSubsegment": "electrical-equipment",
+      "fiscalYearEnds": [
+        "2023-09-30",
+        "2024-09-30",
+        "2025-09-30",
+        "2026-03-31"
+      ],
+      "aftermarketExpectation": "NOT_DISCLOSED likely (services nested in segments) -> GOV-WAIVER-03 candidate under own PA act",
+      "note": "FY26 is the 18-month transition report (2024-10-01 to 2026-03-31, Siemens year-end moved Sep->Mar); periodEnd 2026-03-31 per manifest Note. FY25 separate AR periodEnd 2025-09-30 (confirm from PDF cover at extraction)."
+    },
+    {
+      "name": "Transport Corporation of India Ltd",
+      "ticker": "TCI",
+      "isin": null,
+      "isinNote": "verify from filing cover at intake; do not copy from secondary sources",
+      "proposedSubsegment": "transportation",
+      "fiscalYearEnds": [
+        "2023-03-31",
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "aftermarketExpectation": "DECISION POINT D-INT-1: no natural aftermarket in services model; PA ruling (waiver tuple vs taxonomy analog) required before download"
+    }
+  ],
+  "reserves": [
+    {
+      "name": "Thermax Ltd",
+      "proposedSubsegment": "capital-goods"
+    },
+    {
+      "name": "KEI Industries Ltd",
+      "proposedSubsegment": "electrical-equipment"
+    },
+    {
+      "name": "ABB India Ltd",
+      "proposedSubsegment": "electrical-equipment"
+    },
+    {
+      "name": "Jupiter Wagons Ltd",
+      "proposedSubsegment": "transportation",
+      "note": "OEM: backlog scored; swap only with D-INT-1 alternative for the NA path"
+    },
+    {
+      "name": "Delhivery Ltd",
+      "proposedSubsegment": "transportation",
+      "note": "services: same D-INT-1 pinch as TCI"
+    }
+  ],
+  "optionalExtension": {
+    "issuer": "KEC International Ltd",
+    "issuerId": "IN:CIN:L45200MH2005PLC152061",
+    "subsegment": "eandc",
+    "fiscalYearEnds": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+    ],
+    "condition": "hardening complete (fresh R-6 anchor; KEC-3/KEC-4/H1-FY27 dispositions); aftermarket under existing GOV-WAIVER-02 (3.0.0 tuple)"
+  },
+  "bhavcopyRequirement": {
+    "source": "NSE daily BhavCopy CSVs, operator-downloaded primary files, SHA-256 in manifest (SS16.557 pattern)",
+    "anchorRule": "close within 7 days of observation periodEnd (selectPrice rule); archived KEC anchor Rs 511.30 @ 2026-03-30 is probe-only, superseded for live use",
+    "windows": "around 2023/2024/2025/2026-03-31 (Cummins, TCI) and 2023/2024/2025/2026-09-30 (Siemens)",
+    "verifiedFiles": [
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+        "sha256": "5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607",
+        "bytes": 503617
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+        "sha256": "15f46efae1d939cdac21ea5597f0df1b5b9efff439ba0148ed91c7127e29f607",
+        "bytes": 170547
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+        "sha256": "817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e",
+        "bytes": 518722
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+        "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+        "bytes": 170152
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+        "sha256": "82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626",
+        "bytes": 589844
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+        "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+        "bytes": 192223
+      },
+      {
+        "name": "bhavcopy/cm28MAR2024bhav.csv",
+        "sha256": "70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0",
+        "bytes": 254012
+      },
+      {
+        "name": "bhavcopy/cm28MAR2024bhav.csv.zip",
+        "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+        "bytes": 102751
+      },
+      {
+        "name": "bhavcopy/cm29SEP2023bhav.csv",
+        "sha256": "4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a",
+        "bytes": 234630
+      },
+      {
+        "name": "bhavcopy/cm29SEP2023bhav.csv.zip",
+        "sha256": "93a73164dd27a671b30e1080b36d05982a78193497c92a4cf867f14ed14fad81",
+        "bytes": 94151
+      },
+      {
+        "name": "bhavcopy/cm31MAR2023bhav.csv",
+        "sha256": "00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f",
+        "bytes": 222817
+      },
+      {
+        "name": "bhavcopy/cm31MAR2023bhav.csv.zip",
+        "sha256": "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9",
+        "bytes": 89736
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+        "sha256": "74106e2890f573b3f98e8b775f803ca0223e0878536386a30c4fedb35b2c64f9",
+        "bytes": 175937
+      },
+      {
+        "name": "bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+        "sha256": "4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632",
+        "bytes": 539800
+      }
+    ]
+  },
+  "expectedFiles": [
+    {
+      "name": "IND-CUMMINS-FY23.pdf",
+      "issuer": "Cummins India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2023-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "2cd35387709a8d5c8d9ae6209105a4877e755e3418c629954d7446b90496b5a4",
+      "bytes": 5804176
+    },
+    {
+      "name": "IND-CUMMINS-FY24.pdf",
+      "issuer": "Cummins India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2024-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "4fa137edb259956f2a869558e7a2f038c264fcb9ea473f326e1ced0f72ece768",
+      "bytes": 18700493
+    },
+    {
+      "name": "IND-CUMMINS-FY25.pdf",
+      "issuer": "Cummins India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2025-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "0a484782a1ea145dd9a7c8a9cbe5c9fb6275384d1eb78c1521f27291e42628a7",
+      "bytes": 11672337
+    },
+    {
+      "name": "IND-CUMMINS-FY26.pdf",
+      "issuer": "Cummins India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2026-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "5524525f662b112874b8f251a5254753e0dd036a1afa010241a21303527c93f5",
+      "bytes": 14503202
+    },
+    {
+      "name": "IND-SIEMENS-FY23.pdf",
+      "issuer": "Siemens Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2023-09-30",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "fec87281719ab7152b0d0fd909baaf97f36b4854186cb25ecac6b3942082f6ce",
+      "bytes": 16583933
+    },
+    {
+      "name": "IND-SIEMENS-FY24.pdf",
+      "issuer": "Siemens Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2024-09-30",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "b71466b171c1c40dd66f91643bf47592e3c01eb73c366a691a10a6595561a61c",
+      "bytes": 11104293
+    },
+    {
+      "name": "IND-SIEMENS-FY25.pdf",
+      "issuer": "Siemens Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2025-09-30",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1",
+      "bytes": 6821647
+    },
+    {
+      "name": "IND-SIEMENS-FY26.pdf",
+      "issuer": "Siemens Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2026-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
+      "bytes": 20723969
+    },
+    {
+      "name": "IND-TCI-FY23.pdf",
+      "issuer": "Transport Corporation of India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2023-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "8719ed5ec2a458f1b822a87769a915bbd5d18d1188405ba5d9a2792139d27362",
+      "bytes": 10012989
+    },
+    {
+      "name": "IND-TCI-FY24.pdf",
+      "issuer": "Transport Corporation of India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2024-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "29aa6da2d6cd46b94f1f950bf80092938590faadda7f6918cf06bf4ff09f6ab4",
+      "bytes": 6889364
+    },
+    {
+      "name": "IND-TCI-FY25.pdf",
+      "issuer": "Transport Corporation of India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2025-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "ece36d845f0b4a2077d93e08b62d14a3525dde449fa71a60b575336cfeb64728",
+      "bytes": 23887328
+    },
+    {
+      "name": "IND-TCI-FY26.pdf",
+      "issuer": "Transport Corporation of India Ltd",
+      "kind": "annual-report",
+      "periodEnd": "2026-03-31",
+      "sourceExpectation": "issuer IR / BSE-NSE filing (primary URL in manifest Source)",
+      "sha256": "5e4906b56a2502324b4ffa9cef5874e177db27b87b8fe0aecdeb9817940b5c66",
+      "bytes": 9742506
+    }
+  ],
+  "notes": [
+    "sha256/bytes filled 2026-12-23 from custody verification against evidence branch 87f20edb (see custody); extraction still records its own locators at freeze.",
+    "BhavCopy window filenames are the operator's choice at download (recorded in the manifest); the requirement is coverage of the periodEnd windows in bhavcopyRequirement.",
+    "No figure in this worksheet is extracted data; extraction is the later two-read step.",
+    "Siemens FY26 periodEnd corrected 2026-09-30 -> 2026-03-31 (18-month report). Siemens 2025-09-30 R-6 BhavCopy window NOW in custody (BhavCopy_NSE_CM_0_0_0_20250930 zip+csv @28bce300); IND-SIEMENS-FY25.pdf replaced with the Nov-2025 12M board-outcome pack (unaudited limited-review stub filing). Stub ADMISSIBILITY remains PA ruling D-INT-6(b) - custody/checker PASS does not admit it as an audited annual observation.",
+    "Push-report binding RESOLVED at evidence tip 81eb71d7: intake-check-report.json refreshed (26 entries incl. IND-SIEMENS-FY25.pdf 5e89ac71.. + 20250930 bhav rows, outcome PUSHED); report-bound intake checker PASS 26/26 with 0 violations (SS16.656)."
+  ],
+  "custody": {
+    "evidenceBranch": "evidence/industrials-intake-raw",
+    "evidenceTip": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
+    "evidenceCommits": [
+      "19196ab2 (23 files)",
+      "87f20edb (+IND-SIEMENS-FY25.pdf AG - superseded)",
+      "12bcc11 (JSON check report - superseded)",
+      "28bce300 (26 files: correct Siemens Nov-2025 12M pack + Sep-2025 BhavCopy window)",
+      "81eb71d7 (intake-check-report.json refreshed for 28bce300 - 26 entries)"
+    ],
+    "verifiedAt": "2026-12-23",
+    "verification": "Independent recompute at 28bce300 + refreshed report at 81eb71d7 (2026-12-23): 26/26 raw files byte+SHA-256 match operator manifest values (incl. IND-SIEMENS-FY25.pdf 6,821,647B sha256 5e89ac71..969a1 - Nov-2025 12M board-outcome pack, 17 pp.; BhavCopy 20250930 zip 175,937B 74106e28..c64f9 + csv 539,800B 4d583ed2..06632). Attached Sep-2025 csv independently hashed (match) and read: SIEMENS EQ close 3129.20 @2025-09-30 (ISIN INE003A01024). R-6 coverage: 7 dated CSV windows cover all 12 primary periodEnds incl. Siemens 2025-09-30 (exact-date hit).",
+    "manifest": "MANIFEST-INDUSTRIALS.csv (+ identical .json twin), operator-held at G:\\W05_Filings\\INDUSTRIALS\\raw",
+    "checkReport": "intake-check-report.json refreshed at evidence tip 81eb71d7 (26 entries, outcome PUSHED) - report-bound checker PASS (see tracker SS16.656)."
+  }
+}

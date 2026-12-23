@@ -27,6 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
+import { IndustrialsEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -231,6 +232,19 @@ const ENGINE_FACTORY_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Objec
   [TELECOM_ENGINE_ID]: () => new TelecomEngine(),
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngine(),
+});
+
+/**
+ * Wave 4 Order 9 (Phase 2V C5): governed opt-in to the v3.0.0 host for Industrials.
+ * Selected ONLY when the caller's registry resolves the engine at version `3.0.0`
+ * (see `produceScreenMember`); the default registry resolves `1.0.0` for every
+ * engine, so default production — including the GDS-07 golden baseline — is
+ * byte-identical. An engine with no v3 screener host falls through to the v1
+ * factory and then fails the registry-identity check: fail-closed, never a
+ * silent generation swap.
+ */
+const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Object.freeze({
+  [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
@@ -978,7 +992,9 @@ export function produceScreenMember(request: ScreenProducerRequest): ProducedScr
     inputs: request.inputs,
   });
 
-  const makePlugin = ENGINE_FACTORY_BY_ID[registryEntry.engineId];
+  const v3MakePlugin =
+    registryEntry.engineVersion === '3.0.0' ? ENGINE_FACTORY_V3_BY_ID[registryEntry.engineId] : undefined;
+  const makePlugin = v3MakePlugin ?? ENGINE_FACTORY_BY_ID[registryEntry.engineId];
   if (!makePlugin) {
     throw new ScreenProducerError(
       'PRODUCER_ENGINE_UNRESOLVED',

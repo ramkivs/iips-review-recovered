@@ -198,7 +198,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // 2026-12-08) added the eighth, for `IM-007` under PHASEA-IMPL-G3-INSURANCE-IM007-V3. G-3.Auto
     // (PA-W11-SCORE-09, 2026-12-23) added the ninth, for the AU-002 correction and AU-007 removal.
     // Telecom v3.0.0 (local build, 2026-12-23) adds the tenth, for TL-002/TL-006 with TL-007 removed.
-    // All ten are additive, PENDING_VERIFICATION and uncertified: a calibration decision is not a certification.
+    // Industrials v3.0.0 (Wave 4 Order 9 Rev 2 D1, local build 2026-12-23) adds the eleventh: a generation
+    // clone of v2.0.0 whose body is deep-equal to industrials-calibration-2.0.0 (loader-enforced; no band change).
+    // All eleven are additive, PENDING_VERIFICATION and uncertified: a calibration decision is not a certification.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map(relativeCalibrationPath).sort(),
@@ -209,12 +211,13 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'energy/energy-calibration-3.0.0.json',
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
+        'industrials/industrials-calibration-3.0.0.json',
         'insurance/insurance-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
         'telecom/telecommunications-calibration-3.0.0.json',
         'utilities/utilities-calibration-3.0.0.json',
       ],
-      'only the ten authorised v3.0.0 calibrations may exist',
+      'only the eleven authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
       const relativePath = relativeCalibrationPath(path);
@@ -247,7 +250,8 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           relativePath.startsWith('utilities/') ||
           relativePath.startsWith('insurance/') ||
           relativePath.startsWith('auto/') ||
-          relativePath.startsWith('telecom/')) {
+          relativePath.startsWith('telecom/') ||
+          relativePath.startsWith('industrials/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
         if (relativePath.startsWith('energy/')) {
@@ -273,6 +277,12 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         } else if (relativePath.startsWith('telecom/')) {
           // Telecom v3.0.0 is a local, user-decided build (2026-12-23): no signed grant instrument exists for
           // it, so the authority must name the user decision itself and must not invent a PA-/PHASEA- instrument.
+          assert.match(authority, /User decision.*2026-12-23/, `${path} must cite the user decision that authorised it`);
+          assert.doesNotMatch(authority, /PA-W11-SCORE|PHASEA-IMPL/, `${path} must not claim an instrument that does not exist`);
+        } else if (relativePath.startsWith('industrials/')) {
+          // Industrials v3.0.0 is a local, user-decided generation clone (Wave 4 Order 9 Rev 2 D1,
+          // 2026-12-23): no signed grant instrument exists for it, so the authority must name the user
+          // decision itself and must not invent a PA-W11-SCORE/PHASEA-IMPL instrument.
           assert.match(authority, /User decision.*2026-12-23/, `${path} must cite the user decision that authorised it`);
           assert.doesNotMatch(authority, /PA-W11-SCORE|PHASEA-IMPL/, `${path} must not claim an instrument that does not exist`);
         } else if (relativePath.startsWith('insurance/')) {

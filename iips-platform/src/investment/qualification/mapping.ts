@@ -17,7 +17,7 @@
  * `metrics/*Metrics.ts` interfaces and the consumption evidence comes from the frozen `scoring/`,
  * `decision/` and `calibration` files named in each profile.
  */
-import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2 } from '../../integration/EngineRegistry';
+import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2, CERTIFIED_ENGINES_V3 } from '../../integration/EngineRegistry';
 import type { MetricId } from '../contracts/operatingMetrics';
 import type { LineItemId } from '../contracts/lineItems';
 import type {
@@ -2310,6 +2310,17 @@ const INDUSTRIALS_FIELDS_V2: readonly FieldDeclaration[] = INDUSTRIALS_FIELDS.ma
   }
 });
 
+/**
+ * Industrials `v3.0.0` field declarations (Wave 4 Order 9 Rev 2 D1 flip, Phase 2V C3).
+ * The v3.0.0 generation is a methodology clone of v2.0.0 (PA-B4-NA-04): every
+ * declaration — including the four tracker-amber fields and the ALWAYS-required
+ * `aftermarketShare` / `projectRiskExposure` treatment — is carried over with ZERO
+ * deltas. This alias makes that identity structural, not editorial: any future
+ * v3-specific amendment must replace it with an explicit map (as V2 did over V1)
+ * and update the zero-delta assertion in `kec1Waiver.test.ts`.
+ */
+const INDUSTRIALS_FIELDS_V3: readonly FieldDeclaration[] = INDUSTRIALS_FIELDS_V2;
+
 /* ============================================================= INSURANCE ==== */
 
 const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
@@ -3663,6 +3674,56 @@ export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] =
 
 export function getEngineProfileV2(engineId: string): EngineQualificationProfile | undefined {
   return TRACKED_ENGINE_PROFILES_V2.find((profile) => profile.engineId === engineId);
+}
+
+/**
+ * Profile builder for the additive `v3.0.0` qualification registry (Wave 4 Order 9
+ * Rev 2, Phase 2V C3). Mirrors `profileV2()` but reads the `CERTIFIED_ENGINES_V3`
+ * entry, so `engineVersion` is `3.0.0` and `calibrationVersion` carries the v3
+ * calibration profile name. The v1.0.0 and v2.0.0 tracked profiles above are
+ * untouched; this is a separate, opt-in profile set (`TRACKED_ENGINE_PROFILES_V3`)
+ * that a caller passes via `QualificationRequest.profiles`.
+ */
+function profileV3(
+  engineId: string,
+  sectorFamily: EngineQualificationProfile['sectorFamily'],
+  declaredIn: string,
+  hasIndexSignature: boolean,
+  fields: readonly FieldDeclaration[],
+): EngineQualificationProfile {
+  const entry = CERTIFIED_ENGINES_V3.find((candidate) => candidate.engineId === engineId);
+  if (entry === undefined) throw new Error(`W10 mapping (v3): ${engineId} is not in the v3 registry`);
+  return Object.freeze({
+    engineId,
+    ies: entry.ies,
+    sectorFamily,
+    certifiedSectorFamily: entry.sectorFamily,
+    engineVersion: entry.engineVersion,
+    calibrationVersion: entry.calibrationProfile,
+    declaredIn,
+    hasIndexSignature,
+    fields: Object.freeze(fields.map((declaration) => materialize(engineId, entry.engineVersion, declaration))),
+  });
+}
+
+/**
+ * The `v3.0.0` W10 qualification profile for Industrials (Wave 4 Order 9 Rev 2 D1
+ * flip: IES-014 joins the v3 generation as a clone of v2.0.0 — `INDUSTRIALS_FIELDS_V3`
+ * is declaration-identical to `INDUSTRIALS_FIELDS_V2`; only the engine/calibration
+ * version stamps differ). Industrials is the only sector carrying a v3 profile in
+ * this phase, so the set holds exactly one entry; passing it is opt-in, exactly like
+ * `TRACKED_ENGINE_PROFILES_V2`. Registry posture is unchanged by this profile:
+ * `liveQualificationAllowed` stays `false` (an engine-level PA-W11-VER-01 posture;
+ * an issuer-level PA qualification act makes that issuer's qualification
+ * live-effective without changing the registry flag, as with KEC under v2.0.0).
+ * Gate enrolment / A13 Rev 19 promotion are held (Phase 2V C6).
+ */
+export const TRACKED_ENGINE_PROFILES_V3: readonly EngineQualificationProfile[] = Object.freeze([
+  profileV3('sector.industrials', 'Industrials', 'iips-platform/src/sector-engines/industrials/metrics/IndustrialsMetrics.ts', false, INDUSTRIALS_FIELDS_V3),
+]);
+
+export function getEngineProfileV3(engineId: string): EngineQualificationProfile | undefined {
+  return TRACKED_ENGINE_PROFILES_V3.find((profile) => profile.engineId === engineId);
 }
 
 /** Every mapping record in registry order — the audited inventory behind the published matrix. */
