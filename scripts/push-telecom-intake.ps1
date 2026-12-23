@@ -138,13 +138,13 @@ try {
         $problems = @()
         foreach ($row in $manifestRows) {
             $name = $row.File
-            if ($row.Status -ne 'OK') { $problems += "$name: Status is '$($row.Status)', not OK" }
+            if ($row.Status -ne 'OK') { $problems += "${name}: Status is '$($row.Status)', not OK" }
             $p = Join-Path $SourceDir $name
-            if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $problems += "$name: not found in $SourceDir"; continue }
+            if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $problems += "${name}: not found in $SourceDir"; continue }
             $item = Get-Item -LiteralPath $p
-            if ([int64]$row.Bytes -ne $item.Length) { $problems += "$name: manifest says $($row.Bytes) bytes, file has $($item.Length)" }
+            if ([int64]$row.Bytes -ne $item.Length) { $problems += "${name}: manifest says $($row.Bytes) bytes, file has $($item.Length)" }
             $actual = Get-Sha256Hex $item
-            if ($actual -ne $row.SHA256.ToUpperInvariant()) { $problems += "$name: SHA-256 mismatch (manifest $($row.SHA256.Substring(0, 16))..., actual $($actual.Substring(0, 16))...)" }
+            if ($actual -ne $row.SHA256.ToUpperInvariant()) { $problems += "${name}: SHA-256 mismatch (manifest $($row.SHA256.Substring(0, 16))..., actual $($actual.Substring(0, 16))...)" }
             $sourceFiles += $item
         }
         if ($problems.Count -gt 0) {
