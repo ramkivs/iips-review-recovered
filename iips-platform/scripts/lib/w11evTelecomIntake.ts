@@ -12,10 +12,10 @@ import { join } from 'node:path';
 
 const PRESENCE = ['PRESENT', 'NIL_BY_DISCLOSURE', 'MISSING', 'NOT_APPLICABLE'];
 const GROSS_DEBT_COMPONENTS = [
-  'shortTermBorrowings',
-  'currentMaturitiesOfLongTermDebt',
-  'longTermBorrowings',
-  'leaseLiabilities',
+  'borrowingsCurrent',
+  'borrowingsNonCurrent',
+  'leaseLiabilitiesCurrent',
+  'leaseLiabilitiesNonCurrent',
 ] as const;
 
 export interface TelecomIntakeReport {

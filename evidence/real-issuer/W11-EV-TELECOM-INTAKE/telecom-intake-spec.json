@@ -126,36 +126,36 @@
       "definition": "EBITDA as reported in the filing (MD&A or notes). Record the definition as printed; do not reconstruct from profit before tax plus finance costs unless the filing gives no EBITDA figure \u2014 then record MISSING and note it."
     },
     {
-      "field": "shortTermBorrowings",
+      "field": "borrowingsCurrent",
       "feeds": [
         "TL-005"
       ],
       "appliesTo": "all",
-      "definition": "Balance sheet, current borrowings, at period end. One of the four W07 gross-debt components (resolve.ts GROSS_DEBT_TO_EBITDA_X)."
+      "definition": "Balance sheet, current Borrowings, at period end (all current borrowings, including current maturities of long-term debt and current portion). One of the W07 gross-debt components (resolve.ts GROSS_DEBT_TO_EBITDA_X); the corpus step splits note-level detail if it needs it."
     },
     {
-      "field": "currentMaturitiesOfLongTermDebt",
+      "field": "borrowingsNonCurrent",
       "feeds": [
         "TL-005"
       ],
       "appliesTo": "all",
-      "definition": "Balance sheet, current maturities of long-term debt, at period end. Second W07 gross-debt component. NIL_BY_DISCLOSURE only where the filing states nil."
+      "definition": "Balance sheet, non-current Borrowings, at period end. Second W07 gross-debt component."
     },
     {
-      "field": "longTermBorrowings",
+      "field": "leaseLiabilitiesCurrent",
       "feeds": [
         "TL-005"
       ],
       "appliesTo": "all",
-      "definition": "Balance sheet, long-term borrowings, at period end. Third W07 gross-debt component."
+      "definition": "Balance sheet, current lease liabilities (Ind AS 116), at period end. Third W07 gross-debt component."
     },
     {
-      "field": "leaseLiabilities",
+      "field": "leaseLiabilitiesNonCurrent",
       "feeds": [
         "TL-005"
       ],
       "appliesTo": "all",
-      "definition": "Lease liabilities (Ind AS 116), current plus non-current, at period end, as a single total. Fourth W07 gross-debt component. Record current and non-current separately in the page note if the filing splits them."
+      "definition": "Balance sheet, non-current lease liabilities (Ind AS 116), at period end. Fourth W07 gross-debt component."
     },
     {
       "field": "operatingCashFlow",
@@ -217,7 +217,7 @@
   "rules": [
     "Zero NOT_APPLICABLE: the v3.0.0 engine refuses every NOT_APPLICABLE declaration (unauthorized-na-field). A field the filing does not print is MISSING with a reason, or NIL_BY_DISCLOSURE only where the filing states nil. NOT_APPLICABLE in an extraction record is a violation.",
     "TL-007 is not extracted: removed from the v3.0.0 scored path (user decision, 2026-12-23).",
-    "All four W07 gross-debt components must be at the same period-end instant as the EBITDA, or TL-005 is refused at the corpus step (resolve.ts PERIOD_MISMATCH).",
+    "All four W07 gross-debt components (current and non-current Borrowings, current and non-current lease liabilities) must be at the same period-end instant as the EBITDA, or TL-005 is refused at the corpus step (resolve.ts PERIOD_MISMATCH).",
     "Two reads by two different readers, agreeing on presence, value and unit for every field. Disagreement is a violation, not a tie-break.",
     "The gate counts company-years, not companies. The slate carries one spare (BHARTIARTL FY22); the floor is 12."
   ],
