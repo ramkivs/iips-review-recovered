@@ -5,6 +5,7 @@
  * It reports what is still missing and what is wrong. It writes nothing, scores nothing and freezes nothing.
  * Band-family coverage (`V-09`, both sides of a threshold) needs derived inputs and belongs to the corpus step.
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,7 +16,7 @@ export interface MaterialsIntakeReport {
   readonly violations: readonly string[];
   /** Slots with no pinned file yet. */
   readonly awaitingFiles: readonly string[];
-  /** Slots whose file is present and matches its pinned SHA-256. */
+  /** Slots whose pushed file matches its pinned SHA-256. */
   readonly verifiedFiles: readonly string[];
   /** Annual-report slots whose reads are complete (and agree, if there are two) and whose file is verified. */
   readonly acceptedRecords: readonly string[];
@@ -40,6 +41,25 @@ const sorted = (value: unknown): unknown =>
     : value;
 
 const filled = (text: unknown): boolean => typeof text === 'string' && text.trim().length > 0;
+
+/**
+ * The pushed file: the copy under `raw/` if this checkout has one, else the git object the slot records from the
+ * operator's evidence branch. `null` when neither can be read. Either way the caller re-hashes the bytes.
+ */
+const pushedCopy = (dir: string, slot: any): Buffer | null => {
+  const path = join(dir, 'raw', slot.fileName);
+  if (existsSync(path)) return readFileSync(path);
+  const blob = String(slot.custody?.gitBlob ?? '');
+  if (!/^[0-9a-f]{40}$/.test(blob)) return null;
+  try {
+    return execFileSync('git', ['-C', dir, 'cat-file', 'blob', blob], {
+      maxBuffer: 128 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return null;
+  }
+};
 
 /**
  * `OD-5`: the PA waived the second read for this intake on a stated basis. The waiver counts only while the spec
@@ -117,12 +137,13 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
       awaitingFiles.push(slot.slotId);
       continue;
     }
-    const path = join(raw, slot.fileName);
-    if (!existsSync(path)) {
-      violations.push(`${slot.slotId}: SHA-256 is pinned but raw/${slot.fileName} is absent`);
+    const bytes = pushedCopy(dir, slot);
+    if (!bytes) {
+      const where = slot.custody?.branch ? ` and its git object is not here (fetch ${slot.custody.branch})` : '';
+      violations.push(`${slot.slotId}: SHA-256 is pinned but raw/${slot.fileName} is absent${where}`);
       continue;
     }
-    const actual = createHash('sha256').update(readFileSync(path)).digest('hex');
+    const actual = createHash('sha256').update(bytes).digest('hex');
     if (actual !== String(slot.sha256).toLowerCase()) violations.push(`${slot.slotId}: raw/${slot.fileName} hashes to ${actual}`);
     else verifiedFiles.push(slot.slotId);
   }

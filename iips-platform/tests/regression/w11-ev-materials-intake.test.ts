@@ -4,6 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,7 +17,7 @@ const INTAKE = resolve(__dirname, '../../../evidence/real-issuer/W11-EV-MATERIAL
 const readJson = (dir: string, name: string): any => JSON.parse(readFileSync(join(dir, name), 'utf8'));
 const writeJson = (dir: string, name: string, body: unknown): void => writeFileSync(join(dir, name), JSON.stringify(body));
 
-/** A throw-away copy of the scaffold with one steel report pinned. */
+/** A throw-away copy of the scaffold, cleared of real custody and records, with one placeholder report pinned. */
 const staged = (): string => {
   const dir = mkdtempSync(join(tmpdir(), 'mat-intake-'));
   cpSync(INTAKE, dir, { recursive: true });
@@ -25,8 +26,13 @@ const staged = (): string => {
   const bytes = 'placeholder, not a filing';
   writeFileSync(join(dir, 'raw/MAT-TATASTEEL-FY25.pdf'), bytes);
   const worksheet = readJson(dir, 'materials-intake-worksheet.json');
+  for (const slot of worksheet.slots) {
+    slot.sha256 = null;
+    delete slot.custody;
+  }
   worksheet.slots.find((s: any) => s.slotId === 'MAT-TATASTEEL-FY25').sha256 = createHash('sha256').update(bytes).digest('hex');
   writeJson(dir, 'materials-intake-worksheet.json', worksheet);
+  writeJson(dir, 'materials-extraction.json', { records: [] });
   return dir;
 };
 
@@ -52,15 +58,14 @@ const withRecords = (dir: string, records: unknown[]) => {
   return checkMaterialsIntake(dir);
 };
 
-test('W11-EV — the committed materials intake is consistent and claims nothing', () => {
+/* Custody is on the operator's evidence branch, so this needs a clone that has it (CI checks out full history). */
+test('W11-EV — the committed materials intake is consistent: every pinned file re-hashes and every record holds', () => {
   const report = checkMaterialsIntake(INTAKE);
   const worksheet = readJson(INTAKE, 'materials-intake-worksheet.json');
+  const { records } = readJson(INTAKE, 'materials-extraction.json');
   assert.deepEqual(report.violations, []);
-  if (worksheet.slots.every((s: any) => !s.sha256)) {
-    assert.equal(report.awaitingFiles.length, 22);
-    assert.deepEqual(report.acceptedRecords, []);
-    assert.ok(report.floorShortfalls.includes('observations 0/12'));
-  }
+  assert.deepEqual(report.verifiedFiles, worksheet.slots.filter((s: any) => s.sha256).map((s: any) => s.slotId));
+  assert.deepEqual(report.acceptedRecords, records.map((r: any) => r.slotId));
 });
 
 test('W11-EV — materials intake refuses a changed file', () => {
@@ -71,6 +76,32 @@ test('W11-EV — materials intake refuses a changed file', () => {
     assert.equal(report.violations.length, 1, report.violations.join('\n'));
     assert.match(report.violations[0], /MAT-TATASTEEL-FY25.*hashes to/);
     assert.deepEqual(report.verifiedFiles, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('W11-EV — materials intake re-hashes a file held only on the evidence branch from its git object', () => {
+  const dir = staged();
+  try {
+    execFileSync('git', ['init', '--quiet', dir]);
+    const blob = execFileSync('git', ['-C', dir, 'hash-object', '-w', 'raw/MAT-TATASTEEL-FY25.pdf']).toString().trim();
+    rmSync(join(dir, 'raw'), { recursive: true, force: true });
+    const worksheet = readJson(dir, 'materials-intake-worksheet.json');
+    const slot = worksheet.slots.find((s: any) => s.slotId === 'MAT-TATASTEEL-FY25');
+    const check = (gitBlob: string) => {
+      slot.custody = { branch: 'evidence/placeholder', gitBlob };
+      writeJson(dir, 'materials-intake-worksheet.json', worksheet);
+      return checkMaterialsIntake(dir);
+    };
+
+    const held = check(blob);
+    assert.deepEqual(held.violations, []);
+    assert.deepEqual(held.verifiedFiles, ['MAT-TATASTEEL-FY25']);
+
+    const gone = check('0'.repeat(40));
+    assert.deepEqual(gone.verifiedFiles, []);
+    assert.match(gone.violations.join('\n'), /is absent and its git object is not here \(fetch evidence\/placeholder\)/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

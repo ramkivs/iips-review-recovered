@@ -1,10 +1,43 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: PA rulings `OD-1`–`OD-5` recorded (tracker §16.645).** Nothing is downloaded, pushed, scored or frozen. `materials-intake-spec.json` holds the rules and the rulings.
+**Status: the four FY25 reports are in custody and read once (tracker §16.646). 18 files are still awaited. `OD-4` is due.** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.645).
+
+## Custody and reads so far
+
+The PDFs are on the branch `evidence/materials-intake-raw` (commit `a5c2accf`), not in this folder. **Keep that branch:** the check reads and re-hashes them from it.
+
+| File | Pages | SHA-256, first 16 characters |
+| :--- | ---: | :--- |
+| `MAT-NATIONALUM-FY25.pdf` | 288 | `A2F688E0D2CF4625` |
+| `MAT-TATASTEEL-FY25.pdf` | 550 | `40FE520D35A1B277` |
+| `MAT-ULTRACEMCO-FY25.pdf` | 266 | `EE6A023DFC36B389` |
+| `MAT-VEDL-FY25.pdf` | 328 | `F7832B1486831E05` |
+
+These were computed from the pushed copies. They are **not yet compared with the originals** (the hash lines the push script prints). The download page and date of each file are not recorded either.
+
+`materials-extraction.json` holds one read per report, with PDF page numbers. Choices worth checking, each noted beside its value:
+
+- National Aluminium D&A leaves out 28.52 of impairment printed under the same heading.
+- UltraTech production is the group grey-cement figure, 131.64 MMT (p8). India (127.44) and standalone (124.79) are also printed; all three are in the same band.
+- UltraTech's 63.51 of redeemable preference shares sits inside current borrowings, so it is not counted again as preference capital.
+- Vedanta's commodity revenue is the product table (p221), not the segment rows.
+
+## Reserve life (`MM-006`), for `OD-4`
+
+No report prints an exact reserve-life year count, so all four are `MISSING` under `OD-3`.
+
+| Issuer | What the report prints |
+| :--- | :--- |
+| Tata Steel | No reserve or mine life found |
+| UltraTech | No reserve or mine life found |
+| National Aluminium | No reserve life. Mining leases run to 2029 and 2032, which are lease dates |
+| Vedanta | Bounds only: "25+ years mine life" (Zinc India, p9, p113), "20+ years" (Zinc International, p9), "more than 25 years" (p31) |
+
+"Not found" means a text search of every page; figures drawn as images would be missed. The gate floor counts seven band families, `MM-006` among them, and waiving one takes an explicit PA instrument (`PA-W11-VER-01` `V-09`).
 
 ## Files (22)
 
-Annual or integrated report with audited **consolidated** statements, downloaded by hand (no scripted retrieval, `W05` D1). Name each `MAT-<symbol>-<FY>.pdf`. **Fetch the four marked ① first:** they show what issuers actually print, reserve life above all.
+Annual or integrated report with audited **consolidated** statements, downloaded by hand (no scripted retrieval, `W05` D1). Name each `MAT-<symbol>-<FY>.pdf`. **The four marked ① are in**; the rest are still to fetch.
 
 | Issuer | Symbol | Subsegment | FY24 | FY25 | FY26 |
 | :--- | :--- | :--- | :-: | :-: | :-: |
@@ -33,7 +66,7 @@ The repository is public, so anything pushed can be downloaded by anyone. The PA
 
 Put the files in `G:\W05_Filings\MATERIALS\raw`. In PowerShell at the repository root, run with `-WhatIf` first.
 
-**First tranche, the four FY25 reports.** The files are named one by one, so nothing else in the folder goes with them:
+**First tranche, the four FY25 reports (pushed).** The files were named one by one, so nothing else in the folder went with them:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -47,17 +80,19 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 Keep the hash lines the script prints and send them to the agent, to compare with the pushed copies.
 
-**The rest, later:** the same command without `-Files`, which picks up every `.pdf`, plus `-ExtraFiles 'MAT-PRICE-20240328.zip','MAT-PRICE-20250328.zip','MAT-PRICE-20260330.zip','MAT-SERIES-PINKSHEET.xlsx','MAT-SERIES-WPI.xlsx'`.
+**The rest, later:** the same command (it adds to the same branch) without `-Files`, which picks up every `.pdf`, plus `-ExtraFiles 'MAT-PRICE-20240328.zip','MAT-PRICE-20250328.zip','MAT-PRICE-20260330.zip','MAT-SERIES-PINKSHEET.xlsx','MAT-SERIES-WPI.xlsx'`.
 
 GitHub rejects files over 100 MB: tell the agent rather than compressing, which changes the hash.
 
-## After the push
+## After a push
 
-The agent re-hashes each file from the branch, records it in `materials-intake-worksheet.json`, fills `materials-extraction.json` with one read per report (`OD-5`), and runs:
+The agent re-hashes each file from the branch, records it in `materials-intake-worksheet.json` with its git object, adds one read per report to `materials-extraction.json` (`OD-5`), and runs:
 
 ```
 cd iips-platform && npx tsx scripts/w11-ev-materials-intake-check.ts
 ```
+
+In a clone without the evidence branch, run `git fetch origin evidence/materials-intake-raw` first.
 
 The check covers custody, the reads and the count floors. It does not check band-family coverage (`V-09`); that belongs to the corpus step, which is not written yet.
 
@@ -78,6 +113,6 @@ The check covers custody, the reads and the count floors. It does not check band
 | Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
 | Vedanta segments with no price series, such as power. As it stands, `MM-001` is refused if the basket is not defensible (PA record 058) | Vedanta `MM-001` |
 | The gate `V-09` audit (at least 20 % of inputs re-derived, 100 % agreement) is not covered by `OD-5`. For utilities you examined the observations yourself | verification record |
-| `MM-006` threshold coverage (`OD-4`) | corpus freeze |
+| `MM-006` threshold coverage (`OD-4`). The four reports are reviewed, above | corpus freeze |
 
-No filing has been opened (filings are retrieved by hand, `W05` D1), so what these issuers print is not known yet.
+Filings are retrieved by hand (`W05` D1).

@@ -23,8 +23,14 @@
       "fileName": "MAT-TATASTEEL-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 9137576,
+      "sha256": "40fe520d35a1b277e3d20eaf1c10ecc5115425f3f678145efcc7c62c28a93dfa",
+      "pages": 550,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "a5c2accf9f4a0efa1f4cf2cd9092eeba4da799dc",
+        "gitBlob": "0da05a5d6c9aa14e21f9f4a2bbcbc3cb599bbbd8"
+      }
     },
     {
       "slotId": "MAT-TATASTEEL-FY26",
@@ -95,8 +101,14 @@
       "fileName": "MAT-ULTRACEMCO-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 18870678,
+      "sha256": "ee6a023dfc36b3899d42f01b262cfe67db91d57f6ab959de0dd17ff8e496e4d9",
+      "pages": 266,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "a5c2accf9f4a0efa1f4cf2cd9092eeba4da799dc",
+        "gitBlob": "7bb5fb7c9b73a07d43ee011263d1a5bd7c120045"
+      }
     },
     {
       "slotId": "MAT-ULTRACEMCO-FY26",
@@ -167,8 +179,14 @@
       "fileName": "MAT-NATIONALUM-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 36073278,
+      "sha256": "a2f688e0d2cf46251be937cd553ae7185ce6efe6234b2d48bf24d1557ce79e2e",
+      "pages": 288,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "a5c2accf9f4a0efa1f4cf2cd9092eeba4da799dc",
+        "gitBlob": "4ed8aa4d74d9ad8eee49ced51d08b42da66acf85"
+      }
     },
     {
       "slotId": "MAT-NATIONALUM-FY26",
@@ -203,8 +221,14 @@
       "fileName": "MAT-VEDL-FY25.pdf",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 17160958,
+      "sha256": "f7832b1486831e05d37185b711e6035b04da2e187dd86fafa5c0301d7bc798c8",
+      "pages": 328,
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "a5c2accf9f4a0efa1f4cf2cd9092eeba4da799dc",
+        "gitBlob": "c526d219b56358ff8af87875af55fad5f3258878"
+      }
     },
     {
       "slotId": "MAT-PRICE-20240328",
