@@ -39,7 +39,7 @@ The PDFs are on the branch `evidence/materials-intake-raw`, not in this folder. 
 | `MAT-VEDL-FY24.pdf` | 126 | `693064379D8F6B5F` | `893e8dd3` |
 | `MAT-VEDL-FY25.pdf` | 328 | `F7832B1486831E05` | `a5c2accf` |
 
-The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The two FY26 files of Tata Steel and National Aluminium have nothing to compare with: the manifest lists a saved HTML page for one and a failed download for the other. `MAT-VEDL-FY24.pdf` holds the financial statements only.
+The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The manifest has no hash for the FY26 files of Tata Steel and National Aluminium (it lists a saved HTML page for one and a failed download for the other). Those two match the byte counts and the first 16 SHA-256 characters that the push script printed from the operator's folder for commit `98a23e8f`. `MAT-VEDL-FY24.pdf` holds the financial statements only.
 
 **Download method (`W05` D1 allows manual download only).** The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. Nothing records how the other 14 were downloaded. The page and date each file came from are not recorded.
 
