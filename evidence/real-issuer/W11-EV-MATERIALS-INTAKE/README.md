@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: 21 of the 22 files are in custody: the 17 annual reports (read once), the three price files and the Pink Sheet. The WPI series is still awaited, because the file pushed is an extract (tracker §16.649). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.650).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.646, §16.650).
+**Status: 21 of the 22 files are in custody: the 17 annual reports (read once), the three price files and the Pink Sheet. The WPI series is still awaited, because the file pushed is an extract (tracker §16.652). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653).
 
 ## Issuers
 
