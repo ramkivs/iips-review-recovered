@@ -8,7 +8,8 @@
   (evidence\real-issuer\W11-EV-INDUSTRIALS-INTAKE\INTAKE-PLAN-ISSUER2-2026-12-23.md):
 
   * The download manifest is MANDATORY (default mode). There is no *.pdf fallback and no
-    silent default of any kind: every manifest row must read Status OK, match its byte
+    silent default of any kind: every manifest row must read Status OK (or PRESENT,
+    the operator download-tool convention), match its byte
     count and SHA-256 (case-insensitive), and carry a non-empty Source (the primary-source
     URL or filing reference). Any missing file, mismatch, empty Source or >100 MB file is
     listed as an explicit problem and aborts the run BEFORE anything is copied.
@@ -267,7 +268,7 @@ try {
         if ($seenNames.ContainsKey($name)) { $report.problems += "${name}: duplicate manifest row."; $entry.status = 'FAIL'; continue }
         $seenNames[$name] = $true
 
-        if ([string]$row.Status -ne 'OK') { $report.problems += "${name}: Status is '$($row.Status)', not OK"; $entry.status = 'FAIL' }
+        if ([string]$row.Status -notin @('OK', 'PRESENT')) { $report.problems += "${name}: Status is '$($row.Status)', not OK/PRESENT"; $entry.status = 'FAIL' }
         if ([string]::IsNullOrWhiteSpace([string]$row.Source)) {
             $report.problems += "${name}: Source is empty - primary-source provenance is required per file."
             $entry.status = 'FAIL'
@@ -372,8 +373,13 @@ try {
     $targetDir = Join-Path $RepoRoot $BundleDir
     Invoke-Step "New-Item -ItemType Directory -Force $targetDir; copy $($sourceFiles.Count) file(s)" {
         New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
+        $sourceRoot = ((Resolve-Path -LiteralPath $SourceDir).Path -replace '[\\/]+$', '')
         foreach ($f in $sourceFiles) {
-            Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $targetDir $f.Name) -Force
+            $relative = $f.FullName.Substring($sourceRoot.Length).TrimStart('\', '/')
+            $dest = Join-Path $targetDir $relative
+            $destDir = Split-Path $dest -Parent
+            if (-not (Test-Path -LiteralPath $destDir)) { New-Item -ItemType Directory -Force -Path $destDir | Out-Null }
+            Copy-Item -LiteralPath $f.FullName -Destination $dest -Force
         }
         Write-Host "Copied $($sourceFiles.Count) file(s) to $BundleDir"
     }
