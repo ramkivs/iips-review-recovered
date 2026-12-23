@@ -30112,4 +30112,12 @@ Next free line: §16.650.
 - The 12 company-years score 53.9 (Tech Mahindra FY24, Hold) to 69.1 (Infosys FY26, Accumulate): `iips-platform/scripts/w11-ev-technology-scores.ts`.
 - Nothing is frozen, registered or entered at the gate. The three new files are pinned in the A13 guard outside the manifest until it admits them.
 
-Next free line: §16.665.
+## 16.665 — Technology (IES-015) v3.0.0 frozen, registered and entered at the gate, not verified (PA session reply "yes proceed", 2026-12-23)
+
+- PA decision: gross margin keeps 37.5 % of the composite; the 12 company-years are frozen; the engine is registered as unverified with live qualification and routing off.
+- Frozen: Infosys, Persistent, HCLTech and Tech Mahindra, FY24 to FY26, dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1`. The scores are those of §16.664. Every printed figure (212) was read twice with no mismatch; both reads are the agent's own.
+- Registered: `sector.technology` 3.0.0, `PENDING_VERIFICATION`, answering only on `apiVersion '3.0'`. v1.0.0 still answers 1.0 and is still what runs by default.
+- `PA-W11-VER-01` moves to Gate Revision 19, digest `9d1a36945c19e26bde41b784b2f0463f820f689438a494cda21a48cc514123f0` (Revision 18 archived): one floor and one IT-services-only rule added, and the check now reads the `TM-003` and `TM-011` waivers. No exit criterion changes. Acceptance Revision 16 is 121/121; manifest Revision 23 pins 34 files.
+- Eleven engines are entered. The set holds exactly the 12 observations the floor asks for, so losing one record would take the engine back out. This entry verifies nothing.
+
+Next free line: §16.666.

@@ -743,6 +743,27 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     liveQualificationAllowed: false,
     routingEligible: false,
   },
+  {
+    engineId: 'sector.technology',
+    ies: 'IES-015',
+    iesTitle: 'Technology Sector Engine',
+    sectorFamily: 'Technology',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'technology-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-015 v3.0.0 (IT services only; no archetype multiplier; TM-006, TM-007 and TM-009 left out)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-VER-01 Gate Revision 19 — sector.technology E-06 entered, 12 IT services company-years',
+    readinessCertificate: 'PENDING PA-W11-VER-01 (V-01 to V-13 not adjudicated)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
 ] as const;
 
 export function isRegisteredEngineV3(engineId: string): boolean {

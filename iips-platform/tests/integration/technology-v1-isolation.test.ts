@@ -1,6 +1,6 @@
 /**
- * sector.technology is v1.0.0 only. Its output must never be readable as a v3 result:
- * no other generation dispatches it, and no v1 response or listing carries a v3 status or routing field.
+ * sector.technology v1.0.0 must never be readable as a v3 result: v3.0.0 answers only on apiVersion '3.0' and never
+ * falls back to v1.0.0, and no v1 response or listing carries a v3 status or routing field.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,11 +34,13 @@ const refuses422 = (apiVersion: string, engineId: string) =>
     `${engineId} on apiVersion ${apiVersion}`,
   );
 
-test('Technology is registered as v1.0.0 only and is dispatched by no other generation', () => {
+test('Technology v1.0.0 answers only on 1.0; 3.0 refuses a v1 input instead of falling back', () => {
   assert.equal(CERTIFIED_ENGINES.find((e) => e.engineId === TECH)?.engineVersion, '1.0.0');
   assert.ok(!CERTIFIED_ENGINES_V2.some((e) => e.engineId === TECH));
-  assert.ok(!CERTIFIED_ENGINES_V3.some((e) => e.engineId === TECH));
-  for (const apiVersion of ['2.0', '3.0', '1', '1.0.0', '3.0.0', '']) refuses422(apiVersion, TECH);
+  assert.equal(CERTIFIED_ENGINES_V3.find((e) => e.engineId === TECH)?.verificationStatus, 'PENDING_VERIFICATION');
+  const v3 = adapter.execute({ apiVersion: '3.0', engineId: TECH, requestId: 'iso', inputs: inputFor(TECH) });
+  assert.deepEqual([v3.state, v3.engineVersion, v3.composite], ['FAILED', '3.0.0', undefined]);
+  for (const apiVersion of ['2.0', '1', '1.0.0', '3.0.0', '']) refuses422(apiVersion, TECH);
 });
 
 test('no v1.0.0 engine response carries a v3 status or routing field', () => {
@@ -52,7 +54,7 @@ test('no v1.0.0 engine response carries a v3 status or routing field', () => {
 
 test('listings keep the generations apart', () => {
   assertNoV3Fields(adapter.listEngines('1.0'), 'list 1.0');
-  assert.ok(!adapter.listEngines('3.0').engines.some((e) => e.engineId === TECH));
+  assert.deepEqual(adapter.listEngines('3.0').engines.filter((e) => e.engineId === TECH).map((e) => e.engineVersion), ['3.0.0']);
 });
 
 test('sector aliases never return a Technology score', () => {

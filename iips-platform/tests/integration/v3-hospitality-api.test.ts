@@ -6,7 +6,7 @@
  *     sector.consumer VERIFIED (VR v2), sector.healthcare + the Wave-3 four still
  *     PENDING_VERIFICATION, zero CERTIFIED, every v3 entry non-routable and
  *     non-live-qualifiable.
- *   - listEngines('3.0') lists the ten registered v3 entries with registry posture.
+ *   - listEngines('3.0') lists the eleven registered v3 entries with registry posture.
  *   - execute apiVersion '3.0' on sector.hospitality: COMPLETED, engineVersion '3.0.0',
  *     verificationStatus VERIFIED, composite/pillars/verdict from HospitalityScoreEngineV3
  *     + hospitality-calibration-3.1.0, deterministic across runs.
@@ -66,15 +66,15 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED, nothing CERTI
   assert.equal(healthcare.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
   assert.equal(healthcare.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
 
-  assert.equal(CERTIFIED_ENGINES_V3.length, 10, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 11, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
   assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 0, 'no v3 entry is routable');
 });
 
-test("listEngines('3.0') returns the ten registered v3 entries with registry posture", () => {
+test("listEngines('3.0') returns the eleven registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 10);
+  assert.equal(list.engines.length, 11);
   const hospitality = list.engines.find((e) => e.engineId === 'sector.hospitality');
   assert.ok(hospitality);
   assert.equal(hospitality.engineVersion, '3.0.0');
@@ -82,7 +82,7 @@ test("listEngines('3.0') returns the ten registered v3 entries with registry pos
   assert.equal(hospitality.verificationStatus, 'VERIFIED');
   const consumer = list.engines.find((e) => e.engineId === 'sector.consumer');
   assert.equal(consumer?.verificationStatus, 'VERIFIED');
-  assert.equal(list.provenance.certifiedCount, 10);
+  assert.equal(list.provenance.certifiedCount, 11);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
 });
 
@@ -163,11 +163,6 @@ test("execute '3.0' on a v1-only engine is 422 — no silent v3→v1 routing", (
     (e: unknown) =>
       e instanceof ApiValidationError && e.status === 422 && /unsupported-api-version: 3\.0/.test(e.message),
     'v1-certified engines refuse apiVersion 3.0',
-  );
-  assert.throws(
-    () => adapter.execute({ apiVersion: '3.0', engineId: 'sector.technology', requestId: 'x', inputs: {} }),
-    (e: unknown) => e instanceof ApiValidationError && e.status === 422 && /unsupported-api-version: 3\.0/.test(e.message),
-    'engines with no v3 registration refuse apiVersion 3.0 — each generation opts in separately (sector.insurance is Wave-3 registered; see v3-wave3-api.test.ts)',
   );
 });
 

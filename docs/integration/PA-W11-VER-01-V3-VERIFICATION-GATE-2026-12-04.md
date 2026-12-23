@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom` at calibration `v3.0.0` — ten engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14 and telecom at Revision 15, 2026-12-23; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom`, `sector.technology` at calibration `v3.0.0` — eleven engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14, telecom at Revision 15 and technology at Revision 19, 2026-12-23; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -833,3 +833,22 @@ The specification is unchanged, so this is not a new revision. `sector.auto` is 
 ### State update under Revision 18 (2026-12-23 — Materials verification)
 
 The specification is unchanged, so this is not a new revision. `sector.materials` is **`VERIFIED`** under `verification-record-materials-2026-12-23.json` (candidate `2fcb1da9`, dataset `6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50`). Nothing is certified, live or routable (tracker §16.662).
+
+## Revision 19 (2026-12-23 — Technology `v3.0.0` admitted and entered)
+
+- **Authority:** PA session replies, 2026-12-23 (tracker §16.663–§16.665). This revision certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`9d1a36945c19e26bde41b784b2f0463f820f689438a494cda21a48cc514123f0`** (`revision: 19`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`66300c342c70d541ddfababf66ee869cac34f22909408da6863f21127791e218`** (`gateRevision: 19`).
+- **Superseded Revision 18 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev18-07046043.json`.
+- **Basis:** Acceptance Revision 16 `1f6c0c1d7f5480f8ecf51dec9b49c41bfc2d8d79281f256dc1b60cb5acd7994e` (121/121), score ladder Revision 14 `5b9a39fdd5cbd1004e60a9df0a8ff24698c20cae5ad285242978c4bd5fb86698`, validation Revision 16 `24d4a921b6f470b649d2768edcf4c1a00bf58c378b823684774766b89773dc5e` and pin manifest Revision 23 `c8a16592b896bae97ab71c49c5ee0f7a2c266cb5a42140fe6cc7713258fd6690` (34 entries, 0 barrels), under `w11-de-pa-w11-ver-01-rev19-2026-12-23/`.
+- **State:** `verification-state.json` moves to revision 19 and records 12 IT services company-years under dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1`.
+
+### Summary of Revision 19 changes (vs Revision 18)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| `E-06` | `sector.technology` floor | 12 observations, two fiscal years, eight band families, IT services only, at least one genuine NOT_APPLICABLE. `TM-003` and `TM-011` are waived for a set sealed by 2027-12-23, so six families are needed. |
+| `E-01`–`E-03` | Entry criteria | Evidence paths move to the Revision 19 directory. |
+| — | Observation rules | The family total moves from 67 to 75; the engine list names Technology. |
+| — | Criteria | No exit criterion or residual changes. |
+| — | Posture | Eleven engines entered. `sector.technology` is `PENDING_VERIFICATION`, not live and not routable. |
