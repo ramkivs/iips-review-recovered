@@ -133,12 +133,13 @@ const capitalMarketsObs = state.observations.find((entry: any) => entry.engineId
 const energyObs = state.observations.find((entry: any) => entry.engineId === 'sector.energy');
 const insuranceObs = state.observations.find((entry: any) => entry.engineId === 'sector.insurance');
 const utilitiesObs = state.observations.find((entry: any) => entry.engineId === 'sector.utilities');
+const autoObs = state.observations.find((entry: any) => entry.engineId === 'sector.auto');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy and insurance',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities and auto',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -160,8 +161,12 @@ check(
     utilitiesObs?.realIssuerObservations === 12 &&
     utilitiesObs?.datasetDigest === state.utilitiesE06Entry?.datasetDigest &&
     state.utilitiesE06Entry?.status === 'ENTERED' &&
+    autoObs?.realIssuerObservations === 12 &&
+    autoObs?.datasetDigest === state.autoE06Entry?.datasetDigest &&
+    autoObs?.datasetDigest === JSON.parse(read(state.autoE06Entry.frozenDatasetArtifact)).digest &&
+    state.autoE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -178,8 +183,8 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy and eight insurance records, and nothing else',
-    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 7 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy, eight insurance, twelve utilities and twelve auto records, and nothing else',
+    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 8 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
@@ -289,17 +294,17 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly seven engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance and sector.utilities',
-  gate.enginesEntered === 7 &&
+  'exactly eight engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities and sector.auto',
+  gate.enginesEntered === 8 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
 check(
-  'all seven entered engines satisfy every entry criterion and await adjudication',
+  'all eight entered engines satisfy every entry criterion and await adjudication',
   enteredEngineIds.every((id) => {
     const engine = gate.engines.find((candidate: any) => candidate.engineId === id);
     return engine?.entryCriteriaSatisfied === '8 / 8' && /ENTERED/.test(engine?.outcome ?? '');
@@ -307,18 +312,14 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the three unentered engines (materials, auto, telecom) each record a blocking criterion',
-  unenteredEngines.length === 3 &&
-    unenteredEngines.every((e: any) => ['sector.materials', 'sector.auto', 'sector.telecom'].includes(e.engineId) && e.blocking.length > 0),
+  'the two unentered engines (materials, telecom) each record a blocking criterion',
+  unenteredEngines.length === 2 &&
+    unenteredEngines.every((e: any) => ['sector.materials', 'sector.telecom'].includes(e.engineId) && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
   'sector.materials is enrolled, not entered, and blocked by E-06 alone',
   JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.materials')?.blocking) === JSON.stringify(['E-06']),
-);
-check(
-  'sector.auto is enrolled, not entered, and blocked by E-06 alone',
-  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.auto')?.blocking) === JSON.stringify(['E-06']),
 );
 check(
   'sector.telecom is enrolled, not entered, and blocked by E-06 alone',
@@ -327,7 +328,7 @@ check(
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
   /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, Rev 14 sector.auto
-   * and Rev 15 sector.telecom, all blocked by E-06 alone (no corpus; no declared residual). Entry is by corpus
+   * and Rev 15 sector.telecom. sector.auto entered on 2026-12-23 (SS16.649); the other two are blocked by E-06 alone. Entry is by corpus
    * freeze, never by paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
@@ -393,7 +394,7 @@ const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly ten v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 10);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('eleven registry entries remain PENDING_VERIFICATION (8 v2 + 3 v3: materials, auto, telecom; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640)', pendingFields === 11, String(pendingFields));
+check('ten registry entries remain PENDING_VERIFICATION (8 v2 + 2 v3: materials, telecom; hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640, auto VERIFIED via VR auto-2026-12-23 SS16.649)', pendingFields === 10, String(pendingFields));
 check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 10);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 10);
@@ -411,12 +412,12 @@ check('the tracker carries §16.446', /^## 16\.446 /m.test(tracker));
 /* The gate digest is cited by the LIVE entry, not only by the entry that first published the gate.
  * W11-EQ moved the digest and re-pointed this check at §16.474; PA-W11-VER-02 moves it again and points
  * at §16.531. Reading the live section means a reissue that forgets the tracker fails here. */
-const liveEntry = tracker.slice(tracker.indexOf('## 16.645 '));
+const liveEntry = tracker.slice(tracker.indexOf('## 16.649 '));
 check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
 check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
 check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
-check('the tracker next free line advanced past §16.645', /Next free line: §16\.(64[6-9]|6[5-9]\d|[7-9]\d\d)\d?\./.test(tracker));
+check('the tracker next free line advanced past §16.649', /Next free line: §16\.(6[5-9]\d|[7-9]\d\d)\d?\./.test(tracker));
 check('the tracker §16.446, §16.530 and §16.531 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker) && /^## 16\.531 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */
@@ -429,5 +430,5 @@ if (failures.length > 0) {
 console.log(
   `PASS — ${total} checks: ${GATE_ID} rev ${GATE_REVISION} reproduced, ${gate.exitCriteria.length} exit criteria covering ${gate.acceptanceCoverage.coveredByExitCriteria}/11 ` +
     `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, ${gate.enginesEntered} of ${gate.engines.length} engines entered ` +
-    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06, sector.energy under W11-EV-ENERGY-E06, sector.insurance under W11-EV-INSURANCE-E06), nothing certified.`,
+    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06, sector.energy under W11-EV-ENERGY-E06, sector.insurance under W11-EV-INSURANCE-E06, sector.utilities under W11-EV-UTILITIES-E06, sector.auto under W11-EV-AUTO-E06), nothing certified.`,
 );

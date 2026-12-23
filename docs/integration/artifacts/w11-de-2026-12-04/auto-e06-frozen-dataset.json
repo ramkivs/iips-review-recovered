@@ -1,0 +1,1948 @@
+{
+ "datasetId": "auto-e06-frozen-dataset",
+ "status": "FROZEN",
+ "frozenAt": "2026-12-23",
+ "engineId": "sector.auto",
+ "calibrationVersion": "3.0.0",
+ "authority": "PA-W11-SCORE-09 rulings D1-D12 and the PA first-read rulings of 2026-12-23 (tracker 16.646-16.649)",
+ "source": {
+  "file": "evidence/real-issuer/W11-EV-AUTO-INTAKE/auto-observations.json",
+  "rawFiles": "evidence/auto-intake-raw @ 4fcd5e27578272eee65a8f19b2c6a64f861d2421"
+ },
+ "scope": "Carmakers (oem) only. Supplier scoring is not covered.",
+ "formulas": {
+  "AU-002": "100 x production / capacity",
+  "AU-003": "100 x (revenue - prior) / prior, both without excise duty where it was included",
+  "AU-004": "100 x (profit before tax + finance costs + depreciation) / revenue",
+  "AU-005": "printed, or 100 x domestic units / industry domestic units from one filing",
+  "AU-006": "100 x (expensed + capitalised R&D) / revenue",
+  "AU-008": "(borrowings + leases) / (profit before tax + finance costs + depreciation)"
+ },
+ "records": [
+  {
+   "recordId": "HYUNDAI-FY23",
+   "issuer": "Hyundai Motor India",
+   "cin": "U29309TN1996PLC035377",
+   "fiscalYear": "FY23",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "PRINTED",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+     "sha256": "4403ba7da8373c0196175c885857132629b1e00583e21f53d656d62f38f988a2"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 727300,
+      "printed": [
+       "727,300"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "205"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 770000,
+      "printed": [
+       "770,000"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "205"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 603075.8,
+      "printed": [
+       "603,075.80"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "99"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 473784.32,
+      "printed": [
+       "473,784.32"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "99"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 63455.75,
+      "printed": [
+       "63,455.75"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "99"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 1424.01,
+      "printed": [
+       "1,424.01"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "99"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 21898.66,
+      "printed": [
+       "21,898.66"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "99"
+     }
+    ],
+    "debt": [
+     {
+      "value": 11893.47,
+      "printed": [
+       "7,065.66",
+       "4,520.34",
+       "267.23",
+       "40.24"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "98"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 14.6,
+      "printed": [
+       "14.6"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "156"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 328.85,
+      "printed": [
+       "328.54",
+       "0.31"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "304"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 727300,
+    "AU-002": 94.45454545454545,
+    "AU-003": 27.2891006608239,
+    "AU-004": 14.389305622941592,
+    "AU-005": 14.6,
+    "AU-006": 0.0545288005255724,
+    "AU-008": 0.13705561820554005
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 90,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 69.5,
+   "notes": [
+    "Capacity is the figure for the year, not dated to 31 March 2023 (accepted by the PA, 2026-12-23).",
+    "R&D is the expensed part only; the capitalised part is not printed. It cannot matter: expensed R&D plus every rupee paid for fixed and intangible assets that year (22,609.82, PDF p. 338) is 3.8% of revenue, still under the 5% line."
+   ]
+  },
+  {
+   "recordId": "HYUNDAI-FY24",
+   "issuer": "Hyundai Motor India",
+   "cin": "U29309TN1996PLC035377",
+   "fiscalYear": "FY24",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "PRINTED",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-HYUNDAI-FY24.pdf",
+     "sha256": "1a13d415f94f853908dd9947aaeaac552244cb5bcaf88ed2e705a6112452a3bc"
+    },
+    {
+     "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+     "sha256": "4403ba7da8373c0196175c885857132629b1e00583e21f53d656d62f38f988a2"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 787500,
+      "printed": [
+       "7,87,500"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "4"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 824000,
+      "printed": [
+       "824,000"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "4"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 698290.57,
+      "printed": [
+       "698,290.57"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 603075.8,
+      "printed": [
+       "603,075.80"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 82398.74,
+      "printed": [
+       "82,398.74"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 1580.79,
+      "printed": [
+       "1,580.79"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 22079.31,
+      "printed": [
+       "22,079.31"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "debt": [
+     {
+      "value": 8332.41,
+      "printed": [
+       "6,227.97",
+       "1,451.18",
+       "557.68",
+       "95.58"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 14.6,
+      "printed": [
+       "14.6"
+      ],
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "page": "156"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 553.82,
+      "printed": [
+       "553.82"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "14"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 787500,
+    "AU-002": 95.57038834951456,
+    "AU-003": 15.788192794338606,
+    "AU-004": 15.18835346723929,
+    "AU-005": 14.6,
+    "AU-006": 0.07931082328664414,
+    "AU-008": 0.07856403106049435
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 75,
+    "risk": 70,
+    "profitability": 71.6,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 69.1,
+   "notes": [
+    "Market share is printed in the prospectus of the same company."
+   ]
+  },
+  {
+   "recordId": "HYUNDAI-FY25",
+   "issuer": "Hyundai Motor India",
+   "cin": "U29309TN1996PLC035377",
+   "fiscalYear": "FY25",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-HYUNDAI-FY24.pdf",
+     "sha256": "1a13d415f94f853908dd9947aaeaac552244cb5bcaf88ed2e705a6112452a3bc"
+    },
+    {
+     "file": "AUTO-HYUNDAI-FY25.pdf",
+     "sha256": "09af1b12b10900a1bf74f673d3af5e8d6a10a7705392011aed60929c5ffab2b8"
+    },
+    {
+     "file": "AUTO-HYUNDAI-FY26.pdf",
+     "sha256": "9634573771f7539c6bda9c86750faf227eadd335f7c37ad8b95029cb29ca86c4"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 762900,
+      "printed": [
+       "762,900"
+      ],
+      "file": "AUTO-HYUNDAI-FY25.pdf",
+      "page": "19"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 824000,
+      "printed": [
+       "824,000"
+      ],
+      "file": "AUTO-HYUNDAI-FY25.pdf",
+      "page": "33"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 691928.88,
+      "printed": [
+       "691,928.88"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 698290.57,
+      "printed": [
+       "698,290.57"
+      ],
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "page": "51"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 75913.49,
+      "printed": [
+       "75,913.49"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 1272,
+      "printed": [
+       "1,272.00"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 21052.58,
+      "printed": [
+       "21,052.58"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "debt": [
+     {
+      "value": 8502.3,
+      "printed": [
+       "5,359.88",
+       "2,558.37",
+       "474.38",
+       "109.67"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 598666,
+      "printed": [
+       "598,666"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "78"
+     },
+     {
+      "value": 4301848,
+      "printed": [
+       "43,01,848"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "76"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 624.34,
+      "printed": [
+       "624.34"
+      ],
+      "file": "AUTO-HYUNDAI-FY25.pdf",
+      "page": "74"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 762900,
+    "AU-002": 92.58495145631068,
+    "AU-003": -0.9110376501289348,
+    "AU-004": 14.19771205387467,
+    "AU-005": 13.91648426443705,
+    "AU-006": 0.09023181688846403,
+    "AU-008": 0.08654791365506263
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 65,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 65,
+   "notes": [
+    "Market share uses the FY25 columns of the FY26 report, which prints both numbers in full."
+   ]
+  },
+  {
+   "recordId": "HYUNDAI-FY26",
+   "issuer": "Hyundai Motor India",
+   "cin": "U29309TN1996PLC035377",
+   "fiscalYear": "FY26",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-HYUNDAI-FY26.pdf",
+     "sha256": "9634573771f7539c6bda9c86750faf227eadd335f7c37ad8b95029cb29ca86c4"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 769280,
+      "printed": [
+       "7,69,280"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "59"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 994000,
+      "printed": [
+       "9,94,000"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "82"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 707633.34,
+      "printed": [
+       "707,633.34"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 691928.88,
+      "printed": [
+       "691,928.88"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 72430.57,
+      "printed": [
+       "72,430.57"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 1064.68,
+      "printed": [
+       "1,064.68"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 21979.96,
+      "printed": [
+       "21,979.96"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "debt": [
+     {
+      "value": 10975.62,
+      "printed": [
+       "4,549.65",
+       "5,415.39",
+       "796.33",
+       "214.25"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "158"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 584906,
+      "printed": [
+       "584,906"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "78"
+     },
+     {
+      "value": 4643439,
+      "printed": [
+       "46,43,439"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "76"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 678.9,
+      "printed": [
+       "678.90"
+      ],
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "page": "73"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 769280,
+    "AU-002": 77.3923541247485,
+    "AU-003": 2.269663899561464,
+    "AU-004": 13.492186504383755,
+    "AU-005": 12.5963967654146,
+    "AU-006": 0.09593951579500197,
+    "AU-008": 0.11495779899305801
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 57.5,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 63.6,
+   "notes": [
+    "Year-end capacity includes the Pune plant, which ran for only part of the year. On the Chennai plant alone use would be higher."
+   ]
+  },
+  {
+   "recordId": "MARUTI-FY24",
+   "issuer": "Maruti Suzuki",
+   "cin": "L34103DL1981PLC011375",
+   "fiscalYear": "FY24",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-MARUTI-FY24.pdf",
+     "sha256": "14e4f2389010712f34e2a58e1d0b6e11d13c57ba77bab6f194703223fa6e8fee"
+    },
+    {
+     "file": "AUTO-MARUTI-FY26.pdf",
+     "sha256": "b4319a11bf00c1649ad26e40f6d19374a014f29ef6c464eeb747087140299ced"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 1984579,
+      "printed": [
+       "1,984,579"
+      ],
+      "file": "AUTO-MARUTI-FY26.pdf",
+      "page": "136"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 1300000,
+      "printed": [
+       "1,300,000"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "187"
+     },
+     {
+      "value": 750000,
+      "printed": [
+       "0.75 million"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "8"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 1418582,
+      "printed": [
+       "1,418,582"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 1184099,
+      "printed": [
+       "1,184,099"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 174245,
+      "printed": [
+       "174,245"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 1936,
+      "printed": [
+       "1,936"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 52558,
+      "printed": [
+       "52,558"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "debt": [
+     {
+      "value": 1186,
+      "printed": [
+       "331",
+       "677",
+       "178"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "194"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 1759881,
+      "printed": [
+       "1,759,881"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "114"
+     },
+     {
+      "value": 4218746,
+      "printed": [
+       "42,18,746"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "113"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 9135,
+      "printed": [
+       "9,135"
+      ],
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "page": "186"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 1984579,
+    "AU-002": 96.80873170731708,
+    "AU-003": 19.80265163639189,
+    "AU-004": 16.12448205320524,
+    "AU-005": 41.71573733047688,
+    "AU-006": 0.643952905084091,
+    "AU-008": 0.00518494878442242
+   },
+   "pillars": {
+    "quality": 80.8,
+    "growth": 80.8,
+    "risk": 70,
+    "profitability": 71.6,
+    "capitalEfficiency": 40,
+    "valuation": 90
+   },
+   "composite": 73.6,
+   "notes": [
+    "Capacity is note 46 (Haryana plants) plus the Gujarat subsidiary, the same basis the PA accepted for FY25 and FY26. Page 8 also says \"about 2.35 million\" overall; on that figure use would be 84.5% and score 75 instead of 90. The Haryana plants alone give 89.1% (1,158,897 on 1,300,000).",
+    "Hyundai prospectus prints 41.8% for the same year, which agrees.",
+    "R&D is net of 2,555 contract research income; before it, 0.82%. Both score 40."
+   ]
+  },
+  {
+   "recordId": "TATA-FY20",
+   "issuer": "Tata Motors",
+   "cin": "L28920MH1945PLC004520",
+   "fiscalYear": "FY20",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-TATAMOTORS-FY20.htm",
+     "sha256": "b282a39bc74264d19ebcc6d8b0171211469829c2807db042fa708a3d14bd217b"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 980298,
+      "printed": [
+       "424,453",
+       "521,289",
+       "5,662",
+       "28,894"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "77"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 2424100,
+      "printed": [
+       "1,454,900",
+       "848,000",
+       "21,200",
+       "100,000"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "77"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 2594251.2,
+      "printed": [
+       "2,594,251.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-11"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 2993662.4,
+      "printed": [
+       "2,993,662.4"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-11"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": -109339.6,
+      "printed": [
+       "(109,339.6)"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-11"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 72553.1,
+      "printed": [
+       "72,553.1"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-11"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 207632.1,
+      "printed": [
+       "207,632.1"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-11"
+     }
+    ],
+    "debt": [
+     {
+      "value": 1187997,
+      "printed": [
+       "1,187,997"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-108"
+     },
+     {
+      "value": 59771.2,
+      "printed": [
+       "59,771.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-44"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 312267,
+      "printed": [
+       "312,267"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "48"
+     },
+     {
+      "value": 726762,
+      "printed": [
+       "726,762"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "48"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 41884.9,
+      "printed": [
+       "41,884.9"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-71"
+     },
+     {
+      "value": 158030.8,
+      "printed": [
+       "158,030.8"
+      ],
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "page": "F-48"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 980298,
+    "AU-002": 40.439668330514415,
+    "AU-003": -13.341891857946298,
+    "AU-004": 6.585545763648485,
+    "AU-005": 42.966885995690475,
+    "AU-006": 7.706104173720725,
+    "AU-008": 7.303484549792326
+   },
+   "pillars": {
+    "quality": 80.8,
+    "growth": 40,
+    "risk": 48,
+    "profitability": 40,
+    "capitalEfficiency": 60,
+    "valuation": 65
+   },
+   "composite": 55.1,
+   "notes": [
+    "Commercial vehicles are the main category: 312,267 against 131,796 passenger.",
+    "Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year)."
+   ]
+  },
+  {
+   "recordId": "TATA-FY21",
+   "issuer": "Tata Motors",
+   "cin": "L28920MH1945PLC004520",
+   "fiscalYear": "FY21",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-TATAMOTORS-FY21.htm",
+     "sha256": "ae951ed3e3b63d5220c1ec2d4ce674e6b8e88c84d8bebc5a857cbfab12e578af"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 866620,
+      "printed": [
+       "427,200",
+       "402,420",
+       "5,688",
+       "31,312"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "71"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 2410900,
+      "printed": [
+       "1,450,700",
+       "839,000",
+       "21,200",
+       "100,000"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "71"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 2481631.4,
+      "printed": [
+       "2,481,631.4"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-12"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 2594251.2,
+      "printed": [
+       "2,594,251.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-12"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": -116727.3,
+      "printed": [
+       "(116,727.3)"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-12"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 80840.5,
+      "printed": [
+       "80,840.5"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-12"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 229638.1,
+      "printed": [
+       "229,638.1"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-12"
+     }
+    ],
+    "debt": [
+     {
+      "value": 1358937,
+      "printed": [
+       "1,358,937"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-110"
+     },
+     {
+      "value": 62260.6,
+      "printed": [
+       "62,260.6"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-47"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 241668,
+      "printed": [
+       "241,668"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "45"
+     },
+     {
+      "value": 569307,
+      "printed": [
+       "569,307"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "45"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 52266.2,
+      "printed": [
+       "52,266.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-72"
+     },
+     {
+      "value": 78662.6,
+      "printed": [
+       "78,662.6"
+      ],
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "page": "F-49"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 866620,
+    "AU-002": 35.94591231490315,
+    "AU-003": -4.341129340134844,
+    "AU-004": 7.807416524468541,
+    "AU-005": 42.44950439745164,
+    "AU-006": 5.2759164797801965,
+    "AU-008": 7.335164202769221
+   },
+   "pillars": {
+    "quality": 80.8,
+    "growth": 40,
+    "risk": 48,
+    "profitability": 40,
+    "capitalEfficiency": 60,
+    "valuation": 65
+   },
+   "composite": 55.1,
+   "notes": [
+    "Commercial vehicles are the main category: 241,668 against 222,074 passenger.",
+    "R&D is close to the 5% line. Without 8,061.2 of allocated central overheads it is 4.95% and scores 40 instead of 60.",
+    "Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year)."
+   ]
+  },
+  {
+   "recordId": "TATA-FY22",
+   "issuer": "Tata Motors",
+   "cin": "L28920MH1945PLC004520",
+   "fiscalYear": "FY22",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-TATAMOTORS-FY22.htm",
+     "sha256": "5f8f7e579f1c1f8625d644264267521f51ce9d9eab96a7140b03162a1895c4f4"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 1089899,
+      "printed": [
+       "619,497",
+       "333,581",
+       "10,840",
+       "125,981"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "86"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 2511185,
+      "printed": [
+       "1,502,000",
+       "797,000",
+       "12,185",
+       "200,000"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "86"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 2765766.9,
+      "printed": [
+       "2,765,766.9"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-10"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 2481631.4,
+      "printed": [
+       "2,481,631.4"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-10"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": -70167.3,
+      "printed": [
+       "(70,167.3)"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-10"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 93263.1,
+      "printed": [
+       "93,263.1"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-10"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 239317.1,
+      "printed": [
+       "239,317.1"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-10"
+     }
+    ],
+    "debt": [
+     {
+      "value": 1396662.2,
+      "printed": [
+       "1,396,662.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-100"
+     },
+     {
+      "value": 67719.8,
+      "printed": [
+       "67,719.8"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-31"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 370354,
+      "printed": [
+       "370,354"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "53"
+     },
+     {
+      "value": 2960047,
+      "printed": [
+       "2,960,047"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "53"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 92095,
+      "printed": [
+       "92,095.0"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "F-61"
+     },
+     {
+      "value": 57488.3,
+      "printed": [
+       "57,488.3"
+      ],
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "page": "35"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 1089899,
+    "AU-002": 43.40178043433678,
+    "AU-003": 11.449544843766887,
+    "AU-004": 9.487889236074091,
+    "AU-005": 12.511760792987408,
+    "AU-006": 5.408384198972082,
+    "AU-008": 5.580449741609502
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 50,
+    "risk": 48,
+    "profitability": 40,
+    "capitalEfficiency": 60,
+    "valuation": 65
+   },
+   "composite": 53.4,
+   "notes": [
+    "Passenger vehicles are the main category: 370,354 against 322,682 commercial.",
+    "Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year)."
+   ]
+  },
+  {
+   "recordId": "TATA-FY23",
+   "issuer": "Tata Motors",
+   "cin": "L28920MH1945PLC004520",
+   "fiscalYear": "FY23",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR million",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-TATAMOTORS-FY23.htm",
+     "sha256": "4e1b4d310b42713cfef468bb16d23e578e4337e02df6f3e5834bcf752b552236"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 1435020,
+      "printed": [
+       "408,018",
+       "386,506",
+       "453,800",
+       "10,648",
+       "176,048"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "88"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 2525400,
+      "printed": [
+       "1,016,000",
+       "469,200",
+       "828,000",
+       "12,200",
+       "200,000"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "88"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 3442205.3,
+      "printed": [
+       "3,442,205.3"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "10"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 2765766.9,
+      "printed": [
+       "2,765,766.9"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "10"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 35201.2,
+      "printed": [
+       "35,201.2"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "10"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 102392.3,
+      "printed": [
+       "102,392.3"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "10"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 240885.7,
+      "printed": [
+       "240,885.7"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "10"
+     }
+    ],
+    "debt": [
+     {
+      "value": 1256496.6,
+      "printed": [
+       "1,256,496.6"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "F-103"
+     },
+     {
+      "value": 84529.7,
+      "printed": [
+       "84,529.7"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "F-98"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 538518,
+      "printed": [
+       "538,518"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "56"
+     },
+     {
+      "value": 3757703,
+      "printed": [
+       "3,757,703"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "56"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 106619.6,
+      "printed": [
+       "106,619.6"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "F-7"
+     },
+     {
+      "value": 87254.4,
+      "printed": [
+       "87,254.4"
+      ],
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "page": "35"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 1435020,
+    "AU-002": 56.823473509147064,
+    "AU-003": 24.457534725721096,
+    "AU-004": 10.995253537027557,
+    "AU-005": 14.33104212866211,
+    "AU-006": 5.632261387779515,
+    "AU-008": 3.543196825611553
+   },
+   "pillars": {
+    "quality": 65,
+    "growth": 55.8,
+    "risk": 66.96,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": 80.8
+   },
+   "composite": 63.8,
+   "notes": [
+    "Passenger vehicles are the main category: 538,518 against 392,911 commercial.",
+    "Capacity includes the China joint venture; the filing does not say whether production does (accepted by the PA for FY23, same table layout every year)."
+   ]
+  },
+  {
+   "recordId": "ATUL-FY18",
+   "issuer": "Atul Auto",
+   "cin": "L54100GJ1986PLC016999",
+   "fiscalYear": "FY18",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR lakh",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-ATUL-FY18.pdf",
+     "sha256": "aff500010876756ae8ef70e4c45fce4672c24f9ef419bbe5c15999fe36c6694e"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 42660,
+      "printed": [
+       "42660"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "17"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 60000,
+      "printed": [
+       "60,000"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "17"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 56933.27,
+      "printed": [
+       "56,933.27"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 53191.43,
+      "printed": [
+       "53,191.43"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 6943.15,
+      "printed": [
+       "6,943.15"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 42.16,
+      "printed": [
+       "42.16"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 526.21,
+      "printed": [
+       "526.21"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "debt": [
+     {
+      "value": 0,
+      "printed": [
+       "nil"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "46"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 39333,
+      "printed": [
+       "39333"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "33"
+     },
+     {
+      "value": 635698,
+      "printed": [
+       "635698"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "33"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 322.21,
+      "printed": [
+       "322.21"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "109"
+     }
+    ],
+    "exciseDuty": [
+     {
+      "value": 1335.38,
+      "printed": [
+       "1,335.38"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ],
+    "priorExciseDuty": [
+     {
+      "value": 5658.75,
+      "printed": [
+       "5,658.75"
+      ],
+      "file": "AUTO-ATUL-FY18.pdf",
+      "page": "86"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 42660,
+    "AU-002": 71.1,
+    "AU-003": 16.967715685292728,
+    "AU-004": 13.193550976432586,
+    "AU-005": 6.187371991102693,
+    "AU-006": 0.5659432525129858,
+    "AU-008": 0
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": 60,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 65
+   },
+   "composite": 56.1,
+   "notes": [
+    "Growth leaves out excise duty (PA ruling, 2026-12-23): 17.0%, scoring 60. As filed it is 7.0% and would score 40.",
+    "R&D is the figure in the accounts, repeated in the FY19 report. The directors report says 583.37 (1.02%, PDF p. 66). Both score 40."
+   ]
+  },
+  {
+   "recordId": "ATUL-FY19",
+   "issuer": "Atul Auto",
+   "cin": "L54100GJ1986PLC016999",
+   "fiscalYear": "FY19",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR lakh",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-ATUL-FY19.pdf",
+     "sha256": "92b10ec5bf786804cd2c98a960a2dfd23004ce52fe712716050905ec64395c51"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 50153,
+      "printed": [
+       "50,153"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "21"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 60000,
+      "printed": [
+       "60,000"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "21"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 66675.7,
+      "printed": [
+       "66,675.70"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 56933.27,
+      "printed": [
+       "56,933.27"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 8195.33,
+      "printed": [
+       "8,195.33"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 86.49,
+      "printed": [
+       "86.49"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 553.52,
+      "printed": [
+       "553.52"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ],
+    "debt": [
+     {
+      "value": 0,
+      "printed": [
+       "nil"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "44"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 44513,
+      "printed": [
+       "44,513"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "32"
+     },
+     {
+      "value": 701011,
+      "printed": [
+       "701011"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "32"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 209.37,
+      "printed": [
+       "209.37"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "62"
+     }
+    ],
+    "priorExciseDuty": [
+     {
+      "value": 1335.38,
+      "printed": [
+       "1,335.38"
+      ],
+      "file": "AUTO-ATUL-FY19.pdf",
+      "page": "83"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 50153,
+    "AU-002": 83.58833333333334,
+    "AU-003": 19.924874846869184,
+    "AU-004": 13.251214460440611,
+    "AU-005": 6.3498290326400015,
+    "AU-006": 0.3140124513128471,
+    "AU-008": 0
+   },
+   "pillars": {
+    "quality": 50,
+    "growth": 73.3,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 75
+   },
+   "composite": 61.7,
+   "notes": [
+    "Growth leaves out FY18 excise duty (PA ruling, 2026-12-23): 19.9%, scoring 71.6. As filed it is 17.1% and would score 60."
+   ]
+  },
+  {
+   "recordId": "ATUL-FY20",
+   "issuer": "Atul Auto",
+   "cin": "L54100GJ1986PLC016999",
+   "fiscalYear": "FY20",
+   "segmentDeclared": "oem",
+   "moneyUnit": "INR lakh",
+   "marketShareBasis": "DERIVED_SAME_FILING",
+   "notApplicableFields": [],
+   "documents": [
+    {
+     "file": "AUTO-ATUL-FY20.pdf",
+     "sha256": "b2bff255f3c6ff079dd20e63b4e15c208838eb47076b73639f9e0763071254f7"
+    }
+   ],
+   "components": {
+    "production": [
+     {
+      "value": 43408,
+      "printed": [
+       "43,408"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "19"
+     }
+    ],
+    "capacity": [
+     {
+      "value": 60000,
+      "printed": [
+       "60,000"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "19"
+     }
+    ],
+    "revenue": [
+     {
+      "value": 62534,
+      "printed": [
+       "62,534"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "84"
+     }
+    ],
+    "priorRevenue": [
+     {
+      "value": 66676,
+      "printed": [
+       "66,676"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "84"
+     }
+    ],
+    "profitBeforeTax": [
+     {
+      "value": 6703,
+      "printed": [
+       "6,703"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "84"
+     }
+    ],
+    "financeCosts": [
+     {
+      "value": 103,
+      "printed": [
+       "103"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "84"
+     }
+    ],
+    "depreciation": [
+     {
+      "value": 640,
+      "printed": [
+       "640"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "84"
+     }
+    ],
+    "debt": [
+     {
+      "value": 32,
+      "printed": [
+       "32"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "82"
+     },
+     {
+      "value": 42,
+      "printed": [
+       "42"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "83"
+     }
+    ],
+    "marketShare": [
+     {
+      "value": 40711,
+      "printed": [
+       "40,711"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "26"
+     },
+     {
+      "value": 636569,
+      "printed": [
+       "6,36,569"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "26"
+     }
+    ],
+    "researchAndDevelopment": [
+     {
+      "value": 444.21,
+      "printed": [
+       "444.21"
+      ],
+      "file": "AUTO-ATUL-FY20.pdf",
+      "page": "58"
+     }
+    ]
+   },
+   "inputs": {
+    "AU-001": 43408,
+    "AU-002": 72.34666666666666,
+    "AU-003": -6.212130301757754,
+    "AU-004": 11.907122525346212,
+    "AU-005": 6.395378976984428,
+    "AU-006": 0.7103495698340103,
+    "AU-008": 0.0099382218640881
+   },
+   "pillars": {
+    "quality": 40,
+    "growth": 50,
+    "risk": 70,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 65
+   },
+   "composite": 54.3,
+   "notes": [
+    "Domestic units also appear as 41,005 (PDF p. 18). The share is 6.4% either way."
+   ]
+  }
+ ],
+ "digest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84"
+}

@@ -273,3 +273,10 @@ number appears on the page cited; it is not a second read.
 | R&D | 444.21 | `AUTO-ATUL-FY20.pdf` 58 |
 
 - Domestic units also appear as 41,005 (PDF p. 18). The share is 6.4% either way.
+
+## Second read (2026-12-23)
+
+Every printed figure behind the 12 rows was looked up again in the filings, by page or by whole-file search, and all agree.
+Every ratio was then recalculated from those figures. It was done by the same agent as the first read, and it confirmed values
+at known pages; it was not a blind second reading. The inputs are in `auto-observations.json` and the frozen set is
+`docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json`.
