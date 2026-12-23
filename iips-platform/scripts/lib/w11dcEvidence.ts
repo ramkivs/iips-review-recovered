@@ -3254,6 +3254,122 @@ export function buildPinManifestCurrentV19(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+export function buildPinManifestCurrentV20(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 19 artifact, never typed. */
+  const REV19_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-a13-pin-manifest-rev19.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 20 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV16' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — TELECOM E-06 ENTERED / PA-W11-VER-01 REV 16 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV19_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-a13-pin-manifest-rev19.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV15',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-19)',
+      'no change to any of the 31 pinned paths of Revision 19: every entry is byte-identical',
+      'no new threshold or score value in any pinned calibration',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 20 keeps the exact Revision 19 membership of 31 pinned paths and moves no blob: the reissue exists only so the live generation is unambiguous after Gate Revision 16 (sector.telecom E-06 entered under dataset 96493662...)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 16 (sector.telecom E-06 entered; Revision 15 archived byte-for-byte)',
+      'Revision 19 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV21(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 20 artifact, never typed. */
+  const REV20_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 21 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV17' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — AUTO AND TELECOM E-06 ENTERED / PA-W11-VER-01 REV 17 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV20_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV16',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-20)',
+      'no change to any of the 31 pinned paths of Revision 20: every entry is byte-identical',
+      'no new threshold or score value in any pinned calibration',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 21 keeps the exact Revision 20 membership of 31 pinned paths and moves no blob: the reissue exists only so the live generation is unambiguous after Gate Revision 17 (sector.telecom E-06 entered under dataset 96493662... and sector.auto E-06 admitted under dataset 886f50b0..., SS16.649)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 17 (nine engines entered; Revision 16 archived byte-for-byte)',
+      'Revision 20 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
 /* ------------------------------------------------------------------ */
 /* The LIVE generation — resolved from the artifact of record, not a   */
 /* hand-maintained constant.                                           */

@@ -31,7 +31,7 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV19,
+  buildPinManifestCurrentV21,
   buildScoreLadder,
   livePinManifestArtifact,
   SCORE_INSTRUMENT,
@@ -68,6 +68,14 @@ export const ARTIFACTS_W11DE_REV12 = 'docs/integration/artifacts/w11-de-pa-w11-v
  * Validation Revision 14 and manifest Revision 18 are emitted here. */
 export const ARTIFACTS_W11DE_REV14 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23';
 export const ARTIFACTS_W11DE_REV15 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23';
+/* Gate Revision 16 (sector.telecom E-06 entry): the Revision 15 basis (Acceptance Revision 15,
+ * Ladder Revision 13, Manifest Revision 19) is re-emitted unchanged here; only the gate revision,
+ * the telecom entry evaluation and the V-04/V-12 telecom forms move. */
+export const ARTIFACTS_W11DE_REV16 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23';
+/* Gate Revision 17 (merge of the parallel E-06 entries): the Revision 16 basis (Acceptance Revision 15,
+ * Ladder Revision 13, Manifest Revision 20) is re-emitted unchanged here; the revision admits both
+ * outstanding E-06 entries - sector.telecom (this branch) and sector.auto (SS16.649 on main). */
+export const ARTIFACTS_W11DE_REV17 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
@@ -83,6 +91,8 @@ export const REVISION_11_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-r
 export const REVISION_12_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev12-257e8a11.json`;
 export const REVISION_13_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev13-2d613483.json`;
 export const REVISION_14_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev14-71e8b9aa.json`;
+export const REVISION_15_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev15-a395d72c.json`;
+export const REVISION_16_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev16-4dd07b30.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -256,6 +266,28 @@ export function archivedRevision14Gate(): { readonly revision: number; readonly 
   return { revision: 14, digest: archived.digest };
 }
 
+export function archivedRevision15Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_15_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 15 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_15_GATE_ARTIFACT} is not a Revision 15 gate artifact`);
+  }
+  return { revision: 15, digest: archived.digest };
+}
+
+export function archivedRevision16Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_16_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 16 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_16_GATE_ARTIFACT} is not a Revision 16 gate artifact`);
+  }
+  return { revision: 16, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
  * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
@@ -326,7 +358,15 @@ export const GATE_ID = 'PA-W11-VER-01';
  * band families, carmakers (`oem`) only for the first freeze; no residual is declared. `V-12` (D5)
  * and `V-04` (PA ruling, W11-EY 6.4) each gain a sector.auto clause. The basis moves to Acceptance
  * Revision 14 / Ladder Revision 12 / Manifest Revision 18. Every other engine is unchanged. */
-export const GATE_REVISION = 15;
+/* PA-W11-VER-01 Rev 16 (2026-12-23): the gate moves to Revision 16 (superseding archived Revision 15,
+ * `verification-gate-rev15-a395d72c.json`). Admits the sector.telecom E-06 entry: 13 frozen
+ * real-issuer observations (BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26) under dataset
+ * 96493662..., 6 scored and 7 refused fail-closed on MISSING inputs, zero NOT_APPLICABLE, TL-005
+ * spanning both sides of the 5.5x alert. `V-04` gains a sector.telecom zero-NA form and `V-12` gains
+ * a sector.telecom form (the v1.0.0 TL-002 scale was never declared, so no v1 pair is claimed for it;
+ * TL-005/TL-006 deltas are attributed to the ratified ladders). The basis (Acceptance Revision 15 /
+ * Ladder Revision 13 / Manifest Revision 19) is unchanged; eight engines are entered. */
+export const GATE_REVISION = 17;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -455,7 +495,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
       'The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3), 77 for seven (11 x 7), 88 for eight (11 x 8) and is 99 for nine (11 x 9). Basis: Acceptance Revision 14 (Gate Revision 14); earlier generations remain frozen as history.',
-    evidenceRequired: `${ARTIFACTS_W11DE_REV15}/v3-acceptance-evidence-rev15.json plus a rebuild log.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV17}/v3-acceptance-evidence-rev15.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
@@ -463,7 +503,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries exactly the A13 guard\'s pinned entry count with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 18 (Gate Revision 14 — the three Auto v3.0.0 paths are added and no earlier blob moves; the Wave-3 paths were admitted at Rev 14).',
-    evidenceRequired: `${ARTIFACTS_W11DE_REV15}/v3-a13-pin-manifest-rev19.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV17}/v3-a13-pin-manifest-rev21.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -471,7 +511,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'The engine\'s scores stand under a cited score instrument',
     requirement:
       `The engine's calibration cites a score instrument — a ratification block (${SCORE_INSTRUMENT} with ratifier and date) for the original three engines, a \`governance.authority\` citation for the Wave-3, Materials and Auto generations — and its declared ladder is exactly the set the engine can emit. The instrument is per-engine since Gate Revision 7; before it, a single common instrument was asserted of a three-engine matrix.`,
-    evidenceRequired: `${ARTIFACTS_W11DE_REV15}/ratified-score-ladder-rev13.json, per-engine section.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV17}/ratified-score-ladder-rev13.json, per-engine section.`,
   },
   {
     id: 'E-04',
@@ -565,7 +605,8 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     procedure:
       'Take at least one real issuer where an input is legitimately absent; confirm the pillar reports NA rather than 0, the remaining weights renormalise to 1, and the composite is reproducible by hand.',
     passCondition: 'NA is explicit, no zero-substitution, composite equals the hand computation to 1e-9, and the weight sum renormalises.' +
-      ' For the carmakers-only first freeze of sector.auto (PA ruling 2026-12-23, W11-EY §6.4) V-04 is judged on `oem` observations alone and no real NOT_APPLICABLE is required, because the engine refuses one for an `oem`. In its place: on at least one frozen real `oem` observation, all seven inputs are present and every pillar is scored; removing any one input, or declaring AU-001 NOT_APPLICABLE, makes the engine refuse rather than substitute or renormalise; the pillar weights sum to 1; and the composite equals the hand computation to 1e-9. The verification record must state as a limitation that supplier scoring, including its NOT_APPLICABLE and renormalisation path, is unverified. A set containing a supplier is judged by the common rule.',
+      ' For the carmakers-only first freeze of sector.auto (PA ruling 2026-12-23, W11-EY §6.4) V-04 is judged on `oem` observations alone and no real NOT_APPLICABLE is required, because the engine refuses one for an `oem`. In its place: on at least one frozen real `oem` observation, all seven inputs are present and every pillar is scored; removing any one input, or declaring AU-001 NOT_APPLICABLE, makes the engine refuse rather than substitute or renormalise; the pillar weights sum to 1; and the composite equals the hand computation to 1e-9. The verification record must state as a limitation that supplier scoring, including its NOT_APPLICABLE and renormalisation path, is unverified. A set containing a supplier is judged by the common rule.' +
+      ' For sector.telecom (Gate Revision 16) V-04 is judged on the zero-NA guard, because the engine refuses every NOT_APPLICABLE declaration fail-closed (telecom-zero-na-guard) and no genuine NOT_APPLICABLE is required. In its place: on at least one frozen real scored observation, all seven inputs are present and every pillar is scored; removing any one input, or declaring any TL- field NOT_APPLICABLE, makes the engine refuse rather than substitute or renormalise; the pillar weights sum to 1; and the composite equals the hand computation to 1e-9. The verification record must state as a limitation that the seven frozen observations refused fail-closed on MISSING inputs (TL-001, TL-002, TL-004, TL-005) are unscored, and no TL- field has a NOT_APPLICABLE or renormalisation path.',
     evidenceRequired: 'The observation record, the engine output and the hand computation.',
     covers: ['AC-06'],
   },
@@ -642,7 +683,8 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     passCondition:
       'The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).' +
       ' (for sector.materials, under plan decision D4, the no-higher-score requirement is replaced by: no v3.0.0 cell is higher than its v1.0.0 cell on MM-001, MM-003, MM-005 or MM-006, and every composite increase is reconstructed in full from the ratified changes (the MM-002, MM-004 and MM-008 ladders, valuation as 100% MM-008, renormalisation and the MM-007 removal). Any part of an increase those changes do not explain fails, including v3.0.0 per-pillar rounding. The MM-005 ladder change may only lower a score. A v3.0.0 refusal is listed with its error and has no score to compare.)' +
-      ' For sector.auto (PA-W11-SCORE-09, D5) the test is applied per field whether or not v1.0.0 throws: no populated, non-retired metric cell scores higher under v3.0.0. A higher composite does not fail the criterion only if it is reported with its delta and is wholly explained by the omitted supplier valuation pillar (PA-B4-NA-01) or by the retired AU-007 (PA-PH-A-18); any other rise fails.',
+      ' For sector.auto (PA-W11-SCORE-09, D5) the test is applied per field whether or not v1.0.0 throws: no populated, non-retired metric cell scores higher under v3.0.0. A higher composite does not fail the criterion only if it is reported with its delta and is wholly explained by the omitted supplier valuation pillar (PA-B4-NA-01) or by the retired AU-007 (PA-PH-A-18); any other rise fails.' +
+      ' For sector.telecom (Gate Revision 16): the v1.0.0 TL-002 bands (1,000 / 3,000 / 6,000) have no declared scale, so no v1 pair is claimed for TL-002 and it is counted separately; the TL-001 / TL-003 / TL-004 / TL-008 ladders are byte-identical between v1.0.0 and v3.0.0, so no cell on those families may differ; every TL-005 delta must come from the v2.0.0 51-A ladder carried verbatim into v3.0.0 (higher-better [2, 5, 9] to descending [2.0, 3.5, 5.5]) and every TL-006 delta from the v3.0.0 ladder (lt 0:40 / 0-3:60 / 3-6:75 / >=6:90); and every composite delta must be wholly explained by those ladder changes plus the pillar redefinitions (quality 100% TL-001, valuation 100% TL-008, TL-007 not read). Any higher cell or composite rise not so explained fails.',
     evidenceRequired:
       'Paired scoring table with the delta column; when v1.0.0 throws on missing or retired inputs, the full throw list plus the populated-cell paired band-score table and delta column.' +
       ' (for sector.materials: the per-observation attribution table — v1.0.0, v3.0.0, delta, one column per ratified change, pillar rounding and residual — with any refusals.)',
@@ -1180,7 +1222,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   try {
     /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
      * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DE_REV15}/v3-acceptance-evidence-rev15.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DE_REV17}/v3-acceptance-evidence-rev15.json`));
     const fresh = buildAcceptanceEvidence();
     /* Derived, not typed (Gate Revision 7): the count was 11 x 3 = 33 for three engines and is
      * 11 x 7 = 77 for seven; a typed constant here would silently desync the moment an eighth
@@ -1211,7 +1253,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
      * Revisions 9 through 12 stay frozen in their own directories. */
     const live = livePinManifestArtifact();
     const committed = JSON.parse(JSON.stringify(live.artifact));
-    const fresh = buildPinManifestCurrentV19();
+    const fresh = buildPinManifestCurrentV21();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -2382,7 +2424,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV19();
+  const manifest = buildPinManifestCurrentV21();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -2430,17 +2472,17 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 15 supersedes the archived Revision 14 specification. Both fields are read from the
+    /* Revision 17 supersedes the archived Revision 16 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 14,
-      digest: archivedRevision14Gate().digest,
-      artifact: REVISION_14_GATE_ARTIFACT,
-      note: 'Revision 13 (2d613483…, archived) superseded Revision 12 (257e8a11…, archived), which superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) applies plan decision D4: V-12 gains a sector.materials form under which every v1.0.0 to v3.0.0 composite increase must be reconstructed per observation from the ratified changes. No basis artifact, entry criterion, floor, observation rule, residual, role or other exit criterion changes. All other Revision 12 semantics are carried forward unchanged. Revision 14 (2026-12-23) enrols sector.auto (G-3.Auto v3.0.0) as the ninth engine, admission only and NOT ENTERED: AU-007 is not read, the segment is required, and a supplier omits valuation, under PA-W11-SCORE-09 (Manifest Revision 18); its floor is 12 observations, 2 fiscal years and 7 band families, carmakers (oem) only for the first freeze because no supplier with complete primary-filing data was found, and it declares no residual; the supplier path stays unverified. V-12 gains a sector.auto clause that applies the test per field, and V-04 gains one limiting it to carmakers for this freeze. The Revision 13 sector.materials form of V-12 is carried unchanged. The basis moves to Acceptance Revision 14 / Manifest Revision 18 / score ladder Revision 12. Seven engines remain entered; materials and auto are unentered. All other Revision 13 semantics are carried forward unchanged. Revision 15 (2026-12-23) enrols sector.telecom (Telecom v3.0.0 local build) as the tenth engine, admission only and NOT ENTERED: TL-002 is banded in millions, TL-006 is DERIVED on TELECOM_FCF_YIELD_MCAP_PCT with scores 40/60/75/90, TL-007 is removed (quality 100% TL-001, valuation 100% TL-008), and TL-005 carries the 51-A ladder verbatim from v2.0.0, under the user decision — defaults approved 2026-12-23 (Manifest Revision 19). The basis moves to Acceptance Revision 15 / Manifest Revision 19 / score ladder Revision 13. Seven engines remain entered; materials, auto and telecom are unentered. All other Revision 14 semantics are carried forward unchanged.',
+      revision: 16,
+      digest: archivedRevision16Gate().digest,
+      artifact: REVISION_16_GATE_ARTIFACT,
+      note: 'Revision 13 (2d613483…, archived) superseded Revision 12 (257e8a11…, archived), which superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) applies plan decision D4: V-12 gains a sector.materials form under which every v1.0.0 to v3.0.0 composite increase must be reconstructed per observation from the ratified changes. No basis artifact, entry criterion, floor, observation rule, residual, role or other exit criterion changes. All other Revision 12 semantics are carried forward unchanged. Revision 14 (2026-12-23) enrols sector.auto (G-3.Auto v3.0.0) as the ninth engine, admission only and NOT ENTERED: AU-007 is not read, the segment is required, and a supplier omits valuation, under PA-W11-SCORE-09 (Manifest Revision 18); its floor is 12 observations, 2 fiscal years and 7 band families, carmakers (oem) only for the first freeze because no supplier with complete primary-filing data was found, and it declares no residual; the supplier path stays unverified. V-12 gains a sector.auto clause that applies the test per field, and V-04 gains one limiting it to carmakers for this freeze. The Revision 13 sector.materials form of V-12 is carried unchanged. The basis moves to Acceptance Revision 14 / Manifest Revision 18 / score ladder Revision 12. Seven engines remain entered; materials and auto are unentered. All other Revision 13 semantics are carried forward unchanged. Revision 15 (2026-12-23) enrols sector.telecom (Telecom v3.0.0 local build) as the tenth engine, admission only and NOT ENTERED: TL-002 is banded in millions, TL-006 is DERIVED on TELECOM_FCF_YIELD_MCAP_PCT with scores 40/60/75/90, TL-007 is removed (quality 100% TL-001, valuation 100% TL-008), and TL-005 carries the 51-A ladder verbatim from v2.0.0, under the user decision — defaults approved 2026-12-23 (Manifest Revision 19). The basis moves to Acceptance Revision 15 / Manifest Revision 19 / score ladder Revision 13. Seven engines remain entered; materials, auto and telecom are unentered. All other Revision 14 semantics are carried forward unchanged. Revision 16 (2026-12-23) enters sector.telecom E-06: 13 frozen real-issuer observations (BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26) under dataset 96493662... — 6 scored, 7 refused fail-closed on MISSING inputs, zero NOT_APPLICABLE, TL-005 spanning both sides of the 5.5x alert. V-04 gains a sector.telecom zero-NA form and V-12 gains a sector.telecom form (v1.0.0 TL-002 has no declared scale, so no v1 pair is claimed for it; TL-005/TL-006 deltas are attributed to the ratified ladders). The basis (Acceptance Revision 15 / Manifest Revision 19 / score ladder Revision 13) is unchanged. Eight engines are entered; materials and auto remain unentered. All other Revision 15 semantics are carried forward unchanged. Revision 17 (2026-12-23) admits both outstanding E-06 entries on the merged tree: sector.telecom (dataset 96493662..., this branch) and sector.auto (dataset 886f50b0..., entered on main under Revision 15, SS16.649). Nine engines are entered; sector.materials remains unentered. The basis (Acceptance Revision 15 / Manifest Revision 20 / score ladder Revision 13) is unchanged. All other Revision 16 semantics are carried forward unchanged.',
     },
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DE_REV15}/v3-acceptance-evidence-rev15.json`,
+        artifact: `${ARTIFACTS_W11DE_REV17}/v3-acceptance-evidence-rev15.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

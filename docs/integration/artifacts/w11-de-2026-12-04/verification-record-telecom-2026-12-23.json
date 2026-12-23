@@ -1,0 +1,206 @@
+{
+ "templateId": "PA-W11-VER-01-VR",
+ "gateId": "PA-W11-VER-01",
+ "gateRevision": 16,
+ "engineId": "sector.telecom",
+ "candidate": {
+  "sha": "aa607b11193be4c64a7ce6140e0f96e451068285",
+  "acceptanceDigest": "194fc37fdf3544a5a94c163882c8daab53a3b5ed3f93ca3f8a1224abd4d1b394",
+  "ladderDigest": "84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da",
+  "manifestDigest": "a62eaa4143a44cd316f0f9007037f5152f5edd368a5e67936aa1e08ebea44f03",
+  "frozenAt": "2026-12-23",
+  "frozenBy": "Principal / Program Authority (Ramki)"
+ },
+ "entry": [
+  {
+   "id": "E-01",
+   "satisfied": true,
+   "criterion": "Acceptance evidence rev15, deterministic, 110/110 machine-checked",
+   "finding": "Acceptance Revision 15 rebuilds deterministically: 110 criteria (11 x 10 engines), 110 pass, 0 open, 0 fail, 67 band families and 29 NOT_APPLICABLE paths machine-checked; gate basis acceptance digest 194fc37f... is the live builder digest (w11-de-check PASS 129/129 at Revision 16).",
+   "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-acceptance-evidence-rev15.json"
+  },
+  {
+   "id": "E-02",
+   "satisfied": true,
+   "criterion": "A13 manifest reproduces and the pins hold",
+   "finding": "PA-W11-A13-V3-MANIFEST Revision 20 rebuilds to digest a62eaa41... (31 paths, 0 barrels); every pinned content hash matches the working tree. The Revision 20 reissue moves no blob against Revision 19 - it exists only so the live generation resolves unambiguously after the Revision 16 gate reissue (livePinManifestArtifact refuses a revision recorded twice).",
+   "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json"
+  },
+  {
+   "id": "E-03",
+   "satisfied": true,
+   "criterion": "Scores stand under a cited per-engine instrument",
+   "finding": "The telecom calibration governance.authority cites the user decision - defaults approved 2026-12-23 - as the sector.telecom instrument; ladder rev13 (unchanged by Revision 16) carries that per-engine instrument with laddersMatchEmitted true.",
+   "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/ratified-score-ladder-rev13.json"
+  },
+  {
+   "id": "E-04",
+   "satisfied": true,
+   "criterion": "Candidate is a recorded commit whose artifacts reproduce",
+   "finding": "Candidate commit aa607b11... records the Telecom v3.0.0 build, the sealed intake and the frozen E-06 dataset; its four artifact digests (acceptance 194fc37f..., ladder 84918c81..., manifest a62eaa41..., template 1ccf2bd2...) reproduce from the live builders (w11-de-check section 3/4).",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+  },
+  {
+   "id": "E-05",
+   "satisfied": true,
+   "criterion": "Version union resolves safely and fails loudly",
+   "finding": "Every declared engine version resolves to its own registry entry through the live registry; an unrecognised version throws (checker D-1 assertion and registry getters).",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+  },
+  {
+   "id": "E-06",
+   "satisfied": true,
+   "criterion": "Frozen dataset admitted with floors, audit and deterministic regeneration",
+   "finding": "Frozen dataset 96493662... with 13 sealed real-issuer observations (BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26): floors met - 13 observations / 5 fiscal years / 7 band families; TL-005 spans both sides of the 5.5x alert (5 below, 4 at or above); zero estimated observations; zero NOT_APPLICABLE declarations (the zero-NA guard); audit 100% sample at 100% agreement. Six records score; seven are refused fail-closed on MISSING inputs and are carried as governed observations, never filled.",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json"
+  },
+  {
+   "id": "E-07",
+   "satisfied": true,
+   "criterion": "Every residual carries a computed, reproducible bound",
+   "finding": "The Revision 15 enrolment declares no residual for sector.telecom; E-07 discharges vacuously (0 required, 0 missing). The MISSING-input coverage gaps are carried as verification-record limitations with computed bounds, not as residuals.",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+  },
+  {
+   "id": "E-08",
+   "satisfied": true,
+   "criterion": "Gate specification published and reproducible",
+   "finding": "Gate Revision 16 specification digest 4dd07b30... reproduces from scripts/lib/w11deGate.ts (supersedes archived Revision-15 specification a395d72c..., byte-identical on disk); template digest 1ccf2bd2... and the gate document are present and cite both digests.",
+   "evidencePath": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md"
+  }
+ ],
+ "exit": [
+  {
+   "id": "V-01",
+   "criterion": "Contract and determinism re-demonstrated from the frozen candidate",
+   "finding": "Read-only two-run replay of the corpus generator (w11-ev-telecom-corpus.ts): the written dataset file is byte-identical across runs (SHA-256 282c2c54add9efed... both runs; dataset digest 96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe); every composite and pillar of the 6 scored records is finite within 0..100 (composites: BHARTIARTL FY22 82, FY23 85, FY24 82.8, FY25 83.5, FY26 90; IDEA FY26 65.8); outputs carry calibration 3.0.0."
+  },
+  {
+   "id": "V-02",
+   "criterion": "Thresholds re-derived independently",
+   "finding": "An independent band harness (ownBand, re-implemented from the calibration JSON in w11-ev-telecom-probes.ts, not the engine's band method) rediscovered every declared switch point of all 7 families within 1e-6: 63 probes at every cut point minus, at, and plus 1e-6, all matching the running TelecomScoreEngineV3. Every declared band is reachable (each band's interior is probed); no switch point exists that the calibration does not declare (the harness follows only the declared bands)."
+  },
+  {
+   "id": "V-03",
+   "criterion": "Boundary adjudication at every threshold",
+   "finding": "63 boundary probes: the rung changes exactly on the declared side of each cut - range bands are lower-inclusive/upper-exclusive, lt opens below, gte opens at the cut - under the v3.0.0 engine; no off-by-one rung, no rung outside the ratified ladder, no plateau where the calibration declares a step (probes JSON V-03 rows)."
+  },
+  {
+   "id": "V-04",
+   "criterion": "NOT_APPLICABLE and renormalisation on real data (sector.telecom zero-NA form, Revision 16)",
+   "finding": "On TL-BHARTIARTL-FY22 (all seven inputs present), the hand computation from band scores {TL-001 90, TL-002 75, TL-003 68.4, TL-004 90, TL-005 75, TL-006 75, TL-008 90} through the pillar formulas gives composite 82, equal to the engine to 1e-9. Removing any one input makes the engine refuse ('missing-or-invalid required field'); declaring TL-001 NOT_APPLICABLE makes it refuse ('unauthorized-na-field: sector.telecom allows zero NOT_APPLICABLE fields'); a supplied TL-007 value is ignored (composite unchanged). Pillar weights sum to 1 (top-level and integrated/wireless/wireline segments). No TL- field has a NOT_APPLICABLE or renormalisation path."
+  },
+  {
+   "id": "V-05",
+   "criterion": "Posture verified at adjudication time",
+   "finding": "Posture at adjudication: registry status VERIFIED through this record (flip in the same act), liveQualificationAllowed false, routingEligible false, isCertifiedV3Engine false; zero CERTIFIED engines; calibration governance cites the user decision - defaults approved 2026-12-23."
+  },
+  {
+   "id": "V-06",
+   "criterion": "Weight and segment tables verified",
+   "finding": "Every weight profile sums to 1 within 1e-9: top-level {quality .22, growth .18, risk .20, profitability .20, capitalEfficiency .10, valuation .10} and all three declared segments (integrated, wireless, wireline); every segment is selectable through resolveWeights."
+  },
+  {
+   "id": "V-07",
+   "criterion": "Defect closure re-measured on real observations",
+   "finding": "The telecom-specific defects are re-measured closed on the frozen set: the v1.0.0 TL-002 bands (1,000 / 3,000 / 6,000) had no declared scale, so v3.0.0 bands TL-002 in millions and every scored record's TL-002 scores on the declared millions ladder; the v1.0.0 TL-005 ladder scored leverage higher-better, replaced by the v2.0.0 51-A descending ladder carried verbatim into v3.0.0 (probes V-12: IDEA FY26 TL-005 9.85x scores 30, not v1's 90); TL-007 is not read (a supplied value cannot move any pillar). No pre-correction score is recoverable through any path."
+  },
+  {
+   "id": "V-08",
+   "criterion": "Ratified-ladder conformance on real data",
+   "finding": "All 42 emitted band cells (6 scored records x 7 families) emit scores inside their family's declared ladder set, and every composite is finite in [0, 100] (probes V-08: ladderSet vs emitted cells)."
+  },
+  {
+   "id": "V-09",
+   "criterion": "W-R4 observation audit",
+   "finding": "All floors hold: 13 real observations, 5 fiscal years, 7 band families, zero estimated; intake checker PASS (18 files verified against SHA-256 pins, 13 records accepted, two-reader agreement re-asserted at freeze); audit 100% sample, 100% agreement. Two families are single-rung on this cohort - every observed TL-001 (178-257) is in the >=80 band and every TL-004 (40.4-54.5%) in the >=40 band - and are carried as bounded limitations (LIM-TL001-SINGLE-SIDED bound 4.8; LIM-TL004-SINGLE-SIDED bound 2.2)."
+  },
+  {
+   "id": "V-10",
+   "criterion": "Refusal and NIL behaviour exercised on real data",
+   "finding": "Refusals are loud and fail-closed on real inputs: the seven frozen records lacking inputs are refused with 'missing-or-invalid required field TL-001' (and TL-004/TL-005 MISSING for TATACOMM); a negative TL-005 refuses with 'invalid-negative-debt-ebitda' and a contradictory debtEbitda with 'contradictory-debt-ebitda'. Nothing is imputed, filled forward or scored as zero."
+  },
+  {
+   "id": "V-11",
+   "criterion": "Residual dispositions verified as bounded",
+   "finding": "No residual requirement is declared for sector.telecom (RESIDUAL_TREATMENTS has no sector.telecom entry), so there is no disposition to verify; E-07 discharges vacuously. The MISSING-input coverage gaps and single-rung families are carried as limitations with computed bounds in this record."
+  },
+  {
+   "id": "V-12",
+   "criterion": "No score inflation against v1.0.0 (sector.telecom form, Revision 16)",
+   "finding": "Paired scoring of the 6 scored records through v1.0.0 and v3.0.0 (probes V-12): TL-001/TL-003/TL-004/TL-008 ladders are byte-identical and every cell delta is 0. TL-002 has no v1 pair (v1.0.0 TL-002 scale never declared; sensitivity runs recorded separately). Every higher cell is TL-005 (v2.0.0 51-A inversion carried verbatim) or TL-006 (v3.0.0 ladder lt 0:40 / 0-3:60 / 3-6:75 / >=6:90) - e.g. BHARTIARTL FY26 TL-001 v1 90 -> v3 90 (delta +0.0), TL-003 v1 90 -> v3 90 (delta +0.0), TL-004 v1 90 -> v3 90 (delta +0.0), TL-005 v1 40 -> v3 90 (delta +50.0), TL-006 v1 68.4 -> v3 90 (delta +21.60), TL-008 v1 90 -> v3 90 (delta +0.0); IDEA FY26 TL-005 9.85x scores 30 under v3.0.0 vs 90 under v1.0.0. Every composite delta is wholly explained by those ladder changes plus the pillar redefinitions (quality 100% TL-001, valuation 100% TL-008, TL-007 not read)."
+  },
+  {
+   "id": "V-13",
+   "criterion": "Evidence bundle complete and reproducible",
+   "finding": "Reproduction from the frozen candidate: node_modules/.bin/tsx scripts/w11-ev-telecom-corpus.ts (two runs byte-identical); node_modules/.bin/tsx scripts/w11-ev-telecom-probes.ts (all assertions pass); node_modules/.bin/tsx scripts/w11-ev-telecom-freeze.ts (digest reproduction + intake PASS + e06Shortfalls); node_modules/.bin/tsx scripts/w11-de-rev16-evidence.ts (gate rev16 4dd07b30...); node_modules/.bin/tsx scripts/w11-de-check.ts (129/129 PASS). Every hash cited reproduces; what was not examined: no TL- field's NOT_APPLICABLE path exists to examine (zero-NA guard), and the seven refused records carry no composite to re-derive."
+  }
+ ],
+ "limitations": [
+  {
+   "id": "LIM-TL001-SINGLE-SIDED",
+   "subject": "TL-001 single-rung on the frozen cohort (all observed ARPU 178-257, top band >=80)",
+   "bound": 4.8,
+   "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-23",
+   "note": "Quality is 100% TL-001 with composite weight 0.22; the next-lower rung (68.4) would move a composite by at most 21.6 x 0.22 = 4.752, rounded up to 4.8. No observation on this cohort exercises the <80 region."
+  },
+  {
+   "id": "LIM-TL004-SINGLE-SIDED",
+   "subject": "TL-004 single-rung on the frozen cohort (all observed EBITDA margins 40.4-54.5%, top band >=40)",
+   "bound": 2.2,
+   "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-23",
+   "note": "Profitability is 0.5 x TL-004 with composite weight 0.20; the next-lower rung (68.4) would move a composite by at most 21.6 x 0.5 x 0.20 = 2.16, rounded up to 2.2."
+  },
+  {
+   "id": "LIM-COVERAGE-MISSING-INPUTS",
+   "subject": "7 of 13 frozen observations refused fail-closed on MISSING inputs and are unscored",
+   "bound": 0,
+   "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-23",
+   "note": "IDEA FY23-FY25 TL-001 (no numeric blended monthly ARPU printed); TATACOMM TL-001/TL-002/TL-004/TL-005 all years (no ARPU, no subscriber base, no consolidated EBITDA printed - standalone EBITDA only, never reconstructed). No composite exists for these records, so no score can move; this is a coverage limitation, not a score-effect bound. The engine refuses rather than imputing."
+  },
+  {
+   "id": "LIM-DATASET-PROVENANCE",
+   "subject": "Dataset canonical bases and carried dataset limitations",
+   "bound": 0,
+   "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-23",
+   "note": "EBITDA is as reported (MD&A-reported for BHARTIARTL); capex is cash-flow PPE/CWIP; lease principal is the lease-liability movement-table Payments line (principal only); TL-002 is the issuer-reported subscriber base as filed (BHARTIARTL India mobile-services base; IDEA reported basis, TRAI count not used); TL-006 prices are OD-1 EQ closes pinned by worksheet SHA-256. Bound 0: no alternative base is admissible under the intake spec."
+  },
+  {
+   "id": "LIM-ZERO-NA",
+   "subject": "No TL- field has a NOT_APPLICABLE or renormalisation path",
+   "bound": 0,
+   "acceptedBy": "Principal / Program Authority (Ramki), 2026-12-23",
+   "note": "The zero-NA guard refuses every NOT_APPLICABLE declaration fail-closed; a missing input refuses the record rather than renormalising. The scored path is fully specified by construction."
+  }
+ ],
+ "observations": {
+  "realIssuerObservations": 13,
+  "fiscalYears": 5,
+  "bandFamiliesExercised": 7,
+  "datasetDigest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe",
+  "auditSamplePercent": 100,
+  "auditAgreementPercent": 100,
+  "rejectedObservations": [
+   "TL-IDEA-FY23, TL-IDEA-FY24, TL-IDEA-FY25 - REFUSED_FAIL_CLOSED (TL-001 MISSING: no numeric blended monthly ARPU printed)",
+   "TL-TATACOMM-FY23, TL-TATACOMM-FY24, TL-TATACOMM-FY25, TL-TATACOMM-FY26 - REFUSED_FAIL_CLOSED (TL-001/TL-002/TL-004/TL-005 MISSING: no ARPU, no subscriber base, no consolidated EBITDA printed)"
+  ]
+ },
+ "outcome": {
+  "verdict": "VERIFIED WITH LIMITATIONS",
+  "approvedAt": "2026-12-23",
+  "approvedBy": "Principal / Program Authority (Ramki)",
+  "rationale": "Thirteen sealed real-issuer observations were admitted through the PA-W11-VER-01 Revision-16 entry criteria (E-01..E-08, all satisfied): acceptance rev15 110/110 (67 band families), A13 manifest rev20 (31 paths, no blob moved), ladder rev13 with the user-decision instrument for sector.telecom, state Rev 16 carrying the frozen dataset 96493662... (13/5/7, TL-005 on both sides of 5.5x, audit 100/100, zero NOT_APPLICABLE). Exit criteria V-01..V-13 were adjudicated from independent probes (two-run byte-identity, 63 boundary probes, V-04 hand computation 82, paired v1.0.0/v3.0.0 table with every higher cell attributed to the 51-A or TL-006 ratified ladders). The verdict is VERIFIED WITH LIMITATIONS because TL-001 and TL-004 are single-rung on this cohort (bounds 4.8 and 2.2) and seven observations are refused fail-closed on MISSING inputs (coverage limitation, bound 0). Registry entry flips to VERIFIED in the same act; liveQualificationAllowed and routingEligible remain false and no engine is CERTIFIED."
+ },
+ "verifier": {
+  "authoredNothingUnderTest": false,
+  "independenceAttested": false,
+  "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+ },
+ "instructions": "If any finding, limitation, or observation below is not understood, pause and ask the Principal before proceeding. This record records what was verified, not what was assumed; re-verification must start from the primary documents, never from this record.",
+ "attestation": {
+  "signedAt": "2026-12-23",
+  "signedBy": "Principal / Program Authority (Ramki)",
+  "statement": "On 2026-12-23 I examined the thirteen sealed real-issuer observations (BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26) in evidence/real-issuer/W11-EV-TELECOM-INTAKE (two-reader extraction, hash-pinned custody on the evidence/telecom-intake-raw branch), the frozen dataset 96493662..., the independent verification probes, and the Gate Revision 16 entry evaluation. Six records score through the live TelecomScoreEngineV3; seven are refused fail-closed on MISSING inputs and no input was fabricated, imputed or declared NOT_APPLICABLE. I adjudicate sector.telecom VERIFIED WITH LIMITATIONS under PA-W11-VER-01 Revision 16, with the limitations and bounds recorded in this record. Nothing is certified, registered for live qualification, or routable by this record."
+ },
+ "digest": "1b32e53c2d7905a2fb9a4057c599f728d2cd38e5794274fb1a201f828d579348"
+}

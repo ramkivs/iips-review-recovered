@@ -33,13 +33,14 @@ type Response = ReturnType<EngineApiAdapter['execute']>;
 const run = (inputs: Record<string, unknown>, top: Partial<EngineApiRequest> = {}): Response =>
   adapter.execute({ apiVersion: '3.0', engineId: 'sector.telecom', requestId: 'tl-v3', inputs, ...top });
 
-test('registry: sector.telecom v3.0.0 is registered PENDING_VERIFICATION and nothing more', () => {
+test('registry: sector.telecom v3.0.0 is VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 and nothing more', () => {
   const entry = getEngineEntryV3('sector.telecom');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-016');
   assert.equal(entry.calibrationProfile, 'telecommunications-calibration-3.0.0');
   assert.equal(entry.calibrationVersion, '3.0.0');
-  assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(entry.verificationStatus, 'VERIFIED');
+  assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS/);
   assert.equal(entry.liveQualificationAllowed, false);
   assert.equal(entry.routingEligible, false);
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
@@ -60,7 +61,7 @@ test("execute '3.0' scores on the v3.0.0 ladders and reports its posture", () =>
   assert.equal(response.composite, 75.7);
   assert.equal(response.verdict, 'Buy');
   assert.equal(response.engineVersion, '3.0.0');
-  assert.equal(response.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(response.verificationStatus, 'VERIFIED');
   assert.equal(response.provenance.calibrationProfile, 'telecommunications-calibration-3.0.0');
   assert.deepEqual(response.notApplicableFields, []);
   assert.deepEqual(response.omittedPillars, []);

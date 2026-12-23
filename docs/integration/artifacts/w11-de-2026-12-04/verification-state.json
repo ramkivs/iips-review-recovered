@@ -1,1395 +1,1531 @@
 {
-  "autoE06Entry": {
-    "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
-    "engineId": "sector.auto",
-    "enteredAt": "2026-12-23",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-AUTO-E06 dataset freeze (SS16.649, 2026-12-23)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
-    "observationCount": 12,
-    "status": "ENTERED"
+ "candidate": {
+  "artifacts": {
+   "acceptance": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json",
+   "ladder": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json",
+   "manifest": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json",
+   "validation": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/validation-evidence-rev9.json"
   },
-  "candidate": {
-    "artifacts": {
-      "acceptance": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json",
-      "ladder": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json",
-      "manifest": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json",
-      "validation": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/validation-evidence-rev9.json"
-    },
-    "frozen": true,
-    "frozenAt": "2026-12-17",
-    "frozenBy": "Principal / Program Authority (Ramki) — hospitality E-06 re-freeze & VR v4 (PR #849/#850 merge on main 289d7b19; iips-platform/src/ and Manifest Rev 14 byte-identical to 6e3b43bd)",
-    "sha": "289d7b19e90895a816a3ece372ae1b127efb0e47"
-  },
-  "capitalMarketsE06Entry": {
-    "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
-    "engineId": "sector.capital-markets",
-    "enteredAt": "2026-12-22",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-CAPITAL-MARKETS-E06 dataset freeze (stated-basis canon SS16.605/SS16.607, 2026-12-22)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json",
-    "observationCount": 8,
-    "status": "ENTERED"
-  },
-  "consumerE06Entry": {
-    "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
-    "determination": "CONSUMER-E06-ADM-2026-12-16",
-    "engineId": "sector.consumer",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
-    "status": "ENTERED",
-    "timingPolicy": "3 issuer letters, 11 accepted signing-date proxies; not proof of dissemination",
-    "timingSupplement": "handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md"
-  },
-  "e06Entry": {
-    "addedRecords": [
-      "LEMON-TREE-FY2021-OBSERVATION-04 (PR #849, merge d01ca54a; Rev 6 72m historical-stress window)",
-      "SINCLAIRS-FY2026-OBSERVATION-01 (PR #850, merge 289d7b19; OBSERVATION_RULES[0] CIN/exchange equivalence, 0 GLEIF matches)"
-    ],
-    "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
-    "engineId": "sector.hospitality",
-    "enteredAt": "2026-12-12",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
-    "observationCount": 14,
-    "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
-    "parentGateRevision": 1,
-    "priorDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json",
-    "priorDatasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
-    "priorObservationCount": 12,
-    "reFrozenAt": "2026-12-17",
-    "reFrozenUnderGateRevision": 6,
-    "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
-    "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
-    "waiverRevision": 2
-  },
-  "energyE06Entry": {
-    "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
-    "engineId": "sector.energy",
-    "enteredAt": "2026-12-22",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-ENERGY-E06 dataset freeze (SS16.630, 2026-12-22)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
-    "observationCount": 13,
-    "status": "ENTERED"
-  },
-  "gateId": "PA-W11-VER-01",
-  "healthcareE06Entry": {
-    "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
-    "engineId": "sector.healthcare",
-    "enteredAt": "2026-12-15",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-HEALTHCARE-E06 dataset freeze (grounded quality decision, 2026-12-15)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
-    "observationCount": 8,
-    "status": "ENTERED"
-  },
-  "insuranceE06Entry": {
-    "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
-    "engineId": "sector.insurance",
-    "enteredAt": "2026-12-22",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-INSURANCE-E06 dataset freeze (SS16.638, 2026-12-22)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json",
-    "observationCount": 8,
-    "status": "ENTERED"
-  },
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare E-06 entered 2026-12-15 under the grounded quality decision (8/8 entry criteria; dataset digest ecc6c7cc…; HC-R1/HC-R2 signed BOUNDED). Gate Revision 5 (e826bf06…, 2026-12-17) supersedes Revision 4 (cc895e26…, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded…) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479…). Gate Revision 6 (168a741b…, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06…, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06…, superseding archived 12-observation v1 9c8d3610… at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged — the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly. Healthcare E-06 entered 2026-12-15: 8 sealed real-issuer observations across FY2024-25 and FY2025-26 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2), 4/4 band families, 2 distinct clinical standings (6 PASS / 2 FAIL — Dr. Reddy's NMPA own-action), HC-007 path on 6, HC-012 NA path on 2 hospitals; dataset docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json. capital-markets E-06 entered 2026-12-22: 8 sealed real-issuer observations across FY2024/FY2025/FY2026 (NIPPONINDIA x3, ABSLAMC x2, HDFCAMC x2, MOTILALOFS x1), 5/5 band families, 2 sub-segments (asset-management, brokerage), genuine NOT_APPLICABLE on MOTILALOFS FY26 (CM-001/CM-002, PA-B4-NA-02); dataset docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json (digest 7be288aa…); CMK-R1 signed BOUNDED 3.0. Revision 9 (SS16.630, 2026-12-22): sector.energy entered E-06 — 13 observations frozen under dataset 2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9; EN-R1 carried OPEN with computed proposed bound 5.3 pending PA signature on the SS16.630 provenance declarations; energy two-segment floor element removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618). SS16.635 (2026-12-22): EN-R1 signed BOUNDED at 5.3 under PA ratification (single-user proportionality act SS16.627); sector.energy verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-energy-2026-12-22.json). SS16.638 (2026-12-22): sector.insurance entered E-06 — 8 observations frozen under dataset aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198; IN-R1 signed BOUNDED 0 and IN-R2 signed BOUNDED 5.4 (SS16.637 probes), new IN-R3 signed BOUNDED 13.5 and IN-R4 signed BOUNDED 7.6 (R1/R2 governed renormalisations); sector.insurance verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-insurance-2026-12-22.json). Gate Revision 10. SS16.640 (2026-12-22): sector.utilities entered E-06 — 12 observations frozen under dataset ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce (TOR/CES regulated-electric + JSW ipp-merchant, FY23-FY26 incl. FY23 comparatives from custodied FY24 books); UT-R1 signed BOUNDED 4.6 by enumeration, UT-R2 signed BOUNDED 7.7, UT-R3 signed BOUNDED 4.5, UT-R4 signed BOUNDED 8.3 and UT-R5 signed BOUNDED 3.3 (SS16.639 R1-R6 governed renormalisations; combined all-NA 21.5); sector.utilities verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-utilities-2026-12-22.json). Gate Revision 11 — all seven engines entered. SS16.641 (2026-12-22): Gate Revision 12 enrols sector.materials (G-3.Materials v3.0.0, PA-W11-SCORE-08) NOT ENTERED; no observation, disposition or role changed. SS16.642 (2026-12-23): Gate Revision 13 applies plan decision D4 (the sector.materials form of V-12); no observation, disposition or role changed. SS16.643 (2026-12-23): Gate Revision 14 enrols sector.auto (G-3.Auto v3.0.0, PA-W11-SCORE-09) NOT ENTERED, carmakers only for the first freeze; no observation, disposition or role changed. SS16.649 (2026-12-23): sector.auto entered E-06 — 12 carmaker observations (Hyundai FY23-FY26, Maruti FY24, Tata Motors FY20-FY23, Atul FY18-FY20) frozen under dataset 886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84; no Auto residual is declared and no disposition or role changed. State-only entry: Gate Revision 15 and its specification are unchanged. Supplier scoring is not covered.",
-  "observations": [
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 42.9,
-      "bandFamiliesExercised": 7,
-      "businessModels": [
-        "asset-light",
-        "managed",
-        "owned"
-      ],
-      "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
-      "engineId": "sector.hospitality",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
-      "fiscalYears": 4,
-      "genuineNotApplicableObservations": 3,
-      "missingBandFamilies": [
-        "HM-008-gop"
-      ],
-      "missingObservations": [
-        {
-          "field": "gopMargin",
-          "recordId": "CHALET-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "CHALET-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "CHALET-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "CHALET-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "occupancy",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "revpar",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "feeMix",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "EIH-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "occupancy",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "revpar",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "feeMix",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "EIH-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "EIH-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "EIH-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "feeMix",
-          "recordId": "EIH-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "EIH-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "IHCL-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "IHCL-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "IHCL-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "IHCL-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "revpar",
-          "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
-        },
-        {
-          "field": "roic",
-          "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "occupancy",
-          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "revpar",
-          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "occupancy",
-          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "revpar",
-          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "occupancy",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "revpar",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "revparGrowth",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "gopMargin",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "demandQualityMix",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        }
-      ],
-      "notApplicableObservations": [
-        {
-          "field": "feeMix",
-          "genuine": true,
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "CHALET-FY2025-OBSERVATION-02"
-        },
-        {
-          "field": "feeMix",
-          "genuine": true,
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "CHALET-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "feeMix",
-          "genuine": true,
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
-        }
-      ],
-      "realIssuerObservations": 14,
-      "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 21.370967741935484,
-      "bandFamiliesExercised": 7,
-      "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
-      "derivationsExercised": [
-        "MARGIN_RESILIENCE_INDEX"
-      ],
-      "engineId": "sector.consumer",
-      "estimatedObservations": 0,
-      "estimatedObservationsBasis": "Governance disposition; HUL action conditional, not independent certification",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
-      "fiscalYears": 2,
-      "notApplicableObservations": [],
-      "qualification": "See Consumer determination and frozen dataset; missing values not relabelled NA.",
-      "realIssuerObservations": 14,
-      "segments": [
-        "discretionary",
-        "restaurant",
-        "retailer",
-        "staples"
-      ]
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 4,
-      "businessModels": [
-        "hospital",
-        "pharma",
-        "diagnostics"
-      ],
-      "clinicalStandings": [
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "APOLLO-FY2026-OBSERVATION-01",
-          "standing": "PASS"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "MAX-FY2026-OBSERVATION-01",
-          "standing": "PASS"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "DREDDY-FY2025-OBSERVATION-01",
-          "standing": "FAIL"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "DREDDY-FY2026-OBSERVATION-01",
-          "standing": "FAIL"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "CIPLA-FY2025-OBSERVATION-01",
-          "standing": "PASS"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "CIPLA-FY2026-OBSERVATION-01",
-          "standing": "PASS"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "LAL-FY2025-OBSERVATION-01",
-          "standing": "PASS"
-        },
-        {
-          "genuine": true,
-          "inferred": false,
-          "recordId": "LAL-FY2026-OBSERVATION-01",
-          "standing": "PASS"
-        }
-      ],
-      "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
-      "engineId": "sector.healthcare",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15",
-      "fiscalYears": 2,
-      "hc007PathObservations": 6,
-      "hc012NaPathObservations": 2,
-      "notApplicableObservations": [
-        {
-          "field": "HC-012",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "APOLLO-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "HC-012",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "MAX-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "DREDDY-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "DREDDY-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "CIPLA-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "CIPLA-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "LAL-FY2025-OBSERVATION-01"
-        },
-        {
-          "field": "HC-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
-          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
-          "recordId": "LAL-FY2026-OBSERVATION-01"
-        }
-      ],
-      "realIssuerObservations": 8
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 5,
-      "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
-      "engineId": "sector.capital-markets",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22",
-      "fiscalYears": 3,
-      "notApplicableObservations": [
-        {
-          "field": "CM-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — brokerage/distribution business model reports no AUM; CM-001 is structurally undefined for the non-AMC sub-segment (PA-B4-NA-02), not undisclosed. Franchise renormalises to 100% CM-006.",
-          "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
-          "recordId": "MOTILALOFS-FY2026-OBSERVATION-01"
-        },
-        {
-          "field": "CM-002",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — with no AUM base there is no AUM growth to measure (PA-B4-NA-02); growth renormalises to 100% CM-006. Not missing evidence.",
-          "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
-          "recordId": "MOTILALOFS-FY2026-OBSERVATION-01"
-        }
-      ],
-      "realIssuerObservations": 8,
-      "subSegmentsExercised": [
-        "asset-management",
-        "brokerage"
-      ]
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 9,
-      "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
-      "engineId": "sector.energy",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-ev-energy-e06-2026-12-22",
-      "fiscalYears": 7,
-      "notApplicableObservations": [
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY20"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY21"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY22"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY23"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY24"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "ONG-FY26"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY20"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY21"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY22"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY23"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY24"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY25"
-        },
-        {
-          "field": "liftingCost",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
-          "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
-          "recordId": "OIL-FY26"
-        }
-      ],
-      "realIssuerObservations": 13,
-      "segmentsExercised": [
-        "integrated"
-      ]
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 6,
-      "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
-      "engineId": "sector.insurance",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22",
-      "fiscalYears": 4,
-      "notApplicableObservations": [
-        {
-          "field": "IM-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
-          "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
-          "recordId": "LIC-FY23"
-        },
-        {
-          "field": "IM-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
-          "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
-          "recordId": "LIC-FY24"
-        },
-        {
-          "field": "IM-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
-          "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
-          "recordId": "LIC-FY25"
-        },
-        {
-          "field": "IM-001",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
-          "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
-          "recordId": "LIC-FY26"
-        },
-        {
-          "field": "IM-003",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
-          "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
-          "recordId": "ICICIGI-FY23"
-        },
-        {
-          "field": "IM-004",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
-          "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
-          "recordId": "ICICIGI-FY23"
-        },
-        {
-          "field": "IM-005",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
-          "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
-          "recordId": "ICICIGI-FY23"
-        },
-        {
-          "field": "IM-003",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
-          "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
-          "recordId": "ICICIGI-FY24"
-        },
-        {
-          "field": "IM-004",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
-          "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
-          "recordId": "ICICIGI-FY24"
-        },
-        {
-          "field": "IM-005",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
-          "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
-          "recordId": "ICICIGI-FY24"
-        },
-        {
-          "field": "IM-003",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
-          "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
-          "recordId": "ICICIGI-FY25"
-        },
-        {
-          "field": "IM-004",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
-          "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
-          "recordId": "ICICIGI-FY25"
-        },
-        {
-          "field": "IM-005",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
-          "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
-          "recordId": "ICICIGI-FY25"
-        },
-        {
-          "field": "IM-003",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
-          "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
-          "recordId": "ICICIGI-FY26"
-        },
-        {
-          "field": "IM-004",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
-          "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
-          "recordId": "ICICIGI-FY26"
-        },
-        {
-          "field": "IM-005",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
-          "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
-          "recordId": "ICICIGI-FY26"
-        }
-      ],
-      "realIssuerObservations": 8,
-      "subSegmentsExercised": [
-        "life",
-        "general"
-      ]
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 7,
-      "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
-      "engineId": "sector.utilities",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22",
-      "fiscalYears": 4,
-      "notApplicableObservations": [
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "TOR-FY23"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "TOR-FY23"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "TOR-FY23"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "TOR-FY23"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "TOR-FY24"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "TOR-FY24"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "TOR-FY24"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "TOR-FY24"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "TOR-FY25"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "TOR-FY25"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "TOR-FY25"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "TOR-FY25"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "TOR-FY26"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "TOR-FY26"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "TOR-FY26"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "TOR-FY26"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "CES-FY23"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "CES-FY23"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "CES-FY23"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "CES-FY23"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "CES-FY24"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "CES-FY24"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "CES-FY24"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "CES-FY24"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "CES-FY25"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "CES-FY25"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "CES-FY25"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "CES-FY25"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
-          "reason": "UT003_RAB_NOT_DISCLOSED",
-          "recordId": "CES-FY26"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
-          "reason": "UT001_SAIDI_NOT_DISCLOSED",
-          "recordId": "CES-FY26"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "CES-FY26"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "CES-FY26"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY23"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY23"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "JSW-FY23"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "JSW-FY23"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY24"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY24"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "JSW-FY24"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "JSW-FY24"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY25"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY25"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "JSW-FY25"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "JSW-FY25"
-        },
-        {
-          "field": "rateBaseGrowth",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY26"
-        },
-        {
-          "field": "saidi",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
-          "reason": "MERCHANT_IPP_NOT_APPLICABLE",
-          "recordId": "JSW-FY26"
-        },
-        {
-          "field": "omEfficiency",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence — structurally absent from Ind AS filings.",
-          "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
-          "recordId": "JSW-FY26"
-        },
-        {
-          "field": "peRatio",
-          "genuine": true,
-          "note": "GENUINE NOT_APPLICABLE — no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
-          "reason": "PERATIO_NO_FILING_PRINT",
-          "recordId": "JSW-FY26"
-        }
-      ],
-      "realIssuerObservations": 12,
-      "segmentsExercised": [
-        "regulated-electric",
-        "ipp-merchant"
-      ]
-    },
-    {
-      "auditAgreementPercent": 100,
-      "auditSamplePercent": 100,
-      "bandFamiliesExercised": 7,
-      "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
-      "engineId": "sector.auto",
-      "estimatedObservations": 0,
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
-      "fiscalYears": 9,
-      "notApplicableObservations": [],
-      "realIssuerObservations": 12,
-      "subSegmentsExercised": [
-        "oem"
-      ]
-    }
+  "frozen": true,
+  "frozenAt": "2026-12-17",
+  "frozenBy": "Principal / Program Authority (Ramki) \u2014 hospitality E-06 re-freeze & VR v4 (PR #849/#850 merge on main 289d7b19; iips-platform/src/ and Manifest Rev 14 byte-identical to 6e3b43bd)",
+  "sha": "289d7b19e90895a816a3ece372ae1b127efb0e47"
+ },
+ "capitalMarketsE06Entry": {
+  "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
+  "engineId": "sector.capital-markets",
+  "enteredAt": "2026-12-22",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-CAPITAL-MARKETS-E06 dataset freeze (stated-basis canon SS16.605/SS16.607, 2026-12-22)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json",
+  "observationCount": 8,
+  "status": "ENTERED"
+ },
+ "consumerE06Entry": {
+  "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "determination": "CONSUMER-E06-ADM-2026-12-16",
+  "engineId": "sector.consumer",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+  "status": "ENTERED",
+  "timingPolicy": "3 issuer letters, 11 accepted signing-date proxies; not proof of dissemination",
+  "timingSupplement": "handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md"
+ },
+ "e06Entry": {
+  "addedRecords": [
+   "LEMON-TREE-FY2021-OBSERVATION-04 (PR #849, merge d01ca54a; Rev 6 72m historical-stress window)",
+   "SINCLAIRS-FY2026-OBSERVATION-01 (PR #850, merge 289d7b19; OBSERVATION_RULES[0] CIN/exchange equivalence, 0 GLEIF matches)"
   ],
-  "residualDispositions": [
+  "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
+  "engineId": "sector.hospitality",
+  "enteredAt": "2026-12-12",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV E-06 dataset freeze, under Revision-2 waiver",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+  "observationCount": 14,
+  "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+  "parentGateRevision": 1,
+  "priorDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json",
+  "priorDatasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+  "priorObservationCount": 12,
+  "reFrozenAt": "2026-12-17",
+  "reFrozenUnderGateRevision": 6,
+  "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+  "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+  "waiverRevision": 2
+ },
+ "energyE06Entry": {
+  "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+  "engineId": "sector.energy",
+  "enteredAt": "2026-12-22",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-ENERGY-E06 dataset freeze (SS16.630, 2026-12-22)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
+  "observationCount": 13,
+  "status": "ENTERED"
+ },
+ "gateId": "PA-W11-VER-01",
+ "healthcareE06Entry": {
+  "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+  "engineId": "sector.healthcare",
+  "enteredAt": "2026-12-15",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-HEALTHCARE-E06 dataset freeze (grounded quality decision, 2026-12-15)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
+  "observationCount": 8,
+  "status": "ENTERED"
+ },
+ "insuranceE06Entry": {
+  "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
+  "engineId": "sector.insurance",
+  "enteredAt": "2026-12-22",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-INSURANCE-E06 dataset freeze (SS16.638, 2026-12-22)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json",
+  "observationCount": 8,
+  "status": "ENTERED"
+ },
+ "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare E-06 entered 2026-12-15 under the grounded quality decision (8/8 entry criteria; dataset digest ecc6c7cc\u2026; HC-R1/HC-R2 signed BOUNDED). Gate Revision 5 (e826bf06\u2026, 2026-12-17) supersedes Revision 4 (cc895e26\u2026, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived. Candidate refreshed to main@6e3b43bd (PR #846 merge) with Hospitality VR v3 (verification-record-hospitality-2026-12-17-v3.json, 10/2/1, NOT VERIFIED, digest cc199ded\u2026) and Consumer VR v1 (verification-record-consumer-2026-12-17.json, 8/4/1, NOT VERIFIED, digest 9163f479\u2026). Gate Revision 6 (168a741b\u2026, 2026-12-17, Path 1) supersedes Revision 5 (e826bf06\u2026, archived at docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev5-e826bf06.json), amending strictly V-09.passCondition to authorise the bounded RD-02 waiver for sector.hospitality HM-010-fee-mix (HM-010 stays scored on strictly CONSOLIDATED inputs; unexercised > 15 % consolidated fee-mix band carried forward as an explicit bounded limitation, max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), and Acceptance Rev 9 / Manifest Rev 14 remain unchanged. Hospitality E-06 re-frozen to 14 observations (digest 9f219e06\u2026, superseding archived 12-observation v1 9c8d3610\u2026 at docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset-v1-9c8d3610.json; 6 distinct issuers, 4 fiscal years [2021,2024,2025,2026], genuine NOT_APPLICABLE 3 [2 Chalet + 1 Sinclairs feeMix], audit 6/14 = 42.9 % at 100 % agreement). Candidate refreshed to main@289d7b19 (PR #849/#850 merges; zero iips-platform/src/ edits). Hospitality VR v4 issued at verification-record-hospitality-2026-12-17-v4.json as VERIFIED WITH LIMITATIONS (eligible for W-R2 consideration with LIM-RD02-HM010 carried forward; NOT certified, NOT registered, NOT routable). Gate Revision 7 (Phase 0, 2026-12-21) re-points this state at the generalised seven-engine gate (Acceptance Revision 10); the candidate freeze (289d7b19) and every observation/disposition block are unchanged \u2014 the Wave-3 engines carry no observations and no dispositions yet, and fail E-06/E-07 accordingly. Healthcare E-06 entered 2026-12-15: 8 sealed real-issuer observations across FY2024-25 and FY2025-26 (Apollo, Max, Dr. Reddy's x2, Cipla x2, Lal x2), 4/4 band families, 2 distinct clinical standings (6 PASS / 2 FAIL \u2014 Dr. Reddy's NMPA own-action), HC-007 path on 6, HC-012 NA path on 2 hospitals; dataset docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json. capital-markets E-06 entered 2026-12-22: 8 sealed real-issuer observations across FY2024/FY2025/FY2026 (NIPPONINDIA x3, ABSLAMC x2, HDFCAMC x2, MOTILALOFS x1), 5/5 band families, 2 sub-segments (asset-management, brokerage), genuine NOT_APPLICABLE on MOTILALOFS FY26 (CM-001/CM-002, PA-B4-NA-02); dataset docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json (digest 7be288aa\u2026); CMK-R1 signed BOUNDED 3.0. Revision 9 (SS16.630, 2026-12-22): sector.energy entered E-06 \u2014 13 observations frozen under dataset 2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9; EN-R1 carried OPEN with computed proposed bound 5.3 pending PA signature on the SS16.630 provenance declarations; energy two-segment floor element removed per ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618). SS16.635 (2026-12-22): EN-R1 signed BOUNDED at 5.3 under PA ratification (single-user proportionality act SS16.627); sector.energy verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-energy-2026-12-22.json). SS16.638 (2026-12-22): sector.insurance entered E-06 \u2014 8 observations frozen under dataset aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198; IN-R1 signed BOUNDED 0 and IN-R2 signed BOUNDED 5.4 (SS16.637 probes), new IN-R3 signed BOUNDED 13.5 and IN-R4 signed BOUNDED 7.6 (R1/R2 governed renormalisations); sector.insurance verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-insurance-2026-12-22.json). Gate Revision 10. SS16.640 (2026-12-22): sector.utilities entered E-06 \u2014 12 observations frozen under dataset ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce (TOR/CES regulated-electric + JSW ipp-merchant, FY23-FY26 incl. FY23 comparatives from custodied FY24 books); UT-R1 signed BOUNDED 4.6 by enumeration, UT-R2 signed BOUNDED 7.7, UT-R3 signed BOUNDED 4.5, UT-R4 signed BOUNDED 8.3 and UT-R5 signed BOUNDED 3.3 (SS16.639 R1-R6 governed renormalisations; combined all-NA 21.5); sector.utilities verification record issued VERIFIED WITH LIMITATIONS and the registry entry flipped VERIFIED (verification-record-utilities-2026-12-22.json). Gate Revision 11 \u2014 all seven engines entered. SS16.641 (2026-12-22): Gate Revision 12 enrols sector.materials (G-3.Materials v3.0.0, PA-W11-SCORE-08) NOT ENTERED; no observation, disposition or role changed. SS16.642 (2026-12-23): Gate Revision 13 applies plan decision D4 (the sector.materials form of V-12); no observation, disposition or role changed. SS16.643 (2026-12-23): Gate Revision 14 enrols sector.auto (G-3.Auto v3.0.0, PA-W11-SCORE-09) NOT ENTERED, carmakers only for the first freeze; no observation, disposition or role changed",
+ "observations": [
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 42.9,
+   "bandFamiliesExercised": 7,
+   "businessModels": [
+    "asset-light",
+    "managed",
+    "owned"
+   ],
+   "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
+   "engineId": "sector.hospitality",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+   "fiscalYears": 4,
+   "genuineNotApplicableObservations": 3,
+   "missingBandFamilies": [
+    "HM-008-gop"
+   ],
+   "missingObservations": [
     {
-      "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 0,
-      "boundBasis": "structural zero: demandQualityMix is retired from HospitalityScoreEngineV3 and hospitality-calibration-3.1.0.json under PA-W11-VER-02 (Option C); verified 0.000 composite shift across all five business models (RevPAR present or absent, 3.0.0 or 3.1.0 calibration)",
-      "disposition": "CLOSED",
-      "engineId": "sector.hospitality",
-      "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/PA-W11-VER-02-E06-METHODOLOGY-DETERMINATIONS-2026-12-04.md",
-      "id": "HM-R2",
-      "note": "demandQualityMix had no governed source and was retired from v3.1.0 under PA-W11-VER-02 (Option C): demandRevpar is RevPAR at weight 1.0 and demandQualityBands is removed (HospitalityCalibrationV3 refuses any 3.1.0 profile declaring it). Supersedes the unsigned PA-W11-DK-01 D-6 BOUNDED @ 12.5 proposal (which measured pre-retirement 0.7/0.3 renormalisation with RevPAR absent). Absence remains MISSING, never NOT_APPLICABLE. v1.0.0 remains frozen and untouched (mapping.ts stays REQUIRED/UNMAPPED; W10 GRA unchanged at 67 G / 37 A / 12 R).",
-      "outstanding": "",
-      "paApproved": "PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)",
-      "paApprovedAt": "2026-12-16",
-      "reproduction": "cd iips-platform && npx tsx -e \"import { loadHospitalityCalibrationV3 } from './src/sector-engines/hospitality/calibration/HospitalityCalibrationV3'; import { HospitalityScoreEngineV3 } from './src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3'; const cal = loadHospitalityCalibrationV3(); const eng = new HospitalityScoreEngineV3(cal); for (const m of Object.keys(cal.businessModels)) { for (const rev of [4000, undefined]) { const b = eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20 } as any).composite; const maxD = Math.max(...[0,39,40,60,80,100].map(dq => Math.abs(eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20, demandQualityMix: dq } as any).composite - b))); console.log(m, 'rev='+rev, 'maxDelta='+maxD.toFixed(3)); } }\"",
-      "signed": true
+     "field": "gopMargin",
+     "recordId": "CHALET-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 0,
-      "boundBasis": "structural zero: fcfYield is removed from the scored path (D-3), so it can move the composite by 0.000 points",
-      "disposition": "CLOSED",
-      "engineId": "sector.consumer",
-      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
-      "id": "CM-R1",
-      "note": "fcfYield has been REMOVED from the scored path under PA-W11-DK-01 D-3. The band call was deleted and the capitalEfficiency pillar now reports NOT_APPLICABLE on every assessment (verified: notApplicable includes capital-efficiency for all six segments). The gate accepts BOUNDED only where the metric is provably out of the scored path; that is now the measured state, and the code change and the matrix removal happened together, so the metric is not reachable in code.",
-      "outstanding": "",
-      "paApproved": "PA-W11-DK-01 D-3",
-      "paApprovedAt": "2026-12-07",
-      "signed": true
+     "field": "demandQualityMix",
+     "recordId": "CHALET-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 3,
-      "disposition": "CLOSED",
-      "engineId": "sector.consumer",
-      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
-      "id": "CM-R2",
-      "note": "peRatio was banded through CM-003-leverage, whose lt 1.5 -> 90 rule made a P/E below 1.5x the best score (\"cheap because broken\"). Under PA-W11-DK-01 D-4 it now reads its own CM-009-valuation family (lt 12 -> 90, 12-20 -> 75, 20-32 -> 60, gt 32 -> 40), so valuation is no longer read through a debt-multiple ladder. The measured distortion movement of the OLD binding was 3.0 composite points; the new family removes the wrong-direction reading at its root.",
-      "outstanding": "",
-      "paApproved": "PA-W11-DK-01 D-4",
-      "paApprovedAt": "2026-12-07",
-      "signed": true
+     "field": "gopMargin",
+     "recordId": "CHALET-FY2026-OBSERVATION-01"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 0,
-      "boundBasis": "structural zero: brandLoyalty is removed from the scored path (PA-W11-DW-01), so it can move the composite by 0.000 points",
-      "disposition": "CLOSED",
-      "engineId": "sector.consumer",
-      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + docs/integration/W11-DW-CM007-BRAND-LOYALTY-DECOMMISSION-2026-12-04.md",
-      "id": "CM-R3",
-      "note": "brandLoyalty had no governed, comparable source: no Companies Act / Ind AS / SEBI LODR disclosure, and CR-3 bars the syndicated survey houses. PA 030 refused the metric and forbade procuring proprietary consumer research, so the engine could only be fed an ungoverned value (barred) or have the family unpopulated, which capped Consumer at 7 of 8 band families and made the E-06 floor unreachable by any lawful route. Under PA-W11-DW-01 the metric is DECOMMISSIONED, not bounded: the band call and the CM-007-brand-loyalty bandScores entry were removed in the same act, so the metric is not reachable in code and cannot move the composite. The quality pillar now renormalises over CM-006 (0.4) and CM-008 (0.3) — effective 4/7 and 3/7 — which is numerically identical to the lawful v3.0.0 behaviour when brandLoyalty was omitted, so no scored output moved for any lawful input set. The E-06 band-family floor moved 8 -> 7 in the same act. v1.0.0 is frozen and untouched. This supersedes the PA-approved but unsigned D-5 BOUNDED path (5.2 points), which is no longer available because the metric is no longer scored.",
-      "outstanding": "",
-      "paApproved": "PA-W11-DW-01",
-      "paApprovedAt": "2026-12-04",
-      "signed": true
+     "field": "demandQualityMix",
+     "recordId": "CHALET-FY2026-OBSERVATION-01"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — healthcare E-06 corpus act, 2026-12-15",
-      "bound": 90,
-      "boundBasis": "Computed over the 8 frozen healthcare observations: for every record the composite is scored under quality PASS, FAIL and null with HealthcareScoreEngineV3, and the maximum pairwise delta is taken. Max delta = 90 pts (LAL-FY2026 thin record: clinical-quality is the only applicable pillar, so PASS=90 vs FAIL=0/null=0). Full-input records move at most 32.7 pts on this set and 20.0 pts at the clinical-quality weight 0.20 x 90. The tri-state is exercised on real filed evidence — 6 PASS + 2 FAIL (Dr. Reddy's NMPA action), genuine:true and inferred:false on every record — and a null standing drops the pillar instead of scoring a silent 0.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
-      "id": "HC-R1",
-      "note": "HC-R1 (clinical standing — no governed source; tri-state qualityFail caller migration): grounded on the corpus side by deriving every standing from filed evidence under PA-010 and by proving the V3 scorer handles all three states (PASS at clinicalQuality.pass=90, FAIL at fail=0, null dropped + renormalised). Bound is the worst-case composite effect of the standing on this set.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
-      "signed": true
+     "field": "occupancy",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — healthcare E-06 corpus act, 2026-12-15",
-      "bound": 25,
-      "boundBasis": "Computed over the 8 frozen healthcare observations: for every MISSING banded input the composite is re-scored with the value supplied at both band edges (HC-001/HC-004/HC-012 at 0 and 100, HC-007 at 0 and 1000 days) and the max |delta| vs the as-built composite is taken = 25 pts (HC-012 edges 40 vs 90 on the revenue-quality weight 0.20 where the other pillars hold). Presence caps on this set: HC-007 present on 6/8 (efficiency usable 75 pct), HC-012 present on 3/8 + genuine NOT_APPLICABLE on 2/8 (closed hospital rule, non-empty notes) + MISSING on 3/8 (revenue-quality usable 37.5 pct). Caps are carried in the dataset limitations and the verification record.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
-      "id": "HC-R2",
-      "note": "HC-R2 (closing receivables / dataset dependence): HC-007 path exercised on 6 observations (floor 1); HC-012 NA path exercised on the 2 hospital observations with genuine non-empty notes (floor 1). Every absent input is MISSING with a stated reason — 0 estimated observations in the set (§5.1). Bound = worst-case composite effect of supplying the missing inputs at band edges.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
-      "signed": true
+     "field": "revpar",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — capital-markets E-06 corpus act, 2026-12-22",
-      "bound": 3,
-      "boundBasis": "Computed over the 8 frozen capital-markets observations: the sole non-AMC record (MOTILALOFS FY26) renormalises franchise to the CM-006 band alone (60 at CM-006 8.5 — engine franchise pillar verified equal to the band); worst-case composite effect against the two-read AMC form at the top CM-001 band (90) is |90-60|/2 x 0.20 franchise weight = 3.0 points, cross-checked empirically by rescoring with CM-001 supplied at the top band (73.6 - 70.6 = 3.0). Full-input AMC records carry no NA path.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.capital-markets",
-      "evidencePath": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/capital-markets-e06-summary.json + docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/capital-markets-e06-audit-transcript-2026-12-22.txt + docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json",
-      "id": "CMK-R1",
-      "note": "CMK-R1 (CM-001 NOT_APPLICABLE for non-AMC sub-segments (PA-B4-NA-02) — franchise renormalises to the CM-006 read alone): NA path proven on real non-AMC data (MOTILALOFS FY26, CM-001 + CM-002 genuine NOT_APPLICABLE, franchise pillar equals the CM-006 band); bound is the worst-case composite effect of the renormalisation on this set.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && ./node_modules/.bin/tsx scripts/w11-ev-capital-markets-corpus.ts  (summary.cmkR1.bound reproduces; two runs byte-identical)",
-      "signed": true
+     "field": "revparGrowth",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — SS16.635 PA ratification, 2026-12-22 (single-user proportionality act SS16.627; provenance declarations (1) and (3) ratified, (2) discharged SS16.631; bound 5.3 signed)",
-      "bound": 5.3,
-      "boundBasis": "Computed over the 13 frozen energy observations: liftingCost NOT_APPLICABLE renormalisation (engine quality r1h2e(sRr) in place of r1h2e(0.6·sEM007+0.4·sRr)). Empirical max |Δcomposite| over EM-007 band representatives {10,25,40,60} = 5.3; structural formula bound 0.6 · w_quality(0.25) · max|sRr−a| = 5.25 pre-rounding; signed bound = max = 5.3 (dataset residuals.EN-R1, recomputed SS16.630; the 9-record SS16.617 probe is superseded per the composition-change trigger and the bound value is unchanged). Lifting-cost family remains unexercised (EM-007-UNEXERCISED limitation) — the genuine-upstream carrier route is exhausted (SS16.618).",
-      "disposition": "BOUNDED",
-      "engineId": "sector.energy",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-energy-e06-2026-12-22/energy-e06-summary.json + evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-final-sweep.json",
-      "id": "EN-R1",
-      "note": "EN-R1 (liftingCost NOT_APPLICABLE renormalisation for integrated records): NA path proven on all 13 integrated records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation on this set.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && ./node_modules/.bin/tsx scripts/w11-ev-energy-corpus.ts (summary.enR1.bound reproduces; two runs byte-identical)",
-      "signed": true
+     "field": "gopMargin",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
-      "bound": 0,
-      "boundBasis": "Structural zero: IM-006 (embedded value) and IM-008 (investment yield) are unscored inputs in every generation — no band family governs either and no pillar expression reads them (profitability reads the constant bandRoe(9)). Recomputed over the 8 frozen observations: 72 scorings varying IM-006 {0, 776876, 2000000} x IM-008 {0, 9, 25} on each sealed record, max pillar delta 0 (dataset residuals.IN-R1; SS16.637 probes, 18 combos, likewise). Corpus records carry IM-006/IM-008 only as unscored context.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.insurance",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
-      "id": "IN-R1",
-      "note": "IN-R1 (IM-006/IM-008 — no governed band in any generation; unscored inputs): proven outside the scored path on the frozen set; bound is the computed maximum composite effect, zero.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "feeMix",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
-      "bound": 5.4,
-      "boundBasis": "Computed bound (treatment formula): profitability reads the constant bandRoe(9)=60 while IM-008 never reaches the pillar — maximum suppressed composite effect = 0.6 x ROE-band score range (90-30=60) x 0.15 profitability weight = 5.4 (SS16.637 probes formulaBound). Empirical-vs-constant maximum is 2.7. Every insurer’s profitability read is partly a constant.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.insurance",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
-      "id": "IN-R2",
-      "note": "IN-R2 (profitability pillar reads a constant ROE bandRoe(9) inherited unchanged from v2.0.0): distortion reproduced and bounded on the frozen set; bound is the formula maximum.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "demandQualityMix",
+     "recordId": "EIH-FY2024-OBSERVATION-03"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
-      "bound": 13.5,
-      "boundBasis": "Computed over the 4 frozen LIC observations: R1 renormalisation delta = 0.30 x 0.6 x |combined rung − expense rung|; LIC expense rungs on the sealed prints (15.53/15.57/12.42/11.91) are 75/75/90/90 against combined rungs {15,45,65,75,90} → empirical max 13.5; structural max over the full expense family is also 13.5 — empirical equals structural (dataset residuals.IN-R3). Every life insurer’s underwriting read omits the combined-ratio leg.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.insurance",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
-      "id": "IN-R3",
-      "note": "IN-R3 (R1 life IM-001 NOT_APPLICABLE renormalisation): NA path proven on all 4 LIC records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "occupancy",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
-      "bound": 7.6,
-      "boundBasis": "Computed over the 4 frozen ICICIGI observations: R2 renormalisation (persistency pillar omitted, profitability = bandRoe(9)=60 alone, composite over 0.65) versus full-form pair-only scoring with persistency representatives at every rung {40:65, 60:75, 75:85, 90:95} — maximum |delta composite| = 7.6 over the 16 record x rung cells (dataset residuals.IN-R4 per-cell detail; SS16.637 probes reference formula ties). Every non-life insurer’s composite carries no persistency leg.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.insurance",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
-      "id": "IN-R4",
-      "note": "IN-R4 (R2 non-life IM-005 NOT_APPLICABLE renormalisation): NA path proven on all 4 ICICIGI records (genuine, per-record); bound is the worst-case composite effect of the renormalisation on this set.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "revpar",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
-      "bound": 4.6,
-      "boundBasis": "Enumerated segment x NA-field matrix probed on the running engine (SS16.639): multi-utility saidi NOT_APPLICABLE refuses FIELD_SELECTOR_UNRESOLVED (V6 hasElectricDistribution attribute not implemented) — fail-closed, never defaulted; gas/water/ipp saidi NA lawful; regulated-electric NA claims admitted only under R2/R3 for saidi/rateBaseGrowth. Bound = maximum composite effect if the multi-utility selector were resolved NA-side: corpus-grid (12 frozen shapes x UM-011 representatives) empirical max 4.6; the 9-shape probe-grid maximum was 3.7 — signed bound is the corpus-grid maximum (dataset residuals.UT-R1 carries both). The corpus declares no multi-utility records.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.utilities",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
-      "id": "UT-R1",
-      "note": "UT-R1 (segment selectors unresolved, Q-GAP-3): BOUNDED by enumeration. Every segment/field combination the frozen set cannot lawfully declare is enumerated in the probes artifact; the selector stays unresolved rather than assumed.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "revparGrowth",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
-      "bound": 7.7,
-      "boundBasis": "Computed over the 12 frozen observations x UM-009 omnipresent rung representatives {40,60,75,90} (SS16.639 probes, recomputed at corpus build): maximum composite effect of omitting omEfficiency (quality renormalised over surviving reads; sFfo alone when saidi also omitted) is 7.7 — probe-grid (9 shapes) and corpus-grid (12 shapes) maxima coincide. omEfficiency is NOT_DISCLOSED in every sealed filing; no percentage manufactured.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.utilities",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
-      "id": "UT-R2",
-      "note": "UT-R2 (R1 omEfficiency NOT_APPLICABLE renormalisation): NA path proven on all 12 records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "gopMargin",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
-      "bound": 4.5,
-      "boundBasis": "Computed over the 8 frozen regulated-electric observations x UM-011 saidi representatives {40,60,75,90}: maximum composite effect of the saidi renormalisation (quality (0.40·sOm + 0.30·sFfo)/0.70) is 4.5 — probe-grid and corpus-grid maxima coincide. SAIDI is NOT_DISCLOSED (qualitative only) in every attached discom vintage (UT-001 lock); tariff-order actuals unfetched (404 slots).",
-      "disposition": "BOUNDED",
-      "engineId": "sector.utilities",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
-      "id": "UT-R3",
-      "note": "UT-R3 (R2 regulated-electric saidi NOT_APPLICABLE renormalisation): NA path proven on all 8 regulated-electric records; bound is the worst-case composite effect of the renormalisation.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "feeMix",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
-      "bound": 8.3,
-      "boundBasis": "Computed over the 8 frozen regulated-electric observations x UM-006 rate-base-growth representatives {40,60,75,90}: maximum composite effect of omitting the growth pillar (Candidate 24-B renormalisation) is 8.3 — probe-grid and corpus-grid maxima coincide. No RAB levels are printed in any attached vintage (UT-003 lock); capital-employed proxies forbidden.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.utilities",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
-      "id": "UT-R4",
-      "note": "UT-R4 (R3 regulated-electric rateBaseGrowth NOT_APPLICABLE renormalisation): NA path proven on all 8 regulated-electric records; bound is the worst-case composite effect of the renormalisation.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "demandQualityMix",
+     "recordId": "EIH-FY2025-OBSERVATION-02"
     },
     {
-      "acceptedBy": "Principal / Program Authority (Ramki) — UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
-      "bound": 3.3,
-      "boundBasis": "Computed over the 12 frozen observations x UM-PE-RATIO representatives {30,55,75,90}: maximum composite effect of omitting the valuation pillar (composite renormalised ÷(1−w.valuation)) is 3.3 on the corpus grid; the 9-shape probe-grid maximum was 3.1 — signed bound is the corpus-grid maximum (dataset residuals.UT-R5 carries both). No P/E print exists in Ind AS filings.",
-      "disposition": "BOUNDED",
-      "engineId": "sector.utilities",
-      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
-      "id": "UT-R5",
-      "note": "UT-R5 (R4 peRatio NOT_APPLICABLE renormalisation): NA path proven on all 12 records; bound is the worst-case composite effect of the renormalisation. Combined all-NA worst case 21.5 carried in the dataset residuals and verification record.",
-      "outstanding": "",
-      "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
-      "signed": true
+     "field": "revparGrowth",
+     "recordId": "EIH-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "EIH-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "feeMix",
+     "recordId": "EIH-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "EIH-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "IHCL-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "IHCL-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "IHCL-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "IHCL-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "revpar",
+     "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
+    },
+    {
+     "field": "revparGrowth",
+     "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
+    },
+    {
+     "field": "roic",
+     "recordId": "LEMON-TREE-FY2021-OBSERVATION-04"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "occupancy",
+     "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "revpar",
+     "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "revparGrowth",
+     "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "occupancy",
+     "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "revpar",
+     "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "revparGrowth",
+     "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "occupancy",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "revpar",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "revparGrowth",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "gopMargin",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "demandQualityMix",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
     }
-  ],
-  "revision": 15,
-  "roles": [
+   ],
+   "notApplicableObservations": [
     {
-      "applicability": "FILLED",
-      "filled": true,
-      "holder": "Principal / Program Authority (Ramki)",
-      "id": "R-GATE",
-      "independenceAttested": false,
-      "title": "Gate Owner"
+     "field": "feeMix",
+     "genuine": true,
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "CHALET-FY2025-OBSERVATION-02"
     },
     {
-      "applicability": "NOT_APPLICABLE",
-      "filled": false,
-      "holder": "",
-      "id": "R-VERIFY",
-      "independenceAttested": false,
-      "title": "Independent Verifier"
+     "field": "feeMix",
+     "genuine": true,
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "CHALET-FY2026-OBSERVATION-01"
     },
     {
-      "applicability": "NOT_APPLICABLE",
-      "filled": false,
-      "holder": "",
-      "id": "R-DATA",
-      "independenceAttested": false,
-      "title": "Data Steward"
-    },
-    {
-      "applicability": "NOT_APPLICABLE",
-      "filled": false,
-      "holder": "",
-      "id": "R-SECTOR",
-      "independenceAttested": false,
-      "title": "Sector Reviewer"
+     "field": "feeMix",
+     "genuine": true,
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "SINCLAIRS-FY2026-OBSERVATION-01"
     }
-  ],
-  "stateStatus": "ENTERED — sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities and sector.auto (E-06) frozen and returned",
-  "updatedAt": "2026-12-23",
-  "updatedBy": "Implementation agent, at the user request of 2026-12-23: sector.auto E-06 entry (SS16.649), state-only under Gate Revision 15",
-  "utilitiesE06Entry": {
-    "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
-    "engineId": "sector.utilities",
-    "enteredAt": "2026-12-22",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV-UTILITIES-E06 dataset freeze (SS16.640, 2026-12-22)",
-    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json",
-    "observationCount": 12,
-    "status": "ENTERED"
+   ],
+   "realIssuerObservations": 14,
+   "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 21.370967741935484,
+   "bandFamiliesExercised": 7,
+   "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+   "derivationsExercised": [
+    "MARGIN_RESILIENCE_INDEX"
+   ],
+   "engineId": "sector.consumer",
+   "estimatedObservations": 0,
+   "estimatedObservationsBasis": "Governance disposition; HUL action conditional, not independent certification",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+   "fiscalYears": 2,
+   "notApplicableObservations": [],
+   "qualification": "See Consumer determination and frozen dataset; missing values not relabelled NA.",
+   "realIssuerObservations": 14,
+   "segments": [
+    "discretionary",
+    "restaurant",
+    "retailer",
+    "staples"
+   ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 4,
+   "businessModels": [
+    "hospital",
+    "pharma",
+    "diagnostics"
+   ],
+   "clinicalStandings": [
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "APOLLO-FY2026-OBSERVATION-01",
+     "standing": "PASS"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "MAX-FY2026-OBSERVATION-01",
+     "standing": "PASS"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "DREDDY-FY2025-OBSERVATION-01",
+     "standing": "FAIL"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "DREDDY-FY2026-OBSERVATION-01",
+     "standing": "FAIL"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "CIPLA-FY2025-OBSERVATION-01",
+     "standing": "PASS"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "CIPLA-FY2026-OBSERVATION-01",
+     "standing": "PASS"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "LAL-FY2025-OBSERVATION-01",
+     "standing": "PASS"
+    },
+    {
+     "genuine": true,
+     "inferred": false,
+     "recordId": "LAL-FY2026-OBSERVATION-01",
+     "standing": "PASS"
+    }
+   ],
+   "datasetDigest": "ecc6c7cc53d82d0380b73dda764080fc379b33aef1f18b0420cc8e6144215174",
+   "engineId": "sector.healthcare",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15",
+   "fiscalYears": 2,
+   "hc007PathObservations": 6,
+   "hc012NaPathObservations": 2,
+   "notApplicableObservations": [
+    {
+     "field": "HC-012",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "APOLLO-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "HC-012",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 closed-rule subsector applicability set (W11-DA-B5, v3.0.0): HC-012 recurring-revenue share is NOT_APPLICABLE for acute-hospital care; the filing discloses no recurring-revenue base and the program rule declares the metric out of scope for hospitals, not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "MAX-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "DREDDY-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "DREDDY-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "CIPLA-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pharmaceutical manufacturing has no inpatient bed base), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "CIPLA-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "LAL-FY2025-OBSERVATION-01"
+    },
+    {
+     "field": "HC-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 the metric is structurally undefined for this subsector (pathology diagnostics operate collection centres, not inpatient beds), not undisclosed.",
+     "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+     "recordId": "LAL-FY2026-OBSERVATION-01"
+    }
+   ],
+   "realIssuerObservations": 8
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 5,
+   "datasetDigest": "7be288aada554da3cf86071f15139d55d381bb1eac0af02e3f4d86eb1894c427",
+   "engineId": "sector.capital-markets",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22",
+   "fiscalYears": 3,
+   "notApplicableObservations": [
+    {
+     "field": "CM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 brokerage/distribution business model reports no AUM; CM-001 is structurally undefined for the non-AMC sub-segment (PA-B4-NA-02), not undisclosed. Franchise renormalises to 100% CM-006.",
+     "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+     "recordId": "MOTILALOFS-FY2026-OBSERVATION-01"
+    },
+    {
+     "field": "CM-002",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 with no AUM base there is no AUM growth to measure (PA-B4-NA-02); growth renormalises to 100% CM-006. Not missing evidence.",
+     "reason": "PA_B4_NA_02_NON_AMC_SUBSEGMENT",
+     "recordId": "MOTILALOFS-FY2026-OBSERVATION-01"
+    }
+   ],
+   "realIssuerObservations": 8,
+   "subSegmentsExercised": [
+    "asset-management",
+    "brokerage"
+   ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 9,
+   "datasetDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+   "engineId": "sector.energy",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-energy-e06-2026-12-22",
+   "fiscalYears": 7,
+   "notApplicableObservations": [
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY20"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY21"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY22"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY23"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY24"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "ONG-FY26"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY20"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY21"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY22"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY23"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY24"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY25"
+    },
+    {
+     "field": "liftingCost",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 integrated segment: EM-007 liftingCost is structurally undefined for the integrated segment under ENR-BASIS-ACT R3 (upstream_only scope); quality renormalises per the EN-R1 bound. Not missing evidence.",
+     "reason": "ENR_BASIS_ACT_R3_INTEGRATED_RENORMALISATION",
+     "recordId": "OIL-FY26"
+    }
+   ],
+   "realIssuerObservations": 13,
+   "segmentsExercised": [
+    "integrated"
+   ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 6,
+   "datasetDigest": "aa3cedcd91d16327d43cb2f41489ab4f68e943797620e9f77efd3b5e6e600198",
+   "engineId": "sector.insurance",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22",
+   "fiscalYears": 4,
+   "notApplicableObservations": [
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY23"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY24"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY25"
+    },
+    {
+     "field": "IM-001",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 a life insurer reports no combined ratio (IM-001 NOT_DISCLOSED / N_A_LIFE_INSURER freeze lock, no proxy); underwriting renormalises to the expense band alone per R1 (IN-R3). Not missing evidence.",
+     "reason": "IM001_NOT_APPLICABLE_LIFE_INSURER",
+     "recordId": "LIC-FY26"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY23"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY24"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY25"
+    },
+    {
+     "field": "IM-003",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 APE (IM-003) is a life-only construct; paired NOT_APPLICABLE for non-life insurers (PA 001/002 archetype lock, never fabricated); growth pillar omitted. Not missing evidence.",
+     "reason": "IM003_NOT_APPLICABLE_NONLIFE_NO_APE",
+     "recordId": "ICICIGI-FY26"
+    },
+    {
+     "field": "IM-004",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 VNB (IM-004) is a life-only construct; paired with IM-003 for non-life insurers. Not missing evidence.",
+     "reason": "IM004_NOT_APPLICABLE_NONLIFE_NO_VNB",
+     "recordId": "ICICIGI-FY26"
+    },
+    {
+     "field": "IM-005",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 persistency (IM-005) not disclosed for the general line in any vintage (zero-hit sweeps, never substituted); persistency pillar omitted per R2 (IN-R4). Not missing evidence.",
+     "reason": "IM005_NOT_APPLICABLE_NONLIFE_PERSISTENCY_NOT_DISCLOSED",
+     "recordId": "ICICIGI-FY26"
+    }
+   ],
+   "realIssuerObservations": 8,
+   "subSegmentsExercised": [
+    "life",
+    "general"
+   ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 7,
+   "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
+   "engineId": "sector.utilities",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22",
+   "fiscalYears": 4,
+   "notApplicableObservations": [
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "TOR-FY23"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "TOR-FY23"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "TOR-FY23"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "TOR-FY23"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "TOR-FY24"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "TOR-FY24"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "TOR-FY24"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "TOR-FY24"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "TOR-FY25"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "TOR-FY25"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "TOR-FY25"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "TOR-FY25"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "TOR-FY26"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "TOR-FY26"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "TOR-FY26"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "TOR-FY26"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "CES-FY23"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "CES-FY23"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "CES-FY23"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "CES-FY23"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "CES-FY24"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "CES-FY24"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "CES-FY24"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "CES-FY24"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "CES-FY25"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "CES-FY25"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "CES-FY25"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "CES-FY25"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-003 lock: no regulated-asset-base levels printed under RAB labels in any attached vintage; capital-employed proxy explicitly forbidden and not substituted; growth pillar omitted per R3 (UT-R4). Regulator tariff orders are the natural source (404 slots, unfetched).",
+     "reason": "UT003_RAB_NOT_DISCLOSED",
+     "recordId": "CES-FY26"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 UT-001 lock: SAIDI/SAIFI qualitative only in every attached discom vintage, no numeric values printed or estimated (regulator tariff filings are the natural source; GERC slots 404_NOT_FOUND); quality renormalises per R2 (UT-R3).",
+     "reason": "UT001_SAIDI_NOT_DISCLOSED",
+     "recordId": "CES-FY26"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "CES-FY26"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "CES-FY26"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY23"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY23"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "JSW-FY23"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "JSW-FY23"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY24"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY24"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "JSW-FY24"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "JSW-FY24"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY25"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY25"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "JSW-FY25"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "JSW-FY25"
+    },
+    {
+     "field": "rateBaseGrowth",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP: no regulated asset base (Candidate 24-B design lock, JSW PPA-heavy prints); growth pillar omitted.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY26"
+    },
+    {
+     "field": "saidi",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 merchant IPP (PA-B4-NA-08 design lock); quality renormalises over omEfficiency/ffoDebt reads.",
+     "reason": "MERCHANT_IPP_NOT_APPLICABLE",
+     "recordId": "JSW-FY26"
+    },
+    {
+     "field": "omEfficiency",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no O&M-efficiency percentage is printed in any sealed filing (NOT_DISCLOSED lock, SS16.572; O&M scope inside other expenses undefined in filings, no % manufactured); quality renormalises over the surviving reads per R1 (UT-R2). Not missing evidence \u2014 structurally absent from Ind AS filings.",
+     "reason": "OM_EFFICIENCY_NOT_DISCLOSED_ALL_FILINGS",
+     "recordId": "JSW-FY26"
+    },
+    {
+     "field": "peRatio",
+     "genuine": true,
+     "note": "GENUINE NOT_APPLICABLE \u2014 no P/E print exists in Ind AS filings and none was extracted; valuation pillar omitted per R4 (UT-R5). Market sourcing is outside the filing corpus. Not missing evidence.",
+     "reason": "PERATIO_NO_FILING_PRINT",
+     "recordId": "JSW-FY26"
+    }
+   ],
+   "realIssuerObservations": 12,
+   "segmentsExercised": [
+    "regulated-electric",
+    "ipp-merchant"
+   ]
+  },
+  {
+   "engineId": "sector.telecom",
+   "realIssuerObservations": 13,
+   "datasetDigest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json",
+   "fiscalYears": 5,
+   "bandFamiliesExercised": 7,
+   "estimatedObservations": 0,
+   "auditSamplePercent": 100,
+   "auditAgreementPercent": 100,
+   "notApplicableFieldsDeclared": [],
+   "tl005ValuesExercised": [
+    2.919928,
+    3.150855,
+    2.727435,
+    2.266786,
+    1.810273,
+    12.180825,
+    9.851003,
+    13.881471,
+    14.14271
+   ],
+   "missingObservations": [
+    {
+     "field": "TL-001",
+     "recordId": "TL-IDEA-FY25",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-TATACOMM-FY25",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-002",
+     "recordId": "TL-TATACOMM-FY25",
+     "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+    },
+    {
+     "field": "TL-004",
+     "recordId": "TL-TATACOMM-FY25",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-005",
+     "recordId": "TL-TATACOMM-FY25",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-TATACOMM-FY26",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-002",
+     "recordId": "TL-TATACOMM-FY26",
+     "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+    },
+    {
+     "field": "TL-004",
+     "recordId": "TL-TATACOMM-FY26",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-005",
+     "recordId": "TL-TATACOMM-FY26",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-IDEA-FY23",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-TATACOMM-FY23",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-002",
+     "recordId": "TL-TATACOMM-FY23",
+     "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+    },
+    {
+     "field": "TL-004",
+     "recordId": "TL-TATACOMM-FY23",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-005",
+     "recordId": "TL-TATACOMM-FY23",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-IDEA-FY24",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-001",
+     "recordId": "TL-TATACOMM-FY24",
+     "reason": "No numeric blended monthly ARPU printed in the filing"
+    },
+    {
+     "field": "TL-002",
+     "recordId": "TL-TATACOMM-FY24",
+     "reason": "No subscriber base figure printed (enterprise/service-provider issuer)"
+    },
+    {
+     "field": "TL-004",
+     "recordId": "TL-TATACOMM-FY24",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    },
+    {
+     "field": "TL-005",
+     "recordId": "TL-TATACOMM-FY24",
+     "reason": "EBITDA not printed as a consolidated figure in the filing (only standalone EBITDA); no reconstruction per spec"
+    }
+   ],
+   "limitations": [
+    "TATACOMM-CONSOLIDATED-EBITDA-NOT-PRINTED",
+    "IDEA-ARPU-NOT-PRINTED-FY23-FY25",
+    "TATACOMM-NO-SUBSCRIBER-BASE",
+    "SUBSCRIBER-SCOPE-AS-FILED",
+    "LEASE-PRINCIPAL-MOVEMENT-TABLE"
+   ]
+  },
+  {
+   "auditAgreementPercent": 100,
+   "auditSamplePercent": 100,
+   "bandFamiliesExercised": 7,
+   "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
+   "engineId": "sector.auto",
+   "estimatedObservations": 0,
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
+   "fiscalYears": 9,
+   "notApplicableObservations": [],
+   "realIssuerObservations": 12,
+   "subSegmentsExercised": [
+    "oem"
+   ]
   }
+ ],
+ "residualDispositions": [
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki)",
+   "bound": 0,
+   "boundBasis": "structural zero: demandQualityMix is retired from HospitalityScoreEngineV3 and hospitality-calibration-3.1.0.json under PA-W11-VER-02 (Option C); verified 0.000 composite shift across all five business models (RevPAR present or absent, 3.0.0 or 3.1.0 calibration)",
+   "disposition": "CLOSED",
+   "engineId": "sector.hospitality",
+   "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/PA-W11-VER-02-E06-METHODOLOGY-DETERMINATIONS-2026-12-04.md",
+   "id": "HM-R2",
+   "note": "demandQualityMix had no governed source and was retired from v3.1.0 under PA-W11-VER-02 (Option C): demandRevpar is RevPAR at weight 1.0 and demandQualityBands is removed (HospitalityCalibrationV3 refuses any 3.1.0 profile declaring it). Supersedes the unsigned PA-W11-DK-01 D-6 BOUNDED @ 12.5 proposal (which measured pre-retirement 0.7/0.3 renormalisation with RevPAR absent). Absence remains MISSING, never NOT_APPLICABLE. v1.0.0 remains frozen and untouched (mapping.ts stays REQUIRED/UNMAPPED; W10 GRA unchanged at 67 G / 37 A / 12 R).",
+   "outstanding": "",
+   "paApproved": "PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)",
+   "paApprovedAt": "2026-12-16",
+   "reproduction": "cd iips-platform && npx tsx -e \"import { loadHospitalityCalibrationV3 } from './src/sector-engines/hospitality/calibration/HospitalityCalibrationV3'; import { HospitalityScoreEngineV3 } from './src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3'; const cal = loadHospitalityCalibrationV3(); const eng = new HospitalityScoreEngineV3(cal); for (const m of Object.keys(cal.businessModels)) { for (const rev of [4000, undefined]) { const b = eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20 } as any).composite; const maxD = Math.max(...[0,39,40,60,80,100].map(dq => Math.abs(eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20, demandQualityMix: dq } as any).composite - b))); console.log(m, 'rev='+rev, 'maxDelta='+maxD.toFixed(3)); } }\"",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki)",
+   "bound": 0,
+   "boundBasis": "structural zero: fcfYield is removed from the scored path (D-3), so it can move the composite by 0.000 points",
+   "disposition": "CLOSED",
+   "engineId": "sector.consumer",
+   "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
+   "id": "CM-R1",
+   "note": "fcfYield has been REMOVED from the scored path under PA-W11-DK-01 D-3. The band call was deleted and the capitalEfficiency pillar now reports NOT_APPLICABLE on every assessment (verified: notApplicable includes capital-efficiency for all six segments). The gate accepts BOUNDED only where the metric is provably out of the scored path; that is now the measured state, and the code change and the matrix removal happened together, so the metric is not reachable in code.",
+   "outstanding": "",
+   "paApproved": "PA-W11-DK-01 D-3",
+   "paApprovedAt": "2026-12-07",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki)",
+   "bound": 3,
+   "disposition": "CLOSED",
+   "engineId": "sector.consumer",
+   "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
+   "id": "CM-R2",
+   "note": "peRatio was banded through CM-003-leverage, whose lt 1.5 -> 90 rule made a P/E below 1.5x the best score (\"cheap because broken\"). Under PA-W11-DK-01 D-4 it now reads its own CM-009-valuation family (lt 12 -> 90, 12-20 -> 75, 20-32 -> 60, gt 32 -> 40), so valuation is no longer read through a debt-multiple ladder. The measured distortion movement of the OLD binding was 3.0 composite points; the new family removes the wrong-direction reading at its root.",
+   "outstanding": "",
+   "paApproved": "PA-W11-DK-01 D-4",
+   "paApprovedAt": "2026-12-07",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki)",
+   "bound": 0,
+   "boundBasis": "structural zero: brandLoyalty is removed from the scored path (PA-W11-DW-01), so it can move the composite by 0.000 points",
+   "disposition": "CLOSED",
+   "engineId": "sector.consumer",
+   "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + docs/integration/W11-DW-CM007-BRAND-LOYALTY-DECOMMISSION-2026-12-04.md",
+   "id": "CM-R3",
+   "note": "brandLoyalty had no governed, comparable source: no Companies Act / Ind AS / SEBI LODR disclosure, and CR-3 bars the syndicated survey houses. PA 030 refused the metric and forbade procuring proprietary consumer research, so the engine could only be fed an ungoverned value (barred) or have the family unpopulated, which capped Consumer at 7 of 8 band families and made the E-06 floor unreachable by any lawful route. Under PA-W11-DW-01 the metric is DECOMMISSIONED, not bounded: the band call and the CM-007-brand-loyalty bandScores entry were removed in the same act, so the metric is not reachable in code and cannot move the composite. The quality pillar now renormalises over CM-006 (0.4) and CM-008 (0.3) \u2014 effective 4/7 and 3/7 \u2014 which is numerically identical to the lawful v3.0.0 behaviour when brandLoyalty was omitted, so no scored output moved for any lawful input set. The E-06 band-family floor moved 8 -> 7 in the same act. v1.0.0 is frozen and untouched. This supersedes the PA-approved but unsigned D-5 BOUNDED path (5.2 points), which is no longer available because the metric is no longer scored.",
+   "outstanding": "",
+   "paApproved": "PA-W11-DW-01",
+   "paApprovedAt": "2026-12-04",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 healthcare E-06 corpus act, 2026-12-15",
+   "bound": 90,
+   "boundBasis": "Computed over the 8 frozen healthcare observations: for every record the composite is scored under quality PASS, FAIL and null with HealthcareScoreEngineV3, and the maximum pairwise delta is taken. Max delta = 90 pts (LAL-FY2026 thin record: clinical-quality is the only applicable pillar, so PASS=90 vs FAIL=0/null=0). Full-input records move at most 32.7 pts on this set and 20.0 pts at the clinical-quality weight 0.20 x 90. The tri-state is exercised on real filed evidence \u2014 6 PASS + 2 FAIL (Dr. Reddy's NMPA action), genuine:true and inferred:false on every record \u2014 and a null standing drops the pillar instead of scoring a silent 0.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.healthcare",
+   "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
+   "id": "HC-R1",
+   "note": "HC-R1 (clinical standing \u2014 no governed source; tri-state qualityFail caller migration): grounded on the corpus side by deriving every standing from filed evidence under PA-010 and by proving the V3 scorer handles all three states (PASS at clinicalQuality.pass=90, FAIL at fail=0, null dropped + renormalised). Bound is the worst-case composite effect of the standing on this set.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 healthcare E-06 corpus act, 2026-12-15",
+   "bound": 25,
+   "boundBasis": "Computed over the 8 frozen healthcare observations: for every MISSING banded input the composite is re-scored with the value supplied at both band edges (HC-001/HC-004/HC-012 at 0 and 100, HC-007 at 0 and 1000 days) and the max |delta| vs the as-built composite is taken = 25 pts (HC-012 edges 40 vs 90 on the revenue-quality weight 0.20 where the other pillars hold). Presence caps on this set: HC-007 present on 6/8 (efficiency usable 75 pct), HC-012 present on 3/8 + genuine NOT_APPLICABLE on 2/8 (closed hospital rule, non-empty notes) + MISSING on 3/8 (revenue-quality usable 37.5 pct). Caps are carried in the dataset limitations and the verification record.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.healthcare",
+   "evidencePath": "docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-summary.json + docs/integration/artifacts/w11-ev-healthcare-e06-2026-12-15/healthcare-e06-audit-transcript-2026-12-15.txt + docs/integration/artifacts/w11-de-2026-12-04/healthcare-e06-frozen-dataset.json",
+   "id": "HC-R2",
+   "note": "HC-R2 (closing receivables / dataset dependence): HC-007 path exercised on 6 observations (floor 1); HC-012 NA path exercised on the 2 hospital observations with genuine non-empty notes (floor 1). Every absent input is MISSING with a stated reason \u2014 0 estimated observations in the set (\u00a75.1). Bound = worst-case composite effect of supplying the missing inputs at band edges.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-healthcare-corpus.ts  (summary.hcR1.bound / summary.hcR2.bound reproduce; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 capital-markets E-06 corpus act, 2026-12-22",
+   "bound": 3,
+   "boundBasis": "Computed over the 8 frozen capital-markets observations: the sole non-AMC record (MOTILALOFS FY26) renormalises franchise to the CM-006 band alone (60 at CM-006 8.5 \u2014 engine franchise pillar verified equal to the band); worst-case composite effect against the two-read AMC form at the top CM-001 band (90) is |90-60|/2 x 0.20 franchise weight = 3.0 points, cross-checked empirically by rescoring with CM-001 supplied at the top band (73.6 - 70.6 = 3.0). Full-input AMC records carry no NA path.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.capital-markets",
+   "evidencePath": "docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/capital-markets-e06-summary.json + docs/integration/artifacts/w11-ev-capital-markets-e06-2026-12-22/capital-markets-e06-audit-transcript-2026-12-22.txt + docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json",
+   "id": "CMK-R1",
+   "note": "CMK-R1 (CM-001 NOT_APPLICABLE for non-AMC sub-segments (PA-B4-NA-02) \u2014 franchise renormalises to the CM-006 read alone): NA path proven on real non-AMC data (MOTILALOFS FY26, CM-001 + CM-002 genuine NOT_APPLICABLE, franchise pillar equals the CM-006 band); bound is the worst-case composite effect of the renormalisation on this set.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && ./node_modules/.bin/tsx scripts/w11-ev-capital-markets-corpus.ts  (summary.cmkR1.bound reproduces; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 SS16.635 PA ratification, 2026-12-22 (single-user proportionality act SS16.627; provenance declarations (1) and (3) ratified, (2) discharged SS16.631; bound 5.3 signed)",
+   "bound": 5.3,
+   "boundBasis": "Computed over the 13 frozen energy observations: liftingCost NOT_APPLICABLE renormalisation (engine quality r1h2e(sRr) in place of r1h2e(0.6\u00b7sEM007+0.4\u00b7sRr)). Empirical max |\u0394composite| over EM-007 band representatives {10,25,40,60} = 5.3; structural formula bound 0.6 \u00b7 w_quality(0.25) \u00b7 max|sRr\u2212a| = 5.25 pre-rounding; signed bound = max = 5.3 (dataset residuals.EN-R1, recomputed SS16.630; the 9-record SS16.617 probe is superseded per the composition-change trigger and the bound value is unchanged). Lifting-cost family remains unexercised (EM-007-UNEXERCISED limitation) \u2014 the genuine-upstream carrier route is exhausted (SS16.618).",
+   "disposition": "BOUNDED",
+   "engineId": "sector.energy",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-energy-e06-2026-12-22/energy-e06-summary.json + evidence/real-issuer/W11-EV-ENERGY-INTAKE/enr-final-sweep.json",
+   "id": "EN-R1",
+   "note": "EN-R1 (liftingCost NOT_APPLICABLE renormalisation for integrated records): NA path proven on all 13 integrated records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation on this set.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && ./node_modules/.bin/tsx scripts/w11-ev-energy-corpus.ts (summary.enR1.bound reproduces; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 0,
+   "boundBasis": "Structural zero: IM-006 (embedded value) and IM-008 (investment yield) are unscored inputs in every generation \u2014 no band family governs either and no pillar expression reads them (profitability reads the constant bandRoe(9)). Recomputed over the 8 frozen observations: 72 scorings varying IM-006 {0, 776876, 2000000} x IM-008 {0, 9, 25} on each sealed record, max pillar delta 0 (dataset residuals.IN-R1; SS16.637 probes, 18 combos, likewise). Corpus records carry IM-006/IM-008 only as unscored context.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
+   "id": "IN-R1",
+   "note": "IN-R1 (IM-006/IM-008 \u2014 no governed band in any generation; unscored inputs): proven outside the scored path on the frozen set; bound is the computed maximum composite effect, zero.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R3 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 5.4,
+   "boundBasis": "Computed bound (treatment formula): profitability reads the constant bandRoe(9)=60 while IM-008 never reaches the pillar \u2014 maximum suppressed composite effect = 0.6 x ROE-band score range (90-30=60) x 0.15 profitability weight = 5.4 (SS16.637 probes formulaBound). Empirical-vs-constant maximum is 2.7. Every insurer\u2019s profitability read is partly a constant.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-na-probes-2026-12-22.json",
+   "id": "IN-R2",
+   "note": "IN-R2 (profitability pillar reads a constant ROE bandRoe(9) inherited unchanged from v2.0.0): distortion reproduced and bounded on the frozen set; bound is the formula maximum.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 13.5,
+   "boundBasis": "Computed over the 4 frozen LIC observations: R1 renormalisation delta = 0.30 x 0.6 x |combined rung \u2212 expense rung|; LIC expense rungs on the sealed prints (15.53/15.57/12.42/11.91) are 75/75/90/90 against combined rungs {15,45,65,75,90} \u2192 empirical max 13.5; structural max over the full expense family is also 13.5 \u2014 empirical equals structural (dataset residuals.IN-R3). Every life insurer\u2019s underwriting read omits the combined-ratio leg.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
+   "id": "IN-R3",
+   "note": "IN-R3 (R1 life IM-001 NOT_APPLICABLE renormalisation): NA path proven on all 4 LIC records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 INSURANCE-E06-ACT-2026-12-22 R1/R2 (SS16.638; single-user proportionality act SS16.627)",
+   "bound": 7.6,
+   "boundBasis": "Computed over the 4 frozen ICICIGI observations: R2 renormalisation (persistency pillar omitted, profitability = bandRoe(9)=60 alone, composite over 0.65) versus full-form pair-only scoring with persistency representatives at every rung {40:65, 60:75, 75:85, 90:95} \u2014 maximum |delta composite| = 7.6 over the 16 record x rung cells (dataset residuals.IN-R4 per-cell detail; SS16.637 probes reference formula ties). Every non-life insurer\u2019s composite carries no persistency leg.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.insurance",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-insurance-e06-2026-12-22/insurance-e06-summary-2026-12-22.json",
+   "id": "IN-R4",
+   "note": "IN-R4 (R2 non-life IM-005 NOT_APPLICABLE renormalisation): NA path proven on all 4 ICICIGI records (genuine, per-record); bound is the worst-case composite effect of the renormalisation on this set.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-insurance-corpus.ts (summary.residuals reprints the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
+   "bound": 4.6,
+   "boundBasis": "Enumerated segment x NA-field matrix probed on the running engine (SS16.639): multi-utility saidi NOT_APPLICABLE refuses FIELD_SELECTOR_UNRESOLVED (V6 hasElectricDistribution attribute not implemented) \u2014 fail-closed, never defaulted; gas/water/ipp saidi NA lawful; regulated-electric NA claims admitted only under R2/R3 for saidi/rateBaseGrowth. Bound = maximum composite effect if the multi-utility selector were resolved NA-side: corpus-grid (12 frozen shapes x UM-011 representatives) empirical max 4.6; the 9-shape probe-grid maximum was 3.7 \u2014 signed bound is the corpus-grid maximum (dataset residuals.UT-R1 carries both). The corpus declares no multi-utility records.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.utilities",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
+   "id": "UT-R1",
+   "note": "UT-R1 (segment selectors unresolved, Q-GAP-3): BOUNDED by enumeration. Every segment/field combination the frozen set cannot lawfully declare is enumerated in the probes artifact; the selector stays unresolved rather than assumed.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
+   "bound": 7.7,
+   "boundBasis": "Computed over the 12 frozen observations x UM-009 omnipresent rung representatives {40,60,75,90} (SS16.639 probes, recomputed at corpus build): maximum composite effect of omitting omEfficiency (quality renormalised over surviving reads; sFfo alone when saidi also omitted) is 7.7 \u2014 probe-grid (9 shapes) and corpus-grid (12 shapes) maxima coincide. omEfficiency is NOT_DISCLOSED in every sealed filing; no percentage manufactured.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.utilities",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
+   "id": "UT-R2",
+   "note": "UT-R2 (R1 omEfficiency NOT_APPLICABLE renormalisation): NA path proven on all 12 records (genuine, per-record in observations.notApplicableObservations); bound is the worst-case composite effect of the renormalisation.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
+   "bound": 4.5,
+   "boundBasis": "Computed over the 8 frozen regulated-electric observations x UM-011 saidi representatives {40,60,75,90}: maximum composite effect of the saidi renormalisation (quality (0.40\u00b7sOm + 0.30\u00b7sFfo)/0.70) is 4.5 \u2014 probe-grid and corpus-grid maxima coincide. SAIDI is NOT_DISCLOSED (qualitative only) in every attached discom vintage (UT-001 lock); tariff-order actuals unfetched (404 slots).",
+   "disposition": "BOUNDED",
+   "engineId": "sector.utilities",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
+   "id": "UT-R3",
+   "note": "UT-R3 (R2 regulated-electric saidi NOT_APPLICABLE renormalisation): NA path proven on all 8 regulated-electric records; bound is the worst-case composite effect of the renormalisation.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
+   "bound": 8.3,
+   "boundBasis": "Computed over the 8 frozen regulated-electric observations x UM-006 rate-base-growth representatives {40,60,75,90}: maximum composite effect of omitting the growth pillar (Candidate 24-B renormalisation) is 8.3 \u2014 probe-grid and corpus-grid maxima coincide. No RAB levels are printed in any attached vintage (UT-003 lock); capital-employed proxies forbidden.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.utilities",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
+   "id": "UT-R4",
+   "note": "UT-R4 (R3 regulated-electric rateBaseGrowth NOT_APPLICABLE renormalisation): NA path proven on all 8 regulated-electric records; bound is the worst-case composite effect of the renormalisation.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
+   "signed": true
+  },
+  {
+   "acceptedBy": "Principal / Program Authority (Ramki) \u2014 UTILITIES-E06-ACT-2026-12-22 R1-R6 (SS16.639 ratified 2026-12-22; single-user proportionality act SS16.627)",
+   "bound": 3.3,
+   "boundBasis": "Computed over the 12 frozen observations x UM-PE-RATIO representatives {30,55,75,90}: maximum composite effect of omitting the valuation pillar (composite renormalised \u00f7(1\u2212w.valuation)) is 3.3 on the corpus grid; the 9-shape probe-grid maximum was 3.1 \u2014 signed bound is the corpus-grid maximum (dataset residuals.UT-R5 carries both). No P/E print exists in Ind AS filings.",
+   "disposition": "BOUNDED",
+   "engineId": "sector.utilities",
+   "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json + docs/integration/artifacts/w11-ev-utilities-e06-2026-12-22/utilities-e06-summary-2026-12-22.json",
+   "id": "UT-R5",
+   "note": "UT-R5 (R4 peRatio NOT_APPLICABLE renormalisation): NA path proven on all 12 records; bound is the worst-case composite effect of the renormalisation. Combined all-NA worst case 21.5 carried in the dataset residuals and verification record.",
+   "outstanding": "",
+   "reproduction": "cd iips-platform && npx tsx scripts/w11-ev-utilities-corpus.ts (dataset+summary reprint the bounds; two runs byte-identical)",
+   "signed": true
+  }
+ ],
+ "revision": 17,
+ "roles": [
+  {
+   "applicability": "FILLED",
+   "filled": true,
+   "holder": "Principal / Program Authority (Ramki)",
+   "id": "R-GATE",
+   "independenceAttested": false,
+   "title": "Gate Owner"
+  },
+  {
+   "applicability": "NOT_APPLICABLE",
+   "filled": false,
+   "holder": "",
+   "id": "R-VERIFY",
+   "independenceAttested": false,
+   "title": "Independent Verifier"
+  },
+  {
+   "applicability": "NOT_APPLICABLE",
+   "filled": false,
+   "holder": "",
+   "id": "R-DATA",
+   "independenceAttested": false,
+   "title": "Data Steward"
+  },
+  {
+   "applicability": "NOT_APPLICABLE",
+   "filled": false,
+   "holder": "",
+   "id": "R-SECTOR",
+   "independenceAttested": false,
+   "title": "Sector Reviewer"
+  }
+ ],
+ "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities, sector.auto and sector.telecom (E-06) frozen and returned",
+ "updatedAt": "2026-12-23",
+ "updatedBy": "Principal / Program Authority (Ramki) \u2014 PA-W11-VER-01 Gate Revision 17 (sector.telecom E-06 entered; sector.auto E-06 entry SS16.649 admitted from main)",
+ "utilitiesE06Entry": {
+  "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
+  "engineId": "sector.utilities",
+  "enteredAt": "2026-12-22",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-UTILITIES-E06 dataset freeze (SS16.640, 2026-12-22)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json",
+  "observationCount": 12,
+  "status": "ENTERED"
+ },
+ "telecomE06Entry": {
+  "datasetDigest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe",
+  "engineId": "sector.telecom",
+  "enteredAt": "2026-12-23",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-TELECOM-E06 dataset freeze (Gate Revision 15, 2026-12-23)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json",
+  "observationCount": 13,
+  "status": "ENTERED"
+ },
+ "autoE06Entry": {
+  "datasetDigest": "886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84",
+  "engineId": "sector.auto",
+  "enteredAt": "2026-12-23",
+  "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV-AUTO-E06 dataset freeze (SS16.649, 2026-12-23)",
+  "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
+  "observationCount": 12,
+  "status": "ENTERED"
+ }
 }

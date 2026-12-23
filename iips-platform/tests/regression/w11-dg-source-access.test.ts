@@ -267,7 +267,7 @@ test('W11-DG — the happy path is reachable, and reaching it here required fabr
 /* 4. Nothing downstream moved                                         */
 /* ------------------------------------------------------------------ */
 
-test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, Energy, Insurance and Utilities entered, without certification', () => {
+test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, Energy, Insurance, Utilities and Telecom entered, without certification', () => {
   /*
    * W11-EV: sector.hospitality (E-06) was frozen and entered under the Revision-2 waiver, so the
    * blanket "state is entirely empty" assertion can no longer hold. W11-EV-HEALTHCARE-E06 (§16.567)
@@ -286,13 +286,14 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
   const gateState = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'));
   assert.match(gateState.stateStatus, /ENTERED/);
   const populated = gateState.observations.filter((entry: any) => entry.realIssuerObservations > 0);
-  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.utilities']);
+  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.telecom', 'sector.utilities']);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.consumer').realIssuerObservations, 14);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.healthcare').realIssuerObservations, 8);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.capital-markets').realIssuerObservations, 8);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.energy').realIssuerObservations, 13);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.insurance').realIssuerObservations, 8, 'insurance E-06 corpus: LIC life + ICICIGI general, FY23-FY26 (SS16.638)');
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.utilities').realIssuerObservations, 12, 'utilities E-06 corpus: TOR/CES regulated-electric + JSW ipp-merchant, FY23-FY26 (SS16.640)');
+  assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.telecom').realIssuerObservations, 13, 'telecom E-06 corpus: BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26 (Gate Revision 16)');
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.auto').realIssuerObservations, 12, 'auto E-06 corpus: carmakers only (SS16.649)');
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
