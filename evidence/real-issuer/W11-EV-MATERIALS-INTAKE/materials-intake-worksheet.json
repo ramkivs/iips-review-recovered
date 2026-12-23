@@ -7,7 +7,7 @@
     "record": "Tracker §16.653",
     "question": "How did you get the reports, price files and Pink Sheet? Only manual download is allowed.",
     "answer": "All by hand: saved in a browser from the exchange, company or publisher page.",
-    "covers": "The 21 pinned files.",
+    "covers": "The 17 reports, three price files and Pink Sheet (21 files). Not the WPI file, pushed later.",
     "notStated": "The source page (sourceUrl) and download date (downloadedOn) of each file."
   },
   "slots": [
@@ -405,11 +405,16 @@
       "slotId": "MAT-SERIES-WPI",
       "kind": "COMMODITY_SERIES",
       "tranche": 2,
-      "fileName": "MAT-SERIES-WPI.xlsx",
+      "fileName": "MAT-SERIES-WPI.xls",
       "sourceUrl": null,
       "downloadedOn": null,
-      "bytes": null,
-      "sha256": null
+      "bytes": 1339904,
+      "sha256": "3265d404b82f5911660797d270a4f813e33b3aa48184dae234478b044bc91d59",
+      "custody": {
+        "branch": "evidence/materials-intake-raw",
+        "commit": "bbb402215db2e1934435adc257ce3146b59075a2",
+        "gitBlob": "c38c7759a3fb04293bbaa5546ad75c7070ee4b59"
+      }
     }
   ]
 }

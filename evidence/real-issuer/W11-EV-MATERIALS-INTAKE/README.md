@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: 21 of the 22 files are in custody: the 17 annual reports (read once), the three price files and the Pink Sheet. The WPI series is still awaited, because the file pushed is an extract (tracker §16.652). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653).
+**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.654). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653).
 
 ## Issuers
 
@@ -17,7 +17,7 @@ Vedanta FY26 is left out because its four-way demerger took effect on 2026-05-01
 
 ## Files in custody
 
-The files are on the branch `evidence/materials-intake-raw`, not in this folder. **Keep that branch:** the check reads and re-hashes them from it.
+The files are on the branch `evidence/materials-intake-raw`, not in this folder. **Keep that branch:** the check reads and re-hashes them from it. The repository is public, so anyone can download them; the PA accepted this on 2026-12-23 (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
 
 | File | Pages | SHA-256, first 16 characters | Pushed in |
 | :--- | ---: | :--- | :--- |
@@ -42,16 +42,32 @@ The files are on the branch `evidence/materials-intake-raw`, not in this folder.
 | `MAT-PRICE-20250328.zip` | | `410D265F4A8DEAF4` | `dac2accb` |
 | `MAT-PRICE-20260330.zip` | | `8DC55F1FF96817C4` | `dac2accb` |
 | `MAT-SERIES-PINKSHEET.xlsx` | | `D7A0549513BEC7DC` | `dac2accb` |
+| `MAT-SERIES-WPI.xls` | | `3265D404B82F5911` | `bbb40221` |
 
 The hashes were computed from the pushed copies. Fifteen match the operator's SHA-256 and byte counts in `materials-operator-manifest.json`. The manifest has no hash for the FY26 files of Tata Steel and National Aluminium (it lists a saved HTML page for one and a failed download for the other). Those two match the byte counts and the first 16 SHA-256 characters that the push script printed from the operator's folder for commit `98a23e8f`. `MAT-VEDL-FY24.pdf` holds the financial statements only. The manifest does not cover the price and series files.
 
-**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. On 2026-12-23 the operator stated that the reports, price files and Pink Sheet were all downloaded by hand, in a browser, from the exchange, company or publisher page; the worksheet records `acquisitionMethod: MANUAL_PERSONAL_LOCAL` for the 21 pinned files. No source page or download date is recorded for any file.
+**Download method and source (`W05` D1).** D1 requires download by hand, with the source and date recorded. The manifest says "Manually downloaded" for `MAT-TATASTEEL-FY25`, `MAT-NATIONALUM-FY24` and `MAT-NATIONALUM-FY25`. On 2026-12-23 the operator stated that the reports, price files and Pink Sheet were all downloaded by hand, in a browser, from the exchange, company or publisher page; the worksheet records `acquisitionMethod: MANUAL_PERSONAL_LOCAL` for those 21 files. The WPI file was pushed afterwards, and how it was downloaded is not recorded. No source page or download date is recorded for any file.
 
 ## Price and series files
 
 - **Prices.** The NSE capital-market bhavcopies of 28 March 2024, 28 March 2025 and 30 March 2026. Each has all six issuers in series `EQ`, and the ISINs match the reports wherever one prints it.
-- **Pink Sheet.** Updated 2 December 2026. April 2019 to March 2026 is complete for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver. It has a hidden "Mismatch Details" tab comparing a "current" and an "uploaded" copy of the data. The file was last saved by a World Bank analyst who co-writes the Bank's Pink Sheet blog, so it is taken as published.
-- **WPI: not counted.** `MAT-SERIES-WPI.xlsx` in `dac2accb` is an extract: it was written by `openpyxl`, a Python library, on 23 December, and holds only 41 items, all with "cement" or "steel" in the name, for April 2019 to March 2026. The spec bars re-saved files. It has no hot-rolled or cold-rolled coil, no mild-steel wire rods or bars, no pig iron, sponge iron or ferro alloys, and no electricity.
+- **Pink Sheet.** Updated 2 December 2026. April 2019 to March 2026 is complete for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver. It has a hidden "Mismatch Details" tab comparing a "current" and an "uploaded" copy of the data. The file was last saved by a World Bank analyst who co-writes the Bank's Pink Sheet blog, so it is taken as published. Licensed CC BY 4.0; source: World Bank, Commodity Price Data (The Pink Sheet).
+- **WPI.** `MAT-SERIES-WPI.xls` is the Office of the Economic Adviser's monthly index, 2011-12 series: 869 item and group rows, April 2012 to April 2026, no blank cells. It is an Excel workbook authored `nic` and last saved on 15 July 2026. April 2019 to March 2026 is complete.
+  - The base year is not printed in the file. The publisher offers its 2011-12 index from April 2012, and February 2026 All Commodities (158.4) matches its April 2026 press release.
+  - The 2022-23 series that replaced it starts in April 2023, so it cannot cover the window.
+  - No licence is printed in the file, and no terms page was found on `eaindustry.nic.in`.
+  - The earlier extract, `MAT-SERIES-WPI.xlsx` (`dac2accb`), stays on the branch unused. All 3,444 of its values match this file.
+
+### Series for `MM-001`: not yet chosen
+
+| Subsegment | Candidates (WPI item codes) |
+| :--- | :--- |
+| steel | Long (`1314040000`) and flat (`1314050000`) mild-steel groups together, or hot-rolled coil (`1314050001`) alone |
+| cement | Cement, lime and plaster group (`1313050000`), or ordinary Portland cement (`1313050003`) |
+| aluminium | Pink Sheet aluminium |
+| diversified | Pink Sheet metals, oil, gas and iron ore; WPI steel, pig iron (`1314020001`), ferro alloys (`1314010002`–`1314010006`) and, if accepted, electricity (`1203000001`) |
+
+MS slabs (`1314030002`) are unchanged in 35 of 83 months, so they are not a candidate. No `MM-001` value has been computed.
 
 ## Reads
 
@@ -86,42 +102,7 @@ The PA waived it on 2026-12-23. The waiver is still to be built, before the corp
 - **`E-06` gate.** The floor counts seven band families, `MM-006` among them. It needs a numbered waiver instrument like the hospitality `HM-008` one (gate Revision 2), and the code to apply it.
 - **Score.** `MM-006` is the whole capital-efficiency pillar (weight: steel 0.15, diversified 0.13, cement and aluminium 0.10). Without it the composite is renormalised over the other five. The engine still reports the pillar as 0 and lists it in `notApplicablePillars`.
 
-## File still to come (1)
-
-`MAT-SERIES-WPI.xlsx`: the **full** monthly index file of the 2011-12 series (all items) from the Office of the Economic Adviser, `eaindustry.nic.in`. Download it by hand, save it exactly as downloaded (no filtering, no re-saving), and note the page and date. If it is a different file type, keep its extension and say so.
-
-## Push
-
-The repository is public, so anything pushed can be downloaded by anyone. The PA accepted this on 2026-12-23 (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
-
-Put the new download in `SourceDir`, then run this in PowerShell at the root of the clone. The push replaces the extract on the branch:
-
-```powershell
-git fetch origin
-git checkout evidence/materials-intake-raw
-git pull --ff-only origin evidence/materials-intake-raw
-
-Set-ExecutionPolicy -Scope Process Bypass
-$push = @{
-  SourceDir     = 'G:\W05_Filings\MATERIALS\bhavcopy'
-  BundleDir     = 'evidence\real-issuer\W11-EV-MATERIALS-INTAKE\raw'
-  BranchName    = 'evidence/materials-intake-raw'
-  CommitMessage = 'Materials E-06 intake: full WPI file as downloaded (operator-supplied)'
-  Files         = 'MAT-SERIES-WPI.xlsx'
-}
-.\scripts\push-utilities-intake.ps1 @push -WhatIf    # dry run
-.\scripts\push-utilities-intake.ps1 @push
-
-git log -1 --oneline                                 # the new commit
-git ls-remote origin evidence/materials-intake-raw   # must start with the same id
-git checkout main
-```
-
-The script prints `Done` even when git rejects the push, so compare the two ids.
-
-## After a push
-
-The agent re-hashes each file from the branch, records it in `materials-intake-worksheet.json` with its git object, and runs:
+## Check
 
 ```
 cd iips-platform && npx tsx scripts/w11-ev-materials-intake-check.ts
@@ -149,6 +130,6 @@ The check covers custody, the reads and the count floors. It does not check band
 | Build the `MM-006` waiver (`OD-4`): the `waivers.ts` entries and the gate instrument | corpus freeze |
 | The source page and download date of each file | custody record (`W05` D1) |
 | Each issuer's archetype. None was proposed. `v3.0.0` requires one; `producer` multiplies the risk weight by 1.1, the other three leave it alone | scoring |
-| Vedanta segments with no Pink Sheet series, such as power. The full WPI file should give electricity, pig iron and ferro alloys; whether that basket is defensible is open (PA record 058) | Vedanta `MM-001` |
-| Steel and cement series: item names, codes and base year, to be recorded from the full WPI file | `MM-001` |
+| Which steel and cement series to use, and whether Vedanta's basket is defensible (PA record 058); power is 3 % of its revenue | `MM-001` |
+| How the WPI file was downloaded | custody record (`W05` D1) |
 | The gate `V-09` audit (at least 20 % of inputs re-derived, 100 % agreement) is not covered by `OD-5`. For utilities you examined the observations yourself | verification record |

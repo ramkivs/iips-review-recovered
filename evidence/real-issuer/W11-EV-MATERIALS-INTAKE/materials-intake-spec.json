@@ -1,6 +1,6 @@
 {
   "specId": "W11-EV-MAT-INTAKE-001",
-  "status": "PA_RULED_ANNUAL_REPORTS_READ_AWAITING_WPI_SERIES",
+  "status": "PA_RULED_ALL_FILES_IN_CUSTODY",
   "prepared": "2026-12-23",
   "engine": {
     "engineId": "sector.materials",
@@ -289,12 +289,46 @@
     {
       "file": "MAT-SERIES-PINKSHEET",
       "source": "World Bank Pink Sheet, monthly historical workbook",
-      "covers": "Intended for aluminium and, for the diversified basket, other metals and crude oil. No steel-product or cement series was seen (search snippets only). Coverage and licence are to be confirmed on the retrieved file."
+      "covers": "Intended for aluminium and, for the diversified basket, other metals and crude oil. No steel-product or cement series was seen (search snippets only). Coverage and licence are to be confirmed on the retrieved file.",
+      "recorded": {
+        "updatedOn": "2026-12-02",
+        "windowComplete": "2019-04 to 2026-03 for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver.",
+        "licence": "CC BY 4.0, per the World Bank Data Catalog, dataset 0038238, read 2026-12-23. Attribution: World Bank, Commodity Price Data (The Pink Sheet)."
+      }
     },
     {
       "file": "MAT-SERIES-WPI",
       "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser",
-      "covers": "Intended for steel and cement. Not checked: item names and codes, base year, whether one base spans the whole window, and licence. Record them on retrieval."
+      "covers": "Intended for steel and cement. Not checked: item names and codes, base year, whether one base spans the whole window, and licence. Record them on retrieval.",
+      "recorded": {
+        "baseYear": "2011-12 = 100",
+        "baseYearBasis": "Not printed in the file. The publisher offers its 2011-12 monthly index from April 2012, and February 2026 All Commodities (158.4) matches its April 2026 press release.",
+        "coverage": "April 2012 to April 2026; 869 item and group rows; no blank cells.",
+        "oneBaseSpansWindow": true,
+        "laterSeries": "The 2022-23 series starts April 2023 and cannot span the window.",
+        "licence": "None printed in the file, and no terms page found on eaindustry.nic.in on 2026-12-23.",
+        "candidateItems": {
+          "steel": [
+            "1314040000 d. Mild Steel -Long Products",
+            "1314050000 e. Mild Steel - Flat products",
+            "1314050001 Hot Rolled (HR) Coils & Sheets, including Narrow Strip"
+          ],
+          "cement": [
+            "1313050000 e. Manufacture of cement, lime and plaster",
+            "1313050003 Ordinary Portland cement"
+          ],
+          "diversified": [
+            "1314020001 Pig Iron",
+            "1314010002 Ferrochrome",
+            "1314010003 Ferromanganese",
+            "1314010004 Ferrosilicon",
+            "1314010005 Silicomanganese",
+            "1314010006 Other ferro alloys",
+            "1203000001 Electricity"
+          ]
+        },
+        "selection": "Not yet ruled."
+      }
     }
   ],
   "seriesWindow": {
