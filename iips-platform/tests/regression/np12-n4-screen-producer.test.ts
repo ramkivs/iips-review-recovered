@@ -1182,7 +1182,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
-    approvedBlob: '912ddd3973629e5ead63985648f498c9ff569b07',
+    // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: 'b7d763374ad38999302def222fa9d072e064a3ed',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1193,7 +1194,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Materials (2026-12-22): MaterialsEngineV3 thin host added and 'sector.materials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
     // G-3.Auto (2026-12-23): AutoEngineV3 thin host added and 'sector.auto' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
     // Telecom v3.0.0 (local build, 2026-12-23): TelecomEngineV3 host added and 'sector.telecom' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
-    approvedBlob: '2c326e5b28e98b415ac4f8777b5b481091f1ef8b',
+    // Auto verification (SS16.649, 2026-12-23): a supplier result keeps PENDING_VERIFICATION because the record covers carmakers only. A v3 host may lower the reported status, never raise it; no score changes.
+    approvedBlob: '8fafb8fcd4968a75a9333bb253e82a4bad7e419e',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({

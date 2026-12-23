@@ -1,7 +1,7 @@
 {
   "derivationId": "W11-EV-MAT-MM001-001",
   "metric": "MM_COMMODITY_PRICE_INDEX",
-  "record": "Tracker §16.655",
+  "record": "Tracker §16.656",
   "note": "A derived input, 0–100. It is not a score, and nothing is frozen.",
   "records": [
     {

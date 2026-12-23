@@ -1,6 +1,6 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.654). `MM-001` is derived for all 17 company-years (§16.655). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.653).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.649, §16.653, §16.655).
+**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.655). `MM-001` is derived for all 17 company-years (§16.656). Reserve life is waived (`OD-4`), but the waiver is not built yet (§16.654).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656).
 
 ## Issuers
 

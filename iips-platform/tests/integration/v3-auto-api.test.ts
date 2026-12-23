@@ -37,12 +37,13 @@ function assertRefused(response: Response, reason: RegExp, label = ''): void {
   assert.equal(response.engineVersion, '3.0.0', 'a refusal is attributed to v3, never answered by another generation');
 }
 
-test('registry: sector.auto v3.0.0 is enrolled PENDING_VERIFICATION and nothing more', () => {
+test('registry: sector.auto v3.0.0 is VERIFIED, and neither live-qualified nor routable', () => {
   const entry = getEngineEntryV3('sector.auto');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-017');
   assert.equal(entry.calibrationProfile, 'automobile-calibration-3.0.0');
-  assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(entry.verificationStatus, 'VERIFIED');
+  assert.match(entry.readinessCertificate, /carmakers only/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
   assert.equal(entry.liveQualificationAllowed, false);
   assert.equal(entry.routingEligible, false);
@@ -60,7 +61,8 @@ test("execute '3.0' scores an OEM and reports its posture", () => {
   assert.equal(response.composite, 64.9);
   assert.equal(response.verdict, 'Accumulate');
   assert.equal(response.engineVersion, '3.0.0');
-  assert.equal(response.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(response.verificationStatus, 'VERIFIED');
+  assert.equal(response.provenance.verificationStatus, 'VERIFIED');
   assert.equal(response.provenance.calibrationProfile, 'automobile-calibration-3.0.0');
   assert.deepEqual(response.notApplicableFields, []);
   assert.deepEqual(response.omittedPillars, []);
@@ -75,6 +77,8 @@ test('a supplier omits valuation, and the declaration is visible in the response
       quality: 40, growth: 75, risk: 69, profitability: 60, capitalEfficiency: 60, valuation: null,
     });
     assert.equal(response.composite, 60.1);
+    assert.equal(response.verificationStatus, 'PENDING_VERIFICATION', 'the record covers carmakers only');
+    assert.equal(response.provenance.verificationStatus, 'PENDING_VERIFICATION');
     assert.deepEqual(response.notApplicableFields, ['AU-001']);
     assert.deepEqual(response.omittedPillars, ['valuation']);
   }

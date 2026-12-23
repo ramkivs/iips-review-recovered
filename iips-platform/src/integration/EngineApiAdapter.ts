@@ -959,7 +959,8 @@ export class AutoEngineV3 implements SectorPlugin {
         pillars: { ...score.pillars },
         engineVersion: '3.0.0',
         calibrationVersion: this.calibration.version,
-        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        // The verification record covers carmakers only, so a supplier score is never reported as verified.
+        verificationStatus: score.segment === 'supplier' ? 'PENDING_VERIFICATION' : registryVerificationStatusV3(this.identity.engineId),
         notApplicableFields: [...score.notApplicableFields],
         omittedPillars: [...score.omittedPillars],
 
@@ -1892,6 +1893,8 @@ export class EngineApiAdapter {
     const waivedFields = Array.isArray(md.waivedFields) ? (md.waivedFields as string[]) : undefined;
     const omittedPillars = Array.isArray(md.omittedPillars) ? (md.omittedPillars as string[]) : undefined;
     const warnings = Array.isArray(md.warnings) ? (md.warnings as string[]) : undefined;
+    // A v3 host may lower the registry status for one result (an unverified segment). It can never raise it.
+    const resultStatus = apiVersion === '3.0' && md.verificationStatus === 'PENDING_VERIFICATION' ? 'PENDING_VERIFICATION' : verificationStatus;
 
     // Validate through governed Transport (checksum + version check).
     const rows = this.transport.build(entry.engineId, [
@@ -1920,7 +1923,7 @@ export class EngineApiAdapter {
       evidenceId: execResult.evidenceRef,
       ...(apiVersion !== '1.0'
         ? {
-            verificationStatus,
+            verificationStatus: resultStatus,
             ...(pillars ? { pillars } : {}),
             ...(notApplicableFields ? { notApplicableFields } : {}),
             ...(waivedFields ? { waivedFields } : {}),
@@ -1936,7 +1939,7 @@ export class EngineApiAdapter {
         semcVersion: entry.semcVersion,
         calibrationProfile: entry.calibrationProfile,
         calibrationVersion: entry.calibrationVersion,
-        ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
+        ...(apiVersion !== '1.0' ? { verificationStatus: resultStatus } : {}),
         snapshotId: execResult.snapshotRef,
         evidenceId: execResult.evidenceRef,
         deterministic: true,
