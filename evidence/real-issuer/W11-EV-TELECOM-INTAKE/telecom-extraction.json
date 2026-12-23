@@ -1,0 +1,26 @@
+{
+  "extractionId": "W11-EV-TEL-EXTRACTION-001",
+  "recordShape": {
+    "slotId": "TL-<symbol>-<FY>",
+    "identity": {
+      "cin": "",
+      "isin": "",
+      "lei": null
+    },
+    "reads": [
+      {
+        "reader": "",
+        "values": {
+          "<field>": {
+            "presence": "PRESENT | NIL_BY_DISCLOSURE | MISSING",
+            "value": null,
+            "unit": "",
+            "page": null,
+            "reason": ""
+          }
+        }
+      }
+    ]
+  },
+  "records": []
+}
