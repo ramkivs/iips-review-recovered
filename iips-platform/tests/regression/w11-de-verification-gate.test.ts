@@ -1840,3 +1840,16 @@ test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + 
   assert.deepEqual(hv.observations.rejectedObservations, []);
   assert.ok(String(hv.verifier.name).startsWith('NOT_APPLICABLE'));
 });
+
+test('SS16.649 — the auto verification record is sealed, complete, and limited to carmakers', () => {
+  const { digest, ...body } = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-auto-2026-12-23.json'));
+  assert.equal(digest, digestOf(body));
+  assert.equal(body.engineId, 'sector.auto');
+  assert.equal(body.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(body.observations.datasetDigest, state.autoE06Entry.datasetDigest);
+  assert.deepEqual(body.entry.map((entry: any) => entry.id), gate.entryCriteria.map((criterion: any) => criterion.id));
+  assert.deepEqual(body.exit.map((entry: any) => entry.id), gate.exitCriteria.map((criterion: any) => criterion.id));
+  assert.ok(body.entry.every((entry: any) => entry.satisfied === true) && body.exit.every((entry: any) => entry.status === 'SATISFIED'));
+  assert.ok(body.limitations.some((limitation: any) => limitation.id === 'LIM-AUTO-SUPPLIER'), 'V-04 requires this limitation');
+  assert.equal(body.verifier.independenceAttested, false);
+});
