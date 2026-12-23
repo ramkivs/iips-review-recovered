@@ -194,10 +194,11 @@ supplier is judged by the common `V-04` rule.
    output and capacity.
 5. Collect at least 12 carmaker company-years over 2 fiscal years, each with a market share from an issuer filing.
 
-6. Choose Tata's main SIAM category: it changes the score. The FY23 Form 20-F gives 14.3% for passenger vehicles
-   (scores 40) and 40.8% for commercial vehicles (scores 71.6). See the
-   [intake list](../../evidence/real-issuer/W11-EV-AUTO-INTAKE/README.md).
-7. Accept or reject Tata's capacity table as printed, given its China joint venture (same list).
+6. Settled (PA, 2026-12-23): Tata's main SIAM category is the one with more domestic units that year. FY23 is passenger
+   vehicles, 14.3% (scores 40).
+7. Settled (PA, 2026-12-23): Tata's FY23 capacity table is accepted as printed, 56.8%, with its China joint venture noted.
+8. SML lacks production, capacity and domestic units. Replacing it with Atul Auto is proposed; see the
+   [first read](../../evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md).
 
 The `V-04` ruling is also settled (§6.4); it applies when Auto is adjudicated, not at the freeze.
 

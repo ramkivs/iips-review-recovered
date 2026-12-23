@@ -30014,3 +30014,11 @@ The 2026-11-17 requirement that this repository stay private (§16.290, §16.292
 `AU-005` may be calculated when the issuer's domestic units and the SIAM industry total are in the same filing, on matching scope and period; it is tagged `DERIVED_SAME_FILING` with the formula and page or table references (W11-EY §2.2). This is a corpus rule: no engine, mapping, gate or digest changes. PR #895 merged as `c820450e`. The Auto intake list now records perimeter and conflict notes from partial online reading. **SML:** Mahindra & Mahindra became the parent on 2025-08-01; SML's own reporting scope is unchanged. **Tata FY23:** the China joint venture is in JLR capacity and not stated for production; both readings score 40. **Hyundai FY24:** year-end capacity settled at 824,000. **Maruti FY25:** year-end capacity still needs the annual report, and it changes the score (75 or 90). **Open for the PA:** Tata's main SIAM category (14.3% scores 40; 40.8% scores 71.6), and acceptance of Tata's capacity table as printed. **Main risk:** SML lacks production, filed capacity, domestic units and R&D; without SML the set is below 12. No filing was downloaded: W05 D1 and D3 require manual download by the operator. Nothing is admitted, scored, verified or certified; `sector.auto` remains NOT ENTERED.
 
 Next free line: §16.646.
+
+## 16.646 — Auto: five filings received and first read; two Tata rulings (PA session reply, 2026-12-23)
+
+- The operator pushed five filings to `evidence/auto-intake-raw` (`e02077195fc993089818fa7c7b9646f8ffcf669f`). All five were re-hashed from GitHub and match.
+- PA rulings: Tata's main SIAM category is the one with more domestic units that year; Tata's FY23 capacity table is accepted as printed (56.8%) with its China joint venture noted.
+- First read: Hyundai FY24 and Tata FY23 have all seven fields. SML FY25 lacks production, capacity and domestic units. The file named `AUTO-MARUTI-FY25.pdf` is the FY2025-26 report.
+- Proposed: replace SML with Atul Auto. Three decisions are open in `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
+- No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open.
