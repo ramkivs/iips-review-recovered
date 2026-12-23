@@ -81,29 +81,66 @@ test('W11-EV — materials intake refuses content before the repository is priva
   }
 });
 
-test('W11-EV — materials intake accepts a record only when two readers agree', () => {
+test('W11-EV — materials intake takes one read under the OD-5 waiver and never counts it as two', () => {
   const dir = staged();
   try {
-    const good = withRecords(dir, [steelRecord(dir)]);
-    assert.deepEqual(good.violations, []);
-    assert.deepEqual(good.acceptedRecords, ['MAT-TATASTEEL-FY25']);
-    assert.deepEqual(good.coverage.subSegments, ['steel']);
+    const single = steelRecord(dir);
+    single.reads.pop();
+    const one = withRecords(dir, [single]);
+    assert.deepEqual(one.violations, []);
+    assert.equal(one.secondReadWaived, true);
+    assert.deepEqual(one.acceptedRecords, ['MAT-TATASTEEL-FY25']);
+    assert.deepEqual(one.singleReadRecords, ['MAT-TATASTEEL-FY25']);
+    assert.deepEqual(one.coverage.subSegments, ['steel']);
+
+    const two = withRecords(dir, [steelRecord(dir)]);
+    assert.deepEqual(two.violations, []);
+    assert.deepEqual(two.acceptedRecords, ['MAT-TATASTEEL-FY25']);
+    assert.deepEqual(two.singleReadRecords, []);
 
     const differs = steelRecord(dir);
     differs.reads[1].values.financeCosts.value = 2;
-    const oneReader = steelRecord(dir);
-    oneReader.reads[1].reader = 'A';
-    const steelNa = steelRecord(dir);
-    for (const read of steelNa.reads) read.values.productionKt = { presence: 'NOT_APPLICABLE', value: null, reason: 'x' };
+    const copied = steelRecord(dir);
+    copied.reads[1].reader = 'A';
+    const steelNa = structuredClone(single);
+    steelNa.reads[0].values.productionKt = { presence: 'NOT_APPLICABLE', value: null, reason: 'x' };
 
     for (const [record, expected] of [
       [differs, /financeCosts: the two reads disagree/],
-      [oneReader, /two different readers/],
+      [copied, /two by different readers/],
       [steelNa, /NOT_APPLICABLE is ratified only/],
     ] as const) {
       const report = withRecords(dir, [record]);
       assert.deepEqual(report.acceptedRecords, []);
       assert.match(report.violations.join('\n'), expected);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('W11-EV — materials intake requires two readers again if the OD-5 waiver or its basis is missing', () => {
+  const dir = staged();
+  try {
+    const single = steelRecord(dir);
+    single.reads.pop();
+    const committed = readJson(dir, 'materials-intake-spec.json');
+    const od5 = (spec: any): any => spec.paRulings.rulings.find((r: any) => r.id === 'OD-5');
+
+    for (const withdraw of [
+      (spec: any) => delete spec.paRulings,
+      (spec: any) => (od5(spec).status = 'APPROVED'),
+      (spec: any) => (od5(spec).waiver.basis.production = true),
+      (spec: any) => (od5(spec).waiver.basis.singleUser = false),
+      (spec: any) => (od5(spec).waiver.boundedTo = 'another-intake'),
+    ]) {
+      const spec = structuredClone(committed);
+      withdraw(spec);
+      writeJson(dir, 'materials-intake-spec.json', spec);
+      const report = withRecords(dir, [single]);
+      assert.equal(report.secondReadWaived, false);
+      assert.deepEqual(report.acceptedRecords, []);
+      assert.match(report.violations.join('\n'), /two reads by two different readers are required/);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

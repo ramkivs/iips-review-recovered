@@ -17,8 +17,12 @@ export interface MaterialsIntakeReport {
   readonly awaitingFiles: readonly string[];
   /** Slots whose file is present and matches its pinned SHA-256. */
   readonly verifiedFiles: readonly string[];
-  /** Annual-report slots whose two reads agree on every field and whose file is verified. */
+  /** Annual-report slots whose reads are complete (and agree, if there are two) and whose file is verified. */
   readonly acceptedRecords: readonly string[];
+  /** Whether the spec records the `OD-5` waiver of the second read. */
+  readonly secondReadWaived: boolean;
+  /** Accepted records that rest on one read. */
+  readonly singleReadRecords: readonly string[];
   readonly coverage: {
     readonly observations: number;
     readonly fiscalYears: readonly string[];
@@ -36,6 +40,25 @@ const sorted = (value: unknown): unknown =>
     : value;
 
 const filled = (text: unknown): boolean => typeof text === 'string' && text.trim().length > 0;
+
+/**
+ * `OD-5`: the PA waived the second read for this intake on a stated basis. The waiver counts only while the spec
+ * records all of it. Otherwise two readers are still required.
+ */
+const secondReadWaivedBy = (spec: any): boolean => {
+  const rulings = spec.paRulings;
+  const od5 = rulings?.rulings?.find((r: any) => r.id === 'OD-5');
+  const waiver = od5?.waiver;
+  return (
+    od5?.status === 'WAIVED' &&
+    filled(rulings.ruledBy) &&
+    filled(rulings.ruledOn) &&
+    waiver?.boundedTo === spec.specId &&
+    waiver.basis?.singleUser === true &&
+    waiver.basis.local === true &&
+    waiver.basis.production === false
+  );
+};
 
 /** Problems with one field as one reader recorded it. */
 const fieldProblems = (field: string, entry: any, subSegment: string): string[] => {
@@ -108,7 +131,9 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
     else verifiedFiles.push(slot.slotId);
   }
 
+  const secondReadWaived = secondReadWaivedBy(spec);
   const acceptedRecords: string[] = [];
+  const singleReadRecords: string[] = [];
   const years = new Set<string>();
   const subSegments = new Set<string>();
   let genuineNotApplicable = 0;
@@ -130,8 +155,14 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
     if (!verifiedFiles.includes(id)) problems.push('its annual report is not verified');
     if (!filled(record.identity?.lei) && !filled(record.identity?.cin)) problems.push('identity needs an LEI or a CIN');
     const reads: any[] = record.reads ?? [];
-    if (reads.length !== 2 || !filled(reads[0]?.reader) || !filled(reads[1]?.reader) || reads[0].reader === reads[1].reader) {
-      problems.push('two reads by two different readers are required');
+    const readers = reads.map((read) => read?.reader);
+    const minimum = secondReadWaived ? 1 : 2;
+    if (reads.length < minimum || reads.length > 2 || !readers.every(filled) || new Set(readers).size !== readers.length) {
+      problems.push(
+        secondReadWaived
+          ? 'needs one named read, or two by different readers'
+          : 'two reads by two different readers are required',
+      );
     } else {
       const applicable = spec.extractionFields.filter(
         (f: any) => f.appliesTo === 'all' || f.appliesTo === issuer.subSegment,
@@ -143,11 +174,11 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
         }
       }
       for (const name of names) {
-        const [a, b] = reads.map((read) => read.values?.[name]);
-        const own = [...new Set([...fieldProblems(name, a, issuer.subSegment), ...fieldProblems(name, b, issuer.subSegment)])];
+        const entries = reads.map((read) => read.values?.[name]);
+        const own = [...new Set(entries.flatMap((entry) => fieldProblems(name, entry, issuer.subSegment)))];
         problems.push(...own);
         const figure = (e: any): string => JSON.stringify([e?.presence, sorted(e?.value ?? null), e?.unit ?? '']);
-        if (own.length === 0 && figure(a) !== figure(b)) problems.push(`${name}: the two reads disagree`);
+        if (own.length === 0 && new Set(entries.map(figure)).size > 1) problems.push(`${name}: the two reads disagree`);
       }
     }
     if (problems.length > 0) {
@@ -155,6 +186,7 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
       continue;
     }
     acceptedRecords.push(id);
+    if (reads.length === 1) singleReadRecords.push(id);
     years.add(slot.fiscalYear);
     subSegments.add(issuer.subSegment);
     if (reads[0].values.productionKt?.presence === 'NOT_APPLICABLE') genuineNotApplicable += 1;
@@ -176,6 +208,8 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
     awaitingFiles,
     verifiedFiles,
     acceptedRecords,
+    secondReadWaived,
+    singleReadRecords,
     coverage: {
       observations: acceptedRecords.length,
       fiscalYears: [...years].sort(),

@@ -1,6 +1,6 @@
 {
   "specId": "W11-EV-MAT-INTAKE-001",
-  "status": "PROPOSED_AWAITING_PA_CONFIRMATION",
+  "status": "PA_RULED_AWAITING_PRIVATE_REPOSITORY_AND_FILINGS",
   "prepared": "2026-12-23",
   "engine": {
     "engineId": "sector.materials",
@@ -15,7 +15,7 @@
   "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
   "preconditions": [
     "The repository is private before any Materials filing, exchange file, price series or extracted figure is pushed or committed (W05 D2, 2026-11-17).",
-    "The PA confirms the issuer slate, each subsegment and each archetype."
+    "Each issuer's archetype is ruled by the PA before scoring. The issuer slate and subsegments are confirmed (OD-2)."
   ],
   "floor": {
     "observations": 12,
@@ -271,7 +271,7 @@
         "MM-006"
       ],
       "appliesTo": "all",
-      "definition": "Reserve or mine life in years, as printed. Not computed from reserves and production."
+      "definition": "Reserve or mine life in years, only where the filing prints an exact year count (OD-3). Not computed from reserves and production."
     },
     {
       "field": "revenueByCommodity",
@@ -289,13 +289,13 @@
   "commoditySeries": [
     {
       "file": "MAT-SERIES-PINKSHEET",
-      "source": "World Bank Pink Sheet, monthly historical workbook (CC BY 4.0)",
-      "covers": "aluminium, copper, iron ore, lead, silver, zinc, crude oil; no steel products and no cement"
+      "source": "World Bank Pink Sheet, monthly historical workbook",
+      "covers": "Intended for aluminium and, for the diversified basket, other metals and crude oil. No steel-product or cement series was seen (search snippets only). Coverage and licence are to be confirmed on the retrieved file."
     },
     {
       "file": "MAT-SERIES-WPI",
-      "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser (GODL-India)",
-      "covers": "steel and cement items; record the base year and item codes"
+      "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser",
+      "covers": "Intended for steel and cement. Not checked: item names and codes, base year, whether one base spans the whole window, and licence. Record them on retrieval."
     }
   ],
   "seriesWindow": {
@@ -306,40 +306,62 @@
     "Nothing estimated, interpolated, annualised, converted at an unrecorded rate or taken from a data vendor. One such value disqualifies the whole set.",
     "Every PRESENT value carries its page number. NIL_BY_DISCLOSURE carries the issuer wording. MISSING and NOT_APPLICABLE carry a reason.",
     "A missing value never becomes zero or NOT_APPLICABLE.",
-    "Two independent reads of each annual report must match exactly. A disagreement is settled by going back to the page, never by averaging.",
+    "One named read of each annual report suffices under the OD-5 waiver. Where there are two reads, they are by different readers and must match exactly. A disagreement is settled by going back to the page, never by averaging.",
     "A file counts only after it is re-hashed from the pushed copy. Do not compress, re-save, split or re-print a file.",
     "ROCE uses closing balances, so the corpus records allowClosingBalanceRatioDerivations=true (PA-PH-A-06 §12.1(3))."
   ],
-  "openDecisions": [
-    {
-      "id": "OD-1",
-      "question": "What is the MM-001 percentile formula? None is declared (W10 PA record 058).",
-      "proposal": "Share of the 60 monthly values ending at period end that are at or below the fiscal-year average, times 100. For diversified, the revenue-weighted mean of the component percentiles; refuse MM-001 if a material component has no series.",
-      "blocks": "MM-001 extraction"
-    },
-    {
-      "id": "OD-2",
-      "question": "Confirm each subsegment and archetype. Is Hindalco to be added as aluminium or as diversified?",
-      "proposal": "Subsegments as listed; add Hindalco only if a second aluminium issuer is wanted.",
-      "blocks": "extraction"
-    },
-    {
-      "id": "OD-3",
-      "question": "What if a filing prints reserves and production but no reserve life, or a bound such as \"25+ years\"?",
-      "proposal": "Record MISSING.",
-      "blocks": "MM-006 extraction"
-    },
-    {
-      "id": "OD-4",
-      "question": "If MM-006 cannot be exercised on both sides of a threshold, what is the remedy (V-09)?",
-      "proposal": "Decide after the first four reports show what is printed.",
-      "blocks": "corpus freeze"
-    },
-    {
-      "id": "OD-5",
-      "question": "Who is the second reader? Two passes by one agent session are not independent.",
-      "proposal": "A separate agent session that does not see the first read, or the PA.",
-      "blocks": "record acceptance"
-    }
-  ]
+  "paRulings": {
+    "ruledBy": "Principal / Program Authority (Ramki)",
+    "ruledOn": "2026-12-23",
+    "record": "Tracker §16.643",
+    "rulings": [
+      {
+        "id": "OD-1",
+        "status": "APPROVED",
+        "ruling": "Share of the 60 monthly values ending at period end that are at or below the fiscal-year average; revenue-weighted for diversified.",
+        "appliedAs": "MM_COMMODITY_PRICE_INDEX (0–100) = 100 × (months at or below the fiscal-year average) / 60. The average is the mean of that fiscal year's April–March values. For diversified, each commodity's figure is computed this way, then averaged with that year's segment-revenue weights.",
+        "notCovered": "A diversified segment with no price series (power, for example). PA record 058 still applies: refuse MM-001 if the basket is not defensible."
+      },
+      {
+        "id": "OD-2",
+        "status": "CONFIRMED",
+        "ruling": "Confirmed as proposed (Tata Steel, SAIL, UltraTech, Shree Cement, National Aluminium FY24–FY26; Vedanta FY24–FY25). Do not add Hindalco now.",
+        "notCovered": "Archetypes. None was proposed and all are null. The v3.0.0 scorer requires one and multiplies the risk weight by 1.1 for producer and 1 otherwise. Needed before scoring, not before extraction."
+      },
+      {
+        "id": "OD-3",
+        "status": "APPROVED",
+        "ruling": "Reserves printed without an exact reserve-life year count, or vague wording such as \"25+ years\", are recorded as MISSING.",
+        "appliedAs": "A bound, range or approximation is not an exact count. The reason field carries the printed wording. Nothing is derived from reserves and production."
+      },
+      {
+        "id": "OD-4",
+        "status": "DEFERRED",
+        "ruling": "Defer decision until the first four FY25 reports (TATASTEEL, ULTRACEMCO, NATIONALUM, VEDL) are reviewed.",
+        "blocks": "corpus freeze"
+      },
+      {
+        "id": "OD-5",
+        "status": "WAIVED",
+        "ruling": "Second reader waived on the basis that this is a single-user, local, non-production application.",
+        "waiver": {
+          "requirementWaived": "The second independent read of each annual report. One read is accepted and recorded as one read; it is never copied under a second reader name.",
+          "basis": {
+            "singleUser": true,
+            "local": true,
+            "production": false
+          },
+          "boundedTo": "W11-EV-MAT-INTAKE-001",
+          "endsIf": "The application stops being single-user, local and non-production.",
+          "doesNotWaive": [
+            "A page number for every PRESENT value, and the wording or reason for every other one.",
+            "The SHA-256 re-hash of every file from the pushed copy.",
+            "The ban on estimated, interpolated and vendor values.",
+            "The private-repository precondition (W05 D2).",
+            "Gate PA-W11-VER-01 V-09: at least 20 % of inputs re-derived at 100 % agreement."
+          ]
+        }
+      }
+    ]
+  }
 }
