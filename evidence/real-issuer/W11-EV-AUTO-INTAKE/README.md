@@ -6,7 +6,7 @@ Maruti file received is the FY26 report. Scope is carmakers only (`W11-EY` §6.3
 The figures below come from web search extracts and partial online reading (updated 2026-12-23). They are for
 planning and are not evidence until read from the downloaded file.
 
-## Next downloads
+## Second batch
 
 | Save as | Document | Where |
 | :--- | :--- | :--- |
@@ -16,9 +16,7 @@ planning and are not evidence until read from the downloaded file.
 | `AUTO-TATAMOTORS-FY20.htm`, `-FY21.htm`, `-FY22.htm` | Forms 20-F | Links in the first list, below |
 | `AUTO-HYUNDAI-FY25.pdf`, `-FY26.pdf` | Annual reports | Links in the first list, below |
 
-**First rename the Maruti file you have** in `G:\W05_Filings\AUTO\raw` from `AUTO-MARUTI-FY25.pdf` to `AUTO-MARUTI-FY26.pdf`.
-Then save the real 2024-25 report under the old name. The next push then corrects the branch.
-The SML files are no longer needed if SML is replaced.
+**Downloaded by the operator on 2026-12-23**, all 11 files. To push them, see [Push](#push).
 
 ## First list (before the files were read)
 
@@ -174,21 +172,17 @@ Three new decisions are at the end of the [first read](FIRST-READ-2026-12-23.md)
 
 ## Push
 
-The repository is public, and the PA has accepted that (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`). Put the files
-in `G:\W05_Filings\AUTO\raw`. At the repository root, run with `-WhatIf` first:
+The repository is public, and the PA has accepted that (`W05-D2-REVISION-PUBLIC-REPOSITORY-2026-12-23.md`).
+
+- **First batch: done** (commit `e0207719`). Do not run `scripts\push-auto-intake.ps1` again: it would put the 2025-26
+  Maruti report back under the FY25 name.
+- **Second batch: 11 files**, hash-checked against the operator manifest of 2026-12-23. From the repository root:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\push-utilities-intake.ps1 `
-  -SourceDir 'G:\W05_Filings\AUTO\raw' `
-  -BundleDir 'evidence\real-issuer\W11-EV-AUTO-INTAKE\raw' `
-  -BranchName 'evidence/auto-intake-raw' `
-  -CommitMessage 'Auto E-06 intake: raw filings (operator-supplied)' `
-  -ExtraFiles 'AUTO-TATAMOTORS-FY20.htm','AUTO-TATAMOTORS-FY21.htm','AUTO-TATAMOTORS-FY22.htm'
+powershell -ExecutionPolicy Bypass -File scripts\push-auto-intake-batch2.ps1 -WhatIf
+powershell -ExecutionPolicy Bypass -File scripts\push-auto-intake-batch2.ps1
 ```
 
-**First batch: done**, with `scripts\push-auto-intake.ps1` (commit `e0207719`). Do not run that script again after renaming the Maruti file: it expects the old name.
-
-This list is on `main`, so update your copy first. It adds a `.gitattributes` rule that stops Git on Windows changing the `.htm` files, which
-would change their hashes. PDFs are picked up automatically; name in `-ExtraFiles` only the `.htm` files you have. GitHub rejects files over 100 MB: report it
-rather than compressing, which changes the hash.
+The script adds one commit to `evidence/auto-intake-raw`. It does not switch branches, force or merge. The operator's
+`AUTO-TATA-FYxx.htm` files are stored as `AUTO-TATAMOTORS-FYxx.htm`; the bytes are unchanged. The real 2024-25 Maruti
+report replaces the wrong file under `AUTO-MARUTI-FY25.pdf`, and the 2025-26 report is stored as `AUTO-MARUTI-FY26.pdf`.
