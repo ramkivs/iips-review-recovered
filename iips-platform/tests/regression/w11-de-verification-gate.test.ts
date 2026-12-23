@@ -42,6 +42,8 @@ import {
   archivedRevision4Gate,
   REVISION_5_GATE_ARTIFACT,
   archivedRevision5Gate,
+  REVISION_12_GATE_ARTIFACT,
+  archivedRevision12Gate,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -1081,12 +1083,41 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedRev5OnDisk.supersedes.revision, 4);
   assert.equal(archivedRev5OnDisk.supersedes.digest, archivedRev4.digest);
 
-  /* The LIVE gate is Revision 12 and supersedes the archived Revision-11 specification.
+  /* The LIVE gate is Revision 13 and supersedes the archived Revision-12 specification.
    * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 12);
-  assert.equal(live.supersedes.revision, 11);
-  assert.equal(live.supersedes.digest, '848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3');
+  assert.equal(live.revision, 13);
+  assert.equal(live.supersedes.revision, 12);
+  assert.equal(live.supersedes.digest, '257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd');
+
+  /* The archived Revision-12 artifact still reproduces its own specification digest and supersedes Rev 11. */
+  const archivedRev12OnDisk = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_12_GATE_ARTIFACT), 'utf8')) as any;
+  const rev12Spec = { ...archivedRev12OnDisk };
+  for (const key of [...SPECIFICATION_DIGEST_SCOPE_EXCLUDED, 'digest', 'specificationDigestScope']) delete rev12Spec[key];
+  assert.equal(digestOf(rev12Spec), archivedRev12OnDisk.digest, 'archived Revision-12 gate must reproduce its specification digest');
+  assert.equal(archivedRev12OnDisk.digest, archivedRevision12Gate().digest);
+  assert.equal(archivedRev12OnDisk.supersedes.digest, '848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3');
+
+  /* Revision 13 (plan decision D4) changes `V-12` alone, and only by appending a materials clause. */
+  for (const field of Object.keys(rev12Spec)) {
+    if (['revision', 'supersedes', 'exitCriteria'].includes(field)) continue;
+    assert.equal(digestOf(live[field]), digestOf(rev12Spec[field]), `${field} changed at Revision 13`);
+  }
+  assert.equal(live.exitCriteria.length, rev12Spec.exitCriteria.length);
+  for (const [index, criterion] of live.exitCriteria.entries()) {
+    const previous = rev12Spec.exitCriteria[index];
+    if (criterion.id !== 'V-12') {
+      assert.equal(digestOf(criterion), digestOf(previous), `${criterion.id} changed at Revision 13`);
+      continue;
+    }
+    for (const key of Object.keys(previous)) {
+      if (['procedure', 'passCondition', 'evidenceRequired'].includes(key)) {
+        assert.ok(criterion[key].startsWith(`${previous[key]} (for sector.materials`), `V-12.${key} must only be appended to`);
+      } else {
+        assert.equal(digestOf(criterion[key]), digestOf(previous[key]), `V-12.${key} changed at Revision 13`);
+      }
+    }
+  }
 });
 
 /* ------------------------------------------------------------------ */
@@ -1214,7 +1245,7 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   assert.equal(digestOf(live.residualTreatments.slice(0, 6)), digestOf(archivedRev5.residualTreatments), 'the original six residualTreatments must be byte-identical to Revision 5');
   const differingExitVsRev5 = live.exitCriteria.filter((criterion: any, index: number) =>
     digestOf(criterion) !== digestOf(archivedRev5.exitCriteria[index]));
-  assert.deepEqual(differingExitVsRev5.map((criterion: any) => criterion.id), ['V-09'], 'only V-09 may differ from Revision 5');
+  assert.deepEqual(differingExitVsRev5.map((criterion: any) => criterion.id), ['V-09', 'V-12'], 'only V-09 and V-12 may differ from Revision 5');
   {
     const oldV09 = archivedRev5.exitCriteria.find((c: any) => c.id === 'V-09');
     const newV09 = live.exitCriteria.find((c: any) => c.id === 'V-09');
