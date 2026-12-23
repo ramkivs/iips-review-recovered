@@ -771,3 +771,7 @@ Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): 12 carmaker company
 | — | Residuals | None declared for telecom. The table of 17 is unchanged. |
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials`, `sector.auto` and `sector.telecom` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.
+
+### State update under Revision 15 (2026-12-23 — Auto entry and verification)
+
+The specification is unchanged, so this is not a new revision. `sector.auto` is **`ENTERED`** with 12 carmaker observations (dataset `886f50b0…`) and is **`VERIFIED WITH LIMITATIONS`** under `verification-record-auto-2026-12-23.json`. Supplier scoring is unverified and still reports `PENDING_VERIFICATION`. `enginesEntered: 8`; `sector.materials` and `sector.telecom` remain **`NOT ENTERED`** (`E-06`). Nothing is certified, live or routable (tracker §16.649).

@@ -30038,3 +30038,12 @@ Next free line: §16.648.
 - First read: Hyundai FY23–FY26, Maruti FY24, Tata FY20–FY23, Atul FY18–FY20. That is exactly the floor of 12, with no spare. Every field has a value under the rulings below.
 - PA rulings on the first read: Hyundai FY23 R&D is the expensed part, 0.05% (upper bound 3.8%, under the 5% line); Atul growth leaves out excise duty (FY18 17.0%, FY19 19.9%); Maruti FY24 capacity is 2,050,000 (96.8%), with the report's "about 2.35 million" (84.5%) logged and not used. Record: `evidence/real-issuer/W11-EV-AUTO-INTAKE/FIRST-READ-2026-12-23.md`.
 - No engine, mapping or gate file changed. Nothing is scored or frozen. `E-06` stays open until a second read by a different reader.
+
+## 16.649 — Auto (IES-017) v3.0.0 entered and verified with limitations, carmakers only (user request, 2026-12-23)
+
+- `E-06`: 12 carmaker company-years frozen under dataset `886f50b00cf2cae7cb9b5e00ebf553ca9aa6ff78b4da0cfd64578c08a874fa84`. `sector.auto` is ENTERED under `PA-W11-VER-01` Gate Revision 15. This is a state-only entry: the gate digest stays `a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`. Eight of ten engines are entered; `sector.materials` and `sector.telecom` remain NOT ENTERED.
+- `V-01` to `V-13` are met. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-auto-2026-12-23.json`, VERIFIED WITH LIMITATIONS. Registry status is now `VERIFIED`; live qualification and routing stay off and nothing is CERTIFIED.
+- Limits: supplier scoring is unverified and still reports `PENDING_VERIFICATION`; close input judgements move a score by up to 3.6 points; both reads were done by the same agent.
+- Raw filings stay on `evidence/auto-intake-raw` (`4fcd5e27578272eee65a8f19b2c6a64f861d2421`). Keep that branch.
+
+Next free line: §16.650.
