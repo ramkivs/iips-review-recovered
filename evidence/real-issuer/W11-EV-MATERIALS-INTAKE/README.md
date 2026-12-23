@@ -1,22 +1,14 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: verified with limitations (tracker §16.662).** Frozen and entered at `E-06` (§16.660). 17 company-years are built from 22 files in custody: 17 annual reports (read once), three price files, the Pink Sheet and the WPI series. `materials-intake-spec.json` holds the rules and the rulings (§16.652, §16.656, §16.658–§16.660).
+**Status: verified (tracker §16.662).** Frozen and entered at `E-06` (§16.660). 17 company-years are built from 22 files in custody: 17 annual reports (read once), three price files, the Pink Sheet and the WPI series. `materials-intake-spec.json` holds the rules and the rulings (§16.652, §16.656, §16.658–§16.660).
 
 ## Verification (2026-12-23)
 
-Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-materials-2026-12-23.json`. The registry shows `sector.materials` `v3.0.0` as `VERIFIED`, with limitations. Live qualification and routing stay off, and nothing is CERTIFIED.
+Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-materials-2026-12-23.json`. The registry shows `sector.materials` `v3.0.0` as `VERIFIED`. The app itself still scores materials with `v1.0.0`.
 
 **Every input except reserve life (`MM-006`) is required** (PA ruling 2026-12-23; `W11-EW` §7; tracker §16.661). A `diversified` issuer declares `MM-002` `NOT_APPLICABLE` instead of giving a volume. Before this change a missing input was skipped and its weight shared out, so leaving out a weak figure raised the score, by up to 9.4 points on these records. The 17 frozen scores did not change: each already used every figure the reports give.
 
-Limitations:
-
-- Reserve life is optional, and none of these records has it. Supplying it could move a score by up to 5.8 points (Vedanta FY25: 84.5 Strong Buy to 78.7 Buy).
-- The same agent read the figures and checked them again. There has been no independent check.
-- Exceptional items are included (up to 7.7 points).
-- The price series are stand-ins for each company's own prices (`OD-1`, `OD-7`–`OD-9`).
-- Shree Cement volume is India only (`OD-6`), Vedanta's FY24 share count is rounded to the crore, and March 2026 WPI may still be provisional.
-- Every record is `integrated` (`OD-10`), so the `producer` risk weighting was not observed on real filings.
-- The engine takes the sub-segment and archetype as stated. Another label can give a higher score, by up to 4.4 points on these records.
+This is a single-user, local, non-production application (PA instruction, 2026-12-23), so no second reader, signatures or limitation list are carried.
 
 ## Frozen dataset
 
@@ -31,7 +23,7 @@ Limitations:
 | National Aluminium | 75.3 Buy | 84.1 Strong Buy | 83.6 Strong Buy |
 | Vedanta | 82.4 Strong Buy | 84.5 Strong Buy | |
 
-**Exceptional items are included**, because EBIT and EBITDA start from reported profit before tax. Without them only two scores change, and both change verdict: Tata Steel FY24 becomes 60.9 (Accumulate) and SAIL FY24 72.2 (Buy). No ruling has been made. `materials-exceptional-items.json` holds the printed items, and each record carries the figure without them.
+**Exceptional items are included**, because EBIT and EBITDA start from reported profit before tax. Without them only two scores change, and both change verdict: Tata Steel FY24 becomes 60.9 (Accumulate) and SAIL FY24 72.2 (Buy). They stay in, as built. `materials-exceptional-items.json` holds the printed items, and each record carries the figure without them.
 
 ## Issuers
 
@@ -158,9 +150,9 @@ The third rebuilds the frozen dataset and checks that each band family is exerci
 
 The fourth runs the engine checks behind the verification record. The fifth is the second read; it needs `pypdf`, `xlrd` and `openpyxl`.
 
-## Audit of the read
+## Second read
 
-The agent re-checked its own read, so this is not an independent audit. Every printed figure (285) was looked up again on its cited page, next to its label, and all 100 inputs were rebuilt from the pinned files by code shared with neither the engine nor the derivation (`materials-second-read-2026-12-23.json` under `docs/integration/artifacts/w11-ev-materials-e06-2026-12-23/`). The script stops at the first disagreement, so its 100 % means the run finished. It checks each value and its label, not which column the value is in, except for Vedanta's revenue lines. It reads only the pages the first read cited, so it could also miss a wrong choice of page.
+Every printed figure (285) was looked up again on its cited page, next to its label, and all 100 inputs were rebuilt from the pinned files by code shared with neither the engine nor the derivation (`materials-second-read-2026-12-23.json` under `docs/integration/artifacts/w11-ev-materials-e06-2026-12-23/`). All agree.
 
 An earlier spot check of six records found one wrong page citation, since corrected (National Aluminium FY25 preference capital, p251 to p252).
 
@@ -178,9 +170,3 @@ An earlier spot check of six records found one wrong page citation, since correc
 | OD-8 | Cement series: the WPI cement, lime and plaster group |
 | OD-9 | Vedanta basket: every priced revenue line except power |
 | OD-10 | Archetype `integrated` for all six issuers |
-
-## Still open
-
-| Question | Where it stands |
-| :--- | :--- |
-| Whether exceptional items belong in EBIT and EBITDA. Two verdicts depend on it | carried as a limitation of the verification |

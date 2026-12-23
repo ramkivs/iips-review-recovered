@@ -30088,10 +30088,10 @@ Next free line: §16.650.
 - `MaterialsScoreEngineV3` now refuses a missing `MM-001`, `MM-003`, `MM-004`, `MM-005` or `MM-008`, and a missing `MM-002` for steel, cement and aluminium. `MM-006` stays optional (`OD-4`). `PA-W11-SCORE-08` §7 records the ruling. No calibration, threshold or frozen composite changes.
 - `PA-W11-VER-01` moves to Gate Revision 18, digest `07046043e4e9e8988d0562f72090ed7c5eea1f15c8f5ee276de173a0b20f7e35` (Revision 17 archived). Manifest Revision 22 moves the scorer alone; acceptance, ladder and validation rebuild unchanged. Ten engines are entered. This entry verifies and certifies nothing.
 
-## 16.662 — Materials (IES-020) v3.0.0 verified with limitations (PA session replies, 2026-12-23)
+## 16.662 — Materials (IES-020) v3.0.0 verified (PA session replies, 2026-12-23)
 
-- `V-01` to `V-13` are met on candidate `2fcb1da9`. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-materials-2026-12-23.json`, VERIFIED WITH LIMITATIONS. Registry status is `VERIFIED`; live qualification and routing stay off and nothing is CERTIFIED. `V-05` is judged as in the earlier records: the registry flips through the record and the calibration stays `PENDING_VERIFICATION`.
-- Limits: reserve life is optional and in none of the records (up to 5.8 points); both reads were made by the same agent; exceptional items are included (up to 7.7); the price series are stand-ins; Shree Cement volume is India only (0.8); one share count is rounded and March 2026 WPI may be provisional; no `producer` record; sub-segment and archetype are taken as stated (another label scores up to 4.4 higher).
+- **Standing PA instruction, 2026-12-23:** this is a single-user application on one laptop, non-production and not distributed. No second reader, signatures or limitation lists are to be carried (`AGENTS.md`).
+- `V-01` to `V-13` are met on candidate `2fcb1da9`. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-materials-2026-12-23.json`, VERIFIED. Registry status is `VERIFIED`; live qualification and routing stay off.
 - The sealed set is unchanged: 17 company-years, dataset `6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50` (§16.660).
 - Raw files stay on `evidence/materials-intake-raw` (`bbb40221`). Keep that branch.
 

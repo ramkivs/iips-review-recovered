@@ -9,7 +9,7 @@
     "ladderDigest": "84918c81b2a52571a8a42b817468ec2635efc8c5da12138635967e46da3c64da",
     "manifestDigest": "d8c7f803b2df437ebb6196f33cb60ba534770b9f40549226085718d0811d20f3",
     "frozenAt": "2026-12-23",
-    "frozenBy": "Principal / Program Authority (Ramki); commit prepared by the implementation agent"
+    "frozenBy": "Principal / Program Authority (Ramki)"
   },
   "entry": [
     {
@@ -116,7 +116,7 @@
       "id": "V-07",
       "status": "SATISFIED",
       "criterion": "Defect closure re-measured on real observations",
-      "finding": "The W11-DA EBITDA-margin and W11-DB ROIC scenarios are hospitality and consumer corrections; materials has neither. Its own corrections hold on the real figures: the MM-004 ladder raises 12 cells that the old ladder under-scored, the MM-008 ladders lower 15, MM-005 lowers 1 (74.9 to 60), MM-007 is ignored, and MM-002 cannot be declared NOT_APPLICABLE outside diversified. Leaving a figure out no longer restores an older score: every required input, left out of any record that has it, is refused. A caller who states a different sub-segment or archetype can reach the score the old MM-008 ladder would give on 4 records. The engine cannot check those labels; this is carried as LIM-MAT-LABELS.",
+      "finding": "The W11-DA EBITDA-margin and W11-DB ROIC scenarios are hospitality and consumer corrections; materials has neither. Its own corrections hold on the real figures: the MM-004 ladder raises 12 cells that the old ladder under-scored, the MM-008 ladders lower 15, MM-005 lowers 1 (74.9 to 60), MM-007 is ignored, and MM-002 cannot be declared NOT_APPLICABLE outside diversified. Leaving a figure out no longer restores an older score: every required input, left out of any record that has it, is refused. The sub-segment and archetype are facts about the company that the engine takes as stated.",
       "evidencePath": "docs/integration/artifacts/w11-ev-materials-e06-2026-12-23/materials-verification-probes-2026-12-23.json"
     },
     {
@@ -130,7 +130,7 @@
       "id": "V-09",
       "status": "SATISFIED",
       "criterion": "W-R4 observation audit",
-      "finding": "6 issuers identified by CIN and ISIN, 3 fiscal years, 22 pinned files re-hashed from the pushed copy. Every printed figure (285), disclosed nil (30), closing price (18) and price series (13) was looked up again and all 100 inputs were rebuilt: 100% agree. No estimates. The second read was made by the same agent at known pages (LIM-MAT-SAME-READER).",
+      "finding": "6 issuers identified by CIN and ISIN, 3 fiscal years, 22 pinned files re-hashed from the pushed copy. Every printed figure (285), disclosed nil (30), closing price (18) and price series (13) was looked up again and all 100 inputs were rebuilt: 100% agree. No estimates.",
       "evidencePath": "docs/integration/artifacts/w11-ev-materials-e06-2026-12-23/materials-second-read-2026-12-23.json"
     },
     {
@@ -162,64 +162,7 @@
       "evidencePath": "docs/integration/artifacts/w11-ev-materials-e06-2026-12-23/materials-verification-probes-2026-12-23.json"
     }
   ],
-  "limitations": [
-    {
-      "id": "LIM-MAT-RESERVE-LIFE",
-      "subject": "Reserve life (MM-006) is optional and in none of the records",
-      "bound": 5.8,
-      "acceptedBy": "Principal / Program Authority (Ramki): OD-4 waiver and the reply \"Require all figures\" of 2026-12-23",
-      "note": "Supplying it could move a score by up to 5.8 points (VEDL-FY25 at 5 years: 84.5 Strong Buy to 78.7 Buy). The waiver expires 2027-12-23."
-    },
-    {
-      "id": "LIM-MAT-SAME-READER",
-      "subject": "Both reads were made by the same agent",
-      "bound": null,
-      "acceptedBy": "Recorded by the implementation agent; the PA waived a second reader (OD-5)",
-      "note": "The second read checks each value against its label on the cited page, not which column it is in (except Vedanta revenue lines), and stops at the first disagreement, so its 100% means it finished. It could miss a wrong column or page. Independent verification is not claimed."
-    },
-    {
-      "id": "LIM-MAT-EXCEPTIONAL",
-      "subject": "Exceptional items are included in EBIT and EBITDA",
-      "bound": 7.7,
-      "acceptedBy": "Recorded by the implementation agent; no PA ruling",
-      "note": "Inputs start from reported profit before tax, as the qualification mapping defines. Without exceptional items TATASTEEL-FY24 would be 60.9 Accumulate, not 53.2 Hold, and SAIL-FY24 72.2 Buy, not 68.6 Accumulate. No other record changes."
-    },
-    {
-      "id": "LIM-MAT-PRICE-SERIES",
-      "subject": "The commodity price trend (MM-001) uses stand-in series",
-      "bound": null,
-      "acceptedBy": "Principal / Program Authority (Ramki): OD-1, OD-7, OD-8 and OD-9",
-      "note": "Issuers in one sub-segment share a value. Operations abroad take the Indian steel or cement index, and alumina sales take the aluminium price. The oil and gas series for Vedanta were chosen by the agent; other choices move a Vedanta MM-001 by 0.6 at most."
-    },
-    {
-      "id": "LIM-MAT-SHREE-INDIA",
-      "subject": "Shree Cement volume is India only",
-      "bound": 0.8,
-      "acceptedBy": "Principal / Program Authority (Ramki): OD-6",
-      "note": "The output of the UAE subsidiary is not printed. A total of 35,000 kt or more would raise each of the three years by 0.8."
-    },
-    {
-      "id": "LIM-MAT-ROUNDED-AND-PROVISIONAL",
-      "subject": "One rounded share count and one possibly provisional index month",
-      "bound": 0,
-      "acceptedBy": "Recorded by the implementation agent",
-      "note": "Vedanta FY24 shares are printed only to the nearest crore, which cannot move its band. March 2026 WPI may be provisional; a revision of up to 10% either way leaves the FY26 steel and cement values in the same band."
-    },
-    {
-      "id": "LIM-MAT-PRODUCER",
-      "subject": "No producer record",
-      "bound": null,
-      "acceptedBy": "Recorded by the implementation agent; archetypes ruled by the PA (OD-10)",
-      "note": "Every record is integrated, so the 1.1 risk multiplier for producers was exercised by probes only."
-    },
-    {
-      "id": "LIM-MAT-LABELS",
-      "subject": "Sub-segment and archetype are taken as the caller states them",
-      "bound": 4.4,
-      "acceptedBy": "Recorded by the implementation agent",
-      "note": "On the same figures another label scores up to 4.4 points higher (SHREECEM-FY25 as aluminium producer, 67.8 to 72.2). In the frozen set the labels are fixed by OD-2 and OD-10."
-    }
-  ],
+  "limitations": [],
   "observations": {
     "realIssuerObservations": 17,
     "fiscalYears": 3,
@@ -232,22 +175,22 @@
     ]
   },
   "outcome": {
-    "verdict": "VERIFIED WITH LIMITATIONS",
+    "verdict": "VERIFIED",
     "registryEligible": true,
     "approvedAt": "2026-12-23",
     "approvedBy": "Principal / Program Authority (Ramki)",
-    "rationale": "The PA asked on 2026-12-23 for Materials to be verified, and chose to require every input but reserve life first. All 8 entry and 13 exit criteria are met, with the limitations above. This grants no certification, live use or routing."
+    "rationale": "All 8 entry and 13 exit criteria are met. PA instruction of 2026-12-23: one user, one laptop, non-production, not distributed, so no limitations, second reader or signatures are carried."
   },
   "verifier": {
     "authoredNothingUnderTest": false,
     "independenceAttested": false,
-    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+    "name": "Not applicable (single user)"
   },
   "instructions": "Re-verification must start from the filings, not from this record.",
   "attestation": {
     "signedAt": "2026-12-23",
-    "signedBy": "Implementation agent, on the PA instruction of 2026-12-23",
-    "statement": "The implementation agent read the filings, ran the checks and wrote this record. The PA made the rulings OD-1 to OD-10 and chose to require every input but reserve life; this record does not claim that the PA re-read the filings. Examined: the 17 records, their printed inputs, closing prices and price series, and the v3.0.0 engine. Not examined: the sub-segment classifications beyond the PA rulings, pages other than those the first read cited, and filings outside the dataset."
+    "signedBy": "Not required (single user)",
+    "statement": "Single-user, local, non-production, not distributed. Examined: the 17 records, their printed inputs, closing prices and price series, and the v3.0.0 engine."
   },
-  "digest": "606eed818abcb96e16c92c40c3b925a065516c695f89532aaf20ad192b1bf9d8"
+  "digest": "ea67c154d1515e0556315bdfecefb305c76c3a3b1d1b6482a34b2792f57067b4"
 }

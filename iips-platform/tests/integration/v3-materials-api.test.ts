@@ -2,7 +2,7 @@
  * `G-3.Materials` — the opt-in `apiVersion '3.0'` route for `sector.materials` (IES-020 v3.0.0).
  *
  * Verifies, through the governed adapter:
- *   - registry posture: `VERIFIED` under VR materials-2026-12-23 (with limitations), not certified, routable or
+ *   - registry posture: `VERIFIED` under VR materials-2026-12-23, not certified, routable or
  *     live-qualifiable;
  *   - `PA-W11-SCORE-08`: quality is the `MM-001` band, risk is the `MM-005` band, a supplied `MM-007`
  *     has no effect, and `MM-002` may be `NOT_APPLICABLE` only for `diversified`;
@@ -45,13 +45,13 @@ const pillarsOf = (response: Response): Record<string, number | null> => {
   return response.pillars as Record<string, number | null>;
 };
 
-test('registry: sector.materials v3.0.0 is VERIFIED with limitations and nothing more', () => {
+test('registry: sector.materials v3.0.0 is VERIFIED and nothing more', () => {
   const entry = getEngineEntryV3('sector.materials');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-020');
   assert.equal(entry.calibrationProfile, 'materials-metals-calibration-3.0.0');
   assert.equal(entry.verificationStatus, 'VERIFIED');
-  assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS \(VR materials-2026-12-23/);
+  assert.match(entry.readinessCertificate, /VERIFIED \(VR materials-2026-12-23/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
   assert.equal(entry.liveQualificationAllowed, false);
   assert.equal(entry.routingEligible, false);
