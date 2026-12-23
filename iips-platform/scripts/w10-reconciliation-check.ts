@@ -13,8 +13,9 @@
  * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
  *   - 115 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row − the
  *     PA 049 Option A usageGrowth contract flip of 2026-12-22, which moved that row to OPTIONAL);
- *   - 11 blocked (5 UNMAPPED + 6 CONFLICT) — the reds, after the PA 049 usageGrowth flip left the
- *     required set (it was 12: 6 UNMAPPED + 6 CONFLICT after W11-EU mapped consumer peRatio);
+ *   - 10 blocked (4 UNMAPPED + 6 CONFLICT) — the reds, after the Telecom v3.0.0 local build
+ *     (2026-12-23) moved TL-006 to DERIVED (it was 11: 5 UNMAPPED + 6 CONFLICT after the PA 049
+ *     usageGrowth flip left the required set);
  *   - 7 engines with no structural blocker (banking, capital-markets, energy, healthcare, industrials,
  *     insurance, utilities).
  *
@@ -70,9 +71,11 @@ if (required.length !== 115) fail(`registry has ${required.length} REQUIRED inpu
    to DERIVED on PE_RATIO_X, so it is 12: 6 UNMAPPED + 6 CONFLICT. Consumer does NOT join the clean set:
    `brandLoyalty` stays UNMAPPED and `fcfYield` stays CONFLICT, so the clean count stays at 7. */
 /* PA 049 Option A (contract flip executed 2026-12-22) removed technology `usageGrowth` from the
- * REQUIRED set: 116 -> 115 total and 12 -> 11 blocked (6 UNMAPPED -> 5; CONFLICT stays 6). */
-if (blocked.length !== 11) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 11`);
-if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 5) fail('registry UNMAPPED count is not 5');
+ * REQUIRED set: 116 -> 115 total and 12 -> 11 blocked (6 UNMAPPED -> 5; CONFLICT stays 6).
+ * Telecom v3.0.0 (local build, 2026-12-23) then moved TL-006 to DERIVED on
+ * TELECOM_FCF_YIELD_MCAP_PCT: 11 -> 10 blocked (5 UNMAPPED -> 4; CONFLICT stays 6). */
+if (blocked.length !== 10) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 10`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 4) fail('registry UNMAPPED count is not 4');
 if (blocked.filter((m) => m.status === 'CONFLICT').length !== 6) fail('registry CONFLICT count is not 6');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
    in W11-ED (peRatio was its only blocked REQUIRED row). W11-EQ did the same for Insurance (IM-007).

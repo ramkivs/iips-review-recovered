@@ -3151,6 +3151,23 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     calibration:
       'The frozen bands (1,000 / 3,000 / 6,000) only make sense in an undeclared multiple (thousands or lakhs) of the reported subscriber count. The canonical metric is an unscaled count, so any delivered value would be mis-scaled by orders of magnitude. The scale must be established before a mapping can exist.',
     source: metric('TL_SUBSCRIBERS'),
+    /* The certified row above stays as the v1.0.0 contract describes it. The v3.0.0
+     * unit and bands are recorded here, version-keyed, rather than by rewriting it. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'SCORED',
+        bandFamily: 'TL-002',
+        authority: 'User decision — defaults approved 2026-12-23',
+        authorityDate: '2026-12-23',
+        effect:
+          'v3.0.0 bands TL-002 (subscribers in MILLIONS) on <100:40 / 100-<200:60 / 200-<350:75 / >=350:90. Input is the issuer-reported subscriber base as filed (active where the filing states active, else total subscriber base; scope as filed). valuation = 100% TL-008 in v3.0.0.',
+        evidence: [
+          'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json',
+        ],
+      },
+    ],
   },
   {
     field: 'TL-003',
@@ -3204,14 +3221,14 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
+    status: 'DERIVED',
     meaning: 'Free cash flow relative to value.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <2 / 2–4 / 4–15 / ≥15',
-    sourceUnit: null,
-    calibration: 'Weight 0.5 of profitability and the whole capital-efficiency pillar. A yield needs a value denominator; no canonical yield metric exists.',
-    source: none('no canonical FCF-yield metric'),
+    scale: '1 = one percentage point; v3.0.0 bands <0 → 40 / 0–3 → 60 / 3–6 → 75 / ≥6 → 90 (scores set 2026-12-23, defaults approved by user)',
+    sourceUnit: 'PERCENT; 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE − LEASE_PRINCIPAL_PAID) ÷ (R-6 price × SHARES_OUTSTANDING)',
+    calibration: 'Weight 0.5 of profitability and the whole capital-efficiency pillar. v3.0.0 scores TL-006 on its own <0 / 0–3 / 3–6 / ≥6 family; signed-negative FCF yield falls in the lowest band. The derivation already existed in DERIVATIONS (policyGate NONE); this row now points at it.',
+    source: derived('TELECOM_FCF_YIELD_MCAP_PCT'),
   },
   {
     field: 'TL-007',
@@ -3227,6 +3244,23 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     sourceUnit: null,
     calibration: 'Weight 0.4 of quality. The index definition and scale are not declared anywhere in the dataset contract.',
     source: none('no canonical network-quality metric; the index scale is not declared'),
+    /* The certified row above stays as the v1.0.0 contract describes it. The v3.0.0
+     * removal is recorded here, version-keyed, rather than by rewriting it. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'DECOMMISSIONED',
+        bandFamily: 'TL-007',
+        authority: 'User decision — defaults approved 2026-12-23',
+        authorityDate: '2026-12-23',
+        effect:
+          'Removed from the v3.0.0 scored path and from telecommunications-calibration-3.0.0.json bandScores (8 -> 7 families). quality = 100% TL-001 in v3.0.0. No code path bands TL-007; supplying a value cannot move any pillar or the composite.',
+        evidence: [
+          'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json',
+        ],
+      },
+    ],
   },
   {
     field: 'TL-008',

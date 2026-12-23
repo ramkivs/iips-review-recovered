@@ -579,8 +579,8 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
     // 13 (6 UNMAPPED + 7 CONFLICT).
     // W11-EU moved consumer peRatio to DERIVED, so the published limitation is now 12, not 13.
-    // PA 049 Option A (2026-12-22) moved usageGrowth out of the REQUIRED set: 12 -> 11.
-    assert.ok(report.limitations.some((line) => /11 required inputs lack authorised sources/.test(line)));
+    // PA 049 Option A (2026-12-22) moved usageGrowth out of the REQUIRED set: 12 -> 11. Telecom v3.0.0 (2026-12-23) moved TL-006 to DERIVED: 11 -> 10.
+    assert.ok(report.limitations.some((line) => /10 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {
