@@ -30095,4 +30095,11 @@ Next free line: §16.650.
 - The sealed set is unchanged: 17 company-years, dataset `6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50` (§16.660).
 - Raw files stay on `evidence/materials-intake-raw` (`bbb40221`). Keep that branch.
 
-Next free line: §16.663.
+## 16.663 — Technology (IES-015): v1.0.0 isolated, IT services filings read (PA session replies, 2026-12-23)
+
+- v1.0.0 is labelled superseded in the registry and API text, and tests pin its isolation from the V3 engines. No engine, calibration or score changes.
+- Filings: 12 company-years (Infosys, Persistent, HCLTech and Tech Mahindra, FY24–FY26) are read from 15 hashed files on `evidence/technology-intake-raw` (`6b9cdce0`). All 200 printed figures match a second, scripted read by the same agent. Figures: `evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/technology-extraction.json`; check: `iips-platform/scripts/w11-ev-technology-intake-check.ts`.
+- PA decisions: company results releases are accepted for top-10 customer share and gross margin; R&D intensity is left out of the IT services score, being incomplete for nine of the twelve company-years.
+- Open: the 12 release files listed in the worksheet (`releaseFiles`). Nothing is scored, frozen or entered at the gate.
+
+Next free line: §16.664.

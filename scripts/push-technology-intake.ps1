@@ -34,6 +34,10 @@
   # Add files that are not in the worksheet. With several names, run this from a PowerShell prompt, not with -File.
   .\scripts\push-technology-intake.ps1 -ExtraFiles 'TECH-INFY-FY23.pdf','TECH-PRICE-20230331.zip'
 
+.EXAMPLE
+  # Download the company results releases listed in the worksheet, check them and push them.
+  powershell -ExecutionPolicy Bypass -File scripts\push-technology-intake.ps1 -Releases
+
 .NOTES
   Needs git on PATH, and 'gh' only with -CreatePR. The repository is public.
   Report a file over 100 MB instead of compressing it: compressing changes the hash.
@@ -54,6 +58,10 @@ param(
 
     # Files to push that the worksheet does not list (reserve issuers, FY23, fact sheets).
     [string[]]$ExtraFiles = @(),
+
+    # Work on the worksheet's releaseFiles instead of the annual reports: download any that are not in
+    # SourceDir yet, then check and push them. No manifest is used. Also downloads with -WhatIf.
+    [switch]$Releases,
 
     # Evidence branch, and the branch it is created from the first time.
     [string]$BranchName = 'evidence/technology-intake-raw',
@@ -96,13 +104,46 @@ function Assert-Git([string]$What) {
 $worksheetPath = Join-Path $repoRoot "$intakeDir/technology-intake-worksheet.json"
 if (-not (Test-Path -LiteralPath $worksheetPath -PathType Leaf)) { throw "Worksheet not found: $worksheetPath" }
 $worksheet = Get-Content -LiteralPath $worksheetPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$expected = @($worksheet.expectedFiles | ForEach-Object { $_.fileName })
+if ($Releases) {
+    if ($Manifest) { throw 'Use -Manifest or -Releases, not both.' }
+    $NoManifest = [switch]$true
+    $expected = @($worksheet.releaseFiles | ForEach-Object { $_.fileName })
+}
+else { $expected = @($worksheet.expectedFiles | ForEach-Object { $_.fileName }) }
 if ($expected.Count -eq 0) { throw 'The worksheet lists no expected files.' }
 
 if (-not (Test-Path -LiteralPath $SourceDir -PathType Container)) {
     throw "SourceDir not found: $SourceDir (connect the drive, or pass -SourceDir)."
 }
 $SourceDir = (Resolve-Path -LiteralPath $SourceDir).ProviderPath
+
+if ($Releases) {
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
+    $ProgressPreference = 'SilentlyContinue'
+    $agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+    $failed = @()
+    foreach ($file in $worksheet.releaseFiles) {
+        $target = Join-Path $SourceDir $file.fileName
+        if (Test-Path -LiteralPath $target -PathType Leaf) { continue }
+        # Download beside the target and rename only a real PDF, so a blocked page is never kept.
+        $part = "$target.part"
+        try {
+            Invoke-WebRequest -Uri $file.sourceUrl -OutFile $part -UseBasicParsing -UserAgent $agent -TimeoutSec 180
+            if (-not (Get-FirstBytes $part).Contains('%PDF-')) { throw 'the site did not return a PDF' }
+            [System.IO.File]::Move($part, $target)
+            Write-Host "Downloaded: $($file.fileName)"
+        }
+        catch {
+            $failed += "$($file.fileName)`n    $($file.sourceUrl)`n    ($($_.Exception.Message))"
+            if ([System.IO.File]::Exists($part)) { [System.IO.File]::Delete($part) }
+        }
+    }
+    if ($failed.Count -gt 0) {
+        Write-Host "`nCould not download $($failed.Count). Open each link in a browser and save it in $SourceDir under the name shown:"
+        $failed | ForEach-Object { Write-Host "  $_" }
+        if (-not $AllowPartial) { throw 'Nothing pushed. Run this again once those files are saved, or add -AllowPartial to push the rest now.' }
+    }
+}
 
 # --- 2. Manifest -------------------------------------------------------------
 if ($NoManifest -and $Manifest) { throw 'Use -Manifest or -NoManifest, not both.' }
@@ -176,7 +217,7 @@ foreach ($name in @($expected + $ExtraFiles | Select-Object -Unique)) {
         }
     }
     $files += @{ Name = $name; Path = $path; Repo = "$bundle/$name" }
-    Write-Host ('{0,-28} {1,12:N0} bytes  {2}' -f $name, $size, $sha)
+    Write-Host ('{0,-38} {1,12:N0} bytes  {2}' -f $name, $size, $sha)
 }
 if ($problems.Count -gt 0) { throw "Nothing pushed. Fix these first:`n$($problems -join "`n")" }
 if ($files.Count -eq 0) { throw "Nothing to push: none of the expected files are in $SourceDir." }

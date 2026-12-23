@@ -1,6 +1,6 @@
 {
   "workItem": "W11-EV-TECHNOLOGY-INTAKE",
-  "status": "PROPOSED",
+  "status": "FILES_RECEIVED",
   "engineId": "sector.technology",
   "engineVersion": "3.0.0",
   "standard": "IES-015",
@@ -16,9 +16,15 @@
     "note": "The gate has no Technology floor yet; 12 matches seven of the ten existing V3 engines. With zero slack, one unusable report drops the set below the floor. The optional extension adds four observations."
   },
   "corpusStatus": {
-    "admissibleObservations": 0,
-    "filesReceived": 0,
-    "filesExpected": 15
+    "admissibleObservations": 12,
+    "filesReceived": 15,
+    "filesExpected": 15,
+    "rawFiles": {
+      "branch": "evidence/technology-intake-raw",
+      "commit": "6b9cdce041b50694aa5297d57897c2368a379b30",
+      "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/"
+    },
+    "note": "All 12 reports match their issuer CIN and year; all 3 price files match their date. The figures are in technology-extraction.json. Nothing is scored or frozen yet."
   },
   "primaryIssuers": [
     {
@@ -47,7 +53,7 @@
         "FY25",
         "FY26"
       ],
-      "note": "Subsegment proposed as it-services; confirm from the filing. FY24 needs a share-count check, see bhavcopyRequirement.shareCountWarnings."
+      "note": "FY24 share count is on the post-split basis (154.05 million, INR 5 face value), the same basis as the price."
     },
     {
       "nseSymbol": "HCLTECH",
@@ -75,7 +81,7 @@
         "FY25",
         "FY26"
       ],
-      "note": "PROPOSED FOURTH ISSUER, not yet chosen by the user. Picked for likely low-margin and low-growth years to balance Persistent, and because its symbol, ISIN and price basis are stable across the three price dates. Confirm or swap for a reserve."
+      "note": "Chosen as the fourth issuer: the user supplied its reports on 2026-12-23."
     }
   ],
   "reserves": [
@@ -162,8 +168,8 @@
       "periodEnd": "2024-03-31",
       "document": "Infosys Limited annual report 2023-24, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff",
+      "bytes": 11304000
     },
     {
       "fileName": "TECH-INFY-FY25.pdf",
@@ -173,8 +179,8 @@
       "periodEnd": "2025-03-31",
       "document": "Infosys Limited annual report 2024-25, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44",
+      "bytes": 7010611
     },
     {
       "fileName": "TECH-INFY-FY26.pdf",
@@ -184,8 +190,8 @@
       "periodEnd": "2026-03-31",
       "document": "Infosys Limited annual report 2025-26, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f",
+      "bytes": 8933457
     },
     {
       "fileName": "TECH-PERSISTENT-FY24.pdf",
@@ -195,8 +201,8 @@
       "periodEnd": "2024-03-31",
       "document": "Persistent Systems Limited annual report 2023-24, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "384c0187ca7b9569a8ba176cf5895b5a51e29538b7dad471f08c240a9a7b63ba",
+      "bytes": 13301426
     },
     {
       "fileName": "TECH-PERSISTENT-FY25.pdf",
@@ -206,8 +212,8 @@
       "periodEnd": "2025-03-31",
       "document": "Persistent Systems Limited annual report 2024-25, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a",
+      "bytes": 18635196
     },
     {
       "fileName": "TECH-PERSISTENT-FY26.pdf",
@@ -217,8 +223,8 @@
       "periodEnd": "2026-03-31",
       "document": "Persistent Systems Limited annual report 2025-26, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "a5da08e7acf848482dfaba14533a756369426137fdd5738bf34245917e8578eb",
+      "bytes": 12735002
     },
     {
       "fileName": "TECH-HCLTECH-FY24.pdf",
@@ -228,8 +234,8 @@
       "periodEnd": "2024-03-31",
       "document": "HCL Technologies Limited annual report 2023-24, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "eb3b87179fa84ece0c52feacc896dcaa03f6525f12e32b0d5609a996e06041c2",
+      "bytes": 32416421
     },
     {
       "fileName": "TECH-HCLTECH-FY25.pdf",
@@ -239,8 +245,8 @@
       "periodEnd": "2025-03-31",
       "document": "HCL Technologies Limited annual report 2024-25, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "9b92318dceffd61054f3d190bcfd9aa5311db94e38ae7eb72186821188295343",
+      "bytes": 18399935
     },
     {
       "fileName": "TECH-HCLTECH-FY26.pdf",
@@ -250,8 +256,8 @@
       "periodEnd": "2026-03-31",
       "document": "HCL Technologies Limited annual report 2025-26, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "6cb198ff3e8196c82447afc16f0c7a4691716db429756ccf6cc7e53ce78182d0",
+      "bytes": 16001821
     },
     {
       "fileName": "TECH-TECHM-FY24.pdf",
@@ -261,8 +267,8 @@
       "periodEnd": "2024-03-31",
       "document": "Tech Mahindra Limited annual report 2023-24, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "5a3e42c5dd875ade9b3cbe18e5cfaf27202adfd43a1c00a6b7276bc8e9ca0757",
+      "bytes": 14912817
     },
     {
       "fileName": "TECH-TECHM-FY25.pdf",
@@ -272,8 +278,8 @@
       "periodEnd": "2025-03-31",
       "document": "Tech Mahindra Limited annual report 2024-25, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8",
+      "bytes": 15215790
     },
     {
       "fileName": "TECH-TECHM-FY26.pdf",
@@ -283,8 +289,8 @@
       "periodEnd": "2026-03-31",
       "document": "Tech Mahindra Limited annual report 2025-26, with consolidated financial statements",
       "sourceUrl": null,
-      "sha256": null,
-      "bytes": null
+      "sha256": "a71fea4f438b5b91c688f47276dae6a9a9a685fa80e6fa39805f1fa473fbf722",
+      "bytes": 14652613
     },
     {
       "fileName": "TECH-PRICE-20240328.zip",
@@ -293,8 +299,8 @@
       "periodEnd": "2024-03-31",
       "document": "NSE capital-market bhavcopy, 2024-03-28",
       "sourceUrl": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/MAR/cm28MAR2024bhav.csv.zip",
-      "sha256": null,
-      "bytes": null
+      "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+      "bytes": 102751
     },
     {
       "fileName": "TECH-PRICE-20250328.zip",
@@ -303,8 +309,8 @@
       "periodEnd": "2025-03-31",
       "document": "NSE capital-market bhavcopy, 2025-03-28",
       "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
-      "sha256": null,
-      "bytes": null
+      "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+      "bytes": 170152
     },
     {
       "fileName": "TECH-PRICE-20260330.zip",
@@ -313,8 +319,8 @@
       "periodEnd": "2026-03-31",
       "document": "NSE capital-market bhavcopy, 2026-03-30",
       "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
-      "sha256": null,
-      "bytes": null
+      "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+      "bytes": 192223
     }
   ],
   "notes": [
@@ -326,5 +332,91 @@
     "nrr and recurringRevenuePct are proposed as NOT_APPLICABLE when an IT-services issuer does not disclose them. usageGrowth is not scored. The archetype multiplier is removed, so no archetype is recorded here.",
     "V-09 needs observations on both sides of each band. An IT-services-only set will probably miss some, most likely nrr, recurringRevenuePct, rdIntensity, capexIntensity and debtEbitda. The waiver list will be drawn up from the real figures.",
     "If a report does not disclose customer concentration, add the issuer's year-end investor fact sheet with -ExtraFiles. A missing value stays MISSING, never zero."
+  ],
+  "releaseFiles": [
+    {
+      "fileName": "TECH-HCLTECH-FY24-Q4-RELEASE.pdf",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2024-04/HCLTech_Q4_FY24_Investor_Release.pdf",
+      "neededFor": "top-10 share and gross profit, FY24",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-HCLTECH-FY25-Q4-RELEASE.pdf",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2025-05/HCLTech_Q4_FY25_Investor_Release.pdf",
+      "neededFor": "top-10 share and gross profit, FY25",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-HCLTECH-FY26-Q4-RELEASE.pdf",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2026-04/hcltech-q4-fy26-investor-release.pdf",
+      "neededFor": "top-10 share and gross profit, FY26",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY24-Q4-RELEASE.pdf",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-24-press-release.pdf",
+      "neededFor": "gross profit, FY24",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY26-Q4-RELEASE.pdf",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-26-press-release.pdf",
+      "neededFor": "gross profit, FY25 and FY26",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY25-Q4-FACTSHEET.pdf",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-25-fact-sheet.pdf",
+      "neededFor": "quarterly top-10 share, Q3 FY25",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY26-Q1-PRESENTATION.pdf",
+      "sourceUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/2e4a9ff4-f4ff-4e2e-9fe3-1151eb8e1a22.pdf",
+      "neededFor": "quarterly top-10 share, Q1 FY25 and Q1 FY26",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY26-Q2-PRESENTATION.pdf",
+      "sourceUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d96e9c02-aee3-44e4-a2bf-4e5b31ddf4b4.pdf",
+      "neededFor": "quarterly top-10 share, Q2 FY25 and Q2 FY26",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-TECHM-FY26-Q4-PRESENTATION.pdf",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-26-earnings-presentation.pdf",
+      "neededFor": "quarterly top-10 share, Q4 FY25, Q3 and Q4 FY26",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY24-Q4-FACTSHEET.pdf",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2024/04/analyst-presentation-and-factsheet-q4fy24.pdf",
+      "neededFor": "gross profit, FY24 (not yet seen; expected after page 30)",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY25-Q4-FACTSHEET.pdf",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2025/04/analyst-presentation-and-factsheet-q4fy25.pdf",
+      "neededFor": "gross profit, FY25 (not yet seen; expected after page 30)",
+      "status": "REQUESTED",
+      "sha256": null
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY26-Q4-FACTSHEET.pdf",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2026/04/analyst-presentation-and-factsheet-q4fy26.pdf",
+      "neededFor": "gross profit, FY26 (not yet seen; expected after page 30)",
+      "status": "REQUESTED",
+      "sha256": null
+    }
   ]
 }
