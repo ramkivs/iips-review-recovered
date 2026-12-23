@@ -134,12 +134,13 @@ const energyObs = state.observations.find((entry: any) => entry.engineId === 'se
 const insuranceObs = state.observations.find((entry: any) => entry.engineId === 'sector.insurance');
 const utilitiesObs = state.observations.find((entry: any) => entry.engineId === 'sector.utilities');
 const autoObs = state.observations.find((entry: any) => entry.engineId === 'sector.auto');
+const materialsObs = state.observations.find((entry: any) => entry.engineId === 'sector.materials');
 /* W11-EV + CONSUMER-E06-ADM-2026-12-16 (PR #840): sector.hospitality (12 obs, Revision-2 waiver) and
  * sector.consumer (14 obs, frozen with qualifications) are entered; W11-EV-HEALTHCARE-E06 (2026-12-15)
  * enters sector.healthcare with 8 sealed observations. Pin the exact split and entry digests rather
  * than relaxing to a blanket claim. */
 check(
-  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities and auto',
+  'the state of record reports E-06 entered for hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities, auto and materials',
   /ENTERED/.test(state.stateStatus) &&
     hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
@@ -165,8 +166,12 @@ check(
     autoObs?.datasetDigest === state.autoE06Entry?.datasetDigest &&
     autoObs?.datasetDigest === JSON.parse(read(state.autoE06Entry.frozenDatasetArtifact)).digest &&
     state.autoE06Entry?.status === 'ENTERED' &&
+    materialsObs?.realIssuerObservations === 17 &&
+    materialsObs?.datasetDigest === state.materialsE06Entry?.datasetDigest &&
+    materialsObs?.datasetDigest === JSON.parse(read(state.materialsE06Entry.frozenDatasetArtifact)).digest &&
+    state.materialsE06Entry?.status === 'ENTERED' &&
     state.observations
-      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto'].includes(entry.engineId))
+      .filter((entry: any) => !['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto', 'sector.materials'].includes(entry.engineId))
       .every((entry: any) => entry.realIssuerObservations === 0),
   state.stateStatus,
 );
@@ -183,8 +188,12 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
  * healthcare observations; nothing else. Nothing is claimed that has not been frozen, and nothing
  * frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy, eight insurance, twelve utilities and twelve auto records, and nothing else',
-    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 8 &&
+  'the observation set holds fourteen hospitality, fourteen consumer, eight healthcare, eight capital-markets, thirteen energy, eight insurance, twelve utilities, twelve auto and seventeen materials records, and nothing else',
+    state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 9 &&
+    materialsObs?.realIssuerObservations === 17 &&
+    materialsObs?.estimatedObservations === 0 &&
+    materialsObs?.auditSamplePercent === 35 &&
+    materialsObs?.auditAgreementPercent === 100 &&
     hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 8 &&
@@ -294,17 +303,17 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.auto', 'sector.materials'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly eight engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities and sector.auto',
-  gate.enginesEntered === 8 &&
+  'exactly nine engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities, sector.auto and sector.materials',
+  gate.enginesEntered === 9 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
 check(
-  'all eight entered engines satisfy every entry criterion and await adjudication',
+  'all nine entered engines satisfy every entry criterion and await adjudication',
   enteredEngineIds.every((id) => {
     const engine = gate.engines.find((candidate: any) => candidate.engineId === id);
     return engine?.entryCriteriaSatisfied === '8 / 8' && /ENTERED/.test(engine?.outcome ?? '');
@@ -312,14 +321,17 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the two unentered engines (materials, telecom) each record a blocking criterion',
-  unenteredEngines.length === 2 &&
-    unenteredEngines.every((e: any) => ['sector.materials', 'sector.telecom'].includes(e.engineId) && e.blocking.length > 0),
+  'the one unentered engine (telecom) records a blocking criterion',
+  unenteredEngines.length === 1 &&
+    unenteredEngines.every((e: any) => e.engineId === 'sector.telecom' && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
-  'sector.materials is enrolled, not entered, and blocked by E-06 alone',
-  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.materials')?.blocking) === JSON.stringify(['E-06']),
+  'sector.materials is entered with reserve life (MM-006) waived, never counted as exercised',
+  JSON.stringify(materialsObs?.waivedBandFamilies) === JSON.stringify(['MM-006']) &&
+    materialsObs?.bandFamiliesExercised === 6 &&
+    materialsObs?.sealedAt <= '2027-12-23',
+  JSON.stringify(materialsObs?.waivedBandFamilies),
 );
 check(
   'sector.telecom is enrolled, not entered, and blocked by E-06 alone',
@@ -328,7 +340,7 @@ check(
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
   /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, Rev 14 sector.auto
-   * and Rev 15 sector.telecom. sector.auto entered on 2026-12-23 (SS16.649); the other two are blocked by E-06 alone. Entry is by corpus
+   * and Rev 15 sector.telecom. sector.auto entered on 2026-12-23 (SS16.649) and sector.materials the same day (SS16.658); telecom is blocked by E-06 alone. Entry is by corpus
    * freeze, never by paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
@@ -430,5 +442,5 @@ if (failures.length > 0) {
 console.log(
   `PASS — ${total} checks: ${GATE_ID} rev ${GATE_REVISION} reproduced, ${gate.exitCriteria.length} exit criteria covering ${gate.acceptanceCoverage.coveredByExitCriteria}/11 ` +
     `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, ${gate.enginesEntered} of ${gate.engines.length} engines entered ` +
-    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06, sector.energy under W11-EV-ENERGY-E06, sector.insurance under W11-EV-INSURANCE-E06, sector.utilities under W11-EV-UTILITIES-E06, sector.auto under W11-EV-AUTO-E06), nothing certified.`,
+    `(E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16, sector.healthcare under W11-EV-HEALTHCARE-E06, sector.capital-markets under W11-EV-CAPITAL-MARKETS-E06, sector.energy under W11-EV-ENERGY-E06, sector.insurance under W11-EV-INSURANCE-E06, sector.utilities under W11-EV-UTILITIES-E06, sector.auto under W11-EV-AUTO-E06, sector.materials under W11-EV-MATERIALS-E06 with the MM-006 waiver), nothing certified.`,
 );

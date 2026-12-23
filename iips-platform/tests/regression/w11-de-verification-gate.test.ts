@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { buildPinManifestCurrentV19 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { buildAutoDataset } from '../../scripts/w11-ev-auto-corpus';
+import { buildMaterialsDataset } from '../../scripts/w11-ev-materials-corpus';
 import { test } from 'node:test';
 
 import {
@@ -178,11 +179,12 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets, Energy, Ins
    * (IN-R1/IN-R2/IN-R3/IN-R4 signed BOUNDED). W11-EV-UTILITIES-E06 (2026-12-22, Gate Revision 11)
    * entered sector.utilities with 12 sealed observations under the SS16.639 NA treatments
    * (UT-R1..UT-R5 signed BOUNDED). W11-EV-AUTO-E06 (2026-12-23, SS16.649) entered sector.auto with
-   * 12 sealed carmaker observations. Rewritten to pin the EXACT
+   * 12 sealed carmaker observations. W11-EV-MATERIALS-E06 (2026-12-23, SS16.658) entered sector.materials
+   * with 17 sealed observations and the MM-006 waiver. Rewritten to pin the EXACT
    * post-entry posture, which is the stronger claim — it asserts not merely that the gate is still
    * open, but precisely which engines crossed and on what basis.
    */
-  assert.equal(gate.enginesEntered, 8);
+  assert.equal(gate.enginesEntered, 9);
   assert.equal(gate.enginesVerified, 0, 'entry is not verification');
   assert.equal(gate.registryEligible, 0);
   assert.equal(gate.routingEligible, 0);
@@ -190,7 +192,7 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets, Energy, Ins
   assert.match(gate.gateOutcome, /IN PROGRESS/);
 
   const entered = gate.engines.filter((engine: any) => engine.entered === true);
-  assert.deepEqual(entered.map((engine: any) => engine.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.utilities']);
+  assert.deepEqual(entered.map((engine: any) => engine.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.materials', 'sector.utilities']);
 
   const hospitality = gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')! as any;
   assert.equal(hospitality.entryCriteriaSatisfied, '8 / 8');
@@ -246,10 +248,10 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets, Energy, Ins
     /* Gate Rev 7 (Phase 0) / Rev 8 (CM E-06 entry) / Rev 10 (insurance E-06 entry): healthcare
      * entered on 2026-12-21 (W11-EV-HEALTHCARE-E06), capital-markets on 2026-12-22
      * (W11-EV-CAPITAL-MARKETS-E06) and insurance on 2026-12-22 (W11-EV-INSURANCE-E06);
-     * utilities entered at Gate Rev 11 (SS16.640). Gate Rev 12 enrols materials and Rev 15 telecom, blocked by E-06 alone
-     * (no corpus yet and no declared residual) — evidence acquisition, still not paperwork. */
+     * utilities entered at Gate Rev 11 (SS16.640). Gate Rev 12 enrols materials (entered, SS16.658) and Rev 15
+     * telecom, blocked by E-06 alone (no corpus yet and no declared residual) — evidence acquisition, still not
+     * paperwork. */
     const expectedBlocking: Record<string, string[]> = {
-      'sector.materials': ['E-06'],
       'sector.telecom': ['E-06'],
     };
     assert.deepEqual(engine.blocking, expectedBlocking[engine.engineId], `${engine.engineId} is blocked by something other than evidence acquisition: ${engine.blocking.join(', ')}`);
@@ -272,7 +274,26 @@ test('W11-DE — Hospitality, Consumer, Healthcare, Capital Markets, Energy, Ins
   /* W11-DM: the candidate is a recorded, reproducible commit. */
   assert.equal(state.candidate.frozen, true);
   assert.match(state.candidate.sha, /^[0-9a-f]{7,40}$/, 'the candidate must be a commit SHA');
-  assert.equal(state.observations.length, 8);
+  assert.equal(state.observations.length, 9);
+
+  const materials = state.observations.find((entry: any) => entry.engineId === 'sector.materials');
+  const materialsDataset = JSON.parse(read(state.materialsE06Entry.frozenDatasetArtifact));
+  assert.equal(materials.realIssuerObservations, 17, 'the materials E-06 corpus is 17 company-years (SS16.658)');
+  assert.equal(materials.datasetDigest, state.materialsE06Entry.datasetDigest);
+  assert.equal(materials.datasetDigest, materialsDataset.digest);
+  assert.equal(buildMaterialsDataset().digest, materialsDataset.digest, 'the frozen set must rebuild from the intake reads');
+  const { digest: materialsDigest, ...materialsBody } = materialsDataset;
+  assert.equal(materialsDigest, digestOf(materialsBody));
+  assert.equal(new Set(materialsDataset.records.map((record: any) => `${record.identity.cin} ${record.fiscalYear}`)).size, 17);
+  assert.equal(materials.estimatedObservations, 0);
+  assert.equal(materials.bandFamiliesExercised, 6);
+  assert.deepEqual(materials.waivedBandFamilies, ['MM-006']);
+  assert.ok(materialsDataset.records.every((record: any) => record.pillars.capitalEfficiency === null && record.missingFields.join() === 'MM-006'),
+    'a waived family is never scored');
+  assert.equal(materialsDataset.audit.independent, false, 'the audit is the same agent re-checking its own read');
+  assert.equal(materials.auditSamplePercent, materialsDataset.audit.samplePercent);
+  assert.deepEqual(materials.subSegmentsExercised, ['steel', 'cement', 'aluminium', 'diversified']);
+  assert.deepEqual(e06Shortfalls('sector.materials', OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.materials')!, materials), []);
 
   const auto = state.observations.find((entry: any) => entry.engineId === 'sector.auto');
   const autoDataset = JSON.parse(read(state.autoE06Entry.frozenDatasetArtifact));
@@ -870,18 +891,18 @@ test('E-06 — the live gate reports only evidence-acquisition blockers on every
    * on 2026-12-21 and W11-EV-CAPITAL-MARKETS-E06 entered sector.capital-markets on 2026-12-22
    * (Gate Revision 8) and W11-EV-INSURANCE-E06 entered sector.insurance on 2026-12-22
    * (Gate Revision 10) and W11-EV-UTILITIES-E06 entered sector.utilities on 2026-12-22
-   * (Gate Revision 11) and sector.auto on 2026-12-23 (SS16.649), so `enginesEntered` is 8. The invariant this test exists to protect is unchanged:
+   * (Gate Revision 11), sector.auto on 2026-12-23 (SS16.649) and sector.materials the same day (SS16.658), so
+   * `enginesEntered` is 9. The invariant this test exists to protect is unchanged:
    * entry is gated by EVIDENCE ACQUISITION (E-06) alone, never by paperwork.
    */
-  assert.equal(gate.enginesEntered, 8);
+  assert.equal(gate.enginesEntered, 9);
   assert.equal(gate.certified, 0, 'entry is not certification');
 
   const unentered = gate.engines.filter((engine: any) => engine.entered === false);
-  /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials and
-   * Rev 15 sector.telecom, both blocked by E-06 alone (no corpus; no declared residual). Evidence acquisition, not paperwork. */
-  assert.deepEqual(unentered.map((engine: any) => engine.engineId), ['sector.materials', 'sector.telecom']);
+  /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials (entered, SS16.658)
+   * and Rev 15 sector.telecom, blocked by E-06 alone (no corpus; no declared residual). Evidence acquisition, not paperwork. */
+  assert.deepEqual(unentered.map((engine: any) => engine.engineId), ['sector.telecom']);
   const expectedBlocking: Record<string, string[]> = {
-    'sector.materials': ['E-06'],
     'sector.telecom': ['E-06'],
   };
   for (const engine of unentered) {

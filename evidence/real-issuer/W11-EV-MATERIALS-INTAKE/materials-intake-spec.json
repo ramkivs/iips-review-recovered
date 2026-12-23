@@ -29,7 +29,7 @@
       "nseSymbol": "TATASTEEL",
       "legalName": "Tata Steel Limited",
       "subSegment": "steel",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -40,7 +40,7 @@
       "nseSymbol": "SAIL",
       "legalName": "Steel Authority of India Limited",
       "subSegment": "steel",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -51,7 +51,7 @@
       "nseSymbol": "ULTRACEMCO",
       "legalName": "UltraTech Cement Limited",
       "subSegment": "cement",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -62,7 +62,7 @@
       "nseSymbol": "SHREECEM",
       "legalName": "Shree Cement Limited",
       "subSegment": "cement",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -73,7 +73,7 @@
       "nseSymbol": "NATIONALUM",
       "legalName": "National Aluminium Company Limited",
       "subSegment": "aluminium",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -84,7 +84,7 @@
       "nseSymbol": "VEDL",
       "legalName": "Vedanta Limited",
       "subSegment": "diversified",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25"
@@ -457,6 +457,19 @@
         },
         "appliedAs": "Each line's OD-1 figure, weighted by that year's revenue of the included lines. Aluminium, zinc, copper, lead, silver and iron ore use the Pink Sheet. Oil uses Pink Sheet Brent, because the reports price Rajasthan crude off Brent (FY25 p238, FY24 p104). Gas uses Pink Sheet liquefied natural gas, Japan, the Asian one of the three regional hubs the reports name (with Henry Hub and NBP; FY25 p239, FY24 p105); they do not say which one Vedanta's gas follows. Steel uses the OD-7 series, pig iron WPI 1314020001 and ferro alloys WPI ferrochrome 1314010002, which FACOR makes (FY25 p10). Power, Others and Metallurgical coke are left out.",
         "notCovered": "NALCO also sells alumina; its aluminium subsector series is the Pink Sheet aluminium price."
+      },
+      {
+        "id": "OD-10",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.658",
+        "ruling": "Archetype `integrated` for all six issuers.",
+        "chosenFrom": {
+          "question": "The agent asked about each issuer's archetype after showing a preview of the scores.",
+          "option": "`integrated` for all six, as each runs from mine to product. The PA replied \"go\"."
+        },
+        "appliedAs": "issuers[].archetype. Only `producer` changes a score, by multiplying the risk weight by 1.1.",
+        "notCovered": "Whether exceptional items belong in EBIT and EBITDA. The inputs stay as the qualification mapping defines them, from reported profit before tax."
       }
     ]
   },

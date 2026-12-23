@@ -117,7 +117,7 @@
             "preferenceCapital": {
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
-              "page": 251,
+              "page": 252,
               "reason": "\"The Company has only one class of equity shares having par value of ₹ 5 each.\" Authorised and issued capital are equity only."
             },
             "investmentsInAssociatesAndJointVentures": {
@@ -501,7 +501,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 227,
-              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only."
+              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only. Printed: \"Authorised preference share capital\"; under \"B) Issued, subscribed and paid up\" the only line is \"Equity shares of ₹1 each with voting rights\", \"Total 391 391 372 372\"."
             },
             "investmentsInAssociatesAndJointVentures": {
               "presence": "PRESENT",
@@ -889,7 +889,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 265,
-              "reason": "No current-investments line on the balance sheet (p230). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 313.70, which is the whole of the non-current investments note before impairment (p249)."
+              "reason": "No current-investments line on the balance sheet (p230). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 313.70, which is the whole of the non-current investments note before impairment (p249). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p230); the only investments row of the financial-instruments table is \"Equity instruments - 313.70 - - 239.79 -\"."
             },
             "otherBankBalances": {
               "presence": "PRESENT",
@@ -907,7 +907,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 254,
-              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue."
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
             },
             "investmentsInAssociatesAndJointVentures": {
               "presence": "PRESENT",
@@ -1015,7 +1015,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 302,
-              "reason": "No current-investments line on the balance sheet (p266). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 375.57, which is the whole of the non-current investments note before impairment (p286)."
+              "reason": "No current-investments line on the balance sheet (p266). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 375.57, which is the whole of the non-current investments note before impairment (p286). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p266); the only investments row of the financial-instruments table is \"Equity instruments - 375.57 - - 313.70 -\"."
             },
             "otherBankBalances": {
               "presence": "PRESENT",
@@ -1033,7 +1033,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 291,
-              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue."
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
             },
             "investmentsInAssociatesAndJointVentures": {
               "presence": "PRESENT",
@@ -1142,7 +1142,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 308,
-              "reason": "No current-investments line on the balance sheet (p270). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 516.99, which is the whole of the non-current investments note before impairment (p292)."
+              "reason": "No current-investments line on the balance sheet (p270). The financial-instruments table shows the only investments are equity instruments at fair value through OCI, 516.99, which is the whole of the non-current investments note before impairment (p292). Printed: balance-sheet current financial assets are \"(i) Trade receivables\", \"(ii) Cash and cash equivalents\", \"(iii) Bank balances other than (ii) above\", \"(iv) Loans\" and \"(v) Other financial assets\" (p270); the only investments row of the financial-instruments table is \"Equity instruments - 516.99 - - 375.57 -\"."
             },
             "otherBankBalances": {
               "presence": "PRESENT",
@@ -1160,7 +1160,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 297,
-              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue."
+              "reason": "The share capital note shows authorised capital of equity shares of Rs 10 only, so there is no preference capital to issue. Printed: \"Authorised capital\", \"(5000000000 equity shares of ₹10 each) 5000.00 5000.00\"; \"Issued and subscribed capital & fully paid-up\", \"(4130525289 equity shares of ₹10 each fully paid up) 4130.53 4130.53\"."
             },
             "investmentsInAssociatesAndJointVentures": {
               "presence": "PRESENT",
@@ -1997,7 +1997,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 256,
-              "reason": "The balance sheet prints '-' for current borrowings at 31.03.2026 (Note 20)."
+              "reason": "The balance sheet prints '-' for current borrowings at 31.03.2026 (Note 20). Printed: \"(i) Borrowings 20 - 124.22\"."
             },
             "borrowingsNonCurrent": {
               "presence": "NIL_BY_DISCLOSURE",
@@ -2173,7 +2173,7 @@
               "presence": "NIL_BY_DISCLOSURE",
               "value": null,
               "page": 28,
-              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only."
+              "reason": "Note 15: preference shares are authorised, but the issued, subscribed and paid-up capital is equity shares only. Printed: \"Authorised preference share capital\"; under \"B) Issued, subscribed and paid up\" the only line is \"Equity shares of ₹1 each with voting rights\", \"Total 372 372 372 372\"."
             },
             "investmentsInAssociatesAndJointVentures": {
               "presence": "PRESENT",

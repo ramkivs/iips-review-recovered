@@ -1,6 +1,21 @@
 # Materials (`IES-020`) `E-06` filing intake
 
-**Status: all 22 files are in custody: the 17 annual reports (read once), the three price files, the Pink Sheet and the WPI series (tracker §16.655). `MM-001` is derived for all 17 company-years (§16.656). Reserve life is waived until 2027-12-23 (`OD-4`, §16.657).** Nothing is scored or frozen. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656, §16.657).
+**Status: frozen and entered at `E-06` (tracker §16.658), not yet verified.** 17 company-years are built from 22 files in custody: 17 annual reports (read once), three price files, the Pink Sheet and the WPI series. `materials-intake-spec.json` holds the rules and the rulings (§16.650, §16.654, §16.656–§16.658).
+
+## Frozen dataset
+
+`docs/integration/artifacts/w11-de-2026-12-04/materials-e06-frozen-dataset.json`. Every issuer is scored as `integrated` (`OD-10`), without capital efficiency (`OD-4`).
+
+| Issuer | FY24 | FY25 | FY26 |
+| :--- | :--- | :--- | :--- |
+| Tata Steel | 53.2 Hold | 61.6 Accumulate | 70.6 Buy |
+| SAIL | 68.6 Accumulate | 63.9 Accumulate | 67.5 Accumulate |
+| UltraTech | 81.8 Strong Buy | 71.4 Buy | 71.4 Buy |
+| Shree Cement | 81.0 Strong Buy | 67.8 Accumulate | 72.8 Buy |
+| National Aluminium | 75.3 Buy | 84.1 Strong Buy | 83.6 Strong Buy |
+| Vedanta | 82.4 Strong Buy | 84.5 Strong Buy | |
+
+**Exceptional items are included**, because EBIT and EBITDA start from reported profit before tax. Without them only two scores change, and both change verdict: Tata Steel FY24 becomes 60.9 (Accumulate) and SAIL FY24 72.2 (Buy). No ruling has been made. `materials-exceptional-items.json` holds the printed items, and each record carries the figure without them.
 
 ## Issuers
 
@@ -76,7 +91,7 @@ For each fiscal year, the share of the 60 monthly prices ending in March that ar
 
 ## Reads
 
-`materials-extraction.json` holds one read per report (`OD-5`), with PDF page numbers. Choices worth checking, most also noted beside the value:
+`materials-extraction.json` holds one read per report (`OD-5`), with PDF page numbers. `materials-price-reads.json` holds the closing prices read from the three price files. Choices worth checking, most also noted beside the value:
 
 - **Shree Cement production is India only** (33,976, 33,520 and 33,380 kt), by PA ruling `OD-6`. The output of its UAE subsidiary is not printed. The `MM-002` cement bands change at 35,000 kt: India alone scores 75, and a total of 35,000 or more would score 90.
 - UltraTech production is the group grey-cement figure (115.84, 131.64 and 148.85 MMT). The narrower India and standalone figures printed alongside fall in the same band.
@@ -113,11 +128,18 @@ The PA waived it on 2026-12-23 for twelve months, to 2027-12-23.
 cd iips-platform
 npx tsx scripts/w11-ev-materials-intake-check.ts
 npx tsx scripts/w11-ev-materials-mm001.ts
+npx tsx scripts/w11-ev-materials-corpus.ts
 ```
 
 In a clone without the evidence branch, run `git fetch origin evidence/materials-intake-raw` first.
 
-The first covers custody, the reads and the count floors. It does not check band-family coverage (`V-09`); that belongs to the corpus step, which is not written yet. The second re-derives `MM-001` from the recorded series values. It does not re-read the two spreadsheets, because the platform has no spreadsheet reader: they were read with `openpyxl` and `xlrd`, the Pink Sheet values were matched against the file's raw XML, and the steel and cement groups against the earlier extract.
+The first covers custody, the reads and the count floors. The second re-derives `MM-001` from the recorded series values. It does not re-read the two spreadsheets, because the platform has no spreadsheet reader: they were read with `openpyxl` and `xlrd`, the Pink Sheet values were matched against the file's raw XML, and the steel and cement groups against the earlier extract.
+
+The third rebuilds the frozen dataset and checks that each band family is exercised on both sides of a threshold. The gate test fails if the rebuild differs from the committed file.
+
+## Audit of the read
+
+The agent re-checked its own read, so this is not an independent audit. Six of the 17 records (35 %) were matched line by line against the pinned files, and every figure agreed. One page citation was wrong and is corrected (National Aluminium FY25 preference capital, p251 to p252). Nine nil records now quote the printed lines.
 
 ## PA rulings (2026-12-23)
 
@@ -132,10 +154,11 @@ The first covers custody, the reads and the count floors. It does not check band
 | OD-7 | Steel series: the WPI long and flat mild-steel groups together, by their index weights |
 | OD-8 | Cement series: the WPI cement, lime and plaster group |
 | OD-9 | Vedanta basket: every priced revenue line except power |
+| OD-10 | Archetype `integrated` for all six issuers |
 
 ## Still open
 
 | Question | Needed by |
 | :--- | :--- |
-| Each issuer's archetype. Proposed: `integrated` for all six, as each runs from mine to product. Only `producer` changes a score, multiplying the risk weight by 1.1 | scoring |
-| At least 20 % of inputs re-derived with 100 % agreement (`E-06`, `V-09`). The agent will do this at freeze time and record it as its own re-check | corpus freeze |
+| Whether exceptional items belong in EBIT and EBITDA. Two verdicts depend on it | verification |
+| The exit criteria `V-01` to `V-13`, and whether the agent's re-check is enough for the audit in `V-09` | verification |

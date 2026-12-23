@@ -30062,4 +30062,13 @@ Next free line: §16.648.
 
 ## 16.657 — Materials (IES-020): reserve-life waiver built (PA session reply, 2026-12-23): OD-4 expires on 2027-12-23, twelve months after the ruling. The E-06 floor check (MATERIALS_MM006_WAIVER in scripts/lib/w11deGate.ts) now accepts a materials set that declares MM-006 waived, is sealed by that date and exercises the other six band families; no other engine or family changes, and the published gate artefacts are unaffected. No waivers.ts entry was added, because Materials v3.0.0 has no qualification profile to read one. main (b629d4f2, Auto #899) was merged first, and the Materials entries were renumbered §16.650–§16.656 because Auto had taken §16.649. PA instruction: this is a single-user application for personal use only, with no distribution or production, and governance is to be kept simple. Agent application, not a PA ruling: the source pages and download dates of the files are no longer asked for, and stay unrecorded. No score is recorded and nothing is frozen; Materials stays NOT ENTERED.
 
-Next free line: §16.658.
+## 16.658 — Materials (IES-020) v3.0.0 entered at E-06, 17 company-years (PA session reply "go", 2026-12-23)
+
+- `E-06`: Tata Steel, SAIL, UltraTech, Shree Cement and National Aluminium FY24–FY26 and Vedanta FY24–FY25 are frozen under dataset `02fcb014b58b937a806473647507de6b78a6638f79a22eceb22e0adde4c7e716`. `sector.materials` is ENTERED under `PA-W11-VER-01` Gate Revision 15. This is a state-only entry: the gate digest stays `a395d72cd4befb32d2a9b428a11523945504e61dae62c0d2a7b830c35d1cc96e`. Nine of ten engines are entered; `sector.telecom` remains NOT ENTERED.
+- `OD-10`: archetype `integrated` for all six issuers.
+- Scores run from 53.2 (Tata Steel FY24, Hold) to 84.5 (Vedanta FY25, Strong Buy). Inputs follow the qualification mapping, so EBIT and EBITDA include exceptional items. Without them two verdicts change: Tata Steel FY24 is 60.9 (Accumulate) instead of 53.2 (Hold), and SAIL FY24 is 72.2 (Buy) instead of 68.6 (Accumulate). No ruling has been made on this.
+- `MM-006` is waived (`OD-4`), so no record scores capital efficiency. The other six families are each exercised on both sides of a threshold.
+- Audit, by the agent on its own read and not independent: 6 of 17 records matched line by line against the pinned filings (35 %), with every figure agreeing. One page citation was wrong and is corrected (National Aluminium FY25 preference capital, p251 to p252), and nine nil records now quote the printed lines.
+- Not adjudicated: `V-01` to `V-13` are open, the registry stays `PENDING_VERIFICATION`, and nothing is CERTIFIED or routable. No entry was added to `wave3-e06-corpus-spec.json`, which covers the four Wave-3 engines only.
+
+Next free line: §16.659.

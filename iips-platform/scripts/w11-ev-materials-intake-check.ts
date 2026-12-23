@@ -20,4 +20,4 @@ if (report.violations.length > 0) {
   for (const violation of report.violations) console.error(`  x ${violation}`);
   process.exit(1);
 }
-console.log('PASS — intake consistent (nothing scored, nothing frozen)');
+console.log('PASS — intake consistent (this check scores and freezes nothing)');

@@ -19,7 +19,7 @@ if (process.argv.includes('--write')) {
   writeFileSync(path, text);
   console.log(`wrote ${path}`);
 } else if (existsSync(path) && readFileSync(path, 'utf8') === text) {
-  console.log('PASS — the recorded MM-001 matches the re-derivation (an input only; nothing scored, nothing frozen)');
+  console.log('PASS — the recorded MM-001 matches the re-derivation (an input only; this script scores and freezes nothing)');
 } else {
   console.error('FAIL — materials-mm001.json differs from the re-derivation');
   process.exit(1);
