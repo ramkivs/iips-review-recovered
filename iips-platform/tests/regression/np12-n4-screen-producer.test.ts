@@ -1180,7 +1180,7 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Insurance verification (SS16.638, 2026-12-22, PA-W11-VER-01 Rev 10): sector.insurance flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR insurance-2026-12-22 (VERIFIED WITH LIMITATIONS; IN-R1 bound 0 / IN-R2 bound 5.4 / IN-R3 bound 13.5 / IN-R4 bound 7.6 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Utilities verification (SS16.640, 2026-12-22, PA-W11-VER-01 Rev 11): sector.utilities flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR utilities-2026-12-22 (VERIFIED WITH LIMITATIONS; UT-R1 bound 4.6 / UT-R2 bound 7.7 / UT-R3 bound 4.5 / UT-R4 bound 8.3 / UT-R5 bound 3.3 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All seven v3 entries VERIFIED.
     // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
-    // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 13): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
+    // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     approvedBlob: '629883d428a21cc376b85f3ded92965fe783f475',
   },
   {

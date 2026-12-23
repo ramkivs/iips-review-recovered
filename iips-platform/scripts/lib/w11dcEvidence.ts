@@ -3041,9 +3041,9 @@ export function buildPinManifestCurrentV18(): PinManifestRev5 {
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
     revision: 18 as const,
-    workItem: 'W11-DE-PA-W11-VER-01-REV13' as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV14' as const,
     date: EVIDENCE_DATE,
-    status: 'MEMBERSHIP — AUTO V3.0.0 ADMITTED / PA-W11-VER-01 REV 13 / ACCEPTANCE REV 14' as const,
+    status: 'MEMBERSHIP — AUTO V3.0.0 ADMITTED / PA-W11-VER-01 REV 14 / ACCEPTANCE REV 14' as const,
     supersedes: {
       digest: REV17_RATIFIED_DIGEST,
       path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json',
@@ -3064,8 +3064,8 @@ export function buildPinManifestCurrentV18(): PinManifestRev5 {
     appliedChanges: [
       'Revision 18 adds three paths to the 25 of Revision 17 and moves no earlier blob: AutoScoreEngineV3.ts, AutoCalibrationV3.ts and automobile-calibration-3.0.0.json',
       'PA-W11-SCORE-09: AU-007 is not read (PA-PH-A-18), so profitability is 100% AU-004; the segment is required; a supplier omits valuation (PA-B4-NA-01); a missing AU-002 and a negative AU-008 are refused; the loader refuses a reinstated AU-007 family',
-      'issued as the companion manifest to Acceptance Evidence Revision 14 and Ratified Score Ladder Revision 12 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/',
-      'accompanies PA-W11-VER-01 Gate Revision 13 (sector.auto enrolled, NOT ENTERED; Revision 12 archived byte-for-byte)',
+      'issued as the companion manifest to Acceptance Evidence Revision 14 and Ratified Score Ladder Revision 12 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 14 (sector.auto enrolled, NOT ENTERED; Revision 13 archived byte-for-byte)',
       'accompanies the EngineRegistry.ts sector.auto v3.0.0 entry and the EngineApiAdapter.ts AutoEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
       'Revision 17 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves by this manifest',
@@ -3084,7 +3084,7 @@ export function buildPinManifestCurrentV18(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV18` and `scripts/w11-de-rev13-evidence.ts`), */
+/* (see `buildPinManifestCurrentV18` and `scripts/w11-de-rev14-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -3094,7 +3094,7 @@ export function buildPinManifestCurrentV18(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-a13-pin-manifest-rev18.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

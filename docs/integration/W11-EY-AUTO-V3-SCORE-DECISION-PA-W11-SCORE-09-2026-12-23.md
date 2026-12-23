@@ -28,12 +28,12 @@ qualification. It introduces **no new threshold and no new score value**.
 | D2 | `v3.0.0` does not read `AU-007` (`PA-PH-A-18`) | scorer, calibration, loader |
 | D3 | `AU-002` accepts a disclosed consolidated percentage, or output ÷ installed capacity for the same plants and period, including a chartered engineer's certificate published with a prospectus. **Capacity is the installed capacity at the fiscal year end, for every issuer** (§2.1). Later-dated capacity, single-process utilisation and press figures do not qualify | `mapping.ts` (`v2` profile and `v3` note) |
 | D4 | A missing `AU-002` is refused, never renormalised | scorer |
-| D5 | `V-12` is judged field by field for Auto; composite changes are reported with their cause | Gate Revision 13 |
+| D5 | `V-12` is judged field by field for Auto; composite changes are reported with their cause | Gate Revision 14 |
 | D6 | A supplier's valuation pillar is omitted and the other weights are divided by 0.90; the possible rise against `v1.0.0` is disclosed (§5) | scorer |
 | D7 | Segment must be `oem` or `supplier`; `AU-001` is required for an OEM and refused for a supplier; a negative `AU-008` is refused and zero is valid; no leverage override | scorer |
 | D8 | `AU-001` is production only. An issuer that discloses only dispatches is missing it | `mapping.ts`, `operatingMetrics.ts` |
 | D9 | `AU-005` is the domestic unit share in the issuer's main SIAM category, quoted in an issuer filing. For a supplier it is a named product market with a primary source. Anything else is missing. A company-defined niche never qualifies | `E-06` corpus rule |
-| D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families. **Revised 2026-12-23: the first freeze is carmakers (`oem`) only** (§6.3). It first required both segments and one genuine NOT_APPLICABLE | Gate Revision 13 |
+| D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families. **Revised 2026-12-23: the first freeze is carmakers (`oem`) only** (§6.3). It first required both segments and one genuine NOT_APPLICABLE | Gate Revision 14 |
 | D11 | On `v1.0.0`, `AU-002` stays `CONFLICT` and `AU-007` stays `UNMAPPED`. The `AU-006` approval is final | `mapping.ts`, reconciliation |
 | D12 | Opt-in `apiVersion: '3.0'`, `PENDING_VERIFICATION`, live flags off | registry, adapter |
 
@@ -89,7 +89,7 @@ The supplier rise comes only from omitting the valuation pillar. If `v1.0.0` is 
 lowest band, an OEM composite can rise too, because `v3.0.0` no longer reads that field. `V-12` must report
 both effects on the frozen corpus.
 
-## 6. The two source checks made before Gate Revision 13
+## 6. The two source checks made before Gate Revision 14
 
 ### 6.1 Supplier `AU-002`
 
@@ -153,12 +153,22 @@ a market share and a check of the R&D scope.
 **To bring suppliers in later:** find one complete row, revise the floor under a new gate revision, and freeze a
 new set.
 
-### 6.4 Conflict this creates: exit criterion `V-04`
+### 6.4 Exit criterion `V-04` for the carmakers-only freeze
 
-`V-04` needs at least one real issuer with a legitimately absent input, to prove renormalisation on real data. A
-carmaker has none. **The carmaker set can therefore be frozen and can enter the gate, but cannot pass `V-04` as
-written.** `V-04` has not been changed. Before adjudication the Principal must either limit `V-04` for the
-carmakers-only record, leaving supplier renormalisation unproved, or wait for a supplier observation.
+`V-04` asks for a real issuer with a legitimately absent input, to prove renormalisation on real data. A carmaker
+has none, so a carmakers-only set could not pass it as written. The Principal ruled on 2026-12-23: "V-04: limit to
+OEMs for this freeze and note supplier scoring is unverified; don't block on suppliers."
+
+Gate Revision 14 applies this as a clause for `sector.auto` only. In place of the real NOT_APPLICABLE, on at
+least one frozen real carmaker observation:
+
+- all seven inputs are present and every pillar is scored;
+- removing any one input, or declaring `AU-001` NOT_APPLICABLE, makes the engine refuse;
+- the pillar weights sum to 1, and the composite equals the hand computation to 1e-9.
+
+**Supplier scoring is unverified**, including its NOT_APPLICABLE handling and the renormalisation that can raise a
+composite by up to 4.33 (§5). The verification record must say so as a limitation. A later set containing a
+supplier is judged by the common `V-04` rule.
 
 ## 7. Open before the `E-06` corpus is frozen
 
@@ -169,9 +179,9 @@ carmakers-only record, leaving supplier renormalisation unproved, or wait for a 
    output and capacity.
 5. Collect at least 12 carmaker company-years over 2 fiscal years, each with a market share from an issuer filing.
 
-Open before verification, not before the freeze: the `V-04` ruling (§6.4).
+The `V-04` ruling is also settled (§6.4); it applies when Auto is adjudicated, not at the freeze.
 
 ---
 
 *Files: `AutoScoreEngineV3.ts`, `AutoCalibrationV3.ts`, `automobile-calibration-3.0.0.json`. Plan: `W11-EX`.
-Gate: `PA-W11-VER-01` Revision 13. Tracker: §16.642.*
+Gate: `PA-W11-VER-01` Revision 14. Tracker: §16.643.*

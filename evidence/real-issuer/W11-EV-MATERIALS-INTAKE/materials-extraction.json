@@ -1,0 +1,26 @@
+{
+  "extractionId": "W11-EV-MAT-EXTRACTION-001",
+  "recordShape": {
+    "slotId": "MAT-<symbol>-<FY>",
+    "identity": {
+      "cin": "",
+      "isin": "",
+      "lei": null
+    },
+    "reads": [
+      {
+        "reader": "",
+        "values": {
+          "<field>": {
+            "presence": "PRESENT | NIL_BY_DISCLOSURE | MISSING | NOT_APPLICABLE",
+            "value": null,
+            "unit": "",
+            "page": null,
+            "reason": ""
+          }
+        }
+      }
+    ]
+  },
+  "records": []
+}

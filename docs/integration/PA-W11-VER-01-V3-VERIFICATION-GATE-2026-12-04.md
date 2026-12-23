@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto` at calibration `v3.0.0` — nine engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, and auto at Revision 13, 2026-12-23; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto` at calibration `v3.0.0` — nine engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, and auto at Revision 14, 2026-12-23; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -684,28 +684,64 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials` (`E-06`) is **`NOT ENTERED`**. Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification; registry eligibility (`W-R2`) and routing (`W-R5`) are unaffected.
 
-## Revision 13 (2026-12-23 — Auto Enrolment)
+## Revision 13 (2026-12-23 — Materials `V-12`, plan decision D4)
 
-- **Authority:** `PA-W11-SCORE-09` (`W11-EY`), rulings D1–D12, applying `PA-PH-A-18` and `PA-B4-CAL-055` (tracker §16.642). This revision enrols the ninth engine. It enters, certifies and routes nothing.
-- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`4fbaca87095a26ba0322be3c368c952c87c01c2d002ca37e5e20591f54336ab8`** (`revision: 13`).
-- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`3d8291bb5d9fe9e870a15a2db701a135695b9b9f1dbb93a9328ec73245a545cc`** (`gateRevision: 13`).
-- **Superseded Revision 12 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`**. Earlier revisions and the Revision-2 waiver remain immutable.
-- **Live acceptance evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json` — digest `6c921aeb55ecbd250a112779ab1efba357dcf593aab4d7deaa87ef274c3cd79d` (`99/99 PASS` = 11 criteria × 9 engines; `60` band families; `29` NOT_APPLICABLE paths).
-- **Live pin manifest (Revision 18):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-a13-pin-manifest-rev18.json` — digest `0a64f012f60de729d3015fb90f6dda237d0de6658c3580a97b893e35015d19ed` (`28` entries, `0` barrels). Adds `AutoScoreEngineV3.ts`, `AutoCalibrationV3.ts` and `automobile-calibration-3.0.0.json`; no existing pin moved. Supersedes frozen Revision 17 `5537d5ee…`.
-- **Live score ladder (Revision 12):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/ratified-score-ladder-rev12.json` — digest `1d750af61cd37e4e7fd08b29581a1e6c9e7d905c43bf624a3d82b70d35dceafd`. Adds `sector.auto`.
-- **Live validation evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/validation-evidence-rev14.json` — digest `ea91169d2361797de637d8e76f1e065ed5ad109ed15855fc0606e97315dc8e97`.
+- **Authority:** plan decision D4, approved with D1–D7 on 2026-12-22 (`PA-W11-SCORE-08` §5) and applied on the PA's Phase 3 instruction (tracker §16.642). It changes how `V-12` is judged for `sector.materials`. It enters, verifies, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`2d6134837e61777da17358261c4feda05b69aa56a976b082736b70af3c1599ef`** (`revision: 13`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`3d8291bb5d9fe9e870a15a2db701a135695b9b9f1dbb93a9328ec73245a545cc`** (`gateRevision: 13`). Filled records of earlier revisions are preserved byte-identical as history.
+- **Superseded Revision 12 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`** (`revision: 12`). Earlier revisions and the Revision-2 waiver remain immutable.
+- **Basis:** unchanged from Revision 12. No acceptance, validation, ladder or manifest artifact is re-emitted and no file under `iips-platform/src/` changes.
 - **State re-point:** `verification-state.json` advances `revision: 12 → 13` with one note sentence. No observation, disposition, role or entry block changed.
 
-### Summary of Revision 13 changes (vs Revision 12)
+### `V-12` for `sector.materials`
+
+The common rule is unchanged for the seven other engines. For materials, "no observation scores higher" is replaced by the following, run by `iips-platform/scripts/lib/w11deMaterialsV12.ts`:
+
+1. No `v3.0.0` cell is higher than its `v1.0.0` cell on `MM-001`, `MM-003`, `MM-005` or `MM-006`. Each of these ladders is probed at every boundary, not only at the observed values.
+2. Each observation's composite difference is attributed to the changes below, applied cumulatively in this order. The `v1.0.0` engine must equal the starting point, and the `v3.0.0` engine must equal the end point cell by cell, pillar by pillar and at the composite.
+
+| Step | Change | Instrument | May raise |
+| :-: | :--- | :--- | :-: |
+| 1 | `MM-007` removed | `PA-PH-A-19`, `PA-W11-SCORE-08` §2 | yes |
+| 2 | `MM-002` subsegment volume ladders | `PA-B4-CAL-059`, `PA-W11-SCORE-08` §4 | yes |
+| 3 | `MM-004` ROCE ladder | `PA-PH-A-06` §12.1(2) boundaries, `PA-W11-SCORE-01` scores | yes |
+| 4 | `MM-005` ladder `3/8/9` → `3/5/9` | `PA-W11-SCORE-08` §4 | no |
+| 5 | `MM-008` subsegment EV/EBITDA ladders | `PA-PH-A-06` §12.1(1) binding, `PA-W11-SCORE-06` values | yes |
+| 6 | Valuation = 100% `MM-008` | `PA-B4-CAL-059` (`59-Pillar-1`) | yes |
+| 7 | Pillar renormalisation | plan decision D4 | yes |
+
+3. If an observation's composite rose, these steps must account for the whole rise. A `v3.0.0` refusal is listed with its error and has no score to compare; `V-12` also needs at least one scored observation.
+
+Two differences are **not** on D4's list:
+
+- **`MM-005`.** `v1.0.0` breaks at 3, 8 and 9, `v3.0.0` at 3, 5 and 9. The change only lowers scores. It is attributed as its own step, so its reduction cannot absorb an unexplained rise. `PA-W11-SCORE-08` §4 ratifies the `v3.0.0` ladder that contains it and records it as carried from `v2.0.0`; no earlier instrument approving the change was located.
+- **Per-pillar rounding.** `v3.0.0` rounds each pillar before the composite; `v1.0.0` rounds only the composite. This moves a composite by at most 0.1. It is reported separately and is not a ratified change, so a rise that depends on it fails. On one set of hypothetical steel inputs the composite goes 64.9 → 65.8, and 0.1 of that is rounding.
+
+**What this rule does not bound.** Renormalisation is on the list, so an observation with missing inputs can rise a long way and still pass: with only `MM-001` = 80, a cement producer scores 22.5 under `v1.0.0` and 90 under `v3.0.0`. No minimum coverage is set (`PA-W11-SCORE-08` §6).
+
+## Revision 14 (2026-12-23 — Auto Enrolment)
+
+- **Authority:** `PA-W11-SCORE-09` (`W11-EY`), rulings D1–D12, applying `PA-PH-A-18` and `PA-B4-CAL-055` (tracker §16.643). This revision enrols the ninth engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`71e8b9aa866952794c52c73b85feb04d4baf002e6e2314e8347a3c8b472f29a6`** (`revision: 14`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`bb4eeb19ef54e933744cd1f28cfe309e39bc71829d7d1bebb89261d16c6349ad`** (`gateRevision: 14`).
+- **Superseded Revision 13 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev13-2d613483.json` — canonical digest **`2d6134837e61777da17358261c4feda05b69aa56a976b082736b70af3c1599ef`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-acceptance-evidence-rev14.json` — digest `6c921aeb55ecbd250a112779ab1efba357dcf593aab4d7deaa87ef274c3cd79d` (`99/99 PASS` = 11 criteria × 9 engines; `60` band families; `29` NOT_APPLICABLE paths).
+- **Live pin manifest (Revision 18):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json` — digest `27410f403a42aafef46f399ca93d568466e3715be62097144c825a0251dd4885` (`28` entries, `0` barrels). Adds `AutoScoreEngineV3.ts`, `AutoCalibrationV3.ts` and `automobile-calibration-3.0.0.json`; no existing pin moved. Supersedes frozen Revision 17 `5537d5ee…`.
+- **Live score ladder (Revision 12):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/ratified-score-ladder-rev12.json` — digest `1d750af61cd37e4e7fd08b29581a1e6c9e7d905c43bf624a3d82b70d35dceafd`. Adds `sector.auto`.
+- **Live validation evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/validation-evidence-rev14.json` — digest `ea91169d2361797de637d8e76f1e065ed5ad109ed15855fc0606e97315dc8e97`.
+- **State re-point:** `verification-state.json` advances `revision: 13 → 14` with one note sentence. No observation, disposition, role or entry block changed.
+- **Numbering:** this enrolment was first built as Revision 13 on `bdecf7a`. PR #891 (Materials `V-12`) merged first and took that number, so this was renumbered and every artifact regenerated on the merged source.
+
+### Summary of Revision 14 changes (vs Revision 13)
 
 | ID | Item | Change |
 | :-: | :--- | :--- |
 | — | `sector.auto` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. |
 | `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 14, Manifest Revision 18 and Ladder Revision 12. `E-03` reads `PA-W11-SCORE-09` for auto. |
-| `V-12` | Exit criterion | One clause appended for `sector.auto` (D5): the test is applied per field, and composite changes are reported with their cause. The ratified text is unchanged and still governs every other engine. |
+| `V-12` | Exit criterion | One clause appended for `sector.auto` (D5): the test is applied per field, and composite changes are reported with their cause. The ratified text and the Revision 13 `sector.materials` clause are carried verbatim; the auto clause applies to auto only. |
 | — | Observation floor | `sector.auto`: 12 observations, 2 fiscal years, 7 band families; **carmakers only** (new rule `auto-oem-only-first-freeze`: every observation is `oem`, a `supplier` is refused). No genuine NOT_APPLICABLE is required, because an `oem` cannot have one. Basis: `W11-EY` §6.3. The eight earlier floors are unchanged. |
 | — | Observation and downstream rules | The band-family rule (total `53 → 60`) and the admission rules name auto. |
-| `V-04` | Exit criterion | **Unchanged.** A carmakers-only set cannot pass it as written, because it needs a real NOT_APPLICABLE. A PA ruling is needed before auto is adjudicated (`W11-EY` §6.4). |
+| `V-04` | Exit criterion | One clause appended for `sector.auto` (PA ruling, 2026-12-23; `W11-EY` §6.4): for the carmakers-only first freeze it is judged on `oem` observations alone, with no real NOT_APPLICABLE. The record must state that supplier scoring is **unverified**. Every other engine, and any auto set containing a supplier, stays under the common rule. |
 | — | Residuals | None declared for auto. The table of 17 is unchanged. |
 
 Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): 12 carmaker company-years over 2 fiscal years; a Tata Motors year, or an `AU-006` waiver under `V-09`.

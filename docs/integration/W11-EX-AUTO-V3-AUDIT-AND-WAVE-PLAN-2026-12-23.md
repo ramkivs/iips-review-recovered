@@ -144,7 +144,7 @@ This follows the Materials sequence (PRs #887, #888, #890). Each build wave is o
 | 1c | `qualification/mapping.ts`; `contracts/operatingMetrics.ts`; regenerated mapping document; `w11-eg-check.ts` if its Auto status text changes; qualification test |
 | 2a | `auto/scoring/AutoScoreEngineV3.ts`, `auto/calibration/AutoCalibrationV3.ts`, `auto/automobile-calibration-3.0.0.json` (all new); score instrument |
 | 2b | `EngineRegistry.ts`, `EngineApiAdapter.ts`, `tests/integration/v3-auto-api.test.ts` (new) |
-| 2c | Gate Rev 13, Acceptance Rev 14, Validation Rev 14, Ladder Rev 12, Manifest Rev 18, state file |
+| 2c | Gate Rev 13 (*issued as Rev 14 after PR #891 took 13*), Acceptance Rev 14, Validation Rev 14, Ladder Rev 12, Manifest Rev 18, state file |
 | 3–4 | `scripts/w11-ev-auto-corpus.ts` (new), frozen dataset, verification record |
 
 Revision numbers assume no other engine enrols first. If one does, renumber.

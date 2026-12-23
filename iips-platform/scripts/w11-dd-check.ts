@@ -124,8 +124,8 @@ const manifestV10Frozen = JSON.parse(read(MANIFEST_V10));
  * Revision 5 stays frozen and is asserted by digest of record only. */
 /* PA-W11-VER-01 Rev 4 (2026-12-17) issues the live generation at Revision 8 (manifest Revision 13);
  * Revision 7 stays frozen in `w11-dw-2026-12-04/`. */
-const liveLadder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/ratified-score-ladder-rev12.json'));
-const liveEvidence = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json'));
+const liveLadder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/ratified-score-ladder-rev12.json'));
+const liveEvidence = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-acceptance-evidence-rev14.json'));
 const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
@@ -137,7 +137,7 @@ const freshLadder = buildScoreLadder();
  * live Revision 6 manifest — rebuilding would silently re-attribute W11-DD's measurements to W11-ED. */
 const frozenValidation = JSON.parse(read(VALIDATION_V5));
 
-/* The live acceptance evidence is Revision 14 (Gate Revision 13, nine engines: sector.auto
+/* The live acceptance evidence is Revision 14 (Gate Revision 14, nine engines: sector.auto
  * enrolled); Revisions 13, 12, 11, 10, 9, 8, 7 and 5 are frozen and asserted by digest. */
 check('Revision 14 acceptance evidence reproduces its digest', liveEvidence.digest === freshEvidence.digest, liveEvidence.digest);
 check('Revision 14 acceptance evidence reproduces byte for byte', stableStringify(liveEvidence) === stableStringify(freshEvidence));
@@ -251,7 +251,7 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
 check('manifest is Revision 18', manifest.revision === 18, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
-check('manifest status is recorded', manifest.status === 'MEMBERSHIP — AUTO V3.0.0 ADMITTED / PA-W11-VER-01 REV 13 / ACCEPTANCE REV 14', manifest.status);
+check('manifest status is recorded', manifest.status === 'MEMBERSHIP — AUTO V3.0.0 ADMITTED / PA-W11-VER-01 REV 14 / ACCEPTANCE REV 14', manifest.status);
 check('manifest carries twenty-eight entries', manifest.entries.length === 28, String(manifest.entries.length));  // Revision 18: the three Auto paths, 25 -> 28
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');

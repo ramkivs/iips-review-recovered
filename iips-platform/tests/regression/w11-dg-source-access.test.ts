@@ -278,7 +278,7 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
    * (SS16.638) entered sector.insurance under Revision 10 with 8 sealed observations, and
    * utilities E-06 (SS16.640) entered sector.utilities under Revision 11 with 12 sealed
    * observations — populated is now seven engines. Gate Revision 12 enrolled materials as an
-   * eighth v3 entry and Revision 13 auto as a ninth, neither with observations, so the populated set is unchanged. The posture assertions that
+   * eighth v3 entry and Revision 14 auto as a ninth, neither with observations, so the populated set is unchanged. The posture assertions that
    * MATTER — nothing certified, nothing routable, calibration still PENDING_VERIFICATION — are
    * unchanged and are asserted below exactly as before.
    */
