@@ -50,6 +50,8 @@ import { loadUtilitiesCalibrationV3 } from '../../src/sector-engines/utilities/c
 import { UtilitiesScoreEngineV3 } from '../../src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3';
 import { loadCapitalMarketsCalibrationV3 } from '../../src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3';
 import { CapitalMarketsScoreEngineV3 } from '../../src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3';
+import { AutoScoreEngineV3 } from '../../src/sector-engines/auto/scoring/AutoScoreEngineV3';
+import { loadAutoCalibrationV3 } from '../../src/sector-engines/auto/calibration/AutoCalibrationV3';
 import { MaterialsScoreEngineV3 } from '../../src/sector-engines/materials/scoring/MaterialsScoreEngineV3';
 import { loadMaterialsCalibrationV3 } from '../../src/sector-engines/materials/calibration/MaterialsCalibrationV3';
 import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
@@ -1128,6 +1130,18 @@ const ENERGY_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'EM-FCF-YIELD', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-5, 25] },
 ];
 
+/* Each field is probed in a pillar where every other read is held constant. AU-006 also feeds risk, and
+ * AU-001 and AU-008 also feed valuation; the ladders are the same there. */
+const AUTO_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'AU-001', field: 'AU-001', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 300000] },
+  { metricId: 'AU-002', field: 'AU-002', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'AU-003', field: 'AU-003', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-20, 50] },
+  { metricId: 'AU-004', field: 'AU-004', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-10, 40] },
+  { metricId: 'AU-005', field: 'AU-005', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'AU-006', field: 'AU-006', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [0, 20] },
+  { metricId: 'AU-008', field: 'AU-008', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 10] },
+];
+
 /* Materials has two subsegment-banded metrics. The family matrix probes their steel ladders (the base
  * observation is a steel issuer, and the id says so); the other subsegment ladders are probed by the
  * defect check, AC-10. */
@@ -1780,6 +1794,70 @@ function materialsDescriptor(): Wave3Descriptor {
   };
 }
 
+function autoDescriptor(): Wave3Descriptor {
+  const AU_OEM: Record<string, unknown> = {
+    'AU-001': 120000, 'AU-002': 80, 'AU-003': 14, 'AU-004': 12, 'AU-005': 30, 'AU-006': 6, 'AU-008': 1.8,
+  };
+  const { 'AU-001': _production, ...AU_SUPPLIER } = AU_OEM;
+  const OEM_RAW = { subSegment: 'oem' };
+  const SUPPLIER_RAW = { subSegment: 'supplier', notApplicableFields: ['AU-001'] };
+  return {
+    engineId: 'sector.auto',
+    engineClass: 'AutoScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json',
+    authorityInstrument: 'PA-W11-SCORE-09',
+    families: AUTO_FAMILIES,
+    build: () => {
+      const calibration = loadAutoCalibrationV3();
+      const engine = new AutoScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        return {
+          pillars: { ...result.pillars },
+          composite: result.composite,
+          notApplicableFields: [...result.notApplicableFields],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: AU_OEM,
+    baseRaw: OEM_RAW,
+    weightsFor: (_input, calibration) => ({ ...(calibration as unknown as { weights: Record<string, number> }).weights }),
+    weightProfiles: (calibration) => [{
+      profile: 'weights',
+      sum: round(Object.values((calibration as unknown as { weights: Record<string, number> }).weights).reduce((s, w) => s + w, 0), 6),
+    }],
+    naCases: [{ dropped: ['AU-001'], input: AU_SUPPLIER, raw: SUPPLIER_RAW }],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const without = run(baseInput, baseRaw);
+      const unread = [1, 5000].every((value) => {
+        const supplied = run({ ...baseInput, 'AU-007': value }, baseRaw);
+        return stableStringify(supplied.pillars) === stableStringify(without.pillars) && supplied.composite === without.composite;
+      });
+      const refusals: readonly { name: string; prefix: string; input: Record<string, unknown>; raw: Record<string, unknown> }[] = [
+        { name: 'no segment', prefix: 'selector-missing', input: baseInput, raw: {} },
+        { name: 'missing AU-002', prefix: 'missing-or-invalid required field AU-002', input: { ...baseInput, 'AU-002': undefined }, raw: baseRaw },
+        { name: 'supplier with AU-001', prefix: 'na-field-value-contradiction', input: baseInput, raw: SUPPLIER_RAW },
+        { name: 'negative AU-008', prefix: 'invalid-negative AU-008', input: { ...baseInput, 'AU-008': -1 }, raw: baseRaw },
+      ];
+      const accepted = refusals.filter(({ prefix, input, raw }) => {
+        try {
+          run(input, raw);
+          return true;
+        } catch (error) {
+          return !String((error as Error).message).startsWith(prefix);
+        }
+      });
+      return {
+        pass: unread && accepted.length === 0,
+        detail: `AU-007 at 1 and at 5000 leaves every pillar and the composite unchanged: ${unread}; refused: ${refusals.map((r) => r.name).join(', ')}: ${accepted.length === 0 ? 'all' : `not ${accepted.map((r) => r.name).join(', ')}`}`,
+      };
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Assembly                                                            */
 /* ------------------------------------------------------------------ */
@@ -1796,6 +1874,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     wave3Evidence(capitalMarketsDescriptor()),
     wave3Evidence(energyDescriptor()),
     wave3Evidence(materialsDescriptor()),
+    wave3Evidence(autoDescriptor()),
   ];
 
   const allCriteria = engines.flatMap((engine) => engine.criteria);
@@ -1840,7 +1919,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     classification:
       'ACCEPTANCE AND VERIFICATION EVIDENCE — PREPARATION ONLY. Established, verified and evidenced do not equal certified: no gate is passed here and no engine status changes.',
     nonClaims: [
-      'Not a certification: none of the eight engines in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.',
+      'Not a certification: none of the nine engines in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.',
       'Not a registry event: every v3.0.0 engine here was first registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.',
       'Not a qualification: no real issuer dataset has produced a resolved value for any of the eight inputs (operatingMetricRecords: 0).',
       'Not a methodology change: no row in qualification/mapping.ts, no derivation and no dataset schema is touched by this evidence.',
@@ -1860,6 +1939,9 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       { input: 'materials::MM-008', pa: 'PA-PH-A-06 §12.1(1) with PA-W11-SCORE-06', before: 'one undeclared <10 / 10-25 / 25-30 / >=30 multiple for every subsegment', after: 'EV/trailing-EBITDA ladders per subsegment', note: 'the binding is PA-PH-A-06; the ladder values are PA-W11-SCORE-06' },
       { input: 'materials::MM-007', pa: 'PA-PH-A-19 with PA-W11-SCORE-08', before: 'a 1-4 cost quartile banded ascending, so the lowest-cost producer scored 40', after: 'not read; quality is MM-001 and risk is MM-005', note: 'v1.0.0/v2.0.0 still read it' },
       { input: 'materials::MM-002', pa: 'PA-B4-NA-10 with PA-W11-SCORE-08', before: 'any subsegment could declare it NOT_APPLICABLE and lift its composite', after: 'accepted for diversified only', note: 'v3.0.0 as first built lacked the refusal v2.0.0 has' },
+      { input: 'auto::AU-002', pa: 'PA-B4-CAL-055 with PA-W11-SCORE-09', before: 'any realistic capacity utilisation scored 90 on the v1.0.0 <5 / 5-7 / 7-10 / >=10 bands', after: 'a 50% utilisation scores 40 on <60 / 60-75 / 75-85 / >=85', note: 'the bands are those of v2.0.0' },
+      { input: 'auto::AU-007', pa: 'PA-PH-A-18 with PA-W11-SCORE-09', before: 'a dealer count scored at 40% of profitability', after: 'not read; profitability is AU-004', note: 'v1.0.0/v2.0.0 still read it' },
+      { input: 'auto::AU-008', pa: 'PA-W11-SCORE-09', before: 'a negative leverage scored 90 (v2.0.0)', after: 'refused; zero is valid', note: 'no band changed' },
       { input: 'energy::fcfYield', pa: 'PA-PH-A-03 §9.1(7)', before: 'fcfYield read through EM-006-production-growth (v1.0.0/v2.0.0)', after: 'capitalEfficiency banded on EM-FCF-YIELD; growth pillar independent of fcfYield', note: 'a cash-yield was scored with a production-growth table' },
     ],
     residualScopeFlags: [
@@ -2078,6 +2160,9 @@ export function buildScoreLadder(): ScoreLadder {
     describe('sector.materials', 'MaterialsScoreEngineV3', 'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json', loadMaterialsCalibrationV3() as never, MATERIALS_FAMILIES, {
       authorityInstrument: 'PA-W11-SCORE-08',
       declaredFor: (metricId) => materialsSubsegmentDeclared()[metricId] ?? null,
+    }),
+    describe('sector.auto', 'AutoScoreEngineV3', 'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json', loadAutoCalibrationV3() as never, AUTO_FAMILIES, {
+      authorityInstrument: 'PA-W11-SCORE-09',
     }),
   ];
 
@@ -2419,6 +2504,13 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-EQ / G-3.Insurance loader: fails if the IM-007 family is absent, not four bands, or not four distinct scores; refuses a live-qualifiable or certified governance block',
   'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
     'W11-EQ / G-3.Insurance calibration declaration: the IM-007 descending family (<15:90, 15-<20:75, 20-<30:60, >=30:40) and PA-W11-SCORE-07 in governance.authority',
+  // G-3.Auto (PA-W11-SCORE-09, 2026-12-23): Revision 18 admits the Auto v3.0.0 generation.
+  'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts':
+    'G-3.Auto: AU-007 not read (PA-PH-A-18); segment required; AU-001 refused for a supplier; negative AU-008 refused; the seven v2.0.0 ladders and the pillar weights preserved',
+  'iips-platform/src/sector-engines/auto/calibration/AutoCalibrationV3.ts':
+    'G-3.Auto typed loader: refuses any profile that does not declare exactly the seven families, so AU-007 cannot be reinstated',
+  'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json':
+    'G-3.Auto calibration declaration: the seven v2.0.0 ladders and pillar weights, AU-007 family removed (PA-W11-SCORE-09)',
 });
 
 /* ------------------------------------------------------------------ */
@@ -2914,6 +3006,74 @@ export function buildPinManifestCurrentV17(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 18** — Auto v3.0.0 admitted, 2026-12-23.
+ *
+ * A **membership** revision: three Auto paths join the 25 of Revision 17 (`G-3.Auto`,
+ * `PA-W11-SCORE-09`). No earlier pinned blob moves. Revision 17 stays frozen in the rev12 directory.
+ *
+ * Nothing here certifies, qualifies or routes anything.
+ */
+export function buildPinManifestCurrentV18(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 17 artifact, never typed. */
+  const REV17_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 18 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV14' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP — AUTO V3.0.0 ADMITTED / PA-W11-VER-01 REV 14 / ACCEPTANCE REV 14' as const,
+    supersedes: {
+      digest: REV17_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV12',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-17 and Batch 4 Choice 2a)',
+      'no change to the 25 A13-pinned v3 engine or calibration files of Revision 17',
+      'no new Auto threshold or score value: the seven ladders and the pillar weights are those of v2.0.0',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 18 adds three paths to the 25 of Revision 17 and moves no earlier blob: AutoScoreEngineV3.ts, AutoCalibrationV3.ts and automobile-calibration-3.0.0.json',
+      'PA-W11-SCORE-09: AU-007 is not read (PA-PH-A-18), so profitability is 100% AU-004; the segment is required; a supplier omits valuation (PA-B4-NA-01); a missing AU-002 and a negative AU-008 are refused; the loader refuses a reinstated AU-007 family',
+      'issued as the companion manifest to Acceptance Evidence Revision 14 and Ratified Score Ladder Revision 12 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 14 (sector.auto enrolled, NOT ENTERED; Revision 13 archived byte-for-byte)',
+      'accompanies the EngineRegistry.ts sector.auto v3.0.0 entry and the EngineApiAdapter.ts AutoEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 17 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
 /* ------------------------------------------------------------------ */
 /* The LIVE generation — resolved from the artifact of record, not a   */
 /* hand-maintained constant.                                           */
@@ -2924,7 +3084,7 @@ export function buildPinManifestCurrentV17(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV17` and `scripts/w11-de-rev12-evidence.ts`), */
+/* (see `buildPinManifestCurrentV18` and `scripts/w11-de-rev14-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -2934,7 +3094,7 @@ export function buildPinManifestCurrentV17(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`
