@@ -12,6 +12,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { technologyMetrics, type TechnologyIntakeMetrics } from './lib/w11evTechnologyIntake';
+
 const root = resolve(__dirname, '../..');
 const intake = resolve(root, 'evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE');
 const json = (path: string): any => JSON.parse(readFileSync(path, 'utf8'));
@@ -40,8 +42,7 @@ try {
 
 // 2. Both reads agree on every field.
 let presentCount = 0;
-type Metrics = Record<string, Record<string, number | string>>;
-const metrics: Metrics = {};
+const metrics: Record<string, TechnologyIntakeMetrics> = {};
 const bounded: string[] = [];
 for (const record of extraction.records) {
   const [one, two] = record.reads.map((read: any) => read.values);
@@ -72,37 +73,8 @@ for (const record of extraction.records) {
     bounded.push(record.slotId);
   }
 
-  // 3. Metrics. A nil counts as zero; a missing input leaves the metric missing.
-  const v = (field: string): number =>
-    one[field].presence === 'PRESENT' ? one[field].value : one[field].presence === 'NIL_BY_DISCLOSURE' ? 0 : NaN;
-  const [, symbol, year] = record.slotId.split('-');
-  const perUnit = one.revenueFromOperations.unit === 'INR crore' ? 1e7 : 1e6;
-  const shares = v('sharesOutstanding') * (one.sharesOutstanding.unit === 'million shares' ? 1e6 : 1);
-  const marketCap = (shares * extraction.closingPrices[symbol][year].close) / perUnit;
-  const revenue = v('revenueFromOperations');
-  const ebitda = v('profitBeforeTax') + v('financeCosts') + v('depreciationAndAmortisation');
-  const debt =
-    v('borrowingsCurrent') + v('borrowingsNonCurrent') + v('leaseLiabilitiesCurrent') + v('leaseLiabilitiesNonCurrent');
-  const enterpriseValue =
-    marketCap + debt - v('cashAndCashEquivalents') - v('currentInvestments') + v('nonControllingInterest') +
-    v('preferenceCapital') - v('associatesAndJointVentures');
-  const raw: Record<string, number> = {
-    'TM-001 ebitdaMargin': (100 * ebitda) / revenue,
-    'TM-002 revenueGrowth': 100 * (revenue / v('priorYearRevenueFromOperations') - 1),
-    'TM-003 debtEbitda': debt / ebitda,
-    'TM-004 evEbitda': enterpriseValue / ebitda,
-    'TM-005 fcfYield': (100 * (v('operatingCashFlow') - v('capitalExpenditure'))) / marketCap,
-    'TM-008 grossMargin': 100 * (1 - v('costOfSales') / revenue),
-    'TM-009 rdIntensity': (100 * (v('rdExpenseRecognised') + v('rdDevelopmentCapitalised'))) / revenue,
-    'TM-010 topTenCustomers': topTen.presence === 'UPPER_BOUND' ? topTen.value : v('topTenCustomersPct'),
-    'TM-011 capexIntensity': (100 * v('capitalExpenditure')) / revenue,
-  };
-  metrics[record.slotId] = Object.fromEntries(
-    Object.entries(raw).map(([name, value]) => [
-      name,
-      Number.isFinite(value) ? value : 'missing',
-    ]),
-  );
+  // 3. Metrics.
+  metrics[record.slotId] = technologyMetrics(record, extraction.closingPrices);
 }
 
 // 4. Band coverage: a family is covered when its values fall on both sides of at least one threshold.
@@ -115,18 +87,18 @@ console.log(`two reads   : ${presentCount} printed figures in ${extraction.recor
 for (const [slot, row] of Object.entries(metrics)) {
   console.log(
     slot.padEnd(21) +
-      Object.entries(row).map(([n, x]) => `${n.split(' ')[1]}=${n.startsWith('TM-010') && bounded.includes(slot) ? 'at most ' : ''}${typeof x === 'number' ? x.toFixed(2) : x}`).join('  '),
+      Object.entries(row).map(([n, x]) => `${n.split(' ')[1]}=${n.startsWith('TM-010') && bounded.includes(slot) ? 'at most ' : ''}${x === null ? 'missing' : x.toFixed(2)}`).join('  '),
   );
 }
 console.log('\nobservations per band, low value to high');
-for (const name of Object.keys(Object.values(metrics)[0])) {
+for (const name of Object.keys(Object.values(metrics)[0]!) as (keyof TechnologyIntakeMetrics)[]) {
   if (name.startsWith('TM-009')) continue; // left out of the IT services score, decision of 2026-12-23
-  const family = name.split(' ')[0];
+  const family = name.split(' ')[0]!;
   const values = Object.values(metrics).map((row) => row[name]);
   const counts: number[] = bands[family].map(
-    (_: unknown, i: number) => values.filter((x) => typeof x === 'number' && bandOf(family, x) === i).length,
+    (_: unknown, i: number) => values.filter((x) => x !== null && bandOf(family, x) === i).length,
   );
-  const missing = Object.entries(metrics).filter(([, row]) => row[name] === 'missing').map(([slot]) => slot.slice(5));
+  const missing = Object.entries(metrics).filter(([, row]) => row[name] === null).map(([slot]) => slot.slice(5));
   console.log(
     `  ${name.padEnd(24)} ${counts.join(' / ').padEnd(16)} ${counts.filter((n) => n > 0).length > 1 ? 'covered' : 'ONE-SIDED'}` +
       (missing.length > 0 ? `; missing: ${missing.join(', ')}` : ''),

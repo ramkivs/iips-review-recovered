@@ -1,0 +1,44 @@
+{
+  "profile": "technology-calibration-3.0.0",
+  "standard": "IES-015",
+  "version": "3.0.0",
+  "subsegment": "it-services",
+  "bandScores": {
+    "TM-001": [["lt", 10, 40], ["range", 10, 20, 60], ["range", 20, 30, 75], ["gte", 30, 90]],
+    "TM-002": [["lt", 5, 40], ["range", 5, 15, 60], ["range", 15, 25, 75], ["gte", 25, 90]],
+    "TM-003": [["lt", 1.0, 90], ["range", 1.0, 2.0, 75], ["range", 2.0, 3.0, 55], ["gte", 3.0, 30]],
+    "TM-004": [["lt", 8, 90], ["range", 8, 12, 75], ["range", 12, 16, 60], ["gte", 16, 40]],
+    "TM-005": [["lt", 2, 40], ["range", 2, 4, 60], ["range", 4, 7, 75], ["gte", 7, 90]],
+    "TM-008": [["lt", 30, 40], ["range", 30, 50, 60], ["range", 50, 70, 75], ["gte", 70, 90]],
+    "TM-010": [["lt", 10, 90], ["range", 10, 25, 75], ["range", 25, 50, 60], ["gte", 50, 40]],
+    "TM-011": [["lt", 5, 90], ["range", 5, 15, 75], ["range", 15, 30, 60], ["gte", 30, 40]]
+  },
+  "weights": {
+    "quality": 0.25,
+    "growth": 0.15,
+    "risk": 0.20,
+    "profitability": 0.25,
+    "capitalEfficiency": 0.10,
+    "valuation": 0.05
+  },
+  "leverageAlert": 2.5,
+  "verdictMapping": [
+    { "min": 80, "max": 100, "verdict": "Strong Buy" },
+    { "min": 70, "max": 80, "verdict": "Buy" },
+    { "min": 60, "max": 70, "verdict": "Accumulate" },
+    { "min": 50, "max": 60, "verdict": "Hold" },
+    { "min": 40, "max": 50, "verdict": "Watch" },
+    { "min": 0, "max": 40, "verdict": "Avoid" }
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "User decision, 2026-12-23: IT services only; archetype multiplier removed; TM-009 (R&D) left out; TM-006 (recurring revenue) and TM-007 (NRR) not applicable and left out. No new threshold, score or pillar weight: all are carried from technology-calibration-1.0.0.",
+    "deviations": [
+      "TM-012 (usage growth) has no source and is not scored, so growth is TM-002 alone.",
+      "With TM-006 and TM-007 not applicable, quality is TM-008 alone.",
+      "TM-004 is EV/EBITDA for it-services. A zero or negative multiple is refused; v1.0.0 scored it as the cheapest band."
+    ]
+  }
+}

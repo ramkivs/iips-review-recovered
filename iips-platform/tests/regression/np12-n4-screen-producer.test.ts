@@ -1380,6 +1380,20 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '8a590d710ee120234a53c11bfa426850bfdddb7e',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
+/* Technology v3.0.0 (user decision, 2026-12-23): three additive files, not yet registered or at the gate, so
+ * they are pinned here and not in the manifest above. Move them there when the manifest admits them. */
+const A13_V3_UNREGISTERED_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts':
+    'd5aa31b156b49343c668bc2d7b18a821a515f2d4',
+  'iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts':
+    '79030cf1159879284b792a4901545450964dd716',
+  'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json':
+    '857189d86ce4cf95747a82ded8e84c5ec06f46b1',
+});
+const A13_V3_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
+  ...A13_W11_A13_V3_MANIFEST_PINS, ...A13_V3_UNREGISTERED_PINS,
+});
+const A13_V3_ADDITIONS = Object.freeze(Object.keys(A13_V3_ADDITIONS_PINS));
 interface A13Policy {
   readonly baseline: string;
   readonly paths: readonly string[];
@@ -1428,7 +1442,8 @@ function assertA13Policy(policy: A13Policy): void {
    * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
    * revision that silently kept a stale count still fails. */
   assert.equal(A13_W11_A13_V3_MANIFEST.length, 31, 'PA-W11-A13-V3-MANIFEST Revision 19 admits the Telecom v3.0.0 generation — 28 Revision 18 paths plus three Telecom files');
-  assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
+  assert.equal(Object.keys(A13_V3_UNREGISTERED_PINS).length, 3, 'only the three Technology v3.0.0 files may be unregistered');
+  assert.ok(A13_V3_ADDITIONS.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
 function listProtectedChanges(repoRoot: string, policy: A13Policy = A13_POLICY, cached = false): A13Change[] {
@@ -1486,8 +1501,8 @@ function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string 
       }
       continue;
     }
-    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_W11_A13_V3_MANIFEST_PINS, path)) {
-      const approved = A13_W11_A13_V3_MANIFEST_PINS[path];
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_V3_ADDITIONS_PINS, path)) {
+      const approved = A13_V3_ADDITIONS_PINS[path];
       const blob = blobIdOf(path);
       if (blob !== approved) {
         violations.push(`unapproved content of permitted W11-DB addition \"${path}\" (blob ${blob ?? 'missing'}, approved ${approved})`);
@@ -1524,7 +1539,7 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
       `A13 v2.0.0 addition ${addPath} must not exist at A13_BASELINE`,
     );
   }
-  for (const addPath of A13_W11_A13_V3_MANIFEST) {
+  for (const addPath of A13_V3_ADDITIONS) {
     assert.equal(
       a13Git(repoRoot, ['ls-tree', policy.baseline, '--', addPath]).trim(),
       '',
@@ -1544,7 +1559,7 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
     ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
     ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
-    ...A13_W11_A13_V3_MANIFEST.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_A13_V3_MANIFEST_PINS[addPath])),
+    ...A13_V3_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_V3_ADDITIONS_PINS[addPath])),
     ...a13Violations(unique, p => workingFileBlobId(repoRoot, p)),
   ];
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
@@ -1600,7 +1615,7 @@ function withA13Repository(run: (repoRoot: string) => void): void {
       [A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB],
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
       ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
-      ...A13_W11_A13_V3_MANIFEST.map((p) => [p, A13_W11_A13_V3_MANIFEST_PINS[p]] as const),
+      ...A13_V3_ADDITIONS.map((p) => [p, A13_V3_ADDITIONS_PINS[p]] as const),
     ];
     for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
@@ -1625,7 +1640,7 @@ test('A13 Git control: exact approved release-note transition, adapter addition,
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => ({ status: 'M', path: pin.path })),
       { status: 'A', path: A13_ADAPTER_PATH },
       ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
-      ...A13_W11_A13_V3_MANIFEST.map((p) => ({ status: 'A', path: p })),
+      ...A13_V3_ADDITIONS.map((p) => ({ status: 'A', path: p })),
       { status: 'M', path: A13_RELEASE_NOTES_PATH },
     ].sort((a, b) => a.path.localeCompare(b.path));
     assert.deepEqual(

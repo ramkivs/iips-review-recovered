@@ -30103,4 +30103,13 @@ Next free line: §16.650.
 - Every input for the IT services score is present for all 12. Tech Mahindra publishes its top-10 share by quarter only, so FY25 and FY26 are recorded as upper bounds (24.72 and 24.56), below the threshold of 25.
 - Open: `TM-003` (debt/EBITDA) and `TM-011` (capex) fall in one band for all 12, and `TM-006` (recurring revenue) and `TM-007` (NRR) are not disclosed by any of the four. Nothing is scored, frozen or entered at the gate.
 
-Next free line: §16.664.
+## 16.664 — Technology (IES-015) v3.0.0 scoring rules built, not registered (PA session replies, 2026-12-23)
+
+- PA decisions: IT services only; the archetype multiplier is removed. Four waivers, expiring 2027-12-23: `TM-003` (debt/EBITDA) and `TM-011` (capex) stay scored although the 12 company-years sit in one band; `TM-006` (recurring revenue) and `TM-007` (NRR) are not applicable and left out. The gate check does not read these waivers yet.
+- Built: `TechnologyScoreEngineV3`, its loader and `technology-calibration-3.0.0.json`. No threshold, score or pillar weight is new. Over all 65,536 band combinations the score and verdict equal v1.0.0 with a multiplier of 1.0.
+- Missing inputs, other subsegments, negative debt/EBITDA and an EV/EBITDA of zero or less are refused; v1.0.0 scored them.
+- Quality is now gross margin alone and growth is revenue growth alone, so gross margin carries 37.5 % of the composite; crossing its threshold of 30 moves a score by 7.5 points.
+- The 12 company-years score 53.9 (Tech Mahindra FY24, Hold) to 69.1 (Infosys FY26, Accumulate): `iips-platform/scripts/w11-ev-technology-scores.ts`.
+- Nothing is frozen, registered or entered at the gate. The three new files are pinned in the A13 guard outside the manifest until it admits them.
+
+Next free line: §16.665.
