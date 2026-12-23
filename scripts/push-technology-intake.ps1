@@ -35,7 +35,7 @@
   .\scripts\push-technology-intake.ps1 -ExtraFiles 'TECH-INFY-FY23.pdf','TECH-PRICE-20230331.zip'
 
 .EXAMPLE
-  # Download the company results releases listed in the worksheet, check them and push them.
+  # Check and push the company results releases listed in the worksheet.
   powershell -ExecutionPolicy Bypass -File scripts\push-technology-intake.ps1 -Releases
 
 .NOTES
@@ -59,8 +59,9 @@ param(
     # Files to push that the worksheet does not list (reserve issuers, FY23, fact sheets).
     [string[]]$ExtraFiles = @(),
 
-    # Work on the worksheet's releaseFiles instead of the annual reports: download any that are not in
-    # SourceDir yet, then check and push them. No manifest is used. Also downloads with -WhatIf.
+    # Push the worksheet's releaseFiles instead of the annual reports. The files may be in subfolders of
+    # SourceDir (default G:\W05_Filings\TECHNOLOGY). They are checked against the hashes in the worksheet,
+    # which came from the download manifest, so no manifest is read here.
     [switch]$Releases,
 
     # Evidence branch, and the branch it is created from the first time.
@@ -107,6 +108,9 @@ $worksheet = Get-Content -LiteralPath $worksheetPath -Raw -Encoding UTF8 | Conve
 if ($Releases) {
     if ($Manifest) { throw 'Use -Manifest or -Releases, not both.' }
     $NoManifest = [switch]$true
+    if (-not $PSBoundParameters.ContainsKey('SourceDir')) { $SourceDir = 'G:\W05_Filings\TECHNOLOGY' }
+    $pinned = @{}
+    foreach ($file in $worksheet.releaseFiles) { $pinned[$file.fileName] = $file }
     $expected = @($worksheet.releaseFiles | ForEach-Object { $_.fileName })
 }
 else { $expected = @($worksheet.expectedFiles | ForEach-Object { $_.fileName }) }
@@ -116,34 +120,6 @@ if (-not (Test-Path -LiteralPath $SourceDir -PathType Container)) {
     throw "SourceDir not found: $SourceDir (connect the drive, or pass -SourceDir)."
 }
 $SourceDir = (Resolve-Path -LiteralPath $SourceDir).ProviderPath
-
-if ($Releases) {
-    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
-    $ProgressPreference = 'SilentlyContinue'
-    $agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
-    $failed = @()
-    foreach ($file in $worksheet.releaseFiles) {
-        $target = Join-Path $SourceDir $file.fileName
-        if (Test-Path -LiteralPath $target -PathType Leaf) { continue }
-        # Download beside the target and rename only a real PDF, so a blocked page is never kept.
-        $part = "$target.part"
-        try {
-            Invoke-WebRequest -Uri $file.sourceUrl -OutFile $part -UseBasicParsing -UserAgent $agent -TimeoutSec 180
-            if (-not (Get-FirstBytes $part).Contains('%PDF-')) { throw 'the site did not return a PDF' }
-            [System.IO.File]::Move($part, $target)
-            Write-Host "Downloaded: $($file.fileName)"
-        }
-        catch {
-            $failed += "$($file.fileName)`n    $($file.sourceUrl)`n    ($($_.Exception.Message))"
-            if ([System.IO.File]::Exists($part)) { [System.IO.File]::Delete($part) }
-        }
-    }
-    if ($failed.Count -gt 0) {
-        Write-Host "`nCould not download $($failed.Count). Open each link in a browser and save it in $SourceDir under the name shown:"
-        $failed | ForEach-Object { Write-Host "  $_" }
-        if (-not $AllowPartial) { throw 'Nothing pushed. Run this again once those files are saved, or add -AllowPartial to push the rest now.' }
-    }
-}
 
 # --- 2. Manifest -------------------------------------------------------------
 if ($NoManifest -and $Manifest) { throw 'Use -Manifest or -NoManifest, not both.' }
@@ -175,6 +151,9 @@ if ($Manifest) {
     }
     Write-Host "Manifest  : $Manifest ($($rows.Count) files)"
 }
+elseif ($Releases) {
+    Write-Host 'Manifest  : hashes recorded in the worksheet'
+}
 else {
     Write-Host 'Manifest  : none (-NoManifest). Hashes below are of the files as found.'
 }
@@ -189,6 +168,14 @@ $seen = @{}
 foreach ($name in @($expected + $ExtraFiles | Select-Object -Unique)) {
     if ($name -match '[\\/]') { $problems += "${name}: give a file name, not a path"; continue }
     $path = Join-Path $SourceDir $name
+    if ($Releases) {
+        # Look in subfolders too. If a name occurs twice, use the copy that matches the recorded hash.
+        $copies = @(Get-ChildItem -LiteralPath $SourceDir -Recurse -File -Filter $name | ForEach-Object { $_.FullName })
+        if ($copies.Count -gt 0) { $path = $copies[0] }
+        foreach ($copy in $copies) {
+            if ($pinned.ContainsKey($name) -and (Get-Sha256 $copy) -eq $pinned[$name].sha256) { $path = $copy }
+        }
+    }
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         # With -AllowPartial, a file the manifest calls downloaded must still be here.
         $claimed = $rows.ContainsKey($name) -and $okStatuses -contains $rows[$name].Status
@@ -216,8 +203,12 @@ foreach ($name in @($expected + $ExtraFiles | Select-Object -Unique)) {
             if ("$($row.SHA256)" -ne $sha) { $problems += "${name}: SHA-256 differs from the manifest" }
         }
     }
+    if ($Releases -and $pinned.ContainsKey($name)) {
+        if ("$($pinned[$name].bytes)" -ne "$size") { $problems += "${name}: $size bytes, worksheet says $($pinned[$name].bytes)" }
+        if ($pinned[$name].sha256 -ne $sha) { $problems += "${name}: SHA-256 differs from the worksheet" }
+    }
     $files += @{ Name = $name; Path = $path; Repo = "$bundle/$name" }
-    Write-Host ('{0,-38} {1,12:N0} bytes  {2}' -f $name, $size, $sha)
+    Write-Host ('{0,-42} {1,12:N0} bytes  {2}' -f $name, $size, $sha)
 }
 if ($problems.Count -gt 0) { throw "Nothing pushed. Fix these first:`n$($problems -join "`n")" }
 if ($files.Count -eq 0) { throw "Nothing to push: none of the expected files are in $SourceDir." }
@@ -228,6 +219,7 @@ if ($Manifest) {
     $files += @{ Name = 'manifest'; Path = $Manifest; Repo = "$intakeDir/technology-operator-manifest$extension" }
     $checked = 'Byte counts and SHA-256 checked against the operator manifest.'
 }
+elseif ($Releases) { $checked = 'Byte counts and SHA-256 checked against the operator manifest, as recorded in the worksheet.' }
 else { $checked = 'No operator manifest was supplied.' }
 
 $oldIndex = $env:GIT_INDEX_FILE
