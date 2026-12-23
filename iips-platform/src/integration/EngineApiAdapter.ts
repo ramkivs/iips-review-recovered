@@ -80,6 +80,9 @@ import { AutoScoreEngineV3 } from '../sector-engines/auto/scoring/AutoScoreEngin
 import { AUTO_V3_FIELDS, loadAutoCalibrationV3 } from '../sector-engines/auto/calibration/AutoCalibrationV3';
 import { TelecomScoreEngineV3 } from '../sector-engines/telecom/scoring/TelecomScoreEngineV3';
 import { loadTelecomCalibrationV3 } from '../sector-engines/telecom/calibration/TelecomCalibrationV3';
+import { IndustrialsScoreEngineV3, type IndustrialsInputV3 } from '../sector-engines/industrials/scoring/IndustrialsScoreEngineV3';
+import { loadIndustrialsCalibrationV3 } from '../sector-engines/industrials/calibration/IndustrialsCalibrationV3';
+import { IndustrialsDecision } from '../sector-engines/industrials/decision/IndustrialsDecision';
 
 import {
   CERTIFIED_ENGINES,
@@ -1068,6 +1071,126 @@ export class TelecomEngineV3 implements SectorPlugin {
   onComplete(): void { /* no-op */ }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip) — Industrials IES-014   */
+/*  v3.0.0 plugin. Thin host over the pinned `IndustrialsScoreEngineV3` */
+/*  + `industrials-calibration-3.0.0` pair (generation clone of v2.0.0, */
+/*  PA-B4-NA-04 methodology identical). Unlike most v3 peers it does    */
+/*  NOT take a pure-band verdict: it reuses `IndustrialsDecision`       */
+/*  exactly as the v2.0.0 host does, so the leverage-breach and flag    */
+/*  caps (governance / defense-program / epc-overrun /                 */
+/*  order-cancellation / margin-compression) apply identically and are  */
+/*  echoed as `overridesApplied`. Capabilities stay metrics/scoring/    */
+/*  calibration (the registry entry's), as on every v3 host. The       */
+/*  scorer reads its backlog-NOT_APPLICABLE / governance-waiver         */
+/*  declarations from the input record (waivedFields merged top-level   */
+/*  by the '3.0' dispatch for this engine only); no `__naGuard` exists  */
+/*  on this generation. Registry posture is read, never asserted here.  */
+/* ------------------------------------------------------------------ */
+
+export class IndustrialsEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.industrials',
+    sectorFamily: 'Industrials',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.industrials',
+    sectorFamily: 'Industrials',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-014 v3.0' },
+  };
+
+  private readonly calibration = loadIndustrialsCalibrationV3();
+  private readonly scoreEngine = new IndustrialsScoreEngineV3(this.calibration);
+  private readonly decision = new IndustrialsDecision(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const input = raw as unknown as IndustrialsInputV3;
+    const score = this.scoreEngine.score(input);
+    // Subsegment resolution mirrors the v2.0.0 host (minus the `__naGuard`
+    // channel, which does not exist on this generation).
+    const subsegment = String(raw.subsegment ?? raw.subSegment ?? raw.segment)
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    const decision = this.decision.decide({
+      composite: score.composite,
+      subsegment,
+      debtEbitda: input.debtEbitda,
+      governance: Boolean(raw.governance),
+      orderCancellation: Boolean(raw.orderCancellation),
+      epcCostOverrun: Boolean(raw.epcCostOverrun),
+      defenseProgramFail: Boolean(raw.defenseProgramFail),
+      marginCompression: Boolean(raw.marginCompression),
+    });
+
+    const cleanMetrics: Record<string, number> = {};
+    for (const key of [
+      'ebitdaMargin',
+      'revenueGrowth',
+      'debtEbitda',
+      'evEbitda',
+      'roce',
+      'backlog',
+      'bookToBill',
+      'aftermarketShare',
+      'fcfYield',
+      'orderGrowth',
+      'operatingMargin',
+      'projectRiskExposure',
+    ] as const) {
+      const val = raw[key];
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        cleanMetrics[key] = val;
+      }
+    }
+
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      cleanMetrics,
+      { ...score.pillars },
+      decision.verdict,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict: decision.verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        waivedFields: [...score.waivedFields],
+        omittedPillars: [...score.omittedPillars],
+        overridesApplied: decision.overridesApplied,
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
   'sector.consumer': () => new ConsumerEngineV3(),
@@ -1079,6 +1202,7 @@ const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.materials': () => new MaterialsEngineV3(),
   'sector.auto': () => new AutoEngineV3(),
   'sector.telecom': () => new TelecomEngineV3(),
+  'sector.industrials': () => new IndustrialsEngineV3(),
 };
 
 export function makeRegisteredEngineV3(engineId: string): SectorPlugin {
@@ -1756,6 +1880,21 @@ export class EngineApiAdapter {
       if (req.archetype !== undefined && merged.archetype === undefined) merged.archetype = req.archetype;
       if (req.notApplicableFields !== undefined && merged.notApplicableFields === undefined) {
         merged.notApplicableFields = req.notApplicableFields;
+      }
+      // Wave 4 Order 9: `sector.industrials` v3.0.0 is the one v3 engine whose scorer
+      // reads a governance-waiver declaration (`waivedFields`) from the input record
+      // (the channel the qualification layer threads). Honour the typed top-level field
+      // the same way — inputs win, disagreement is refused, never silently merged.
+      if (req.engineId === 'sector.industrials' && req.waivedFields !== undefined) {
+        if (merged.waivedFields !== undefined) {
+          const top = [...req.waivedFields].sort();
+          const body = [...(merged.waivedFields as readonly string[])].sort();
+          if (top.length !== body.length || top.some((field, idx) => field !== body[idx])) {
+            throw new ApiValidationError(422, 'waived-guard-contradiction: request waivedFields disagrees with inputs.waivedFields');
+          }
+        } else {
+          merged.waivedFields = [...req.waivedFields];
+        }
       }
       dispatchInputs = merged;
     }

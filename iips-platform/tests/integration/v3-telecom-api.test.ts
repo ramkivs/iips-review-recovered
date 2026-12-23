@@ -100,9 +100,9 @@ test("execute '3.0': missing required input fails closed", () => {
   assert.match(String(response.reason), /missing-or-invalid required field TL-002/);
 });
 
-test("listEngines '3.0' includes sector.telecom among 9 v3.0.0 entries", () => {
+test("listEngines '3.0' includes sector.telecom among 11 v3.0.0 entries", () => {
   const list = adapter.listEngines('3.0');
-  assert.equal(list.engines.length, 10);
+  assert.equal(list.engines.length, 11);
   const telecom = list.engines.find((engine) => engine.engineId === 'sector.telecom');
   assert.ok(telecom);
   assert.equal(telecom.calibrationProfile, 'telecommunications-calibration-3.0.0');

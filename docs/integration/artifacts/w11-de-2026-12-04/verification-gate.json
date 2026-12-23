@@ -1110,7 +1110,7 @@
     },
     {
       "id": "E-05",
-      "reason": "36 version resolutions correct; unrecognised versions throw",
+      "reason": "37 version resolutions correct; unrecognised versions throw",
       "satisfied": true,
       "scope": "common"
     },

@@ -664,11 +664,11 @@ describe('W11-DD — layering and non-invasiveness', () => {
     const registry = readFileSync(resolve(PLATFORM, 'src/integration/EngineRegistry.ts'), 'utf8');
     // W11-DL / D-2 replaced an absence assertion with a STRONGER presence-and-posture one.
     assert.match(registry, /interface EngineRegistryEntryV3\b/, 'the v3 entry type must exist (PA-W11-DK-01 D-2)');
-    assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 10, 'exactly ten v3 entries (hospitality/consumer/healthcare + Wave-3 insurance/utilities/capital-markets/energy + materials + auto + telecom)');
+    assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11, 'exactly eleven v3 entries (hospitality/consumer/healthcare + Wave-3 insurance/utilities/capital-markets/energy + materials + auto + telecom + industrials — Wave 4 Order 9)');
     assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
-    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 10, 'no v3 entry may be routable');
+    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 11, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 10, '8 v2 + 2 v3 (materials enrolled PENDING at Rev 12, telecom at Rev 15; sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640); sector.auto flipped VERIFIED under VR auto-2026-12-23 (SS16.649))');
+    assert.equal(pending, 11, '8 v2 + 3 v3 (materials enrolled PENDING at Rev 12, telecom at Rev 15, industrials enrolled PENDING at Wave 4 Order 9 local build 2026-12-23 — gate enrolment held for A13 Rev 19, Phase 2V C6; sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640); sector.auto flipped VERIFIED under VR auto-2026-12-23 (SS16.649))');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {
