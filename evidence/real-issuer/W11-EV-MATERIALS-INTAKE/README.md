@@ -78,9 +78,38 @@ Set-ExecutionPolicy -Scope Process Bypass
   -Files 'MAT-TATASTEEL-FY25.pdf','MAT-ULTRACEMCO-FY25.pdf','MAT-NATIONALUM-FY25.pdf','MAT-VEDL-FY25.pdf'
 ```
 
-Keep the hash lines the script prints and send them to the agent, to compare with the pushed copies.
+Their SHA-256 and byte counts match the operator manifest (`materials-operator-manifest.json`).
 
-**The rest, later:** the same command (it adds to the same branch) without `-Files`, which picks up every `.pdf`, plus `-ExtraFiles 'MAT-PRICE-20240328.zip','MAT-PRICE-20250328.zip','MAT-PRICE-20260330.zip','MAT-SERIES-PINKSHEET.xlsx','MAT-SERIES-WPI.xlsx'`.
+**Second tranche, eleven reports (downloaded, not yet pushed).** Run in the same clone, from its root. They are named one by one because the folder also holds a `MAT-NATIONALUM-FY26.pdf` that failed (0 bytes).
+
+```powershell
+git fetch origin
+git checkout evidence/materials-intake-raw
+git pull --ff-only origin evidence/materials-intake-raw
+
+Set-ExecutionPolicy -Scope Process Bypass
+$push = @{
+  SourceDir     = 'G:\W05_Filings\MATERIALS\raw'
+  BundleDir     = 'evidence\real-issuer\W11-EV-MATERIALS-INTAKE\raw'
+  BranchName    = 'evidence/materials-intake-raw'
+  CommitMessage = 'Materials E-06 intake: eleven more reports (operator-supplied)'
+  Files         = 'MAT-TATASTEEL-FY24.pdf',
+                  'MAT-SAIL-FY24.pdf', 'MAT-SAIL-FY25.pdf', 'MAT-SAIL-FY26.pdf',
+                  'MAT-ULTRACEMCO-FY24.pdf', 'MAT-ULTRACEMCO-FY26.pdf',
+                  'MAT-SHREECEM-FY24.pdf', 'MAT-SHREECEM-FY25.pdf', 'MAT-SHREECEM-FY26.pdf',
+                  'MAT-NATIONALUM-FY24.pdf', 'MAT-VEDL-FY24.pdf'
+}
+.\scripts\push-utilities-intake.ps1 @push -WhatIf    # dry run
+.\scripts\push-utilities-intake.ps1 @push
+
+git log -1 --oneline                                 # the new commit, "eleven more reports"
+git ls-remote origin evidence/materials-intake-raw   # must start with the same id
+git checkout main
+```
+
+The script prints `Done` even when git rejects the push, so compare the two ids.
+
+**Still to download:** `MAT-TATASTEEL-FY26.pdf` (the saved `.html` only links to it), `MAT-NATIONALUM-FY26.pdf`, the three price files and the two series files.
 
 GitHub rejects files over 100 MB: tell the agent rather than compressing, which changes the hash.
 
