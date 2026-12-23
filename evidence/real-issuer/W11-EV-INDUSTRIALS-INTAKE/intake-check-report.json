@@ -1,6 +1,6 @@
 ﻿{
     "workItem":  "W11-EV-INDUSTRIALS-INTAKE",
-    "generatedAt":  "2026-12-23T23:13:48+05:30",
+    "generatedAt":  "2026-12-24T02:05:57+05:30",
     "mode":  "verify",
     "dryRun":  false,
     "sourceDir":  "G:\\W05_Filings\\INDUSTRIALS\\raw",
@@ -195,9 +195,25 @@
                   },
                   {
                       "name":  "IND-SIEMENS-FY25.pdf",
-                      "bytes":  6199134,
-                      "sha256":  "a702335f2c2d4f18d3ead4053df2fc3a9be3ad69b062bedd938f3b2551213b27",
-                      "source":  "https://www.siemens.com/applications/b09c49eb-3a14-73b3-9f71-e30e3c2dfdbd/assets/pdfs/en/Siemens_Report_FY2025.pdf",
+                      "bytes":  6821647,
+                      "sha256":  "5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1",
+                      "source":  "https://assets.new.siemens.com/siemens/assets/api/uuid:91644d9e-6f80-41c9-801e-a0306b858520/SL-Outcome-of-Board-Meeting-Nov-2025.pdf",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+                      "bytes":  175937,
+                      "sha256":  "74106e2890f573b3f98e8b775f803ca0223e0878536386a30c4fedb35b2c64f9",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+                      "status":  "OK",
+                      "manifestRow":  true
+                  },
+                  {
+                      "name":  "bhavcopy\\BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+                      "bytes":  539800,
+                      "sha256":  "4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632",
+                      "source":  "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
                       "status":  "OK",
                       "manifestRow":  true
                   }
