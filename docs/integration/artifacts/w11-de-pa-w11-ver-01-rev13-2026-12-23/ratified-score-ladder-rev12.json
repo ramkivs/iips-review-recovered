@@ -1,0 +1,1608 @@
+{
+  "consistency": {
+    "enginesUnderCommonInstrument": 3,
+    "everyEngineCarriesAnInstrument": true,
+    "instruments": [
+      "PA-W11-SCORE-01",
+      "PA-W11-SCORE-07",
+      "PA-W11-SCORE-04",
+      "PA-W11-SCORE-02",
+      "PA-W11-SCORE-05",
+      "PA-W11-SCORE-08",
+      "PA-W11-SCORE-09"
+    ],
+    "laddersMatchEmitted": true,
+    "ratifiers": [
+      "Principal / Program Authority (Ramki)"
+    ],
+    "thresholdRulings": [
+      "HM-R1",
+      "CM-R4",
+      "HC-R3"
+    ]
+  },
+  "date": "2026-12-04",
+  "digest": "1d750af61cd37e4e7fd08b29581a1e6c9e7d905c43bf624a3d82b70d35dceafd",
+  "engines": [
+    {
+      "authorityInstrument": "PA-W11-SCORE-01",
+      "calibrationFile": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "calibrationVersion": "3.1.0",
+      "emittedScores": [
+        30,
+        35,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "HospitalityScoreEngineV3",
+      "engineId": "sector.hospitality",
+      "families": [
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "HM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            3.5,
+            5
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "occupancy"
+          ],
+          "metricId": "HM-005-occupancy",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            60,
+            70,
+            80
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revpar"
+          ],
+          "metricId": "HM-007-revpar",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            3000,
+            5000,
+            8000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "gopMargin"
+          ],
+          "metricId": "HM-008-gop",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            35
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revparGrowth"
+          ],
+          "metricId": "HM-009-revpar-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            3,
+            8,
+            15
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "feeMix"
+          ],
+          "metricId": "HM-010-fee-mix",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            30,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "HM-011-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            35
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roic"
+          ],
+          "metricId": "HM-012-roic",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            6,
+            10,
+            15
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 014 (EBITDA margin), PA 017 (ROIC), owner-approved 2026-12-04",
+        "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new, so no new score value is invented. Ratified under PA-W11-SCORE-01 (W11-DD / HM-R1); certification still requires the W11 verification gate and an owner pin. v3.1.0 retains the identical 40/60/75/90 ladder and every bandScores cut; only the retired demand-quality table and its 0.3 constituent weight are gone.",
+        "certified": false,
+        "deviations": [
+          "HM-011-ebitda-margin replaces the v1.0.0 ebitdaMargin x 2 read against HM-008-gop: the input is banded once, undoubled",
+          "HM-012-roic replaces the v1.0.0 roic x 2 read against HM-009-revpar-growth: a return measure is no longer banded with a growth table",
+          "v3.1.0 (PA-W11-VER-02): demandQualityMix retired and the demandRevpar pillar re-based to RevPAR 1.0 for every business model. demandQualityBands removed. No pillar weight, band threshold or score value changed."
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "hospitality-calibration-3.0.0 (frozen; not modified). 3.0.0 remains on disk as history."
+      },
+      "ratification": {
+        "declaration": "W11-DD / HM-R1: HM-011-ebitda-margin (15 / 25 / 35) and HM-012-roic (6 / 10 / 15) ratified | PA-W11-VER-02 (2026-12-04): demandQualityMix retired; demandRevpar = RevPAR 1.0; no score value or threshold changed",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          30,
+          35,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.1.0 profile, plus the PA-W11-VER-02 demand-quality retirement",
+        "thresholdRulings": [
+          "HM-R1"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        30,
+        35,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-01",
+      "calibrationFile": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "ConsumerScoreEngineV3",
+      "engineId": "sector.consumer",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "CM-001-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revenueGrowth"
+          ],
+          "metricId": "CM-002-revenue-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            5,
+            10
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "CM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.5,
+            2.5,
+            3.5
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roic"
+          ],
+          "metricId": "CM-005-roic",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            14,
+            22
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "priceContribution"
+          ],
+          "metricId": "CM-006-pricing-power",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            30,
+            50,
+            70
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "marginResilience"
+          ],
+          "metricId": "CM-008-margin-resilience",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "peRatio"
+          ],
+          "metricId": "CM-009-valuation",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            12,
+            20,
+            32
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+        "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
+          "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified"
+      },
+      "ratification": {
+        "declaration": "W11-DD / CM-R4: CM-005-roic (8 / 14 / 22) and CM-008-margin-resilience (0.4 / 0.6 / 0.8) ratified together with the MARGIN_RESILIENCE_INDEX derivation they band",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+        "thresholdRulings": [
+          "CM-R4"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-01",
+      "calibrationFile": "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ],
+      "engineClass": "HealthcareScoreEngineV3",
+      "engineId": "sector.healthcare",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-001"
+          ],
+          "metricId": "HC-001-utilization",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            60,
+            70,
+            80
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-004"
+          ],
+          "metricId": "HC-004-profitability",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "HC-007"
+          ],
+          "metricId": "HC-007-efficiency",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            30,
+            40,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-012"
+          ],
+          "metricId": "HC-012-revenue-quality",
+          "scores": [
+            40,
+            70,
+            90
+          ],
+          "thresholds": [
+            50,
+            70
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
+        "bandScoreBasis": "The 35/40/60/70/75/90 ladder is the sector convention already published in v1.0.0; no score value is new. Thresholds are frozen v1.0.0 constants. Ratified under PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "HC-007 is read once, as trade-receivable days, by the efficiency pillar only; it no longer substitutes for HC-012 revenue quality",
+          "a missing pillar is NOT_APPLICABLE and the composite renormalises over what is present, instead of the v1.0.0 neutral defaults (occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90)"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified"
+      },
+      "ratification": {
+        "declaration": "W11-DD / HC-R3: this profile is the healthcare v3.0.0 calibration declaration that W11-DC AC-08 found missing",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+        "thresholdRulings": [
+          "HC-R3"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-07",
+      "calibrationFile": "iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        15,
+        20,
+        30,
+        40,
+        45,
+        50,
+        60,
+        65,
+        70,
+        75,
+        90
+      ],
+      "engineClass": "InsuranceScoreEngineV3",
+      "engineId": "sector.insurance",
+      "families": [
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "IM-001"
+          ],
+          "metricId": "IM-001",
+          "scores": [
+            15,
+            45,
+            65,
+            75,
+            90
+          ],
+          "thresholds": [
+            90,
+            95,
+            100,
+            105
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "IM-002"
+          ],
+          "metricId": "IM-002",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.25,
+            1.5,
+            2
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "IM-003"
+          ],
+          "metricId": "IM-003",
+          "scores": [
+            30,
+            45,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            500,
+            1000,
+            1500,
+            2000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "IM-004"
+          ],
+          "metricId": "IM-004",
+          "scores": [
+            20,
+            50,
+            70,
+            90
+          ],
+          "thresholds": [
+            0,
+            180,
+            360
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "IM-005"
+          ],
+          "metricId": "IM-005",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            70,
+            80,
+            90
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "IM-007"
+          ],
+          "metricId": "IM-007",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            20,
+            30
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "G-3.Insurance / PHASEA-IMPL-G3-INSURANCE-IM007-V3 (IM-007 only); formula and IRDAI L-22/NL-30 Total EoM basis PA-PH-A-07 §13.1(2)-(3); boundaries and scores PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08) — <15:90, 15-<20:75, 20-<30:60, >=30:40, descending, half-open",
+        "certified": false,
+        "deviations": [
+          "IM-007 band boundaries and scores are authorised by the separate decision PA-W11-SCORE-07. They were NOT approved by PA-PH-A-07, whose §13.1 Numeric Scope Limit expressly withheld both boundaries and scores pending a separate authority decision.",
+          "The v1.0.0/v2.0.0 engines compute IM-007 as `100 - min(100, 2 x value)` — an undeclared doubling and inversion that saturates at 50% and scores 0 for every expense ratio at or above 50%. That transform remains in force for those frozen generations and is NOT carried into v3.0.0, which bands the raw PERCENT value on IM-007.",
+          "IM_EXPENSE_RATIO_PCT keeps its declared (null, null) range. That is D-9 policy — an unapproved band set stays null — and is deliberately NOT edited now that a band exists, because the declaration records the contract's state, not this generation's."
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: insurance-calibration-1.0.0.json and -2.0.0.json remain the frozen live calibrations and are not modified. This generation is additive and carries one family."
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-07",
+        "ratifiedScores": [
+          15,
+          20,
+          30,
+          40,
+          45,
+          50,
+          60,
+          65,
+          70,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        15,
+        20,
+        30,
+        40,
+        45,
+        50,
+        60,
+        65,
+        70,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-04",
+      "calibrationFile": "iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "UtilitiesScoreEngineV3",
+      "engineId": "sector.utilities",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "UM-001-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            20,
+            30,
+            45
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "UM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            3,
+            4.5,
+            6
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "rateBaseGrowth"
+          ],
+          "metricId": "UM-006-rate-base-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ffoDebt"
+          ],
+          "metricId": "UM-008-ffo-debt",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            10,
+            15,
+            20
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "omEfficiency"
+          ],
+          "metricId": "UM-009-om-efficiency",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            35
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "saidi"
+          ],
+          "metricId": "UM-011-saidi",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "peRatio"
+          ],
+          "metricId": "UM-PE-RATIO",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            12,
+            18,
+            25
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "G-3.Utilities / PHASEA-IMPL-G3-UTILITIES-PERATIO-V3 (peRatio only); boundaries PA-PH-A-05 §11.1(5); scores PA-W11-SCORE-04",
+        "certified": false,
+        "deviations": [
+          "UM-PE-RATIO band scores are authorised by the separate decision PA-W11-SCORE-04 (IRR-W11-UTIL-PERATIO-SCORES-2026-12-08). They were NOT approved by PA-PH-A-05, which explicitly withheld numeric scores pending separate authorisation.",
+          "peRatio is banded on UM-PE-RATIO; v1.0.0/v2.0.0 read it through the UM-003-leverage family, which remains in force for debtEbitda only.",
+          "Q-GAP-3 Utilities segment selectors remain unresolved and are not addressed by this generation."
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "utilities-calibration-2.0.0 (UM-PE-RATIO added; no other family recalibrated)"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-04",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-02",
+      "calibrationFile": "iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ],
+      "engineClass": "CapitalMarketsScoreEngineV3",
+      "engineId": "sector.capital-markets",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "CM-001"
+          ],
+          "metricId": "CM-001",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            50000,
+            200000,
+            500000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "CM-002"
+          ],
+          "metricId": "CM-002",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            5,
+            10,
+            20
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "CM-004"
+          ],
+          "metricId": "CM-004",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            50,
+            60,
+            70
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "CM-005"
+          ],
+          "metricId": "CM-005",
+          "scores": [
+            40,
+            70,
+            90
+          ],
+          "thresholds": [
+            50,
+            70
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "CM-006"
+          ],
+          "metricId": "CM-006",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            5,
+            10,
+            15
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "PA-W11-SCORE-02 / IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08 (2026-12-08) implementing PA-PH-A-08 for input 004 (CM-001) only",
+        "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0 and already live in CM-001's own bandShare; no score value is new. Only the threshold structure is new, derived from a 46-AMC QAAuM corpus (W11-DQ). Authorised by PA-W11-SCORE-02, which is distinct from PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "CM-001 replaced the defective inline bandShare (percentage bands 5/10/15 applied to a rupee-crore amount) with explicit INR_CRORE level bands <50000/50000-200000/200000-500000/>=500000 scored 40/60/75/90 (PA-W11-SCORE-02)",
+          "CM-001 declared NOT_APPLICABLE for the PA-B4-NA-02 non-AMC subsegments, renormalising franchise = 100% CM-006; the PA-PH-A-08 section 5.2(3) override is exercised for CM-001 only",
+          "no other Capital Markets row changed: CM-002/CM-004/CM-005/CM-006 keep their v2.0.0 bands and CM-002 keeps its existing NA treatment"
+        ],
+        "evidence": {
+          "ev3Status": "NOT COMPLETE - one quarter, AMFI-aggregated corpus; five boundary-adjacent issuers require primary SEBI filings over three years (W11-DQ section 7)",
+          "methodologyDecision": "W11-DR-CM001-AUM-BAND-METHODOLOGY-DECISION-2026-12-08.md",
+          "proposal": "W11-DQ-SD3-CAPITAL-MARKETS-AUM-BAND-PROPOSAL-2026-12-08.md"
+        },
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive and covers CM-001 only"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-02",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-05",
+      "calibrationFile": "iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "EnergyScoreEngineV3",
+      "engineId": "sector.energy",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "EM-001-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            40
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "EM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.5,
+            2.5,
+            3.5
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "productionGrowth"
+          ],
+          "metricId": "EM-006-production-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0,
+            5,
+            10
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "liftingCost"
+          ],
+          "metricId": "EM-007-lifting-cost",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            20,
+            35,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "reserveReplacement"
+          ],
+          "metricId": "EM-008-reserve-replacement",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0.8,
+            1,
+            1.2
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "transitionMix"
+          ],
+          "metricId": "EM-011-transition-mix",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            10,
+            20,
+            40
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "evEbitda"
+          ],
+          "metricId": "EM-EV-EBITDA",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            5,
+            8,
+            12
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "fcfYield"
+          ],
+          "metricId": "EM-FCF-YIELD",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roce"
+          ],
+          "metricId": "EM-ROCE",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            12,
+            18
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "G-3.Energy / PHASEA-IMPL-G3-ENERGY-V3 (roce + evEbitda) and PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (fcfYield); bindings PA-PH-A-06 §12.1(1)-(2) for roce/evEbitda with scores PA-W11-SCORE-05, and PA-PH-A-03 §9.1(1)-(7) for fcfYield, which enumerates its own four scores",
+        "certified": false,
+        "deviations": [
+          "roce is banded on EM-ROCE rather than EM-006-production-growth",
+          "evEbitda is banded on EM-EV-EBITDA rather than EM-003-leverage",
+          "EM-FCF-YIELD band scores are enumerated by PA-PH-A-03 §9.1(7) itself, not by a separate score decision; §9.2 withholds implementation authority, which the grant PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 supplies.",
+          "fcfYield is banded on EM-FCF-YIELD; v1.0.0/v2.0.0 and the earlier v3.0.0 read it through EM-006-production-growth, which remains in force for productionGrowth only.",
+          "W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET §6.2 records EM-FCF-YIELD as 'NOT APPROVED'. That packet is PROPOSED-no-authority and predates PA-PH-A-03 §9; it is superseded prospectively, never rewritten. See tracker §16.490."
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "energy-calibration-3.0.0 (EM-FCF-YIELD added; no other family recalibrated)"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-05",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-08",
+      "calibrationFile": "iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        35,
+        40,
+        55,
+        60,
+        74.9,
+        75,
+        90
+      ],
+      "engineClass": "MaterialsScoreEngineV3",
+      "engineId": "sector.materials",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "MM-001"
+          ],
+          "metricId": "MM-001",
+          "scores": [
+            40,
+            60,
+            74.9,
+            90
+          ],
+          "thresholds": [
+            40,
+            60,
+            75
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "MM-002"
+          ],
+          "metricId": "MM-002-steel",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            2000,
+            5000,
+            12000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "MM-003"
+          ],
+          "metricId": "MM-003",
+          "scores": [
+            40,
+            60,
+            74.9,
+            90
+          ],
+          "thresholds": [
+            8,
+            11,
+            15
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "MM-004"
+          ],
+          "metricId": "MM-004",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            14,
+            20
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "MM-005"
+          ],
+          "metricId": "MM-005",
+          "scores": [
+            40,
+            60,
+            74.9,
+            90
+          ],
+          "thresholds": [
+            3,
+            5,
+            9
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "MM-006"
+          ],
+          "metricId": "MM-006",
+          "scores": [
+            40,
+            60,
+            74.9,
+            90
+          ],
+          "thresholds": [
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "MM-008"
+          ],
+          "metricId": "MM-008-steel",
+          "scores": [
+            35,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            5,
+            7.5,
+            10
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only; the MM-008 ladder values are ratified by PA-W11-SCORE-06, not by PA-PH-A-06. PA-W11-SCORE-08 (2026-12-22) is the score instrument for this generation and removes MM-007 under PA-PH-A-19",
+        "certified": false,
+        "deviations": [
+          "MM-004 recalibrated from the v1.0.0/v2.0.0 cyclical <25/25-35/35-45/>=45 ladder to the approved <8/8-14/14-20/>=20 ladder scored 40/60/75/90 (PA-PH-A-06 section 12.1(2))",
+          "MM-008 replaced the undeclared single 10/25/30 multiple with subsegment EV/EBITDA ladders (binding PA-PH-A-06 section 12.1(1); ladder values PA-W11-SCORE-06)",
+          "MM-004 is bound to ROCE_CLOSING_PCT and honours its CLOSING_BALANCE_DENOMINATOR policy gate unchanged; the allowClosingBalanceRatioDerivations default remains false",
+          "MM-003 ebitdaMargin keeps its v2.0.0 growth table unchanged: it is not part of this grant",
+          "MM-007 removed (PA-PH-A-19, PA-W11-SCORE-08): quality is 100% MM-001 and risk is 100% MM-005, pillar weights unchanged, and a supplied MM-007 is ignored",
+          "A declared MM-002 NOT_APPLICABLE is accepted only for subsegment diversified (PA-B4-NA-10, PA-W11-SCORE-08)"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-08",
+        "ratifiedScores": [
+          35,
+          40,
+          55,
+          60,
+          74.9,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        35,
+        40,
+        55,
+        60,
+        74.9,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "PA-W11-SCORE-09",
+      "calibrationFile": "iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        40,
+        60,
+        71.6,
+        75,
+        90
+      ],
+      "engineClass": "AutoScoreEngineV3",
+      "engineId": "sector.auto",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-001"
+          ],
+          "metricId": "AU-001",
+          "scores": [
+            40,
+            60,
+            71.6,
+            90
+          ],
+          "thresholds": [
+            50000,
+            100000,
+            150000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-002"
+          ],
+          "metricId": "AU-002",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            60,
+            75,
+            85
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-003"
+          ],
+          "metricId": "AU-003",
+          "scores": [
+            40,
+            60,
+            71.6,
+            90
+          ],
+          "thresholds": [
+            10,
+            18,
+            25
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-004"
+          ],
+          "metricId": "AU-004",
+          "scores": [
+            40,
+            60,
+            71.6,
+            90
+          ],
+          "thresholds": [
+            10,
+            15,
+            22
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-005"
+          ],
+          "metricId": "AU-005",
+          "scores": [
+            40,
+            60,
+            71.6,
+            90
+          ],
+          "thresholds": [
+            20,
+            35,
+            55
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "AU-006"
+          ],
+          "metricId": "AU-006",
+          "scores": [
+            40,
+            60,
+            71.6,
+            90
+          ],
+          "thresholds": [
+            5,
+            8,
+            12
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "AU-008"
+          ],
+          "metricId": "AU-008",
+          "scores": [
+            40,
+            71.6,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.5,
+            2,
+            4
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "G-3.Auto (2026-12-23), recorded with the score instrument PA-W11-SCORE-09; AU-007 removal PA-PH-A-18; AU-002 bands PA-B4-CAL-055; supplier treatment PA-B4-NA-01",
+        "certified": false,
+        "deviations": [
+          "AU-007 removed (PA-PH-A-18, PA-W11-SCORE-09): profitability is 100% AU-004, pillar weights unchanged, and a supplied AU-007 is ignored",
+          "A segment of oem or supplier is required; v2.0.0 scored an OEM without one and accepted five supplier aliases",
+          "A numeric AU-001 is refused for a supplier; v2.0.0 scored it when no NOT_APPLICABLE was declared",
+          "A negative AU-008 is refused; v2.0.0 scored it 90",
+          "No other band or weight changed against v2.0.0"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "PA-W11-SCORE-09",
+        "ratifiedScores": [
+          40,
+          60,
+          71.6,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        40,
+        60,
+        71.6,
+        75,
+        90
+      ]
+    }
+  ],
+  "instrument": "PA-W11-SCORE-01",
+  "ratifier": "Principal / Program Authority (Ramki)",
+  "workItem": "W11-DD"
+}

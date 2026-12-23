@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials` at calibration `v3.0.0` — eight engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, and materials at Revision 11, 2026-12-22; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto` at calibration `v3.0.0` — nine engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, and auto at Revision 13, 2026-12-23; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -683,3 +683,30 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 `D4` (how `V-12` applies to Materials) is **not** part of this revision. It must be applied before the Materials `E-06` corpus is assembled.
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials` (`E-06`) is **`NOT ENTERED`**. Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification; registry eligibility (`W-R2`) and routing (`W-R5`) are unaffected.
+
+## Revision 13 (2026-12-23 — Auto Enrolment)
+
+- **Authority:** `PA-W11-SCORE-09` (`W11-EY`), rulings D1–D12, applying `PA-PH-A-18` and `PA-B4-CAL-055` (tracker §16.642). This revision enrols the ninth engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`50b4e4c7e2b79e9639f41f9110b0ad2799411bce1356f2cfd9702f156cdec714`** (`revision: 13`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`3d8291bb5d9fe9e870a15a2db701a135695b9b9f1dbb93a9328ec73245a545cc`** (`gateRevision: 13`).
+- **Superseded Revision 12 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json` — digest `6c921aeb55ecbd250a112779ab1efba357dcf593aab4d7deaa87ef274c3cd79d` (`99/99 PASS` = 11 criteria × 9 engines; `60` band families; `29` NOT_APPLICABLE paths).
+- **Live pin manifest (Revision 18):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-a13-pin-manifest-rev18.json` — digest `0a64f012f60de729d3015fb90f6dda237d0de6658c3580a97b893e35015d19ed` (`28` entries, `0` barrels). Adds `AutoScoreEngineV3.ts`, `AutoCalibrationV3.ts` and `automobile-calibration-3.0.0.json`; no existing pin moved. Supersedes frozen Revision 17 `5537d5ee…`.
+- **Live score ladder (Revision 12):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/ratified-score-ladder-rev12.json` — digest `1d750af61cd37e4e7fd08b29581a1e6c9e7d905c43bf624a3d82b70d35dceafd`. Adds `sector.auto`.
+- **Live validation evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/validation-evidence-rev14.json` — digest `ea91169d2361797de637d8e76f1e065ed5ad109ed15855fc0606e97315dc8e97`.
+- **State re-point:** `verification-state.json` advances `revision: 12 → 13` with one note sentence. No observation, disposition, role or entry block changed.
+
+### Summary of Revision 13 changes (vs Revision 12)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.auto` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. |
+| `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 14, Manifest Revision 18 and Ladder Revision 12. `E-03` reads `PA-W11-SCORE-09` for auto. |
+| `V-12` | Exit criterion | One clause appended for `sector.auto` (D5): the test is applied per field, and composite changes are reported with their cause. The ratified text is unchanged and still governs every other engine. |
+| — | Observation floor | `sector.auto`: 12 observations, 2 fiscal years, 7 band families; both `oem` and `supplier` (new rule `auto-segment-coverage`); one genuine NOT_APPLICABLE. The eight earlier floors are unchanged. |
+| — | Observation and downstream rules | The band-family rule (total `53 → 60`) and the admission rules name auto. |
+| — | Residuals | None declared for auto. The table of 17 is unchanged. |
+
+Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): one complete supplier row, or a revised floor; a Tata Motors year, or an `AU-006` waiver under `V-09`.
+
+- **Posture:** the seven entered engines are unchanged. `sector.materials` and `sector.auto` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.

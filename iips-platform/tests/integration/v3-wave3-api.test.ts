@@ -9,11 +9,11 @@
  *     (VR energy-2026-12-22, SS16.635), sector.insurance VERIFIED at
  *     Revision 10 (VR insurance-2026-12-22, SS16.638) and sector.utilities
  *     VERIFIED at Revision 11 (VR utilities-2026-12-22, SS16.640); sector.materials
- *     was enrolled PENDING_VERIFICATION at Revision 12; zero
+ *     was enrolled PENDING_VERIFICATION at Revision 12 and sector.auto at Revision 13; zero
  *     CERTIFIED among them, every v3 entry non-routable and
  *     non-live-qualifiable; sector.hospitality keeps its VERIFIED (VR v4)
  *     posture untouched.
- *   - listEngines('3.0') lists the eight registered v3 entries.
+ *   - listEngines('3.0') lists the nine registered v3 entries.
  *   - execute apiVersion '3.0' on each Wave-3 engine: COMPLETED from the pinned
  *     v3 scorer + 3.0.0 calibration, deterministic, with each sector's genuine
  *     NOT_APPLICABLE path exercised (paired IM-003/IM-004, ipp-merchant
@@ -91,7 +91,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
     assert.equal(getEngineEntryByVersion(expected.engineId, '3.0.0')?.engineId, expected.engineId);
   }
-  assert.equal(CERTIFIED_ENGINES_V3.length, 8, 'three pre-existing v3 entries + four Wave-3 entries + materials');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 9, 'three pre-existing v3 entries + four Wave-3 entries + materials + auto');
   assert.equal(
     CERTIFIED_ENGINES_V3.filter((e) => e.verificationStatus === 'CERTIFIED').length,
     0,
@@ -101,11 +101,11 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
-test("listEngines('3.0') returns the eight registered v3 entries with registry posture", () => {
+test("listEngines('3.0') returns the nine registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 8);
-  assert.equal(list.provenance.certifiedCount, 8);
+  assert.equal(list.engines.length, 9);
+  assert.equal(list.provenance.certifiedCount, 9);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
   for (const expected of WAVE3) {
     const listed = list.engines.find((e) => e.engineId === expected.engineId);

@@ -1,0 +1,213 @@
+{
+  "acceptance": {
+    "bandFamilies": 60,
+    "criteria": 99,
+    "engines": 9,
+    "fail": 0,
+    "notApplicablePaths": 29,
+    "open": 0,
+    "pass": 99
+  },
+  "calibrations": [
+    {
+      "engineId": "sector.hospitality",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.1.0"
+    },
+    {
+      "engineId": "sector.consumer",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "engineId": "sector.healthcare",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.0.0"
+    }
+  ],
+  "classification": "VALIDATION EVIDENCE — PREPARATION ONLY. Measurements re-derivable from the repository; no gate is passed here.",
+  "date": "2026-12-04",
+  "digest": "ea91169d2361797de637d8e76f1e065ed5ad109ed15855fc0606e97315dc8e97",
+  "healthcareIdentity": {
+    "assertion": "IDENTICAL",
+    "checked": 24192,
+    "divergences": 0,
+    "firstDivergence": null,
+    "grid": "24 values x 8 x 7 x 6 x 3 quality standings, including every band threshold ±0.001 and every absent input"
+  },
+  "manifest": {
+    "barrels": 0,
+    "digest": "48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c",
+    "id": "PA-W11-A13-V3-MANIFEST",
+    "newPathsUnderW11DD": [
+      "iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts",
+      "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json"
+    ],
+    "paths": 15,
+    "revision": 5,
+    "stage2Approved": true,
+    "status": "RATIFIED — STAGE 2 RECORDED"
+  },
+  "ratification": {
+    "engines": [
+      {
+        "engineId": "sector.hospitality",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          30,
+          35,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "HM-R1"
+        ]
+      },
+      {
+        "engineId": "sector.consumer",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "CM-R4"
+        ]
+      },
+      {
+        "engineId": "sector.healthcare",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "HC-R3"
+        ]
+      },
+      {
+        "engineId": "sector.insurance",
+        "instrument": "PA-W11-SCORE-07",
+        "ratifiedScores": [
+          15,
+          20,
+          30,
+          40,
+          45,
+          50,
+          60,
+          65,
+          70,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.utilities",
+        "instrument": "PA-W11-SCORE-04",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.capital-markets",
+        "instrument": "PA-W11-SCORE-02",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.energy",
+        "instrument": "PA-W11-SCORE-05",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.materials",
+        "instrument": "PA-W11-SCORE-08",
+        "ratifiedScores": [
+          35,
+          40,
+          55,
+          60,
+          74.9,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.auto",
+        "instrument": "PA-W11-SCORE-09",
+        "ratifiedScores": [
+          40,
+          60,
+          71.6,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      }
+    ],
+    "enginesUnderCommonInstrument": 3,
+    "everyEngineCarriesAnInstrument": true,
+    "instrument": "PA-W11-SCORE-01",
+    "laddersMatchEmitted": true
+  },
+  "workItem": "W11-DD"
+}

@@ -195,13 +195,15 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3; W11-EL (G-3.Energy, 2026-12-08) added the seventh for `roce` and
     // `evEbitda` under PHASEA-IMPL-G3-ENERGY-V3. W11-EN then added `EM-FCF-YIELD` to that SAME file — no
     // eighth calibration — for `fcfYield` under PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3. W11-EQ (G-3.Insurance,
-    // 2026-12-08) added the eighth, for `IM-007` under PHASEA-IMPL-G3-INSURANCE-IM007-V3. All eight are
+    // 2026-12-08) added the eighth, for `IM-007` under PHASEA-IMPL-G3-INSURANCE-IM007-V3. G-3.Auto
+    // (PA-W11-SCORE-09, 2026-12-23) added the ninth, for the AU-002 correction and AU-007 removal. All nine are
     // additive, PENDING_VERIFICATION and uncertified: a calibration decision is not a certification. Telecom
     // remains ungranted and may not appear.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map(relativeCalibrationPath).sort(),
       [
+        'auto/automobile-calibration-3.0.0.json',
         'capital-markets/capital-markets-calibration-3.0.0.json',
         'consumer/consumer-calibration-3.0.0.json',
         'energy/energy-calibration-3.0.0.json',
@@ -211,7 +213,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'materials/materials-metals-calibration-3.0.0.json',
         'utilities/utilities-calibration-3.0.0.json',
       ],
-      'only the eight authorised v3.0.0 calibrations may exist',
+      'only the nine authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
       const relativePath = relativeCalibrationPath(path);
@@ -240,7 +242,8 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           relativePath.startsWith('capital-markets/') ||
           relativePath.startsWith('energy/') ||
           relativePath.startsWith('utilities/') ||
-          relativePath.startsWith('insurance/')) {
+          relativePath.startsWith('insurance/') ||
+          relativePath.startsWith('auto/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
         if (relativePath.startsWith('energy/')) {
@@ -255,6 +258,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           // PA-W11-SCORE decision, which does not exist for this family.
           assert.match(authority, /PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3/, `${path} must cite the fcfYield grant`);
           assert.match(authority, /PA-PH-A-03/, `${path} must cite the fcfYield ruling`);
+        } else if (relativePath.startsWith('auto/')) {
+          assert.match(authority, /G-3\.Auto/, `${path} must cite its own grant authority`);
+          assert.match(authority, /PA-W11-SCORE-09/, `${path} must cite its score decision`);
         } else if (relativePath.startsWith('utilities/')) {
           // G-3.Utilities is narrower still: one row. The authority must name the grant, and the scores must
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.

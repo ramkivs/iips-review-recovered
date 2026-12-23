@@ -76,6 +76,8 @@ import { loadHealthcareCalibrationV3 } from '../sector-engines/healthcare/calibr
 import { loadHealthcareCalibration } from '../sector-engines/healthcare/calibration/HealthcareCalibration';
 import { MaterialsScoreEngineV3 } from '../sector-engines/materials/scoring/MaterialsScoreEngineV3';
 import { loadMaterialsCalibrationV3 } from '../sector-engines/materials/calibration/MaterialsCalibrationV3';
+import { AutoScoreEngineV3 } from '../sector-engines/auto/scoring/AutoScoreEngineV3';
+import { AUTO_V3_FIELDS, loadAutoCalibrationV3 } from '../sector-engines/auto/calibration/AutoCalibrationV3';
 
 import {
   CERTIFIED_ENGINES,
@@ -890,6 +892,81 @@ export class MaterialsEngineV3 implements SectorPlugin {
   onComplete(): void { /* no-op */ }
 }
 
+/**
+ * Automobile Sector Plugin v3.0.0 (IES-017, `G-3.Auto`) — host over the `AutoScoreEngineV3` +
+ * `automobile-calibration-3.0.0` pair (`PA-W11-SCORE-09`). The scorer's own guard reads the `oem` /
+ * `supplier` selector and the `AU-001` NOT_APPLICABLE declaration (`supplier` only) from the raw input,
+ * and refuses any other missing field. `AU-007` is not a v3 input (`PA-PH-A-18`). As on every v3 host
+ * the verdict is a pure read of the calibration bands, so the v1/v2 decision overrides (leverage alert,
+ * governance, recall, supply shock) are not applied.
+ */
+export class AutoEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.auto',
+    sectorFamily: 'Automobile',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.auto',
+    sectorFamily: 'Automobile',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-017 v3.0' },
+  };
+
+  private readonly calibration = loadAutoCalibrationV3();
+  private readonly scoreEngine = new AutoScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const metrics = finiteMetrics(raw, AUTO_V3_FIELDS);
+    const score = this.scoreEngine.score(raw);
+    const verdict = verdictFromMinMaxBands(this.calibration.verdictMapping, score.composite);
+
+    const snapshotScores: Record<string, number> = { composite: score.composite };
+    for (const [pillar, value] of Object.entries(score.pillars)) {
+      if (typeof value === 'number') snapshotScores[pillar] = value;
+    }
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      snapshotScores,
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
   'sector.consumer': () => new ConsumerEngineV3(),
@@ -899,6 +976,7 @@ const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.capital-markets': () => new CapitalMarketsEngineV3(),
   'sector.energy': () => new EnergyEngineV3(),
   'sector.materials': () => new MaterialsEngineV3(),
+  'sector.auto': () => new AutoEngineV3(),
 };
 
 export function makeRegisteredEngineV3(engineId: string): SectorPlugin {

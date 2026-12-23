@@ -1,0 +1,139 @@
+# W11-EY — Auto `v3.0.0` Score Decision and `G-3.Auto` Grant
+
+**Decision ID:** `PA-W11-SCORE-09`
+**Authority Action ID:** `IRR-W11-AUTO-V3-SCORES-2026-12-23`
+**Deciding Authority:** Ramki — sole owner, sole user, Principal / Program Authority
+**Date (UTC):** 2026-12-23
+**Baseline:** `bdecf7a` · branch `arena/f3c2f477-iips-review-recovered`
+**Prepared by:** implementation agent, from the Auto v3 plan (`W11-EX`)
+
+> **Status: APPROVED.** On 2026-12-23 the Principal instructed, in the working session: "go — adopt D1-D12
+> defaults on bdecf7a." This file is the repository's record of that instruction, not a signature image.
+
+---
+
+## 1. What this decision is
+
+It grants `G-3.Auto` and fixes how Auto `v3.0.0` scores. It is the score instrument that `PA-W11-VER-01`
+entry criterion `E-03` reads for `sector.auto`.
+
+It does not certify or verify the engine, enter it into the gate (`E-06`), make it routable or permit live
+qualification. It introduces **no new threshold and no new score value**.
+
+## 2. Rulings
+
+| ID | Ruling | Where applied |
+| :--- | :--- | :--- |
+| D1 | `G-3.Auto` granted, additive only. `v1.0.0` and `v2.0.0` stay byte-identical | new `v3` files |
+| D2 | `v3.0.0` does not read `AU-007` (`PA-PH-A-18`) | scorer, calibration, loader |
+| D3 | `AU-002` accepts a disclosed consolidated percentage, or output ÷ installed capacity for the same plants and period, including a chartered engineer's certificate published with a prospectus. **Capacity is the installed capacity at the fiscal year end, for every issuer** (§2.1). Later-dated capacity, single-process utilisation and press figures do not qualify | `mapping.ts` (`v2` profile and `v3` note) |
+| D4 | A missing `AU-002` is refused, never renormalised | scorer |
+| D5 | `V-12` is judged field by field for Auto; composite changes are reported with their cause | Gate Revision 13 |
+| D6 | A supplier's valuation pillar is omitted and the other weights are divided by 0.90; the possible rise against `v1.0.0` is disclosed (§5) | scorer |
+| D7 | Segment must be `oem` or `supplier`; `AU-001` is required for an OEM and refused for a supplier; a negative `AU-008` is refused and zero is valid; no leverage override | scorer |
+| D8 | `AU-001` is production only. An issuer that discloses only dispatches is missing it | `mapping.ts`, `operatingMetrics.ts` |
+| D9 | `AU-005` is the domestic unit share in the issuer's main SIAM category, quoted in an issuer filing. For a supplier it is a named product market with a primary source. Anything else is missing. A company-defined niche never qualifies | `E-06` corpus rule |
+| D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families, both segments, one genuine NOT_APPLICABLE | Gate Revision 13 |
+| D11 | On `v1.0.0`, `AU-002` stays `CONFLICT` and `AU-007` stays `UNMAPPED`. The `AU-006` approval is final | `mapping.ts`, reconciliation |
+| D12 | Opt-in `apiVersion: '3.0'`, `PENDING_VERIFICATION`, live flags off | registry, adapter |
+
+### 2.1 `AU-002` capacity basis
+
+Decided by the Principal on 2026-12-23, after the rulings above: "Use year-end capacity for AU-002 across all
+companies." The denominator is the installed capacity on the last day of the fiscal year. Average and
+time-weighted capacity are not used, and a disclosed percentage counts only if it is on the year-end basis. An
+issuer that adds capacity late in the year therefore looks less busy than it was. That is accepted in return for
+one rule that applies to every issuer.
+
+## 3. The ratified `v3.0.0` ladder
+
+Seven families, all carried from `v2.0.0`. A range includes its lower bound and excludes its upper bound.
+
+| Field | Input | Band → score |
+| :--- | :--- | :--- |
+| `AU-001` | vehicles produced in the year | <50,000 → 40 · 50,000–100,000 → 60 · 100,000–150,000 → 71.6 · ≥150,000 → 90 |
+| `AU-002` | capacity utilisation % | <60 → 40 · 60–75 → 60 · 75–85 → 75 · ≥85 → 90 (`PA-B4-CAL-055`) |
+| `AU-003` | revenue growth % | <10 → 40 · 10–18 → 60 · 18–25 → 71.6 · ≥25 → 90 |
+| `AU-004` | EBITDA margin % | <10 → 40 · 10–15 → 60 · 15–22 → 71.6 · ≥22 → 90 |
+| `AU-005` | market share % | <20 → 40 · 20–35 → 60 · 35–55 → 71.6 · ≥55 → 90 |
+| `AU-006` | R&D as % of revenue, capitalised development included | <5 → 40 · 5–8 → 60 · 8–12 → 71.6 · ≥12 → 90 |
+| `AU-008` | leverage | <1.5 → 90 · 1.5–2 → 75 · 2–4 → 71.6 · ≥4 → 40 |
+
+The emitted set is `40, 60, 71.6, 75, 90`.
+
+## 4. The formula
+
+| Pillar | Weight | `oem` | `supplier` |
+| :--- | ---: | :--- | :--- |
+| Quality | 0.22 | ½ `AU-001` + ½ `AU-005` | `AU-005` |
+| Growth | 0.18 | ½ `AU-002` + ½ `AU-003` | same |
+| Risk | 0.20 | 0.6 `AU-008` + 0.4 `AU-006` | same |
+| Profitability | 0.20 | `AU-004` | same |
+| Capital efficiency | 0.10 | `AU-006` | same |
+| Valuation | 0.10 | ½ `AU-008` + ½ `AU-001` | omitted; the other weights ÷ 0.90 |
+
+A supplier must declare `notApplicableFields: ['AU-001']`. Every other missing input is refused. Rounding is
+at the composite only: one decimal, half to even.
+
+## 5. Effect against `v1.0.0`
+
+No field scores higher than in `v1.0.0`. `AU-002` is the only field whose bands differ, and it can only fall.
+Composites, measured on the real scorers over every band combination with `AU-007` absent from both:
+
+| Segment | Combinations | Composites that rise | Range |
+| :--- | ---: | ---: | :--- |
+| OEM | 16,384 | 0 | −4.6 to 0 |
+| Supplier | 4,096 | 670 | −8.8 to +4.3 (4.33 before rounding) |
+
+The supplier rise comes only from omitting the valuation pillar. If `v1.0.0` is also given an `AU-007` in its
+lowest band, an OEM composite can rise too, because `v3.0.0` no longer reads that field. `V-12` must report
+both effects on the frozen corpus.
+
+## 6. The two source checks made before Gate Revision 13
+
+### 6.1 Supplier `AU-002`
+
+**A qualifying source exists, so D4 and D10 keep both segments.**
+
+- **Ramkrishna Forgings** publishes group production and installed capacity in tonnes, castings included. FY26:
+  220,279 MT produced, 395,800 MT installed at year end
+  ([investor presentation, 30 Oct 2026](https://www.bseindia.com/xml-data/corpfiling/AttachHis/1551ff72-da9b-46e6-b75f-d8a4c21662cb.pdf)).
+- **Its FY26 `AU-002` is 55.7% (scores 40)** on the year-end basis of §2.1. Capacity rose four times in FY26;
+  time-weighted capacity would have given 70.2% (60).
+- **Tenneco Clean Air India** publishes utilisation per product line only (FY25: 54.81% cold end, 80.57% hot
+  end, 83.00% ride products). That does not meet D3, and unlike units cannot be added.
+
+**Open:** a complete supplier row has not been shown. No R&D percentage or market share was found for
+Ramkrishna, and the FY25 castings figure was not found. If no supplier row can be completed, the
+both-segments floor needs an OEM-only revision or a waiver.
+
+### 6.2 `AU-006` on both sides of a threshold
+
+`V-09` needs `AU-006` observed on both sides of a threshold, and the lowest threshold is 5%.
+
+- Most issuers checked are below 5%.
+- **Tata Motors** is above it. Reported R&D was 5.9% of revenue in FY23 and 6.7% in FY24.
+- **Tata's FY23 `AU-002` can also be sourced.** Its
+  [FY23 Form 20-F](https://www.sec.gov/Archives/edgar/data/926042/000119312523165196/d401436d20f.htm)
+  (p. 88) tabulates output and capacity by plant group: 1,435,020 vehicles on 2,525,400 of capacity, or 56.8%.
+
+**No `AU-006` waiver is needed if a Tata year is admitted. Without Tata, one is.** Before a Tata row is frozen,
+three things must be settled from the filing:
+
+1. The capacity table includes the Jaguar Land Rover China joint venture, which is not consolidated, and does
+   not say whether the output includes it.
+2. Plants are on two- and three-shift bases.
+3. The R&D percentages above come from the annual report's search extract and have not been re-derived.
+
+## 7. Open before the `E-06` corpus is frozen
+
+1. Settled: the `AU-002` capacity basis is year-end (§2.1).
+2. Complete one supplier row, or revise D10.
+3. Admit a Tata year, or grant an `AU-006` waiver.
+4. Prove `AU-001` production on a real issuer. The Hyundai Motor India engineer's certificate gives FY22–FY24
+   output and capacity.
+
+---
+
+*Files: `AutoScoreEngineV3.ts`, `AutoCalibrationV3.ts`, `automobile-calibration-3.0.0.json`. Plan: `W11-EX`.
+Gate: `PA-W11-VER-01` Revision 13. Tracker: §16.642.*

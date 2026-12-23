@@ -6,22 +6,23 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-acceptance-evidence-rev13.json",
-      "criteria": 88,
-      "digest": "b1e49550c4da85a286acf0b918879eb6b33b87917c9f9c9192cc664bec0c1d8d",
+      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json",
+      "criteria": 99,
+      "digest": "6c921aeb55ecbd250a112779ab1efba357dcf593aab4d7deaa87ef274c3cd79d",
       "fail": 0,
       "open": 0,
-      "pass": 88
+      "pass": 99
     },
     "manifest": {
-      "digest": "5537d5ee0ee28d4fe7df05403a43ddbfedef126929459c40589607778bcd7fbf",
+      "digest": "0a64f012f60de729d3015fb90f6dda237d0de6658c3580a97b893e35015d19ed",
       "id": "PA-W11-A13-V3-MANIFEST",
-      "paths": 25,
-      "revision": 17
+      "paths": 28,
+      "revision": 18
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
       "instrumentsByEngine": {
+        "sector.auto": "PA-W11-SCORE-09",
         "sector.capital-markets": "PA-W11-SCORE-02",
         "sector.consumer": "PA-W11-SCORE-01",
         "sector.energy": "PA-W11-SCORE-05",
@@ -43,7 +44,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd",
+  "digest": "50b4e4c7e2b79e9639f41f9110b0ad2799411bce1356f2cfd9702f156cdec714",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -75,7 +76,7 @@
       "Routing consults the registry, never the gate. An engine with a gate PASS but no registry entry must not be routable.",
       "Routing is opt-in only. There is no silent `v3 → v1` fallback: a failed or withdrawn v3 route must surface an explicit refusal to the caller, not a quieter answer.",
       "Revocation propagates: if a verified engine is later shown to be wrong, the registry entry is withdrawn first and the route is disabled loudly. The gate outcome is re-opened, not silently downgraded.",
-      "The enrolled Wave-3 (`G-3`) v3.0.0 engines are admitted to this gate at Revision 7 under the same terms as every other engine — gate, then registry, then routing. Admission confers no exemption: E-03, E-06 and E-07 apply per engine, and sectors with no enrolled v3.0.0 generation remain outside this gate. The Materials v3.0.0 engine was admitted at Revision 12 on the same terms."
+      "The enrolled Wave-3 (`G-3`) v3.0.0 engines are admitted to this gate at Revision 7 under the same terms as every other engine — gate, then registry, then routing. Admission confers no exemption: E-03, E-06 and E-07 apply per engine, and sectors with no enrolled v3.0.0 generation remain outside this gate. The Materials v3.0.0 engine was admitted at Revision 12 and the Auto v3.0.0 engine at Revision 13, on the same terms."
     ],
     "sequence": [
       "gate (PA-W11-VER-01)",
@@ -780,29 +781,117 @@
         "E-03",
         "E-07"
       ]
+    },
+    {
+      "blocking": [
+        "E-06"
+      ],
+      "certified": false,
+      "engineId": "sector.auto",
+      "entered": false,
+      "entryCriteriaSatisfied": "7 / 8",
+      "exitCriteria": [
+        {
+          "adjudicatedBy": null,
+          "id": "V-01",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-02",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-03",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-04",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-05",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-06",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-07",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-08",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-09",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-10",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-11",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-12",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-13",
+          "status": "NOT REACHED"
+        }
+      ],
+      "outcome": "NOT ENTERED",
+      "registryEligible": false,
+      "routingEligible": false,
+      "satisfied": [
+        "E-01",
+        "E-02",
+        "E-04",
+        "E-05",
+        "E-08",
+        "E-03",
+        "E-07"
+      ]
     }
   ],
   "enginesEntered": 7,
   "enginesVerified": 0,
   "entryCriteria": [
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-acceptance-evidence-rev13.json plus a rebuild log.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json plus a rebuild log.",
       "id": "E-01",
-      "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3), 77 for seven (11 x 7) and is 88 for eight (11 x 8). Basis: Acceptance Revision 13 (Gate Revision 12); earlier generations remain frozen as history.",
+      "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports every criterion PASS with 0 OPEN and 0 FAIL. The criterion count is derived from the rebuilt evidence, never typed: it was 33 for three engines (11 x 3), 77 for seven (11 x 7), 88 for eight (11 x 8) and is 99 for nine (11 x 9). Basis: Acceptance Revision 14 (Gate Revision 13); earlier generations remain frozen as history.",
       "scope": "common",
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/v3-a13-pin-manifest-rev17.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-a13-pin-manifest-rev18.json plus the guard run.",
       "id": "E-02",
-      "requirement": "The pin manifest rebuilds to its digest, carries exactly the A13 guard's pinned entry count with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 17 (Gate Revision 12 — the Materials `MM-007` removal moved three blobs and no path was added; the Wave-3 paths were admitted at Rev 14).",
+      "requirement": "The pin manifest rebuilds to its digest, carries exactly the A13 guard's pinned entry count with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: PA-W11-A13-V3-MANIFEST Rev 18 (Gate Revision 13 — the three Auto v3.0.0 paths are added and no earlier blob moves; the Wave-3 paths were admitted at Rev 14).",
       "scope": "common",
       "title": "A13 manifest reproduces and the pins hold"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ratified-score-ladder-rev11.json, per-engine section.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/ratified-score-ladder-rev12.json, per-engine section.",
       "id": "E-03",
-      "requirement": "The engine's calibration cites a score instrument — a ratification block (PA-W11-SCORE-01 with ratifier and date) for the original three engines, a `governance.authority` citation for the Wave-3 and Materials generations — and its declared ladder is exactly the set the engine can emit. The instrument is per-engine since Gate Revision 7; before it, a single common instrument was asserted of a three-engine matrix.",
+      "requirement": "The engine's calibration cites a score instrument — a ratification block (PA-W11-SCORE-01 with ratifier and date) for the original three engines, a `governance.authority` citation for the Wave-3, Materials and Auto generations — and its declared ladder is exactly the set the engine can emit. The instrument is per-engine since Gate Revision 7; before it, a single common instrument was asserted of a three-engine matrix.",
       "scope": "engine",
       "title": "The engine's scores stand under a cited score instrument"
     },
@@ -845,13 +934,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest b1e49550 reproduces; 88/88 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest 6c921aeb reproduces; 99/99 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest 5537d5ee reproduces; 25 entries, 0 barrels, every content hash matches",
+      "reason": "digest 0a64f012 reproduces; 28 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
@@ -912,6 +1001,13 @@
       "scope": "engine"
     },
     {
+      "engineId": "sector.auto",
+      "id": "E-03",
+      "reason": "PA-W11-SCORE-09 recorded; ladder equals the emitted set",
+      "satisfied": true,
+      "scope": "engine"
+    },
+    {
       "id": "E-04",
       "reason": "candidate 289d7b1 recorded",
       "satisfied": true,
@@ -919,7 +1015,7 @@
     },
     {
       "id": "E-05",
-      "reason": "34 version resolutions correct; unrecognised versions throw",
+      "reason": "35 version resolutions correct; unrecognised versions throw",
       "satisfied": true,
       "scope": "common"
     },
@@ -1030,6 +1126,20 @@
     },
     {
       "engineId": "sector.materials",
+      "id": "E-07",
+      "reason": "0/0 residuals carry computed, reproducible bounds",
+      "satisfied": true,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.auto",
+      "id": "E-06",
+      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 7; 0 fiscal years; floor 2; auto segment coverage incomplete: oem and supplier not represented; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.auto",
       "id": "E-07",
       "reason": "0/0 residuals carry computed, reproducible bounds",
       "satisfied": true,
@@ -1163,7 +1273,7 @@
       ],
       "evidenceRequired": "Paired scoring table with the delta column; when v1.0.0 throws on missing or retired inputs, the full throw list plus the populated-cell paired band-score table and delta column.",
       "id": "V-12",
-      "passCondition": "The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).",
+      "passCondition": "The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta). For sector.auto (PA-W11-SCORE-09, D5) the test is applied per field whether or not v1.0.0 throws: no populated, non-retired metric cell scores higher under v3.0.0. A higher composite does not fail the criterion only if it is reported with its delta and is wholly explained by the omitted supplier valuation pillar (PA-B4-NA-01) or by the retired AU-007 (PA-PH-A-18); any other rise fails.",
       "procedure": "Score the observation set through the v1.0.0 engine and the active v3 engine, holding the inputs constant. Where the legacy v1.0.0 engine refuses an observation by throwing on a missing or retired input (such as hospitality v3.1.0 retired demandQualityMix or absent gopMargin, or consumer v3.0.0 absent optional metrics / retired brandLoyalty), evaluate every populated, non-retired metric cell through its paired v1.0.0 vs active v3 band scorer on the identical input and record both the full-engine throws and the exact rational round-half-to-even composite check.",
       "title": "No score inflation against v1.0.0"
     },
@@ -1302,11 +1412,27 @@
           "statement": "At least one observation must report a genuine NOT_APPLICABLE for a legitimately absent input (`MM-002` for a `diversified` issuer)."
         }
       ]
+    },
+    {
+      "engineId": "sector.auto",
+      "minimumBandFamiliesExercised": 7,
+      "minimumFiscalYears": 2,
+      "minimumRealIssuerObservations": 12,
+      "sectorSpecific": [
+        {
+          "id": "auto-segment-coverage",
+          "statement": "Both segments represented: at least one `oem` and one `supplier` observation."
+        },
+        {
+          "id": "genuine-not-applicable",
+          "statement": "At least one observation must report a genuine NOT_APPLICABLE for a legitimately absent input (`AU-001` for a `supplier`)."
+        }
+      ]
     }
   ],
   "observationRules": [
     "A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.",
-    "A band family is a metric with a declared band table that the engine scores through its band resolver. The count is the number of declared families the engine bands: hospitality 8, consumer 7, healthcare 4, insurance 6 (IM-001/002/003/004/005 carried from the frozen v2.0.0 inline tables, IM-007 declared in v3.0.0), utilities 7, capital-markets 5, energy 9, materials 7 (MM-001/002/003/004/005/006/008; MM-007 is removed from v3.0.0) — total 53. A calibration map that is not a band family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, the unscored `CM-010`/`CM-011`/`CM-012` inputs, or insurance `IM-006`/`IM-008`, which no generation bands) is not a band family. Consumer was 8 until `PA-W11-DW-01` decommissioned `CM-007-brand-loyalty`; the total therefore moved 20 -> 19 in the same act, 19 -> 46 at Gate Revision 7 when the Wave-3 generations were admitted with their floors, and 46 -> 53 at Gate Revision 12 when `sector.materials` was enrolled. (PA-W11-VER-02, amended by PA-W11-DW-01, Gate Revision 7 and Gate Revision 12)",
+    "A band family is a metric with a declared band table that the engine scores through its band resolver. The count is the number of declared families the engine bands: hospitality 8, consumer 7, healthcare 4, insurance 6 (IM-001/002/003/004/005 carried from the frozen v2.0.0 inline tables, IM-007 declared in v3.0.0), utilities 7, capital-markets 5, energy 9, materials 7 (MM-001/002/003/004/005/006/008; MM-007 is removed from v3.0.0), auto 7 (AU-001/002/003/004/005/006/008; AU-007 is removed from v3.0.0) — total 60. A calibration map that is not a band family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, the unscored `CM-010`/`CM-011`/`CM-012` inputs, or insurance `IM-006`/`IM-008`, which no generation bands) is not a band family. Consumer was 8 until `PA-W11-DW-01` decommissioned `CM-007-brand-loyalty`; the total therefore moved 20 -> 19 in the same act, 19 -> 46 at Gate Revision 7 when the Wave-3 generations were admitted with their floors, 46 -> 53 at Gate Revision 12 when `sector.materials` was enrolled, and 53 -> 60 at Gate Revision 13 when `sector.auto` was enrolled. (PA-W11-VER-02, amended by PA-W11-DW-01 and Gate Revisions 7, 12 and 13)",
     "A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.",
     "A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)",
     "Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.",
@@ -1314,7 +1440,7 @@
     "Every input must trace to an archived source document; the verifier re-derives at least 20 % independently, and agreement below 100 % on the re-derived sample fails the criterion.",
     "The set is frozen under a dataset digest before adjudication. Adding observations after the freeze restarts `V-09` for that engine.",
     "Synthetic scenarios, published worked examples and the programme's own base observations may illustrate behaviour but never count toward a floor.",
-    "The Wave-3 (`G-3`) v3.0.0 generations — Insurance (`IES-007`), Capital Markets (`IES-008`), Energy (`IES-011`) and Utilities (`IES-012`) — are admitted to this gate at Revision 7 under `PA-W11-VER-01` as `PENDING_VERIFICATION`. Admission is not verification: each still requires its frozen real-issuer set (E-06) and bounded residuals (E-07). The Materials generation (`IES-020`) was admitted at Revision 12 on the same terms. No Telecom content is carried, and sectors with no enrolled v3.0.0 generation remain outside this gate.",
+    "The Wave-3 (`G-3`) v3.0.0 generations — Insurance (`IES-007`), Capital Markets (`IES-008`), Energy (`IES-011`) and Utilities (`IES-012`) — are admitted to this gate at Revision 7 under `PA-W11-VER-01` as `PENDING_VERIFICATION`. Admission is not verification: each still requires its frozen real-issuer set (E-06) and bounded residuals (E-07). The Materials generation (`IES-020`) was admitted at Revision 12 and the Auto generation (`IES-017`) at Revision 13, on the same terms. No Telecom content is carried, and sectors with no enrolled v3.0.0 generation remain outside this gate.",
     "The floor is a count of governed observations, not of distinct issuers. No minimum distinct-issuer count is imposed, because none is established by the evidence."
   ],
   "registryEligible": 0,
@@ -1473,7 +1599,7 @@
       "verificationTreatment": "Verify on the frozen set that each record declares `peRatio` NOT_APPLICABLE with no value supplied and omits the valuation pillar; compute the maximum composite effect versus supplying UM-PE-RATIO representatives at every rung. The verifier states plainly that no utilities composite on this set carries a market-valuation leg."
     }
   ],
-  "revision": 12,
+  "revision": 13,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -1529,10 +1655,10 @@
     "specificationDigestScope"
   ],
   "supersedes": {
-    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev11-848b416c.json",
-    "digest": "848b416c39a5def68ff334b3e5a48b7108a47dcc62a9424a30dcdd48ec7a44b3",
-    "note": "Revision 11 (848b416c…, archived) superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged.",
-    "revision": 11
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json",
+    "digest": "257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd",
+    "note": "Revision 12 (257e8a11…, archived) superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) enrols sector.auto (G-3.Auto v3.0.0) as the ninth engine, admission only and NOT ENTERED: AU-007 is not read, the segment is required, and a supplier omits valuation, under PA-W11-SCORE-09 (Manifest Revision 18); its floor is 12 observations, 2 fiscal years and 7 band families with both segments and a genuine NOT_APPLICABLE, and it declares no residual. V-12 gains a sector.auto clause that applies the test per field. The basis moves to Acceptance Revision 14 / Manifest Revision 18 / score ladder Revision 12. Seven engines remain entered; materials and auto are unentered. All other Revision 12 semantics are carried forward unchanged.",
+    "revision": 12
   },
   "workItem": "W11-DE"
 }
