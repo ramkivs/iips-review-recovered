@@ -180,7 +180,8 @@ Set-ExecutionPolicy -Scope Process Bypass
   -ExtraFiles 'AUTO-TATAMOTORS-FY21.htm','AUTO-TATAMOTORS-FY22.htm','AUTO-TATAMOTORS-FY23.htm'
 ```
 
-For the four ① files alone, use the same command with only `'AUTO-TATAMOTORS-FY23.htm'` after `-ExtraFiles`.
+**First batch** (the four ① files and `AUTO-HYUNDAI-FY24.pdf`): use `scripts\push-auto-intake.ps1` instead. It checks each
+file against the size and SHA-256 the operator reported on 2026-12-23, and confirms the push. For later files, use the command above.
 
 This list is on `main`, so update your copy first. It adds a `.gitattributes` rule that stops Git on Windows changing the `.htm` files, which
 would change their hashes. PDFs are picked up automatically; name in `-ExtraFiles` only the `.htm` files you have. GitHub rejects files over 100 MB: report it
