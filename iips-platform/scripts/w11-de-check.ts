@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV19, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV20, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -120,7 +120,7 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports every criterion passing with 0 open / 0 fail', gate.basis.acceptance.pass === gate.basis.acceptance.criteria && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV19();
+const manifest = buildPinManifestCurrentV20();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
 check('ratification basis names the common instrument with matching ladders', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true && Object.keys(gate.basis.ratification.instrumentsByEngine).length === 10);
 
@@ -301,17 +301,17 @@ check(
  * entered, healthcare alone still blocked by E-06, and nothing certified, registered, qualified or
  * released.
  */
-const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities'];
+const enteredEngineIds = ['sector.hospitality', 'sector.consumer', 'sector.healthcare', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities', 'sector.telecom'];
 const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
 const unenteredEngines = gate.engines.filter((engine: any) => engine.entered === false);
 check(
-  'exactly seven engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance and sector.utilities',
-  gate.enginesEntered === 7 &&
+  'exactly eight engines are entered: sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities and sector.telecom',
+  gate.enginesEntered === 8 &&
     JSON.stringify([...enteredEngines].sort()) === JSON.stringify([...enteredEngineIds].sort()),
   JSON.stringify(enteredEngines),
 );
 check(
-  'all seven entered engines satisfy every entry criterion and await adjudication',
+  'all eight entered engines satisfy every entry criterion and await adjudication',
   enteredEngineIds.every((id) => {
     const engine = gate.engines.find((candidate: any) => candidate.engineId === id);
     return engine?.entryCriteriaSatisfied === '8 / 8' && /ENTERED/.test(engine?.outcome ?? '');
@@ -319,9 +319,9 @@ check(
 );
 check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
 check(
-  'the three unentered engines (materials, auto, telecom) each record a blocking criterion',
-  unenteredEngines.length === 3 &&
-    unenteredEngines.every((e: any) => ['sector.materials', 'sector.auto', 'sector.telecom'].includes(e.engineId) && e.blocking.length > 0),
+  'the two unentered engines (materials, auto) each record a blocking criterion',
+  unenteredEngines.length === 2 &&
+    unenteredEngines.every((e: any) => ['sector.materials', 'sector.auto'].includes(e.engineId) && e.blocking.length > 0),
   JSON.stringify(unenteredEngines.map((e: any) => e.engineId)),
 );
 check(
@@ -333,14 +333,15 @@ check(
   JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.auto')?.blocking) === JSON.stringify(['E-06']),
 );
 check(
-  'sector.telecom is enrolled, not entered, and blocked by E-06 alone',
-  JSON.stringify(gate.engines.find((e: any) => e.engineId === 'sector.telecom')?.blocking) === JSON.stringify(['E-06']),
+  'sector.telecom is entered under Revision 16 (E-06 frozen dataset 96493662...)',
+  gate.engines.find((e: any) => e.engineId === 'sector.telecom')?.entered === true &&
+    gate.engines.find((e: any) => e.engineId === 'sector.telecom')?.blocking.length === 0,
 );
 check(
   'evidence acquisition is the only thing still blocking the unentered engines',
   /* Gate Rev 11: every engine then on the gate was entered. Gate Rev 12 adds sector.materials, Rev 14 sector.auto
-   * and Rev 15 sector.telecom, all blocked by E-06 alone (no corpus; no declared residual). Entry is by corpus
-   * freeze, never by paperwork. */
+   * and Rev 15 sector.telecom, all blocked by E-06 alone (no corpus; no declared residual). Revision 16
+   * enters sector.telecom. Entry is by corpus freeze, never by paperwork. */
   unenteredEngines.every((engine: any) =>
     engine.blocking.includes('E-06') && engine.blocking.every((id: string) => id === 'E-06' || id === 'E-07')),
   JSON.stringify(gate.engines.map((e: any) => e.blocking)),
