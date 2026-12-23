@@ -267,7 +267,7 @@ test('W11-DG — the happy path is reachable, and reaching it here required fabr
 /* 4. Nothing downstream moved                                         */
 /* ------------------------------------------------------------------ */
 
-test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, Energy, Insurance and Utilities entered, without certification', () => {
+test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, Energy, Insurance, Utilities, Auto, Telecom and Materials entered, without certification', () => {
   /*
    * W11-EV: sector.hospitality (E-06) was frozen and entered under the Revision-2 waiver, so the
    * blanket "state is entirely empty" assertion can no longer hold. W11-EV-HEALTHCARE-E06 (§16.567)
@@ -279,28 +279,31 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
    * utilities E-06 (SS16.640) entered sector.utilities under Revision 11 with 12 sealed
    * observations — populated is now seven engines. Gate Revision 12 enrolled materials as an
    * eighth v3 entry, Revision 14 auto as a ninth and Revision 15 telecom as a tenth, none
-   * (industrials is the eleventh registry entry — Wave 4 Order 9 local build 2026-12-23 — with gate
-   * enrolment held for A13 Rev 19, so it is not a gate engine yet), none
-   * with observations. Auto E-06 (SS16.649) then froze twelve and makes the populated set eight. The posture assertions that
+   * with observations. Telecom E-06 (Revision 16) then froze thirteen, auto E-06 (SS16.649) twelve and materials
+   * E-06 (SS16.660) seventeen, which makes the populated set ten. Gate Revision 19 (PR #902
+   * resolution, 2026-12-24) enrols industrials as the eleventh v3 entry, admission only and NOT
+   * ENTERED with no observations — the populated set stays ten. The posture assertions that
    * MATTER — nothing certified, nothing routable, calibration still PENDING_VERIFICATION — are
    * unchanged and are asserted below exactly as before.
    */
   const gateState = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'));
   assert.match(gateState.stateStatus, /ENTERED/);
   const populated = gateState.observations.filter((entry: any) => entry.realIssuerObservations > 0);
-  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.utilities']);
+  assert.deepEqual(populated.map((entry: any) => entry.engineId).sort(), ['sector.auto', 'sector.capital-markets', 'sector.consumer', 'sector.energy', 'sector.healthcare', 'sector.hospitality', 'sector.insurance', 'sector.materials', 'sector.telecom', 'sector.utilities']);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.consumer').realIssuerObservations, 14);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.healthcare').realIssuerObservations, 8);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.capital-markets').realIssuerObservations, 8);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.energy').realIssuerObservations, 13);
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.insurance').realIssuerObservations, 8, 'insurance E-06 corpus: LIC life + ICICIGI general, FY23-FY26 (SS16.638)');
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.utilities').realIssuerObservations, 12, 'utilities E-06 corpus: TOR/CES regulated-electric + JSW ipp-merchant, FY23-FY26 (SS16.640)');
+  assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.telecom').realIssuerObservations, 13, 'telecom E-06 corpus: BHARTIARTL FY22-FY26, IDEA FY23-FY26, TATACOMM FY23-FY26 (Gate Revision 16)');
   assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.auto').realIssuerObservations, 12, 'auto E-06 corpus: carmakers only (SS16.649)');
+  assert.equal(gateState.observations.find((entry: any) => entry.engineId === 'sector.materials').realIssuerObservations, 17, 'materials E-06 corpus: six issuers, MM-006 waived (SS16.660)');
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:
   // nothing may be CERTIFIED and no v3 entry may be routable.
-  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11, 'eleven v3 entries in the registry (industrials added Wave 4 Order 9; gate enrolment held)');
+  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11);
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing may be CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 11, 'no v3 entry may be routable');
   const hospitality = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));

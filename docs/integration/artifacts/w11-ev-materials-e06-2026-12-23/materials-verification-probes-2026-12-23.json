@@ -1,0 +1,1864 @@
+{
+ "artifactId": "materials-verification-probes",
+ "date": "2026-12-23",
+ "engineId": "sector.materials",
+ "datasetDigest": "6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50",
+ "calibrationSha256": "afb181ab7cb7aa011c8c9c31696b2816bc992d9dceb7899137cb9fc605a9f13c",
+ "pinned": [
+  {
+   "path": "iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts",
+   "sha256": "5b7df7dde414cf996a3e03a3480bba1d2f7f2d939f757d078e3df075074ea151"
+  },
+  {
+   "path": "iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json",
+   "sha256": "afb181ab7cb7aa011c8c9c31696b2816bc992d9dceb7899137cb9fc605a9f13c"
+  },
+  {
+   "path": "iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts",
+   "sha256": "e9e36f73a80101568e1d4a2780acbff632a9beed7995f5d218e1f4922025b86e"
+  }
+ ],
+ "publishedBaseComposite": 79.5,
+ "replication": [
+  {
+   "recordId": "TATASTEEL-FY24",
+   "composite": 53.2,
+   "byHand": 53.2,
+   "verdict": "Hold",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "TATASTEEL-FY25",
+   "composite": 61.6,
+   "byHand": 61.6,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "TATASTEEL-FY26",
+   "composite": 70.6,
+   "byHand": 70.6,
+   "verdict": "Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SAIL-FY24",
+   "composite": 68.6,
+   "byHand": 68.6,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SAIL-FY25",
+   "composite": 63.9,
+   "byHand": 63.9,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SAIL-FY26",
+   "composite": 67.5,
+   "byHand": 67.5,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "ULTRACEMCO-FY24",
+   "composite": 81.8,
+   "byHand": 81.8,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "ULTRACEMCO-FY25",
+   "composite": 71.4,
+   "byHand": 71.4,
+   "verdict": "Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "ULTRACEMCO-FY26",
+   "composite": 71.4,
+   "byHand": 71.4,
+   "verdict": "Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SHREECEM-FY24",
+   "composite": 81,
+   "byHand": 81,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SHREECEM-FY25",
+   "composite": 67.8,
+   "byHand": 67.8,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "SHREECEM-FY26",
+   "composite": 72.8,
+   "byHand": 72.8,
+   "verdict": "Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "NATIONALUM-FY24",
+   "composite": 75.3,
+   "byHand": 75.3,
+   "verdict": "Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "NATIONALUM-FY25",
+   "composite": 84.1,
+   "byHand": 84.1,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "NATIONALUM-FY26",
+   "composite": 83.6,
+   "byHand": 83.6,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "VEDL-FY24",
+   "composite": 82.4,
+   "byHand": 82.4,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-002",
+    "MM-006"
+   ]
+  },
+  {
+   "recordId": "VEDL-FY25",
+   "composite": 84.5,
+   "byHand": 84.5,
+   "verdict": "Strong Buy",
+   "notApplicableFields": [
+    "MM-002",
+    "MM-006"
+   ]
+  }
+ ],
+ "notApplicable": {
+  "recordId": "VEDL-FY25",
+  "notApplicableFields": [
+   "MM-002",
+   "MM-006"
+  ],
+  "omittedPillars": [
+   "capitalEfficiency"
+  ],
+  "pillars": {
+   "quality": 74.9,
+   "growth": 90,
+   "risk": 90,
+   "profitability": 90,
+   "capitalEfficiency": null,
+   "valuation": 75
+  },
+  "weightsUsed": {
+   "quality": 0.252874,
+   "growth": 0.172414,
+   "risk": 0.229885,
+   "profitability": 0.229885,
+   "valuation": 0.114943
+  },
+  "composite": 84.5
+ },
+ "profiles": [
+  {
+   "segment": "steel",
+   "archetype": "integrated",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "steel",
+   "archetype": "producer",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1.02,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "steel",
+   "archetype": "processor",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "steel",
+   "archetype": "hybrid",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "cement",
+   "archetype": "integrated",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "cement",
+   "archetype": "producer",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1.02,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "cement",
+   "archetype": "processor",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "cement",
+   "archetype": "hybrid",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "aluminium",
+   "archetype": "integrated",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "aluminium",
+   "archetype": "producer",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1.025,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "aluminium",
+   "archetype": "processor",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "aluminium",
+   "archetype": "hybrid",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "diversified",
+   "archetype": "integrated",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "diversified",
+   "archetype": "producer",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1.02,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "diversified",
+   "archetype": "processor",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  },
+  {
+   "segment": "diversified",
+   "archetype": "hybrid",
+   "declaredSum": 1,
+   "sumBeforeRenormalising": 1,
+   "effectiveSum": 1
+  }
+ ],
+ "switches": [
+  {
+   "ladder": "MM-001",
+   "found": [
+    40,
+    60,
+    75
+   ],
+   "rungs": [
+    40,
+    60,
+    74.9,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 40,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 60,
+     "below": 60,
+     "at": 74.9,
+     "above": 74.9
+    },
+    {
+     "cut": 75,
+     "below": 74.9,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-002 steel",
+   "found": [
+    2000,
+    5000,
+    12000
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 2000,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 5000,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 12000,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-002 cement",
+   "found": [
+    5000,
+    15000,
+    35000
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 5000,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 15000,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 35000,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-002 aluminium",
+   "found": [
+    400,
+    1000,
+    1800
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 400,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 1000,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 1800,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-003",
+   "found": [
+    8,
+    11,
+    15
+   ],
+   "rungs": [
+    40,
+    60,
+    74.9,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 8,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 11,
+     "below": 60,
+     "at": 74.9,
+     "above": 74.9
+    },
+    {
+     "cut": 15,
+     "below": 74.9,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-004",
+   "found": [
+    8,
+    14,
+    20
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 8,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 14,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 20,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-005",
+   "found": [
+    3,
+    5,
+    9
+   ],
+   "rungs": [
+    90,
+    74.9,
+    60,
+    40
+   ],
+   "boundary": [
+    {
+     "cut": 3,
+     "below": 90,
+     "at": 74.9,
+     "above": 74.9
+    },
+    {
+     "cut": 5,
+     "below": 74.9,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 9,
+     "below": 60,
+     "at": 40,
+     "above": 40
+    }
+   ]
+  },
+  {
+   "ladder": "MM-006",
+   "found": [
+    10,
+    15,
+    25
+   ],
+   "rungs": [
+    40,
+    60,
+    74.9,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 10,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 15,
+     "below": 60,
+     "at": 74.9,
+     "above": 74.9
+    },
+    {
+     "cut": 25,
+     "below": 74.9,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "ladder": "MM-008 steel",
+   "found": [
+    5,
+    7.5,
+    10
+   ],
+   "rungs": [
+    90,
+    75,
+    55,
+    35
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 7.5,
+     "below": 75,
+     "at": 55,
+     "above": 55
+    },
+    {
+     "cut": 10,
+     "below": 55,
+     "at": 35,
+     "above": 35
+    }
+   ]
+  },
+  {
+   "ladder": "MM-008 aluminium",
+   "found": [
+    5,
+    7.5,
+    10
+   ],
+   "rungs": [
+    90,
+    75,
+    55,
+    35
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 7.5,
+     "below": 75,
+     "at": 55,
+     "above": 55
+    },
+    {
+     "cut": 10,
+     "below": 55,
+     "at": 35,
+     "above": 35
+    }
+   ]
+  },
+  {
+   "ladder": "MM-008 cement",
+   "found": [
+    8,
+    12,
+    16
+   ],
+   "rungs": [
+    90,
+    75,
+    55,
+    35
+   ],
+   "boundary": [
+    {
+     "cut": 8,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 12,
+     "below": 75,
+     "at": 55,
+     "above": 55
+    },
+    {
+     "cut": 16,
+     "below": 55,
+     "at": 35,
+     "above": 35
+    }
+   ]
+  },
+  {
+   "ladder": "MM-008 diversified",
+   "found": [
+    5,
+    8,
+    11
+   ],
+   "rungs": [
+    90,
+    75,
+    55,
+    35
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 8,
+     "below": 75,
+     "at": 55,
+     "above": 55
+    },
+    {
+     "cut": 11,
+     "below": 55,
+     "at": 35,
+     "above": 35
+    }
+   ]
+  }
+ ],
+ "posture": {
+  "calibrationStatus": "PENDING_VERIFICATION",
+  "calibrationLive": false,
+  "calibrationCertified": false,
+  "registryStatus": "VERIFIED",
+  "registryLive": false,
+  "registryRouting": false,
+  "certifiedEntries": 0
+ },
+ "corrections": {
+  "MM-004": [
+   {
+    "recordId": "TATASTEEL-FY25",
+    "value": 8.462797,
+    "v1": 40,
+    "v3": 60
+   },
+   {
+    "recordId": "TATASTEEL-FY26",
+    "value": 11.794198,
+    "v1": 40,
+    "v3": 60
+   },
+   {
+    "recordId": "ULTRACEMCO-FY24",
+    "value": 14.493999,
+    "v1": 40,
+    "v3": 75
+   },
+   {
+    "recordId": "ULTRACEMCO-FY25",
+    "value": 9.36647,
+    "v1": 40,
+    "v3": 60
+   },
+   {
+    "recordId": "ULTRACEMCO-FY26",
+    "value": 12.251558,
+    "v1": 40,
+    "v3": 60
+   },
+   {
+    "recordId": "SHREECEM-FY24",
+    "value": 14.364281,
+    "v1": 40,
+    "v3": 75
+   },
+   {
+    "recordId": "SHREECEM-FY26",
+    "value": 9.946411,
+    "v1": 40,
+    "v3": 60
+   },
+   {
+    "recordId": "NATIONALUM-FY24",
+    "value": 18.842871,
+    "v1": 40,
+    "v3": 75
+   },
+   {
+    "recordId": "NATIONALUM-FY25",
+    "value": 39.68015,
+    "v1": 74.9,
+    "v3": 90
+   },
+   {
+    "recordId": "NATIONALUM-FY26",
+    "value": 36.229074,
+    "v1": 74.9,
+    "v3": 90
+   },
+   {
+    "recordId": "VEDL-FY24",
+    "value": 25.973528,
+    "v1": 60,
+    "v3": 90
+   },
+   {
+    "recordId": "VEDL-FY25",
+    "value": 28.533648,
+    "v1": 60,
+    "v3": 90
+   }
+  ],
+  "MM-005": [
+   {
+    "recordId": "TATASTEEL-FY24",
+    "value": 5.361311,
+    "v1": 74.9,
+    "v3": 60
+   }
+  ],
+  "MM-008": [
+   {
+    "recordId": "TATASTEEL-FY24",
+    "value": 16.690193,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "TATASTEEL-FY25",
+    "value": 10.480609,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "TATASTEEL-FY26",
+    "value": 9.132089,
+    "v1": 90,
+    "v3": 55
+   },
+   {
+    "recordId": "SAIL-FY24",
+    "value": 7.400265,
+    "v1": 90,
+    "v3": 75
+   },
+   {
+    "recordId": "SAIL-FY25",
+    "value": 6.807345,
+    "v1": 90,
+    "v3": 75
+   },
+   {
+    "recordId": "SAIL-FY26",
+    "value": 7.162731,
+    "v1": 90,
+    "v3": 75
+   },
+   {
+    "recordId": "ULTRACEMCO-FY24",
+    "value": 21.122331,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "ULTRACEMCO-FY25",
+    "value": 27.499868,
+    "v1": 60,
+    "v3": 35
+   },
+   {
+    "recordId": "ULTRACEMCO-FY26",
+    "value": 19.495513,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "SHREECEM-FY24",
+    "value": 17.3682,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "SHREECEM-FY25",
+    "value": 23.113937,
+    "v1": 74.9,
+    "v3": 35
+   },
+   {
+    "recordId": "SHREECEM-FY26",
+    "value": 14.43849,
+    "v1": 74.9,
+    "v3": 55
+   },
+   {
+    "recordId": "NATIONALUM-FY24",
+    "value": 7.94404,
+    "v1": 90,
+    "v3": 55
+   },
+   {
+    "recordId": "NATIONALUM-FY26",
+    "value": 8.173124,
+    "v1": 90,
+    "v3": 55
+   },
+   {
+    "recordId": "VEDL-FY25",
+    "value": 5.26279,
+    "v1": 90,
+    "v3": 75
+   }
+  ]
+ },
+ "mm007Ignored": true,
+ "declaredAway": [
+  {
+   "recordId": "TATASTEEL-FY24",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "TATASTEEL-FY25",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "TATASTEEL-FY26",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SAIL-FY24",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SAIL-FY25",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SAIL-FY26",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "ULTRACEMCO-FY24",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "ULTRACEMCO-FY25",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "ULTRACEMCO-FY26",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SHREECEM-FY24",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SHREECEM-FY25",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "SHREECEM-FY26",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "NATIONALUM-FY24",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "NATIONALUM-FY25",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  },
+  {
+   "recordId": "NATIONALUM-FY26",
+   "declarationRefused": true,
+   "leftOutRefused": true
+  }
+ ],
+ "leftOut": [
+  {
+   "field": "MM-001",
+   "recordsTried": 17,
+   "refused": 17
+  },
+  {
+   "field": "MM-002",
+   "recordsTried": 15,
+   "refused": 15
+  },
+  {
+   "field": "MM-003",
+   "recordsTried": 17,
+   "refused": 17
+  },
+  {
+   "field": "MM-004",
+   "recordsTried": 17,
+   "refused": 17
+  },
+  {
+   "field": "MM-005",
+   "recordsTried": 17,
+   "refused": 17
+  },
+  {
+   "field": "MM-008",
+   "recordsTried": 17,
+   "refused": 17
+  }
+ ],
+ "noInputs": {
+  "state": "FAILED",
+  "message": "Error: missing-or-invalid required field MM-001: must be finite number"
+ },
+ "refusals": [
+  {
+   "name": "TATASTEEL-FY25 without a subsegment",
+   "message": "Error: missing subsegment selector"
+  },
+  {
+   "name": "TATASTEEL-FY25 without an archetype",
+   "message": "Error: missing archetype selector"
+  },
+  {
+   "name": "TATASTEEL-FY25 with MM-002 declared and supplied",
+   "message": "Error: na-field-not-permitted-for-subsector: MM-002 is NOT_APPLICABLE only for diversified (got steel)"
+  },
+  {
+   "name": "TATASTEEL-FY25 with MM-006 declared NOT_APPLICABLE",
+   "message": "Error: notApplicableFields may only contain MM-002, got: MM-006"
+  },
+  {
+   "name": "TATASTEEL-FY25 with negative leverage",
+   "message": "Error: invalid-negative MM-005: -1 must be >= 0"
+  },
+  {
+   "name": "VEDL-FY25 without its NOT_APPLICABLE declaration",
+   "message": "Error: na-guard-required: subsegment=diversified has no single-commodity MM-002 scale and requires notApplicableFields=['MM-002']"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-001",
+   "message": "Error: missing-or-invalid required field MM-001: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-002",
+   "message": "Error: missing-or-invalid required field MM-002: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-003",
+   "message": "Error: missing-or-invalid required field MM-003: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-004",
+   "message": "Error: missing-or-invalid required field MM-004: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-005",
+   "message": "Error: missing-or-invalid required field MM-005: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 without MM-008",
+   "message": "Error: missing-or-invalid required field MM-008: must be finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 with MM-001 not a number",
+   "message": "Error: invalid numeric field MM-001: must be a finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 with MM-004 given as text",
+   "message": "Error: invalid numeric field MM-004: must be a finite number"
+  },
+  {
+   "name": "TATASTEEL-FY25 with MM-008 empty",
+   "message": "Error: missing-or-invalid required field MM-008: must be finite number"
+  }
+ ],
+ "zeroIsAValue": true,
+ "disclosedNil": {
+  "record": "NATIONALUM-FY26",
+  "field": "borrowingsCurrent",
+  "figure": {
+   "presence": "NIL_BY_DISCLOSURE",
+   "value": null,
+   "page": 256,
+   "reason": "The balance sheet prints '-' for current borrowings at 31.03.2026 (Note 20). Printed: \"(i) Borrowings 20 - 124.22\"."
+  }
+ },
+ "emitted": [
+  35,
+  40,
+  55,
+  60,
+  74.9,
+  75,
+  90
+ ],
+ "exercised": [
+  {
+   "ladder": "MM-001",
+   "rungs": [
+    40,
+    60,
+    74.9,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-002 steel",
+   "rungs": [
+    90
+   ]
+  },
+  {
+   "ladder": "MM-002 cement",
+   "rungs": [
+    75,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-002 aluminium",
+   "rungs": [
+    60
+   ]
+  },
+  {
+   "ladder": "MM-003",
+   "rungs": [
+    40,
+    74.9,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-004",
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-005",
+   "rungs": [
+    60,
+    74.9,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-006",
+   "rungs": []
+  },
+  {
+   "ladder": "MM-008 steel",
+   "rungs": [
+    35,
+    55,
+    75
+   ]
+  },
+  {
+   "ladder": "MM-008 aluminium",
+   "rungs": [
+    55,
+    90
+   ]
+  },
+  {
+   "ladder": "MM-008 cement",
+   "rungs": [
+    35,
+    55
+   ]
+  },
+  {
+   "ladder": "MM-008 diversified",
+   "rungs": [
+    75,
+    90
+   ]
+  }
+ ],
+ "residuals": [],
+ "v12": {
+  "criterion": "V-12",
+  "engineId": "sector.materials",
+  "ratifiedChanges": [
+   {
+    "id": "MM-007-REMOVAL",
+    "authority": "PA-PH-A-19, applied by PA-W11-SCORE-08 §2",
+    "mayRaise": true
+   },
+   {
+    "id": "MM-002-LADDER",
+    "authority": "PA-B4-CAL-059, ratified for v3 by PA-W11-SCORE-08 §4",
+    "mayRaise": true
+   },
+   {
+    "id": "MM-004-LADDER",
+    "authority": "PA-PH-A-06 §12.1(2) boundaries, PA-W11-SCORE-01 scores, PA-W11-SCORE-08 §4",
+    "mayRaise": true
+   },
+   {
+    "id": "MM-005-LADDER",
+    "authority": "PA-W11-SCORE-08 §4 (carried from v2.0.0)",
+    "mayRaise": false
+   },
+   {
+    "id": "MM-008-LADDER",
+    "authority": "binding PA-PH-A-06 §12.1(1), values PA-W11-SCORE-06, PA-W11-SCORE-08 §4",
+    "mayRaise": true
+   },
+   {
+    "id": "VALUATION-MM-008-ONLY",
+    "authority": "Option 59-Pillar-1 (PA-B4-CAL-059)",
+    "mayRaise": true
+   },
+   {
+    "id": "RENORMALISATION",
+    "authority": "plan decision D4",
+    "mayRaise": true
+   }
+  ],
+  "noHigherCellLadders": [
+   "MM-001",
+   "MM-003",
+   "MM-005",
+   "MM-006"
+  ],
+  "ladderViolations": [],
+  "rows": [
+   {
+    "observationId": "TATASTEEL-FY24",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 52.8,
+    "v3": 53.2,
+    "delta": 0.4,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 0,
+     "MM-005-LADDER": -3,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -2.2,
+     "RENORMALISATION": 8
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "TATASTEEL-FY25",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 54.9,
+    "v3": 61.6,
+    "delta": 6.7,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 2,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -2.2,
+     "RENORMALISATION": 9.3
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "TATASTEEL-FY26",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 61.5,
+    "v3": 70.6,
+    "delta": 9.1,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 2,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.1,
+     "VALUATION-MM-008-ONLY": -1.4,
+     "RENORMALISATION": 10.6
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SAIL-FY24",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 59.8,
+    "v3": 68.6,
+    "delta": 8.8,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 0,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -0.9,
+     "VALUATION-MM-008-ONLY": -0.6,
+     "RENORMALISATION": 10.3
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SAIL-FY25",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 55.8,
+    "v3": 63.9,
+    "delta": 8.1,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 0,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -0.9,
+     "VALUATION-MM-008-ONLY": -0.6,
+     "RENORMALISATION": 9.6
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SAIL-FY26",
+    "subsegment": "steel",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 58.9,
+    "v3": 67.5,
+    "delta": 8.6,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 0,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -0.9,
+     "VALUATION-MM-008-ONLY": -0.6,
+     "RENORMALISATION": 10.1
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "ULTRACEMCO-FY24",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 73.8,
+    "v3": 81.8,
+    "delta": 8,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 4.4,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -2.2,
+     "RENORMALISATION": 8.2
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "ULTRACEMCO-FY25",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 65.4,
+    "v3": 71.4,
+    "delta": 6,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 2.6,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -1.6,
+     "VALUATION-MM-008-ONLY": -2.2,
+     "RENORMALISATION": 7.2
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "ULTRACEMCO-FY26",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 66.3,
+    "v3": 71.4,
+    "delta": 5.1,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 2.5,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -2.2,
+     "RENORMALISATION": 7.2
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SHREECEM-FY24",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 73.8,
+    "v3": 81,
+    "delta": 7.2,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": -1.3,
+     "MM-004-LADDER": 4.4,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -1.6,
+     "RENORMALISATION": 8.1
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SHREECEM-FY25",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 66.3,
+    "v3": 67.8,
+    "delta": 1.5,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": -1.3,
+     "MM-004-LADDER": 0,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.4,
+     "VALUATION-MM-008-ONLY": -1.6,
+     "RENORMALISATION": 6.8
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "SHREECEM-FY26",
+    "subsegment": "cement",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 66.3,
+    "v3": 72.8,
+    "delta": 6.5,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": -1.3,
+     "MM-004-LADDER": 2.5,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -1.2,
+     "VALUATION-MM-008-ONLY": -0.8,
+     "RENORMALISATION": 7.3
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "NATIONALUM-FY24",
+    "subsegment": "aluminium",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 64.2,
+    "v3": 75.3,
+    "delta": 11.1,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 2.4,
+     "MM-004-LADDER": 3.4,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2,
+     "VALUATION-MM-008-ONLY": -0.2,
+     "RENORMALISATION": 7.5
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "NATIONALUM-FY25",
+    "subsegment": "aluminium",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 70.7,
+    "v3": 84.1,
+    "delta": 13.4,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 2.3,
+     "MM-004-LADDER": 1.5,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": 0,
+     "VALUATION-MM-008-ONLY": 1.2,
+     "RENORMALISATION": 8.4
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "NATIONALUM-FY26",
+    "subsegment": "aluminium",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 73.7,
+    "v3": 83.6,
+    "delta": 9.9,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 2.3,
+     "MM-004-LADDER": 1.6,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -2.2,
+     "VALUATION-MM-008-ONLY": -0.2,
+     "RENORMALISATION": 8.4
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "VEDL-FY24",
+    "subsegment": "diversified",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 68.7,
+    "v3": 82.4,
+    "delta": 13.7,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 3,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": 0,
+     "VALUATION-MM-008-ONLY": 0,
+     "RENORMALISATION": 10.7
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   },
+   {
+    "observationId": "VEDL-FY25",
+    "subsegment": "diversified",
+    "archetype": "integrated",
+    "failures": [],
+    "v1": 72,
+    "v3": 84.5,
+    "delta": 12.5,
+    "attribution": {
+     "MM-007-REMOVAL": 0,
+     "MM-002-LADDER": 0,
+     "MM-004-LADDER": 3,
+     "MM-005-LADDER": 0,
+     "MM-008-LADDER": -1.5,
+     "VALUATION-MM-008-ONLY": 0,
+     "RENORMALISATION": 11
+    },
+    "pillarRounding": 0,
+    "residual": 0,
+    "refusal": null,
+    "status": "PASS"
+   }
+  ],
+  "status": "PASS"
+ },
+ "limits": {
+  "exceptionalItems": [
+   {
+    "recordId": "TATASTEEL-FY24",
+    "frozen": 53.2,
+    "other": 60.9,
+    "delta": 7.7,
+    "verdict": "Hold / Accumulate"
+   },
+   {
+    "recordId": "TATASTEEL-FY25",
+    "frozen": 61.6,
+    "other": 61.6,
+    "delta": 0,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "TATASTEEL-FY26",
+    "frozen": 70.6,
+    "other": 70.6,
+    "delta": 0,
+    "verdict": "Buy / Buy"
+   },
+   {
+    "recordId": "SAIL-FY24",
+    "frozen": 68.6,
+    "other": 72.2,
+    "delta": 3.6,
+    "verdict": "Accumulate / Buy"
+   },
+   {
+    "recordId": "SAIL-FY25",
+    "frozen": 63.9,
+    "other": 63.9,
+    "delta": 0,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "SAIL-FY26",
+    "frozen": 67.5,
+    "other": 67.5,
+    "delta": 0,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY24",
+    "frozen": 81.8,
+    "other": 81.8,
+    "delta": 0,
+    "verdict": "Strong Buy / Strong Buy"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY25",
+    "frozen": 71.4,
+    "other": 71.4,
+    "delta": 0,
+    "verdict": "Buy / Buy"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY26",
+    "frozen": 71.4,
+    "other": 71.4,
+    "delta": 0,
+    "verdict": "Buy / Buy"
+   },
+   {
+    "recordId": "NATIONALUM-FY24",
+    "frozen": 75.3,
+    "other": 75.3,
+    "delta": 0,
+    "verdict": "Buy / Buy"
+   },
+   {
+    "recordId": "VEDL-FY24",
+    "frozen": 82.4,
+    "other": 82.4,
+    "delta": 0,
+    "verdict": "Strong Buy / Strong Buy"
+   },
+   {
+    "recordId": "VEDL-FY25",
+    "frozen": 84.5,
+    "other": 84.5,
+    "delta": 0,
+    "verdict": "Strong Buy / Strong Buy"
+   }
+  ],
+  "reserveLifeLargest": {
+   "recordId": "VEDL-FY25",
+   "frozen": 84.5,
+   "other": 78.7,
+   "delta": 5.8,
+   "verdict": "Strong Buy / Buy"
+  },
+  "shreeVolumeWithUae": [
+   {
+    "recordId": "SHREECEM-FY24",
+    "frozen": 81,
+    "other": 81.8,
+    "delta": 0.8,
+    "verdict": "Strong Buy / Strong Buy"
+   },
+   {
+    "recordId": "SHREECEM-FY25",
+    "frozen": 67.8,
+    "other": 68.6,
+    "delta": 0.8,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "SHREECEM-FY26",
+    "frozen": 72.8,
+    "other": 73.6,
+    "delta": 0.8,
+    "verdict": "Buy / Buy"
+   }
+  ],
+  "otherLabels": [
+   {
+    "recordId": "TATASTEEL-FY24",
+    "frozen": 53.2,
+    "highest": 53.8,
+    "lift": 0.6,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "TATASTEEL-FY25",
+    "frozen": 61.6,
+    "highest": 63.4,
+    "lift": 1.8,
+    "at": "cement/producer"
+   },
+   {
+    "recordId": "TATASTEEL-FY26",
+    "frozen": 70.6,
+    "highest": 72.2,
+    "lift": 1.6,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SAIL-FY24",
+    "frozen": 68.6,
+    "highest": 69.1,
+    "lift": 0.5,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SAIL-FY25",
+    "frozen": 63.9,
+    "highest": 64.8,
+    "lift": 0.9,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SAIL-FY26",
+    "frozen": 67.5,
+    "highest": 69.3,
+    "lift": 1.8,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY24",
+    "frozen": 81.8,
+    "highest": 82.4,
+    "lift": 0.6,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY25",
+    "frozen": 71.4,
+    "highest": 74.3,
+    "lift": 2.9,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "ULTRACEMCO-FY26",
+    "frozen": 71.4,
+    "highest": 74.3,
+    "lift": 2.9,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SHREECEM-FY24",
+    "frozen": 81,
+    "highest": 82.4,
+    "lift": 1.4,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SHREECEM-FY25",
+    "frozen": 67.8,
+    "highest": 72.2,
+    "lift": 4.4,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "SHREECEM-FY26",
+    "frozen": 72.8,
+    "highest": 74.3,
+    "lift": 1.5,
+    "at": "aluminium/producer"
+   },
+   {
+    "recordId": "NATIONALUM-FY24",
+    "frozen": 75.3,
+    "highest": 79.2,
+    "lift": 3.9,
+    "at": "diversified/producer"
+   },
+   {
+    "recordId": "NATIONALUM-FY25",
+    "frozen": 84.1,
+    "highest": 86.3,
+    "lift": 2.2,
+    "at": "diversified/producer"
+   },
+   {
+    "recordId": "NATIONALUM-FY26",
+    "frozen": 83.6,
+    "highest": 86.1,
+    "lift": 2.5,
+    "at": "diversified/producer"
+   },
+   {
+    "recordId": "VEDL-FY24",
+    "frozen": 82.4,
+    "highest": 82.6,
+    "lift": 0.2,
+    "at": "diversified/producer"
+   },
+   {
+    "recordId": "VEDL-FY25",
+    "frozen": 84.5,
+    "highest": 84.6,
+    "lift": 0.1,
+    "at": "diversified/producer"
+   }
+  ]
+ },
+ "digest": "2f847743ee2ca25d7c4679fd91003455abff06f6a7d8b2e4ec13681ac83514c5"
+}

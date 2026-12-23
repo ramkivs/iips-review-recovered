@@ -2,10 +2,12 @@
  * `G-3.Materials` — the opt-in `apiVersion '3.0'` route for `sector.materials` (IES-020 v3.0.0).
  *
  * Verifies, through the governed adapter:
- *   - registry posture: enrolled `PENDING_VERIFICATION`, not certified, routable or live-qualifiable;
+ *   - registry posture: `VERIFIED` under VR materials-2026-12-23, not certified, routable or
+ *     live-qualifiable;
  *   - `PA-W11-SCORE-08`: quality is the `MM-001` band, risk is the `MM-005` band, a supplied `MM-007`
  *     has no effect, and `MM-002` may be `NOT_APPLICABLE` only for `diversified`;
- *   - absent inputs are reported as empty pillars, never as zero scores;
+ *   - every input but reserve life (`MM-006`) is required (`PA-W11-SCORE-08` §7); an absent `MM-006`
+ *     is reported as an empty pillar, never as a zero score;
  *   - no silent fallback: the `1.0` and `2.0` routes still answer from their own generations.
  *
  * Every input below is a test construction, not issuer data.
@@ -43,12 +45,13 @@ const pillarsOf = (response: Response): Record<string, number | null> => {
   return response.pillars as Record<string, number | null>;
 };
 
-test('registry: sector.materials v3.0.0 is enrolled PENDING_VERIFICATION and nothing more', () => {
+test('registry: sector.materials v3.0.0 is VERIFIED and nothing more', () => {
   const entry = getEngineEntryV3('sector.materials');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-020');
   assert.equal(entry.calibrationProfile, 'materials-metals-calibration-3.0.0');
-  assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(entry.verificationStatus, 'VERIFIED');
+  assert.match(entry.readinessCertificate, /VERIFIED \(VR materials-2026-12-23/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
   assert.equal(entry.liveQualificationAllowed, false);
   assert.equal(entry.routingEligible, false);
@@ -67,7 +70,7 @@ test("execute '3.0' scores a steel issuer on the v3.0.0 ladders and reports its 
   assert.equal(response.composite, 79.5);
   assert.equal(response.verdict, 'Buy');
   assert.equal(response.engineVersion, '3.0.0');
-  assert.equal(response.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(response.verificationStatus, 'VERIFIED');
   assert.equal(response.provenance.calibrationProfile, 'materials-metals-calibration-3.0.0');
   assert.deepEqual(response.notApplicableFields, []);
   assert.deepEqual(response.omittedPillars, []);
@@ -138,18 +141,39 @@ test('no field other than MM-002 may be declared NOT_APPLICABLE, MM-007 included
   }
 });
 
-test('an absent input leaves its pillar empty (null), not zero', () => {
+test('reserve life is the one optional input: left out, its pillar is empty (null), not zero', () => {
   const { 'MM-006': _life, ...noReserveLife } = STEEL;
   const response = run(noReserveLife);
   assert.equal(pillarsOf(response).capitalEfficiency, null);
   assert.deepEqual(response.omittedPillars, ['capitalEfficiency']);
   assert.deepEqual(response.notApplicableFields, ['MM-006']);
+});
 
-  /* No minimum coverage is set (PA-W11-SCORE-08 §6): a lone input still scores, visibly thin. */
-  const thin = run({ subsegment: 'steel', archetype: 'integrated', 'MM-001': 65 });
-  assert.equal(thin.composite, 74.9);
-  assert.deepEqual(thin.omittedPillars, ['growth', 'risk', 'profitability', 'capitalEfficiency', 'valuation']);
-  assert.equal(Object.values(pillarsOf(thin)).filter((value) => value === null).length, 5);
+test('PA-W11-SCORE-08 §7: every other input is required, and the refusal names it', () => {
+  const refusedFor = (field: string, inputs: Record<string, unknown>, top: Partial<EngineApiRequest> = {}) => {
+    const response = run(inputs, top);
+    assert.equal(response.state, 'FAILED', `${field} ${String(inputs.subsegment)}`);
+    assert.match(String(response.reason), new RegExp(`missing-or-invalid required field ${field}:`));
+    assert.equal(response.composite, undefined);
+    assert.equal(response.engineVersion, '3.0.0');
+  };
+  const without = (inputs: Record<string, unknown>, field: string) => {
+    const rest = { ...inputs };
+    delete rest[field];
+    return rest;
+  };
+  for (const subsegment of ['steel', 'cement', 'aluminium']) {
+    for (const field of ['MM-001', 'MM-002', 'MM-003', 'MM-004', 'MM-005', 'MM-008']) {
+      refusedFor(field, without({ ...STEEL, subsegment }, field));
+      refusedFor(field, { ...STEEL, subsegment, [field]: null });
+    }
+  }
+  for (const field of ['MM-001', 'MM-003', 'MM-004', 'MM-005', 'MM-008']) {
+    refusedFor(field, without({ ...COMMON, subsegment: 'diversified' }, field), { notApplicableFields: ['MM-002'] });
+  }
+  /* A lone input used to score; now nothing does. */
+  refusedFor('MM-002', { subsegment: 'steel', archetype: 'integrated', 'MM-001': 65 });
+  refusedFor('MM-001', { subsegment: 'steel', archetype: 'integrated' });
 });
 
 test('a missing or unknown selector fails closed', () => {

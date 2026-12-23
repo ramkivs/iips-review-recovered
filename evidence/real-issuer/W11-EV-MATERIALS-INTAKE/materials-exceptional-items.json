@@ -1,0 +1,202 @@
+{
+  "readsId": "W11-EV-MAT-EXCEPTIONAL-001",
+  "reader": "agent",
+  "note": "Exceptional items as printed in the consolidated statement of profit and loss, signed by their effect on profit. Used only for the sensitivity reported in the E-06 dataset. No scored input excludes them: EBIT stays reported profit before tax plus finance costs. beforeExceptionalItems + effects + jointVentureShareBelow reproduces reported profit before tax.",
+  "records": [
+    {
+      "slotId": "MAT-TATASTEEL-FY24",
+      "page": 433,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 6667.04,
+      "items": [
+        {
+          "label": "Total exceptional items",
+          "effectOnProfit": -7814.08
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY25",
+      "page": 406,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 9267.51,
+      "items": [
+        {
+          "label": "Total exceptional items",
+          "effectOnProfit": -854.64
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY26",
+      "page": 422,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 17001.15,
+      "items": [
+        {
+          "label": "Total exceptional items",
+          "effectOnProfit": -1032.46
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-SAIL-FY24",
+      "page": 231,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 4902.65,
+      "items": [
+        {
+          "label": "Exceptional items",
+          "effectOnProfit": -840.84
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-SAIL-FY25",
+      "page": 267,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 3564.17,
+      "items": [
+        {
+          "label": "Exceptional items",
+          "effectOnProfit": -312.64
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-SAIL-FY26",
+      "page": 271,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 5173.73,
+      "items": [
+        {
+          "label": "Exceptional items",
+          "effectOnProfit": -668.22
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY24",
+      "page": 187,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 9472.21,
+      "items": [
+        {
+          "label": "Stamp duty on Business Combination",
+          "effectOnProfit": -72.0
+        }
+      ],
+      "jointVentureShareBelow": 22.01
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY25",
+      "page": 209,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 7636.13,
+      "items": [
+        {
+          "label": "Stamp duty on Business Combination",
+          "effectOnProfit": -88.08
+        },
+        {
+          "label": "Impairment on Asset held for Sale",
+          "effectOnProfit": -9.35
+        }
+      ],
+      "jointVentureShareBelow": -10.57
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY26",
+      "page": 259,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 11081.57,
+      "items": [
+        {
+          "label": "Provision for Impairment in value of Investment",
+          "effectOnProfit": -50.07
+        },
+        {
+          "label": "Statutory Impact of New Labour Codes",
+          "effectOnProfit": -88.48
+        }
+      ],
+      "jointVentureShareBelow": -15.83
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY24",
+      "page": 138,
+      "presence": "NONE_PRINTED"
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY25",
+      "page": 193,
+      "presence": "NONE_PRINTED"
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY26",
+      "page": 188,
+      "presence": "NONE_PRINTED"
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY24",
+      "page": 217,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 2356.76,
+      "items": [
+        {
+          "label": "Exceptional Items (printed (426.81) on a line the statement subtracts)",
+          "effectOnProfit": 426.81
+        }
+      ],
+      "jointVentureShareBelow": -71.49
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY25",
+      "page": 223,
+      "presence": "NIL",
+      "beforeExceptionalItems": 7135.1,
+      "items": [],
+      "jointVentureShareBelow": -56.73
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY26",
+      "page": 257,
+      "presence": "NIL",
+      "beforeExceptionalItems": 7767.45,
+      "items": [],
+      "jointVentureShareBelow": -18.75
+    },
+    {
+      "slotId": "MAT-VEDL-FY24",
+      "page": 7,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 17560,
+      "items": [
+        {
+          "label": "Net exceptional gain/(loss)",
+          "effectOnProfit": 2803
+        }
+      ],
+      "jointVentureShareBelow": 0
+    },
+    {
+      "slotId": "MAT-VEDL-FY25",
+      "page": 205,
+      "presence": "PRESENT",
+      "beforeExceptionalItems": 25009,
+      "items": [
+        {
+          "label": "Net exceptional gain",
+          "effectOnProfit": 1868
+        }
+      ],
+      "jointVentureShareBelow": 0
+    }
+  ]
+}

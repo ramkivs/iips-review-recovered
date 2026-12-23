@@ -1,17 +1,15 @@
 {
   "appliedChanges": [
-    "Revision 20 adds four paths to the 31 of Revision 19 and moves no earlier blob: IndustrialsScoreEngineV3.ts, IndustrialsCalibrationV3.ts, industrials-calibration-3.0.0.json and IndustrialsEvidenceV3.ts",
-    "user decision (Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23): IES-014 built as the v3.0.0 generation clone of v2.0.0 under PA-W11-VER-01 (Phase 2V C1-C5), not a promotion of v2.0.0 in place; the closed 6-segment enum, backlog-only NOT_APPLICABLE (transportation), ALWAYS-required aftermarketShare/projectRiskExposure and every band and weight are unchanged",
-    "issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/",
-    "accompanies PA-W11-VER-01 Gate Revision 16 (sector.industrials enrolled, NOT ENTERED; Revision 15 archived byte-for-byte)",
-    "accompanies the EngineRegistry.ts sector.industrials v3.0.0 entry and the EngineApiAdapter.ts IndustrialsEngineV3 host, re-pinned separately at Phase 2V C5 in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES and unchanged by this revision",
+    "Revision 20 keeps the exact Revision 19 membership of 31 pinned paths and moves no blob: the reissue exists only so the live generation is unambiguous after Gate Revision 16 (sector.telecom E-06 entered under dataset 96493662...)",
+    "issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/",
+    "accompanies PA-W11-VER-01 Gate Revision 16 (sector.telecom E-06 entered; Revision 15 archived byte-for-byte)",
     "Revision 19 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/ and is never rewritten",
     "certification remains a separate, ungranted event: no registry entry moves by this manifest"
   ],
   "barrels": 0,
   "baseline": "5ca181c7564a063a01265efdfdc5996563888d49",
   "date": "2026-12-04",
-  "digest": "920bb4ecec16bcb3c4e916feb0fe67f72ff837f9db89d4a0467a3538855fd862",
+  "digest": "a62eaa4143a44cd316f0f9007037f5152f5edd368a5e67936aa1e08ebea44f03",
   "entries": [
     {
       "bytes": 2668,
@@ -166,38 +164,6 @@
       "statusSinceBaseline": "A"
     },
     {
-      "bytes": 3462,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts",
-      "role": "Industrials v3.0.0 typed loader: deep-compares the carried sections against the pinned v2.0.0 profile and refuses drift, so no band or weight can move silently",
-      "sha256": "9b0c7dd58345364fe27a0c2b275a88927c9ebced30b7b34409154288b69dfd8e",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 2170,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts",
-      "role": "Industrials v3.0.0 evidence package builder (clone of IndustrialsEvidenceV2 with v3.0.0 stamps): the v3 host emissions satisfy the Screen producer GDS-09 authoritative evidenceRef rule under the governed opt-in",
-      "sha256": "e02f1434b2dde6b94dd274923cd5d42ba48b045da128e2f66d8fd9fc93ef34fc",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 6209,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json",
-      "role": "Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance PENDING_VERIFICATION with liveQualificationAllowed false and certified false",
-      "sha256": "f74246bcee5db42edec4900eb101c3e0f38a4ff8c9a80038d4631d88e6a3421c",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 15200,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts",
-      "role": "Industrials v3.0.0 scorer clone of v2.0.0 (PA-B4-NA-04): eleven scored IM- families, IM-007 bookToBill validated against its ladder but scored into no pillar (carried verbatim, flagged), backlog NOT_APPLICABLE for transportation only, aftermarketShare/projectRiskExposure ALWAYS-required",
-      "sha256": "063f5eb83c608968f44bdbb171799feeabb9e77f0617ef561f4303318b5135c4",
-      "statusSinceBaseline": "A"
-    },
-    {
       "bytes": 5745,
       "class": "A",
       "path": "iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts",
@@ -294,21 +260,21 @@
       "statusSinceBaseline": "A"
     }
   ],
-  "introducedBy": "8bf15ab",
+  "introducedBy": "ef9ec88",
   "manifestId": "PA-W11-A13-V3-MANIFEST",
   "notProposed": [
-    "no indexV3.ts barrel (zero barrels, as in Revisions 1-19 and Batch 4 Choice 2a)",
-    "no change to the 31 A13-pinned v3 engine or calibration files of Revision 19",
-    "no new Industrials threshold, score, weight or rule value: the twelve IM- ladders, the segment weights and leverageAlerts, archetypeRisk and the verdict mapping are those of v2.0.0 verbatim, enforced by the v3.0.0 loader deep-comparing against the pinned v2.0.0 profile",
+    "no indexV3.ts barrel (zero barrels, as in Revisions 1-19)",
+    "no change to any of the 31 pinned paths of Revision 19: every entry is byte-identical",
+    "no new threshold or score value in any pinned calibration",
     "no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit",
-    "no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate, and sector.industrials stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false"
+    "no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate"
   ],
   "revision": 20,
   "stage": {
     "stage1Proposed": true,
     "stage2Approved": true
   },
-  "status": "MEMBERSHIP — INDUSTRIALS V3.0.0 ADMITTED / PA-W11-VER-01 REV 16 / ACCEPTANCE REV 16",
+  "status": "CONTENT — TELECOM E-06 ENTERED / PA-W11-VER-01 REV 16 / ACCEPTANCE REV 15",
   "supersedes": {
     "digest": "93808781011bc0578039d20e9bea3d9661bdefa61d6892baa3b7dfbf4a9dd54e",
     "path": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-a13-pin-manifest-rev19.json",

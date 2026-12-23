@@ -1,0 +1,901 @@
+{
+ "probeId": "telecom-verification-probes",
+ "runAt": "2026-12-23",
+ "datasetDigest": "96493662d639926d509b80e668f47b1016c8237b53f2a45cb002df0deffb2dfe",
+ "V-01": {
+  "runs": 2,
+  "datasetFileSha256BothRuns": "282c2c54add9efed9a7124e313e3a43837ba5e1fb743bfabbf90ea94074373dd",
+  "byteIdentical": true,
+  "scoredRecords": 6
+ },
+ "V-03": {
+  "probes": 63,
+  "families": 7,
+  "rows": {
+   "TL-001": [
+    {
+     "probe": 49.999999,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 50,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 50.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 64.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 65,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 65.000001,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 79.999999,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 80,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 80.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ],
+   "TL-002": [
+    {
+     "probe": 99.999999,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 100,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 100.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 199.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 200,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 200.000001,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 349.999999,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 350,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 350.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ],
+   "TL-003": [
+    {
+     "probe": 4.999999,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 5,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 5.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 9.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 10,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 10.000001,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 19.999999,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 20,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 20.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ],
+   "TL-004": [
+    {
+     "probe": 14.999999,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 15,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 15.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 24.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 25,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 25.000001,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 39.999999,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 40,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 40.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ],
+   "TL-005": [
+    {
+     "probe": 1.999999,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 2,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 2.000001,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 3.499999,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 3.5,
+     "expected": 55,
+     "actual": 55,
+     "ok": true
+    },
+    {
+     "probe": 3.500001,
+     "expected": 55,
+     "actual": 55,
+     "ok": true
+    },
+    {
+     "probe": 5.499999,
+     "expected": 55,
+     "actual": 55,
+     "ok": true
+    },
+    {
+     "probe": 5.5,
+     "expected": 30,
+     "actual": 30,
+     "ok": true
+    },
+    {
+     "probe": 5.500001,
+     "expected": 30,
+     "actual": 30,
+     "ok": true
+    }
+   ],
+   "TL-006": [
+    {
+     "probe": -0.000001,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 0,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 0.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 2.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 3,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 3.000001,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 5.999999,
+     "expected": 75,
+     "actual": 75,
+     "ok": true
+    },
+    {
+     "probe": 6,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 6.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ],
+   "TL-008": [
+    {
+     "probe": 1.999999,
+     "expected": 40,
+     "actual": 40,
+     "ok": true
+    },
+    {
+     "probe": 2,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 2.000001,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 3.999999,
+     "expected": 60,
+     "actual": 60,
+     "ok": true
+    },
+    {
+     "probe": 4,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 4.000001,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 9.999999,
+     "expected": 68.4,
+     "actual": 68.4,
+     "ok": true
+    },
+    {
+     "probe": 10,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    },
+    {
+     "probe": 10.000001,
+     "expected": 90,
+     "actual": 90,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "V-04": {
+  "record": "TL-BHARTIARTL-FY22",
+  "engineComposite": 82,
+  "handComposite": 82,
+  "bandScores": {
+   "TL-001": 90,
+   "TL-002": 75,
+   "TL-003": 68.4,
+   "TL-004": 90,
+   "TL-005": 75,
+   "TL-006": 75,
+   "TL-008": 90
+  },
+  "handPillars": {
+   "quality": 90,
+   "growth": 72.03,
+   "risk": 81,
+   "profitability": 82.5,
+   "capitalEfficiency": 75,
+   "valuation": 90
+  },
+  "removalRefusals": {
+   "TL-001": "missing-or-invalid required field TL-001: must be finite number",
+   "TL-002": "missing-or-invalid required field TL-002: must be finite number",
+   "TL-003": "missing-or-invalid required field TL-003: must be finite number",
+   "TL-004": "missing-or-invalid required field TL-004: must be finite number",
+   "TL-005": "missing-or-invalid required field TL-005: must be finite number",
+   "TL-006": "missing-or-invalid required field TL-006: must be finite number",
+   "TL-008": "missing-or-invalid required field TL-008: must be finite number"
+  },
+  "naDeclarationRefusal": "unauthorized-na-field: sector.telecom allows zero NOT_APPLICABLE fields",
+  "tl007SuppliedCompositeUnchanged": true
+ },
+ "V-06": {
+  "weightSums": {
+   "top-level": 1,
+   "integrated": 1,
+   "wireless": 1,
+   "wireline": 1
+  },
+  "segments": [
+   "integrated",
+   "wireless",
+   "wireline"
+  ]
+ },
+ "V-08": {
+  "ladderSet": {
+   "TL-001": [
+    40,
+    60,
+    68.4,
+    90
+   ],
+   "TL-002": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "TL-003": [
+    40,
+    60,
+    68.4,
+    90
+   ],
+   "TL-004": [
+    40,
+    60,
+    68.4,
+    90
+   ],
+   "TL-005": [
+    90,
+    75,
+    55,
+    30
+   ],
+   "TL-006": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "TL-008": [
+    40,
+    60,
+    68.4,
+    90
+   ]
+  },
+  "emittedByRecord": [
+   "TL-BHARTIARTL-FY22",
+   "TL-BHARTIARTL-FY23",
+   "TL-BHARTIARTL-FY24",
+   "TL-BHARTIARTL-FY25",
+   "TL-BHARTIARTL-FY26",
+   "TL-IDEA-FY26"
+  ],
+  "emittedCellCount": 42
+ },
+ "V-10": {
+  "refusedRecords": [
+   {
+    "recordId": "TL-IDEA-FY25",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-TATACOMM-FY25",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-TATACOMM-FY26",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-IDEA-FY23",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-TATACOMM-FY23",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-IDEA-FY24",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   },
+   {
+    "recordId": "TL-TATACOMM-FY24",
+    "refusal": "missing-or-invalid required field TL-001: must be finite number"
+   }
+  ],
+  "negativeLeverageRefusal": "invalid-negative-debt-ebitda: TL-005=-1 must be >= 0",
+  "contradictoryDebtEbitdaRefusal": "contradictory-debt-ebitda: TL-005 (2.919928) !== debtEbitda (99)"
+ },
+ "V-12": {
+  "identicalLaddersTL001_TL003_TL004_TL008": true,
+  "paired": [
+   {
+    "recordId": "TL-BHARTIARTL-FY22",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 68.4,
+      "v3": 68.4,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 60,
+      "v3": 75,
+      "delta": 15
+     },
+     "TL-006": {
+      "v1": 68.4,
+      "v3": 75,
+      "delta": 6.599999999999994
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 80.3,
+    "v1CompositeMillionsSensitivity": 72.9,
+    "v3Composite": 82,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 80.28000000000002,
+     "risk": 72,
+     "profitability": 79.2,
+     "capitalEfficiency": 68.4,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 72.03,
+     "risk": 81,
+     "profitability": 82.5,
+     "capitalEfficiency": 75,
+     "valuation": 90
+    }
+   },
+   {
+    "recordId": "TL-BHARTIARTL-FY23",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 68.4,
+      "v3": 68.4,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 60,
+      "v3": 75,
+      "delta": 15
+     },
+     "TL-006": {
+      "v1": 68.4,
+      "v3": 90,
+      "delta": 21.599999999999994
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 80.3,
+    "v1CompositeMillionsSensitivity": 72.9,
+    "v3Composite": 85,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 80.28000000000002,
+     "risk": 72,
+     "profitability": 79.2,
+     "capitalEfficiency": 68.4,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 72.03,
+     "risk": 81,
+     "profitability": 90,
+     "capitalEfficiency": 90,
+     "valuation": 90
+    }
+   },
+   {
+    "recordId": "TL-BHARTIARTL-FY24",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 60,
+      "v3": 60,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 60,
+      "v3": 75,
+      "delta": 15
+     },
+     "TL-006": {
+      "v1": 68.4,
+      "v3": 75,
+      "delta": 6.599999999999994
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 79.6,
+    "v1CompositeMillionsSensitivity": 72.2,
+    "v3Composite": 82.8,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 76.5,
+     "risk": 72,
+     "profitability": 79.2,
+     "capitalEfficiency": 68.4,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 76.5,
+     "risk": 81,
+     "profitability": 82.5,
+     "capitalEfficiency": 75,
+     "valuation": 90
+    }
+   },
+   {
+    "recordId": "TL-BHARTIARTL-FY25",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 68.4,
+      "v3": 68.4,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 60,
+      "v3": 75,
+      "delta": 15
+     },
+     "TL-006": {
+      "v1": 68.4,
+      "v3": 75,
+      "delta": 6.599999999999994
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 80.3,
+    "v1CompositeMillionsSensitivity": 72.9,
+    "v3Composite": 83.5,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 80.28000000000002,
+     "risk": 72,
+     "profitability": 79.2,
+     "capitalEfficiency": 68.4,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 80.28000000000002,
+     "risk": 81,
+     "profitability": 82.5,
+     "capitalEfficiency": 75,
+     "valuation": 90
+    }
+   },
+   {
+    "recordId": "TL-BHARTIARTL-FY26",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 40,
+      "v3": 90,
+      "delta": 50
+     },
+     "TL-006": {
+      "v1": 68.4,
+      "v3": 90,
+      "delta": 21.599999999999994
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 79.7,
+    "v1CompositeMillionsSensitivity": 72.2,
+    "v3Composite": 90,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 90,
+     "risk": 60,
+     "profitability": 79.2,
+     "capitalEfficiency": 68.4,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 90,
+     "risk": 90,
+     "profitability": 90,
+     "capitalEfficiency": 90,
+     "valuation": 90
+    }
+   },
+   {
+    "recordId": "TL-IDEA-FY26",
+    "cells": {
+     "TL-001": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-003": {
+      "v1": 40,
+      "v3": 40,
+      "delta": 0
+     },
+     "TL-004": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     },
+     "TL-005": {
+      "v1": 90,
+      "v3": 30,
+      "delta": -60
+     },
+     "TL-006": {
+      "v1": 40,
+      "v3": 40,
+      "delta": 0
+     },
+     "TL-008": {
+      "v1": 90,
+      "v3": 90,
+      "delta": 0
+     }
+    },
+    "tl002V1Scale": "undeclared — no pair claimed",
+    "v1CompositeThousandsSensitivity": 76,
+    "v1CompositeMillionsSensitivity": 68.5,
+    "v3Composite": 65.8,
+    "v1PillarsThousands": {
+     "quality": 90,
+     "growth": 67.5,
+     "risk": 90,
+     "profitability": 65,
+     "capitalEfficiency": 40,
+     "valuation": 90
+    },
+    "v3Pillars": {
+     "quality": 90,
+     "growth": 51,
+     "risk": 54,
+     "profitability": 65,
+     "capitalEfficiency": 40,
+     "valuation": 90
+    }
+   }
+  ],
+  "higherCells": [
+   "TL-BHARTIARTL-FY22 TL-005",
+   "TL-BHARTIARTL-FY22 TL-006",
+   "TL-BHARTIARTL-FY23 TL-005",
+   "TL-BHARTIARTL-FY23 TL-006",
+   "TL-BHARTIARTL-FY24 TL-005",
+   "TL-BHARTIARTL-FY24 TL-006",
+   "TL-BHARTIARTL-FY25 TL-005",
+   "TL-BHARTIARTL-FY25 TL-006",
+   "TL-BHARTIARTL-FY26 TL-005",
+   "TL-BHARTIARTL-FY26 TL-006"
+  ],
+  "higherCellsAttributedTo": {
+   "TL005": "5 cells — v2.0.0 51-A ladder inversion (verbatim in v3.0.0)",
+   "TL006": "5 cells — v3.0.0 TL-006 ladder (lt 0:40 / 0-3:60 / 3-6:75 / >=6:90)",
+   "other": 0
+  }
+ },
+ "V-11": {
+  "declaredResiduals": 0,
+  "note": "Rev 15 enrolment declares no residual for sector.telecom; E-07 discharges vacuously."
+ },
+ "digest": "e3cee32848a20793d4ae76a10182f0e0488654df15a178f80275fd9d4ad9cf95"
+}

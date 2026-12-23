@@ -1,6 +1,6 @@
 {
   "specId": "W11-EV-MAT-INTAKE-001",
-  "status": "PROPOSED_AWAITING_PA_CONFIRMATION",
+  "status": "PA_RULED_ALL_FILES_IN_CUSTODY",
   "prepared": "2026-12-23",
   "engine": {
     "engineId": "sector.materials",
@@ -14,7 +14,7 @@
   },
   "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
   "preconditions": [
-    "The PA confirms the issuer slate, each subsegment and each archetype."
+    "Each issuer's archetype is ruled by the PA before scoring. The issuer slate and subsegments are confirmed (OD-2)."
   ],
   "floor": {
     "observations": 12,
@@ -29,7 +29,7 @@
       "nseSymbol": "TATASTEEL",
       "legalName": "Tata Steel Limited",
       "subSegment": "steel",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -40,7 +40,7 @@
       "nseSymbol": "SAIL",
       "legalName": "Steel Authority of India Limited",
       "subSegment": "steel",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -51,7 +51,7 @@
       "nseSymbol": "ULTRACEMCO",
       "legalName": "UltraTech Cement Limited",
       "subSegment": "cement",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -62,7 +62,7 @@
       "nseSymbol": "SHREECEM",
       "legalName": "Shree Cement Limited",
       "subSegment": "cement",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -73,7 +73,7 @@
       "nseSymbol": "NATIONALUM",
       "legalName": "National Aluminium Company Limited",
       "subSegment": "aluminium",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25",
@@ -84,7 +84,7 @@
       "nseSymbol": "VEDL",
       "legalName": "Vedanta Limited",
       "subSegment": "diversified",
-      "archetype": null,
+      "archetype": "integrated",
       "fiscalYears": [
         "FY24",
         "FY25"
@@ -270,7 +270,7 @@
         "MM-006"
       ],
       "appliesTo": "all",
-      "definition": "Reserve or mine life in years, as printed. Not computed from reserves and production."
+      "definition": "Reserve or mine life in years, only where the filing prints an exact year count (OD-3). Not computed from reserves and production."
     },
     {
       "field": "revenueByCommodity",
@@ -288,13 +288,47 @@
   "commoditySeries": [
     {
       "file": "MAT-SERIES-PINKSHEET",
-      "source": "World Bank Pink Sheet, monthly historical workbook (CC BY 4.0)",
-      "covers": "aluminium, copper, iron ore, lead, silver, zinc, crude oil; no steel products and no cement"
+      "source": "World Bank Pink Sheet, monthly historical workbook",
+      "covers": "Intended for aluminium and, for the diversified basket, other metals and crude oil. No steel-product or cement series was seen (search snippets only). Coverage and licence are to be confirmed on the retrieved file.",
+      "recorded": {
+        "updatedOn": "2026-12-02",
+        "windowComplete": "2019-04 to 2026-03 for aluminium, iron ore, coal, crude oil, natural gas, copper, lead, tin, nickel, zinc, gold, platinum and silver.",
+        "licence": "CC BY 4.0, per the World Bank Data Catalog, dataset 0038238, read 2026-12-23. Attribution: World Bank, Commodity Price Data (The Pink Sheet)."
+      }
     },
     {
       "file": "MAT-SERIES-WPI",
-      "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser (GODL-India)",
-      "covers": "steel and cement items; record the base year and item codes"
+      "source": "India Wholesale Price Index, monthly, Office of the Economic Adviser",
+      "covers": "Intended for steel and cement. Not checked: item names and codes, base year, whether one base spans the whole window, and licence. Record them on retrieval.",
+      "recorded": {
+        "baseYear": "2011-12 = 100",
+        "baseYearBasis": "Not printed in the file. The publisher offers its 2011-12 monthly index from April 2012, and February 2026 All Commodities (158.4) matches its April 2026 press release.",
+        "coverage": "April 2012 to April 2026; 869 item and group rows; no blank cells.",
+        "oneBaseSpansWindow": true,
+        "laterSeries": "The 2022-23 series starts April 2023 and cannot span the window.",
+        "licence": "None printed in the file, and no terms page found on eaindustry.nic.in on 2026-12-23.",
+        "candidateItems": {
+          "steel": [
+            "1314040000 d. Mild Steel -Long Products",
+            "1314050000 e. Mild Steel - Flat products",
+            "1314050001 Hot Rolled (HR) Coils & Sheets, including Narrow Strip"
+          ],
+          "cement": [
+            "1313050000 e. Manufacture of cement, lime and plaster",
+            "1313050003 Ordinary Portland cement"
+          ],
+          "diversified": [
+            "1314020001 Pig Iron",
+            "1314010002 Ferrochrome",
+            "1314010003 Ferromanganese",
+            "1314010004 Ferrosilicon",
+            "1314010005 Silicomanganese",
+            "1314010006 Other ferro alloys",
+            "1203000001 Electricity"
+          ]
+        },
+        "selection": "Ruled by OD-7, OD-8 and OD-9; see commodityIndex."
+      }
     }
   ],
   "seriesWindow": {
@@ -305,40 +339,182 @@
     "Nothing estimated, interpolated, annualised, converted at an unrecorded rate or taken from a data vendor. One such value disqualifies the whole set.",
     "Every PRESENT value carries its page number. NIL_BY_DISCLOSURE carries the issuer wording. MISSING and NOT_APPLICABLE carry a reason.",
     "A missing value never becomes zero or NOT_APPLICABLE.",
-    "Two independent reads of each annual report must match exactly. A disagreement is settled by going back to the page, never by averaging.",
+    "One named read of each annual report suffices under the OD-5 waiver. Where there are two reads, they are by different readers and must match exactly. A disagreement is settled by going back to the page, never by averaging.",
     "A file counts only after it is re-hashed from the pushed copy. Do not compress, re-save, split or re-print a file.",
     "ROCE uses closing balances, so the corpus records allowClosingBalanceRatioDerivations=true (PA-PH-A-06 §12.1(3))."
   ],
-  "openDecisions": [
-    {
-      "id": "OD-1",
-      "question": "What is the MM-001 percentile formula? None is declared (W10 PA record 058).",
-      "proposal": "Share of the 60 monthly values ending at period end that are at or below the fiscal-year average, times 100. For diversified, the revenue-weighted mean of the component percentiles; refuse MM-001 if a material component has no series.",
-      "blocks": "MM-001 extraction"
+  "paRulings": {
+    "ruledBy": "Principal / Program Authority (Ramki)",
+    "ruledOn": "2026-12-23",
+    "record": "Tracker §16.652",
+    "rulings": [
+      {
+        "id": "OD-1",
+        "status": "APPROVED",
+        "ruling": "Share of the 60 monthly values ending at period end that are at or below the fiscal-year average; revenue-weighted for diversified.",
+        "appliedAs": "MM_COMMODITY_PRICE_INDEX (0–100) = 100 × (months at or below the fiscal-year average) / 60. The average is the mean of that fiscal year's April–March values. For diversified, each commodity's figure is computed this way, then averaged with that year's segment-revenue weights.",
+        "notCovered": "A diversified segment with no price series (power, for example). PA record 058 still applies: refuse MM-001 if the basket is not defensible."
+      },
+      {
+        "id": "OD-2",
+        "status": "CONFIRMED",
+        "ruling": "Confirmed as proposed (Tata Steel, SAIL, UltraTech, Shree Cement, National Aluminium FY24–FY26; Vedanta FY24–FY25). Do not add Hindalco now.",
+        "notCovered": "Archetypes. None was proposed and all are null. The v3.0.0 scorer requires one and multiplies the risk weight by 1.1 for producer and 1 otherwise. Needed before scoring, not before extraction."
+      },
+      {
+        "id": "OD-3",
+        "status": "APPROVED",
+        "ruling": "Reserves printed without an exact reserve-life year count, or vague wording such as \"25+ years\", are recorded as MISSING.",
+        "appliedAs": "A bound, range or approximation is not an exact count. The reason field carries the printed wording. Nothing is derived from reserves and production."
+      },
+      {
+        "id": "OD-4",
+        "status": "WAIVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.656",
+        "ruling": "Waive it.",
+        "chosenFrom": {
+          "question": "Reserve life (MM-006): no report prints it. What should happen?",
+          "option": "Waive it (recommended): Materials scores lose the capital-efficiency pillar (10–15% of weight). I record your ruling now and build the waiver with the next step."
+        },
+        "appliedAs": "MM-006 (reserve life) is not required: the E-06 gate floor needs the other six band families. The capital-efficiency pillar, which is MM-006 alone, drops out and the composite is re-weighted over the other five. OD-3 still holds: reserve life is never computed from reserves and production.",
+        "expiresOn": "2027-12-23",
+        "expiryRuling": {
+          "question": "Should it expire after 12 months, like the one existing waiver?",
+          "ruling": "Yes.",
+          "record": "Tracker §16.659"
+        },
+        "builtAs": "MATERIALS_MM006_WAIVER in iips-platform/scripts/lib/w11deGate.ts. No waivers.ts entry: Materials v3.0.0 has no qualification profile, so nothing would read one."
+      },
+      {
+        "id": "OD-5",
+        "status": "WAIVED",
+        "ruling": "Second reader waived on the basis that this is a single-user, local, non-production application.",
+        "waiver": {
+          "requirementWaived": "The second independent read of each annual report. One read is accepted and recorded as one read; it is never copied under a second reader name.",
+          "basis": {
+            "singleUser": true,
+            "local": true,
+            "production": false
+          },
+          "boundedTo": "W11-EV-MAT-INTAKE-001",
+          "endsIf": "The application stops being single-user, local and non-production.",
+          "doesNotWaive": [
+            "A page number for every PRESENT value, and the wording or reason for every other one.",
+            "The SHA-256 re-hash of every file from the pushed copy.",
+            "The ban on estimated, interpolated and vendor values.",
+            "Gate PA-W11-VER-01 V-09: at least 20 % of inputs re-derived at 100 % agreement."
+          ]
+        }
+      },
+      {
+        "id": "OD-6",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.656",
+        "ruling": "India only.",
+        "chosenFrom": {
+          "question": "Shree Cement prints production for India only. What should its volume score use?",
+          "option": "India only: About 33–34 million tonnes, scores 75. Noted as a limitation."
+        },
+        "appliedAs": "Shree Cement MM-002 uses India production: 33,976, 33,520 and 33,380 kt for FY24 to FY26, each in the 15,000 to 35,000 kt band (75).",
+        "notCovered": "The output of the UAE subsidiary, which none of the three reports prints. A total of 35,000 kt or more would score 90."
+      },
+      {
+        "id": "OD-7",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.658",
+        "ruling": "Long + flat mild steel.",
+        "chosenFrom": {
+          "question": "Which steel price series should score Tata Steel and SAIL?",
+          "option": "Long + flat mild steel (recommended): The two WPI mild-steel groups, weighted as the index weights them. Both companies sell both."
+        },
+        "appliedAs": "Steel (Tata Steel, SAIL and Vedanta's steel line) uses WPI groups 1314040000 (long, weight 1.08063) and 1314050000 (flat, weight 1.14442), combined month by month by those weights.",
+        "notCovered": "Tata Steel's operations outside India are priced on the Indian index too."
+      },
+      {
+        "id": "OD-8",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.658",
+        "ruling": "Cement group index.",
+        "chosenFrom": {
+          "question": "Which cement price series should score UltraTech and Shree?",
+          "option": "Cement group index (recommended): The publisher's own 'cement, lime and plaster' total: by weight about 79% cement, 19% clinker, 2% lime."
+        },
+        "appliedAs": "UltraTech and Shree Cement use WPI group 1313050000."
+      },
+      {
+        "id": "OD-9",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.658",
+        "ruling": "All priced lines except power.",
+        "chosenFrom": {
+          "question": "Which of Vedanta's revenue lines should its price basket cover? An indefensible basket must be refused.",
+          "option": "All priced lines except power (recommended): Metals, oil, gas, ore, steel, pig iron, ferro alloys: 92–93% of revenue, rescaled. A national power index may not match its tariffs."
+        },
+        "appliedAs": "Each line's OD-1 figure, weighted by that year's revenue of the included lines. Aluminium, zinc, copper, lead, silver and iron ore use the Pink Sheet. Oil uses Pink Sheet Brent, because the reports price Rajasthan crude off Brent (FY25 p238, FY24 p104). Gas uses Pink Sheet liquefied natural gas, Japan, the Asian one of the three regional hubs the reports name (with Henry Hub and NBP; FY25 p239, FY24 p105); they do not say which one Vedanta's gas follows. Steel uses the OD-7 series, pig iron WPI 1314020001 and ferro alloys WPI ferrochrome 1314010002, which FACOR makes (FY25 p10). Power, Others and Metallurgical coke are left out.",
+        "notCovered": "NALCO also sells alumina; its aluminium subsector series is the Pink Sheet aluminium price."
+      },
+      {
+        "id": "OD-10",
+        "status": "APPROVED",
+        "ruledOn": "2026-12-23",
+        "record": "Tracker §16.660",
+        "ruling": "Archetype `integrated` for all six issuers.",
+        "chosenFrom": {
+          "question": "The agent asked about each issuer's archetype after showing a preview of the scores.",
+          "option": "`integrated` for all six, as each runs from mine to product. The PA replied \"go\"."
+        },
+        "appliedAs": "issuers[].archetype. Only `producer` changes a score, by multiplying the risk weight by 1.1.",
+        "notCovered": "Whether exceptional items belong in EBIT and EBITDA. The inputs stay as the qualification mapping defines them, from reported profit before tax."
+      }
+    ]
+  },
+  "commodityIndex": {
+    "record": "Tracker §16.658",
+    "rulings": [
+      "OD-1",
+      "OD-7",
+      "OD-8",
+      "OD-9"
+    ],
+    "reads": "materials-series-reads.json",
+    "composites": {
+      "WPI_STEEL": {
+        "parts": [
+          "WPI_1314040000",
+          "WPI_1314050000"
+        ],
+        "weighting": "Each part by its WPI weight (COMM_WT), month by month."
+      }
     },
-    {
-      "id": "OD-2",
-      "question": "Confirm each subsegment and archetype. Is Hindalco to be added as aluminium or as diversified?",
-      "proposal": "Subsegments as listed; add Hindalco only if a second aluminium issuer is wanted.",
-      "blocks": "extraction"
+    "bySubSegment": {
+      "steel": "WPI_STEEL",
+      "cement": "WPI_1313050000",
+      "aluminium": "PINK_ALUMINIUM"
     },
-    {
-      "id": "OD-3",
-      "question": "What if a filing prints reserves and production but no reserve life, or a bound such as \"25+ years\"?",
-      "proposal": "Record MISSING.",
-      "blocks": "MM-006 extraction"
-    },
-    {
-      "id": "OD-4",
-      "question": "If MM-006 cannot be exercised on both sides of a threshold, what is the remedy (V-09)?",
-      "proposal": "Decide after the first four reports show what is printed.",
-      "blocks": "corpus freeze"
-    },
-    {
-      "id": "OD-5",
-      "question": "Who is the second reader? Two passes by one agent session are not independent.",
-      "proposal": "A separate agent session that does not see the first read, or the PA.",
-      "blocks": "record acceptance"
+    "diversified": {
+      "lines": {
+        "Aluminium products": "PINK_ALUMINIUM",
+        "Zinc metal": "PINK_ZINC",
+        "Copper products": "PINK_COPPER",
+        "Lead metal": "PINK_LEAD",
+        "Silver metals and bars": "PINK_SILVER",
+        "Iron ore": "PINK_IRON_ORE",
+        "Oil": "PINK_BRENT",
+        "Gas": "PINK_LNG_JAPAN",
+        "Steel products": "WPI_STEEL",
+        "Pig iron": "WPI_1314020001",
+        "Ferro alloys": "WPI_1314010002"
+      },
+      "excluded": {
+        "Power": "OD-9.",
+        "Others": "No single commodity.",
+        "Metallurgical coke": "Not among the lines OD-9 prices."
+      }
     }
-  ]
+  }
 }

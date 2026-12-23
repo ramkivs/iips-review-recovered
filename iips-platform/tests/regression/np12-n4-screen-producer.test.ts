@@ -1182,9 +1182,11 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Materials (2026-12-22, PA-W11-VER-01 Rev 12): sector.materials v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
-    // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification). Phase 2V C6 (2026-12-23, PA-W11-VER-01 Rev 16 / A13 Rev 20): sector.industrials enrolled in the gate, NOT ENTERED; this entry is unchanged — liveQualificationAllowed/routingEligible stay false. Posture unchanged: zero CERTIFIED, zero routable.
-    approvedBlob: '3dff60b0e8f423b4f4162741d59dbefbaa8f4c24',
+    // Telecom verification (PA-W11-VER-01 Rev 16, 2026-12-23): sector.telecom flipped PENDING_VERIFICATION -> VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 (VERIFIED WITH LIMITATIONS; TL-001 bound 4.8 / TL-004 bound 2.2 / coverage bound 0 carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Nine v3 entries VERIFIED; materials remains PENDING_VERIFICATION.
+    // Materials verification (SS16.662, 2026-12-23, PA-W11-VER-01 Rev 18): sector.materials flipped PENDING_VERIFICATION -> VERIFIED under VR materials-2026-12-23 (no limitations carried, PA instruction: single user; every input but reserve life is required, PA-W11-SCORE-08 §7); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All ten v3 entries VERIFIED.
+    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification). PR #902 resolution (2026-12-24, Gate Rev 19 / A13 Rev 23): sector.industrials enrolled in the gate, NOT ENTERED; this entry is unchanged — liveQualificationAllowed/routingEligible stay false. Posture unchanged: zero CERTIFIED, zero routable.
+    approvedBlob: '32a752ed20e56ae7757a9298ae044c993e37715f',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1318,8 +1320,10 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a
   // NOT_APPLICABLE MM-002 limited to diversified.
+  // PA-W11-SCORE-08 §7 (2026-12-23, Manifest Revision 22) re-pins the scorer alone: every input except
+  // MM-006 (reserve life) is required.
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    '7d976732b4388a757cf098e22a4ee7b9af2b7f37',
+    'd7eb6efcf20ce600b78373867764b53dfb22527b',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
     'ffe69e1188d07b1dbea198df25a35e4feb5a5071',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
@@ -1376,9 +1380,9 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '68234d462117f5974279620ee4fc60b6632de986',
   'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
     '8a590d710ee120234a53c11bfa426850bfdddb7e',
-  // Industrials v3.0.0 (Phase 2V C6, user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23):
-  // Revision 20 admits the Industrials v3.0.0 generation clone of v2.0.0. Four additive files;
-  // no existing pin moved.
+  // Industrials v3.0.0 (Phase 2V C6, user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23;
+  // landed at Gate Rev 19 by PR #902 resolution): Revision 23 admits the Industrials v3.0.0
+  // generation clone of v2.0.0. Four additive files; no existing pin moved.
   'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts':
     '1891bc60b3363f23f0b4df37b8e6ab7317372959',
   'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts':
@@ -1436,7 +1440,7 @@ function assertA13Policy(policy: A13Policy): void {
    * The assertion is not a literal the guard trusts blindly: A13_W11_A13_V3_MANIFEST is derived from the
    * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
    * revision that silently kept a stale count still fails. */
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 35, 'PA-W11-A13-V3-MANIFEST Revision 20 admits the Industrials v3.0.0 generation — 31 Revision 19 paths plus four Industrials files');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 35, 'PA-W11-A13-V3-MANIFEST Revision 23 admits the Industrials v3.0.0 generation — 31 Revision 22 paths plus four Industrials files');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
@@ -1901,11 +1905,12 @@ test('A13 Batch 4 control: rejects unapproved edit, executable bit, symlink, or 
 });
 
 /* ------------------------------------------------------------------ *
- * Wave 4 Order 9 (Phase 2V C5) — governed opt-in to the Industrials
- * v3.0.0 host through the Screen producer. The default registry stays
- * v1.0.0 (golden baseline untouched); a caller-supplied registry that
- * resolves sector.industrials at 3.0.0 selects the v3 host. Engines
- * without a v3 screener host fail closed on the identity check.
+ * Wave 4 Order 9 (Phase 2V C5, landed at Gate Rev 19 by PR #902
+ * resolution) — governed opt-in to the Industrials v3.0.0 host through
+ * the Screen producer. The default registry stays v1.0.0 (golden
+ * baseline untouched); a caller-supplied registry that resolves
+ * sector.industrials at 3.0.0 selects the v3 host. Engines without a
+ * v3 screener host fail closed on the identity check.
  * ------------------------------------------------------------------ */
 
 describe('Wave 4 Order 9 C5 — Screen producer Industrials v3.0.0 opt-in', () => {

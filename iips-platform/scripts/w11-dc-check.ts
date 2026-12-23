@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildPinManifestCurrentV20, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV23, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
@@ -70,10 +70,10 @@ if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{
 /* PA-W11-VER-02: Revision 11 pins 25 files (24 from Revision 9 plus hospitality-calibration-3.1.0.json).
  * Asserted against the live manifest rather than a second literal, so a generation that adds a pin
  * cannot leave a stale count behind here. */
-check('the guard now pins thirty-five files (Revision 20)', Object.keys(a13Pins).length === 35, String(Object.keys(a13Pins).length));
+check('the guard now pins thirty-five files (Revision 23)', Object.keys(a13Pins).length === 35, String(Object.keys(a13Pins).length));
 check('the guard pin count equals the live manifest membership',
-  Object.keys(a13Pins).length === buildPinManifestCurrentV20().entries.length,
-  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV20().entries.length}`);
+  Object.keys(a13Pins).length === buildPinManifestCurrentV23().entries.length,
+  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV23().entries.length}`);
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
@@ -176,9 +176,9 @@ check('the eleven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (regi
 check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 11);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
- * (VR capital-markets-2026-12-22, Rev 8), energy, insurance, utilities and auto
- * (VR auto-2026-12-23) — eleven entries remain PENDING (8 v2 + 3 v3: materials / telecom / industrials). */
-check('eleven entries remain PENDING_VERIFICATION (8 v2 + 3 v3: materials, telecom, industrials; hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities, auto VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 11);
+ * (VR capital-markets-2026-12-22, Rev 8) — nine entries remain PENDING (8 v2 + 1 v3:
+ * industrials, enrolled NOT ENTERED at Gate Revision 19). */
+check('nine entries remain PENDING_VERIFICATION (8 v2 + 1 v3: industrials; the other ten v3 engines VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 9);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 19);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 

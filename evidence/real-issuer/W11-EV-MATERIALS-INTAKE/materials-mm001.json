@@ -1,0 +1,364 @@
+{
+  "derivationId": "W11-EV-MAT-MM001-001",
+  "metric": "MM_COMMODITY_PRICE_INDEX",
+  "record": "Tracker §16.658",
+  "note": "A derived input, 0–100. It is not a score, and nothing is frozen.",
+  "records": [
+    {
+      "slotId": "MAT-NATIONALUM-FY25",
+      "nseSymbol": "NATIONALUM",
+      "fiscalYear": "FY25",
+      "subSegment": "aluminium",
+      "value": 70,
+      "series": "PINK_ALUMINIUM",
+      "yearAverage": 2526.6667,
+      "monthsAtOrBelow": 42
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY25",
+      "nseSymbol": "TATASTEEL",
+      "fiscalYear": "FY25",
+      "subSegment": "steel",
+      "value": 33.33,
+      "series": "WPI_STEEL",
+      "yearAverage": 137.2204,
+      "monthsAtOrBelow": 20
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY25",
+      "nseSymbol": "ULTRACEMCO",
+      "fiscalYear": "FY25",
+      "subSegment": "cement",
+      "value": 53.33,
+      "series": "WPI_1313050000",
+      "yearAverage": 130.425,
+      "monthsAtOrBelow": 32
+    },
+    {
+      "slotId": "MAT-VEDL-FY25",
+      "nseSymbol": "VEDL",
+      "fiscalYear": "FY25",
+      "subSegment": "diversified",
+      "value": 61.6,
+      "basket": [
+        {
+          "line": "Zinc metal",
+          "series": "PINK_ZINC",
+          "revenue": 25799,
+          "weightPct": 18.5299,
+          "monthsAtOrBelow": 32
+        },
+        {
+          "line": "Lead metal",
+          "series": "PINK_LEAD",
+          "revenue": 4643,
+          "weightPct": 3.3348,
+          "monthsAtOrBelow": 24
+        },
+        {
+          "line": "Silver metals and bars",
+          "series": "PINK_SILVER",
+          "revenue": 6264,
+          "weightPct": 4.4991,
+          "monthsAtOrBelow": 55
+        },
+        {
+          "line": "Oil",
+          "series": "PINK_BRENT",
+          "revenue": 8312,
+          "weightPct": 5.97,
+          "monthsAtOrBelow": 29
+        },
+        {
+          "line": "Gas",
+          "series": "PINK_LNG_JAPAN",
+          "revenue": 2790,
+          "weightPct": 2.0039,
+          "monthsAtOrBelow": 28
+        },
+        {
+          "line": "Aluminium products",
+          "series": "PINK_ALUMINIUM",
+          "revenue": 55968,
+          "weightPct": 40.1985,
+          "monthsAtOrBelow": 42
+        },
+        {
+          "line": "Copper products",
+          "series": "PINK_COPPER",
+          "revenue": 22368,
+          "weightPct": 16.0656,
+          "monthsAtOrBelow": 42
+        },
+        {
+          "line": "Iron ore",
+          "series": "PINK_IRON_ORE",
+          "revenue": 2384,
+          "weightPct": 1.7123,
+          "monthsAtOrBelow": 14
+        },
+        {
+          "line": "Pig iron",
+          "series": "WPI_1314020001",
+          "revenue": 3772,
+          "weightPct": 2.7092,
+          "monthsAtOrBelow": 20
+        },
+        {
+          "line": "Steel products",
+          "series": "WPI_STEEL",
+          "revenue": 6008,
+          "weightPct": 4.3152,
+          "monthsAtOrBelow": 20
+        },
+        {
+          "line": "Ferro alloys",
+          "series": "WPI_1314010002",
+          "revenue": 921,
+          "weightPct": 0.6615,
+          "monthsAtOrBelow": 28
+        }
+      ],
+      "leftOut": [
+        {
+          "line": "Metallurgical coke",
+          "revenue": 197,
+          "reason": "Not among the lines OD-9 prices."
+        },
+        {
+          "line": "Power",
+          "revenue": 4515,
+          "reason": "OD-9."
+        },
+        {
+          "line": "Others",
+          "revenue": 6736,
+          "reason": "No single commodity."
+        }
+      ]
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY24",
+      "nseSymbol": "TATASTEEL",
+      "fiscalYear": "FY24",
+      "subSegment": "steel",
+      "value": 55,
+      "series": "WPI_STEEL",
+      "yearAverage": 142.4096,
+      "monthsAtOrBelow": 33
+    },
+    {
+      "slotId": "MAT-TATASTEEL-FY26",
+      "nseSymbol": "TATASTEEL",
+      "fiscalYear": "FY26",
+      "subSegment": "steel",
+      "value": 16.67,
+      "series": "WPI_STEEL",
+      "yearAverage": 134.7236,
+      "monthsAtOrBelow": 10
+    },
+    {
+      "slotId": "MAT-SAIL-FY24",
+      "nseSymbol": "SAIL",
+      "fiscalYear": "FY24",
+      "subSegment": "steel",
+      "value": 55,
+      "series": "WPI_STEEL",
+      "yearAverage": 142.4096,
+      "monthsAtOrBelow": 33
+    },
+    {
+      "slotId": "MAT-SAIL-FY25",
+      "nseSymbol": "SAIL",
+      "fiscalYear": "FY25",
+      "subSegment": "steel",
+      "value": 33.33,
+      "series": "WPI_STEEL",
+      "yearAverage": 137.2204,
+      "monthsAtOrBelow": 20
+    },
+    {
+      "slotId": "MAT-SAIL-FY26",
+      "nseSymbol": "SAIL",
+      "fiscalYear": "FY26",
+      "subSegment": "steel",
+      "value": 16.67,
+      "series": "WPI_STEEL",
+      "yearAverage": 134.7236,
+      "monthsAtOrBelow": 10
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY24",
+      "nseSymbol": "ULTRACEMCO",
+      "fiscalYear": "FY24",
+      "subSegment": "cement",
+      "value": 76.67,
+      "series": "WPI_1313050000",
+      "yearAverage": 137.3417,
+      "monthsAtOrBelow": 46
+    },
+    {
+      "slotId": "MAT-ULTRACEMCO-FY26",
+      "nseSymbol": "ULTRACEMCO",
+      "fiscalYear": "FY26",
+      "subSegment": "cement",
+      "value": 45,
+      "series": "WPI_1313050000",
+      "yearAverage": 131.9417,
+      "monthsAtOrBelow": 27
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY24",
+      "nseSymbol": "SHREECEM",
+      "fiscalYear": "FY24",
+      "subSegment": "cement",
+      "value": 76.67,
+      "series": "WPI_1313050000",
+      "yearAverage": 137.3417,
+      "monthsAtOrBelow": 46
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY25",
+      "nseSymbol": "SHREECEM",
+      "fiscalYear": "FY25",
+      "subSegment": "cement",
+      "value": 53.33,
+      "series": "WPI_1313050000",
+      "yearAverage": 130.425,
+      "monthsAtOrBelow": 32
+    },
+    {
+      "slotId": "MAT-SHREECEM-FY26",
+      "nseSymbol": "SHREECEM",
+      "fiscalYear": "FY26",
+      "subSegment": "cement",
+      "value": 45,
+      "series": "WPI_1313050000",
+      "yearAverage": 131.9417,
+      "monthsAtOrBelow": 27
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY24",
+      "nseSymbol": "NATIONALUM",
+      "fiscalYear": "FY24",
+      "subSegment": "aluminium",
+      "value": 55,
+      "series": "PINK_ALUMINIUM",
+      "yearAverage": 2204.4167,
+      "monthsAtOrBelow": 33
+    },
+    {
+      "slotId": "MAT-NATIONALUM-FY26",
+      "nseSymbol": "NATIONALUM",
+      "fiscalYear": "FY26",
+      "subSegment": "aluminium",
+      "value": 78.33,
+      "series": "PINK_ALUMINIUM",
+      "yearAverage": 2772.5833,
+      "monthsAtOrBelow": 47
+    },
+    {
+      "slotId": "MAT-VEDL-FY24",
+      "nseSymbol": "VEDL",
+      "fiscalYear": "FY24",
+      "subSegment": "diversified",
+      "value": 54.95,
+      "basket": [
+        {
+          "line": "Zinc metal",
+          "series": "PINK_ZINC",
+          "revenue": 21483,
+          "weightPct": 16.1968,
+          "monthsAtOrBelow": 23
+        },
+        {
+          "line": "Lead metal",
+          "series": "PINK_LEAD",
+          "revenue": 4889,
+          "weightPct": 3.686,
+          "monthsAtOrBelow": 38
+        },
+        {
+          "line": "Silver metals and bars",
+          "series": "PINK_SILVER",
+          "revenue": 5503,
+          "weightPct": 4.1489,
+          "monthsAtOrBelow": 38
+        },
+        {
+          "line": "Oil",
+          "series": "PINK_BRENT",
+          "revenue": 14873,
+          "weightPct": 11.2133,
+          "monthsAtOrBelow": 40
+        },
+        {
+          "line": "Gas",
+          "series": "PINK_LNG_JAPAN",
+          "revenue": 2885,
+          "weightPct": 2.1751,
+          "monthsAtOrBelow": 38
+        },
+        {
+          "line": "Aluminium products",
+          "series": "PINK_ALUMINIUM",
+          "revenue": 46943,
+          "weightPct": 35.3921,
+          "monthsAtOrBelow": 33
+        },
+        {
+          "line": "Copper products",
+          "series": "PINK_COPPER",
+          "revenue": 19328,
+          "weightPct": 14.5721,
+          "monthsAtOrBelow": 34
+        },
+        {
+          "line": "Iron ore",
+          "series": "PINK_IRON_ORE",
+          "revenue": 5400,
+          "weightPct": 4.0713,
+          "monthsAtOrBelow": 31
+        },
+        {
+          "line": "Pig iron",
+          "series": "WPI_1314020001",
+          "revenue": 4089,
+          "weightPct": 3.0829,
+          "monthsAtOrBelow": 39
+        },
+        {
+          "line": "Steel products",
+          "series": "WPI_STEEL",
+          "revenue": 6438,
+          "weightPct": 4.8538,
+          "monthsAtOrBelow": 33
+        },
+        {
+          "line": "Ferro alloys",
+          "series": "WPI_1314010002",
+          "revenue": 806,
+          "weightPct": 0.6077,
+          "monthsAtOrBelow": 42
+        }
+      ],
+      "leftOut": [
+        {
+          "line": "Metallurgical coke",
+          "revenue": 232,
+          "reason": "Not among the lines OD-9 prices."
+        },
+        {
+          "line": "Power",
+          "revenue": 4574,
+          "reason": "OD-9."
+        },
+        {
+          "line": "Others",
+          "revenue": 5070,
+          "reason": "No single commodity."
+        }
+      ]
+    }
+  ]
+}

@@ -2709,7 +2709,7 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
-    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19) and limits NOT_APPLICABLE MM-002 to diversified',
+    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19), limits NOT_APPLICABLE MM-002 to diversified and requires every input except MM-006 (§7)',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
     'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment, and a reinstated MM-007 family (PA-W11-SCORE-08)',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
@@ -3406,18 +3406,6 @@ export function buildPinManifestCurrentV19(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
-/**
- * `PA-W11-A13-V3-MANIFEST` **Revision 20** — Phase 2V C6 industrials enrolment, 2026-12-23.
- *
- * Revision 20 is a membership revision: it adds the four Industrials v3.0.0 paths (scorer, typed
- * loader, calibration declaration, evidence builder) to the 31 of Revision 19 and moves no earlier
- * blob. The generation is a clone of v2.0.0 under PA-W11-VER-01 (Wave 4 Order 9 Rev 2 D1 flip);
- * the loader refuses drift from the pinned v2.0.0 profile. Revision 19 stays frozen in the rev15
- * directory as the supersession record; it is never rewritten.
- *
- * Scope honesty: nothing here certifies, verifies, qualifies or routes anything. `sector.industrials`
- * moves out of PENDING_VERIFICATION only through its own verification record under Gate Revision 16.
- */
 export function buildPinManifestCurrentV20(): PinManifestRev5 {
   /* The digest of record is READ from the frozen Revision 19 artifact, never typed. */
   const REV19_RATIFIED_DIGEST = (
@@ -3447,31 +3435,220 @@ export function buildPinManifestCurrentV20(): PinManifestRev5 {
     revision: 20 as const,
     workItem: 'W11-DE-PA-W11-VER-01-REV16' as const,
     date: EVIDENCE_DATE,
-    status: 'MEMBERSHIP — INDUSTRIALS V3.0.0 ADMITTED / PA-W11-VER-01 REV 16 / ACCEPTANCE REV 16' as const,
+    status: 'CONTENT — TELECOM E-06 ENTERED / PA-W11-VER-01 REV 16 / ACCEPTANCE REV 15' as const,
     supersedes: {
       digest: REV19_RATIFIED_DIGEST,
       path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/v3-a13-pin-manifest-rev19.json',
       workItem: 'W11-DE-PA-W11-VER-01-REV15',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '8bf15ab' as const,
+    introducedBy: 'ef9ec88' as const,
     stage: { stage1Proposed: true as const, stage2Approved: true as const },
     barrels: 0 as const,
     entries,
     notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-19 and Batch 4 Choice 2a)',
-      'no change to the 31 A13-pinned v3 engine or calibration files of Revision 19',
-      'no new Industrials threshold, score, weight or rule value: the twelve IM- ladders, the segment weights and leverageAlerts, archetypeRisk and the verdict mapping are those of v2.0.0 verbatim, enforced by the v3.0.0 loader deep-comparing against the pinned v2.0.0 profile',
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-19)',
+      'no change to any of the 31 pinned paths of Revision 19: every entry is byte-identical',
+      'no new threshold or score value in any pinned calibration',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 20 keeps the exact Revision 19 membership of 31 pinned paths and moves no blob: the reissue exists only so the live generation is unambiguous after Gate Revision 16 (sector.telecom E-06 entered under dataset 96493662...)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 16 (sector.telecom E-06 entered; Revision 15 archived byte-for-byte)',
+      'Revision 19 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV21(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 20 artifact, never typed. */
+  const REV20_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 21 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV17' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — AUTO AND TELECOM E-06 ENTERED / PA-W11-VER-01 REV 17 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV20_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV16',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-20)',
+      'no change to any of the 31 pinned paths of Revision 20: every entry is byte-identical',
+      'no new threshold or score value in any pinned calibration',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 21 keeps the exact Revision 20 membership of 31 pinned paths and moves no blob: the reissue exists only so the live generation is unambiguous after Gate Revision 17 (sector.telecom E-06 entered under dataset 96493662... and sector.auto E-06 admitted under dataset 886f50b0..., SS16.649)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 17 (nine engines entered; Revision 16 archived byte-for-byte)',
+      'Revision 20 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV22(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 21 artifact, never typed. */
+  const REV21_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 22 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV18' as const,
+    date: EVIDENCE_DATE,
+    status: 'CONTENT — MATERIALS V3 REQUIRED INPUTS / PA-W11-VER-01 REV 18 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV21_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV17',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-21)',
+      'no change to the other 30 pinned paths of Revision 21: they are byte-identical',
+      'no new threshold or score value in any pinned calibration; no calibration file moves',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 22 keeps the exact Revision 21 membership of 31 pinned paths and moves one blob: MaterialsScoreEngineV3.ts (PA-W11-SCORE-08 §7: every v3.0.0 input except MM-006 is required, so a figure left out can no longer lift a composite)',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13, both rebuilt unchanged, under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 18 (ten engines entered; Revision 17 archived byte-for-byte)',
+      'Revision 21 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 23** — PR #902 resolution, industrials enrolment onto the
+ * Gate Revision 18 line, 2026-12-24.
+ *
+ * Revision 23 is a membership revision: it adds the four Industrials v3.0.0 paths (scorer, typed
+ * loader, calibration declaration, evidence builder) to the 31 of Revision 22 and moves no earlier
+ * blob. The Industrials generation is a clone of v2.0.0 under PA-W11-VER-01 (Phase 2V, Wave 4
+ * Order 9 Rev 2 D1 flip); the loader refuses drift from the pinned v2.0.0 profile. The enrolment
+ * was first cut as Gate Revision 16 / Manifest Revision 20 on the parallel arena line and is
+ * renumbered here onto the merged Gate Revision 19 line (main Rev 16 Telecom / Rev 17 auto+telecom /
+ * Rev 18 Materials had already consumed those numbers); Manifest Revision 22 stays frozen in the
+ * rev18 directory as the supersession record and is never rewritten.
+ *
+ * Scope honesty: nothing here certifies, verifies, qualifies or routes anything. `sector.industrials`
+ * moves out of PENDING_VERIFICATION only through its own verification record under the gate.
+ */
+export function buildPinManifestCurrentV23(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 22 artifact, never typed. */
+  const REV22_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/v3-a13-pin-manifest-rev22.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 23 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV19' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP — INDUSTRIALS V3.0.0 ADMITTED / PA-W11-VER-01 REV 19 / ACCEPTANCE REV 16' as const,
+    supersedes: {
+      digest: REV22_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/v3-a13-pin-manifest-rev22.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV18',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-22)',
+      'no change to the other 31 pinned paths of Revision 22: they are byte-identical',
+      'no new threshold or score value in any pinned calibration; no calibration file moves',
       'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
       'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate, and sector.industrials stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false',
     ],
     appliedChanges: [
-      'Revision 20 adds four paths to the 31 of Revision 19 and moves no earlier blob: IndustrialsScoreEngineV3.ts, IndustrialsCalibrationV3.ts, industrials-calibration-3.0.0.json and IndustrialsEvidenceV3.ts',
-      'user decision (Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23): IES-014 built as the v3.0.0 generation clone of v2.0.0 under PA-W11-VER-01 (Phase 2V C1-C5), not a promotion of v2.0.0 in place; the closed 6-segment enum, backlog-only NOT_APPLICABLE (transportation), ALWAYS-required aftermarketShare/projectRiskExposure and every band and weight are unchanged',
-      'issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/',
-      'accompanies PA-W11-VER-01 Gate Revision 16 (sector.industrials enrolled, NOT ENTERED; Revision 15 archived byte-for-byte)',
-      'accompanies the EngineRegistry.ts sector.industrials v3.0.0 entry and the EngineApiAdapter.ts IndustrialsEngineV3 host, re-pinned separately at Phase 2V C5 in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES and unchanged by this revision',
-      'Revision 19 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/ and is never rewritten',
+      'Revision 23 adds four paths to the 31 of Revision 22 and moves no earlier blob: IndustrialsScoreEngineV3.ts, IndustrialsCalibrationV3.ts, industrials-calibration-3.0.0.json and IndustrialsEvidenceV3.ts',
+      'issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/',
+      'accompanies PA-W11-VER-01 Gate Revision 19 (sector.industrials enrolled, NOT ENTERED; eleven engines enrolled, ten entered; Revision 18 archived byte-for-byte)',
+      'accompanies the EngineRegistry.ts sector.industrials v3.0.0 entry and the EngineApiAdapter.ts IndustrialsEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES and unchanged by this revision',
+      'Revision 22 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves by this manifest',
     ],
   };
@@ -3498,7 +3675,7 @@ export function buildPinManifestCurrentV20(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

@@ -9,7 +9,7 @@
  *     (VR energy-2026-12-22, SS16.635), sector.insurance VERIFIED at
  *     Revision 10 (VR insurance-2026-12-22, SS16.638) and sector.utilities
  *     VERIFIED at Revision 11 (VR utilities-2026-12-22, SS16.640); sector.materials
- *     was enrolled PENDING_VERIFICATION at Revision 12; sector.auto is VERIFIED (SS16.649); zero
+ *     was enrolled PENDING_VERIFICATION at Revision 12 and is VERIFIED (SS16.662); sector.auto is VERIFIED (SS16.649); zero
  *     CERTIFIED among them, every v3 entry non-routable and
  *     non-live-qualifiable; sector.hospitality keeps its VERIFIED (VR v4)
  *     posture untouched.

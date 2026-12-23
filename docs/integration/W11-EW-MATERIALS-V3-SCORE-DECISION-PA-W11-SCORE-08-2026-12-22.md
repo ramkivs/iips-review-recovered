@@ -59,7 +59,7 @@ gave 77.2 and declaring `MM-002` not applicable gave 81. From this decision the 
 
 An `MM-002` that is simply **absent** for a single-commodity issuer is not changed: it renormalises like
 any other absent `v3` input, and on that input still gives 81. Whether it should be mandatory is **not**
-decided here (§6).
+decided here (§6). *(Superseded by §7: it is now required.)*
 
 ## 4. The ratified `v3.0.0` ladder
 
@@ -104,7 +104,8 @@ applies to Materials) is approved as recommended and **not yet applied**: it ame
 
 - **Thin inputs.** Like the other `v3` engines, Materials renormalises over what is present. `MM-001`
   alone still scores; no minimum coverage is set. The route reports each empty pillar as `null`.
-- Whether a single-commodity issuer **must** supply `MM-002`.
+  *(Decided in §7.)*
+- Whether a single-commodity issuer **must** supply `MM-002`. *(Decided in §7.)*
 - The `v3` route takes its verdict from the calibration bands, as every `v3` host does. The `v1`/`v2`
   decision overrides (leverage alert, governance, commodity shock, disruption) are not applied.
 - `MM-003` keeps the `v2.0.0` growth table. No grant has applied the `PA-PH-A-06` margin row.
@@ -112,3 +113,24 @@ applies to Materials) is approved as recommended and **not yet applied**: it ame
   not approve.
 - No `-3.0.0` golden, expected-output or fixture file is created. `WP-E` lists them; none was found for
   any `v3` engine.
+
+## 7. Amendment of 2026-12-23: every input except reserve life is required
+
+Deciding authority and method as above: PA session replies of 2026-12-23, recorded by the implementation
+agent.
+
+Measured on the 17 frozen company-years before this amendment:
+
+- Leaving `MM-002` out raised 6 of the 15 single-commodity composites, by up to 2.5. §3 blocks that lift
+  when `MM-002` is declared away.
+- Leaving `MM-008` out raised 12 composites, by up to 5.9. On five of them (UltraTech FY24–FY26, Shree
+  Cement FY24 and FY26) it reached or passed the score the earlier single `MM-008` ladder would give.
+
+| Input | Ruling |
+| :--- | :--- |
+| `MM-001`, `MM-003`, `MM-004`, `MM-005`, `MM-008` | required: absent or non-finite is refused (`missing-or-invalid required field`) |
+| `MM-002` | required for `steel`, `cement` and `aluminium`; `diversified` still declares it `NOT_APPLICABLE` (§3) |
+| `MM-006` (reserve life) | optional: waived at `E-06` (`OD-4`) and in none of the records; when absent its pillar is empty and the weights renormalise |
+
+No threshold, score value or weight changes, and no frozen composite changes. Applied in
+`MaterialsScoreEngineV3` (manifest Revision 22, gate Revision 18). `v1.0.0` and `v2.0.0` are unchanged.

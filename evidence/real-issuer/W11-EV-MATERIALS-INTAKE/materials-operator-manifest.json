@@ -1,0 +1,155 @@
+﻿[
+    {
+        "Id":  1,
+        "File":  "MAT-TATASTEEL-FY25.pdf",
+        "Status":  "OK_MANUAL",
+        "Bytes":  9137576,
+        "Over100MB":  false,
+        "Note":  "Manually downloaded",
+        "SHA256":  "40fe520d35a1b277e3d20eaf1c10ecc5115425f3f678145efcc7c62c28a93dfa"
+    },
+    {
+        "Id":  2,
+        "File":  "MAT-ULTRACEMCO-FY25.pdf",
+        "Status":  "OK",
+        "Bytes":  18870678,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "ee6a023dfc36b3899d42f01b262cfe67db91d57f6ab959de0dd17ff8e496e4d9"
+    },
+    {
+        "Id":  3,
+        "File":  "MAT-NATIONALUM-FY25.pdf",
+        "Status":  "OK_MANUAL",
+        "Bytes":  36073278,
+        "Over100MB":  false,
+        "Note":  "Manually downloaded",
+        "SHA256":  "a2f688e0d2cf46251be937cd553ae7185ce6efe6234b2d48bf24d1557ce79e2e"
+    },
+    {
+        "Id":  4,
+        "File":  "MAT-VEDL-FY25.pdf",
+        "Status":  "OK",
+        "Bytes":  17160958,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "f7832b1486831e05d37185b711e6035b04da2e187dd86fafa5c0301d7bc798c8"
+    },
+    {
+        "Id":  5,
+        "File":  "MAT-TATASTEEL-FY24.pdf",
+        "Status":  "OK",
+        "Bytes":  25690663,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "128706186e05b5fe07e6e9184252e423340634e22fbc2edb5e9423db4cffd232"
+    },
+    {
+        "Id":  6,
+        "File":  "MAT-TATASTEEL-FY26.html",
+        "Status":  "MANUAL_PDF_NEEDED",
+        "Bytes":  196129,
+        "Over100MB":  false,
+        "Note":  "Saved HTML page; download the FY26 PDF linked on it and name it MAT-TATASTEEL-FY26.pdf",
+        "SHA256":  "a735f2d078bb0b2418cbbf77570eeb99fdd982bfaf1e4964c1fabff4f2e5d3c1"
+    },
+    {
+        "Id":  7,
+        "File":  "MAT-SAIL-FY24.pdf",
+        "Status":  "OK",
+        "Bytes":  9614945,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "b9476ef399f2069048116283e3903db2b442f405bedf3ec59c9756b7048977ae"
+    },
+    {
+        "Id":  8,
+        "File":  "MAT-SAIL-FY25.pdf",
+        "Status":  "OK",
+        "Bytes":  9271779,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "ee91ed384a8b4e2cb3c7c43990884bdbba2f3f5fa36cf8f08898307b064ca7ce"
+    },
+    {
+        "Id":  9,
+        "File":  "MAT-SAIL-FY26.pdf",
+        "Status":  "OK",
+        "Bytes":  11080872,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "c71a6fef0c077b5214d75a67a1eb56c86079b279d2a9278d26fc071695b3913b"
+    },
+    {
+        "Id":  10,
+        "File":  "MAT-ULTRACEMCO-FY24.pdf",
+        "Status":  "OK",
+        "Bytes":  29791394,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "ba44a17149b78d4870f44d5792bdc8243e317422076bca8a4b92411992efb110"
+    },
+    {
+        "Id":  11,
+        "File":  "MAT-ULTRACEMCO-FY26.pdf",
+        "Status":  "OK",
+        "Bytes":  20670730,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "45a82eb8451218715d9f889f3d55b79bc026059bb83bb2f7541a1f8bae16520c"
+    },
+    {
+        "Id":  12,
+        "File":  "MAT-SHREECEM-FY24.pdf",
+        "Status":  "OK",
+        "Bytes":  9472968,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "8848925b82a2b407f895b06d527257ecf648b3521168cd50918a6e19ebe350a6"
+    },
+    {
+        "Id":  13,
+        "File":  "MAT-SHREECEM-FY25.pdf",
+        "Status":  "OK",
+        "Bytes":  16617915,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "59932c87b3cb2648135c0045f3c27de0e61bae4f3d3eaa1400adb6d652944b86"
+    },
+    {
+        "Id":  14,
+        "File":  "MAT-SHREECEM-FY26.pdf",
+        "Status":  "OK",
+        "Bytes":  15627016,
+        "Over100MB":  false,
+        "Note":  "",
+        "SHA256":  "793854e96f0e4ae7653c61b7cdf3f629ffd794a68811803a52aae077526216af"
+    },
+    {
+        "Id":  15,
+        "File":  "MAT-NATIONALUM-FY24.pdf",
+        "Status":  "OK_MANUAL",
+        "Bytes":  35579333,
+        "Over100MB":  false,
+        "Note":  "Manually downloaded",
+        "SHA256":  "40cbc9bd7a951479675801858fab2b466078c9db4470a6a017e4246be2be5e24"
+    },
+    {
+        "Id":  16,
+        "File":  "MAT-NATIONALUM-FY26.pdf",
+        "Status":  "FAILED",
+        "Bytes":  0,
+        "Over100MB":  false,
+        "Note":  "Attempt 2 : Received an unexpected EOF or 0 bytes from the transport stream.",
+        "SHA256":  ""
+    },
+    {
+        "Id":  17,
+        "File":  "MAT-VEDL-FY24.pdf",
+        "Status":  "OK_STATEMENTS_ONLY",
+        "Bytes":  2026993,
+        "Over100MB":  false,
+        "Note":  "Financial statements only (per table note)",
+        "SHA256":  "693064379d8f6b5f43e8459784c5ee093a527c9ca2cdcef4f084230a7ce8825d"
+    }
+]
