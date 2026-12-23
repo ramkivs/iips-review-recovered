@@ -51,8 +51,8 @@ they settle the print conventions (ARPU basis, subscriber scope, EBITDA definiti
 | `TL-PRICE-20220331.zip` | NSE capital-market bhavcopy, 31 March 2022 |
 | `TL-PRICE-20230331.zip` | NSE capital-market bhavcopy, 31 March 2023 |
 | `TL-PRICE-20240328.zip` | NSE capital-market bhavcopy, 28 March 2024 (29 March was Good Friday) |
-| `TL-PRICE-20250331.zip` | NSE capital-market bhavcopy, 31 March 2025 |
-| `TL-PRICE-20260331.zip` | NSE capital-market bhavcopy, 31 March 2026 |
+| `TL-PRICE-20250328.zip` | NSE capital-market bhavcopy, 28 March 2025 |
+| `TL-PRICE-20260330.zip` | NSE capital-market bhavcopy, 30 March 2026 |
 
 If a download is a different file type, keep its extension and say so. `TL-007` is never extracted:
 it was removed from the v3.0.0 scored path (user decision, 2026-12-23).
@@ -93,7 +93,7 @@ Set-ExecutionPolicy -Scope Process Bypass
   -BundleDir 'evidence\real-issuer\W11-EV-TELECOM-INTAKE\raw' `
   -BranchName 'evidence/telecom-intake-raw' `
   -CommitMessage 'Telecom E-06 intake: raw filings (operator-supplied)' `
-  -ExtraFiles 'TL-PRICE-20220331.zip','TL-PRICE-20230331.zip','TL-PRICE-20240328.zip','TL-PRICE-20250331.zip','TL-PRICE-20260331.zip'
+  -ExtraFiles 'TL-PRICE-20220331.zip','TL-PRICE-20230331.zip','TL-PRICE-20240328.zip','TL-PRICE-20250328.zip','TL-PRICE-20260330.zip'
 ```
 
 The script picks up every `.pdf` by itself. GitHub rejects files over 100 MB: report it rather than

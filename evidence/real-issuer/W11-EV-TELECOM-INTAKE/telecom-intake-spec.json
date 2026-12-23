@@ -89,11 +89,11 @@
     },
     "FY25": {
       "periodEnd": "2025-03-31",
-      "priceDate": "2025-03-31"
+      "priceDate": "2025-03-28"
     },
     "FY26": {
       "periodEnd": "2026-03-31",
-      "priceDate": "2026-03-31"
+      "priceDate": "2026-03-30"
     }
   },
   "statementScope": "CONSOLIDATED annual, audited, amounts in INR crore unless the filing prints another unit (record the unit as printed). Subscriber base in MILLIONS as filed. ARPU in INR per month as printed.",
@@ -209,7 +209,7 @@
   ],
   "priceFile": {
     "source": "NSE capital-market bhavcopy (daily equity prices), downloaded by hand",
-    "rule": "One price file per period end, for the last NSE trading day on or before periodEnd (FY22 2022-03-31, FY23 2023-03-31, FY24 2024-03-28 \u2014 29 March 2024 was Good Friday, an NSE holiday \u2014 FY25 2025-03-31, FY26 2026-03-31). The price date actually used is recorded when the file is downloaded (OD-1).",
+    "rule": "One price file per period end, for the trading day actually downloaded: FY22 2022-03-31, FY23 2023-03-31, FY24 2024-03-28 (29 March 2024 was Good Friday, an NSE holiday), FY25 2025-03-28, FY26 2026-03-30 (OD-1). The manifest-TL-20261223-163324.csv dates are ground truth for this batch.",
     "feeds": [
       "TL-006"
     ]
