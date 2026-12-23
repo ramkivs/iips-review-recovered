@@ -52,6 +52,8 @@ import { loadCapitalMarketsCalibrationV3 } from '../../src/sector-engines/capita
 import { CapitalMarketsScoreEngineV3 } from '../../src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3';
 import { AutoScoreEngineV3 } from '../../src/sector-engines/auto/scoring/AutoScoreEngineV3';
 import { loadAutoCalibrationV3 } from '../../src/sector-engines/auto/calibration/AutoCalibrationV3';
+import { TelecomScoreEngineV3 } from '../../src/sector-engines/telecom/scoring/TelecomScoreEngineV3';
+import { loadTelecomCalibrationV3 } from '../../src/sector-engines/telecom/calibration/TelecomCalibrationV3';
 import { MaterialsScoreEngineV3 } from '../../src/sector-engines/materials/scoring/MaterialsScoreEngineV3';
 import { loadMaterialsCalibrationV3 } from '../../src/sector-engines/materials/calibration/MaterialsCalibrationV3';
 import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
@@ -1142,6 +1144,16 @@ const AUTO_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'AU-008', field: 'AU-008', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 10] },
 ];
 
+const TELECOM_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'TL-001', field: 'TL-001', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 120] },
+  { metricId: 'TL-002', field: 'TL-002', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 600] },
+  { metricId: 'TL-003', field: 'TL-003', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-20, 50] },
+  { metricId: 'TL-004', field: 'TL-004', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-10, 50] },
+  { metricId: 'TL-005', field: 'TL-005', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 12] },
+  { metricId: 'TL-006', field: 'TL-006', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-10, 15] },
+  { metricId: 'TL-008', field: 'TL-008', pillar: 'valuation', direction: 'HIGHER_BETTER', sweep: [0, 15] },
+];
+
 /* Materials has two subsegment-banded metrics. The family matrix probes their steel ladders (the base
  * observation is a steel issuer, and the id says so); the other subsegment ladders are probed by the
  * defect check, AC-10. */
@@ -1198,6 +1210,9 @@ interface Wave3Descriptor {
   readonly weightsFor: (input: Record<string, unknown>, calibration: { bandScores: Readonly<Record<string, unknown>> }) => Record<string, number>;
   readonly weightProfiles: (calibration: { bandScores: Readonly<Record<string, unknown>> }) => { profile: string; sum: number }[];
   readonly naCases: readonly Wave3NaCase[];
+  /** Telecom's zero-NA rules refuse every NOT_APPLICABLE declaration: AC-06 probes the refusal instead
+   * of a renormalisation path. */
+  readonly naRefused?: boolean;
   readonly defectProbe: (run: Wave3RunFn, baseInput: Record<string, unknown>, baseRaw: Record<string, unknown>) => { pass: boolean; detail: string };
 }
 
@@ -1282,6 +1297,24 @@ function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
   }
   const mutableAfterAttempt = JSON.stringify(calibration.bandScores) !== beforeJson;
 
+  /* A zero-NA engine (Telecom) has no renormalisation path to probe: AC-06 instead proves the
+   * declaration itself is refused fail-closed, and that an empty declaration scores identically. */
+  const naRefusalProbe = d.naRefused === true ? (() => {
+    let refused = false;
+    try {
+      run(d.baseInput, { notApplicableFields: ['TL-001'] });
+    } catch {
+      refused = true;
+    }
+    let emptyIdentical = false;
+    try {
+      emptyIdentical = stableStringify(run(d.baseInput, { notApplicableFields: [] }).pillars) === stableStringify(base.pillars);
+    } catch {
+      emptyIdentical = false;
+    }
+    return refused && emptyIdentical;
+  })() : null;
+
   const criteria: Criterion[] = [
     criterion(
       'AC-01',
@@ -1318,8 +1351,12 @@ function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
     criterion(
       'AC-06',
       'NOT_APPLICABLE semantics and renormalisation',
-      renormalisationOk && naPaths.length === d.naCases.length && d.naCases.length > 0 ? 'PASS' : 'FAIL',
-      `${d.naCases.length} governed NOT_APPLICABLE path(s) (${d.naCases.map((c) => c.dropped.join('+')).join('; ')}); composite recomputed from the returned pillars over the applicable weights`,
+      d.naRefused === true
+        ? naRefusalProbe === true ? 'PASS' : 'FAIL'
+        : renormalisationOk && naPaths.length === d.naCases.length && d.naCases.length > 0 ? 'PASS' : 'FAIL',
+      d.naRefused === true
+        ? `zero-NA rules: a NOT_APPLICABLE declaration is refused fail-closed and an empty declaration scores identically to the base observation: ${naRefusalProbe === true}`
+        : `${d.naCases.length} governed NOT_APPLICABLE path(s) (${d.naCases.map((c) => c.dropped.join('+')).join('; ')}); composite recomputed from the returned pillars over the applicable weights`,
     ),
     criterion(
       'AC-07',
@@ -1858,6 +1895,68 @@ function autoDescriptor(): Wave3Descriptor {
   };
 }
 
+function telecomDescriptor(): Wave3Descriptor {
+  const TL_BASE: Record<string, unknown> = {
+    'TL-001': 72, 'TL-002': 400, 'TL-003': 15.2, 'TL-004': 38, 'TL-005': 2.0, 'TL-006': 6, 'TL-008': 4.2,
+  };
+  return {
+    engineId: 'sector.telecom',
+    engineClass: 'TelecomScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json',
+    authorityInstrument: 'User decision — defaults approved 2026-12-23',
+    families: TELECOM_FAMILIES,
+    build: () => {
+      const calibration = loadTelecomCalibrationV3();
+      const engine = new TelecomScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score(input as never, raw as never);
+        return {
+          pillars: { ...result.pillars },
+          composite: result.composite,
+          notApplicableFields: [...result.notApplicableFields],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: TL_BASE,
+    baseRaw: {},
+    weightsFor: (_input, calibration) => ({ ...(calibration as unknown as { weights: Record<string, number> }).weights }),
+    weightProfiles: (calibration) => [{
+      profile: 'weights',
+      sum: round(Object.values((calibration as unknown as { weights: Record<string, number> }).weights).reduce((s, w) => s + w, 0), 6),
+    }],
+    naCases: [],
+    naRefused: true,
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const without = run(baseInput, baseRaw);
+      const unread = [1, 5000].every((value) => {
+        const supplied = run({ ...baseInput, 'TL-007': value }, baseRaw);
+        return stableStringify(supplied.pillars) === stableStringify(without.pillars) && supplied.composite === without.composite;
+      });
+      const refusals: readonly { name: string; prefix: string; input: Record<string, unknown>; raw: Record<string, unknown> }[] = [
+        { name: 'missing TL-002', prefix: 'missing-or-invalid required field TL-002', input: { ...baseInput, 'TL-002': undefined }, raw: baseRaw },
+        { name: 'negative TL-005', prefix: 'invalid-negative-debt-ebitda', input: { ...baseInput, 'TL-005': -1 }, raw: baseRaw },
+        { name: 'NOT_APPLICABLE declaration', prefix: 'unauthorized-na-field', input: baseInput, raw: { notApplicableFields: ['TL-001'] } },
+        { name: 'debtEbitda mismatch', prefix: 'contradictory-debt-ebitda', input: { ...baseInput, debtEbitda: 9.9 }, raw: baseRaw },
+      ];
+      const accepted = refusals.filter(({ prefix, input, raw }) => {
+        try {
+          run(input, raw);
+          return true;
+        } catch (error) {
+          return !String((error as Error).message).startsWith(prefix);
+        }
+      });
+      return {
+        pass: unread && accepted.length === 0,
+        detail: `TL-007 at 1 and at 5000 leaves every pillar and the composite unchanged: ${unread}; refused: ${refusals.map((r) => r.name).join(', ')}: ${accepted.length === 0 ? 'all' : `not ${accepted.map((r) => r.name).join(', ')}`}`,
+      };
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Assembly                                                            */
 /* ------------------------------------------------------------------ */
@@ -1875,6 +1974,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     wave3Evidence(energyDescriptor()),
     wave3Evidence(materialsDescriptor()),
     wave3Evidence(autoDescriptor()),
+    wave3Evidence(telecomDescriptor()),
   ];
 
   const allCriteria = engines.flatMap((engine) => engine.criteria);
@@ -2163,6 +2263,9 @@ export function buildScoreLadder(): ScoreLadder {
     }),
     describe('sector.auto', 'AutoScoreEngineV3', 'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json', loadAutoCalibrationV3() as never, AUTO_FAMILIES, {
       authorityInstrument: 'PA-W11-SCORE-09',
+    }),
+    describe('sector.telecom', 'TelecomScoreEngineV3', 'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json', loadTelecomCalibrationV3() as never, TELECOM_FAMILIES, {
+      authorityInstrument: 'User decision — defaults approved 2026-12-23',
     }),
   ];
 
@@ -2511,6 +2614,14 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'G-3.Auto typed loader: refuses any profile that does not declare exactly the seven families, so AU-007 cannot be reinstated',
   'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json':
     'G-3.Auto calibration declaration: the seven v2.0.0 ladders and pillar weights, AU-007 family removed (PA-W11-SCORE-09)',
+  // Telecom v3.0.0 (local build, user decision — defaults approved 2026-12-23): Revision 19 admits the
+  // Telecom v3.0.0 generation. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts':
+    'Telecom v3.0.0: TL-002 banded in millions, TL-006 on TELECOM_FCF_YIELD_MCAP_PCT 40/60/75/90, TL-007 removed (quality 100% TL-001, valuation 100% TL-008), TL-005 51-A ladder carried verbatim from v2.0.0',
+  'iips-platform/src/sector-engines/telecom/calibration/TelecomCalibrationV3.ts':
+    'Telecom v3.0.0 typed loader: refuses a profile that reinstates TL-007 or moves the 51-A TL-005 ladder',
+  'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
+    'Telecom v3.0.0 calibration declaration: TL-002 millions bands, TL-006 40/60/75/90, TL-007 family removed, TL-005 51-A ladder and v2.0.0 weights preserved',
 });
 
 /* ------------------------------------------------------------------ */
@@ -3068,6 +3179,75 @@ export function buildPinManifestCurrentV18(): PinManifestRev5 {
       'accompanies PA-W11-VER-01 Gate Revision 14 (sector.auto enrolled, NOT ENTERED; Revision 13 archived byte-for-byte)',
       'accompanies the EngineRegistry.ts sector.auto v3.0.0 entry and the EngineApiAdapter.ts AutoEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
       'Revision 17 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev12-2026-12-22/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 19** — Telecom v3.0.0 admitted, 2026-12-23.
+ *
+ * A **membership** revision: three Telecom paths join the 28 of Revision 18 (local build,
+ * user decision — defaults approved 2026-12-23). No earlier pinned blob moves. Revision 18
+ * stays frozen in the rev14 directory.
+ *
+ * Nothing here certifies, qualifies or routes anything.
+ */
+export function buildPinManifestCurrentV19(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 18 artifact, never typed. */
+  const REV18_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 19 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV15' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP — TELECOM V3.0.0 ADMITTED / PA-W11-VER-01 REV 15 / ACCEPTANCE REV 15' as const,
+    supersedes: {
+      digest: REV18_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV14',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-18 and Batch 4 Choice 2a)',
+      'no change to the 28 A13-pinned v3 engine or calibration files of Revision 18',
+      'no new Telecom threshold or score value: the seven ladders and the pillar weights are those of v2.0.0 except TL-002 (millions bands) and TL-006 (40/60/75/90)',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 19 adds three paths to the 28 of Revision 18 and moves no earlier blob: TelecomScoreEngineV3.ts, TelecomCalibrationV3.ts and telecommunications-calibration-3.0.0.json',
+      'user decision (defaults approved 2026-12-23): TL-002 scored on the issuer-reported subscriber base in MILLIONS; TL-006 DERIVED on TELECOM_FCF_YIELD_MCAP_PCT with scores 40/60/75/90; TL-007 removed (quality 100% TL-001, valuation 100% TL-008); TL-005 51-A carried verbatim from v2.0.0',
+      'issued as the companion manifest to Acceptance Evidence Revision 15 and Ratified Score Ladder Revision 13 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev15-2026-12-23/',
+      'accompanies PA-W11-VER-01 Gate Revision 15 (sector.telecom enrolled, NOT ENTERED; Revision 14 archived byte-for-byte)',
+      'accompanies the EngineRegistry.ts sector.telecom v3.0.0 entry and the EngineApiAdapter.ts TelecomEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 18 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves by this manifest',
     ],
   };

@@ -63,11 +63,11 @@ The programme distinguishes four different things, and the colours below keep th
 | Colour | Count | Share |
 | :--- | ---: | ---: |
 | 🟢 GREEN | **80** | 70% |
-| 🟡 AMBER | **24** | 21% |
-| 🔴 RED | **11** | 10% |
+| 🟡 AMBER | **25** | 22% |
+| 🔴 RED | **10** | 9% |
 | **Total** | **115** | 100% |
 
-**Blocked inputs:** 11 — matching the registry (`5 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix. *(PA 049 Option A's contract flip on 2026-12-22 moved `usageGrowth` to OPTIONAL, so it left both the required set and this count.)* *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 10 — matching the registry (`4 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix. *(Telecom v3.0.0 local build on 2026-12-23 moved `TL-006` from UNMAPPED to DERIVED on `TELECOM_FCF_YIELD_MCAP_PCT`, so it left both the required-blocked set and this count.)* *(PA 049 Option A's contract flip on 2026-12-22 moved `usageGrowth` to OPTIONAL, so it left both the required set and this count.)* *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
@@ -75,7 +75,7 @@ The programme distinguishes four different things, and the colours below keep th
 | :--- | :--- |
 | Hospitality (`IES-010`) | `demandQualityMix` |
 | Consumer (`IES-013`) | `brandLoyalty`, `fcfYield` |
-| Telecom (`IES-016`) | `TL-002`, `TL-005`, `TL-006`, `TL-007` |
+| Telecom (`IES-016`) | `TL-002`, `TL-005`, `TL-007` |
 | Auto (`IES-017`) | `AU-002`, `AU-007` |
 | Materials (`IES-020`) | `MM-002`, `MM-007` |
 
@@ -91,7 +91,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Utilities (`IES-012`) | `saidi` |
 | Industrials (`IES-014`) | `archetype`, `evEbitda`, `roce`, `aftermarketShare` |
 | Technology (`IES-015`) | `evRevenue` |
-| Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-008` |
+| Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-006`, `TL-008` |
 | Auto (`IES-017`) | `AU-001` |
 | Materials (`IES-020`) | `MM-001`, `archetype` |
 
@@ -128,10 +128,10 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.consumer` | `IES-013` | 10 | 6 | 2 | 2 | 2 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 13 | 12 | 1 | 0 | 0 |
-| `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
+| `sector.telecom` | `IES-016` | 8 | 0 | 5 | 3 | 3 |
 | `sector.auto` | `IES-017` | 8 | 5 | 1 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 6 | 2 | 2 | 2 |
-| **Total** | | **115** | **80** | **24** | **11** | **11** |
+| **Total** | | **115** | **80** | **25** | **10** | **10** |
 
 Seven engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking and insurance are all GREEN; the other five are GREEN or AMBER.
 
@@ -172,14 +172,14 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | + **`W11-EU`** consumer `peRatio` → `DERIVED` | tracker §16.497 | **116** | **104** | **12** |
 | − **PA 049 Option A** technology `usageGrowth` REQUIRED → OPTIONAL (contract flip) | `W10-62-INPUT-PA-DECISION-ADDENDUM-PA049-USAGEGROWTH-2026-12-21.md` | **115** | **104** | **11** |
 
-### 3.3 What the 11 blocked rows are waiting on
+### 3.3 What the 10 blocked rows are waiting on
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
-| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 4 | `TL-002` (A-12), `TL-006` (A-04), consumer `fcfYield` (A-03), `MM-002` (059) |
+| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 3 | `TL-002` (A-12), consumer `fcfYield` (A-03), `MM-002` (059) |
 | **Batch 4 Part A approved, implementation unauthorised** | 2 | `TL-005` (051), `AU-002` (055) |
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 5 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
-| **Total** | **11** | |
+| **Total** | **10** | |
 
 The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. The nine rows released since the
 `W11-DB` baseline were exactly the `G-3` tranches: `MM-004` and `MM-008` (`W11-DO`), `CM-001` (`W11-DS`),
@@ -339,7 +339,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 88 | `customerConcentration` | Customer concentration | UNMAPPED → MAPPED | PA 048 `APPROVE`; Batch 2 | `mapping.ts:2696` · `operatingMetrics.ts:TM_TOP10_CUSTOMER_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 89 | `capexIntensity` | Capex intensity | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2714` · `DERIVATIONS:CAPEX_TO_REVENUE_PCT` (L112) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.11 `sector.telecom` — Telecom (`IES-016`): 8 required · 🟢 0 · 🟡 4 · 🔴 4
+### 4.11 `sector.telecom` — Telecom (`IES-016`): 8 required · 🟢 0 · 🟡 5 · 🔴 3
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -348,7 +348,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 92 | `TL-003` | Revenue growth | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2786` · `DERIVATIONS:REVENUE_GROWTH_YOY_PCT` (L62) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 | 93 | `TL-004` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2801` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 | 94 | `TL-005` | Debt / EBITDA | CONFLICT → CONFLICT | PA 051 `APPROVE CORRECTION IN A VERSIONED RELEASE`; Batch 4 Part A | `mapping.ts:2816` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 051 APPROVE CORRECTION IN A VERSIONED RELEASE; `PA-B4-CAL-051` approved; Batch 4 implementation remains unauthorised. |
-| 95 | `TL-006` | Free-cash-flow yield | UNMAPPED → UNMAPPED | PA 052 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2832` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 052 HOLD; `PA-PH-A-04` approved `TELECOM_FCF_YIELD_MCAP_PCT`; v3.0.0 telecom bands unapproved. |
+| 95 | `TL-006` | Free-cash-flow yield | UNMAPPED → DERIVED | User decision — defaults approved 2026-12-23 (Telecom v3.0.0 local build); PA 052 `HOLD` superseded for the v3.0.0 generation | `mapping.ts:3154` · `DERIVATIONS:TELECOM_FCF_YIELD_MCAP_PCT` · `resolve.ts` | w10map · w10qual · w11exec · g3-telecom-v3 · v3-telecom-api | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. v3.0.0 scores TL-006 on its own <0 / 0–3 / 3–6 / ≥6 family (40 / 60 / 75 / 90). |
 | 96 | `TL-007` | Network quality | UNMAPPED → UNMAPPED | PA 053 `REJECT AS UNIVERSAL REQUIREMENT`; Batch 6 (REJECT) | `mapping.ts:2847` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 053 REJECT AS UNIVERSAL REQUIREMENT; `PA-PH-A-17` Option A removal approved (policy); removal unimplemented. |
 | 97 | `TL-008` | Capex intensity | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2862` · `DERIVATIONS:CAPEX_TO_REVENUE_PCT` (L112) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 

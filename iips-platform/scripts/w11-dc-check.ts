@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildPinManifestCurrentV18, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV19, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
@@ -70,10 +70,10 @@ if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{
 /* PA-W11-VER-02: Revision 11 pins 25 files (24 from Revision 9 plus hospitality-calibration-3.1.0.json).
  * Asserted against the live manifest rather than a second literal, so a generation that adds a pin
  * cannot leave a stale count behind here. */
-check('the guard now pins twenty-eight files (Revision 18)', Object.keys(a13Pins).length === 28, String(Object.keys(a13Pins).length));
+check('the guard now pins thirty-one files (Revision 19)', Object.keys(a13Pins).length === 31, String(Object.keys(a13Pins).length));
 check('the guard pin count equals the live manifest membership',
-  Object.keys(a13Pins).length === buildPinManifestCurrentV18().entries.length,
-  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV18().entries.length}`);
+  Object.keys(a13Pins).length === buildPinManifestCurrentV19().entries.length,
+  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV19().entries.length}`);
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
@@ -128,11 +128,12 @@ check(
  * retired the usageGrowth required row (115 | 70 | 34 | 11, blocked 12 -> 11). PA 046 Option A
  * (2026-12-22) closed grossMargin A -> G (115 | 71 | 33 | 11). The Materials sector suite (Phase 1a,
  * 2026-12-22) closed MM-003, MM-005, MM-006 and subsegment A -> G (115 | 75 | 29 | 11). The Auto sector suite and the
- * final AU-006 approval (PA-W11-SCORE-09, 2026-12-23) closed AU-003/004/005/006/008 (115 | 80 | 24 | 11). */
+ * final AU-006 approval (PA-W11-SCORE-09, 2026-12-23) closed AU-003/004/005/006/008 (115 | 80 | 24 | 11).
+ * The Telecom v3.0.0 local build (2026-12-23) moved TL-006 UNMAPPED -> DERIVED (115 | 80 | 25 | 10). */
 check('reconciliation still publishes 115 required', /\*\*Total\*\* \| \| \*\*115\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-Auto-Wave-1 totals 115 / 80 / 24 / 11',
-  /\| \*\*115\*\* \| \*\*80\*\* \| \*\*24\*\* \| \*\*11\*\* \|/.test(recon),
+  'reconciliation publishes the post-Telecom-Wave-1 totals 115 / 80 / 25 / 10',
+  /\| \*\*115\*\* \| \*\*80\*\* \| \*\*25\*\* \| \*\*10\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
@@ -168,17 +169,17 @@ check('tracker records that no row moved', /zero rows move|no row moved|No row m
 check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
 const registry = read(REGISTRY);
-/* W11-DL / PA-W11-DK-01 D-2: the registry now carries nine v3.0.0 entries (three original + Wave-3 four + materials + auto).
+/* W11-DL / PA-W11-DK-01 D-2: the registry now carries ten v3.0.0 entries (three original + Wave-3 four + materials + auto + telecom).
  * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and none is certified or routable. */
-check('registry carries exactly nine v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 9);
-check('the nine v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 9 && /EngineRegistryEntryV3/.test(registry));
-check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 9);
+check('registry carries exactly ten v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 10);
+check('the ten v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 10 && /EngineRegistryEntryV3/.test(registry));
+check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 10);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
  * (VR capital-markets-2026-12-22, Rev 8) — eleven entries remain PENDING (8 v2 + 3 v3:
  * insurance / utilities / energy). */
-check('ten entries remain PENDING_VERIFICATION (8 v2 + 2 v3: materials, auto; hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 10);
-check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 17);
+check('eleven entries remain PENDING_VERIFICATION (8 v2 + 3 v3: materials, auto, telecom; hospitality, consumer, healthcare, capital-markets, energy, insurance, utilities VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 11);
+check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 18);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
 /* Report ------------------------------------------------------------------ */
