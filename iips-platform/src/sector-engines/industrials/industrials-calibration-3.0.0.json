@@ -400,5 +400,15 @@
       "max": 40,
       "verdict": "Avoid"
     }
-  ]
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "assumptions": [
+      "Generation clone of v2.0.0 (PA-B4-NA-04 carried forward): bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping are identical to industrials-calibration-2.0.0; only the header (profile/version/program/contractVersion) and this governance block differ. The v3.0.0 loader deep-compares the carried sections against the pinned v2.0.0 JSON and refuses drift.",
+      "aftermarketShare and projectRiskExposure remain ALWAYS required (no NOT_APPLICABLE path); backlog NOT_APPLICABLE only for transportation. Governance-waiver treatment (GOV-WAIVER-02) is a qualification-layer declaration, not a calibration property."
+    ],
+    "authority": "User decision \u2014 Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (audit W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23 \u00a79): IES-014 v3.0.0 built as a generation clone of v2.0.0 under PA-W11-VER-01 at PENDING_VERIFICATION; gate enrolment held (Phase 2V C6). No live qualification or routing is authorised by this file."
+  }
 }

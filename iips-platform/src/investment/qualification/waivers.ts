@@ -51,6 +51,11 @@ export interface WaiverBinding {
  * periods (PA Decision Brief, tracker §16.559, commit `eda6fe4`; non-disclosure proof §16.551; design note
  * `docs/integration/PA-W11-KEC1-WAIVER-DESIGN-NOTE-2026-12-21.md`). It expires twelve months after the
  * ruling so the treatment is re-reviewed rather than silently persisted.
+ *
+ * GOV-WAIVER-02 extends the identical treatment to the Industrials `v3.0.0` generation (Wave 4 Order 9
+ * Rev 2 D1 flip, PA ruling of 2026-12-23): same engine, issuer, field and evidenced periods, new
+ * `engineVersion` tuple. The scope tuple is exact, so GOV-WAIVER-01 can never match a v3.0.0 query and
+ * GOV-WAIVER-02 can never match a v2.0.0 query; the v2.0.0 entry is left untouched.
  */
 export const GOVERNANCE_WAIVERS: readonly GovernanceWaiver[] = Object.freeze([
   Object.freeze({
@@ -58,6 +63,17 @@ export const GOVERNANCE_WAIVERS: readonly GovernanceWaiver[] = Object.freeze([
     rulingRef: 'Tracker §16.559 (commit eda6fe4), PA ruling of 2026-12-21',
     engineId: 'sector.industrials',
     engineVersion: '2.0.0',
+    field: 'aftermarketShare',
+    issuerId: 'IN:CIN:L45200MH2005PLC152061',
+    periodEnds: Object.freeze(['2024-03-31', '2025-03-31', '2026-03-31']),
+    expiresOn: '2027-12-21',
+    proxyUsed: false as const,
+  }),
+  Object.freeze({
+    waiverId: 'GOV-WAIVER-02',
+    rulingRef: 'Tracker §16.559 extension — PA ruling of 2026-12-23 (Wave 4 Order 9 Rev 2 D1; audit §9.4)',
+    engineId: 'sector.industrials',
+    engineVersion: '3.0.0',
     field: 'aftermarketShare',
     issuerId: 'IN:CIN:L45200MH2005PLC152061',
     periodEnds: Object.freeze(['2024-03-31', '2025-03-31', '2026-03-31']),

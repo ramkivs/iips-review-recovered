@@ -279,6 +279,8 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
    * utilities E-06 (SS16.640) entered sector.utilities under Revision 11 with 12 sealed
    * observations — populated is now seven engines. Gate Revision 12 enrolled materials as an
    * eighth v3 entry, Revision 14 auto as a ninth and Revision 15 telecom as a tenth, none
+   * (industrials is the eleventh registry entry — Wave 4 Order 9 local build 2026-12-23 — with gate
+   * enrolment held for A13 Rev 19, so it is not a gate engine yet), none
    * with observations. Auto E-06 (SS16.649) then froze twelve and makes the populated set eight. The posture assertions that
    * MATTER — nothing certified, nothing routable, calibration still PENDING_VERIFICATION — are
    * unchanged and are asserted below exactly as before.
@@ -298,9 +300,9 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:
   // nothing may be CERTIFIED and no v3 entry may be routable.
-  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 10);
+  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11, 'eleven v3 entries in the registry (industrials added Wave 4 Order 9; gate enrolment held)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing may be CERTIFIED');
-  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 10, 'no v3 entry may be routable');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 11, 'no v3 entry may be routable');
   const hospitality = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));
   assert.equal(hospitality.governance.status, 'PENDING_VERIFICATION');
   assert.equal(hospitality.governance.certified, false);

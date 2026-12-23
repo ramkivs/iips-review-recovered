@@ -19,7 +19,11 @@ import { nilByDisclosure, present } from '../../src/investment/contracts/observa
 import type { LineItemId } from '../../src/investment/contracts/lineItems';
 import type { NilBindingClass } from '../../src/investment/contracts/nilBinding';
 import {
+  GOVERNANCE_WAIVERS,
   TRACKED_ENGINE_PROFILES_V2,
+  TRACKED_ENGINE_PROFILES_V3,
+  getEngineProfileV2,
+  getEngineProfileV3,
   matchGovernanceWaiver,
   qualifyIssuerToEngines,
   type IssuerEngineQualificationReport,
@@ -363,5 +367,113 @@ describe('KEC-1 — adapter 2.0 transport: declared waiver validated and echoed'
     const res = adapter.execute({ apiVersion: '2.0', engineId: 'sector.industrials', requestId: 'kec1-plain-1', inputs });
     assert.equal(res.state, 'FAILED');
     assert.equal(res.waivedFields, undefined);
+  });
+});
+
+/* ------------------------------------------------------------------ */
+/*  Wave 4 Order 9 Rev 2 (Phase 2V C3) — the v3.0.0 generation twin:   */
+/*  GOV-WAIVER-02 extends the KEC-1 treatment to engineVersion 3.0.0   */
+/*  on the identical scope tuple. Isolation is exact in both           */
+/*  directions: GOV-WAIVER-01 never matches a v3 query and             */
+/*  GOV-WAIVER-02 never matches a v2 query.                            */
+/* ------------------------------------------------------------------ */
+
+describe('KEC-1 v3 — GOV-WAIVER-02 matcher isolation (both ways)', () => {
+  const base3 = { engineId: 'sector.industrials', engineVersion: '3.0.0', field: 'aftermarketShare', issuerId: KEC_ID, periodEnd: '2026-03-31', asOf: '2026-03-31' };
+
+  test('registry holds exactly the two version-pinned entries; GOV-WAIVER-01 untouched', () => {
+    assert.equal(GOVERNANCE_WAIVERS.length, 2);
+    const gov01 = GOVERNANCE_WAIVERS.find((w) => w.waiverId === 'GOV-WAIVER-01')!;
+    const gov02 = GOVERNANCE_WAIVERS.find((w) => w.waiverId === 'GOV-WAIVER-02')!;
+    assert.equal(gov01.engineVersion, '2.0.0');
+    assert.equal(gov02.engineVersion, '3.0.0');
+    for (const key of ['engineId', 'field', 'issuerId', 'expiresOn'] as const) {
+      assert.equal(gov02[key], gov01[key], `${key} mirrors GOV-WAIVER-01`);
+    }
+    assert.deepEqual([...gov02.periodEnds], [...gov01.periodEnds]);
+    assert.equal(gov02.proxyUsed, false);
+  });
+
+  test('the v3.0.0 query binds GOV-WAIVER-02 (and never GOV-WAIVER-01)', () => {
+    const binding = matchGovernanceWaiver(base3);
+    assert.ok(binding);
+    assert.equal(binding.waiverId, 'GOV-WAIVER-02');
+    assert.equal(binding.engineVersion, '3.0.0');
+    assert.equal(binding.proxyUsed, false);
+  });
+
+  test('the v2.0.0 query still binds GOV-WAIVER-01 (and never GOV-WAIVER-02)', () => {
+    const binding = matchGovernanceWaiver({ ...base3, engineVersion: '2.0.0' });
+    assert.ok(binding);
+    assert.equal(binding.waiverId, 'GOV-WAIVER-01');
+    assert.equal(binding.engineVersion, '2.0.0');
+  });
+
+  test('v3 tuple isolation: other issuer, FY27 period, expired window, undefined version, v1.0.0 — all null', () => {
+    assert.equal(matchGovernanceWaiver({ ...base3, issuerId: OTHER_ID }), null);
+    assert.equal(matchGovernanceWaiver({ ...base3, periodEnd: '2027-03-31' }), null);
+    assert.equal(matchGovernanceWaiver({ ...base3, asOf: '2027-12-22' }), null);
+    assert.equal(matchGovernanceWaiver({ ...base3, engineVersion: undefined }), null);
+    assert.equal(matchGovernanceWaiver({ ...base3, engineVersion: '1.0.0' }), null);
+    assert.ok(matchGovernanceWaiver({ ...base3, asOf: '2027-12-21T09:30:00.000Z' }), 'expiry day itself still matches');
+  });
+});
+
+describe('KEC-1 v3 — qualification under TRACKED_ENGINE_PROFILES_V3', () => {
+  test('profile set is Industrials-only, stamped 3.0.0, fields zero-delta vs V2 modulo the version stamp', () => {
+    assert.equal(TRACKED_ENGINE_PROFILES_V3.length, 1);
+    assert.equal(TRACKED_ENGINE_PROFILES_V3[0]!.engineId, 'sector.industrials');
+    const v3 = getEngineProfileV3('sector.industrials')!;
+    const v2 = getEngineProfileV2('sector.industrials')!;
+    assert.equal(v3.engineVersion, '3.0.0');
+    assert.equal(v3.calibrationVersion, 'industrials-calibration-3.0.0');
+    assert.equal(v2.engineVersion, '2.0.0');
+    const stripStamp = (fields: typeof v3.fields) => fields.map(({ engineVersion: _stamp, ...rest }) => rest);
+    assert.deepEqual(stripStamp(v3.fields), stripStamp(v2.fields), 'INDUSTRIALS_FIELDS_V3 carries zero deltas vs V2');
+    assert.equal(v3.fields.filter((f) => f.requirement === 'REQUIRED').length, 14, '14 required inputs, as under V2');
+    assert.ok(v3.fields.every((f) => f.engineVersion === '3.0.0'));
+  });
+
+  test('KEC-shaped dataset: aftermarketShare WAIVED under GOV-WAIVER-02, 13/14 resolved, engine QUALIFIED', () => {
+    const report = qualify(kecDataset(), KEC_ID, '2026-03-31', TRACKED_ENGINE_PROFILES_V3);
+    const engine = report.engines[0]!;
+    const field = fieldOf(report, 'sector.industrials', 'aftermarketShare');
+    assert.equal(field.outcome, 'WAIVED');
+    assert.equal(field.value, null, 'a waived field carries no value');
+    assert.deepEqual([...field.codes], ['FIELD_WAIVED_BY_GOVERNANCE']);
+    assert.equal(engine.state, 'QUALIFIED');
+    assert.equal(engine.requiredInputs, 14);
+    assert.equal(engine.requiredResolved, 13);
+    assert.equal(engine.waivers?.length, 1);
+    assert.equal(engine.waivers![0]!.waiverId, 'GOV-WAIVER-02');
+    assert.equal(engine.waivers![0]!.engineVersion, '3.0.0');
+    assert.equal(engine.waivers![0]!.proxyUsed, false);
+    assert.equal(report.summary.fieldsWaived, 1);
+    assert.ok(report.limitations.some((l) => l.includes('GOV-WAIVER-02')), 'limitation surfaces the v3 waiver');
+  });
+
+  test('same dataset, different issuer: no waiver under v3 either — MISSING blocks (issuer isolation)', () => {
+    const report = qualify(kecDataset({ issuerId: OTHER_ID }), OTHER_ID, '2026-03-31', TRACKED_ENGINE_PROFILES_V3);
+    assert.equal(fieldOf(report, 'sector.industrials', 'aftermarketShare').outcome, 'MISSING');
+    assert.equal(report.engines[0]!.state, 'NOT_QUALIFIED');
+    assert.equal(report.engines[0]!.waivers, undefined);
+  });
+
+  test('PREPARED under v3 profiles: engineVersion 3.0.0, waivedFields declared, no aftermarketShare value', () => {
+    const prepared = prepareEngineExecution({
+      content: kecDataset() as never,
+      issuerId: KEC_ID,
+      asOf: '2026-03-31',
+      engineId: 'sector.industrials',
+      profiles: TRACKED_ENGINE_PROFILES_V3,
+      policy: CLOSING,
+    });
+    assert.equal(prepared.kind, 'PREPARED');
+    if (prepared.kind !== 'PREPARED') return;
+    assert.equal(prepared.engineVersion, '3.0.0');
+    assert.equal(prepared.qualificationState, 'QUALIFIED');
+    assert.deepEqual([...(prepared.waivedFields ?? [])], ['aftermarketShare']);
+    assert.equal('aftermarketShare' in prepared.inputs, false);
+    assert.ok(prepared.omittedInputs.some((f) => f.field === 'aftermarketShare' && f.outcome === 'WAIVED'));
   });
 });
