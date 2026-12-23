@@ -687,7 +687,7 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 ## Revision 13 (2026-12-23 — Auto Enrolment)
 
 - **Authority:** `PA-W11-SCORE-09` (`W11-EY`), rulings D1–D12, applying `PA-PH-A-18` and `PA-B4-CAL-055` (tracker §16.642). This revision enrols the ninth engine. It enters, certifies and routes nothing.
-- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`50b4e4c7e2b79e9639f41f9110b0ad2799411bce1356f2cfd9702f156cdec714`** (`revision: 13`).
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`4fbaca87095a26ba0322be3c368c952c87c01c2d002ca37e5e20591f54336ab8`** (`revision: 13`).
 - **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`3d8291bb5d9fe9e870a15a2db701a135695b9b9f1dbb93a9328ec73245a545cc`** (`gateRevision: 13`).
 - **Superseded Revision 12 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev12-257e8a11.json` — canonical digest **`257e8a11eb2fe10b203f4e71407959745bb94054e1dce718a1382044a4967acd`**. Earlier revisions and the Revision-2 waiver remain immutable.
 - **Live acceptance evidence (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev13-2026-12-23/v3-acceptance-evidence-rev14.json` — digest `6c921aeb55ecbd250a112779ab1efba357dcf593aab4d7deaa87ef274c3cd79d` (`99/99 PASS` = 11 criteria × 9 engines; `60` band families; `29` NOT_APPLICABLE paths).
@@ -703,10 +703,11 @@ Following merge of PR `#846` onto `main` at **`6e3b43bd9cf51cd9f3ca723662173fbb6
 | — | `sector.auto` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION`; dispatched only on `apiVersion '3.0'`. |
 | `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 14, Manifest Revision 18 and Ladder Revision 12. `E-03` reads `PA-W11-SCORE-09` for auto. |
 | `V-12` | Exit criterion | One clause appended for `sector.auto` (D5): the test is applied per field, and composite changes are reported with their cause. The ratified text is unchanged and still governs every other engine. |
-| — | Observation floor | `sector.auto`: 12 observations, 2 fiscal years, 7 band families; both `oem` and `supplier` (new rule `auto-segment-coverage`); one genuine NOT_APPLICABLE. The eight earlier floors are unchanged. |
+| — | Observation floor | `sector.auto`: 12 observations, 2 fiscal years, 7 band families; **carmakers only** (new rule `auto-oem-only-first-freeze`: every observation is `oem`, a `supplier` is refused). No genuine NOT_APPLICABLE is required, because an `oem` cannot have one. Basis: `W11-EY` §6.3. The eight earlier floors are unchanged. |
 | — | Observation and downstream rules | The band-family rule (total `53 → 60`) and the admission rules name auto. |
+| `V-04` | Exit criterion | **Unchanged.** A carmakers-only set cannot pass it as written, because it needs a real NOT_APPLICABLE. A PA ruling is needed before auto is adjudicated (`W11-EY` §6.4). |
 | — | Residuals | None declared for auto. The table of 17 is unchanged. |
 
-Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): one complete supplier row, or a revised floor; a Tata Motors year, or an `AU-006` waiver under `V-09`.
+Open before the Auto `E-06` corpus is frozen (`W11-EY` §7): 12 carmaker company-years over 2 fiscal years; a Tata Motors year, or an `AU-006` waiver under `V-09`.
 
 - **Posture:** the seven entered engines are unchanged. `sector.materials` and `sector.auto` are **`NOT ENTERED`** (`E-06`). Gate outcome stays `IN PROGRESS`; `enginesEntered: 7`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.

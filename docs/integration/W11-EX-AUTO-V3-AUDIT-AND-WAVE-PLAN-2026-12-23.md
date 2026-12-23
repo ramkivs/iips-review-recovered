@@ -111,7 +111,7 @@ The gate needs every scored field seen on both sides of at least one threshold. 
 | **D7** | Segment handling | **Require `oem` or `supplier`**; refuse `AU-001` for suppliers; keep uniform weights. Follow the other `v3` hosts: verdict from bands, no leverage override. Record that the alerts are therefore not applied |
 | **D8** | `AU-001`: production only, or dispatches too? | **Production only**; correct the text in `mapping.ts` and `operatingMetrics.ts` |
 | **D9** | `AU-005` market definition | **Domestic units in the issuer's main SIAM vehicle category**, never a company-defined niche. SIAM supplies the category names only: its commercial data is excluded without a licence, so the figure must come from an issuer filing. Suppliers: a named product market with a cited primary source, otherwise missing |
-| **D10** | Observation floor | **12 observations, 2 fiscal years, 7 fields, both segments, 1 genuine not-applicable case** (supplier `AU-001`) |
+| **D10** | Observation floor | **12 observations, 2 fiscal years, 7 fields, both segments, 1 genuine not-applicable case** (supplier `AU-001`). *Revised 2026-12-23: first freeze carmakers only (`W11-EY` §6.3)* |
 | **D11** | Colour of the `v1` rows for `AU-002` and `AU-007` | **Stay red**, with the `v3` outcome in `laterVersions`, as for Materials. Confirm PA 056 as final for `AU-006` |
 | **D12** | Meaning of "wire" | **Opt-in `apiVersion: '3.0'` only**. Live issuer-to-score on `v3` is unapproved for every sector |
 

@@ -142,14 +142,18 @@ test('W11-DE — the observation floors rise with the sector and never fall belo
     assert.ok(floor.minimumRealIssuerObservations >= 8, `${floor.engineId} floor too low`);
     assert.ok(floor.minimumFiscalYears >= 2, `${floor.engineId} spans one year`);
     /* Rev 9: energy carries one sector-specific rule — the two-segment element was removed per
-     * ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618); every other engine keeps >= 2. */
-    assert.ok(floor.engineId === 'sector.energy' ? floor.sectorSpecific.length >= 1 : floor.sectorSpecific.length >= 2, `${floor.engineId} has no sector requirements`);
+     * ENR-SEGMENT-FLOOR-ACT-2026-12-22 (SS16.618). Auto carries one, pinned below: its first freeze is
+     * carmakers only by PA instruction of 2026-12-23 (W11-EY 6.3). Every other engine keeps >= 2. */
+    assert.ok(['sector.energy', 'sector.auto'].includes(floor.engineId) ? floor.sectorSpecific.length >= 1 : floor.sectorSpecific.length >= 2, `${floor.engineId} has no sector requirements`);
   }
   const healthcare = OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.healthcare');
   assert.equal(healthcare?.minimumRealIssuerObservations, 8);
   const energy = OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.energy');
   assert.equal(energy?.minimumRealIssuerObservations, 12);
   assert.ok(!energy!.sectorSpecific.some((rule) => rule.id === 'energy-segment-coverage'), 'the two-segment element was removed at Rev 9 per ENR-SEGMENT-FLOOR-ACT (SS16.618)');
+  const auto = OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.auto');
+  assert.equal(auto?.minimumRealIssuerObservations, 12);
+  assert.deepEqual(auto?.sectorSpecific.map((rule) => rule.id), ['auto-oem-only-first-freeze']);
 });
 
 /* ------------------------------------------------------------------ */
@@ -685,27 +689,36 @@ test('E-06 — materials needs seven families and three subsegments, one of them
   }
 });
 
-test('E-06 — auto needs seven families and both segments', () => {
+test('E-06 — the first auto freeze needs seven families and admits carmakers only', () => {
   const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.auto')!;
   const calibration = JSON.parse(read('iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json'));
   assert.equal(floor.minimumBandFamiliesExercised, Object.keys(calibration.bandScores).length);
+  /* No genuine NOT_APPLICABLE is supplied: an `oem` cannot have one. */
   const satisfied = {
     ...satisfiedObservations(),
     engineId: 'sector.auto',
     bandFamiliesExercised: 7,
-    subSegmentsExercised: ['oem', 'supplier'],
-    notApplicableObservations: [{ genuine: true, reason: 'supplier: vehicle production is undefined' }],
+    subSegmentsExercised: ['oem'],
+    notApplicableObservations: [],
   };
   assert.deepEqual(e06Shortfalls('sector.auto', floor, satisfied), []);
-  for (const [subSegmentsExercised, absent] of [
-    [['oem'], /: supplier not represented/],
-    [['supplier', 'tier-1'], /: oem not represented/],
-    [undefined, /: oem and supplier not represented/],
+  for (const [subSegmentsExercised, reason] of [
+    [['oem', 'supplier'], /carmakers only: supplier not admitted/],
+    [['supplier'], /carmakers only: supplier not admitted/],
+    [['oem', 'tier-1'], /carmakers only: tier-1 not admitted/],
+    [[], /no segment recorded/],
+    [undefined, /no segment recorded/],
   ] as const) {
     const short = e06Shortfalls('sector.auto', floor, { ...satisfied, subSegmentsExercised });
     assert.equal(short.length, 1, JSON.stringify(subSegmentsExercised));
-    assert.match(short[0], absent);
+    assert.match(short[0], reason);
   }
+});
+
+test('V-04 — still requires a real NOT_APPLICABLE; the carmakers-only auto freeze does not relax it', () => {
+  const v04 = EXIT_CRITERIA.find((criterion) => criterion.id === 'V-04')!;
+  assert.match(v04.procedure, /at least one real issuer where an input is legitimately absent/);
+  assert.doesNotMatch(v04.procedure + v04.passCondition, /sector\.auto/);
 });
 
 test('V-12 — auto is judged per field, and an unexplained composite rise still fails', () => {

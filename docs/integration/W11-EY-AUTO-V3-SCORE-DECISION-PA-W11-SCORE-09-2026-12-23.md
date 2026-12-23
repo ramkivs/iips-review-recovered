@@ -33,7 +33,7 @@ qualification. It introduces **no new threshold and no new score value**.
 | D7 | Segment must be `oem` or `supplier`; `AU-001` is required for an OEM and refused for a supplier; a negative `AU-008` is refused and zero is valid; no leverage override | scorer |
 | D8 | `AU-001` is production only. An issuer that discloses only dispatches is missing it | `mapping.ts`, `operatingMetrics.ts` |
 | D9 | `AU-005` is the domestic unit share in the issuer's main SIAM category, quoted in an issuer filing. For a supplier it is a named product market with a primary source. Anything else is missing. A company-defined niche never qualifies | `E-06` corpus rule |
-| D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families, both segments, one genuine NOT_APPLICABLE | Gate Revision 13 |
+| D10 | Observation floor: 12 observations, 2 fiscal years, 7 band families. **Revised 2026-12-23: the first freeze is carmakers (`oem`) only** (§6.3). It first required both segments and one genuine NOT_APPLICABLE | Gate Revision 13 |
 | D11 | On `v1.0.0`, `AU-002` stays `CONFLICT` and `AU-007` stays `UNMAPPED`. The `AU-006` approval is final | `mapping.ts`, reconciliation |
 | D12 | Opt-in `apiVersion: '3.0'`, `PENDING_VERIFICATION`, live flags off | registry, adapter |
 
@@ -93,7 +93,7 @@ both effects on the frozen corpus.
 
 ### 6.1 Supplier `AU-002`
 
-**A qualifying source exists, so D4 and D10 keep both segments.**
+**A qualifying `AU-002` source exists, so D4 stands.** It is not a complete supplier row; see §6.3.
 
 - **Ramkrishna Forgings** publishes group production and installed capacity in tonnes, castings included. FY26:
   220,279 MT produced, 395,800 MT installed at year end
@@ -102,10 +102,6 @@ both effects on the frozen corpus.
   time-weighted capacity would have given 70.2% (60).
 - **Tenneco Clean Air India** publishes utilisation per product line only (FY25: 54.81% cold end, 80.57% hot
   end, 83.00% ride products). That does not meet D3, and unlike units cannot be added.
-
-**Open:** a complete supplier row has not been shown. No R&D percentage or market share was found for
-Ramkrishna, and the FY25 castings figure was not found. If no supplier row can be completed, the
-both-segments floor needs an OEM-only revision or a waiver.
 
 ### 6.2 `AU-006` on both sides of a threshold
 
@@ -125,13 +121,55 @@ three things must be settled from the filing:
 2. Plants are on two- and three-shift bases.
 3. The R&D percentages above come from the annual report's search extract and have not been re-derived.
 
+### 6.3 Supplier search result: the first freeze is carmakers only
+
+The Principal instructed on 2026-12-23: "If no supplier has complete primary-filing data (AU-002, R&D, market
+share), let's scope the first freeze to carmakers only and document that clearly."
+
+**No supplier with all three was found.** The closest candidates:
+
+| Supplier | `AU-002`, group, year-end basis | R&D | Market share, named product market |
+| :--- | :--- | :--- | :--- |
+| Ramkrishna Forgings, FY26 | **Yes:** 55.7% (§6.1) | Amounts only: ₹995.69 lakh, about 0.2% of consolidated revenue by our calculation; the amount may cover the parent only ([annual report](https://ramkrishnaforgings.com/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf), Annexure D) | Not found |
+| Automotive Axles, FY26 | No. "Around 90%", with no capacity figure or basis stated | **Yes:** reported as nil ([annual report](https://www.bseindia.com/xml-data/corpfiling/AttachHis/76987527-2303-4b3d-aee3-24417d5a4a91.pdf), Annexure B) | Not found in a filing |
+| Jamna Auto, FY26 | Not found | Not found | About 85% of parabolic springs for commercial vehicles ([annual report](https://www.jaispring.com/Uploads/ReportAttachement/ff5f2748-a077-4f70-b3ac-112c00fe0273.pdf), MD&A) |
+| Subros, FY26 | Not found; secondary sources give capacity per product line only | Secondary source only | 41% of passenger-car air conditioning ([investor presentation](https://www.bseindia.com/xml-data/corpfiling/AttachHis/51f872b9-37f5-48b9-8594-03f449793787.pdf)) |
+| Carraro India | No. Its two plants are reported separately | Not found | Quoted only for the "non-captive" part of the market |
+
+**Limits of the search.** It covered listed Indian suppliers through public web sources. Not every page was read:
+the Automotive Axles MD&A, part of the Ramkrishna annual report, the Jamna technology annexure and the Carraro prospectus tables could not be opened.
+"Not found" means not found, not that the figure does not exist. Ramkrishna is the one to revisit: it needs
+a market share and a check of the R&D scope.
+
+**What this changes**
+
+- Every observation in the first frozen set must be a carmaker. The gate refuses a set that contains a supplier.
+- The floor no longer asks for a genuine NOT_APPLICABLE. Only a supplier has one (`AU-001`), and the engine
+  refuses it for an `oem`.
+- The 12-observation, 2-year and 7-family minimums are unchanged, and must now be met by carmakers alone.
+- The engine is unchanged. It still scores suppliers on opt-in `apiVersion: '3.0'`, but **that path is
+  unverified**. No verification record on the carmaker set may extend to it.
+
+**To bring suppliers in later:** find one complete row, revise the floor under a new gate revision, and freeze a
+new set.
+
+### 6.4 Conflict this creates: exit criterion `V-04`
+
+`V-04` needs at least one real issuer with a legitimately absent input, to prove renormalisation on real data. A
+carmaker has none. **The carmaker set can therefore be frozen and can enter the gate, but cannot pass `V-04` as
+written.** `V-04` has not been changed. Before adjudication the Principal must either limit `V-04` for the
+carmakers-only record, leaving supplier renormalisation unproved, or wait for a supplier observation.
+
 ## 7. Open before the `E-06` corpus is frozen
 
 1. Settled: the `AU-002` capacity basis is year-end (§2.1).
-2. Complete one supplier row, or revise D10.
+2. Settled: the first freeze is carmakers only (§6.3).
 3. Admit a Tata year, or grant an `AU-006` waiver.
 4. Prove `AU-001` production on a real issuer. The Hyundai Motor India engineer's certificate gives FY22–FY24
    output and capacity.
+5. Collect at least 12 carmaker company-years over 2 fiscal years, each with a market share from an issuer filing.
+
+Open before verification, not before the freeze: the `V-04` ruling (§6.4).
 
 ---
 

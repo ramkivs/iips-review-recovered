@@ -294,7 +294,7 @@ export const GATE_ID = 'PA-W11-VER-01';
 /* PA-W11-VER-01 Rev 13 (2026-12-23): the gate moves to Revision 13 (superseding archived Revision 12,
  * `verification-gate-rev12-257e8a11.json`). Enrols sector.auto (G-3.Auto v3.0.0, PA-W11-SCORE-09) as
  * the ninth engine: admission only, NOT ENTERED. Its floor is 12 observations, 2 fiscal years and 7
- * band families, with both segments and a genuine NOT_APPLICABLE; no residual is declared. `V-12`
+ * band families, carmakers (`oem`) only for the first freeze; no residual is declared. `V-12`
  * gains a sector.auto clause (D5). The basis moves to Acceptance Revision 14 / Ladder Revision 12 /
  * Manifest Revision 18. Every other engine's floors, residuals and frozen datasets are unchanged. */
 export const GATE_REVISION = 13;
@@ -670,7 +670,7 @@ export type SectorSpecificRuleId =
   | 'utilities-segment-coverage'
   | 'capital-markets-subsegment-coverage'
   | 'materials-subsegment-coverage'
-  | 'auto-segment-coverage';
+  | 'auto-oem-only-first-freeze';
 
 export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
   {
@@ -826,7 +826,10 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
       },
     ],
   },
-  /* Gate Revision 13: G-3.Auto (PA-W11-SCORE-09, D10). Seven declared families; AU-007 is removed. */
+  /* Gate Revision 13: G-3.Auto (PA-W11-SCORE-09, D10 as revised). Seven declared families; AU-007 is
+   * removed. The first freeze is carmakers only: no supplier was found with AU-002, AU-005 and AU-006 all in
+   * primary filings (W11-EY 6.3). No genuine NOT_APPLICABLE is required, because only a supplier has one and
+   * the engine refuses it for an `oem`. V-04 is not relaxed; W11-EY 6.4 records the conflict. */
   {
     engineId: 'sector.auto',
     minimumRealIssuerObservations: 12,
@@ -834,13 +837,9 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
     minimumBandFamiliesExercised: 7,
     sectorSpecific: [
       {
-        id: 'auto-segment-coverage',
-        statement: 'Both segments represented: at least one `oem` and one `supplier` observation.',
-      },
-      {
-        id: 'genuine-not-applicable',
+        id: 'auto-oem-only-first-freeze',
         statement:
-          'At least one observation must report a genuine NOT_APPLICABLE for a legitimately absent input (`AU-001` for a `supplier`).',
+          'First freeze is carmakers only: every observation is an `oem` and no `supplier` observation is included. The `supplier` path stays unverified, and no verification record on this set may extend to it, until a set containing suppliers is frozen under a later gate revision.',
       },
     ],
   },
@@ -2182,16 +2181,15 @@ const sectorRules: Record<SectorSpecificRuleId, SectorRuleExecutor> = {
       : `materials subsegment coverage incomplete (${represented.size} represented, diversified: ${represented.has('diversified')}); floor 3 including diversified`;
   },
 
-  'auto-segment-coverage': (observations, arr) => {
-    /* The two segments run different formulas, and only `supplier` takes the governed NOT_APPLICABLE
-     * path. Only the two names the engine accepts are counted. */
-    const represented = new Set(
-      arr(observations?.subSegmentsExercised)
-        .filter((entry: unknown) => typeof entry === 'string')
-        .map((entry: string) => entry.toLowerCase()),
+  'auto-oem-only-first-freeze': (observations, arr) => {
+    /* Fails closed: an absent attestation, a `supplier` entry or an unrecognised name all fail, so a
+     * supplier cannot enter a set whose verification is limited to carmakers. */
+    const segments = arr(observations?.subSegmentsExercised).map((entry: unknown) =>
+      typeof entry === 'string' ? entry.toLowerCase() : String(entry),
     );
-    const absent = ['oem', 'supplier'].filter((segment) => !represented.has(segment));
-    return absent.length === 0 ? null : `auto segment coverage incomplete: ${absent.join(' and ')} not represented`;
+    if (segments.length === 0) return 'auto first freeze: no segment recorded; `oem` required';
+    const other = [...new Set(segments.filter((segment) => segment !== 'oem'))];
+    return other.length === 0 ? null : `auto first freeze is carmakers only: ${other.join(', ')} not admitted`;
   },
 
 };
@@ -2355,7 +2353,7 @@ export function buildVerificationGate() {
       revision: 12,
       digest: archivedRevision12Gate().digest,
       artifact: REVISION_12_GATE_ARTIFACT,
-      note: 'Revision 12 (257e8a11…, archived) superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) enrols sector.auto (G-3.Auto v3.0.0) as the ninth engine, admission only and NOT ENTERED: AU-007 is not read, the segment is required, and a supplier omits valuation, under PA-W11-SCORE-09 (Manifest Revision 18); its floor is 12 observations, 2 fiscal years and 7 band families with both segments and a genuine NOT_APPLICABLE, and it declares no residual. V-12 gains a sector.auto clause that applies the test per field. The basis moves to Acceptance Revision 14 / Manifest Revision 18 / score ladder Revision 12. Seven engines remain entered; materials and auto are unentered. All other Revision 12 semantics are carried forward unchanged.',
+      note: 'Revision 12 (257e8a11…, archived) superseded Revision 11 (848b416c…, archived), which superseded Revision 10 (4db369a9…, archived), which superseded Revision 9 (12ef09b0…, archived), which superseded Revision 8 (915c2eee…, archived), which superseded Revision 7 (41fad3cf…, archived), which superseded Revision 6 (168a741b…, archived), which superseded Revision 5 (e826bf06…, archived), which superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 11 (2026-12-22) admits the fourth Wave-3 E-06 entry: sector.utilities entered with 12 sealed real-issuer observations (incl. FY23 comparatives from custodied FY24 books) under the PA-governed NOT_APPLICABLE shapes R1-R4 (engine guard extension, Manifest Revision 16), with UT-R1 BOUNDED 4.6 by enumeration (corpus-grid maximum; 9-shape probe-grid 3.7 recorded in the dataset) and new residuals UT-R2 BOUNDED 7.7 / UT-R3 BOUNDED 4.5 / UT-R4 BOUNDED 8.3 / UT-R5 BOUNDED 3.3 (corpus-grid maximum; probe-grid 3.1 recorded) filed bound-only (combined all-NA 21.5 carried). The basis moves to Acceptance Revision 12 / Manifest Revision 16; the score ladder (Revision 10) is unchanged. All seven engines are entered; nothing is certified. All other Revision 10 semantics are carried forward unchanged. Revision 12 (2026-12-22) enrols sector.materials (G-3.Materials v3.0.0) as the eighth engine, admission only and NOT ENTERED: MM-007 is removed and a NOT_APPLICABLE MM-002 is limited to diversified under PA-W11-SCORE-08 (Manifest Revision 17); its floor is 12 observations, 2 fiscal years and 7 band families with subsegment coverage and a genuine NOT_APPLICABLE, and it declares no residual. The basis moves to Acceptance Revision 13 / Manifest Revision 17 / score ladder Revision 11. Seven engines remain entered; materials is unentered. All other Revision 11 semantics are carried forward unchanged. Revision 13 (2026-12-23) enrols sector.auto (G-3.Auto v3.0.0) as the ninth engine, admission only and NOT ENTERED: AU-007 is not read, the segment is required, and a supplier omits valuation, under PA-W11-SCORE-09 (Manifest Revision 18); its floor is 12 observations, 2 fiscal years and 7 band families, carmakers (oem) only for the first freeze because no supplier with complete primary-filing data was found, and it declares no residual; the supplier path stays unverified and V-04 is unchanged. V-12 gains a sector.auto clause that applies the test per field. The basis moves to Acceptance Revision 14 / Manifest Revision 18 / score ladder Revision 12. Seven engines remain entered; materials and auto are unentered. All other Revision 12 semantics are carried forward unchanged.',
     },
     basis: {
       acceptance: {
