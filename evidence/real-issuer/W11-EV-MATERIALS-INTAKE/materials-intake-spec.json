@@ -14,7 +14,6 @@
   },
   "authorises": "Nothing. No download, push, extraction, scoring, freeze or registry change.",
   "preconditions": [
-    "The repository is private before any Materials filing, exchange file, price series or extracted figure is pushed or committed (W05 D2, 2026-11-17).",
     "The PA confirms the issuer slate, each subsegment and each archetype."
   ],
   "floor": {

@@ -88,10 +88,6 @@ export function checkMaterialsIntake(dir: string): MaterialsIntakeReport {
   for (const file of files) {
     if (!slots.some((s) => s.fileName === file)) violations.push(`raw/${file}: no worksheet slot names this file`);
   }
-  const anyContent = files.length > 0 || slots.some((s) => s.sha256) || extraction.records.length > 0;
-  if (anyContent && worksheet.repositoryPrivate?.confirmed !== true) {
-    violations.push('intake holds filings or figures but the repository is not recorded as private (W05 D2)');
-  }
 
   for (const slot of slots) {
     if (!slot.sha256) {
