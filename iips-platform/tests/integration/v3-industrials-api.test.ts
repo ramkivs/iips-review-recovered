@@ -98,6 +98,7 @@ test('parity with 2.0: full capital-goods input completes identically (73.8 / Bu
   assert.equal(v3.composite, 73.8);
   assert.equal(v3.verdict, 'Buy');
   assert.equal(v3.verificationStatus, 'PENDING_VERIFICATION');
+  assert.ok(typeof v3.evidenceRef === 'string' && v3.evidenceRef.length > 0, 'evidenceRef emitted like the v2 host (C5: Screen producer GDS-09 requires it)');
   assert.deepEqual(v3.waivedFields, []);
   assert.deepEqual(v3.notApplicableFields, []);
 

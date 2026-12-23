@@ -83,6 +83,7 @@ import { loadTelecomCalibrationV3 } from '../sector-engines/telecom/calibration/
 import { IndustrialsScoreEngineV3, type IndustrialsInputV3 } from '../sector-engines/industrials/scoring/IndustrialsScoreEngineV3';
 import { loadIndustrialsCalibrationV3 } from '../sector-engines/industrials/calibration/IndustrialsCalibrationV3';
 import { IndustrialsDecision } from '../sector-engines/industrials/decision/IndustrialsDecision';
+import { IndustrialsEvidenceV3 } from '../sector-engines/industrials/evidence/IndustrialsEvidenceV3';
 
 import {
   CERTIFIED_ENGINES,
@@ -1107,6 +1108,7 @@ export class IndustrialsEngineV3 implements SectorPlugin {
   private readonly calibration = loadIndustrialsCalibrationV3();
   private readonly scoreEngine = new IndustrialsScoreEngineV3(this.calibration);
   private readonly decision = new IndustrialsDecision(this.calibration);
+  private evidence!: IndustrialsEvidenceV3;
   private runtime!: RuntimeCoordinator;
 
   onDiscover(): void { /* no-op */ }
@@ -1117,6 +1119,10 @@ export class IndustrialsEngineV3 implements SectorPlugin {
 
   onInitialize(ctx: Container): void {
     this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+    // Evidence emission mirrors the v2.0.0 host (Phase 2V C5): the governed Screen
+    // producer requires an authoritative evidenceRef (GDS-09), which peer v3 hosts
+    // do not emit but the Industrials v1/v2 hosts always have.
+    this.evidence = new IndustrialsEvidenceV3(ctx.resolve<EvidencePipeline>('evidenceService'));
   }
 
   execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
@@ -1169,10 +1175,18 @@ export class IndustrialsEngineV3 implements SectorPlugin {
       { ...score.pillars },
       decision.verdict,
     );
+    const evidence = this.evidence.build({
+      subsegment,
+      decision,
+      score,
+      calibrationVersion: this.calibration.version,
+      snapshotId: snapshot.snapshotId,
+    });
 
     return {
       state: 'COMPLETED',
       snapshotRef: snapshot.snapshotId,
+      evidenceRef: evidence.evidenceId,
       metadata: {
         verdict: decision.verdict,
         composite: score.composite,

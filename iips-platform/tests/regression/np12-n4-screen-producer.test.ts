@@ -12,7 +12,7 @@
  * This suite verifies Increment 2 producer convergence for the COMPLETED branch only.
  */
 
-import { test } from 'node:test';
+import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -70,7 +70,7 @@ import {
   type EngineRegistryLookup,
   type ScreenProducerRequest,
 } from '../../src/sector-engines/cross-sector/screen/ScreenProducerAdapter';
-import { CERTIFIED_ENGINES } from '../../src/integration/EngineRegistry';
+import { CERTIFIED_ENGINES, getEngineEntryV3, getEngineForSectorV3 } from '../../src/integration/EngineRegistry';
 import { FixedClock } from '../../src/infrastructure/Clock';
 import { DeterministicIdProvider } from '../../src/infrastructure/IdProvider';
 import { SnapshotService } from '../../src/snapshot/SnapshotService';
@@ -1154,7 +1154,7 @@ const A13_PROTECTED_PATHSPECS = Object.freeze([
   'ies-*',
 ]);
 const A13_ADAPTER_PATH = 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts';
-const A13_ADAPTER_APPROVED_BLOB = '2bb7864f930699b16789bbd0ac971a5a342fad67';
+const A13_ADAPTER_APPROVED_BLOB = 'bdc9c58fe199ba02c37abe6c5a057b4e674e858d'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical)
 const A13_RELEASE_NOTES_PATH = 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md';
 const A13_RELEASE_NOTES_REFERENCE_BLOB = '5446ff70ca44f323c41208afae0c2fbcf12e20df';
 const A13_RELEASE_NOTES_APPROVED_BLOB = '23594e0545b9eea3b2daa51a0920382dcf42fda8';
@@ -1183,7 +1183,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Auto (2026-12-23, PA-W11-VER-01 Rev 14): sector.auto v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Telecom v3.0.0 (local build, 2026-12-23): sector.telecom v3.0.0 enrolled PENDING_VERIFICATION (registration, not verification). Posture unchanged: zero CERTIFIED, zero routable.
     // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: 'b7d763374ad38999302def222fa9d072e064a3ed',
+    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification; gate enrolment held for A13 Rev 19). Posture unchanged: zero CERTIFIED, zero routable.
+    approvedBlob: '3dff60b0e8f423b4f4162741d59dbefbaa8f4c24',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1195,7 +1196,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // G-3.Auto (2026-12-23): AutoEngineV3 thin host added and 'sector.auto' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
     // Telecom v3.0.0 (local build, 2026-12-23): TelecomEngineV3 host added and 'sector.telecom' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
     // Auto verification (SS16.649, 2026-12-23): a supplier result keeps PENDING_VERIFICATION because the record covers carmakers only. A v3 host may lower the reported status, never raise it; no score changes.
-    approvedBlob: '8fafb8fcd4968a75a9333bb253e82a4bad7e419e',
+    // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2 + C5, re-pinned at C5): IndustrialsEngineV3 host added and 'sector.industrials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0' (incl. top-level waivedFields merge for sector.industrials); C5 adds IndustrialsEvidenceV3 emission so the host satisfies the Screen producer GDS-09 evidenceRef rule under the governed opt-in. The 1.0/2.0 routes are unchanged; posture unchanged: zero CERTIFIED, zero routable, no silent fallback.
+    approvedBlob: '2b9cd3b32547c26c64285d51e23be4a1c216f8b1',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1407,7 +1409,7 @@ function assertA13Policy(policy: A13Policy): void {
   ], 'A13 protected inventory must remain unchanged');
   assert.deepEqual(policy.diffFlags, ['--no-renames', '--name-status'], 'A13 comparison flags must remain unchanged');
   assert.equal(A13_ADAPTER_PATH, 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts');
-  assert.equal(A13_ADAPTER_APPROVED_BLOB, '2bb7864f930699b16789bbd0ac971a5a342fad67');
+  assert.equal(A13_ADAPTER_APPROVED_BLOB, 'bdc9c58fe199ba02c37abe6c5a057b4e674e858d'); // Wave 4 Order 9 C5 re-pin (see pin definition)
   assert.equal(A13_RELEASE_NOTES_PATH, 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md');
   assert.equal(A13_RELEASE_NOTES_REFERENCE_BLOB, '5446ff70ca44f323c41208afae0c2fbcf12e20df');
   assert.equal(A13_RELEASE_NOTES_APPROVED_BLOB, '23594e0545b9eea3b2daa51a0920382dcf42fda8');
@@ -1884,5 +1886,53 @@ test('A13 Batch 4 control: rejects unapproved edit, executable bit, symlink, or 
     renameSync(resolve(repo, src), resolve(repo, moved));
     a13Git(repo, ['add', '-A', '--', 'iips-platform/src/sector-engines/energy']);
     assertA13Rejected(repo, /missing or unreadable working-tree file|unexpected A of protected file/);
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * Wave 4 Order 9 (Phase 2V C5) — governed opt-in to the Industrials
+ * v3.0.0 host through the Screen producer. The default registry stays
+ * v1.0.0 (golden baseline untouched); a caller-supplied registry that
+ * resolves sector.industrials at 3.0.0 selects the v3 host. Engines
+ * without a v3 screener host fail closed on the identity check.
+ * ------------------------------------------------------------------ */
+
+describe('Wave 4 Order 9 C5 — Screen producer Industrials v3.0.0 opt-in', () => {
+  const v3Lookup = (engineId: string): EngineRegistryLookup => ({
+    getEngine: (candidate) => getEngineEntryV3(candidate) ?? DEFAULT_ENGINE_REGISTRY.getEngine(candidate),
+    getEngineForSector: (family) => getEngineForSectorV3(family) ?? DEFAULT_ENGINE_REGISTRY.getEngineForSector?.(family),
+  });
+
+  test('default registry still produces the v1.0.0 golden Industrials member (IN-001, conviction 77.2)', () => {
+    const indReq = build13BaselineRequests().find((r) => r.sector === 'Industrials')!;
+    const produced = produceScreenMember(indReq);
+    assert.equal(produced.memberInput.engineVersion, '1.0.0');
+    assert.equal(produced.memberInput.conviction, '77.2');
+    assert.equal(produced.memberInput.quality, '75');
+    assert.equal(produced.provenance.engineVersion, '1.0.0');
+  });
+
+  test('v3 registry opt-in produces the identical golden scores at engineVersion 3.0.0 with authoritative evidence', () => {
+    const indReq = build13BaselineRequests().find((r) => r.sector === 'Industrials')!;
+    const baseline = produceScreenMember(indReq);
+    const produced = produceScreenMember({ ...indReq, registry: v3Lookup('sector.industrials') });
+    assert.equal(produced.memberInput.engineVersion, '3.0.0');
+    assert.equal(produced.memberInput.calibrationVersion, '3.0.0');
+    assert.equal(produced.memberInput.conviction, baseline.memberInput.conviction, 'composite parity v1 <-> v3 on identical inputs');
+    assert.equal(produced.memberInput.conviction, '77.2');
+    assert.equal(produced.memberInput.quality, baseline.memberInput.quality);
+    assert.equal(produced.memberInput.growthAvailability, baseline.memberInput.growthAvailability);
+    assert.equal(produced.growthValueOrNull, baseline.growthValueOrNull);
+    assert.equal(produced.provenance.engineVersion, '3.0.0');
+    assert.ok(typeof produced.provenance.evidenceId === 'string' && produced.provenance.evidenceId.length > 0, 'GDS-09 evidenceRef present');
+    assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
+  });
+
+  test('fail-closed: a v3 registry entry without a v3 screener host (telecom) is refused, never silently produced at v1', () => {
+    const telReq = build13BaselineRequests().find((r) => r.sector === 'Telecommunications')!;
+    assert.throws(
+      () => produceScreenMember({ ...telReq, registry: v3Lookup('sector.telecom') }),
+      (err: unknown) => err instanceof ScreenProducerError && err.code === 'PRODUCER_METADATA_INVALID',
+    );
   });
 });
