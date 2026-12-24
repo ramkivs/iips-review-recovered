@@ -30266,6 +30266,7 @@ Next free line: §16.676.
 - `main` had published §16.663–§16.675 and Gate Revisions 19 and 20 for Industrials. The Technology sections written on the branch as §16.663–§16.668 are §16.676–§16.681 here, and its Gate Revisions 19 and 20 land as one Revision 21. The old artifacts stay in the branch history (`3b3f8e0`). The sealed Technology dataset still cites 16.663–16.665.
 - Twelve engines have a `v3.0.0` entry, all `VERIFIED`, with live qualification and routing off. No engine, calibration or score changes in this merge.
 - The issuer route refuses `v3.0.0` for all twelve. A caller that passes its own `profiles` now runs at the version those profiles name, instead of at 1.0.0; passing both `profiles` and `engineVersions` is refused.
+- The Technology record is resealed against Revision 21 on candidate `38904fbc`, the merge commit, re-run from a fresh clone; digest `d729a3fe3a9c0e11e72607e119ef1a0c01248b1318d205a9acb2ab5ec29f9f37`. Scorer, calibration and dataset are the same bytes as at `02cdf46d`.
 - The app scores Materials on `v3.0.0` (user instruction, 2026-12-24), so its data-source labels now say so instead of naming 1.0.0 for every sector.
 
 Next free line: §16.683.

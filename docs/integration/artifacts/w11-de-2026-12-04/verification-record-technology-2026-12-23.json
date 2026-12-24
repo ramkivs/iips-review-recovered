@@ -1,43 +1,43 @@
 {
   "templateId": "PA-W11-VER-01-VR",
   "gateId": "PA-W11-VER-01",
-  "gateRevision": 20,
+  "gateRevision": 21,
   "engineId": "sector.technology",
   "candidate": {
-    "sha": "02cdf46d2c1ad9892f1febe0b29ca2a394c73b72",
-    "acceptanceDigest": "1f6c0c1d7f5480f8ecf51dec9b49c41bfc2d8d79281f256dc1b60cb5acd7994e",
-    "ladderDigest": "5b9a39fdd5cbd1004e60a9df0a8ff24698c20cae5ad285242978c4bd5fb86698",
-    "manifestDigest": "c8a16592b896bae97ab71c49c5ee0f7a2c266cb5a42140fe6cc7713258fd6690",
-    "frozenAt": "2026-12-23",
-    "frozenBy": "Implementation agent, on the user reply \"yes, start P4\""
+    "sha": "38904fbcbb2e7e0a7801095924b5b01505ed7fb9",
+    "acceptanceDigest": "d7f164e3adb0868469eff62ac8ff125b4c3f4255bfd6203e5e007853844e692a",
+    "ladderDigest": "b3985d8a9697ea14f5a12d97d1354829e0b3e000d11001d31902423b57fe37f4",
+    "manifestDigest": "8b1772ae399581328ed14bf5ae5d776ae5a9fdd1cac26dd3e64cb508fea41072",
+    "frozenAt": "2026-12-24",
+    "frozenBy": "Implementation agent, on the user request to merge"
   },
   "entry": [
     {
       "id": "E-01",
       "satisfied": true,
       "criterion": "Acceptance evidence reproduces and is clean",
-      "finding": "Acceptance Revision 16 rebuilds: 121 of 121 criteria pass, none open or failed.",
-      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23/v3-acceptance-evidence-rev16.json"
+      "finding": "Acceptance Revision 17 rebuilds: 132 of 132 criteria pass, none open or failed.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/v3-acceptance-evidence-rev17.json"
     },
     {
       "id": "E-02",
       "satisfied": true,
       "criterion": "A13 manifest reproduces and the pins hold",
-      "finding": "Manifest Revision 23 rebuilds and all 34 pins match the tree.",
-      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23/v3-a13-pin-manifest-rev23.json"
+      "finding": "Manifest Revision 25 rebuilds and all 38 pins match the tree.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/v3-a13-pin-manifest-rev25.json"
     },
     {
       "id": "E-03",
       "satisfied": true,
       "criterion": "The engine's scores stand under a cited score instrument",
       "finding": "The ladder stands under the user decision of 2026-12-23. Declared and emitted scores are the same set: 30, 40, 55, 60, 75, 90.",
-      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23/ratified-score-ladder-rev14.json"
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/ratified-score-ladder-rev15.json"
     },
     {
       "id": "E-04",
       "satisfied": true,
       "criterion": "The candidate is a recorded commit whose artifacts reproduce",
-      "finding": "This record pins the candidate commit above. A fresh clone of it from GitHub rebuilds the gate, its basis, the dataset, the probes and the second read byte for byte. The commit before it (c932001b) held a test fault in the scorer (top-10 share weight 0.34) and is not a candidate. The shared candidate block in verification-state.json still names the 2026-12-17 freeze (289d7b19).",
+      "finding": "This record pins the candidate commit above. A fresh clone of it from GitHub rebuilds the gate, its basis, the dataset, the probes and the second read byte for byte. It is the merge of the Industrials and Materials line into the Technology branch; the engine was first verified at 02cdf46d, before that merge, and its scorer, calibration and dataset are unchanged since. The earlier commit c932001b held a test fault in the scorer (top-10 share weight 0.34) and is not a candidate. The shared candidate block in verification-state.json still names the 2026-12-17 freeze (289d7b19).",
       "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
     },
     {
@@ -65,7 +65,7 @@
       "id": "E-08",
       "satisfied": true,
       "criterion": "The gate's own specification is published and reproducible",
-      "finding": "The gate digest 9e8eeef4 and the record template c0d297b6 rebuild.",
+      "finding": "The gate digest b85898bb and the record template c24f9ce5 rebuild.",
       "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
     }
   ],
@@ -151,14 +151,14 @@
       "id": "V-12",
       "status": "SATISFIED",
       "criterion": "No score inflation against v1.0.0",
-      "finding": "In the technology form (Gate Revision 20), no band score and no pillar differs from v1.0.0 on any record under any of its nine archetypes, and the multiplier explains every composite difference with nothing left over. v3.0.0 is 1.6 to 1.7 higher than v1.0.0 as managed-services (12 of 12 rise), 1.5 to 1.7 lower than as services-project, and equal to hybrid. The largest rise is 3.4, against subscription.",
+      "finding": "In the technology form (Gate Revision 21), no band score and no pillar differs from v1.0.0 on any record under any of its nine archetypes, and the multiplier explains every composite difference with nothing left over. v3.0.0 is 1.6 to 1.7 higher than v1.0.0 as managed-services (12 of 12 rise), 1.5 to 1.7 lower than as services-project, and equal to hybrid. The largest rise is 3.4, against subscription.",
       "evidencePath": "docs/integration/artifacts/w11-ev-technology-e06-2026-12-23/technology-verification-probes-2026-12-23.json"
     },
     {
       "id": "V-13",
       "status": "SATISFIED",
       "criterion": "Evidence bundle complete and reproducible",
-      "finding": "In a fresh clone of the candidate from GitHub, then a fetch of evidence/technology-intake-raw, with the already installed packages. From iips-platform/: npx tsx scripts/w11-ev-technology-intake-check.ts, w11-ev-technology-corpus.ts, w11-ev-technology-probes.ts (twice), w11-de-rev19-evidence.ts, w11-de-rev20-evidence.ts, w11-dc-check.ts, w11-dd-check.ts and w11-de-check.ts. From the root: python3 iips-platform/scripts/w11-ev-technology-second-read.py --write. All succeeded and no file changed. The regression (976), integration (123) and investment (2,709, 1 skipped) suites passed there. Dataset 98e9a3fa, probes b039553d, second read sha256 c88f9db8.",
+      "finding": "In a fresh clone of the candidate from GitHub, then a fetch of evidence/technology-intake-raw, with the already installed packages. From iips-platform/: npx tsx scripts/w11-ev-technology-intake-check.ts, w11-ev-technology-corpus.ts, w11-ev-technology-probes.ts (twice), w11-de-rev21-evidence.ts, w11-dc-check.ts, w11-dd-check.ts and w11-de-check.ts. From the root: python3 iips-platform/scripts/w11-ev-technology-second-read.py --write. All succeeded and no file changed. The integration (139) and investment (2,753, 1 skipped) suites passed there, and the regression suite passed 981 of 982: the one failure was the check of this record, not yet resealed. It passes with this record. Dataset 98e9a3fa, probes b039553d, second read sha256 c88f9db8.",
       "evidencePath": "docs/integration/artifacts/w11-ev-technology-e06-2026-12-23/technology-verification-probes-2026-12-23.json"
     }
   ],
@@ -175,7 +175,7 @@
   "outcome": {
     "verdict": "VERIFIED",
     "registryEligible": true,
-    "approvedAt": "2026-12-23",
+    "approvedAt": "2026-12-24",
     "approvedBy": "Not required (single user)",
     "rationale": "All 8 entry and 13 exit criteria are met for IT services. Other technology subsegments are refused, not verified."
   },
@@ -186,9 +186,9 @@
   },
   "instructions": "Re-verification must start from the filings, not from this record.",
   "attestation": {
-    "signedAt": "2026-12-23",
+    "signedAt": "2026-12-24",
     "signedBy": "Not required (single user)",
     "statement": "Examined: the 12 records, their printed inputs and closing prices, and the v3.0.0 engine. Not examined: routing, live qualification and subsegments other than IT services."
   },
-  "digest": "f8239f5349ba73b3345b8361413098acb433219d7b2e3c6ea90c873866ae69cc"
+  "digest": "d729a3fe3a9c0e11e72607e119ef1a0c01248b1318d205a9acb2ab5ec29f9f37"
 }
