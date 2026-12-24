@@ -15,15 +15,17 @@ export interface CompanyHeaderProps {
   readonly confidence: number | null;
   readonly freshness: 'LIVE' | 'SNAPSHOT' | 'STALE' | 'UNAVAILABLE' | 'REPLAY';
   readonly subLabel?: string | null;
+  /** Generation-aware badge label (see certifiedLabelFor); default is the v1.0.0 label. */
+  readonly certifiedLabel?: string;
 }
 
-export function CompanyHeader({ companyName, sector, verdict, composite, confidence, freshness, subLabel }: CompanyHeaderProps) {
+export function CompanyHeader({ companyName, sector, verdict, composite, confidence, freshness, subLabel, certifiedLabel }: CompanyHeaderProps) {
   return (
     <header data-testid="company-header">
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
         <h1 style={{ fontSize: 24, margin: 0 }}>{companyName}</h1>
         <span style={{ color: 'var(--color-ink-secondary)' }}>{sector}</span>
-        <CertifiedBadge />
+        <CertifiedBadge label={certifiedLabel} />
         <FreshnessBadge state={freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
       </div>
       {subLabel && <p style={{ color: 'var(--color-ink-secondary)', margin: '4px 0 8px', fontSize: 13 }}>{subLabel}</p>}
