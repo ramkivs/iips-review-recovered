@@ -243,7 +243,7 @@ function verificationNoteFor(engineId: string): string | undefined {
  * subject: AU-001 OEM). Industrials' baseline input already carries both. Every
  * other sector: unchanged.
  */
-function withReferenceSelectors(engineId: string, input: Record<string, unknown>): Record<string, unknown> {
+export function withReferenceSelectors(engineId: string, input: Record<string, unknown>): Record<string, unknown> {
   if (engineId === MATERIALS_ENGINE_ID) {
     const golden = GOLDEN_PILLARS['Materials & Metals'];
     if (!golden?.subsegment || !golden?.archetype) {
@@ -409,7 +409,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -462,7 +462,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -508,7 +508,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -626,7 +626,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -642,8 +642,9 @@ function computeCertifiedCompany(sectorId: string): unknown {
   const d = engineDetails[key];
   const golden = GOLDEN_PILLARS[key];
   // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy,
-  // Utilities, Telecom, Consumer, Insurance, Capital Markets); v1 sectors (Banking)
-  // and plain-VERIFIED v3 (Materials) bytes stay untouched.
+  // Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality,
+  // Automobile); v1 sectors (Banking — no v3 engine; Technology — deferred, subject
+  // mismatch) and plain-VERIFIED v3 (Materials) bytes stay untouched.
   const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
     companyId: `${d.sector}-H1`,
