@@ -251,4 +251,51 @@ describe('Sector Intelligence', () => {
     await screen.findByTestId('sector-intelligence');
     expect(screen.getByTestId('universe-unavailable')).toBeInTheDocument();
   });
+
+  it('Materials & Metals engine identity comes from the v3.0 listing (engine/calibration 3.0.0)', async () => {
+    const materialsCompany = {
+      ...BANKING_COMPANY,
+      companyId: 'Materials & Metals-H1', sector: 'Materials & Metals',
+      decision: { verdict: 'Accumulate', composite: 68.3, confidence: null },
+      pillars: { quality: 74.9, growth: 67.4, risk: 60, profitability: 82.4, capitalEfficiency: 74.9, valuation: 35 },
+      calibrationVersion: '3.0.0',
+      inputs: [{ key: 'MM-001', value: 65 }, { key: 'subsegment', value: 'steel' }],
+    };
+    const v1Entry = {
+      engineId: 'sector.materials', ies: 'IES-020', iesTitle: 'Materials & Metals Sector Engine',
+      sectorFamily: 'Materials & Metals', engineVersion: '1.0.0', secVersion: '1.0', semcVersion: '1.0',
+      calibrationProfile: 'materials-metals-calibration-1.0.0', calibrationVersion: '1.0.0',
+      capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    };
+    const v3Entry = {
+      ...v1Entry, engineVersion: '3.0.0',
+      calibrationProfile: 'materials-metals-calibration-3.0.0', calibrationVersion: '3.0.0',
+      capabilities: ['metrics', 'scoring', 'calibration'],
+    };
+    const listing = (apiVersion: string, entry: unknown) => ({
+      apiVersion, engines: [entry],
+      provenance: { certifiedCount: 1, source: 'test fixture', freshness: 'FROZEN', runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' } },
+    });
+    globalThis.fetch = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      let body: unknown;
+      if (url.startsWith('/api/company/')) body = materialsCompany;
+      else if (url.startsWith('/api/evidence/')) body = BANKING_EVIDENCE;
+      else if (url.startsWith('/api/replay/')) body = BANKING_REPLAY;
+      else if (url.startsWith('/api/decision-matrix')) body = MATRIX_DATA;
+      else if (url.includes('apiVersion=3.0')) body = listing('3.0', v3Entry);
+      else if (url.startsWith('/api/engines')) body = listing('1.0', v1Entry);
+      else body = {};
+      return Promise.resolve({ ok: true, json: async () => body } as Response);
+    }) as typeof fetch;
+
+    renderSector('Materials & Metals');
+    const identity = await screen.findByTestId('sector-engine-identity');
+    expect(identity).toHaveTextContent('3.0.0');
+    expect(identity).toHaveTextContent('materials-metals-calibration-3.0.0');
+    expect(identity).not.toHaveTextContent('materials-metals-calibration-1.0.0');
+    const capabilities = screen.getByText(/Capabilities:/);
+    expect(capabilities).toHaveTextContent('metrics, scoring, calibration');
+    expect(capabilities).not.toHaveTextContent('ontology');
+  });
 });
