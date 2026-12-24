@@ -131,12 +131,13 @@ check(
  * final AU-006 approval (PA-W11-SCORE-09, 2026-12-23) closed AU-003/004/005/006/008 (115 | 80 | 24 | 11).
  * The Telecom v3.0.0 local build (2026-12-23) moved TL-006 UNMAPPED -> DERIVED (115 | 80 | 25 | 10).
  * PA-B4-QUAL-01 (2026-12-24): the Batch-6 cut-over retired TL-007 / AU-007 / MM-007 / brandLoyalty /
- * demandQualityMix (110 | 106 | 4), then TL-005 -> DERIVED and AU-002 / MM-002 -> MAPPED published the
- * current row: 110 required, G 88 / A 21 / R 1 (blocked = TL-002 only). */
+ * demandQualityMix (110 | 106 | 4), then TL-005 -> DERIVED and AU-002 / MM-002 -> MAPPED published
+ * 110 required, G 88 / A 21 / R 1 (blocked = TL-002 only). The EV-1 TL-002 admission (2026-12-24)
+ * then promoted TL-002 -> MAPPED on the admitted nine-observation corpus: G 89 / A 21 / R 0. */
 check('reconciliation still publishes 110 required', /\*\*Total\*\* \| \| \*\*110\*\*/.test(recon));
 check(
-  'reconciliation publishes the PA-B4-QUAL-01 totals 110 / 88 / 21 / 1',
-  /\| \*\*110\*\* \| \*\*88\*\* \| \*\*21\*\* \| \*\*1\*\* \|/.test(recon),
+  'reconciliation publishes the EV-1 TL-002 totals 110 / 89 / 21 / 0',
+  /\| \*\*110\*\* \| \*\*89\*\* \| \*\*21\*\* \| \*\*0\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));

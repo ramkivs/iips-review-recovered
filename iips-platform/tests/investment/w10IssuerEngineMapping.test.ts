@@ -236,9 +236,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // 4 blocked (0 UNMAPPED + 4 CONFLICT): TL-002, TL-005, AU-002, MM-002. PA-B4-QUAL-01 (2026-12-24)
     // then promotes TL-005 -> DERIVED (GROSS_DEBT_TO_EBITDA_X), AU-002 -> MAPPED and MM-002 -> MAPPED
     // (subsegment-routed V5 kt metrics): 106 -> 109 authorised, 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT):
-    // TL-002 only.
-    assert.equal(totals.requiredMappedOrDerived, 109);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 1);
+    // TL-002 only. The EV-1 TL-002 admission (2026-12-24) then promoted TL-002 -> MAPPED on the
+    // admitted nine-observation issuer corpus: 109 -> 110 authorised, 1 -> 0 blocked.
+    assert.equal(totals.requiredMappedOrDerived, 110);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 0);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -260,11 +261,12 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // The Batch-6 cut-over (2026-12-24) removes the last blocked rows on Consumer (brandLoyalty) and
     // Hospitality (demandQualityMix): both join, 8 -> 10. PA-B4-QUAL-01 (2026-12-24) promotes Auto
     // (AU-002) and Materials (MM-002): 10 -> 12. A mapping statement only — the certified v1 engines
-    // keep their frozen reads behind the promotion.
+    // keep their frozen reads behind the promotion. The EV-1 TL-002 admission (2026-12-24) then
+    // promoted TL-002, so Telecom joins: 12 -> 13 — every engine is structurally clean.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      12,
-      'Auto (after the PA-B4-QUAL-01 AU-002 promotion), Banking (closing-balance ratio gate), Capital Markets (after CM-001), Consumer (after the Batch-6 brandLoyalty removal), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Hospitality (after the Batch-6 demandQualityMix removal), Industrials, Insurance (after IM-007), Materials (after the PA-B4-QUAL-01 MM-002 promotion), Technology (after the PA 049 usageGrowth flip), Utilities (after peRatio)',
+      13,
+      'Auto (after the PA-B4-QUAL-01 AU-002 promotion), Banking (closing-balance ratio gate), Capital Markets (after CM-001), Consumer (after the Batch-6 brandLoyalty removal), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Hospitality (after the Batch-6 demandQualityMix removal), Industrials, Insurance (after IM-007), Materials (after the PA-B4-QUAL-01 MM-002 promotion), Technology (after the PA 049 usageGrowth flip), Telecom (after the EV-1 TL-002 admission), Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
@@ -299,13 +301,14 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.deepEqual(consumerFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
 
     // Telecom v3.0.0 (local build, 2026-12-23): TL-006 resolves UNMAPPED -> DERIVED on
-    // TELECOM_FCF_YIELD_MCAP_PCT. TL-002 stays CONFLICT in the certified (v1) contract;
-    // its v3.0.0 millions unit/bands and TL-007's removal are laterVersions dispositions.
+    // TELECOM_FCF_YIELD_MCAP_PCT. TL-002 moved CONFLICT -> MAPPED with the EV-1 admission
+    // (2026-12-24, admitted nine-observation corpus); its v3.0.0 millions unit/bands and TL-007's
+    // removal stay laterVersions dispositions.
     const tl006 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-006');
     assert.equal(tl006?.status, 'DERIVED');
     assert.deepEqual(tl006?.source, { kind: 'DERIVATION', derivationId: 'TELECOM_FCF_YIELD_MCAP_PCT' });
     const tl002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-002');
-    assert.equal(tl002?.status, 'CONFLICT');
+    assert.equal(tl002?.status, 'MAPPED');
     assert.equal(tl002?.laterVersions?.[0]?.engineVersion, '3.0.0');
     assert.equal(tl002?.laterVersions?.[0]?.disposition, 'SCORED');
     const tl007 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-007');
@@ -368,13 +371,15 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
 });
 
 describe('W10 mapping — status semantics are enforced by the resolver, not just declared', () => {
-  test('a CONFLICT field never yields a value even when its canonical metric is present', () => {
-    // PA-B4-QUAL-01 (2026-12-24) promoted AU-002 / TL-005 / MM-002 out of CONFLICT; TL-002 (A-12,
-    // undeclared subscriber scale) is now the registry's only blocked row, so the semantic proof retargets.
+  test('the last former CONFLICT field now yields its admitted value', () => {
+    // PA-B4-QUAL-01 (2026-12-24) promoted AU-002 / TL-005 / MM-002 out of CONFLICT; the EV-1 TL-002
+    // admission (2026-12-24) then promoted TL-002 (A-12, undeclared subscriber scale) to MAPPED on
+    // the admitted nine-observation corpus, leaving no REQUIRED CONFLICT row in the live registry —
+    // the same retarget pattern the Batch-6 cut-over used for the removal disposition. The proof
+    // now runs on the flip itself: with TL_SUBSCRIBERS present, TL-002 yields its value.
     const content = bankDataset({
       metrics: [
         ...bankDataset().operatingMetrics,
-        // TL_SUBSCRIBERS is present, but TL-002 is still a calibration conflict on Telecom.
         metricRecord({ issuerId: BANK, metricId: 'TL_SUBSCRIBERS', value: 4_800, unit: 'COUNT', periodEnd: FY26.periodEnd }),
       ],
     });
@@ -386,10 +391,10 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
       policy: { allowClosingBalanceRatioDerivations: true },
     });
     const tl002 = fieldOf(report, 'sector.telecom', 'TL-002');
-    assert.equal(tl002.status, 'CONFLICT');
-    assert.equal(tl002.outcome, 'CONFLICT');
-    assert.equal(tl002.value, null);
-    assert.deepEqual(tl002.codes, ['FIELD_SEMANTIC_CONFLICT']);
+    assert.equal(tl002.status, 'MAPPED');
+    assert.notEqual(tl002.outcome, 'CONFLICT');
+    assert.equal(tl002.value, 4_800);
+    assert.ok(!tl002.codes.includes('FIELD_SEMANTIC_CONFLICT'));
   });
 
   test('a removal-dispositioned field is NOT_EVALUATED with no codes and never refuses', () => {

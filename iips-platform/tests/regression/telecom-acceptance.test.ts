@@ -9,7 +9,8 @@
  * future W11 change to any of them fails this suite immediately. TL-006 comes first:
  * it is the newest AMBER row (moved 2026-12-23) and the highest W11 flip risk.
  *
- * The remaining RED row (TL-002) is pinned so it cannot drift while RED; TL-005 was promoted
+ * TL-002 was the last RED row and moved GREEN under the EV-1 admission (2026-12-24); its MAPPED
+ * status and the v3.0.0 millions ladder are pinned below. TL-005 was promoted
  * to GREEN under PA-B4-QUAL-01 (2026-12-24) and its DERIVED status + frozen 51-A ladder are
  * pinned in the same shape, and TL-007 is pinned as the Batch-6 `DECLARED_UNUSED` removal,
  * and the certified v1.0.0 engine contract is executed byte-for-byte against the
@@ -479,11 +480,11 @@ describe('IES-016 acceptance — TL-008 capex intensity', () => {
 
 /* ================================================================== RED dispositions === */
 
-describe('IES-016 acceptance — the RED rows cannot drift while RED', () => {
-  test('TL-002 stays CONFLICT; v3.0.0 records SCORED on the millions unit', () => {
+describe('IES-016 acceptance — the former RED rows are pinned at their disposition', () => {
+  test('EV-1: TL-002 is MAPPED; v3.0.0 records SCORED on the millions unit', () => {
     const r = row('TL-002');
     assert.equal(r.requirement, 'REQUIRED');
-    assert.equal(r.status, 'CONFLICT');
+    assert.equal(r.status, 'MAPPED');
     assert.deepEqual(
       r.laterVersions?.map((entry) => [entry.engineVersion, entry.disposition]),
       [['3.0.0', 'SCORED']],

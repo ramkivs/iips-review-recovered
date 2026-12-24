@@ -327,7 +327,10 @@ describe('G-3.Materials — scope containment', () => {
       // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as
       // an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.consumer', 'peRatio', 'DERIVED'],
-      ['sector.telecom', 'TL-002', 'CONFLICT'],
+      // The EV-1 TL-002 admission (2026-12-24) moved telecom TL-002 to MAPPED on the admitted
+      // nine-observation corpus; it stays in this list as an explicit assertion that the row did
+      // not silently return to CONFLICT.
+      ['sector.telecom', 'TL-002', 'MAPPED'],
       // Telecom v3.0.0 (local build, 2026-12-23) moved TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT.
       ['sector.telecom', 'TL-006', 'DERIVED'],
     ];

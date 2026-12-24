@@ -14,11 +14,11 @@
  *   - 110 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row − the
  *     PA 049 Option A usageGrowth contract flip of 2026-12-22 − the Batch-6 cut-over of 2026-12-24, which
  *     moved five removal-dispositioned rows to DECLARED_UNUSED);
- *   - 1 blocked (0 UNMAPPED + 1 CONFLICT: TL-002) — the reds, after PA-B4-QUAL-01 (2026-12-24)
- *     promoted TL-005 to DERIVED and AU-002 / MM-002 to MAPPED (it was 4: 0 UNMAPPED + 4 CONFLICT
- *     after the Batch-6 cut-over, itself 9 after PA 032 / PA-PH-A-03 §9.1);
- *   - 12 engines with no structural blocker (auto, banking, capital-markets, consumer, energy,
- *     healthcare, hospitality, industrials, insurance, materials, technology, utilities).
+ *   - 0 blocked (0 UNMAPPED + 0 CONFLICT) — the last red, TL-002, left with the EV-1 admission of
+ *     2026-12-24 (it was 1 after PA-B4-QUAL-01 promoted TL-005 / AU-002 / MM-002, 4 after the
+ *     Batch-6 cut-over, itself 9 after PA 032 / PA-PH-A-03 §9.1);
+ *   - 13 engines with no structural blocker (auto, banking, capital-markets, consumer, energy,
+ *     healthcare, hospitality, industrials, insurance, materials, technology, telecom, utilities).
  *
  * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>] [--doc=<path>]` — both arguments
  * exist so a negative control can run against a mutated copy without touching the committed one. The
@@ -80,10 +80,11 @@ if (required.length !== 110) fail(`registry has ${required.length} REQUIRED inpu
  * The Batch-6 cut-over of 2026-12-24 moved TL-007, AU-007, MM-007, brandLoyalty and demandQualityMix
  * to DECLARED_UNUSED: 115 -> 110 total and 9 -> 4 blocked (0 UNMAPPED + 4 CONFLICT).
  * PA-B4-QUAL-01 (2026-12-24) then promoted TL-005 -> DERIVED, AU-002 -> MAPPED and MM-002 -> MAPPED:
- * 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT: TL-002 only). */
-if (blocked.length !== 1) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 1`);
+ * 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT: TL-002 only). The EV-1 TL-002 admission (2026-12-24)
+ * then promoted TL-002 -> MAPPED on the admitted nine-observation corpus: 1 -> 0 blocked. */
+if (blocked.length !== 0) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 0`);
 if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 0) fail('registry UNMAPPED count is not 0');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 1) fail('registry CONFLICT count is not 1');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 0) fail('registry CONFLICT count is not 0');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
    in W11-ED (peRatio was its only blocked REQUIRED row). W11-EQ did the same for Insurance (IM-007).
    Materials still carries MM-002 (Batch 3/4), outside the Materials grant. */
@@ -91,9 +92,10 @@ if (blocked.filter((m) => m.status === 'CONFLICT').length !== 1) fail('registry 
 // REQUIRED row (usageGrowth) left the required set, so the clean count moves 7 -> 8.
 // The Batch-6 cut-over (2026-12-24) then removed brandLoyalty and demandQualityMix, so consumer
 // and hospitality join: clean count 8 -> 10. PA-B4-QUAL-01 (2026-12-24) then promoted AU-002 and
-// MM-002, so auto and materials join: 10 -> 12.
-if (clean.join(',') !== 'sector.auto,sector.banking,sector.capital-markets,sector.consumer,sector.energy,sector.healthcare,sector.hospitality,sector.industrials,sector.insurance,sector.materials,sector.technology,sector.utilities') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says auto + banking + capital markets + consumer + energy + healthcare + hospitality + industrials + insurance + materials + technology + utilities`);
+// MM-002, so auto and materials join: 10 -> 12. The EV-1 TL-002 admission (2026-12-24) then
+// promoted TL-002, so telecom joins: 12 -> 13 — every engine is structurally clean.
+if (clean.join(',') !== 'sector.auto,sector.banking,sector.capital-markets,sector.consumer,sector.energy,sector.healthcare,sector.hospitality,sector.industrials,sector.insurance,sector.materials,sector.technology,sector.telecom,sector.utilities') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says auto + banking + capital markets + consumer + energy + healthcare + hospitality + industrials + insurance + materials + technology + telecom + utilities`);
 }
 
 // ---- CSV ------------------------------------------------------------------

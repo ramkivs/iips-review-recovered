@@ -3215,14 +3215,20 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    /* EV-1 admission (owner approval 2026-12-24): the nine-observation issuer corpus is assembled
+     * and admitted (9/9 FOUND, manifest gate ADMITTED), so TL-002 now has an authorised source —
+     * status CONFLICT -> MAPPED on metric('TL_SUBSCRIBERS'). The certified v1/v2 contract keeps its
+     * frozen bands byte-identical; the millions ladder that reads the admitted unit stays
+     * version-keyed in laterVersions (v3.0.0). No engine or calibration file moved in this act. */
+    status: 'MAPPED',
     meaning: 'Active subscriber base.',
-    engineUnit: 'COUNT in an unspecified scale (frozen bands 1,000 / 3,000 / 6,000)',
+    engineUnit: 'COUNT',
     currency: null,
-    scale: 'the calibration admits no declared multiple; a count of 6,000 subscribers is not a plausible Indian telecom base',
+    scale:
+      '1 = one subscriber; the canonical count is unscaled. The certified v1/v2 frozen bands (1,000 / 3,000 / 6,000) keep their undeclared-multiple reading; v3.0.0 bands read MILLIONS of subscribers (laterVersions).',
     sourceUnit: 'COUNT; canonical TL_SUBSCRIBERS range 0+ with no declared multiple',
     calibration:
-      'The frozen bands (1,000 / 3,000 / 6,000) only make sense in an undeclared multiple (thousands or lakhs) of the reported subscriber count. The canonical metric is an unscaled count, so any delivered value would be mis-scaled by orders of magnitude. The scale must be established before a mapping can exist.',
+      'A-12 scale conflict closed by the EV-1 admission (owner 2026-12-24): the admitted issuer filings supply the canonical whole count (TL_SUBSCRIBERS, range 0+), so the mapping exists on the unscaled count. The certified v1/v2 frozen bands (1,000 / 3,000 / 6,000) stay byte-identical under their undeclared-multiple reading; the millions ladder that reads the admitted unit is version-keyed in laterVersions (v3.0.0).',
     source: metric('TL_SUBSCRIBERS'),
     /* The certified row above stays as the v1.0.0 contract describes it. The v3.0.0
      * unit and bands are recorded here, version-keyed, rather than by rewriting it. */

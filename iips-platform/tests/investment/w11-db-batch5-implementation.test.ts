@@ -173,7 +173,7 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
   // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001, so the register stood at 18
   // (7 UNMAPPED + 11 CONFLICT). W11-EQ (G-3.Insurance) resolved IM-007 -> 13 (6 UNMAPPED + 7 CONFLICT). The
   // W11-DB dispositions this suite guards are unchanged; only the downstream total moved.
-  test('the blocked-required count is 1 (0 UNMAPPED + 1 CONFLICT) after PA-B4-QUAL-01', () => {
+  test('the blocked-required count is 0 (0 UNMAPPED + 0 CONFLICT) after the EV-1 TL-002 admission', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     // PA 049 Option A (contract flip executed 2026-12-22) moved technology usageGrowth
@@ -190,10 +190,12 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
     // (115 -> 110) and the blocked set (9 -> 4 = 0 UNMAPPED + 4 CONFLICT: TL-002, TL-005, AU-002,
     // MM-002). PA-B4-QUAL-01 (2026-12-24) then promotes TL-005 -> DERIVED, AU-002 -> MAPPED and
     // MM-002 -> MAPPED: the blocked set drops 4 -> 1 (0 UNMAPPED + 1 CONFLICT: TL-002 only).
-    assert.equal(blocked.length, 1);
+    // The EV-1 TL-002 admission (2026-12-24) then promoted TL-002 -> MAPPED on the admitted
+    // nine-observation issuer corpus: 1 -> 0.
+    assert.equal(blocked.length, 0);
     assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 0);
-    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 1);
-    assert.deepEqual(blocked.map((r) => `${r.engineId}::${r.field}`), ['sector.telecom::TL-002']);
+    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 0);
+    assert.deepEqual(blocked.map((r) => `${r.engineId}::${r.field}`), []);
   });
 
   test('the five Batch-6 removals are DECLARED_UNUSED with their statuses intact (2026-12-24)', () => {

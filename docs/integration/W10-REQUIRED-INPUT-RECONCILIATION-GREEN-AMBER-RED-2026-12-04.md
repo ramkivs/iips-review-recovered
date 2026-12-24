@@ -62,6 +62,15 @@ registry entries for `sector.telecom`, `sector.auto` and `sector.materials` were
 `TL-002` only)** — and the structurally clean engines — **`10 → 12`** (auto and materials join). **Live GRA:
 `88 / 21 / 1` of `110`.** Telecom, Auto and Materials are RED-free.
 
+**EV-1 TL-002 admission (2026-12-24) — the register stays `110`, the blocked set falls to `0`.** The
+nine-observation EV-1 issuer corpus (Bharti Airtel, Reliance Jio, Vodafone Idea; FY2023-24 through FY2025-26)
+was extracted from the evidence-branch filings, spot-checked by the owner and admitted 9/9
+(`ev1-telecom-package-check --mode=filled` PASS; manifest gate `ADMITTED`, `ev1Admitted: true`).
+`TL-002` moved `CONFLICT → MAPPED` on `metric('TL_SUBSCRIBERS')` — the A-12 subscriber-scale hold is closed,
+with the certified v1/v2 frozen bands byte-identical and the v3.0.0 millions ladder still version-keyed. The
+blocked set — **`1 → 0` (`0 UNMAPPED + 0 CONFLICT`)** — and the structurally clean engines — **`12 → 13`**
+(telecom joins). **Live GRA: `89 / 21 / 0` of `110`.** Every engine is now structurally clean.
+
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
 ---
@@ -91,20 +100,19 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **88** | 80% |
+| 🟢 GREEN | **89** | 81% |
 | 🟡 AMBER | **21** | 19% |
-| 🔴 RED | **1** | 1% |
+| 🔴 RED | **0** | 0% |
 | **Total** | **110** | 100% |
 
-**Blocked inputs:** 1 — matching the registry (`0 UNMAPPED + 1 CONFLICT`) and the regenerated W10 matrix. *(PA-B4-QUAL-01 on 2026-12-24 promoted `TL-005` to DERIVED and `AU-002` / `MM-002` to MAPPED, so they left the required-blocked set and this count; `TL-002` (A-12 subscriber scale) is the only row left.)* *(The Batch-6 cut-over on 2026-12-24 moved `TL-007`, `AU-007`, `MM-007`, `brandLoyalty` and `demandQualityMix` to `DECLARED_UNUSED`, so they left both the required-blocked set and this count; the telecom acceptance suite of the same date moved the five telecom AMBER rows to GREEN.)* *(PA 032 / `PA-PH-A-03` §9.1, owner decision 2026-12-24, moved consumer `fcfYield` from CONFLICT to DERIVED on `FCF_YIELD_MCAP_PCT`, so it left the required-blocked set and this count.)* *(Telecom v3.0.0 local build on 2026-12-23 moved `TL-006` from UNMAPPED to DERIVED on `TELECOM_FCF_YIELD_MCAP_PCT`, so it left both the required-blocked set and this count.)* *(PA 049 Option A's contract flip on 2026-12-22 moved `usageGrowth` to OPTIONAL, so it left both the required set and this count.)* *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 0 — matching the registry (`0 UNMAPPED + 0 CONFLICT`) and the regenerated W10 matrix. *(EV-1 TL-002 admission on 2026-12-24 promoted the last blocked row, `TL-002` (A-12 subscriber scale), from CONFLICT to MAPPED after the nine-observation issuer corpus was admitted 9/9, so it left the required-blocked set and this count.)* *(PA-B4-QUAL-01 on 2026-12-24 promoted `TL-005` to DERIVED and `AU-002` / `MM-002` to MAPPED, so they left the required-blocked set and this count.)* *(The Batch-6 cut-over on 2026-12-24 moved `TL-007`, `AU-007`, `MM-007`, `brandLoyalty` and `demandQualityMix` to `DECLARED_UNUSED`, so they left both the required-blocked set and this count; the telecom acceptance suite of the same date moved the five telecom AMBER rows to GREEN.)* *(PA 032 / `PA-PH-A-03` §9.1, owner decision 2026-12-24, moved consumer `fcfYield` from CONFLICT to DERIVED on `FCF_YIELD_MCAP_PCT`, so it left the required-blocked set and this count.)* *(Telecom v3.0.0 local build on 2026-12-23 moved `TL-006` from UNMAPPED to DERIVED on `TELECOM_FCF_YIELD_MCAP_PCT`, so it left both the required-blocked set and this count.)* *(PA 049 Option A's contract flip on 2026-12-22 moved `usageGrowth` to OPTIONAL, so it left both the required set and this count.)* *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
 | Engine | RED input IDs |
 | :--- | :--- |
-| Telecom (`IES-016`) | `TL-002` |
 
-`TL-002` is the registry's only blocked REQUIRED row: PA-B4-QUAL-01 (2026-12-24) promoted `TL-005`, `AU-002` and `MM-002` out of this table; `TL-002` waits on the A-12 subscriber-scale hold (EV-1 observations not assembled — see §3.3).
+No REQUIRED row is blocked. PA-B4-QUAL-01 (2026-12-24) promoted `TL-005`, `AU-002` and `MM-002` out of this table; the EV-1 TL-002 admission of the same date then promoted `TL-002` (A-12 subscriber scale) to MAPPED once the nine-observation issuer corpus was admitted 9/9 (see §3.3).
 
 ### 1.2 AMBER inputs (implemented, not fully closed)
 
@@ -135,7 +143,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
 | Technology (`IES-015`) | `subsegment`, `archetype`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `rdIntensity`, `customerConcentration`, `capexIntensity`, `grossMargin` |
-| Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-005`, `TL-006`, `TL-008` |
+| Telecom (`IES-016`) | `TL-001`, `TL-002`, `TL-003`, `TL-004`, `TL-005`, `TL-006`, `TL-008` |
 | Auto (`IES-017`) | `AU-002`, `AU-003`, `AU-004`, `AU-005`, `AU-006`, `AU-008` |
 | Materials (`IES-020`) | `MM-002`, `MM-003`, `MM-004`, `MM-005`, `MM-006`, `MM-008`, `subsegment` |
 
@@ -155,12 +163,12 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.consumer` | `IES-013` | 9 | 6 | 3 | 0 | 0 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 13 | 12 | 1 | 0 | 0 |
-| `sector.telecom` | `IES-016` | 7 | 6 | 0 | 1 | 1 |
+| `sector.telecom` | `IES-016` | 7 | 7 | 0 | 0 | 0 |
 | `sector.auto` | `IES-017` | 7 | 6 | 1 | 0 | 0 |
 | `sector.materials` | `IES-020` | 9 | 7 | 2 | 0 | 0 |
-| **Total** | | **110** | **88** | **21** | **1** | **1** |
+| **Total** | | **110** | **89** | **21** | **0** | **0** |
 
-Twelve engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`), **`sector.industrials`** (14/14), **`sector.technology`** (13/13, after the PA 049 usageGrowth flip), **`sector.consumer`** (9/9, after the Batch-6 `brandLoyalty` removal), **`sector.hospitality`** (9/9, after the Batch-6 `demandQualityMix` removal), **`sector.auto`** (7/7, after the PA-B4-QUAL-01 `AU-002` promotion) and **`sector.materials`** (9/9, after the PA-B4-QUAL-01 `MM-002` promotion). Banking and insurance are all GREEN; telecom's seven rows are six GREEN and one RED (`TL-002`); the others are GREEN or AMBER.
+Thirteen engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`), **`sector.industrials`** (14/14), **`sector.technology`** (13/13, after the PA 049 usageGrowth flip), **`sector.consumer`** (9/9, after the Batch-6 `brandLoyalty` removal), **`sector.hospitality`** (9/9, after the Batch-6 `demandQualityMix` removal), **`sector.auto`** (7/7, after the PA-B4-QUAL-01 `AU-002` promotion), **`sector.materials`** (9/9, after the PA-B4-QUAL-01 `MM-002` promotion) and **`sector.telecom`** (7/7, after the EV-1 `TL-002` admission). Banking, insurance and telecom are all GREEN; the others are GREEN or AMBER.
 
 ---
 
@@ -203,14 +211,14 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | − **Batch-6 cut-over** `TL-007`, `AU-007`, `MM-007`, `brandLoyalty`, `demandQualityMix` REQUIRED → `DECLARED_UNUSED` (2026-12-24) | this reconciliation (header note) | **110** | **106** | **4** |
 | + **PA-B4-QUAL-01** `TL-005` → `DERIVED`, `AU-002` / `MM-002` → `MAPPED` (2026-12-24) | this reconciliation (header note) | **110** | **109** | **1** |
 
-### 3.3 What the 1 blocked row is waiting on
+### 3.3 What the blocked rows were waiting on
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
-| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 1 | `TL-002` (A-12) |
-| **Total** | **1** | |
+| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 0 | — |
+| **Total** | **0** | |
 
-PA-B4-QUAL-01 (2026-12-24) released the three rows this table previously also listed — `TL-005` (051), `AU-002` (055) and `MM-002` (059) — by promoting their staged Batch 4 corrections into the executing registry. `TL-002`'s A-12 subscriber-scale hold (EV-1 observations not assembled) is the only remaining block.
+PA-B4-QUAL-01 (2026-12-24) released the three rows this table previously also listed — `TL-005` (051), `AU-002` (055) and `MM-002` (059) — by promoting their staged Batch 4 corrections into the executing registry. The EV-1 TL-002 admission (2026-12-24) then released the last row: the nine-observation issuer corpus was spot-checked and admitted 9/9, `TL-002` moved CONFLICT → MAPPED, and the blocked set reached zero.
 
 The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. The nine rows released since the
 `W11-DB` baseline were exactly the `G-3` tranches: `MM-004` and `MM-008` (`W11-DO`), `CM-001` (`W11-DS`),
@@ -368,12 +376,12 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 86 | `customerConcentration` | Customer concentration | UNMAPPED → MAPPED | PA 048 `APPROVE`; Batch 2 | `mapping.ts:2696` · `operatingMetrics.ts:TM_TOP10_CUSTOMER_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 87 | `capexIntensity` | Capex intensity | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2714` · `DERIVATIONS:CAPEX_TO_REVENUE_PCT` (L112) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.11 `sector.telecom` — Telecom (`IES-016`): 7 required · 🟢 6 · 🟡 0 · 🔴 1
+### 4.11 `sector.telecom` — Telecom (`IES-016`): 7 required · 🟢 7 · 🟡 0 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | 88 | `TL-001` | ARPU | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2755` · `operatingMetrics.ts:TL_ARPU` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · telecom-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 89 | `TL-002` | Subscribers | CONFLICT → CONFLICT | PA 050 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2770` · `operatingMetrics.ts:TL_SUBSCRIBERS` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 050 HOLD; `PA-PH-A-12` approved the method; EV-1 (nine observations) not assembled — see the EV-1 collection package. |
+| 89 | `TL-002` | Subscribers | CONFLICT → MAPPED | PA 050 `HOLD`; Batch 5 (HOLD); `EV-1` admitted 2026-12-24 (9/9) | `mapping.ts:2770` · `operatingMetrics.ts:TL_SUBSCRIBERS` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · telecom-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; EV-1 admitted 2026-12-24 (nine observations, 9/9 FOUND). |
 | 90 | `TL-003` | Revenue growth | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2786` · `DERIVATIONS:REVENUE_GROWTH_YOY_PCT` (L62) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · telecom-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 91 | `TL-004` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2801` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · telecom-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 92 | `TL-005` | Debt / EBITDA | CONFLICT → DERIVED | PA 051 `APPROVE CORRECTION IN A VERSIONED RELEASE`; Batch 4 Part A; `PA-B4-QUAL-01` (2026-12-24) | `mapping.ts:2816` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · telecom-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. The certified v1.0.0 engine keeps its inverted bands byte-identical; the corrected descending ladder (`<2→90 / 2–3.5→75 / 3.5–5.5→55 / ≥5.5→30`) is version-keyed in `laterVersions` and live on v2.0.0/v3.0.0. |
@@ -446,7 +454,7 @@ So the architecture is **approved and physically realised, and deliberately unre
 | 2 | **Method approved, implementation not granted** — contracts and `v3.0.0` calibration bands absent | 11 rows | A `G-3` implementation grant (contracts + `v3.0.0` calibration) | **DB** |
 | 3 | **Batch 4 corrections** — promoted by `PA-B4-QUAL-01` (2026-12-24): `TL-005`, `AU-002`, `MM-002` left the blocked set | 0 rows | — | **DC** (closed 2026-12-24) |
 | 4 | **Batch 6 replacements/removals** — the five removals were enacted 2026-12-24 (rows left the required register); replacement sourcing stays ruled out (CR-3) | 5 rows enacted | — | **DD** (enacted 2026-12-24) |
-| 5 | **No accepted real-issuer result anywhere** | all 110 | EV corpora + issuer qualification; `EV-1` alone is still unassembled | **DE** (EV-1 capture) |
+| 5 | **No accepted real-issuer result anywhere** | all 110 | EV corpora + issuer qualification; `EV-1` admitted 2026-12-24 (9/9) — issuer qualification still to run | **DE** (EV-1 capture closed 2026-12-24) |
 | 6 | **Sector acceptance-suite gap closed** — `telecom` gained `tests/regression/telecom-acceptance.test.ts` (2026-12-24), the last engine without one | 0 rows | — | **DF** (closed 2026-12-24) |
 | 7 | **`v2.0.0` qualification** — `PA-B4-QUAL-01` passed for 3 of 8 (telecom, auto, materials `CERTIFIED`, live-qualifiable); 5 remain `PENDING_VERIFICATION` | 5 engines | Remaining Part D qualification | **DG** |
 
@@ -459,11 +467,11 @@ So the architecture is **approved and physically realised, and deliberately unre
 | Layer | Count | Evidence |
 | :--- | :--- | :--- |
 | **Approved** | 62 PA items (`001`–`062`) + 19 Phase A rulings (`PA-PH-A-00..12`, `16..21`; `13..15` reserved) + Batch 4 Parts A/B/C | decision record 2026-12-05; Phase A packet §§7–24; tracker §16.503–§16.519 |
-| **Implemented** | **109 of 110** inputs have a reproducible source; 65 additive `v2.0.0` paths and 7 additive `v3.0.0` paths exist | `mapping.ts`, `resolve.ts`, `operatingMetrics.ts`, `fundamentals/types.ts`; `src/sector-engines/**/*V2.ts` |
+| **Implemented** | **110 of 110** inputs have a reproducible source; 65 additive `v2.0.0` paths and 7 additive `v3.0.0` paths exist | `mapping.ts`, `resolve.ts`, `operatingMetrics.ts`, `fundamentals/types.ts`; `src/sector-engines/**/*V2.ts` |
 | **Tested** | `684` tests pass, including W10 mapping/qualification, W11 execution, 10 sector acceptance suites, the pinned Batch 4 `v2` suite and the Phase A suites | `npm test` `718/718`, `test:iid` `1850/1850`, `np12-n4` `51/51`, W11-DC acceptance `34/34`, `tests/validation` `34/34` |
 | **Accepted** | **0 inputs** with an accepted real-issuer result. `1` engine (`sector.banking`) is qualified on **synthetic certified fixtures**; `0` real issuers qualify; `operatingMetricRecords: 0` | W11 execution record; S4-R6 census; Stage-4 readiness 3/13 sectors |
 
-**Reading the greens.** A green row is a row whose *plumbing* is finished. It says nothing about whether any Indian company has ever produced a qualifying figure for it. The single red (`TL-002`) is where the plumbing is missing; the acceptance gap is programme-wide and is not visible in the colour at all.
+**Reading the greens.** A green row is a row whose *plumbing* is finished. It says nothing about whether any Indian company has ever produced a qualifying figure for it. No row is red: the last one (`TL-002`) closed with the EV-1 admission of 2026-12-24; the acceptance gap is programme-wide and is not visible in the colour at all.
 
 ---
 
@@ -471,7 +479,7 @@ So the architecture is **approved and physically realised, and deliberately unre
 
 | # | Check | Command | Result |
 | ---: | :--- | :--- | :--- |
-| 1 | Registry ↔ CSV ↔ document agreement (110 rows, colour counts, per-sector counts, blocked set) | `npx tsx scripts/w10-reconciliation-check.ts` | **PASS** — 110 required · 109 authorised · 1 blocked (0 `UNMAPPED` + 1 `CONFLICT`) · G 88 / A 21 / R 1 in both artefacts |
+| 1 | Registry ↔ CSV ↔ document agreement (110 rows, colour counts, per-sector counts, blocked set) | `npx tsx scripts/w10-reconciliation-check.ts` | **PASS** — 110 required · 110 authorised · 0 blocked (0 `UNMAPPED` + 0 `CONFLICT`) · G 89 / A 21 / R 0 in both artefacts |
 | 2 | Negative control on the same checker | a copy of the CSV with one colour flipped and one row dropped | **FAIL as intended** — colour-set mismatch and row-count mismatch |
 | 3 | TypeScript | `npm run typecheck` | clean |
 | 4 | Roster lint | `npm run lint:rosters` | **PASS** — 19 rosters, 0 failed |
@@ -486,7 +494,7 @@ The checker is deliberately blind to *why* a row has its colour. It proves only 
 
 ## 9. Status
 
-- **Read-only reconciliation.** No mapping, engine, calibration, contract, registry, pin or certification state was changed. Two new artefacts only: this document and its CSV, plus one checker script.
+- **Read-only reconciliation, one recorded promotion.** The only registry change since publication is the EV-1 TL-002 promotion (2026-12-24, `CONFLICT → MAPPED` in `mapping.ts`); no engine, calibration, contract, pin or certification state was changed.
 - **Head:** `ea9c99c` (the `W11-DB` record; `2b94fcbe` — the `b4031d72` named in the request is its parent — was the head when this reconciliation was first published). Re-published by the `W11-DC` documentation commit, which changes no count. Branch `arena/04f25b84-iips-review-recovered`; PR **#699** OPEN, unmerged.
-- **Totals:** 110 REQUIRED — **88 GREEN**, **21 AMBER**, **1 RED**. 109 authorised, 1 blocked (`0 UNMAPPED + 1 CONFLICT`: `TL-002`), 12 engines with no structural blocker. (The `116 / 58 / 37 / 21` figures first published here are preserved as history in §3.4.)
+- **Totals:** 110 REQUIRED — **89 GREEN**, **21 AMBER**, **0 RED**. 110 authorised, 0 blocked (`0 UNMAPPED + 0 CONFLICT`), 13 engines with no structural blocker. (The `116 / 58 / 37 / 21` figures first published here are preserved as history in §3.4.)
 - **The honest caveat, repeated once:** not one input has an accepted real-issuer result. GREEN is plumbing, not proof.

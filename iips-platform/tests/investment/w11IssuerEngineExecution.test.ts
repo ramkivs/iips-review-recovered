@@ -583,8 +583,9 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // PA 032 / PA-PH-A-03 §9.1 (2026-12-24) moved consumer fcfYield to DERIVED: 10 -> 9.
     // The Batch-6 cut-over (2026-12-24) moved TL-007, AU-007, MM-007, brandLoyalty and demandQualityMix
     // to DECLARED_UNUSED: 9 -> 4 (0 UNMAPPED + 4 CONFLICT). PA-B4-QUAL-01 (2026-12-24) then promoted
-    // TL-005, AU-002 and MM-002: 4 -> 1 (0 UNMAPPED + 1 CONFLICT: TL-002 only).
-    assert.ok(report.limitations.some((line) => /1 required inputs lack authorised sources/.test(line)));
+    // TL-005, AU-002 and MM-002: 4 -> 1 (0 UNMAPPED + 1 CONFLICT: TL-002 only). The EV-1 TL-002
+    // admission (2026-12-24) then promoted TL-002 -> MAPPED: 1 -> 0.
+    assert.ok(report.limitations.some((line) => /0 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

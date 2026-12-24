@@ -373,7 +373,10 @@ describe('G-3.Utilities — mapping row and scope', () => {
       // explicit assertion that the row did not silently return to CONFLICT. Consumer is structurally clean:
       // the Batch-6 cut-over (2026-12-24) moved `brandLoyalty` to `DECLARED_UNUSED` (fcfYield resolved the same day).
       ['sector.consumer', 'peRatio', 'DERIVED'],
-      ['sector.telecom', 'TL-002', 'CONFLICT'],
+      // The EV-1 TL-002 admission (2026-12-24) moved telecom TL-002 to MAPPED on the admitted
+      // nine-observation corpus; it stays here as an explicit assertion that the row did not
+      // silently return to CONFLICT.
+      ['sector.telecom', 'TL-002', 'MAPPED'],
       // Telecom v3.0.0 (local build, 2026-12-23) moved TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT.
       ['sector.telecom', 'TL-006', 'DERIVED'],
     ];

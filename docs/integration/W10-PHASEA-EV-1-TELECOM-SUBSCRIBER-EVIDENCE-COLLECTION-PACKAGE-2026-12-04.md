@@ -18,26 +18,27 @@ Prepared 2026-12-04 · baseline `b4031d72bbff450c9eee112614369c98737de648` · br
 | # | Question | Answer |
 | :-- | :--- | :--- |
 | 1 | Is a collection package complete enough for the owner to execute? | **Yes** — sheet, manifest, checker, checklists and procedure are in place (§3–§6) |
-| 2 | Does EV-1 exist? | **No.** 0 of 9 observations; the repository holds no permitted filing (§11) |
-| 3 | Can this environment collect the evidence? | **No.** Capture is manual, on the owner's host, by hand from NSE; no scripted retrieval (`W05` §6.1) |
-| 4 | Does the approved decision set close every collection question? | **No** — six policy gaps remain (§8); `G1` (the potentially fatal one), `G5` and `G8` were settled 2026-12-24 |
+| 2 | Does EV-1 exist? | **Yes.** 9 of 9 observations `FOUND` and admitted 2026-12-24 (§11) |
+| 3 | Can this environment collect the evidence? | Capture is manual, on the owner's host, by hand from NSE; no scripted retrieval (`W05` §6.1) — executed by the owner, digests verified against the evidence branch |
+| 4 | Does the approved decision set close every collection question? | **No** — three policy gaps remain (§8: `G6`, `G7`, `G9`); `G1`–`G5` and `G8` were settled 2026-12-24 |
 | 5 | Does this package authorise calibration or `G-3`? | **No.** `calibrationAuthorised` is fixed `false` in the manifest and checked (§9) |
-| 6 | What is the next owner action? | Rule on `G2` and `G3` before capture begins (`G1`, `G5`, `G8` settled 2026-12-24); then execute §6 |
+| 6 | What is the next owner action? | Issuer qualification on the admitted corpus (§11) — only the owner starts it; capture (§6) is done |
 
 ---
 
 ## 1. Authority and the nine owner decisions
 
 The work is bounded by the approved methodology and by the owner's decisions of 2026-12-04. Nothing in
-this package amends `PA-PH-A-12`, the `TL-002` readiness row, the calibration files, the sector engines,
-the registry pins or any certification state.
+this package amends `PA-PH-A-12`, the calibration files, the sector engines, the registry pins or any
+certification state. The `TL-002` readiness row moved `CONFLICT → MAPPED` only by the owner's separate
+EV-1 admission decision of 2026-12-24, recorded in the G-A-R reconciliation.
 
 | Source | What it fixes |
 | :--- | :--- |
 | `PA-PH-A-12 §18.1` | Method: issuer Regulation 30 filings; `trai.gov.in` not used; absolute counts reported, millions only for calculation/display |
 | Impl authority packet §6.3 | `EV-1` = subscriber counts per issuer and financial year |
 | `operatingMetrics.ts:213` | `TL_SUBSCRIBERS` — Telecom, `COUNT`, range `0+`, floor `OPERATOR_ENTERED`, "Active subscriber base" |
-| `mapping.ts:2770` | `TL-002` — `CONFLICT`; engine unit "COUNT in an unspecified scale (frozen bands 1,000 / 3,000 / 6,000)"; no declared multiple; other-issuer substitution forbidden |
+| `mapping.ts:2770` | `TL-002` — `MAPPED` (EV-1 admitted 2026-12-24; was `CONFLICT` on the A-12 subscriber scale); engine unit "COUNT"; certified v1/v2 bands frozen in `scale`; other-issuer substitution forbidden |
 | `qualification/types.ts:320` | `requiredStatementScope: 'CONSOLIDATED'` |
 | `W05` §6.1–6.4 | Capture by hand for personal use on the local host; the repository receives the locator and digests, not the text; NSE acknowledgement sentence in the manifest |
 
@@ -224,17 +225,17 @@ last, because `G3` is the attribution that most needs a settled rule.
 
 ## 8. Policy gaps
 
-As prepared, none of these was resolved here; `G1`, `G5` and `G8` were subsequently ruled (lock note
-below, 2026-12-24). Each remaining gap needs an owner ruling before or during capture. `G2` and `G3`
-should be settled **before** capture begins, because they determine whether an observation can
-be `FOUND` at all.
+As prepared, none of these was resolved here; `G1`–`G5` and `G8` were subsequently ruled (lock note
+below, 2026-12-24 — `G2`/`G3`/`G4` at the spot-check that accepted the nine extracted figures).
+Each remaining gap needs an owner ruling before or during capture; capture is complete, so `G6`, `G7`
+and `G9` are the only gaps still open.
 
 | id | Gap | Why it matters | Owner options |
 | :-- | :--- | :--- | :--- |
 | **G1** · **DECIDED 2026-12-24** | **VLR is a regulator-published metric, not an issuer-reported one.** Carriers' Regulation 30 releases typically disclose *total* subscribers or a defined "customer base"; VLR (visitors on the register) is a TRAI performance-indicator series. `D3` asks for VLR; `D4` bars the only source that publishes it. | If no permitted filing states a VLR count, **all nine observations are `MISSING EVIDENCE`** and `D7` makes EV-1 permanently unassemblable. This is the one gap that can stop the work outright. | Ruled 2026-12-24 (single user): the issuer filing's own VLR/active disclosure is the accepted measure for EV-1 — no regulator or third-party source (manifest `G1` basis). |
-| **G2** | **Annual period versus quarterly disclosure.** Regulation 30 KPI disclosure is quarterly; `TL-002` requires an annual period. The year-end figure sits in the Q4 announcement, which reports both the quarter and the year. | Determines whether a 31-March point-in-time count satisfies "annual", and starts the 200-day freshness clock (FY2025-26 → 2026-10-17). | Confirm a period-end count from the Q4 filing is the annual observation |
-| **G3** | **Jio attribution.** Jio Platforms Ltd is unlisted and files nothing under Regulation 30; the figure appears inside Reliance Industries Ltd's filing. The corpus therefore keys a brand, not a listed issuer. | `D5` settles *what* must be identified, not *whose* filing and identifier carry it; the `issuer_identifier_cin` field would hold RIL's CIN for a Jio observation. | Confirm RIL as listing entity with a segment qualifier, or define a Jio identity record |
-| **G4** | **Whole-count precision.** `D8` asks for actual whole counts, but releases often print one decimal in millions. A multiplied figure is derived, not filed. | Decides whether `MILLIONS_x1E6` rows can be `FOUND`, and how much precision the calibration can honestly claim. | Confirm the conversion is admissible with `conversion_applied` recorded, or require the printed digits only |
+| **G2** · **DECIDED 2026-12-24** | **Annual period versus quarterly disclosure.** Regulation 30 KPI disclosure is quarterly; `TL-002` requires an annual period. The year-end figure sits in the Q4 announcement, which reports both the quarter and the year. | Determines whether a 31-March point-in-time count satisfies "annual", and starts the 200-day freshness clock (FY2025-26 → 2026-10-17). | Ruled 2026-12-24 (spot-check): the Q4/annual announcement's period-end count is the annual observation; the elapsed FY2025-26 freshness date was accepted with the figures as extracted (manifest `G2` basis) |
+| **G3** · **DECIDED 2026-12-24** | **Jio attribution.** Jio Platforms Ltd is unlisted and files nothing under Regulation 30; the figure appears inside Reliance Industries Ltd's filing. The corpus therefore keys a brand, not a listed issuer. | `D5` settles *what* must be identified, not *whose* filing and identifier carry it; the `issuer_identifier_cin` field would hold RIL's CIN for a Jio observation. | Ruled 2026-12-24 (spot-check): RIL is the listing entity, its CIN as printed carries the Jio observations, the Jio-India segment qualifier is recorded per row; Airtel/Vi CINs are not printed on their releases and are waived (manifest `G3` basis) |
+| **G4** · **DECIDED 2026-12-24** | **Whole-count precision.** `D8` asks for actual whole counts, but releases often print one decimal in millions. A multiplied figure is derived, not filed. | Decides whether `MILLIONS_x1E6` rows can be `FOUND`, and how much precision the calibration can honestly claim. | Ruled 2026-12-24 (spot-check): conversions are admissible with `conversion_applied` recorded — `MILLIONS_x1E6` (Jio, Vi) and `THOUSANDS_x1E3` (Airtel; enum added with this approval) (manifest `G4` basis) |
 | **G5** · **DECIDED 2026-12-24** | **India-only versus `CONSOLIDATED`.** `qualification/types.ts:320` fixes `requiredStatementScope: 'CONSOLIDATED'`; `D3` selects India-only. For Airtel the two differ by the Africa business; for RIL by everything outside Jio. | The corpus would not be directly usable under the qualification policy as written; a declared deviation is needed or the rows will silently mis-scope a later `TL_SUBSCRIBERS` binding. | Locked 2026-12-24 (single user): admit the India-only VLR scope of D3 as a declared deviation from `requiredStatementScope: 'CONSOLIDATED'`, recorded per observation in `checks.indiaOnlyScope`; the statement policy itself is not restated (manifest `G5` basis). |
 | **G6** | **`CONFLICT` versus the all-nine gate.** `D7` requires all nine; `D6`/`D9` require conflicting figures to be preserved. | If a `CONFLICT` row cannot be `FOUND`, one unlabelled restatement blocks the whole corpus. | Rule that a preserved conflict with an owner-chosen governing figure counts as `FOUND`, or that it blocks |
 | **G7** | **Capture is manual and local by policy.** No script, runner or assistant may fetch from NSE; this environment holds no filing and cannot verify a digest. | Admission depends entirely on the owner's host record; the checker only reads what the owner writes. | Accept the manual route (already the policy), or revisit `W05` §6 |
@@ -242,11 +243,12 @@ be `FOUND` at all.
 | **G9** | **`D4` narrows the W05 route.** `W05` §6.1 permits regulations 33/34 filings (results with XBRL, annual report); `D4` admits Regulation 30 only. | The annual report — the most likely place for a clean year-end subscriber table — is excluded, and second-document verification must come from another Regulation 30 filing. | Confirm the narrowing is intended; if not, widen `D4` |
 
 **Lock note — 2026-12-24 (single-user default; Ramki is owner, PA and implementer):** `G1`, `G5` and
-`G8` are **DECIDED** — bases recorded verbatim in `manifest-template.json`. `G2`, `G3`, `G4`, `G6`,
-`G7` and `G9` remain open; `G2` and `G3` should be settled before capture begins (§11).
+`G8` are **DECIDED** — bases recorded verbatim in `manifest-template.json`. The spot-check of
+2026-12-24 then ruled `G2`, `G3` and `G4` **DECIDED** on the same record as the nine extracted figures.
+`G6`, `G7` and `G9` remain open.
 
 **Nothing above is a recommendation to change `PA-PH-A-12`.** These are the questions the approved
-decision set leaves open — now six of them — recorded so that capture does not silently answer them
+decision set leaves open — now three of them — recorded so that capture does not silently answer them
 by accident.
 
 ---
@@ -255,9 +257,9 @@ by accident.
 
 `docs/integration/artifacts/ev-1-telecom/manifest-template.json` — schema
 `iips-ev-1-telecom-subscriber-manifest/1`; records the authority chain, `D1`–`D9`, the gate
-(`observationsRequired: 9`, `observationsPresent: 0`, `admissionState: NOT_ASSEMBLED`, `ev1Admitted:
-false`, `calibrationAuthorised: false`), the vocabulary, the nine observation skeletons and `G1`–`G8`
-as open items.
+(`observationsRequired: 9`, `observationsPresent: 9`, `admissionState: ADMITTED`, `ev1Admitted:
+true`, `calibrationAuthorised: false`), the vocabulary, the nine `FOUND` observations and `G1`–`G8`
+(`G1`–`G5` and `G8` DECIDED, `G6`/`G7` open).
 
 `iips-platform/scripts/ev1-telecom-package-check.ts` — validates the sheet and the manifest against each
 other and against the decisions.
@@ -286,33 +288,38 @@ values attached; `CONFLICT` without a conflict group; an admission claim below n
 | 6 | Roster lint | `npm run lint:rosters` | **PASS** — 19 rosters, 0 failed, none modified |
 | 7 | Suite | `npm test` | **684 / 684 pass**, 0 fail |
 | 8 | Whitespace | `git diff --check` | clean |
+| 9 | Admission re-validation (2026-12-24) | `npx tsx scripts/ev1-telecom-package-check.ts --mode=filled` | **PASS** — 9/9 `FOUND`, gate 9/9 `ADMITTED`, `ev1Admitted=true`, `calibrationAuthorised=false`; suite green (`npm test` 996 pass / 39 env-set fail, `test:iid` 2758 pass / 0 fail / 1 skip, `test:integration` 140 pass, typecheck clean) |
 
-No test, pin, engine, calibration file, registry or certification state was touched. The synthetic
-fixtures used in rows 2–4 live in `/tmp` and are deliberately not committed: a synthetic subscriber
-count in this repository would be exactly the fabricated evidence this package forbids.
+No test, pin, engine, calibration file or certification state was touched by this package. The
+admission step of 2026-12-24 moved only the `TL-002` readiness row (`CONFLICT → MAPPED`, owner-approved
+and recorded in the G-A-R reconciliation). The synthetic fixtures used in rows 2–4 live in `/tmp` and
+are deliberately not committed: a synthetic subscriber count in this repository would be exactly the
+fabricated evidence this package forbids.
 
 ---
 
 ## 11. Readiness statement
 
-**EV-1 is NOT ADMITTED, and cannot be admitted from this repository.** 0 of 9 observations exist; the
-repository holds no telecom filing, no subscriber record and no telecom issuer identity. The package is
-ready for the owner to execute; the evidence is not.
+**EV-1 IS ADMITTED (2026-12-24).** 9 of 9 observations are `FOUND` — extracted directly from the
+evidence-branch filings (`origin/evidence/telecom-ev1-intake` @ `65e1b97`, 9/9 document digests
+verified), spot-checked by the owner as a single table and accepted as extracted (printed subscriber
+bases under `G1`; `×1,000` conversion approved for Airtel; Airtel/Vi CINs waived). The manifest gate
+reads `observationsPresent: 9`, `admissionState: ADMITTED`, `ev1Admitted: true`,
+`calibrationAuthorised: false`, and the checker passes in filled mode (§10 row 9).
 
-`READY FOR COLLECTION — NOT READY FOR ADMISSION.`
+`ADMITTED — 9/9 FOUND; CALIBRATION NOT AUTHORISED.`
 
-Admission becomes possible when: `G2` and `G3` are ruled on (`G1`, `G5`, `G8` settled 2026-12-24); all
-nine rows are `FOUND` with digests and page references; the manifest reaches `observationsPresent: 9`;
-and the checker passes in
-filled mode. Only then does `SD-3` telecom band work have a corpus, and only the owner starts it.
+`SD-3` telecom band work now has a corpus; only the owner starts it. The three gaps that remain open
+(`G6`, `G7`, `G9`) are outside the admission gate and are recorded in §8.
 
 ---
 
 ## 12. What this package does not authorise
 
 - No calibration, no band value, no `TL-002` boundary — `PA-PH-A-12` approved the method, not the numbers.
-- No `G-3` implementation, no v3 engine, no registry change, no certification, no live qualification, no release.
-- No change to `PA-PH-A-12`, the readiness rows, the mapping, the calibration files or any pin.
+- No `G-3` implementation, no v3 engine, no certification, no live qualification, no release; the only
+  registry movement is the owner-approved `TL-002` `CONFLICT → MAPPED` recorded in the G-A-R reconciliation.
+- No change to `PA-PH-A-12`, the calibration files or any pin; no other readiness row moved.
 - No filing download, no automated retrieval, no TRAI or vendor access, no estimated or imputed value.
 
 ---
@@ -322,6 +329,6 @@ filled mode. Only then does `SD-3` telecom band work have a corpus, and only the
 - Baseline `b4031d72`; branch `arena/04f25b84-iips-review-recovered`; PR #699 open, unmerged, no new PR.
 - New in this step: this document, `artifacts/ev-1-telecom/collection-template.csv`,
   `artifacts/ev-1-telecom/manifest-template.json`, `iips-platform/scripts/ev1-telecom-package-check.ts`.
-- Register/tracker recording is **not** made here: the next free tracker section (`§16.442`) is reserved
-  for the EV-1 admission itself, and a preparation package that admits no evidence should not occupy it.
-  If the owner prefers a preparation entry, it is a separate append.
+- Register/tracker recording is **not** made here: the admission is recorded in the manifest gate (§9),
+  this document's readiness statement (§11) and the G-A-R reconciliation. A tracker append for the EV-1
+  admission remains a separate act if the owner wants one.
