@@ -68,6 +68,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.energy')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.utilities')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.telecom')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.consumer')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.banking')).toBe('1.0');
     expect(resolveEngineApiVersion('sector.hospitality')).toBe('1.0');
   });
@@ -146,7 +147,7 @@ describe('Telecommunications reference surface scores on v3.0.0', () => {
     const tel = decisions.find((d) => d.sector === 'Telecommunications');
     expect(tel).toMatchObject({ composite: 70.3, verdict: 'Watch' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });

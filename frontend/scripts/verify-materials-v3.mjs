@@ -55,6 +55,12 @@ const TELECOM = {
   'TL-001': 72, 'TL-002': 4500, 'TL-003': 15.2, 'TL-004': 38,
   'TL-005': 8.5, 'TL-006': 12, 'TL-007': 28, 'TL-008': 4.2,
 };
+const CONSUMER = {
+  id: 'CS-001', segment: 'luxury', businessModel: 'branded', revenueGrowth: 9,
+  priceContribution: 75, brandLoyalty: 85, marginResilience: 0.85, dtcShare: 50,
+  fcfYield: 4, innovationIntensity: 20, privateLabelExposure: 5, ebitdaMargin: 28,
+  debtEbitda: 2, peRatio: 25, roic: 18,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -111,7 +117,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -208,9 +214,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all five v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all six v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -329,6 +335,46 @@ async function main() {
   check('POST /api/screener -> Telecommunications member at engineVersion 3.0.0, conviction 70.3',
     screen.status === 200 && JSON.stringify(tlFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(tlFrame ?? '').includes('70.3'),
     `status ${screen.status}, frame: ${JSON.stringify(tlFrame ?? '').slice(0, 300)}`);
+
+  // 25. Consumer direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const csDef = await post('/api/engines/sector.consumer/execute', {
+    engineId: 'sector.consumer', requestId: 'verify-cs-default', inputs: CONSUMER,
+  });
+  check('consumer execute (no apiVersion) -> 200', csDef.status === 200, `status ${csDef.status}: ${csDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', csDef.json?.engineVersion === '3.0.0', `got ${csDef.json?.engineVersion}`);
+  check('  composite 82.3 / verdict Strong Buy', csDef.json?.composite === 82.3 && csDef.json?.verdict === 'Strong Buy', `got ${csDef.json?.composite}/${csDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', csDef.json?.verificationStatus === 'VERIFIED', `got ${csDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.consumer_/.test(String(csDef.json?.evidenceRef ?? '')), `got ${csDef.json?.evidenceRef}`);
+  check('  capital-efficiency NA -> 0 (D-3)', Array.isArray(csDef.json?.notApplicableFields) && csDef.json.notApplicableFields.includes('capital-efficiency') && csDef.json?.pillars?.capitalEfficiency === 0, `na=${JSON.stringify(csDef.json?.notApplicableFields)}, ce=${csDef.json?.pillars?.capitalEfficiency}`);
+
+  const csV1 = await post('/api/engines/sector.consumer/execute', {
+    apiVersion: '1.0', engineId: 'sector.consumer', requestId: 'verify-cs-v1', inputs: CONSUMER,
+  });
+  check('consumer execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', csV1.status === 200 && csV1.json?.engineVersion === '1.0.0', `status ${csV1.status}, got ${csV1.json?.engineVersion}`);
+
+  // 26. Consumer company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const csCompany = await request('/api/company/Consumer');
+  check('GET /api/company/Consumer -> 200', csCompany.status === 200, `status ${csCompany.status}`);
+  check('  decision 82.3 / Strong Buy', csCompany.json?.decision?.composite === 82.3 && csCompany.json?.decision?.verdict === 'Strong Buy', `got ${csCompany.json?.decision?.composite}/${csCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', csCompany.json?.calibrationVersion === '3.0.0', `got ${csCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR v2)', csCompany.json?.verificationNote === 'WITH LIMITATIONS (VR v2)', `got ${csCompany.json?.verificationNote}`);
+
+  const csEvidence = await request('/api/evidence/Consumer');
+  check('GET /api/evidence/Consumer -> engineVersion 3.0.0, methodology IES-013 v3.0.0',
+    csEvidence.status === 200 && csEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && csEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-013 v3.0.0',
+    `status ${csEvidence.status}, got ${csEvidence.json?.evidence?.provenance?.engineVersion}/${csEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 82.3', csEvidence.json?.evidence?.compositeScore === 82.3, `got ${csEvidence.json?.evidence?.compositeScore}`);
+
+  // 27. Registry listing at apiVersion 3.0 shows consumer VERIFIED 3.0.0.
+  const csEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.consumer');
+  check('GET /api/engines?apiVersion=3.0 -> consumer 3.0.0 VERIFIED', csEntry?.engineVersion === '3.0.0' && csEntry?.verificationStatus === 'VERIFIED', `got ${csEntry?.engineVersion}/${csEntry?.verificationStatus}`);
+
+  // 28. Screener: Consumer member at v3.0.0.
+  const csFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Consumer' || f?.frame?.sector === 'Consumer');
+  check('POST /api/screener -> Consumer member at engineVersion 3.0.0, conviction 82.3',
+    screen.status === 200 && JSON.stringify(csFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(csFrame ?? '').includes('82.3'),
+    `status ${screen.status}, frame: ${JSON.stringify(csFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

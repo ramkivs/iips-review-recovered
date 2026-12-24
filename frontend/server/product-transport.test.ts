@@ -148,7 +148,7 @@ describe('Product transport (E2E Product HTTP)', () => {
     expect(body.decisions.length).toBe(13);
     expect(body.provenance.freshness).toBe('SNAPSHOT');
     expect(body.provenance.calibratedAt).toBe('2026-08-09T00:00:00.000Z');
-    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals, Industrials, Energy, Utilities, Telecom on v3\.0\.0/);
+    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3\.0\.0/);
     expect(body.provenance.transportSemantics).toMatch(/1:1 mapping/);
     const sectors = body.decisions.map((d) => d.sector);
     // All 13 certified sectors present
@@ -311,6 +311,12 @@ describe('Product transport (E2E Product HTTP)', () => {
 // Materials v3 app switch (2026-12-24): Materials & Metals now scores on the v3.0.0 host
 // (68.3 Accumulate; live v3 pillars), which moves every aggregate that includes it. The
 // Banking company hash below is unchanged; the baseline diff was verified Materials-only.
+// Consumer v3 app switch (2026-12-24, re-pin): Consumer now scores on the v3.0.0
+// host (82.3 Strong Buy vs 79.5 Buy on v1; capitalEfficiency 60 -> 0 (NA, D-3),
+// valuation 30 -> 60, profitability 90 -> 85.5), so the six hashes below are
+// re-pinned for those bytes (ranking reshuffles: Consumer -> #1, avgConviction
+// 73.1 -> 73.3). Banking company hash unchanged (f58fc01d...); dump diff touched
+// only Consumer + downstream aggregates.
 // Telecom v3 app switch (2026-12-24, re-pin): Telecom now scores on the v3.0.0
 // host (70.3 Watch vs 68.4 Accumulate on v1; leverage-alert cap applied, pillars
 // genuine), so the six hashes below are re-pinned for those bytes. Banking company
@@ -343,13 +349,13 @@ describe('Stage A strict import closure — unchanged certified reference values
     return hash({ ...(dto as object), provenance: { ...provenance, dataSource: `certified v2.0 platform (${captured}) ${overBaseline} inputs` } });
   };
   it('preserves complete reference and CSIP bytes against the starting baseline', () => {
-    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('1fe56e0e8cfa25b429f18cba6326e2895c1a45a33b256ee9776eb4ff2b73d3dd');
-    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('a27473f707827a982021a2ac5be9aa04bf0810592eacf5fb51bfcf5bda3235ee');
-    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('c1014358f3ac9bce5a9810798faad1c12d7cd58d3edb7814944111fca8e5669f');
-    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('01cb71484ce44b7255e23a96d143f3ff363a7fd66e3f5910c0a97ddaa7b1e858');
+    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('c7a27f460ce1497a72e4e2eea1369cbafec58c94f740cad62ea2b7b3a5cf5cc2');
+    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('14aa26eac4bb3d0664bf9d1c661cf323495703a7ba8f8c2c5cf568d47aa8b1e8');
+    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('d8fb4788050992c0c5558443a2dbf891170f0be2ecf36cfa49ecc1e5a510d03d');
+    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('7d1c97d50cb275b72edad04578de8915eb50f79cc00eb20d832cf9e5daa68189');
     expect(hashAsCaptured(computeCertifiedCompany('Banking'), `${V1} (not V3-verified)`, 'frozen sector engine')).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
     const platform = computeCertifiedPlatform();
-    expect(hash(platform.engineOutputs)).toBe('35548f224c2d88c803626ebd76e6f0ba051a3b23789c481f391621f062ceae04');
-    expect(hash(platform.csip)).toBe('9eead082b1db0f293e2375e294a0b0eb54de427b12ee56bb69d3613eb954e7f8');
+    expect(hash(platform.engineOutputs)).toBe('cce22fcebbab1b832287cab7fff8136414eab70284011874a4f95b5c71b9e778');
+    expect(hash(platform.csip)).toBe('031b0f933a050ebd8c664f10595d043c55d574aef67f57ae5768d81172d7e104');
   });
 });
