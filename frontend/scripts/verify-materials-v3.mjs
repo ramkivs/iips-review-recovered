@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Verify the app scores every migrated sector on its VERIFIED v3.0.0 engine
- * (currently Materials & Metals IES-020 and Industrials IES-014; per-sector
- * owner-ordered switches). Generalises the original Materials-only script —
- * add each newly migrated sector's block here in its switch PR.
+ * (currently Materials & Metals IES-020, Industrials IES-014 and Energy IES-011;
+ * per-sector owner-ordered switches). Generalises the original Materials-only
+ * script — add each newly migrated sector's block here in its switch PR.
  *
  * Prerequisites (two terminals, from the frontend/ folder):
  *   1. npm ci                      (once, after cloning/pulling)
@@ -17,7 +17,9 @@
  * materials-metals-calibration-3.0.0, engine version 3.0.0; and the
  * Industrials sector page: decision Buy 77.2, calibration
  * industrials-calibration-3.0.0, engine version 3.0.0, plus the
- * WITH LIMITATIONS (VR industrials-2026-12-24) chip.
+ * WITH LIMITATIONS (VR industrials-2026-12-24) chip; and the Energy
+ * sector page: decision Buy 73.5, calibration energy-calibration-3.0.0,
+ * engine version 3.0.0, WITH LIMITATIONS (VR energy-2026-12-22) chip.
  *
  * Environment:
  *   IIPS_APP_URL           base URL of the app server (default http://127.0.0.1:8787)
@@ -37,6 +39,11 @@ const INDUSTRIALS = {
   ebitdaMargin: 22, revenueGrowth: 8, debtEbitda: 2.0, evEbitda: 12, roce: 20,
   backlog: 2.5, bookToBill: 1.05, aftermarketShare: 30, fcfYield: 8,
   orderGrowth: 8, operatingMargin: 22, projectRiskExposure: 20,
+};
+const ENERGY = {
+  id: 'EN-001', segment: 'integrated', commodityExposure: 'diversified',
+  productionGrowth: 4, liftingCost: 30, reserveReplacement: 1.1, ebitdaMargin: 32,
+  revenueGrowth: 6, debtEbitda: 2.0, roce: 14, transitionMix: 15, fcfYield: 7, evEbitda: 5,
 };
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
@@ -94,7 +101,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -191,10 +198,49 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names Materials & Metals + Industrials on v3.0.0',
+  check('GET /api/executive provenance names Materials & Metals + Industrials + Energy on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
+
+  // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const enDef = await post('/api/engines/sector.energy/execute', {
+    engineId: 'sector.energy', requestId: 'verify-en-default', inputs: ENERGY,
+  });
+  check('energy execute (no apiVersion) -> 200', enDef.status === 200, `status ${enDef.status}: ${enDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', enDef.json?.engineVersion === '3.0.0', `got ${enDef.json?.engineVersion}`);
+  check('  composite 73.5 / verdict Buy', enDef.json?.composite === 73.5 && enDef.json?.verdict === 'Buy', `got ${enDef.json?.composite}/${enDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', enDef.json?.verificationStatus === 'VERIFIED', `got ${enDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.energy_/.test(String(enDef.json?.evidenceRef ?? '')), `got ${enDef.json?.evidenceRef}`);
+
+  const enV1 = await post('/api/engines/sector.energy/execute', {
+    apiVersion: '1.0', engineId: 'sector.energy', requestId: 'verify-en-v1', inputs: ENERGY,
+  });
+  check('energy execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', enV1.status === 200 && enV1.json?.engineVersion === '1.0.0', `status ${enV1.status}, got ${enV1.json?.engineVersion}`);
+
+  // 14. Energy company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const enCompany = await request('/api/company/Energy');
+  check('GET /api/company/Energy -> 200', enCompany.status === 200, `status ${enCompany.status}`);
+  check('  decision 73.5 / Buy', enCompany.json?.decision?.composite === 73.5 && enCompany.json?.decision?.verdict === 'Buy', `got ${enCompany.json?.decision?.composite}/${enCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', enCompany.json?.calibrationVersion === '3.0.0', `got ${enCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR energy-2026-12-22)', enCompany.json?.verificationNote === 'WITH LIMITATIONS (VR energy-2026-12-22)', `got ${enCompany.json?.verificationNote}`);
+
+  const enEvidence = await request('/api/evidence/Energy');
+  check('GET /api/evidence/Energy -> engineVersion 3.0.0, methodology IES-011 v3.0.0',
+    enEvidence.status === 200 && enEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && enEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-011 v3.0.0',
+    `status ${enEvidence.status}, got ${enEvidence.json?.evidence?.provenance?.engineVersion}/${enEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 73.5', enEvidence.json?.evidence?.compositeScore === 73.5, `got ${enEvidence.json?.evidence?.compositeScore}`);
+
+  // 15. Registry listing at apiVersion 3.0 shows Energy VERIFIED 3.0.0.
+  const enEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.energy');
+  check('GET /api/engines?apiVersion=3.0 -> energy 3.0.0 VERIFIED', enEntry?.engineVersion === '3.0.0' && enEntry?.verificationStatus === 'VERIFIED', `got ${enEntry?.engineVersion}/${enEntry?.verificationStatus}`);
+
+  // 16. Screener: Energy member at v3.0.0.
+  const enFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Energy' || f?.frame?.sector === 'Energy');
+  check('POST /api/screener -> Energy member at engineVersion 3.0.0, conviction 73.5',
+    screen.status === 200 && JSON.stringify(enFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(enFrame ?? '').includes('73.5'),
+    `status ${screen.status}, frame: ${JSON.stringify(enFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

@@ -76,7 +76,7 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngine(),
   [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngine(),
   [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngine(),
-  [ENERGY_ENGINE_ID]: () => new EnergyEngine(),
+  [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
   [UTILITIES_ENGINE_ID]: () => new UtilitiesEngine(),
   [CONSUMER_ENGINE_ID]: () => new ConsumerEngine(),
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
@@ -84,8 +84,9 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [TELECOM_ENGINE_ID]: () => new TelecomEngine(),
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
   // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
-  // switches, Materials & Metals 2026-12-24 / Industrials 2026-12-24); every other
-  // sector keeps its v1.0.0 engine until its own switch. Banking has no v3 engine.
+  // switches: Materials & Metals 2026-12-24, Industrials 2026-12-24, Energy
+  // 2026-12-24); every other sector keeps its v1.0.0 engine until its own switch.
+  // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
 
@@ -204,12 +205,12 @@ const GOLDEN_PILLARS = loadGoldenPillars();
  * axes fed from them) are the LIVE v3 pillars, never the v1 golden values; their
  * resolved selectors come from the frozen baseline actually scored. Absent pillars
  * stay absent (undefined), never null. Materials & Metals (IES-020, 2026-12-24);
- * Industrials (IES-014, 2026-12-24).
+ * Industrials (IES-014, 2026-12-24); Energy (IES-011, 2026-12-24).
  */
-const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID]);
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID]);
 
 /** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
-const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials on v3.0.0';
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy on v3.0.0';
 
 /**
  * Honest limitations note for a migrated sector: the governed registry's readiness
@@ -599,8 +600,8 @@ function computeCertifiedCompany(sectorId: string): unknown {
   if (!key) throw new Error(`company not found: ${sectorId}`);
   const d = engineDetails[key];
   const golden = GOLDEN_PILLARS[key];
-  // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials); v1
-  // sectors (Banking) and plain-VERIFIED v3 (Materials) bytes stay untouched.
+  // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy);
+  // v1 sectors (Banking) and plain-VERIFIED v3 (Materials) bytes stay untouched.
   const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
     companyId: `${d.sector}-H1`,
@@ -641,7 +642,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';

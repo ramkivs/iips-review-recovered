@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { IndustrialsEngineV3, MaterialsEngineV3 } from '../../../integration/EngineApiAdapter';
+import { EnergyEngineV3, IndustrialsEngineV3, MaterialsEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -251,6 +251,9 @@ const ENGINE_FACTORY_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Objec
 const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Object.freeze({
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
+  // Energy (per-sector app switch, 2026-12-24): same opt-in mechanics — the app's
+  // screener resolves sector.energy at v3.0.0; the default registry stays v1.
+  [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
