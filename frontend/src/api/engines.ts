@@ -83,14 +83,16 @@ export interface EngineExecuteResponse {
 const BASE = '/api/engines';
 
 /**
- * Per-engine default apiVersion when a caller does not specify one. Materials &
- * Metals defaults to '3.0' (the VERIFIED v3.0.0 host; owner instruction
- * 2026-12-24); every other engine keeps the historic '1.0' default. An explicit
- * version is always honoured — the server applies the same rule, so client and
- * server agree even for raw API callers.
+ * Per-engine default apiVersion when a caller does not specify one. Migrated sectors
+ * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals 2026-12-24;
+ * Industrials 2026-12-24); every other engine keeps the historic '1.0' default —
+ * Banking has no v3 engine and stays '1.0' permanently. An explicit version is
+ * always honoured — the server applies the same rule, so client and server agree
+ * even for raw API callers.
  */
 export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' | '3.0'>> = {
   'sector.materials': '3.0',
+  'sector.industrials': '3.0',
 };
 
 export function defaultApiVersionForEngine(engineId: string): '1.0' | '2.0' | '3.0' {

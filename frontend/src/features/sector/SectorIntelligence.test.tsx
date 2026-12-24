@@ -306,6 +306,69 @@ describe('Sector Intelligence', () => {
     expect(screen.queryByText(/not V3-verified/)).toBeNull();
   });
 
+  it('Industrials engine identity comes from the v3.0 listing and carries the limitations chip', async () => {
+    const industrialsCompany = {
+      ...BANKING_COMPANY,
+      companyId: 'Industrials-H1', sector: 'Industrials',
+      decision: { verdict: 'Buy', composite: 77.2, confidence: null },
+      pillars: { quality: 75, growth: 75, risk: 75, profitability: 75, capitalEfficiency: 75, valuation: 60 },
+      calibrationVersion: '3.0.0',
+      resolvedSubsegment: 'capital-goods', resolvedArchetype: 'oem',
+      verificationNote: 'WITH LIMITATIONS (VR industrials-2026-12-24)',
+      inputs: [{ key: 'ebitdaMargin', value: 22 }, { key: 'subsegment', value: 'capital-goods' }],
+    };
+    const v1Entry = {
+      engineId: 'sector.industrials', ies: 'IES-014', iesTitle: 'Industrials Sector Engine',
+      sectorFamily: 'Industrials', engineVersion: '1.0.0', secVersion: '1.0', semcVersion: '1.0',
+      calibrationProfile: 'industrials-calibration-1.0.0', calibrationVersion: '1.0.0',
+      capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    };
+    const v3Entry = {
+      ...v1Entry, engineVersion: '3.0.0',
+      calibrationProfile: 'industrials-calibration-3.0.0', calibrationVersion: '3.0.0',
+      capabilities: ['metrics', 'scoring', 'calibration'],
+    };
+    const listing = (apiVersion: string, entry: unknown) => ({
+      apiVersion, engines: [entry],
+      provenance: { certifiedCount: 1, source: 'test fixture', freshness: 'FROZEN', runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' } },
+    });
+    globalThis.fetch = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      let body: unknown;
+      if (url.startsWith('/api/company/')) body = industrialsCompany;
+      else if (url.startsWith('/api/evidence/')) body = BANKING_EVIDENCE;
+      else if (url.startsWith('/api/replay/')) body = BANKING_REPLAY;
+      else if (url.startsWith('/api/decision-matrix')) body = MATRIX_DATA;
+      else if (url.includes('apiVersion=3.0')) body = listing('3.0', v3Entry);
+      else if (url.startsWith('/api/engines')) body = listing('1.0', v1Entry);
+      else body = {};
+      return Promise.resolve({ ok: true, json: async () => body } as Response);
+    }) as typeof fetch;
+
+    renderSector('Industrials');
+    const identity = await screen.findByTestId('sector-engine-identity');
+    expect(identity).toHaveTextContent('3.0.0');
+    expect(identity).toHaveTextContent('industrials-calibration-3.0.0');
+    expect(identity).not.toHaveTextContent('industrials-calibration-1.0.0');
+    const capabilities = screen.getByText(/Capabilities:/);
+    expect(capabilities).toHaveTextContent('metrics, scoring, calibration');
+    expect(capabilities).not.toHaveTextContent('ontology');
+    // Generation-aware certified labels + the honest limitations chip (never plain
+    // VERIFIED for a VERIFIED WITH LIMITATIONS sector, never the v1 label either).
+    expect(screen.getAllByTestId('badge-certified').map((b) => b.textContent)).toEqual([
+      expect.stringMatching(/v3\.0\.0/),
+      expect.stringMatching(/v3\.0\.0/),
+    ]);
+    expect(screen.queryByText(/not V3-verified/)).toBeNull();
+    expect(screen.getAllByTestId('badge-limitations').map((b) => b.textContent)).toEqual([
+      '!WITH LIMITATIONS (VR industrials-2026-12-24)',
+      '!WITH LIMITATIONS (VR industrials-2026-12-24)',
+    ]);
+    // Materials & Metals is plain VERIFIED: no chip for it on its own page is covered
+    // by its own fixtures; here just ensure the chip text is the governed one.
+    expect(screen.getAllByText(/WITH LIMITATIONS/).length).toBeGreaterThan(0);
+  });
+
   it('keeps the v1.0.0 badge label on a v1 sector page', async () => {
     const v1Entry = {
       engineId: 'sector.banking', ies: 'IES-001', iesTitle: 'Banking Sector Engine',

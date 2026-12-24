@@ -22,7 +22,7 @@ export interface EvidenceData {
     readonly calibrationVersion: string;
     readonly decisionRulesApplied: readonly string[];
     readonly replayReference: string | null;
-    readonly provenance: { readonly frameworkVersion: string; readonly engineVersion: string; readonly methodologyVersion: string; readonly snapshotId: string };
+    readonly provenance: { readonly frameworkVersion: string; readonly engineVersion: string; readonly methodologyVersion: string; readonly snapshotId: string; /** Present only on VERIFIED WITH LIMITATIONS v3.0.0 sectors. */ readonly verificationNote?: string };
     readonly generatedAt: string;
   };
   readonly snapshot: {
