@@ -73,6 +73,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.materials')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.industrials')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.energy')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.utilities')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.banking')).toBe('1.0');
     expect(resolveEngineApiVersion('sector.telecom')).toBe('1.0');
   });
@@ -159,7 +160,7 @@ describe('Industrials reference surface scores on v3.0.0', () => {
     const industrials = decisions.find((d) => d.sector === 'Industrials');
     expect(industrials).toMatchObject({ composite: 77.2, verdict: 'Buy' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });
