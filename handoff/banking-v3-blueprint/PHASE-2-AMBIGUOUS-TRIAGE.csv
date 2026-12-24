@@ -1,0 +1,152 @@
+bank,quarter,field,triage_group,inventory_reason
+HDFC_Bank,Q3FY26,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q3FY26,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q3FY26,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Total-assets denominator differs from interest-earning-assets NIM.
+HDFC_Bank,Q3FY26,cet1,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q3FY26,car,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q3FY26,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q3FY26,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Core cost definition; Q3 excludes estimated labour-code employee-benefit impact.
+HDFC_Bank,Q3FY26,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+HDFC_Bank,Q4FY26,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q4FY26,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q4FY26,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Total-assets denominator differs from interest-earning-assets NIM.
+HDFC_Bank,Q4FY26,cet1,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q4FY26,car,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q4FY26,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q4FY26,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Core cost definition may differ from other banks.
+HDFC_Bank,Q4FY26,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+HDFC_Bank,Q1FY27,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q1FY27,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q1FY27,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Total-assets denominator differs from interest-earning-assets NIM.
+HDFC_Bank,Q1FY27,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+HDFC_Bank,Q1FY27,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+HDFC_Bank,Q1FY27,nnpa,B. HDFC scanned NPA cell / column not visually verified,OCR performed; numerical cell and column alignment not independently verified. Retained AMBIGUOUS; do not use OCR confidence as proof of digits.
+HDFC_Bank,Q1FY27,cet1,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q1FY27,car,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q1FY27,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q1FY27,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Core cost definition may differ from other banks.
+HDFC_Bank,Q1FY27,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+HDFC_Bank,Q2FY27,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q2FY27,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q2FY27,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Total-assets denominator differs from interest-earning-assets NIM.
+HDFC_Bank,Q2FY27,cet1,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q2FY27,car,C. HDFC capital basis / profit treatment,"Reported ratio; profit-inclusion treatment not established from cited page, as required for CAR by supplied Phase 1 specification. CET1 also held pending RWA/basis and profit-treatment review."
+HDFC_Bank,Q2FY27,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+HDFC_Bank,Q2FY27,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Core cost definition may differ from other banks.
+HDFC_Bank,Q2FY27,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+ICICI_Bank,Q3FY26,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q3FY26,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q3FY26,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Tax-refund interest affected reported NIM.
+ICICI_Bank,Q3FY26,casa,F. ICICI end-period CASA and candidate acceptance,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Average CASA is a different metric.
+ICICI_Bank,Q3FY26,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q3FY26,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q3FY26,bookValuePerShare,I. BVPS share class / definition / scope,"Table says Book value (₹), not explicitly per share; do not treat it as eligible BVPS without confirming definition and scope."
+ICICI_Bank,Q4FY26,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q4FY26,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q4FY26,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Tax-refund interest affected reported NIM.
+ICICI_Bank,Q4FY26,casa,F. ICICI end-period CASA and candidate acceptance,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Average CASA is a different metric.
+ICICI_Bank,Q4FY26,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q4FY26,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q4FY26,bookValuePerShare,I. BVPS share class / definition / scope,"Table says Book value (₹), not explicitly per share; do not treat it as eligible BVPS without confirming definition and scope."
+ICICI_Bank,Q1FY27,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q1FY27,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q1FY27,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Tax-refund interest affected reported NIM.
+ICICI_Bank,Q1FY27,casa,F. ICICI end-period CASA and candidate acceptance,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Average CASA is a different metric.
+ICICI_Bank,Q1FY27,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q1FY27,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q1FY27,bookValuePerShare,I. BVPS share class / definition / scope,"Table says Book value (₹), not explicitly per share; do not treat it as eligible BVPS without confirming definition and scope."
+ICICI_Bank,Q2FY27,roa,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q2FY27,roe,D. ROA/ROE average / annualisation conventions,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q2FY27,nim,E. NIM IEA denominator / annualisation,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Tax-refund interest affected reported NIM.
+ICICI_Bank,Q2FY27,casa,F. ICICI end-period CASA and candidate acceptance,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification. Average CASA is a different metric.
+ICICI_Bank,Q2FY27,growth,G. Gross-advances growth scope / basis,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q2FY27,efficiency,H. Cost-to-income definition / period,Reported candidate; field definition and cross-bank comparability remain unapproved against the supplied Phase 1 specification.
+ICICI_Bank,Q2FY27,bookValuePerShare,I. BVPS share class / definition / scope,"Table says Book value (₹), not explicitly per share; do not treat it as eligible BVPS without confirming definition and scope."
+SBI,Q3FY26,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,cet1,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,growth,G. Gross-advances growth scope / basis,Reported YoY gross advances; selected presentation page does not explicitly establish standalone/consolidated scope. FY26 uses year-ended heading.
+SBI,Q3FY26,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q3FY26,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,cet1,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,growth,G. Gross-advances growth scope / basis,Reported YoY gross advances; selected presentation page does not explicitly establish standalone/consolidated scope. FY26 uses year-ended heading.
+SBI,Q4FY26,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q4FY26,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,cet1,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,growth,G. Gross-advances growth scope / basis,Reported YoY gross advances; selected presentation page does not explicitly establish standalone/consolidated scope. FY26 uses year-ended heading.
+SBI,Q1FY27,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q1FY27,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,cet1,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,growth,G. Gross-advances growth scope / basis,Reported YoY gross advances; selected presentation page does not explicitly establish standalone/consolidated scope. FY26 uses year-ended heading.
+SBI,Q2FY27,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+SBI,Q2FY27,bookValuePerShare,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,cet1,A. Unverified machine-identified source reference,No qualifying disclosure established by this search; missing/scan-only text or alternate terminology may conceal it.
+AU_SFB,Q3FY26,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,growth,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q3FY26,bookValuePerShare,I. BVPS share class / definition / scope,"Explicit BVPS label; selected presentation page does not establish standalone/consolidated scope, share-class/action basis."
+AU_SFB,Q4FY26,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,cet1,A. Unverified machine-identified source reference,No qualifying disclosure established by this search; missing/scan-only text or alternate terminology may conceal it.
+AU_SFB,Q4FY26,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,growth,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q4FY26,bookValuePerShare,I. BVPS share class / definition / scope,"Explicit BVPS label; selected presentation page does not establish standalone/consolidated scope, share-class/action basis."
+AU_SFB,Q1FY27,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,cet1,A. Unverified machine-identified source reference,No qualifying disclosure established by this search; missing/scan-only text or alternate terminology may conceal it.
+AU_SFB,Q1FY27,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,growth,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q1FY27,bookValuePerShare,I. BVPS share class / definition / scope,"Explicit BVPS label; selected presentation page does not establish standalone/consolidated scope, share-class/action basis."
+AU_SFB,Q2FY27,roa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,roe,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,nim,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,casa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,gnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,nnpa,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,cet1,A. Unverified machine-identified source reference,No qualifying disclosure established by this search; missing/scan-only text or alternate terminology may conceal it.
+AU_SFB,Q2FY27,car,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,growth,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,efficiency,A. Unverified machine-identified source reference,"Mention found but value, scope, period or Phase 1 basis not fully reviewed; not evidence of eligibility."
+AU_SFB,Q2FY27,bookValuePerShare,I. BVPS share class / definition / scope,"Explicit BVPS label; selected presentation page does not establish standalone/consolidated scope, share-class/action basis."
