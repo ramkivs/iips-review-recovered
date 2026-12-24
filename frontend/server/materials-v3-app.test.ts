@@ -68,6 +68,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.consumer')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.insurance')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.capital-markets')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.healthcare')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {
