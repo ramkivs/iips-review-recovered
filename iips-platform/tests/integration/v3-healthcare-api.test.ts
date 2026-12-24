@@ -140,6 +140,19 @@ test("execute '3.0' with qualityFlag 'FAIL' scores clinical-quality 0 — govern
   assert.equal(res.verdict, 'Hold', 'no override flags are applied on the v3 route (SectorPlugin contract)');
 });
 
+test('the v3 host emits an authoritative evidenceRef (GDS-09, same pattern as the other v3 hosts)', () => {
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.healthcare',
+    requestId: 'wave2-hc-v3-evidence',
+    inputs: HC_FULL_INPUT,
+  });
+  assert.equal(res.state, 'COMPLETED');
+  assert.equal(typeof res.evidenceRef, 'string');
+  assert.match(String(res.evidenceRef), /^ev_sector\.healthcare_/);
+  assert.equal(res.provenance.evidenceId, res.evidenceRef);
+});
+
 test("execute '3.0' rejects a non-finite metric with FAILED, not a v1 answer", () => {
   const res = adapter.execute({
     apiVersion: '3.0',

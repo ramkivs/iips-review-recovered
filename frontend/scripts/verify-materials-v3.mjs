@@ -70,6 +70,9 @@ const CAPITAL_MARKETS = {
   'CM-001': 5000, 'CM-002': 22, 'CM-003': 0.6, 'CM-004': 45,
   'CM-005': 85, 'CM-006': 12, 'CM-008': 800,
 };
+const HEALTHCARE = {
+  'HC-001': 85, 'HC-002': 18000, 'HC-004': 28, 'HC-005': 15, 'HC-007': 45,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -126,7 +129,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets + Healthcare) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -223,9 +226,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all eight v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all nine v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -463,6 +466,45 @@ async function main() {
   check('POST /api/screener -> Capital Markets member at engineVersion 3.0.0, conviction 79.6',
     screen.status === 200 && JSON.stringify(cmFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(cmFrame ?? '').includes('79.6'),
     `status ${screen.status}, frame: ${JSON.stringify(cmFrame ?? '').slice(0, 300)}`);
+
+  // 37. Healthcare direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const hcDef = await post('/api/engines/sector.healthcare/execute', {
+    engineId: 'sector.healthcare', requestId: 'verify-hc-default', inputs: HEALTHCARE,
+  });
+  check('healthcare execute (no apiVersion) -> 200', hcDef.status === 200, `status ${hcDef.status}: ${hcDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', hcDef.json?.engineVersion === '3.0.0', `got ${hcDef.json?.engineVersion}`);
+  check('  composite 82.5 / verdict Strong Buy', hcDef.json?.composite === 82.5 && hcDef.json?.verdict === 'Strong Buy', `got ${hcDef.json?.composite}/${hcDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', hcDef.json?.verificationStatus === 'VERIFIED', `got ${hcDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.healthcare_/.test(String(hcDef.json?.evidenceRef ?? '')), `got ${hcDef.json?.evidenceRef}`);
+
+  const hcV1 = await post('/api/engines/sector.healthcare/execute', {
+    apiVersion: '1.0', engineId: 'sector.healthcare', requestId: 'verify-hc-v1', inputs: HEALTHCARE,
+  });
+  check('healthcare execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', hcV1.status === 200 && hcV1.json?.engineVersion === '1.0.0', `status ${hcV1.status}, got ${hcV1.json?.engineVersion}`);
+
+  // 38. Healthcare company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const hcCompany = await request('/api/company/Healthcare');
+  check('GET /api/company/Healthcare -> 200', hcCompany.status === 200, `status ${hcCompany.status}`);
+  check('  decision 82.5 / Strong Buy', hcCompany.json?.decision?.composite === 82.5 && hcCompany.json?.decision?.verdict === 'Strong Buy', `got ${hcCompany.json?.decision?.composite}/${hcCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', hcCompany.json?.calibrationVersion === '3.0.0', `got ${hcCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR healthcare-2026-12-21)', hcCompany.json?.verificationNote === 'WITH LIMITATIONS (VR healthcare-2026-12-21)', `got ${hcCompany.json?.verificationNote}`);
+
+  const hcEvidence = await request('/api/evidence/Healthcare');
+  check('GET /api/evidence/Healthcare -> engineVersion 3.0.0, methodology IES-009 v3.0.0',
+    hcEvidence.status === 200 && hcEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && hcEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-009 v3.0.0',
+    `status ${hcEvidence.status}, got ${hcEvidence.json?.evidence?.provenance?.engineVersion}/${hcEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 82.5', hcEvidence.json?.evidence?.compositeScore === 82.5, `got ${hcEvidence.json?.evidence?.compositeScore}`);
+
+  // 39. Registry listing at apiVersion 3.0 shows healthcare VERIFIED 3.0.0.
+  const hcEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.healthcare');
+  check('GET /api/engines?apiVersion=3.0 -> healthcare 3.0.0 VERIFIED', hcEntry?.engineVersion === '3.0.0' && hcEntry?.verificationStatus === 'VERIFIED', `got ${hcEntry?.engineVersion}/${hcEntry?.verificationStatus}`);
+
+  // 40. Screener: Healthcare member at v3.0.0.
+  const hcFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Healthcare' || f?.frame?.sector === 'Healthcare');
+  check('POST /api/screener -> Healthcare member at engineVersion 3.0.0, conviction 82.5',
+    screen.status === 200 && JSON.stringify(hcFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(hcFrame ?? '').includes('82.5'),
+    `status ${screen.status}, frame: ${JSON.stringify(hcFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

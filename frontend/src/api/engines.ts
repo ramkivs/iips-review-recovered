@@ -100,6 +100,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' |
   'sector.consumer': '3.0',
   'sector.insurance': '3.0',
   'sector.capital-markets': '3.0',
+  'sector.healthcare': '3.0',
 };
 
 export function defaultApiVersionForEngine(engineId: string): '1.0' | '2.0' | '3.0' {
