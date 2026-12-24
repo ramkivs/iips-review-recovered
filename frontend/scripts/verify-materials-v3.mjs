@@ -51,6 +51,10 @@ const ENERGY = {
   productionGrowth: 4, liftingCost: 30, reserveReplacement: 1.1, ebitdaMargin: 32,
   revenueGrowth: 6, debtEbitda: 2.0, roce: 14, transitionMix: 15, fcfYield: 7, evEbitda: 5,
 };
+const TELECOM = {
+  'TL-001': 72, 'TL-002': 4500, 'TL-003': 15.2, 'TL-004': 38,
+  'TL-005': 8.5, 'TL-006': 12, 'TL-007': 28, 'TL-008': 4.2,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -107,7 +111,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -204,9 +208,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names Materials & Metals + Industrials + Energy + Utilities on v3.0.0',
+  check('GET /api/executive provenance names all five v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -286,6 +290,45 @@ async function main() {
   check('POST /api/screener -> Utilities member at engineVersion 3.0.0, conviction 75.4',
     screen.status === 200 && JSON.stringify(utFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(utFrame ?? '').includes('75.4'),
     `status ${screen.status}, frame: ${JSON.stringify(utFrame ?? '').slice(0, 300)}`);
+
+  // 21. Telecom direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const tlDef = await post('/api/engines/sector.telecom/execute', {
+    engineId: 'sector.telecom', requestId: 'verify-tl-default', inputs: TELECOM,
+  });
+  check('telecom execute (no apiVersion) -> 200', tlDef.status === 200, `status ${tlDef.status}: ${tlDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', tlDef.json?.engineVersion === '3.0.0', `got ${tlDef.json?.engineVersion}`);
+  check('  composite 70.3 / verdict Watch (51-A cap)', tlDef.json?.composite === 70.3 && tlDef.json?.verdict === 'Watch', `got ${tlDef.json?.composite}/${tlDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', tlDef.json?.verificationStatus === 'VERIFIED', `got ${tlDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.telecom_/.test(String(tlDef.json?.evidenceRef ?? '')), `got ${tlDef.json?.evidenceRef}`);
+
+  const tlV1 = await post('/api/engines/sector.telecom/execute', {
+    apiVersion: '1.0', engineId: 'sector.telecom', requestId: 'verify-tl-v1', inputs: TELECOM,
+  });
+  check('telecom execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', tlV1.status === 200 && tlV1.json?.engineVersion === '1.0.0', `status ${tlV1.status}, got ${tlV1.json?.engineVersion}`);
+
+  // 22. Telecommunications company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const tlCompany = await request('/api/company/Telecommunications');
+  check('GET /api/company/Telecommunications -> 200', tlCompany.status === 200, `status ${tlCompany.status}`);
+  check('  decision 70.3 / Watch', tlCompany.json?.decision?.composite === 70.3 && tlCompany.json?.decision?.verdict === 'Watch', `got ${tlCompany.json?.decision?.composite}/${tlCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', tlCompany.json?.calibrationVersion === '3.0.0', `got ${tlCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR telecom-2026-12-23 ...)', String(tlCompany.json?.verificationNote ?? '').startsWith('WITH LIMITATIONS (VR telecom-2026-12-23'), `got ${tlCompany.json?.verificationNote}`);
+
+  const tlEvidence = await request('/api/evidence/Telecommunications');
+  check('GET /api/evidence/Telecommunications -> engineVersion 3.0.0, methodology IES-016 v3.0.0',
+    tlEvidence.status === 200 && tlEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && tlEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-016 v3.0.0',
+    `status ${tlEvidence.status}, got ${tlEvidence.json?.evidence?.provenance?.engineVersion}/${tlEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 70.3', tlEvidence.json?.evidence?.compositeScore === 70.3, `got ${tlEvidence.json?.evidence?.compositeScore}`);
+
+  // 23. Registry listing at apiVersion 3.0 shows telecom VERIFIED 3.0.0.
+  const tlEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.telecom');
+  check('GET /api/engines?apiVersion=3.0 -> telecom 3.0.0 VERIFIED', tlEntry?.engineVersion === '3.0.0' && tlEntry?.verificationStatus === 'VERIFIED', `got ${tlEntry?.engineVersion}/${tlEntry?.verificationStatus}`);
+
+  // 24. Screener: Telecommunications member at v3.0.0.
+  const tlFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Telecommunications' || f?.frame?.sector === 'Telecommunications');
+  check('POST /api/screener -> Telecommunications member at engineVersion 3.0.0, conviction 70.3',
+    screen.status === 200 && JSON.stringify(tlFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(tlFrame ?? '').includes('70.3'),
+    `status ${screen.status}, frame: ${JSON.stringify(tlFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

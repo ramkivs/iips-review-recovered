@@ -38,6 +38,7 @@ import { MATERIALS_ENGINE_ID } from '../../../iips-platform/src/sector-engines/m
 import { INDUSTRIALS_ENGINE_ID } from '../../../iips-platform/src/sector-engines/industrials/IndustrialsEngine';
 import { ENERGY_ENGINE_ID } from '../../../iips-platform/src/sector-engines/energy/EnergyEngine';
 import { UTILITIES_ENGINE_ID } from '../../../iips-platform/src/sector-engines/utilities/UtilitiesEngine';
+import { TELECOM_ENGINE_ID } from '../../../iips-platform/src/sector-engines/telecom/TelecomEngine';
 import { CANONICAL_SCREEN_SECTORS } from '../../../iips-platform/src/sector-engines/cross-sector/screen/ScreenMemberInput';
 import { compareMembers, populationIdentity } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
 import type { CanonicalSector, PopulationMember } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
@@ -74,13 +75,13 @@ function readJson(req: http.IncomingMessage): Promise<unknown> {
 
 /**
  * App screener registry: sectors switched to their VERIFIED v3.0.0 hosts resolve at
- * their v3.0.0 entry (Materials & Metals, Industrials, Energy, Utilities —
+ * their v3.0.0 entry (Materials & Metals, Industrials, Energy, Utilities, Telecom —
  * owner-ordered per-sector switches, 2026-12-24); every other sector resolves
  * exactly as the producer's default registry does — Banking has no v3 entry and
  * never resolves here as v3. The producer's v3 opt-in host selection keys off
  * this resolution, fail-closed.
  */
-const APP_V3_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID]);
+const APP_V3_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID]);
 
 export const APP_SCREEN_REGISTRY: EngineRegistryLookup = Object.freeze({
   getEngine(engineId: string) {
