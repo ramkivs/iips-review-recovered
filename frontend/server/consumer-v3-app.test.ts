@@ -5,7 +5,8 @@
  *   - POST /api/engines/sector.consumer/execute with NO apiVersion -> v3.0.0
  *     (explicit '1.0' still honoured; other engines keep their own defaults)
  *   - GET /api/company + /api/evidence + /api/executive for Consumer report the live
- *     v3 reference scores (frozen baseline segment: luxury; D-3 capital-efficiency NA)
+ *     v3 reference scores (frozen baseline segment: luxury; PA 032 scores capital-
+ *     efficiency through CM-010-fcf-yield — fcfYield re-admitted 2026-12-24)
  *   - the governed screener producer resolves Consumer at v3.0.0 via the app registry
  *     override + the producer's v3 host map (evidence emission added in this switch)
  *   - VERIFIED WITH LIMITATIONS is carried honestly (verificationNote)
@@ -93,19 +94,20 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
 });
 
 describe('POST /api/engines/:engineId/execute — Consumer defaults to v3', () => {
-  it('no apiVersion -> v3.0.0 scores (composite 82.3, Strong Buy, VERIFIED) with an evidence ref', async () => {
+  it('no apiVersion -> v3.0.0 scores (composite 81.6, Strong Buy, VERIFIED) with an evidence ref', async () => {
     const { status, json } = await postExecute('sector.consumer', {
       engineId: 'sector.consumer', requestId: 'cs-v3-default', inputs: CONSUMER,
     });
     expect(status).toBe(200);
     expect(json.state).toBe('COMPLETED');
     expect(json.engineVersion).toBe('3.0.0');
-    expect(json.composite).toBe(82.3);
+    expect(json.composite).toBe(81.6);
     expect(json.verdict).toBe('Strong Buy');
     expect(json.verificationStatus).toBe('VERIFIED');
     expect(String(json.evidenceRef ?? '')).toMatch(/^ev_sector\.consumer_/);
-    expect(json.pillars).toMatchObject({ quality: 90, growth: 75, risk: 75, capitalEfficiency: 0, valuation: 60 });
-    expect((json.notApplicableFields as string[] | undefined) ?? []).toContain('capital-efficiency');
+    expect(json.pillars).toMatchObject({ quality: 90, growth: 75, risk: 75, capitalEfficiency: 75, valuation: 60 });
+    // PA 032 / PA-PH-A-03 §9.1(7): fcfYield (4 -> CM-010 band 75) is scored again — nothing is NA.
+    expect((json.notApplicableFields as string[] | undefined) ?? []).toEqual([]);
   }, 30000);
 
   it('explicit apiVersion 1.0 still answers from v1.0.0 (no silent swap)', async () => {
@@ -129,13 +131,13 @@ describe('Consumer reference surface scores on v3.0.0', () => {
   it('GET /api/company reports the live v3 decision, pillars and limitations note', async () => {
     const body = await getJson('/api/company/Consumer');
     const decision = body.decision as { verdict: string; composite: number };
-    expect(decision.composite).toBe(82.3);
+    expect(decision.composite).toBe(81.6);
     expect(decision.verdict).toBe('Strong Buy');
     expect(body.calibrationVersion).toBe('3.0.0');
     expect((body.provenance as { dataSource: string }).dataSource).toContain('certified v3.0.0 platform');
     expect(body.verificationNote).toBe('WITH LIMITATIONS (VR v2)');
     const pillars = body.pillars as Record<string, number>;
-    expect(pillars).toMatchObject({ quality: 90, growth: 75, risk: 75, profitability: 85.5, capitalEfficiency: 0, valuation: 60 });
+    expect(pillars).toMatchObject({ quality: 90, growth: 75, risk: 75, profitability: 85.5, capitalEfficiency: 75, valuation: 60 });
     const inputs = body.inputs as Array<{ key: string; value: unknown }>;
     expect(inputs).toContainEqual({ key: 'segment', value: 'luxury' });
   }, 60000);
@@ -146,7 +148,7 @@ describe('Consumer reference surface scores on v3.0.0', () => {
       compositeScore: number; calibrationVersion: string;
       provenance: { engineVersion: string; methodologyVersion: string; verificationNote?: string };
     };
-    expect(evidence.compositeScore).toBe(82.3);
+    expect(evidence.compositeScore).toBe(81.6);
     expect(evidence.calibrationVersion).toBe('3.0.0');
     expect(evidence.provenance.engineVersion).toBe('3.0.0');
     expect(evidence.provenance.methodologyVersion).toBe('IES-013 v3.0.0');
@@ -157,7 +159,7 @@ describe('Consumer reference surface scores on v3.0.0', () => {
     const body = await getJson('/api/executive');
     const decisions = body.decisions as Array<{ sector: string; verdict: string; composite: number }>;
     const consumer = decisions.find((d) => d.sector === 'Consumer');
-    expect(consumer).toMatchObject({ composite: 82.3, verdict: 'Strong Buy' });
+    expect(consumer).toMatchObject({ composite: 81.6, verdict: 'Strong Buy' });
     const provenance = body.provenance as { dataSource: string };
     expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
@@ -165,13 +167,13 @@ describe('Consumer reference surface scores on v3.0.0', () => {
 });
 
 describe('governed screener — Consumer member produced at v3.0.0', () => {
-  it('producer provenance/member show 3.0.0 + 82.3 with evidence; Banking stays 1.0.0', async () => {
+  it('producer provenance/member show 3.0.0 + 81.6 with evidence; Banking stays 1.0.0', async () => {
     const produced = produceScreenMembers(buildGovernedProducerRequests());
     const consumer = produced.find((m) => m.provenance.sector === 'Consumer');
     expect(consumer?.provenance.engineVersion).toBe('3.0.0');
     expect(consumer?.provenance.calibrationVersion).toBe('3.0.0');
     expect(consumer?.memberInput.engineVersion).toBe('3.0.0');
-    expect(consumer?.memberInput.conviction).toBe('82.3');
+    expect(consumer?.memberInput.conviction).toBe('81.6');
     expect(consumer?.memberInput.quality).toBe('90');
     expect(consumer?.evidenceId ?? consumer?.memberInput.evidenceId).toBeTruthy();
     const banking = produced.find((m) => m.provenance.sector === 'Banking');
