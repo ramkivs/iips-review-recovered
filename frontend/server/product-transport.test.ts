@@ -148,7 +148,7 @@ describe('Product transport (E2E Product HTTP)', () => {
     expect(body.decisions.length).toBe(13);
     expect(body.provenance.freshness).toBe('SNAPSHOT');
     expect(body.provenance.calibratedAt).toBe('2026-08-09T00:00:00.000Z');
-    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3\.0\.0/);
+    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3\.0\.0/);
     expect(body.provenance.transportSemantics).toMatch(/1:1 mapping/);
     const sectors = body.decisions.map((d) => d.sector);
     // All 13 certified sectors present
@@ -323,6 +323,12 @@ describe('Product transport (E2E Product HTTP)', () => {
 // avgConviction 73 -> 73.6), so the six hashes below are re-pinned. Banking
 // company hash unchanged (f58fc01d...); dump diff touched only Healthcare +
 // downstream aggregates.
+// Hospitality v3 app switch (2026-12-24, re-pin): Hospitality now scores on the
+// v3.0.0 host (78 Buy vs 79 on v1, cal 3.1.0; demandRevpar 85.5 -> 90,
+// profitability 90 -> 84, capitalRisk 79.5 -> 75; avgConviction 73.6 -> 73.5,
+// avgRisk 66.7 -> 66.3), so the six hashes below are re-pinned. Banking company
+// hash unchanged (f58fc01d...); dump diff touched only Hospitality + downstream
+// aggregates.
 // Insurance v3 app switch (2026-12-24, re-pin): Insurance now scores on the v3.0.0
 // host (73.2 Buy vs 72.3 on v1; underwriting 72.2 -> 75 through the LIVE governed
 // CSIP axis mapping — quality <- underwriting, risk <- solvency; avgQuality
@@ -367,13 +373,13 @@ describe('Stage A strict import closure — unchanged certified reference values
     return hash({ ...(dto as object), provenance: { ...provenance, dataSource: `certified v2.0 platform (${captured}) ${overBaseline} inputs` } });
   };
   it('preserves complete reference and CSIP bytes against the starting baseline', () => {
-    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('2e51edf03bab611eaa3629d6588cd501b5202c82c5f699edb6c71be099b1949e');
-    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('55575332e728d97228711cc5ed33fc4f191a82900745ad60d7e91391f644f8ae');
-    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('b4459581d22d71d805b61e7ea8b1b8abd030e7af00f7f0e6a4bfe1d34d29f588');
-    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('03ea2647d589a1a95fce46a31aae48dbd6710a861813cb628c8012bf6a852fd2');
+    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('cee07faee512adbfdf0b1d64fbf5585229b2f8416e4b943c265ab15a7678c795');
+    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('b0352105096a0d0589defdd6dcd0b5910f341d4bcb629560f56fe4057419b8e2');
+    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('f7b272bfffb75a94a5483ddc077ee772fd89f641f84e7e591b8a701db2f4688a');
+    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('8b9561c0a34cef5abdff09b63e9a88d609ad138273b001d0dd7794afcc56b977');
     expect(hashAsCaptured(computeCertifiedCompany('Banking'), `${V1} (not V3-verified)`, 'frozen sector engine')).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
     const platform = computeCertifiedPlatform();
-    expect(hash(platform.engineOutputs)).toBe('c785ee01d12ed86486cf003e1f69904702c70ef1c2eea472c9c6dc83a1c3d6a4');
-    expect(hash(platform.csip)).toBe('28a76e2edeaa16e6f15322e6f9bad877544da4abb557ff95891ec968976f0aab');
+    expect(hash(platform.engineOutputs)).toBe('ab20c4591d0883175fc7c75de2287a70164a85bc666e53c6f3d6f3feef8e45e1');
+    expect(hash(platform.csip)).toBe('11662305616a7c0e9fd513e1b1770d09ed7be4446de34b8195aebd70da41fedf');
   });
 });

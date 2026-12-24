@@ -75,7 +75,7 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [INSURANCE_ENGINE_ID]: () => new InsuranceEngineV3(),
   [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngineV3(),
   [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngineV3(),
-  [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngine(),
+  [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngineV3(),
   [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
   [UTILITIES_ENGINE_ID]: () => new UtilitiesEngineV3(),
   [CONSUMER_ENGINE_ID]: () => new ConsumerEngineV3(),
@@ -85,8 +85,8 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
   // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
   // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
-  // Consumer, Insurance, Capital Markets, Healthcare 2026-12-24); every other
-  // sector keeps its v1.0.0 engine until its own switch.
+  // Consumer, Insurance, Capital Markets, Healthcare, Hospitality 2026-12-24);
+  // every other sector keeps its v1.0.0 engine until its own switch.
   // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
@@ -215,10 +215,10 @@ const GOLDEN_PILLARS = loadGoldenPillars();
  * 2026-12-24); Insurance (IES-007, 2026-12-24); Capital Markets (IES-008,
  * 2026-12-24).
  */
-const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID]);
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID]);
 
 /** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
-const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0';
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0';
 
 /**
  * Honest limitations note for a migrated sector: the governed registry's readiness
@@ -654,7 +654,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';

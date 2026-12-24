@@ -73,6 +73,11 @@ const CAPITAL_MARKETS = {
 const HEALTHCARE = {
   'HC-001': 85, 'HC-002': 18000, 'HC-004': 28, 'HC-005': 15, 'HC-007': 45,
 };
+const HOSPITALITY = {
+  id: 'HP-001', businessModel: 'owned', occupancy: 78, adr: 12000, revpar: 9360,
+  revparGrowth: 12, gopMargin: 40, ebitdaMargin: 32, feeMix: 10,
+  demandQualityMix: 70, debtEbitda: 3, roic: 12,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -129,7 +134,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets + Healthcare) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets + Healthcare + Hospitality) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -226,9 +231,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all nine v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all ten v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -505,6 +510,45 @@ async function main() {
   check('POST /api/screener -> Healthcare member at engineVersion 3.0.0, conviction 82.5',
     screen.status === 200 && JSON.stringify(hcFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(hcFrame ?? '').includes('82.5'),
     `status ${screen.status}, frame: ${JSON.stringify(hcFrame ?? '').slice(0, 300)}`);
+
+  // 41. Hospitality direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const hospDef = await post('/api/engines/sector.hospitality/execute', {
+    engineId: 'sector.hospitality', requestId: 'verify-hosp-default', inputs: HOSPITALITY,
+  });
+  check('hospitality execute (no apiVersion) -> 200', hospDef.status === 200, `status ${hospDef.status}: ${hospDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', hospDef.json?.engineVersion === '3.0.0', `got ${hospDef.json?.engineVersion}`);
+  check('  composite 78 / verdict Buy', hospDef.json?.composite === 78 && hospDef.json?.verdict === 'Buy', `got ${hospDef.json?.composite}/${hospDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', hospDef.json?.verificationStatus === 'VERIFIED', `got ${hospDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.hospitality_/.test(String(hospDef.json?.evidenceRef ?? '')), `got ${hospDef.json?.evidenceRef}`);
+
+  const hospV1 = await post('/api/engines/sector.hospitality/execute', {
+    apiVersion: '1.0', engineId: 'sector.hospitality', requestId: 'verify-hosp-v1', inputs: HOSPITALITY,
+  });
+  check('hospitality execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', hospV1.status === 200 && hospV1.json?.engineVersion === '1.0.0', `status ${hospV1.status}, got ${hospV1.json?.engineVersion}`);
+
+  // 42. Hospitality company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const hospCompany = await request('/api/company/Hospitality');
+  check('GET /api/company/Hospitality -> 200', hospCompany.status === 200, `status ${hospCompany.status}`);
+  check('  decision 78 / Buy', hospCompany.json?.decision?.composite === 78 && hospCompany.json?.decision?.verdict === 'Buy', `got ${hospCompany.json?.decision?.composite}/${hospCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.1.0', hospCompany.json?.calibrationVersion === '3.1.0', `got ${hospCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR v4 8f98a777…)', hospCompany.json?.verificationNote === 'WITH LIMITATIONS (VR v4 8f98a777…)', `got ${hospCompany.json?.verificationNote}`);
+
+  const hospEvidence = await request('/api/evidence/Hospitality');
+  check('GET /api/evidence/Hospitality -> engineVersion 3.0.0, methodology IES-010 v3.0.0',
+    hospEvidence.status === 200 && hospEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && hospEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-010 v3.0.0',
+    `status ${hospEvidence.status}, got ${hospEvidence.json?.evidence?.provenance?.engineVersion}/${hospEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 78', hospEvidence.json?.evidence?.compositeScore === 78, `got ${hospEvidence.json?.evidence?.compositeScore}`);
+
+  // 43. Registry listing at apiVersion 3.0 shows hospitality VERIFIED 3.0.0.
+  const hospEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.hospitality');
+  check('GET /api/engines?apiVersion=3.0 -> hospitality 3.0.0 VERIFIED', hospEntry?.engineVersion === '3.0.0' && hospEntry?.verificationStatus === 'VERIFIED', `got ${hospEntry?.engineVersion}/${hospEntry?.verificationStatus}`);
+
+  // 44. Screener: Hospitality member at v3.0.0.
+  const hospFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Hospitality' || f?.frame?.sector === 'Hospitality');
+  check('POST /api/screener -> Hospitality member at engineVersion 3.0.0, conviction 78',
+    screen.status === 200 && JSON.stringify(hospFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(hospFrame ?? '').includes('78'),
+    `status ${screen.status}, frame: ${JSON.stringify(hospFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;
