@@ -115,6 +115,19 @@ test("execute apiVersion '3.0' on sector.hospitality runs the v3 plugin end to e
   assert.deepEqual(res.notApplicableFields, [], 'every banded input was supplied');
 });
 
+test('the v3 host emits an authoritative evidenceRef (GDS-09, same pattern as the other v3 hosts)', () => {
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.hospitality',
+    requestId: 'wave1b-hosp-v3-evidence',
+    inputs: FULL_INPUT,
+  });
+  assert.equal(res.state, 'COMPLETED');
+  assert.equal(typeof res.evidenceRef, 'string');
+  assert.match(String(res.evidenceRef), /^ev_sector\.hospitality_/);
+  assert.equal(res.provenance.evidenceId, res.evidenceRef);
+});
+
 test("execute '3.0' is deterministic: identical request, identical governed output", () => {
   const request = {
     apiVersion: '3.0' as const,

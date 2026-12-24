@@ -169,11 +169,14 @@ describe('Screener transport (governed composition)', () => {
 // Healthcare v3 app switch (2026-12-24, re-pin): the Healthcare member is now
 // produced by the v3.0.0 host (conviction 82.5 vs 75.5 on v1, engine/calibration
 // 3.0.0); dump diff proved only that member changed.
+// Hospitality v3 app switch (2026-12-24, re-pin): the Hospitality member is now
+// produced by the v3.0.0 host (conviction 78 vs 79 on v1, engine 3.0.0 /
+// calibration 3.1.0); dump diff proved only that member changed.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '281e51e4816c95febd01a993134e8a6a03e2bc7b40aa2a3316ad1090d4ae9f48'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '40bd106e708e218ae5ee4229851000c6cbaadcd874398683e158d19056ce9962'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, '43f3587116458dffdb80d4836f565e875fb1222f9936e5147456541c46400dae'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, 'bc8348f2429a86dd3c042445f56c56530a4a1330bf61f3c10b2da4f22c62a953'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, 'dcfb7993593bfd4235af8fd014af1b7e174726eb4c233a42c882f71d66e4c39f'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, '41e2c135875cfab65611dd6a6624fc9dd4a3e1518be08054ddff48453990b4b2'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);

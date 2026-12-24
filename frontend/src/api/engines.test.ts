@@ -18,9 +18,10 @@ describe('resolveExecuteApiVersion', () => {
     expect(resolveExecuteApiVersion('sector.insurance')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.capital-markets')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.healthcare')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.hospitality')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.banking')).toBe('1.0');
     expect(resolveExecuteApiVersion('sector.auto')).toBe('1.0');
-    expect(resolveExecuteApiVersion('sector.hospitality')).toBe('1.0');
+    expect(resolveExecuteApiVersion('sector.technology')).toBe('1.0');
   });
 
   it('always honours an explicit version', () => {
