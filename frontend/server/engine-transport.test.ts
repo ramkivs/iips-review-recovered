@@ -101,6 +101,17 @@ describe('Engine transport (E2E-025 HTTP)', () => {
     expect(body.provenance.deterministic).toBe(true);
   });
 
+  it('POST /api/engines/sector.materials/execute with no apiVersion defaults to v3.0.0', async () => {
+    const input = { subsegment: 'steel', archetype: 'integrated', 'MM-001': 65, 'MM-002': 3200, 'MM-003': 16, 'MM-004': 16, 'MM-005': 2.5, 'MM-006': 20, 'MM-008': 6 } as Record<string, unknown>;
+    const { status, json } = await request('POST', '/api/engines/sector.materials/execute', { engineId: 'sector.materials', requestId: 'mat-default', inputs: input });
+    expect(status).toBe(200);
+    const body = json as { state: string; engineVersion: string; composite: number; verdict: string };
+    expect(body.state).toBe('COMPLETED');
+    expect(body.engineVersion).toBe('3.0.0');
+    expect(body.composite).toBe(79.5);
+    expect(body.verdict).toBe('Buy');
+  });
+
   it('POST with unsupported apiVersion → 422', async () => {
     const { status } = await request('POST', '/api/engines/sector.technology/execute', { apiVersion: '2.0', engineId: 'sector.technology', requestId: 'x', inputs: {} });
     expect(status).toBe(422);

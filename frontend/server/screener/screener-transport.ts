@@ -27,10 +27,14 @@ import { ScreenDefinition, ScreenDefinitionError } from '../../../iips-platform/
 import { executeScreen, ScreenExecutionError } from '../../../iips-platform/src/sector-engines/cross-sector/screen/ScreenExecution';
 import {
   produceScreenMembers,
+  DEFAULT_ENGINE_REGISTRY,
   GOLDEN_BASELINE_IDENTITIES_BY_SECTOR,
   ScreenProducerError,
+  type EngineRegistryLookup,
   type ScreenProducerRequest,
 } from '../../../iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter';
+import { getEngineEntryV3 } from '../../../iips-platform/src/integration/EngineRegistry';
+import { MATERIALS_ENGINE_ID } from '../../../iips-platform/src/sector-engines/materials/MaterialsEngine';
 import { CANONICAL_SCREEN_SECTORS } from '../../../iips-platform/src/sector-engines/cross-sector/screen/ScreenMemberInput';
 import { compareMembers, populationIdentity } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
 import type { CanonicalSector, PopulationMember } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
@@ -66,6 +70,23 @@ function readJson(req: http.IncomingMessage): Promise<unknown> {
 }
 
 /**
+ * App screener registry: Materials & Metals resolves at the VERIFIED v3.0.0 entry
+ * (owner instruction, 2026-12-24 — the app uses v3 for Materials, starting there);
+ * every other sector resolves exactly as the producer's default registry does.
+ * The producer's v3 opt-in host selection keys off this resolution, fail-closed.
+ */
+export const APP_SCREEN_REGISTRY: EngineRegistryLookup = Object.freeze({
+  getEngine(engineId: string) {
+    return engineId === MATERIALS_ENGINE_ID
+      ? getEngineEntryV3(engineId)
+      : DEFAULT_ENGINE_REGISTRY.getEngine(engineId);
+  },
+  getEngineForSector(sectorFamily: string) {
+    return DEFAULT_ENGINE_REGISTRY.getEngineForSector?.(sectorFamily);
+  },
+});
+
+/**
  * Build the 13 governed producer requests: baseline sector + engine + frozen inputs from
  * the executive composition, caller-bound company identity from the governed GDS-07
  * golden table. Any unresolvable sector fails closed (governed population incomplete).
@@ -82,6 +103,7 @@ export function buildGovernedProducerRequests(): readonly ScreenProducerRequest[
       companyId,
       referenceId: companyId,
       inputs: resolved.inputs as Record<string, unknown>,
+      registry: APP_SCREEN_REGISTRY,
     };
   });
 }

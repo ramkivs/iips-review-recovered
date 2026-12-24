@@ -276,9 +276,9 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
   const waivedFields = engine.fields
     .filter((field) => field.outcome === 'WAIVED')
     .map((field) => field.field);
-  // v1.0.0 has no way to be told, and its digests must not change.
+  // Earlier versions are not told, and their digests must not change.
   const notApplicableFields =
-    profile.engineVersion === '1.0.0'
+    profile.engineVersion !== '3.0.0'
       ? []
       : engine.fields
           .filter((field) => field.requirement === 'REQUIRED' && field.outcome === 'NOT_APPLICABLE')

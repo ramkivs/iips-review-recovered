@@ -19,7 +19,7 @@ import { fetchCompanyData, type CompanyData } from '../../api/company';
 import { fetchEvidenceData, type EvidenceData } from '../../api/evidence';
 import { fetchReplayData, type ReplayData } from '../../api/replay';
 import { fetchDecisionMatrixData, type DecisionMatrixData, type MatrixCompany } from '../../api/decisionMatrix';
-import { fetchEngines, type EngineListData, type EngineRegistryEntry } from '../../api/engines';
+import { fetchEngines, defaultApiVersionForEngine, type EngineListData, type EngineRegistryEntry } from '../../api/engines';
 import { CompanyHeader } from '../../components/company/CompanyHeader';
 import { MetricGroup, MetricCard, DataTable } from '../../components/data/DataComponents';
 import { EvidenceCard } from '../../components/evidence/EvidenceComponents';
@@ -52,16 +52,27 @@ async function fetchAllSectorData(sector: string): Promise<SectorSurfaceData> {
     fetchEngines(),
   ]);
 
-  const engine = engines.engines.find(
+  let engine = engines.engines.find(
     e => e.sectorFamily.toLowerCase() === sector.toLowerCase(),
   );
   if (!engine) throw new Error(`engine registry has no entry for sector: ${sector}`);
+
+  // The sector scores on its default apiVersion generation (Materials & Metals: '3.0'),
+  // so the header identity (engineVersion / calibration) must come from that generation's
+  // registry listing — not the '1.0' listing fetched above.
+  let enginesData = engines;
+  const currentEngine: EngineRegistryEntry = engine;
+  const preferredApiVersion = defaultApiVersionForEngine(currentEngine.engineId);
+  if (preferredApiVersion !== '1.0') {
+    enginesData = await fetchEngines('', preferredApiVersion);
+    engine = enginesData.engines.find(e => e.engineId === currentEngine.engineId) ?? currentEngine;
+  }
 
   const matrixRow = matrix.companies.find(
     c => c.sector.toLowerCase() === sector.toLowerCase(),
   ) ?? null;
 
-  return { sector, engine, company, evidence, replay, matrix, matrixRow, engines };
+  return { sector, engine, company, evidence, replay, matrix, matrixRow, engines: enginesData };
 }
 
 /**

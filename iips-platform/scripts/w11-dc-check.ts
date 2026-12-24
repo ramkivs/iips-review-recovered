@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildPinManifestCurrentV22, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV24, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
@@ -70,10 +70,10 @@ if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{
 /* PA-W11-VER-02: Revision 11 pins 25 files (24 from Revision 9 plus hospitality-calibration-3.1.0.json).
  * Asserted against the live manifest rather than a second literal, so a generation that adds a pin
  * cannot leave a stale count behind here. */
-check('the guard now pins thirty-four files (Revision 23)', Object.keys(a13Pins).length === 34, String(Object.keys(a13Pins).length));
+check('the guard now pins thirty-eight files (Revision 25)', Object.keys(a13Pins).length === 38, String(Object.keys(a13Pins).length));
 check('the guard pin count equals the live manifest membership',
-  Object.keys(a13Pins).length === buildPinManifestCurrentV22().entries.length,
-  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV22().entries.length}`);
+  Object.keys(a13Pins).length === buildPinManifestCurrentV24().entries.length,
+  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV24().entries.length}`);
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
@@ -169,17 +169,17 @@ check('tracker records that no row moved', /zero rows move|no row moved|No row m
 check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
 const registry = read(REGISTRY);
-/* W11-DL / PA-W11-DK-01 D-2: the registry now carries eleven v3.0.0 entries (three original + Wave-3 four + materials + auto + telecom + technology).
+/* W11-DL / PA-W11-DK-01 D-2: the registry carries twelve v3.0.0 entries (three original + Wave-3 four + materials + auto + telecom + industrials + technology).
  * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and none is certified or routable. */
-check('registry carries exactly eleven v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 11);
-check('the eleven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 11 && /EngineRegistryEntryV3/.test(registry));
-check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 11);
+check('registry carries exactly twelve v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12);
+check('the twelve v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12 && /EngineRegistryEntryV3/.test(registry));
+check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 12);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
- * (VR capital-markets-2026-12-22, Rev 8) — eleven entries remain PENDING (8 v2 + 3 v3:
- * insurance / utilities / energy). */
-check('eight entries remain PENDING_VERIFICATION (8 v2 + 0 v3; all eleven v3 engines VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
-check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 19);
+ * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;
+ * industrials flipped VERIFIED WITH LIMITATIONS via VR industrials-2026-12-24, SS16.675). */
+check('eight entries remain PENDING_VERIFICATION (8 v2; the twelve v3 engines VERIFIED via their VRs, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
+check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 20);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
 /* Report ------------------------------------------------------------------ */

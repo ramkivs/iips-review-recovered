@@ -30,7 +30,7 @@ for (const key of Object.keys(registry)) {
 }
 require.cache[registryPath]!.exports = patched;
 const execution = require('../../src/investment/execution') as typeof import('../../src/investment/execution');
-const { certifiedEngineExecutor, executeIssuerEngine, executePortfolioEngines, prepareEngineExecution, routeEngine } = execution;
+const { versionAwareEngineExecutor, executeIssuerEngine, executePortfolioEngines, prepareEngineExecution, routeEngine } = execution;
 
 function withV3SwitchedOn<T>(change: Record<string, unknown>, run: () => T): T {
   v3Lookup = (engineId) => {
@@ -243,7 +243,7 @@ function dispatchV3(target: Case) {
   const plan = prepareV3(target);
   assert.equal(plan.kind, 'PREPARED', JSON.stringify(plan));
   if (plan.kind !== 'PREPARED') throw new Error('unreachable');
-  const outcome = certifiedEngineExecutor().execute({
+  const outcome = versionAwareEngineExecutor().execute({
     engineId: plan.engineId,
     requestId: plan.requestId,
     inputs: plan.inputs,
@@ -256,7 +256,7 @@ function dispatchV3(target: Case) {
 const HOLDING = { holdingIndex: 0, securityId: SECURITY, isin: 'IN0000000155', series: 'EQ', issuerId: ISSUER, identityState: 'RESOLVED', resolutionBasis: 'ISIN', assessable: true, reason: null, weightPercentage: 100 } as const;
 const PORTFOLIO = { portfolioId: 'pf-route', revision: 1, readSource: 'synthetic', observedAt: '2026-04-01T00:00:00Z', holdings: [HOLDING] } as const;
 
-function run({ content, asOf }: Case, engineVersions?: EngineVersionSelection, executor?: ReturnType<typeof certifiedEngineExecutor>) {
+function run({ content, asOf }: Case, engineVersions?: EngineVersionSelection, executor?: ReturnType<typeof versionAwareEngineExecutor>) {
   return executePortfolioEngines({
     content, asOf, policy: POLICY, portfolio: PORTFOLIO,
     ...(engineVersions === undefined ? {} : { engineVersions }),
@@ -280,8 +280,8 @@ describe('W-R5 route — as shipped, every 3.0.0 engine is off', () => {
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('all eleven 3.0.0 engines are refused by name', () => {
-    assert.equal(V3_IDS.length, 11);
+  test('all twelve 3.0.0 engines are refused by name', () => {
+    assert.equal(V3_IDS.length, 12);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       assert.equal(route.ok, false);
@@ -300,7 +300,7 @@ describe('W-R5 route — as shipped, every 3.0.0 engine is off', () => {
   });
 
   test('a version or engine that does not exist is refused, not run on 1.0.0', () => {
-    for (const engineId of ['sector.banking', 'sector.industrials']) {
+    for (const engineId of ['sector.banking', 'sector.unknown']) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       assert.equal(route.ok ? null : route.code, 'ENGINE_VERSION_UNKNOWN');
     }
@@ -311,6 +311,15 @@ describe('W-R5 route — as shipped, every 3.0.0 engine is off', () => {
     const typo = run(TECH, { 'sector.tecnology': '3.0.0' });
     assert.equal(typo.executions.length, 0);
     assert.equal(typo.refusals[0]?.code, 'ENGINE_VERSION_UNKNOWN');
+  });
+
+  test('a caller-supplied v3 profile set is scored by the v3 engine, never by 1.0.0 under a 3.0.0 label', () => {
+    const request = { content: MANAGER.content, issuerId: ISSUER, asOf: MANAGER.asOf, portfolio: PORTFOLIO, holding: HOLDING, policy: POLICY, profiles: TRACKED_ENGINE_PROFILES_V3 };
+    const { record, refusal } = executeIssuerEngine(request as never);
+    assert.equal(refusal, null);
+    assert.equal(record?.engineVersion, '3.0.0');
+    assert.equal((record?.output.provenance as { engineVersion?: string } | null)?.engineVersion, '3.0.0');
+    assert.equal(executeIssuerEngine({ ...request, engineVersions: {} } as never).refusal?.code, 'ENGINE_VERSION_UNKNOWN');
   });
 
   test('selecting a version for another sector leaves this holding alone', () => {
@@ -427,7 +436,7 @@ describe('W-R5 route — behaviour once an engine is switched on (registry looku
   test('an issuer 3.0.0 cannot score is refused, not scored by 1.0.0', () => {
     const noMargin = { ...TECH, content: { ...TECH.content, operatingMetrics: TECH.content.operatingMetrics.filter((record) => record.metricId !== 'TM_GROSS_MARGIN_PCT') } };
     const seen: (string | undefined)[] = [];
-    const real = certifiedEngineExecutor();
+    const real = versionAwareEngineExecutor();
     const report = withV3SwitchedOn({}, () => run(noMargin, ask, { execute: (request) => { seen.push(request.engineVersion); return real.execute(request); } }));
     assert.equal(report.executions.length, 0);
     assert.equal(report.refusals[0]?.code, 'QUALIFICATION_NOT_QUALIFIED');

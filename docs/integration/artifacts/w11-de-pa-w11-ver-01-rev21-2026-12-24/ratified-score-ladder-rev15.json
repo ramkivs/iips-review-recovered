@@ -11,6 +11,7 @@
       "PA-W11-SCORE-08",
       "PA-W11-SCORE-09",
       "User decision — defaults approved 2026-12-23",
+      "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
       "User decision, 2026-12-23"
     ],
     "laddersMatchEmitted": true,
@@ -24,7 +25,7 @@
     ]
   },
   "date": "2026-12-04",
-  "digest": "5b9a39fdd5cbd1004e60a9df0a8ff24698c20cae5ad285242978c4bd5fb86698",
+  "digest": "b3985d8a9697ea14f5a12d97d1354829e0b3e000d11001d31902423b57fe37f4",
   "engines": [
     {
       "authorityInstrument": "PA-W11-SCORE-01",
@@ -1777,6 +1778,251 @@
         55,
         60,
         68.4,
+        75,
+        90
+      ]
+    },
+    {
+      "authorityInstrument": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
+      "calibrationFile": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "IndustrialsScoreEngineV3",
+      "engineId": "sector.industrials",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "IM-001",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revenueGrowth"
+          ],
+          "metricId": "IM-002",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            5,
+            10
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "IM-003",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.5,
+            2.5,
+            3.5
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "evEbitda"
+          ],
+          "metricId": "IM-004",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            12,
+            16
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roce"
+          ],
+          "metricId": "IM-005",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "backlog"
+          ],
+          "metricId": "IM-006",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "aftermarketShare"
+          ],
+          "metricId": "IM-008",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            30,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "fcfYield"
+          ],
+          "metricId": "IM-009",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "orderGrowth"
+          ],
+          "metricId": "IM-010",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0,
+            5,
+            10
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "operatingMargin"
+          ],
+          "metricId": "IM-011",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            10,
+            18,
+            28
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "projectRiskExposure"
+          ],
+          "metricId": "IM-012",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            30,
+            50
+          ]
+        }
+      ],
+      "posture": {
+        "assumptions": [
+          "Generation clone of v2.0.0 (PA-B4-NA-04 carried forward): bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping are identical to industrials-calibration-2.0.0; only the header (profile/version/program/contractVersion) and this governance block differ. The v3.0.0 loader deep-compares the carried sections against the pinned v2.0.0 JSON and refuses drift.",
+          "aftermarketShare and projectRiskExposure remain ALWAYS required (no NOT_APPLICABLE path); backlog NOT_APPLICABLE only for transportation. Governance-waiver treatment (GOV-WAIVER-02) is a qualification-layer declaration, not a calibration property."
+        ],
+        "authority": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (audit W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23 §9): IES-014 v3.0.0 built as a generation clone of v2.0.0 under PA-W11-VER-01 at PENDING_VERIFICATION; gate enrolment held (Phase 2V C6). No live qualification or routing is authorised by this file.",
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "ratification": {
+        "form": "governance.authority (no ratification block in calibration)",
+        "instrument": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ]
+      },
+      "ratifiedScores": [
+        30,
+        40,
+        55,
+        60,
         75,
         90
       ]

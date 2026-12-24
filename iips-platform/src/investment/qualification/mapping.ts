@@ -2310,6 +2310,17 @@ const INDUSTRIALS_FIELDS_V2: readonly FieldDeclaration[] = INDUSTRIALS_FIELDS.ma
   }
 });
 
+/**
+ * Industrials `v3.0.0` field declarations (Wave 4 Order 9 Rev 2 D1 flip, Phase 2V C3).
+ * The v3.0.0 generation is a methodology clone of v2.0.0 (PA-B4-NA-04): every
+ * declaration — including the four tracker-amber fields and the ALWAYS-required
+ * `aftermarketShare` / `projectRiskExposure` treatment — is carried over with ZERO
+ * deltas. This alias makes that identity structural, not editorial: any future
+ * v3-specific amendment must replace it with an explicit map (as V2 did over V1)
+ * and update the zero-delta assertion in `kec1Waiver.test.ts`.
+ */
+const INDUSTRIALS_FIELDS_V3: readonly FieldDeclaration[] = INDUSTRIALS_FIELDS_V2;
+
 /* ============================================================= INSURANCE ==== */
 
 const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
@@ -3852,6 +3863,7 @@ const FIELDS_V3 = {
       },
     },
   }),
+  'sector.industrials': INDUSTRIALS_FIELDS_V3,
   'sector.auto': fieldsV3(AUTO_FIELDS_V2, {
     drop: ['AU-007'],
     add: [selectorRow('segment', 'Auto segment', ['oem', 'supplier'], 'v3.0.0 has no default segment. An alias such as tier-1 is refused.')],

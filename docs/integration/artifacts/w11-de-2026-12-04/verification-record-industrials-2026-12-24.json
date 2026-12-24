@@ -1,0 +1,229 @@
+{
+  "templateId": "PA-W11-VER-01-VR",
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 20,
+  "engineId": "sector.industrials",
+  "candidate": {
+    "sha": "ca94ad4702fa51bff346ddbfbbcbe246d1084968",
+    "acceptanceDigest": "03f3384050bad5675dd110000403532c093337a3518a8e5616fb4bd2cfa5720f",
+    "ladderDigest": "14abeb8beb403af79376291c34d3d6ce2f89d24b65b942ff6c2aead04a296395",
+    "manifestDigest": "c1308fc555960800133b8c0dfddd4ceb2764b01a84fea017fc39386f5809f972",
+    "frozenAt": "2026-12-24",
+    "frozenBy": "Principal / Program Authority (Ramki)"
+  },
+  "entry": [
+    {
+      "id": "E-01",
+      "satisfied": true,
+      "criterion": "Acceptance evidence reproduces and is clean",
+      "finding": "Acceptance Revision 16 rebuilds: 121 of 121 criteria pass.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-acceptance-evidence-rev16.json"
+    },
+    {
+      "id": "E-02",
+      "satisfied": true,
+      "criterion": "A13 manifest reproduces and the pins hold",
+      "finding": "Manifest Revision 24 rebuilds and all 35 pins match the tree.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json"
+    },
+    {
+      "id": "E-03",
+      "satisfied": true,
+      "criterion": "The engine's scores stand under a cited score instrument",
+      "finding": "The Industrials ladder is ratified by the user decision — Wave 4 Order 9 Rev 2 D1 flip (2026-12-23). Declared and emitted scores are the same set: 40, 60, 75, 90.",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ratified-score-ladder-rev14.json"
+    },
+    {
+      "id": "E-04",
+      "satisfied": true,
+      "criterion": "The candidate is a recorded commit whose artifacts reproduce",
+      "finding": "This record pins the candidate commit above. An exported copy of it rebuilds the dataset (digest 68e14c5f…) and the probe results recorded under V-01 and V-12.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "E-05",
+      "satisfied": true,
+      "criterion": "The version union resolves safely and fails loudly",
+      "finding": "Versions 1.0.0, 2.0.0 and 3.0.0 of sector.industrials each answer from their own engine entry; an unknown version throws. Direct probe 2026-12-24: v1.0.0 and v3.0.0 composites identical on SIEMENS-2024-09-30 (V-12).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "E-06",
+      "satisfied": true,
+      "criterion": "The real-issuer observation set meets the W-R4 floor",
+      "finding": "12 observations, 4 fiscal years, 10 of 11 declared band families exercised (IM-008 waived under GOV-WAIVER-03 to 2027-12-24; IM-007 validated but not a band family), 3 subsegments including transportation, 4 genuine NOT_APPLICABLE, none estimated. Audit 41% at 100% agreement (READ2).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "E-07",
+      "satisfied": true,
+      "criterion": "Every residual requirement carries a disposition with a computed bound",
+      "finding": "No Industrials residual is declared, so none needs a bound.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json"
+    },
+    {
+      "id": "E-08",
+      "satisfied": true,
+      "criterion": "The gate's own specification is published and reproducible",
+      "finding": "The gate digest 2b41d8cc… and template c0d297b6… rebuild unchanged after entry (w11-de-check, Gate Revision 20 reproduced).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    }
+  ],
+  "exit": [
+    {
+      "id": "V-01",
+      "status": "SATISFIED",
+      "criterion": "Contract and determinism re-demonstrated from the frozen candidate",
+      "finding": "The frozen set rebuilds byte-identically (builder digest 68e14c5f… reproduced from the intake reads) and the one scorable record scores identically on repeated runs. Every pillar and the composite are within 0 to 100. SIEMENS-2024-09-30 composite 67.3 (quality 63.125, growth 66.5, risk 90, profitability 69, capitalEfficiency 57.5, valuation 40). The other eleven records refuse fail-closed on MISSING inputs and produce no composite — named under observations.rejectedObservations.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-02",
+      "status": "SATISFIED",
+      "criterion": "Thresholds re-derived independently",
+      "finding": "All 33 inter-band boundaries across the 11 scored families (IM-001/002/003/004/005/006/008/009/010/011/012) were re-derived by probe on the running v3.0.0 engine (2026-12-24): the band score changes at the exact boundary value. The acceptance evidence probes concur (121/121 PASS).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-acceptance-evidence-rev16.json"
+    },
+    {
+      "id": "V-03",
+      "status": "SATISFIED",
+      "criterion": "Boundary adjudication at every threshold",
+      "finding": "At all 33 thresholds the score changes at the exact value, never 1e-9 below it. IM-008 boundaries were probed through the band resolver although the family is waived in the corpus; IM-007 boundaries likewise (validated-only family).",
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-acceptance-evidence-rev16.json"
+    },
+    {
+      "id": "V-04",
+      "status": "SATISFIED",
+      "criterion": "NOT_APPLICABLE and renormalisation on real data",
+      "finding": "No zero-substitution anywhere: a missing ALWAYS-required input refuses. The two lawful renormalisations are exercised on real records: (a) IM-008 waiver inside quality on SIEMENS-2024-09-30 — hand computation (IM-011 75×0.35 + execution 82.5×0.25) ÷ 0.60 = 63.125, equal to the engine to 1e-9, weights renormalising to 100% inside the pillar; (b) backlog NOT_APPLICABLE declared for the four TCI transportation records — the guard validates the declaration on the real filings; those records then refuse fail-closed on missing bookToBill, so no NA composite is claimed.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-05",
+      "status": "SATISFIED",
+      "criterion": "Posture verified at adjudication time",
+      "finding": "The calibration still says PENDING_VERIFICATION, not certified and not live. The registry entry is VERIFIED under this record with liveQualificationAllowed false and routingEligible false, on PA-W11-VER-01, dispatched only on apiVersion 3.0.",
+      "evidencePath": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json"
+    },
+    {
+      "id": "V-06",
+      "status": "SATISFIED",
+      "criterion": "Weight and segment tables verified",
+      "finding": "One weight set per segment, each summing to 1: capital-goods 0.25/0.25/0.20/0.15/0.10/0.05, electrical-equipment 0.30/0.20/0.15/0.20/0.10/0.05, transportation 0.25/0.15/0.25/0.20/0.10/0.05. The scored record exercises electrical-equipment with archetypeRisk diversified (×1.0 on risk); Cummins (oem ×1.2) and TCI (distributor ×1.0) records refuse before scoring, so their multipliers are verified from the calibration and acceptance probes, not from scored real data.",
+      "evidencePath": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json"
+    },
+    {
+      "id": "V-07",
+      "status": "SATISFIED",
+      "criterion": "Defect closure re-measured on real observations",
+      "finding": "The ratified renormalisations hold on real data: backlog NOT_APPLICABLE renormalisation (PA-B4-NA-04) is guard-validated on the four TCI records and the IM-008 waiver renormalisation is hand-verified on SIEMENS-2024-09-30 (V-04). The known unscored read, IM-007 bookToBill, is carried verbatim from v1.0.0/v2.0.0, scored into no pillar in any generation, and flagged in the acceptance evidence — it is not repaired by this record.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-08",
+      "status": "SATISFIED",
+      "criterion": "Ratified-ladder conformance on real data",
+      "finding": "Every band score emitted on real data is in the ratified ladder {40, 60, 75, 90}: corpus-wide distinct scores by family are IM-001 {60,75,90}, IM-002 {75,90}, IM-003 {90}, IM-004 {40,60,75}, IM-005 {75,90}, IM-006 {60,75}, IM-007 {75,90}, IM-009 {40,60}, IM-010 {40,90}, IM-011 {40,60,75}, IM-012 {75,90}. IM-008 emits nothing (waived).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-09",
+      "status": "SATISFIED",
+      "criterion": "W-R4 observation audit",
+      "finding": "12 records from 3 issuers, identified by CIN and ISIN, each with custodied source documents (SHA-256 and git blob at evidence 81eb71d7), engine v3.0.0. READ2 re-derived every figure and indicative band (152 checks, 0 mismatches after corrigenda E-C1/E-S1); the audited sample is 5 of 12 (41%) at 100% agreement. Every unwaived family except IM-003 falls on both sides of at least one threshold across the corpus; IM-003 bands 90 in all 12 records (LIM-INDUSTRIALS-LEVERAGE-FLAT). Independence is not claimed: READ2 independence was waived by PA decision form item 6 (2026-12-24).",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-10",
+      "status": "SATISFIED",
+      "criterion": "Refusal and NIL behaviour exercised on real data",
+      "finding": "Every refusal is named with the scorer error in the dataset. Real cases: Cummins FY23–FY26 refuse on missing bookToBill (no order values printed in any custodied AR); TCI FY23–FY26 likewise (services model, no book-to-bill prints); SIEMENS-2023-09-30 on missing orderGrowth; SIEMENS-2026-03-31 on revenueGrowth (NOT_COMPARABLE_18M_VS_12M); the unaudited SIEMENS-2025-09-30 stub on missing bookToBill. NIL case: near-debt-free issuers report IM-003 debtEbitda 0.0 from an absent borrowings line, banded 90 as disclosed-nil, never treated as missing.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-11",
+      "status": "SATISFIED",
+      "criterion": "Residual dispositions verified as bounded",
+      "finding": "No Industrials residual is declared in the gate table, so there is nothing to bound. The IM-007 unread read is flagged in acceptance (residualScopeFlags), not approved as a residual.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json"
+    },
+    {
+      "id": "V-12",
+      "status": "SATISFIED",
+      "criterion": "No score inflation against v1.0.0",
+      "finding": "No cell scores higher in v3.0.0 than in v1.0.0 and no composite rises. On the one record both generations score (SIEMENS-2024-09-30, identical printed inputs), v1.0.0 and v3.0.0 emit identical pillars and composite 67.3 — v1.0.0 renormalises the absent IM-008 the same way the GOV-WAIVER-03 channel does in v3.0.0. The other eleven records refuse in v3.0.0 on missing ALWAYS-required inputs, so no v1.0.0 pair is claimed for them.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    },
+    {
+      "id": "V-13",
+      "status": "SATISFIED",
+      "criterion": "Evidence bundle complete and reproducible",
+      "finding": "Commands, from iips-platform/: npx tsx scripts/w11-ev-industrials-corpus.ts (rebuilds the frozen dataset); npx tsx scripts/w11-de-check.ts (132 PASS); npx tsx scripts/w11-dc-check.ts (96 PASS); npx tsx scripts/w11-dd-check.ts (243 PASS); npx tsx --test tests/regression/w11-de-verification-gate.test.ts (62 PASS); intake checker vs evidence 81eb71d7 PASS exit 0. Probes for V-01/V-02/V-04/V-12 were run against the live engines on 2026-12-24 and are recorded in the findings.",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-INDUSTRIALS-SINGLE-SCORE",
+      "subject": "Only one record scores end-to-end",
+      "bound": null,
+      "acceptedBy": "Recorded by the implementation agent under the PA instruction of 2026-12-24",
+      "note": "SIEMENS-2024-09-30 is the only scored record (composite 67.3); the other eleven refuse fail-closed on MISSING inputs and produce no composite, so no score-level bound can be given. The corpus proves the refusal behaviour on eleven real filings and one full score. Order-book families (IM-006/IM-007/IM-010) are exercised on real data only through Siemens standalone highlights."
+    },
+    {
+      "id": "LIM-INDUSTRIALS-LEVERAGE-FLAT",
+      "subject": "IM-003 leverage bands 90 in every record",
+      "bound": null,
+      "acceptedBy": "Recorded by the implementation agent under the PA instruction of 2026-12-24",
+      "note": "All three issuers are near debt-free (gross debt nil or near-nil), so debtEbitda bands 90 across all 12 records and leverage differentiation is unverified on real data. Acceptance probes cover the IM-003 ladder below 90."
+    },
+    {
+      "id": "LIM-INDUSTRIALS-SAME-READER",
+      "subject": "Both reads were made by the same agent",
+      "bound": null,
+      "acceptedBy": "Recorded by the implementation agent under the PA instruction of 2026-12-24",
+      "note": "READ1 and READ2 are the same agent; READ2 independence was waived for this local single-user build (PA decision form item 6, 2026-12-24). The audit is the agent checking its own read at 100% agreement on a 41% sample."
+    },
+    {
+      "id": "LIM-INDUSTRIALS-STUB-AND-BASIS",
+      "subject": "Unaudited stub refused; Siemens order basis is standalone",
+      "bound": null,
+      "acceptedBy": "Recorded by the implementation agent under the PA instruction of 2026-12-24",
+      "note": "The Siemens 2025-09-30 stub is an unaudited limited-review pack, carried REFUSED without D-INT-6(b) admission. Siemens intake/backlog are standalone Directors-report highlights scored against consolidated revenue (basis caveat per record). TCI IM-012 retains own-year contractAssets (band-identical either way)."
+    }
+  ],
+  "observations": {
+    "realIssuerObservations": 12,
+    "fiscalYears": 4,
+    "bandFamiliesExercised": 10,
+    "datasetDigest": "68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b",
+    "auditSamplePercent": 41,
+    "auditAgreementPercent": 100,
+    "rejectedObservations": [
+      "CUMMINSIND-2023-03-31, CUMMINSIND-2024-03-31, CUMMINSIND-2025-03-31, CUMMINSIND-2026-03-31: no order intake/backlog values printed in any custodied AR — refuse on missing bookToBill (IM-007)",
+      "SIEMENS-2023-09-30: full-year order intake not printed — refuse on missing orderGrowth (IM-010)",
+      "SIEMENS-2025-09-30: unaudited 12-month stub aftermarket pack, NOT admitted (no annual period ended 2025-09-30 exists) — refuse on missing bookToBill (IM-007)",
+      "SIEMENS-2026-03-31: 18-month transitional period, revenue growth NOT_COMPARABLE_18M_VS_12M — refuse on missing revenueGrowth (IM-002)",
+      "TCI-2023-03-31, TCI-2024-03-31, TCI-2025-03-31, TCI-2026-03-31: transportation services model, no book-to-bill or order-growth prints — refuse on missing bookToBill (IM-007); backlog IM-006 declared NOT_APPLICABLE (guard-validated)"
+    ]
+  },
+  "outcome": {
+    "verdict": "VERIFIED WITH LIMITATIONS",
+    "registryEligible": true,
+    "approvedAt": "2026-12-24",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "The PA instructed on 2026-12-24 to proceed with the verified flip after the Gate Revision 20 E-06 entry. All 8 entry and 13 exit criteria are met for the frozen set, with the four limitations above. This grants no certification, live qualification or routing."
+  },
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user personal sandbox per W11-DM; independent verification is not claimed)"
+  },
+  "instructions": "Re-verification must start from the filings, not from this record.",
+  "attestation": {
+    "signedAt": "2026-12-24",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "Issued on the PA instruction of 2026-12-24. The implementation agent read the filings, ran the checks and wrote this record. The PA made the corpus-shape rulings recorded in tracker §16.673; this record does not claim that the PA re-read the filings. Examined: the 12 records, their printed inputs and the v3.0.0 engine. Not examined: any filing outside the dataset (the reserves), and scored behaviour of the Cummins/TCI segment-archetype combinations, whose records refuse on missing inputs."
+  },
+  "digest": "89f53d625cc0050c51bba226ee1b4b40943325def2e971816609438dd6983ddd"
+}

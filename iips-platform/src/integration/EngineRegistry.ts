@@ -743,6 +743,33 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     liveQualificationAllowed: false,
     routingEligible: false,
   },
+  /* Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip) — IES-014 v3.0.0 generation clone of
+   * v2.0.0 (PA-B4-NA-04 methodology identical; calibration body deep-equal to
+   * industrials-calibration-2.0.0). Enrolled PENDING_VERIFICATION under
+   * PA-W11-VER-01; gate enrolment + A13 Rev 19 promotion are held (Phase 2V C6).
+   * Same posture as the Materials admission: nameable, not live-qualifiable,
+   * not routable, dispatched only on an explicit apiVersion '3.0' request. */
+  {
+    engineId: 'sector.industrials',
+    ies: 'IES-014',
+    iesTitle: 'Industrials Sector Engine',
+    sectorFamily: 'Industrials',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'industrials-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-014 v3.0.0 (Wave 4 Order 9 Rev 2 D1: generation clone of v2.0.0 PA-B4-NA-04; bands/weights/leverageAlerts identical)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 24 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR industrials-2026-12-24)',
+    readinessCertificate: 'PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR industrials-2026-12-24; see verification-record-industrials-2026-12-24.json)',
+    verificationStatus: 'VERIFIED',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'IES-014 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR industrials-2026-12-24)',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
   {
     engineId: 'sector.technology',
     ies: 'IES-015',
@@ -756,7 +783,7 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     contractVersion: 'IES-015 v3.0.0 (IT services only; no archetype multiplier; TM-006, TM-007 and TM-009 left out)',
     capabilities: ['metrics', 'scoring', 'calibration'],
     ontologyDimensions: 8,
-    freezeManifest: 'PA-W11-VER-01 Gate Revision 19 — sector.technology E-06 entered, 12 IT services company-years',
+    freezeManifest: 'PA-W11-VER-01 Gate Revision 21 — sector.technology E-06 entered, 12 IT services company-years',
     readinessCertificate: 'PA-W11-VER-01 VERIFIED (VR technology-2026-12-23; see verification-record-technology-2026-12-23.json)',
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',

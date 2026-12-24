@@ -27,6 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
+import { IndustrialsEngineV3, MaterialsEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -231,6 +232,25 @@ const ENGINE_FACTORY_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Objec
   [TELECOM_ENGINE_ID]: () => new TelecomEngine(),
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngine(),
+});
+
+/**
+ * Wave 4 Order 9 (Phase 2V C5): governed opt-in to the v3.0.0 host for Industrials.
+ * Selected ONLY when the caller's registry resolves the engine at version `3.0.0`
+ * (see `produceScreenMember`); the default registry resolves `1.0.0` for every
+ * engine, so default production — including the GDS-07 golden baseline — is
+ * byte-identical. An engine with no v3 screener host falls through to the v1
+ * factory and then fails the registry-identity check: fail-closed, never a
+ * silent generation swap.
+ *
+ * Materials & Metals (owner instruction, 2026-12-24): the app's screener resolves
+ * `sector.materials` at v3.0.0 through its own registry override — same opt-in
+ * mechanics, activated by the app layer only. The default registry is unchanged,
+ * so every other caller still produces the v1 member byte-for-byte.
+ */
+const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Object.freeze({
+  [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
+  [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
@@ -978,7 +998,9 @@ export function produceScreenMember(request: ScreenProducerRequest): ProducedScr
     inputs: request.inputs,
   });
 
-  const makePlugin = ENGINE_FACTORY_BY_ID[registryEntry.engineId];
+  const v3MakePlugin =
+    registryEntry.engineVersion === '3.0.0' ? ENGINE_FACTORY_V3_BY_ID[registryEntry.engineId] : undefined;
+  const makePlugin = v3MakePlugin ?? ENGINE_FACTORY_BY_ID[registryEntry.engineId];
   if (!makePlugin) {
     throw new ScreenProducerError(
       'PRODUCER_ENGINE_UNRESOLVED',

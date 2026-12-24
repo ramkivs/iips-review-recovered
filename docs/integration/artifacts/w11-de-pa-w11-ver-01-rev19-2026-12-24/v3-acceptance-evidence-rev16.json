@@ -11,8 +11,8 @@
       "PA-W11-SCORE-07",
       "PA-W11-SCORE-08",
       "PA-W11-SCORE-09",
-      "User decision — defaults approved 2026-12-23",
-      "User decision, 2026-12-23"
+      "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
+      "User decision — defaults approved 2026-12-23"
     ],
     "ratifiers": [
       "Principal / Program Authority (Ramki)"
@@ -27,7 +27,7 @@
     "criteria": 121,
     "engines": 11,
     "fail": 0,
-    "families": 75,
+    "families": 78,
     "notApplicablePaths": 30,
     "open": 0,
     "pass": 121,
@@ -138,13 +138,6 @@
       "pa": "PA-W11-SCORE-09"
     },
     {
-      "after": "not read",
-      "before": "a label for the business model multiplied the risk weight by 0.85 to 1.2, so the same figures gave different composites",
-      "input": "technology::archetype",
-      "note": "v1.0.0 still reads it",
-      "pa": "User decision, 2026-12-23"
-    },
-    {
       "after": "capitalEfficiency banded on EM-FCF-YIELD; growth pillar independent of fcfYield",
       "before": "fcfYield read through EM-006-production-growth (v1.0.0/v2.0.0)",
       "input": "energy::fcfYield",
@@ -152,7 +145,7 @@
       "pa": "PA-PH-A-03 §9.1(7)"
     }
   ],
-  "digest": "1f6c0c1d7f5480f8ecf51dec9b49c41bfc2d8d79281f256dc1b60cb5acd7994e",
+  "digest": "03f3384050bad5675dd110000403532c093337a3518a8e5616fb4bd2cfa5720f",
   "engines": [
     {
       "baseObservation": {
@@ -6477,37 +6470,34 @@
     },
     {
       "baseObservation": {
-        "composite": 68.3,
-        "notApplicable": [
-          "nrr",
-          "recurringRevenuePct"
-        ],
+        "composite": 71.2,
+        "notApplicable": [],
         "pillars": {
-          "capitalEfficiency": 75,
-          "growth": 60,
-          "profitability": 67.5,
-          "quality": 60,
-          "risk": 84.75,
+          "capitalEfficiency": 67.5,
+          "growth": 75,
+          "profitability": 69,
+          "quality": 67.875,
+          "risk": 75,
           "valuation": 60
         }
       },
-      "calibrationFile": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json",
+      "calibrationFile": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json",
       "calibrationVersion": "3.0.0",
       "criteria": [
         {
-          "detail": "base composite 68.3; pillars {\"quality\":60,\"growth\":60,\"risk\":84.75,\"profitability\":67.5,\"capitalEfficiency\":75,\"valuation\":60}",
+          "detail": "base composite 71.2; pillars {\"quality\":67.875,\"growth\":75,\"risk\":75,\"profitability\":69,\"capitalEfficiency\":67.5,\"valuation\":60}",
           "id": "AC-01",
           "status": "PASS",
           "title": "Engine contract"
         },
         {
-          "detail": "TM-001: declared [10,20,30] discovered [10,20,30] · TM-002: declared [5,15,25] discovered [5,15,25] · TM-003: declared [1,2,3] discovered [1,2,3] · TM-004: declared [8,12,16] discovered [8,12,16] · TM-005: declared [2,4,7] discovered [2,4,7] · TM-008: declared [30,50,70] discovered [30,50,70] · TM-010: declared [10,25,50] discovered [10,25,50] · TM-011: declared [5,15,30] discovered [5,15,30]",
+          "detail": "IM-001: declared [8,15,25] discovered [8,15,25] · IM-002: declared [2,5,10] discovered [2,5,10] · IM-003: declared [1.5,2.5,3.5] discovered [1.5,2.5,3.5] · IM-004: declared [8,12,16] discovered [8,12,16] · IM-005: declared [8,15,25] discovered [8,15,25] · IM-006: declared [1,2,3] discovered [1,2,3] · IM-008: declared [15,30,50] discovered [15,30,50] · IM-009: declared [3,6,10] discovered [3,6,10] · IM-010: declared [0,5,10] discovered [0,5,10] · IM-011: declared [10,18,28] discovered [10,18,28] · IM-012: declared [15,30,50] discovered [15,30,50]",
           "id": "AC-02",
           "status": "PASS",
           "title": "Band agreement (engine switches where the calibration says)"
         },
         {
-          "detail": "TM-001: 4/4 · TM-002: 4/4 · TM-003: 4/4 · TM-004: 4/4 · TM-005: 4/4 · TM-008: 4/4 · TM-010: 4/4 · TM-011: 4/4",
+          "detail": "IM-001: 4/4 · IM-002: 4/4 · IM-003: 4/4 · IM-004: 4/4 · IM-005: 4/4 · IM-006: 4/4 · IM-008: 4/4 · IM-009: 4/4 · IM-010: 4/4 · IM-011: 4/4 · IM-012: 4/4",
           "id": "AC-03",
           "status": "PASS",
           "title": "Band reachability (every declared band is emitted, none is dead)"
@@ -6525,7 +6515,7 @@
           "title": "Score provenance (no emitted value outside the published hull)"
         },
         {
-          "detail": "1 governed NOT_APPLICABLE path(s) (nrr+recurringRevenuePct); composite recomputed from the returned pillars over the applicable weights; no pillar is omitted; an absent, partial, extended or contradicted declaration and each missing scored input are refused: true",
+          "detail": "1 governed NOT_APPLICABLE path(s) (backlog); composite recomputed from the returned pillars over the applicable weights",
           "id": "AC-06",
           "status": "PASS",
           "title": "NOT_APPLICABLE semantics and renormalisation"
@@ -6537,142 +6527,71 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
         },
         {
-          "detail": "weights=1",
+          "detail": "segment:aero-defense=1, segment:capital-goods=1, segment:diversified=1, segment:eandc=1, segment:electrical-equipment=1, segment:transportation=1",
           "id": "AC-09",
           "status": "PASS",
           "title": "Weight table sums to 1"
         },
         {
-          "detail": "one set of figures: v1.0.0 composite 64.6 as services-project, 62.2 as managed-services, 63.4 as hybrid; v3.0.0 63.4 whatever the archetype",
+          "detail": "IM-007 bookToBill at 0.5, 0.95, 1.05 and 1.5 leaves every pillar and the composite unchanged (validated against the IM-007 ladder, scored into no pillar — carried verbatim from v2.0.0 and flagged, not silently repaired): true; refused: missing bookToBill (IM-007), missing aftermarketShare unwaived (IM-008 ALWAYS-required), NOT_APPLICABLE aftermarketShare, NOT_APPLICABLE backlog on eandc, waived aftermarketShare carrying a value, off-enum subsegment: all",
           "id": "AC-10",
           "status": "PASS",
           "title": "Defect closure (the change this generation exists to make)"
         },
         {
-          "detail": "instrument User decision, 2026-12-23 cited in governance.authority: true · declared ladder [30,40,55,60,75,90] · emitted [30,40,55,60,75,90] (Wave-3 authority form: no PA-W11-SCORE-01 ratification block in this calibration)",
+          "detail": "instrument User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 cited in governance.authority: true · declared ladder [30,40,55,60,75,90] · emitted [30,40,55,60,75,90] (Wave-3 authority form: no PA-W11-SCORE-01 ratification block in this calibration)",
           "id": "AC-11",
           "status": "PASS",
           "title": "Score authority (instrument cited in governance; declared ladder equals the emitted set)"
         }
       ],
-      "engineClass": "TechnologyScoreEngineV3",
-      "engineFile": "iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts",
-      "engineId": "sector.technology",
+      "engineClass": "IndustrialsScoreEngineV3",
+      "engineFile": "iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts",
+      "engineId": "sector.industrials",
       "families": [
         {
           "agreement": true,
           "boundaryProbes": [
             {
-              "pillar": 50,
-              "value": 9.999
+              "pillar": 55,
+              "value": 7.999
             },
             {
-              "pillar": 60,
-              "value": 10
+              "pillar": 63,
+              "value": 8
             },
             {
-              "pillar": 60,
-              "value": 10.001
+              "pillar": 63,
+              "value": 8.001
             },
             {
-              "pillar": 60,
-              "value": 19.999
-            },
-            {
-              "pillar": 67.5,
-              "value": 20
-            },
-            {
-              "pillar": 67.5,
-              "value": 20.001
-            },
-            {
-              "pillar": 67.5,
-              "value": 29.999
-            },
-            {
-              "pillar": 75,
-              "value": 30
-            },
-            {
-              "pillar": 75,
-              "value": 30.001
-            }
-          ],
-          "declaredScores": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "declaredThresholds": [
-            10,
-            20,
-            30
-          ],
-          "direction": "HIGHER_BETTER",
-          "discoveredThresholds": [
-            10,
-            20,
-            30
-          ],
-          "distinctPillarValues": [
-            50,
-            60,
-            67.5,
-            75
-          ],
-          "field": "ebitdaMargin",
-          "metricId": "TM-001",
-          "pillar": "profitability",
-          "sweep": [
-            -10,
-            50
-          ]
-        },
-        {
-          "agreement": true,
-          "boundaryProbes": [
-            {
-              "pillar": 40,
-              "value": 4.999
-            },
-            {
-              "pillar": 60,
-              "value": 5
-            },
-            {
-              "pillar": 60,
-              "value": 5.001
-            },
-            {
-              "pillar": 60,
+              "pillar": 63,
               "value": 14.999
             },
             {
-              "pillar": 75,
+              "pillar": 69,
               "value": 15
             },
             {
-              "pillar": 75,
+              "pillar": 69,
               "value": 15.001
             },
             {
-              "pillar": 75,
+              "pillar": 69,
               "value": 24.999
             },
             {
-              "pillar": 90,
+              "pillar": 75,
               "value": 25
             },
             {
-              "pillar": 90,
+              "pillar": 75,
               "value": 25.001
             }
           ],
@@ -6683,68 +6602,139 @@
             90
           ],
           "declaredThresholds": [
-            5,
+            8,
             15,
             25
           ],
           "direction": "HIGHER_BETTER",
           "discoveredThresholds": [
-            5,
+            8,
             15,
             25
           ],
           "distinctPillarValues": [
-            40,
-            60,
-            75,
-            90
+            55,
+            63,
+            69,
+            75
           ],
-          "field": "revenueGrowth",
-          "metricId": "TM-002",
-          "pillar": "growth",
+          "field": "ebitdaMargin",
+          "metricId": "IM-001",
+          "pillar": "profitability",
           "sweep": [
-            -20,
-            50
+            0,
+            60
           ]
         },
         {
           "agreement": true,
           "boundaryProbes": [
             {
-              "pillar": 84.75,
-              "value": 0.999
-            },
-            {
-              "pillar": 78.75,
-              "value": 1
-            },
-            {
-              "pillar": 78.75,
-              "value": 1.001
-            },
-            {
-              "pillar": 78.75,
+              "pillar": 66.25,
               "value": 1.999
             },
             {
-              "pillar": 70.75,
+              "pillar": 71.25,
               "value": 2
             },
             {
-              "pillar": 70.75,
+              "pillar": 71.25,
               "value": 2.001
             },
             {
-              "pillar": 70.75,
-              "value": 2.999
+              "pillar": 71.25,
+              "value": 4.999
             },
             {
-              "pillar": 60.75,
-              "value": 3
+              "pillar": 75,
+              "value": 5
             },
             {
-              "pillar": 60.75,
-              "value": 3.001
+              "pillar": 75,
+              "value": 5.001
+            },
+            {
+              "pillar": 75,
+              "value": 9.999
+            },
+            {
+              "pillar": 78.75,
+              "value": 10
+            },
+            {
+              "pillar": 78.75,
+              "value": 10.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            2,
+            5,
+            10
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            2,
+            5,
+            10
+          ],
+          "distinctPillarValues": [
+            66.25,
+            71.25,
+            75,
+            78.75
+          ],
+          "field": "revenueGrowth",
+          "metricId": "IM-002",
+          "pillar": "growth",
+          "sweep": [
+            -10,
+            40
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 85.5,
+              "value": 1.499
+            },
+            {
+              "pillar": 75,
+              "value": 1.5
+            },
+            {
+              "pillar": 75,
+              "value": 1.501
+            },
+            {
+              "pillar": 75,
+              "value": 2.499
+            },
+            {
+              "pillar": 61,
+              "value": 2.5
+            },
+            {
+              "pillar": 61,
+              "value": 2.501
+            },
+            {
+              "pillar": 61,
+              "value": 3.499
+            },
+            {
+              "pillar": 43.5,
+              "value": 3.5
+            },
+            {
+              "pillar": 43.5,
+              "value": 3.501
             }
           ],
           "declaredScores": [
@@ -6754,24 +6744,24 @@
             90
           ],
           "declaredThresholds": [
-            1,
-            2,
-            3
+            1.5,
+            2.5,
+            3.5
           ],
           "direction": "LOWER_BETTER",
           "discoveredThresholds": [
-            1,
-            2,
-            3
+            1.5,
+            2.5,
+            3.5
           ],
           "distinctPillarValues": [
-            60.75,
-            70.75,
-            78.75,
-            84.75
+            43.5,
+            61,
+            75,
+            85.5
           ],
           "field": "debtEbitda",
-          "metricId": "TM-003",
+          "metricId": "IM-003",
           "pillar": "risk",
           "sweep": [
             0,
@@ -6841,11 +6831,11 @@
             75,
             90
           ],
-          "field": "evRevenue",
-          "metricId": "TM-004",
+          "field": "evEbitda",
+          "metricId": "IM-004",
           "pillar": "valuation",
           "sweep": [
-            0.5,
+            0,
             30
           ]
         },
@@ -6853,253 +6843,40 @@
           "agreement": true,
           "boundaryProbes": [
             {
-              "pillar": 40,
-              "value": 1.999
+              "pillar": 50,
+              "value": 7.999
             },
             {
               "pillar": 60,
-              "value": 2
+              "value": 8
             },
             {
               "pillar": 60,
-              "value": 2.001
+              "value": 8.001
             },
             {
               "pillar": 60,
-              "value": 3.999
-            },
-            {
-              "pillar": 75,
-              "value": 4
-            },
-            {
-              "pillar": 75,
-              "value": 4.001
-            },
-            {
-              "pillar": 75,
-              "value": 6.999
-            },
-            {
-              "pillar": 90,
-              "value": 7
-            },
-            {
-              "pillar": 90,
-              "value": 7.001
-            }
-          ],
-          "declaredScores": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "declaredThresholds": [
-            2,
-            4,
-            7
-          ],
-          "direction": "HIGHER_BETTER",
-          "discoveredThresholds": [
-            2,
-            4,
-            7
-          ],
-          "distinctPillarValues": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "field": "fcfYield",
-          "metricId": "TM-005",
-          "pillar": "capitalEfficiency",
-          "sweep": [
-            -10,
-            15
-          ]
-        },
-        {
-          "agreement": true,
-          "boundaryProbes": [
-            {
-              "pillar": 40,
-              "value": 29.999
-            },
-            {
-              "pillar": 60,
-              "value": 30
-            },
-            {
-              "pillar": 60,
-              "value": 30.001
-            },
-            {
-              "pillar": 60,
-              "value": 49.999
-            },
-            {
-              "pillar": 75,
-              "value": 50
-            },
-            {
-              "pillar": 75,
-              "value": 50.001
-            },
-            {
-              "pillar": 75,
-              "value": 69.999
-            },
-            {
-              "pillar": 90,
-              "value": 70
-            },
-            {
-              "pillar": 90,
-              "value": 70.001
-            }
-          ],
-          "declaredScores": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "declaredThresholds": [
-            30,
-            50,
-            70
-          ],
-          "direction": "HIGHER_BETTER",
-          "discoveredThresholds": [
-            30,
-            50,
-            70
-          ],
-          "distinctPillarValues": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "field": "grossMargin",
-          "metricId": "TM-008",
-          "pillar": "quality",
-          "sweep": [
-            0,
-            100
-          ]
-        },
-        {
-          "agreement": true,
-          "boundaryProbes": [
-            {
-              "pillar": 90,
-              "value": 9.999
-            },
-            {
-              "pillar": 84.75,
-              "value": 10
-            },
-            {
-              "pillar": 84.75,
-              "value": 10.001
-            },
-            {
-              "pillar": 84.75,
-              "value": 24.999
-            },
-            {
-              "pillar": 79.5,
-              "value": 25
-            },
-            {
-              "pillar": 79.5,
-              "value": 25.001
-            },
-            {
-              "pillar": 79.5,
-              "value": 49.999
-            },
-            {
-              "pillar": 72.5,
-              "value": 50
-            },
-            {
-              "pillar": 72.5,
-              "value": 50.001
-            }
-          ],
-          "declaredScores": [
-            40,
-            60,
-            75,
-            90
-          ],
-          "declaredThresholds": [
-            10,
-            25,
-            50
-          ],
-          "direction": "LOWER_BETTER",
-          "discoveredThresholds": [
-            10,
-            25,
-            50
-          ],
-          "distinctPillarValues": [
-            72.5,
-            79.5,
-            84.75,
-            90
-          ],
-          "field": "customerConcentration",
-          "metricId": "TM-010",
-          "pillar": "risk",
-          "sweep": [
-            0,
-            100
-          ]
-        },
-        {
-          "agreement": true,
-          "boundaryProbes": [
-            {
-              "pillar": 84.75,
-              "value": 4.999
-            },
-            {
-              "pillar": 81,
-              "value": 5
-            },
-            {
-              "pillar": 81,
-              "value": 5.001
-            },
-            {
-              "pillar": 81,
               "value": 14.999
             },
             {
-              "pillar": 77.25,
+              "pillar": 67.5,
               "value": 15
             },
             {
-              "pillar": 77.25,
+              "pillar": 67.5,
               "value": 15.001
             },
             {
-              "pillar": 77.25,
-              "value": 29.999
+              "pillar": 67.5,
+              "value": 24.999
             },
             {
-              "pillar": 72.25,
-              "value": 30
+              "pillar": 75,
+              "value": 25
             },
             {
-              "pillar": 72.25,
-              "value": 30.001
+              "pillar": 75,
+              "value": 25.001
             }
           ],
           "declaredScores": [
@@ -7109,56 +6886,480 @@
             90
           ],
           "declaredThresholds": [
-            5,
+            8,
             15,
+            25
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            8,
+            15,
+            25
+          ],
+          "distinctPillarValues": [
+            50,
+            60,
+            67.5,
+            75
+          ],
+          "field": "roce",
+          "metricId": "IM-005",
+          "pillar": "capitalEfficiency",
+          "sweep": [
+            0,
+            50
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 61,
+              "value": 0.999
+            },
+            {
+              "pillar": 69,
+              "value": 1
+            },
+            {
+              "pillar": 69,
+              "value": 1.001
+            },
+            {
+              "pillar": 69,
+              "value": 1.999
+            },
+            {
+              "pillar": 75,
+              "value": 2
+            },
+            {
+              "pillar": 75,
+              "value": 2.001
+            },
+            {
+              "pillar": 75,
+              "value": 2.999
+            },
+            {
+              "pillar": 81,
+              "value": 3
+            },
+            {
+              "pillar": 81,
+              "value": 3.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            1,
+            2,
+            3
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            1,
+            2,
+            3
+          ],
+          "distinctPillarValues": [
+            61,
+            69,
+            75,
+            81
+          ],
+          "field": "backlog",
+          "metricId": "IM-006",
+          "pillar": "growth",
+          "sweep": [
+            0,
+            5
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 53.875,
+              "value": 14.999
+            },
+            {
+              "pillar": 61.875,
+              "value": 15
+            },
+            {
+              "pillar": 61.875,
+              "value": 15.001
+            },
+            {
+              "pillar": 61.875,
+              "value": 29.999
+            },
+            {
+              "pillar": 67.875,
+              "value": 30
+            },
+            {
+              "pillar": 67.875,
+              "value": 30.001
+            },
+            {
+              "pillar": 67.875,
+              "value": 49.999
+            },
+            {
+              "pillar": 73.875,
+              "value": 50
+            },
+            {
+              "pillar": 73.875,
+              "value": 50.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            15,
+            30,
+            50
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            15,
+            30,
+            50
+          ],
+          "distinctPillarValues": [
+            53.875,
+            61.875,
+            67.875,
+            73.875
+          ],
+          "field": "aftermarketShare",
+          "metricId": "IM-008",
+          "pillar": "quality",
+          "sweep": [
+            0,
+            80
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 57.5,
+              "value": 2.999
+            },
+            {
+              "pillar": 67.5,
+              "value": 3
+            },
+            {
+              "pillar": 67.5,
+              "value": 3.001
+            },
+            {
+              "pillar": 67.5,
+              "value": 5.999
+            },
+            {
+              "pillar": 75,
+              "value": 6
+            },
+            {
+              "pillar": 75,
+              "value": 6.001
+            },
+            {
+              "pillar": 75,
+              "value": 9.999
+            },
+            {
+              "pillar": 82.5,
+              "value": 10
+            },
+            {
+              "pillar": 82.5,
+              "value": 10.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            3,
+            6,
+            10
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            3,
+            6,
+            10
+          ],
+          "distinctPillarValues": [
+            57.5,
+            67.5,
+            75,
+            82.5
+          ],
+          "field": "fcfYield",
+          "metricId": "IM-009",
+          "pillar": "capitalEfficiency",
+          "sweep": [
+            0,
+            20
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 62.75,
+              "value": -0.001
+            },
+            {
+              "pillar": 69.75,
+              "value": 0
+            },
+            {
+              "pillar": 69.75,
+              "value": 0.001
+            },
+            {
+              "pillar": 69.75,
+              "value": 4.999
+            },
+            {
+              "pillar": 75,
+              "value": 5
+            },
+            {
+              "pillar": 75,
+              "value": 5.001
+            },
+            {
+              "pillar": 75,
+              "value": 9.999
+            },
+            {
+              "pillar": 80.25,
+              "value": 10
+            },
+            {
+              "pillar": 80.25,
+              "value": 10.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            0,
+            5,
+            10
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            0,
+            5,
+            10
+          ],
+          "distinctPillarValues": [
+            62.75,
+            69.75,
+            75,
+            80.25
+          ],
+          "field": "orderGrowth",
+          "metricId": "IM-010",
+          "pillar": "growth",
+          "sweep": [
+            -10,
             30
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 61,
+              "value": 9.999
+            },
+            {
+              "pillar": 69,
+              "value": 10
+            },
+            {
+              "pillar": 69,
+              "value": 10.001
+            },
+            {
+              "pillar": 69,
+              "value": 17.999
+            },
+            {
+              "pillar": 75,
+              "value": 18
+            },
+            {
+              "pillar": 75,
+              "value": 18.001
+            },
+            {
+              "pillar": 75,
+              "value": 27.999
+            },
+            {
+              "pillar": 81,
+              "value": 28
+            },
+            {
+              "pillar": 81,
+              "value": 28.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            10,
+            18,
+            28
+          ],
+          "direction": "HIGHER_BETTER",
+          "discoveredThresholds": [
+            10,
+            18,
+            28
+          ],
+          "distinctPillarValues": [
+            61,
+            69,
+            75,
+            81
+          ],
+          "field": "operatingMargin",
+          "metricId": "IM-011",
+          "pillar": "profitability",
+          "sweep": [
+            0,
+            50
+          ]
+        },
+        {
+          "agreement": true,
+          "boundaryProbes": [
+            {
+              "pillar": 79.5,
+              "value": 14.999
+            },
+            {
+              "pillar": 75,
+              "value": 15
+            },
+            {
+              "pillar": 75,
+              "value": 15.001
+            },
+            {
+              "pillar": 75,
+              "value": 29.999
+            },
+            {
+              "pillar": 70.5,
+              "value": 30
+            },
+            {
+              "pillar": 70.5,
+              "value": 30.001
+            },
+            {
+              "pillar": 70.5,
+              "value": 49.999
+            },
+            {
+              "pillar": 64.5,
+              "value": 50
+            },
+            {
+              "pillar": 64.5,
+              "value": 50.001
+            }
+          ],
+          "declaredScores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "declaredThresholds": [
+            15,
+            30,
+            50
           ],
           "direction": "LOWER_BETTER",
           "discoveredThresholds": [
-            5,
             15,
-            30
+            30,
+            50
           ],
           "distinctPillarValues": [
-            72.25,
-            77.25,
-            81,
-            84.75
+            64.5,
+            70.5,
+            75,
+            79.5
           ],
-          "field": "capexIntensity",
-          "metricId": "TM-011",
+          "field": "projectRiskExposure",
+          "metricId": "IM-012",
           "pillar": "risk",
           "sweep": [
             0,
-            60
+            80
           ]
         }
       ],
       "governance": {
-        "authority": "User decision, 2026-12-23: IT services only; archetype multiplier removed; TM-009 (R&D) left out; TM-006 (recurring revenue) and TM-007 (NRR) not applicable and left out. No new threshold, score or pillar weight: all are carried from technology-calibration-1.0.0.",
-        "certified": false,
-        "deviations": [
-          "TM-012 (usage growth) has no source and is not scored, so growth is TM-002 alone.",
-          "With TM-006 and TM-007 not applicable, quality is TM-008 alone.",
-          "TM-004 is EV/EBITDA for it-services. A zero or negative multiple is refused; v1.0.0 scored it as the cheapest band."
+        "assumptions": [
+          "Generation clone of v2.0.0 (PA-B4-NA-04 carried forward): bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping are identical to industrials-calibration-2.0.0; only the header (profile/version/program/contractVersion) and this governance block differ. The v3.0.0 loader deep-compares the carried sections against the pinned v2.0.0 JSON and refuses drift.",
+          "aftermarketShare and projectRiskExposure remain ALWAYS required (no NOT_APPLICABLE path); backlog NOT_APPLICABLE only for transportation. Governance-waiver treatment (GOV-WAIVER-02) is a qualification-layer declaration, not a calibration property."
         ],
+        "authority": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (audit W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23 §9): IES-014 v3.0.0 built as a generation clone of v2.0.0 under PA-W11-VER-01 at PENDING_VERIFICATION; gate enrolment held (Phase 2V C6). No live qualification or routing is authorised by this file.",
+        "certified": false,
         "liveQualificationAllowed": false,
         "status": "PENDING_VERIFICATION"
       },
       "notApplicablePaths": [
         {
-          "composite": 68.3,
+          "composite": 70.5,
           "dropped": [
-            "nrr",
-            "recurringRevenuePct"
+            "backlog"
           ],
           "renormalisedWeight": 1
         }
       ],
       "ratification": {
-        "authority": "User decision, 2026-12-23: IT services only; archetype multiplier removed; TM-009 (R&D) left out; TM-006 (recurring revenue) and TM-007 (NRR) not applicable and left out. No new threshold, score or pillar weight: all are carried from technology-calibration-1.0.0.",
+        "authority": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (audit W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23 §9): IES-014 v3.0.0 built as a generation clone of v2.0.0 under PA-W11-VER-01 at PENDING_VERIFICATION; gate enrolment held (Phase 2V C6). No live qualification or routing is authorised by this file.",
         "form": "governance.authority (no ratification block in calibration)",
-        "instrument": "User decision, 2026-12-23",
+        "instrument": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
         "ratifiedScores": [
           30,
           40,
@@ -7170,14 +7371,34 @@
       },
       "weightProfiles": [
         {
-          "profile": "weights",
+          "profile": "segment:aero-defense",
+          "sum": 1
+        },
+        {
+          "profile": "segment:capital-goods",
+          "sum": 1
+        },
+        {
+          "profile": "segment:diversified",
+          "sum": 1
+        },
+        {
+          "profile": "segment:eandc",
+          "sum": 1
+        },
+        {
+          "profile": "segment:electrical-equipment",
+          "sum": 1
+        },
+        {
+          "profile": "segment:transportation",
           "sum": 1
         }
       ]
     }
   ],
   "nonClaims": [
-    "Not a certification: no engine in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.",
+    "Not a certification: none of the nine engines in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.",
     "Not a registry event: every v3.0.0 engine here was first registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.",
     "Not a qualification: no real issuer dataset has produced a resolved value for any of the eight inputs (operatingMetricRecords: 0).",
     "Not a methodology change: no row in qualification/mapping.ts, no derivation and no dataset schema is touched by this evidence.",
@@ -7232,6 +7453,14 @@
       75,
       90
     ],
+    "sector.industrials": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
     "sector.insurance": [
       15,
       20,
@@ -7251,14 +7480,6 @@
       55,
       60,
       74.9,
-      75,
-      90
-    ],
-    "sector.technology": [
-      30,
-      40,
-      55,
-      60,
       75,
       90
     ],
@@ -7446,8 +7667,8 @@
       "thresholdRulings": []
     },
     {
-      "engineId": "sector.technology",
-      "instrument": "User decision, 2026-12-23",
+      "engineId": "sector.industrials",
+      "instrument": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
       "ratifiedAt": null,
       "ratifiedScores": [
         30,
@@ -7515,6 +7736,12 @@
       "field": "EM-FCF-YIELD",
       "issue": "band scores are enumerated by PA-PH-A-03 §9.1(7) itself rather than a separate score decision; §9.2 withholds implementation authority, supplied by the PHASEA-IMPL grant",
       "status": "OPEN, bound-only in the gate (EN-R1); flagged, not approved"
+    },
+    {
+      "engine": "sector.industrials",
+      "field": "IM-007",
+      "issue": "bookToBill is validated against the IM-007 ladder in every generation but scored into no pillar (v1.0.0 stores the band, v2.0.0/v3.0.0 discard it); the v3.0.0 clone carries this verbatim",
+      "status": "OPEN; flagged, not approved. The eleven scored families are probed in the matrix and IM-007 is not counted as a band family; scoring or removing IM-007 is its own ruled act, not a silent clone repair"
     }
   ],
   "revision": 3,

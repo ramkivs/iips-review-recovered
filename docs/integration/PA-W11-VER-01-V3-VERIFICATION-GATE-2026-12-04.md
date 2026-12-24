@@ -6,7 +6,7 @@
 | :--- | :--- |
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
-| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom`, `sector.technology` at calibration `v3.0.0` — eleven engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14, telecom at Revision 15 and technology at Revision 19, 2026-12-23; see those sections) |
+| Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare`, `sector.insurance`, `sector.utilities`, `sector.capital-markets`, `sector.energy`, `sector.materials`, `sector.auto`, `sector.telecom`, `sector.industrials`, `sector.technology` at calibration `v3.0.0` — twelve engines (the Wave-3 four admitted at Gate Revision 7, 2026-12-21, materials at Revision 12, 2026-12-22, auto at Revision 14 and telecom at Revision 15, 2026-12-23, industrials at Revision 19, 2026-12-24 by PR #902 resolution, and technology at Revision 21, 2026-12-24; see those sections) |
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
@@ -834,30 +834,70 @@ The specification is unchanged, so this is not a new revision. `sector.auto` is 
 
 The specification is unchanged, so this is not a new revision. `sector.materials` is **`VERIFIED`** under `verification-record-materials-2026-12-23.json` (candidate `2fcb1da9`, dataset `6c23488191fa8f84a90514ef62c6b64cb805f977188d3e538fe5c9769df9ea50`). Nothing is certified, live or routable (tracker §16.662).
 
-## Revision 19 (2026-12-23 — Technology `v3.0.0` admitted and entered)
+## Revision 19 (2026-12-24 — Industrials Enrolment by PR #902 Resolution)
 
-- **Authority:** PA session replies, 2026-12-23 (tracker §16.663–§16.665). This revision certifies and routes nothing.
-- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`9d1a36945c19e26bde41b784b2f0463f820f689438a494cda21a48cc514123f0`** (`revision: 19`).
+- **Authority:** PA instruction 2026-12-24 authorising the arena-scoped renumbering/rebase resolution of PR #902. The enrolment itself is the Phase 2V C6 act: user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (`IES-014` built as the `v3.0.0` generation clone of `v2.0.0` under `PA-W11-VER-01`, not a promotion of `v2.0.0` in place). The branch first cut this enrolment as Gate Revision 16 / Manifest Revision 20; `main` consumed Rev 16 (Telecom E-06 entry), Rev 17 (auto+telecom entries) and Rev 18 (Materials PA-W11-SCORE-08) in the meantime, so it lands here renumbered. This revision enrols the eleventh engine. It enters, certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`edc458699b12ec927ca2738ca9d92020c570226eddff88756e67f0ebe2824cb6`** (`revision: 19`).
 - **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`66300c342c70d541ddfababf66ee869cac34f22909408da6863f21127791e218`** (`gateRevision: 19`).
-- **Superseded Revision 18 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev18-07046043.json`.
-- **Basis:** Acceptance Revision 16 `1f6c0c1d7f5480f8ecf51dec9b49c41bfc2d8d79281f256dc1b60cb5acd7994e` (121/121), score ladder Revision 14 `5b9a39fdd5cbd1004e60a9df0a8ff24698c20cae5ad285242978c4bd5fb86698`, validation Revision 16 `24d4a921b6f470b649d2768edcf4c1a00bf58c378b823684774766b89773dc5e` and pin manifest Revision 23 `c8a16592b896bae97ab71c49c5ee0f7a2c266cb5a42140fe6cc7713258fd6690` (34 entries, 0 barrels), under `w11-de-pa-w11-ver-01-rev19-2026-12-23/`.
-- **State:** `verification-state.json` moves to revision 19 and records 12 IT services company-years under dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1`.
+- **Superseded Revision 18 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev18-07046043.json` — canonical digest **`07046043e4e9e8988d0562f72090ed7c5eea1f15c8f5ee276de173a0b20f7e35`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 16):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-acceptance-evidence-rev16.json` — digest `03f3384050bad5675dd110000403532c093337a3518a8e5616fb4bd2cfa5720f` (`121/121 PASS` = 11 criteria × 11 engines; `78` band families; `30` NOT_APPLICABLE paths).
+- **Live pin manifest (Revision 23):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-a13-pin-manifest-rev23.json` — digest `501bd61482fac736e75afd1e02c3883522f6ba3cadc6d78083b57afdebfd9293` (`35` entries, `0` barrels). Adds `IndustrialsScoreEngineV3.ts`, `IndustrialsCalibrationV3.ts`, `industrials-calibration-3.0.0.json` and `IndustrialsEvidenceV3.ts`; no existing pin moved. Supersedes frozen Revision 22 `d8c7f803…`.
+- **Live score ladder (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/ratified-score-ladder-rev14.json` — digest `14abeb8beb403af79376291c34d3d6ce2f89d24b65b942ff6c2aead04a296395`. Adds `sector.industrials`.
+- **Live validation evidence (Revision 16):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/validation-evidence-rev16.json` — digest `674b33b516e45b1f97e0d2b5d5073bc7d19ae0a7b939f1a3df02dfd0414447d4`.
+- **State re-point:** `verification-state.json` advances `revision: 18 → 19` with one note sentence. No observation, disposition, role or entry block changed.
 
 ### Summary of Revision 19 changes (vs Revision 18)
 
 | ID | Item | Change |
 | :-: | :--- | :--- |
-| `E-06` | `sector.technology` floor | 12 observations, two fiscal years, eight band families, IT services only, at least one genuine NOT_APPLICABLE. `TM-003` and `TM-011` are waived for a set sealed by 2027-12-23, so six families are needed. |
-| `E-01`–`E-03` | Entry criteria | Evidence paths move to the Revision 19 directory. |
-| — | Observation rules | The family total moves from 67 to 75; the engine list names Technology. |
-| — | Criteria | No exit criterion or residual changes. |
-| — | Posture | Eleven engines entered. `sector.technology` is `PENDING_VERIFICATION`, not live and not routable. |
+| — | `sector.industrials` | **Enrolled, NOT ENTERED.** Blocked by `E-06` alone. Registry entry `PENDING_VERIFICATION` with `liveQualificationAllowed: false` and `routingEligible: false` unchanged; dispatched only on `apiVersion '3.0'`. |
+| `E-01`–`E-03` | Entry criteria | Re-pointed to Acceptance Revision 16, Manifest Revision 23 and Ladder Revision 14. `E-03` reads the `governance.authority` user-decision citation for industrials. |
+| — | Observation floor | `sector.industrials`: 12 observations, 2 fiscal years, **11 scored band families** (IM-001/002/003/004/005/006/008/009/010/011/012), subsegment coverage of at least two of the closed six including `transportation`, and a genuine `backlog` NOT_APPLICABLE. `IM-007` (`bookToBill`) is validated against its ladder but scored into no pillar in every generation — carried verbatim from `v2.0.0`, flagged in the acceptance evidence, and not counted as a band family; scoring or removing it is its own ruled act. `aftermarketShare` and `projectRiskExposure` stay ALWAYS-required. The ten earlier floors are unchanged. |
+| — | Observation rules | The band-family rule (total `67 → 78`) names industrials' eleven scored families. |
+| — | Residuals | None declared for industrials in the gate table; the `IM-007` unread read is flagged in the acceptance evidence (`residualScopeFlags`), not approved. |
 
-## Revision 20 (2026-12-23 — `V-12` clause for Technology)
+- **Posture:** the ten entered engines are unchanged. `sector.industrials` is **`NOT ENTERED`** (`E-06`); its Issuer-2 corpus remains `NOT_ASSEMBLED` on the arena intake line pending the PA corpus-shape rulings. Gate outcome stays `IN PROGRESS`; `enginesEntered: 10`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Enrolment is not verification and not a certification.
 
-- **Authority:** user reply, 2026-12-23 (tracker §16.666). This revision certifies and routes nothing.
-- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`9e8eeef4c2c0680f8ed446d758e895c9388162afe46d76e725b42baf1655a1c9`** (`revision: 20`).
+## Revision 20 (2026-12-24 — Industrials E-06 Entry)
+
+- **Authority:** PA instruction 2026-12-24 ("proceed" on E-06 assembly following the PR #902 merge at Revision 19; tracker §16.673–16.674). Entry is by corpus freeze: the 12-observation Issuer-2 set (Cummins India, Siemens Ltd, Transport Corporation of India; READ1 + READ2 over custody verified 26/26 report-bound at evidence `81eb71d7`) is frozen under dataset `68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b` (`docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json`, builder `w11-ev-industrials-corpus.ts`).
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`2b41d8ccd03602927b5d8a899cbd0b7ee4251f0cd04650c72e0c117d9762bf69`** (`revision: 20`).
 - **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`c0d297b68820950c4012ccd36915c8e4a3ca46983b57723e61085902ba18c68f`** (`gateRevision: 20`).
-- **Superseded Revision 19 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev19-9d1a3694.json`.
-- **Change:** `V-12` gains a `sector.technology` clause. A score may be higher than under `v1.0.0` only because the archetype multiplier is removed, and by exactly that amount. The basis artifacts stay in the Revision 19 directory; nothing else changes.
-- **Record:** `sector.technology` is VERIFIED for IT services under this revision (`verification-record-technology-2026-12-23.json`, tracker §16.667).
+- **Superseded Revision 19 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev19-edc45869.json` — canonical digest **`edc458699b12ec927ca2738ca9d92020c570226eddff88756e67f0ebe2824cb6`**. Earlier revisions and the Revision-2 waiver remain immutable.
+- **Live acceptance evidence (Revision 16, unchanged):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-acceptance-evidence-rev16.json` — digest `03f3384050bad5675dd110000403532c093337a3518a8e5616fb4bd2cfa5720f` (`121/121 PASS`).
+- **Live pin manifest (Revision 24):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json` — digest `c1308fc555960800133b8c0dfddd4ceb2764b01a84fea017fc39386f5809f972` (`35` entries, `0` barrels). Membership is byte-identical to Revision 23; no pin moved. Supersedes frozen Revision 23 `501bd614…`.
+- **Live score ladder (Revision 14, unchanged):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ratified-score-ladder-rev14.json` — digest `14abeb8beb403af79376291c34d3d6ce2f89d24b65b942ff6c2aead04a296395`.
+- **Live validation evidence (Revision 16, unchanged):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/validation-evidence-rev16.json` — digest `674b33b516e45b1f97e0d2b5d5073bc7d19ae0a7b939f1a3df02dfd0414447d4`.
+- **State re-point:** `verification-state.json` advances `revision: 19 → 20`, adding the industrials observation entry (12 records, 10 band families exercised, `IM-008` waived, 4 fiscal years, audit 41%/100%, 4 genuine NOT_APPLICABLE) and `industrialsE06Entry`. No disposition or role changed.
+
+### Summary of Revision 20 changes (vs Revision 19)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| — | `sector.industrials` | **ENTERED.** The frozen set holds 12 real-issuer observations: 1 scored end-to-end (SIEMENS-2024-09-30, composite 67.3) and 11 refused fail-closed on MISSING inputs (Cummins prints no order values; TCI has no book-to-bill/order-growth prints; Siemens FY23 lacks full-year intake, FY26 growth is NOT_COMPARABLE_18M_VS_12M, and the unaudited 2025-09-30 stub — no such annual period exists — is carried REFUSED without invoking D-INT-6(b) admission). Registry entry stays `PENDING_VERIFICATION` with `liveQualificationAllowed: false` and `routingEligible: false` pending its verification record. |
+| `E-02` | Entry criterion | Re-pointed to Manifest Revision 24. `E-01`/`E-03` evidence paths move to the Revision 20 directory; Acceptance Revision 16 and Ladder Revision 14 are unchanged. |
+| — | Band-family waiver | Generalised to a second instrument: `IM-008` (aftermarket share) waived for `sector.industrials` under `GOV-WAIVER-03` (tuples GW3-CUM/GW3-SIE/GW3-TCI, `proxyUsed: false`, expires 2027-12-24), mirroring the Materials `MM-006` mechanism. The set exercises the other 10 of 11 declared families; `IM-007` remains validated but unscored and is not a band family. |
+| — | NOT_APPLICABLE | 4 genuine `IM-006` backlog NOT_APPLICABLE observations (TCI, `transportation`, PA-B4-NA-04). Subsegments exercised: `capital-goods`, `electrical-equipment`, `transportation`. |
+
+- **Posture:** all eleven engines are entered. Gate outcome stays `IN PROGRESS`; `enginesEntered: 11`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Entry is not verification and not a certification.
+- **Verification record (2026-12-24, SS16.675):** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-industrials-2026-12-24.json` — digest `89f53d625cc0050c51bba226ee1b4b40943325def2e971816609438dd6983ddd` (`gateRevision: 20`), verdict **VERIFIED WITH LIMITATIONS** (`registryEligible: true`; limitations `LIM-INDUSTRIALS-SINGLE-SCORE`, `LIM-INDUSTRIALS-LEVERAGE-FLAT`, `LIM-INDUSTRIALS-SAME-READER`, `LIM-INDUSTRIALS-STUB-AND-BASIS`). The registry entry flips to `VERIFIED` with `liveQualificationAllowed: false` and `routingEligible: false` unchanged, under the PA instruction of 2026-12-24 to proceed with the verified flip. Verification is not certification, live qualification or routing.
+
+## Revision 21 (2026-12-24 — Technology `v3.0.0` admitted and entered; `V-12` clause)
+
+- **Authority:** PA session replies, 2026-12-23 (tracker §16.676–§16.679), and the user request to merge. This revision certifies and routes nothing. It was first cut as Revisions 19 and 20 on a branch while `main` used those numbers for Industrials, and lands here renumbered.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`b85898bba408893a8dbb1db0cb716c107320397f4ec030f53e0b14a5d3533cc2`** (`revision: 21`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`c24f9ce5a11165c3b641ada0e52a041f697662f9f01949b273c85c45c144255f`** (`gateRevision: 21`).
+- **Superseded Revision 20 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev20-2b41d8cc.json`.
+- **Basis:** Acceptance Revision 17 `d7f164e3adb0868469eff62ac8ff125b4c3f4255bfd6203e5e007853844e692a` (132/132), score ladder Revision 15 `b3985d8a9697ea14f5a12d97d1354829e0b3e000d11001d31902423b57fe37f4`, validation Revision 17 `748bad99f985a27f8c090b84739e8cdf3a00ebe69f0d127c94780054c199f993` and pin manifest Revision 25 `8b1772ae399581328ed14bf5ae5d776ae5a9fdd1cac26dd3e64cb508fea41072` (38 entries, 0 barrels), under `w11-de-pa-w11-ver-01-rev21-2026-12-24/`.
+- **State:** `verification-state.json` moves to revision 21 and adds 12 IT services company-years under dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1`. The sealed file cites the tracker by its old section numbers, 16.663–16.665; they are now §16.676–§16.678.
+- **Record:** `sector.technology` is VERIFIED for IT services under this revision (`verification-record-technology-2026-12-23.json`, tracker §16.680).
+
+### Summary of Revision 21 changes (vs Revision 20)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| `E-06` | `sector.technology` floor | 12 observations, two fiscal years, eight band families, IT services only, at least one genuine NOT_APPLICABLE. `TM-003` and `TM-011` are waived for a set sealed by 2027-12-23, so six families are needed. |
+| `E-01`–`E-03` | Entry criteria | Evidence paths move to the Revision 21 directory. |
+| `V-12` | Exit criterion | Gains a `sector.technology` clause: a score may be higher than under `v1.0.0` only because the archetype multiplier is removed, and by exactly that amount. No other exit criterion or residual changes. |
+| — | Observation rules | The family total moves from 78 to 86; the engine list names Technology. |
+| — | Posture | Twelve engines entered. None is live or routable. |

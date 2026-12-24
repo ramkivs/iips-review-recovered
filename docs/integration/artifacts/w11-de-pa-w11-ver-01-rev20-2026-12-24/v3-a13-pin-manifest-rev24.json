@@ -1,14 +1,15 @@
 {
   "appliedChanges": [
-    "Revision 23 adds the three Technology v3.0.0 paths (31 -> 34) and moves no earlier blob",
-    "issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23/",
-    "accompanies PA-W11-VER-01 Gate Revision 19 (eleven engines entered; Revision 18 archived byte-for-byte)",
-    "Revision 22 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/ and is never rewritten"
+    "Revision 24 reissues the Revision 23 membership byte-identical (35 paths, no blob moves) as the companion manifest to Gate Revision 20",
+    "issued under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ alongside Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14",
+    "accompanies PA-W11-VER-01 Gate Revision 20 (sector.industrials E-06 entered on 12 frozen real-issuer observations under dataset 68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b; GOV-WAIVER-03 waives IM-008 to 2027-12-24; eleven engines enrolled, eleven entered; Revision 19 archived byte-for-byte)",
+    "Revision 23 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/ and is never rewritten",
+    "certification remains a separate, ungranted event: no registry entry moves by this manifest"
   ],
   "barrels": 0,
   "baseline": "5ca181c7564a063a01265efdfdc5996563888d49",
   "date": "2026-12-04",
-  "digest": "c8a16592b896bae97ab71c49c5ee0f7a2c266cb5a42140fe6cc7713258fd6690",
+  "digest": "c1308fc555960800133b8c0dfddd4ceb2764b01a84fea017fc39386f5809f972",
   "entries": [
     {
       "bytes": 2668,
@@ -163,6 +164,38 @@
       "statusSinceBaseline": "A"
     },
     {
+      "bytes": 3462,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts",
+      "role": "Industrials v3.0.0 typed loader: deep-compares the carried sections against the pinned v2.0.0 profile and refuses drift, so no band or weight can move silently",
+      "sha256": "9b0c7dd58345364fe27a0c2b275a88927c9ebced30b7b34409154288b69dfd8e",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 2170,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts",
+      "role": "Industrials v3.0.0 evidence package builder (clone of IndustrialsEvidenceV2 with v3.0.0 stamps): the v3 host emissions satisfy the Screen producer GDS-09 authoritative evidenceRef rule under the governed opt-in",
+      "sha256": "e02f1434b2dde6b94dd274923cd5d42ba48b045da128e2f66d8fd9fc93ef34fc",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6209,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json",
+      "role": "Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance PENDING_VERIFICATION with liveQualificationAllowed false and certified false",
+      "sha256": "f74246bcee5db42edec4900eb101c3e0f38a4ff8c9a80038d4631d88e6a3421c",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 15200,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts",
+      "role": "Industrials v3.0.0 scorer clone of v2.0.0 (PA-B4-NA-04): eleven scored IM- families, IM-007 bookToBill validated against its ladder but scored into no pillar (carried verbatim, flagged), backlog NOT_APPLICABLE for transportation only, aftermarketShare/projectRiskExposure ALWAYS-required",
+      "sha256": "063f5eb83c608968f44bdbb171799feeabb9e77f0617ef561f4303318b5135c4",
+      "statusSinceBaseline": "A"
+    },
+    {
       "bytes": 5745,
       "class": "A",
       "path": "iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts",
@@ -208,30 +241,6 @@
       "path": "iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts",
       "role": "W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA binding (ladder values PA-W11-SCORE-06); PA-W11-SCORE-08 removes MM-007 (PA-PH-A-19), limits NOT_APPLICABLE MM-002 to diversified and requires every input except MM-006 (§7)",
       "sha256": "e9e36f73a80101568e1d4a2780acbff632a9beed7995f5d218e1f4922025b86e",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 2676,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts",
-      "role": "Technology v3.0.0 typed loader: refuses any profile that does not declare exactly the eight families, or that reinstates the archetype multiplier",
-      "sha256": "303f93ce47284f3eb7842e7cbd75a4b62abbc07012758ad163ea585523ddd7f1",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 6714,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts",
-      "role": "Technology v3.0.0, IT services only: archetype not read; every scored input required; TM-006 and TM-007 must be declared NOT_APPLICABLE; v1.0.0 bands and pillar weights preserved",
-      "sha256": "481fd94ac3dd5709ef804fbf5603473a6d0ea06127e255f416efa345578e3811",
-      "statusSinceBaseline": "A"
-    },
-    {
-      "bytes": 2140,
-      "class": "A",
-      "path": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json",
-      "role": "Technology v3.0.0 calibration declaration: eight v1.0.0 ladders, pillar weights and leverage alert; no archetype multiplier",
-      "sha256": "0895ee289d8e1be7feb7221e787f28101ce8a504d8f61c4053a15136d67ef64b",
       "statusSinceBaseline": "A"
     },
     {
@@ -286,21 +295,22 @@
   "introducedBy": "ef9ec88",
   "manifestId": "PA-W11-A13-V3-MANIFEST",
   "notProposed": [
-    "no indexV3.ts barrel (zero barrels, as in Revisions 1-22)",
-    "no change to the 31 pinned paths of Revision 22: they are byte-identical",
+    "no indexV3.ts barrel (zero barrels, as in Revisions 1-23)",
+    "no member path added, removed or moved: all 35 Revision 23 paths are byte-identical",
+    "no new threshold or score value in any pinned calibration; no calibration file moves",
     "no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit",
-    "no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate"
+    "no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate, and sector.industrials stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false"
   ],
-  "revision": 23,
+  "revision": 24,
   "stage": {
     "stage1Proposed": true,
     "stage2Approved": true
   },
-  "status": "MEMBERSHIP — TECHNOLOGY V3.0.0 ADMITTED / PA-W11-VER-01 REV 19 / ACCEPTANCE REV 16",
+  "status": "MEMBERSHIP UNCHANGED (35 PATHS) — INDUSTRIALS V3.0.0 E-06 ENTERED / PA-W11-VER-01 REV 20 / ACCEPTANCE REV 16",
   "supersedes": {
-    "digest": "d8c7f803b2df437ebb6196f33cb60ba534770b9f40549226085718d0811d20f3",
-    "path": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/v3-a13-pin-manifest-rev22.json",
-    "workItem": "W11-DE-PA-W11-VER-01-REV18"
+    "digest": "501bd61482fac736e75afd1e02c3883522f6ba3cadc6d78083b57afdebfd9293",
+    "path": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-a13-pin-manifest-rev23.json",
+    "workItem": "W11-DE-PA-W11-VER-01-REV19"
   },
-  "workItem": "W11-DE-PA-W11-VER-01-REV19"
+  "workItem": "W11-DE-PA-W11-VER-01-REV20"
 }

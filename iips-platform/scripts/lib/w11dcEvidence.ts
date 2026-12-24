@@ -54,6 +54,11 @@ import { AutoScoreEngineV3 } from '../../src/sector-engines/auto/scoring/AutoSco
 import { loadAutoCalibrationV3 } from '../../src/sector-engines/auto/calibration/AutoCalibrationV3';
 import { TelecomScoreEngineV3 } from '../../src/sector-engines/telecom/scoring/TelecomScoreEngineV3';
 import { loadTelecomCalibrationV3 } from '../../src/sector-engines/telecom/calibration/TelecomCalibrationV3';
+/* C6 (Phase 2V, Gate Revision 16 — local build, user decision 2026-12-23): the Industrials v3.0.0
+ * generation (a clone of v2.0.0; Bands ≡ v2) joins the acceptance matrix as the eleventh engine.
+ * Its authority is cited in `governance.authority`, like the Wave-3 generations. */
+import { IndustrialsScoreEngineV3 } from '../../src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3';
+import { loadIndustrialsCalibrationV3 } from '../../src/sector-engines/industrials/calibration/IndustrialsCalibrationV3';
 import { TechnologyScoreEngine } from '../../src/sector-engines/technology/scoring/TechnologyScoreEngine';
 import { TechnologyScoreEngineV3 } from '../../src/sector-engines/technology/scoring/TechnologyScoreEngineV3';
 import { loadTechnologyCalibration } from '../../src/sector-engines/technology/calibration/TechnologyCalibration';
@@ -1158,6 +1163,28 @@ const TELECOM_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'TL-008', field: 'TL-008', pillar: 'valuation', direction: 'HIGHER_BETTER', sweep: [0, 15] },
 ];
 
+/* Industrials v3.0.0 declares twelve band tables (IM-001 … IM-012), methodology-identical to
+ * v2.0.0 (Rev 2 §9 D1 = v3.0.0 (Phase 2V); bands ≡ v2), of which eleven are scored into a pillar.
+ * IM-007 (`bookToBill`) is validated against its ladder but read into no pillar — in v1.0.0, v2.0.0
+ * and, cloned verbatim, v3.0.0 — so it is not a probed family here: the defect probe (AC-10) proves
+ * its unread status and its refusals instead, exactly as Telecom proves TL-007 unread. The engine
+ * reads semantic input fields, so `field` is the semantic name and `metricId` the IM- ladder.
+ * IM-001 and IM-011 are both probed on profitability (each held-constant against the other and
+ * IM-005); IM-005 is probed on capitalEfficiency, where IM-009 is held constant. */
+const INDUSTRIALS_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'IM-001', field: 'ebitdaMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 60] },
+  { metricId: 'IM-002', field: 'revenueGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-10, 40] },
+  { metricId: 'IM-003', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 8] },
+  { metricId: 'IM-004', field: 'evEbitda', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 30] },
+  { metricId: 'IM-005', field: 'roce', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [0, 50] },
+  { metricId: 'IM-006', field: 'backlog', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [0, 5] },
+  { metricId: 'IM-008', field: 'aftermarketShare', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 80] },
+  { metricId: 'IM-009', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [0, 20] },
+  { metricId: 'IM-010', field: 'orderGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-10, 30] },
+  { metricId: 'IM-011', field: 'operatingMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 50] },
+  { metricId: 'IM-012', field: 'projectRiskExposure', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 80] },
+];
+
 const TECHNOLOGY_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'TM-001', field: 'ebitdaMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-10, 50] },
   { metricId: 'TM-002', field: 'revenueGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-20, 50] },
@@ -1976,6 +2003,110 @@ function telecomDescriptor(): Wave3Descriptor {
   };
 }
 
+/* Industrials v3.0.0 (Phase 2V C6, Gate Revision 16 — local build, user decision 2026-12-23):
+ * generation clone of v2.0.0 under PA-W11-VER-01, bands ≡ v2. The base observation is an `eandc`
+ * issuer with archetype `diversified` (archetypeRisk 1.0), so the composite recomputes from the
+ * returned pillars over the plain segment weights. The single governed NOT_APPLICABLE path is
+ * backlog for `transportation` (PA-B4-NA-04), exercised as the AC-06 case; `aftermarketShare` and
+ * `projectRiskExposure` stay ALWAYS-required, and IM-007 (`bookToBill`) is validated but scored
+ * into no pillar — carried verbatim from v2.0.0 and proved, not repaired, by the defect probe. */
+function industrialsDescriptor(): Wave3Descriptor {
+  const IM_BASE: Record<string, unknown> = {
+    subsegment: 'eandc',
+    archetype: 'diversified',
+    ebitdaMargin: 18,
+    revenueGrowth: 8,
+    debtEbitda: 2.0,
+    evEbitda: 12,
+    roce: 18,
+    backlog: 2.5,
+    bookToBill: 1.05,
+    aftermarketShare: 35,
+    fcfYield: 5,
+    orderGrowth: 7,
+    operatingMargin: 15,
+    projectRiskExposure: 20,
+  };
+  const PILLARS = ['quality', 'growth', 'risk', 'profitability', 'capitalEfficiency', 'valuation'] as const;
+  const weightsOf = (
+    calibration: { bandScores: Readonly<Record<string, unknown>> },
+    subsegment: string,
+  ): Record<string, number> => {
+    const seg = (calibration as unknown as { segments: Record<string, { w: number[] }> }).segments[subsegment]!;
+    return Object.fromEntries(PILLARS.map((pillar, index) => [pillar, seg.w[index]]));
+  };
+  const transportationNoBacklog: Record<string, unknown> = { ...IM_BASE, subsegment: 'transportation' };
+  delete transportationNoBacklog.backlog;
+  return {
+    engineId: 'sector.industrials',
+    engineClass: 'IndustrialsScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json',
+    authorityInstrument: 'User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23',
+    families: INDUSTRIALS_FAMILIES,
+    build: () => {
+      const calibration = loadIndustrialsCalibrationV3();
+      const engine = new IndustrialsScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        /* The scorer's second channel is the NA-guard context: declarations ride there (and, merged
+         * into the input, on the direct channel the guard cross-checks). */
+        const result = engine.score({ ...input, ...raw } as never, raw as never);
+        return {
+          pillars: { ...result.pillars },
+          composite: result.composite,
+          notApplicableFields: [...result.notApplicableFields],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: IM_BASE,
+    baseRaw: {},
+    weightsFor: (input, calibration) => weightsOf(calibration, String(input.subsegment)),
+    weightProfiles: (calibration) =>
+      Object.keys((calibration as unknown as { segments: Record<string, { w: number[] }> }).segments)
+        .sort()
+        .map((subsegment) => ({
+          profile: `segment:${subsegment}`,
+          sum: round(Object.values(weightsOf(calibration, subsegment)).reduce((total, w) => total + w, 0), 6),
+        })),
+    naCases: [
+      { dropped: ['backlog'], input: transportationNoBacklog, raw: { notApplicableFields: ['backlog'] } },
+    ],
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const without = run(baseInput, baseRaw);
+      const unread = [0.5, 0.95, 1.05, 1.5].every((value) => {
+        const supplied = run({ ...baseInput, bookToBill: value }, baseRaw);
+        return stableStringify(supplied.pillars) === stableStringify(without.pillars) && supplied.composite === without.composite;
+      });
+      const missingBookToBill: Record<string, unknown> = { ...baseInput };
+      delete missingBookToBill.bookToBill;
+      const missingAftermarket: Record<string, unknown> = { ...baseInput };
+      delete missingAftermarket.aftermarketShare;
+      const refusals: readonly { name: string; prefix: string; input: Record<string, unknown>; raw: Record<string, unknown> }[] = [
+        { name: 'missing bookToBill (IM-007)', prefix: 'missing-or-invalid required field bookToBill', input: missingBookToBill, raw: baseRaw },
+        { name: 'missing aftermarketShare unwaived (IM-008 ALWAYS-required)', prefix: 'missing-or-invalid required field aftermarketShare', input: missingAftermarket, raw: baseRaw },
+        { name: 'NOT_APPLICABLE aftermarketShare', prefix: 'unauthorized-na-field: aftermarketShare', input: baseInput, raw: { notApplicableFields: ['aftermarketShare'] } },
+        { name: 'NOT_APPLICABLE backlog on eandc', prefix: 'na-field-not-permitted-for-subsector: backlog is NOT_APPLICABLE only for transportation', input: baseInput, raw: { notApplicableFields: ['backlog'] } },
+        { name: 'waived aftermarketShare carrying a value', prefix: 'waived-field-value-contradiction: aftermarketShare', input: { ...baseInput, waivedFields: ['aftermarketShare'] }, raw: baseRaw },
+        { name: 'off-enum subsegment', prefix: 'selector-missing-or-invalid: industrials subsegment must be closed 6-enum', input: { ...baseInput, subsegment: 'mining' }, raw: baseRaw },
+      ];
+      const accepted = refusals.filter(({ prefix, input, raw }) => {
+        try {
+          run(input, raw);
+          return true;
+        } catch (error) {
+          return !String((error as Error).message).startsWith(prefix);
+        }
+      });
+      return {
+        pass: unread && accepted.length === 0,
+        detail: `IM-007 bookToBill at 0.5, 0.95, 1.05 and 1.5 leaves every pillar and the composite unchanged (validated against the IM-007 ladder, scored into no pillar — carried verbatim from v2.0.0 and flagged, not silently repaired): ${unread}; refused: ${refusals.map((r) => r.name).join(', ')}: ${accepted.length === 0 ? 'all' : `not ${accepted.map((r) => r.name).join(', ')}`}`,
+      };
+    },
+  };
+}
+
 function technologyDescriptor(): Wave3Descriptor {
   const TM_BASE: Record<string, unknown> = {
     subsegment: 'it-services',
@@ -2061,6 +2192,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     wave3Evidence(materialsDescriptor()),
     wave3Evidence(autoDescriptor()),
     wave3Evidence(telecomDescriptor()),
+    wave3Evidence(industrialsDescriptor()),
     wave3Evidence(technologyDescriptor()),
   ];
 
@@ -2186,6 +2318,12 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
         field: 'EM-FCF-YIELD',
         issue: 'band scores are enumerated by PA-PH-A-03 §9.1(7) itself rather than a separate score decision; §9.2 withholds implementation authority, supplied by the PHASEA-IMPL grant',
         status: 'OPEN, bound-only in the gate (EN-R1); flagged, not approved',
+      },
+      {
+        engine: 'sector.industrials',
+        field: 'IM-007',
+        issue: 'bookToBill is validated against the IM-007 ladder in every generation but scored into no pillar (v1.0.0 stores the band, v2.0.0/v3.0.0 discard it); the v3.0.0 clone carries this verbatim',
+        status: 'OPEN; flagged, not approved. The eleven scored families are probed in the matrix and IM-007 is not counted as a band family; scoring or removing IM-007 is its own ruled act, not a silent clone repair',
       },
     ],
     provenance: {
@@ -2354,6 +2492,9 @@ export function buildScoreLadder(): ScoreLadder {
     }),
     describe('sector.telecom', 'TelecomScoreEngineV3', 'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json', loadTelecomCalibrationV3() as never, TELECOM_FAMILIES, {
       authorityInstrument: 'User decision — defaults approved 2026-12-23',
+    }),
+    describe('sector.industrials', 'IndustrialsScoreEngineV3', 'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json', loadIndustrialsCalibrationV3() as never, INDUSTRIALS_FAMILIES, {
+      authorityInstrument: 'User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23',
     }),
     describe('sector.technology', 'TechnologyScoreEngineV3', 'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json', loadTechnologyCalibrationV3() as never, TECHNOLOGY_FAMILIES, {
       authorityInstrument: 'User decision, 2026-12-23',
@@ -2713,7 +2854,18 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'Telecom v3.0.0 typed loader: refuses a profile that reinstates TL-007 or moves the 51-A TL-005 ladder',
   'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
     'Telecom v3.0.0 calibration declaration: TL-002 millions bands, TL-006 40/60/75/90, TL-007 family removed, TL-005 51-A ladder and v2.0.0 weights preserved',
-  // Technology v3.0.0 (user decision, 2026-12-23): Revision 23 admits three additive files; no existing pin moved.
+  // Industrials v3.0.0 (Phase 2V, user decision 2026-12-23 — Wave 4 Order 9 Rev 2 D1 flip):
+  // Revision 20 admits the Industrials v3.0.0 generation clone of v2.0.0. Four additive files
+  // (scorer, typed loader, calibration declaration, evidence builder); no existing pin moved.
+  'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3.ts':
+    'Industrials v3.0.0 scorer clone of v2.0.0 (PA-B4-NA-04): eleven scored IM- families, IM-007 bookToBill validated against its ladder but scored into no pillar (carried verbatim, flagged), backlog NOT_APPLICABLE for transportation only, aftermarketShare/projectRiskExposure ALWAYS-required',
+  'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts':
+    'Industrials v3.0.0 typed loader: deep-compares the carried sections against the pinned v2.0.0 profile and refuses drift, so no band or weight can move silently',
+  'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json':
+    'Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance PENDING_VERIFICATION with liveQualificationAllowed false and certified false',
+  'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
+    'Industrials v3.0.0 evidence package builder (clone of IndustrialsEvidenceV2 with v3.0.0 stamps): the v3 host emissions satisfy the Screen producer GDS-09 authoritative evidenceRef rule under the governed opt-in',
+  // Technology v3.0.0 (user decision, 2026-12-23): Revision 25 admits three additive files; no existing pin moved.
   'iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts':
     'Technology v3.0.0, IT services only: archetype not read; every scored input required; TM-006 and TM-007 must be declared NOT_APPLICABLE; v1.0.0 bands and pillar weights preserved',
   'iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts':
@@ -3415,7 +3567,7 @@ export function buildPinManifestCurrentV21(): PinManifestRev5 {
   const REV20_RATIFIED_DIGEST = (
     JSON.parse(
       readFileSync(
-        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json'),
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json'),
         'utf8',
       ),
     ) as { digest: string }
@@ -3442,7 +3594,7 @@ export function buildPinManifestCurrentV21(): PinManifestRev5 {
     status: 'CONTENT — AUTO AND TELECOM E-06 ENTERED / PA-W11-VER-01 REV 17 / ACCEPTANCE REV 15' as const,
     supersedes: {
       digest: REV20_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json',
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev14-2026-12-23/v3-a13-pin-manifest-rev18.json',
       workItem: 'W11-DE-PA-W11-VER-01-REV16',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
@@ -3526,6 +3678,22 @@ export function buildPinManifestCurrentV22(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 23** — PR #902 resolution, industrials enrolment onto the
+ * Gate Revision 18 line, 2026-12-24.
+ *
+ * Revision 23 is a membership revision: it adds the four Industrials v3.0.0 paths (scorer, typed
+ * loader, calibration declaration, evidence builder) to the 31 of Revision 22 and moves no earlier
+ * blob. The Industrials generation is a clone of v2.0.0 under PA-W11-VER-01 (Phase 2V, Wave 4
+ * Order 9 Rev 2 D1 flip); the loader refuses drift from the pinned v2.0.0 profile. The enrolment
+ * was first cut as Gate Revision 16 / Manifest Revision 20 on the parallel arena line and is
+ * renumbered here onto the merged Gate Revision 19 line (main Rev 16 Telecom / Rev 17 auto+telecom /
+ * Rev 18 Materials had already consumed those numbers); Manifest Revision 22 stays frozen in the
+ * rev18 directory as the supersession record and is never rewritten.
+ *
+ * Scope honesty: nothing here certifies, verifies, qualifies or routes anything. `sector.industrials`
+ * moves out of PENDING_VERIFICATION only through its own verification record under the gate.
+ */
 export function buildPinManifestCurrentV23(): PinManifestRev5 {
   /* The digest of record is READ from the frozen Revision 22 artifact, never typed. */
   const REV22_RATIFIED_DIGEST = (
@@ -3555,7 +3723,7 @@ export function buildPinManifestCurrentV23(): PinManifestRev5 {
     revision: 23 as const,
     workItem: 'W11-DE-PA-W11-VER-01-REV19' as const,
     date: EVIDENCE_DATE,
-    status: 'MEMBERSHIP — TECHNOLOGY V3.0.0 ADMITTED / PA-W11-VER-01 REV 19 / ACCEPTANCE REV 16' as const,
+    status: 'MEMBERSHIP — INDUSTRIALS V3.0.0 ADMITTED / PA-W11-VER-01 REV 19 / ACCEPTANCE REV 16' as const,
     supersedes: {
       digest: REV22_RATIFIED_DIGEST,
       path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/v3-a13-pin-manifest-rev22.json',
@@ -3568,15 +3736,132 @@ export function buildPinManifestCurrentV23(): PinManifestRev5 {
     entries,
     notProposed: [
       'no indexV3.ts barrel (zero barrels, as in Revisions 1-22)',
-      'no change to the 31 pinned paths of Revision 22: they are byte-identical',
+      'no change to the other 31 pinned paths of Revision 22: they are byte-identical',
+      'no new threshold or score value in any pinned calibration; no calibration file moves',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate, and sector.industrials stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false',
+    ],
+    appliedChanges: [
+      'Revision 23 adds four paths to the 31 of Revision 22 and moves no earlier blob: IndustrialsScoreEngineV3.ts, IndustrialsCalibrationV3.ts, industrials-calibration-3.0.0.json and IndustrialsEvidenceV3.ts',
+      'issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/',
+      'accompanies PA-W11-VER-01 Gate Revision 19 (sector.industrials enrolled, NOT ENTERED; eleven engines enrolled, ten entered; Revision 18 archived byte-for-byte)',
+      'accompanies the EngineRegistry.ts sector.industrials v3.0.0 entry and the EngineApiAdapter.ts IndustrialsEngineV3 host, re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES and unchanged by this revision',
+      'Revision 22 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV24(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 22 artifact, never typed. */
+  const REV23_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-a13-pin-manifest-rev23.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 24 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV20' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP UNCHANGED (35 PATHS) — INDUSTRIALS V3.0.0 E-06 ENTERED / PA-W11-VER-01 REV 20 / ACCEPTANCE REV 16' as const,
+    supersedes: {
+      digest: REV23_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-a13-pin-manifest-rev23.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV19',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-23)',
+      'no member path added, removed or moved: all 35 Revision 23 paths are byte-identical',
+      'no new threshold or score value in any pinned calibration; no calibration file moves',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate, and sector.industrials stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false',
+    ],
+    appliedChanges: [
+      'Revision 24 reissues the Revision 23 membership byte-identical (35 paths, no blob moves) as the companion manifest to Gate Revision 20',
+      'issued under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ alongside Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14',
+      'accompanies PA-W11-VER-01 Gate Revision 20 (sector.industrials E-06 entered on 12 frozen real-issuer observations under dataset 68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b; GOV-WAIVER-03 waives IM-008 to 2027-12-24; eleven engines enrolled, eleven entered; Revision 19 archived byte-for-byte)',
+      'Revision 23 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV25(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 24 artifact, never typed. */
+  const REV24_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 25 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV21' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP — TECHNOLOGY V3.0.0 ADMITTED / PA-W11-VER-01 REV 21 / ACCEPTANCE REV 17' as const,
+    supersedes: {
+      digest: REV24_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV20',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-24)',
+      'no change to the 35 pinned paths of Revision 24: they are byte-identical',
       'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
       'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
     ],
     appliedChanges: [
-      'Revision 23 adds the three Technology v3.0.0 paths (31 -> 34) and moves no earlier blob',
-      'issued as the companion manifest to Acceptance Evidence Revision 16 and Ratified Score Ladder Revision 14 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23/',
-      'accompanies PA-W11-VER-01 Gate Revision 19 (eleven engines entered; Revision 18 archived byte-for-byte)',
-      'Revision 22 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/ and is never rewritten',
+      'Revision 25 adds the three Technology v3.0.0 paths (35 -> 38) and moves no earlier blob',
+      'issued as the companion manifest to Acceptance Evidence Revision 17 and Ratified Score Ladder Revision 15 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/',
+      'accompanies PA-W11-VER-01 Gate Revision 21 (twelve engines entered; Revision 20 archived byte-for-byte)',
+      'Revision 24 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ and is never rewritten',
     ],
   };
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;

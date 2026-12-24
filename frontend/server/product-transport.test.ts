@@ -148,7 +148,7 @@ describe('Product transport (E2E Product HTTP)', () => {
     expect(body.decisions.length).toBe(13);
     expect(body.provenance.freshness).toBe('SNAPSHOT');
     expect(body.provenance.calibratedAt).toBe('2026-08-09T00:00:00.000Z');
-    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\)/);
+    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals on v3\.0\.0/);
     expect(body.provenance.transportSemantics).toMatch(/1:1 mapping/);
     const sectors = body.decisions.map((d) => d.sector);
     // All 13 certified sectors present
@@ -308,6 +308,9 @@ describe('Product transport (E2E Product HTTP)', () => {
 
 // Captured from unmodified 37e82b7 before the strict transport-only CSIP projection change.
 // Protects every unrelated response and the raw nullable reference projection, not just scores.
+// Materials v3 app switch (2026-12-24): Materials & Metals now scores on the v3.0.0 host
+// (68.3 Accumulate; live v3 pillars), which moves every aggregate that includes it. The
+// Banking company hash below is unchanged; the baseline diff was verified Materials-only.
 describe('Stage A strict import closure — unchanged certified reference values', () => {
   const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   // The baseline was captured under these source labels. Restoring them before hashing keeps the original pins,
@@ -320,13 +323,13 @@ describe('Stage A strict import closure — unchanged certified reference values
     return hash({ ...(dto as object), provenance: { ...provenance, dataSource: `certified v2.0 platform (${captured}) ${overBaseline} inputs` } });
   };
   it('preserves complete reference and CSIP bytes against the starting baseline', () => {
-    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified) + CSIP`, 'frozen sector engines + CSIP')).toBe('4823dd63fe58db10045387b5c69d55bdd67c28fb63139d756cbb797f77a3eb21');
-    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified) + CSIP`, 'frozen sector engines + CSIP')).toBe('e06d6d84d02ce5ff928fb037acc32bcfc4453222dff1395a2de3c5cbf93edcd6');
-    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified) + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('ede27a1d594ade216bd90cb10b64f7ba72619a7d6a110ac20068f898dae27c98');
-    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified) + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('8ed24d7c3220c6459bfce04e6fc79e176f73ec774d173333d8eecb7f3a145dc0');
+    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('777921e14770e3897c12344b4364ea3cc792f65a68b2ca8acac3ea8246b34812');
+    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('9274de47c31456f536a3838007b7fbca078956133b2ae1fe017a4faf483abd7b');
+    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('88873204d8eb4b0c89effbd08ceb2abe2653790c59a69be94cf793558b0eea3c');
+    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('4d3d6ddc18666ced165bfc31a0a7875786643b2a4e15794d7b1de5e81c983998');
     expect(hashAsCaptured(computeCertifiedCompany('Banking'), `${V1} (not V3-verified)`, 'frozen sector engine')).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
     const platform = computeCertifiedPlatform();
-    expect(hash(platform.engineOutputs)).toBe('c95ba5f4c4416d17a99e6b7d4e3bf299aaaad111abbec1bddf1b00e958d5d2b8');
-    expect(hash(platform.csip)).toBe('3f4b7b848f2f0b52f63a1e7d2834885104bffc8774e3dcc40ac98dfc55aa59c7');
+    expect(hash(platform.engineOutputs)).toBe('efca5b7acc8ffd9b57d02c818a14f174f80fe5a2503e6da3bfa639654ba20f55');
+    expect(hash(platform.csip)).toBe('c1f06afff1be468c5d831486c291385d37d268cabbcc3b151f604dc58d61d251');
   });
 });

@@ -13,7 +13,7 @@
  *     CERTIFIED among them, every v3 entry non-routable and
  *     non-live-qualifiable; sector.hospitality keeps its VERIFIED (VR v4)
  *     posture untouched.
- *   - listEngines('3.0') lists the eleven registered v3 entries.
+ *   - listEngines('3.0') lists the twelve registered v3 entries.
  *   - execute apiVersion '3.0' on each Wave-3 engine: COMPLETED from the pinned
  *     v3 scorer + 3.0.0 calibration, deterministic, with each sector's genuine
  *     NOT_APPLICABLE path exercised (paired IM-003/IM-004, ipp-merchant
@@ -91,7 +91,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
     assert.equal(getEngineEntryByVersion(expected.engineId, '3.0.0')?.engineId, expected.engineId);
   }
-  assert.equal(CERTIFIED_ENGINES_V3.length, 11, 'three pre-existing v3 entries + four Wave-3 entries + materials + auto + telecom + technology');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 12, 'three pre-existing v3 entries + four Wave-3 entries + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(
     CERTIFIED_ENGINES_V3.filter((e) => e.verificationStatus === 'CERTIFIED').length,
     0,
@@ -101,11 +101,11 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
-test("listEngines('3.0') returns the eleven registered v3 entries with registry posture", () => {
+test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 11);
-  assert.equal(list.provenance.certifiedCount, 11);
+  assert.equal(list.engines.length, 12);
+  assert.equal(list.provenance.certifiedCount, 12);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
   for (const expected of WAVE3) {
     const listed = list.engines.find((e) => e.engineId === expected.engineId);

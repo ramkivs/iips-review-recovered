@@ -1,12 +1,12 @@
 {
   "acceptance": {
-    "bandFamilies": 75,
-    "criteria": 121,
-    "engines": 11,
+    "bandFamilies": 86,
+    "criteria": 132,
+    "engines": 12,
     "fail": 0,
-    "notApplicablePaths": 30,
+    "notApplicablePaths": 31,
     "open": 0,
-    "pass": 121
+    "pass": 132
   },
   "calibrations": [
     {
@@ -42,7 +42,7 @@
   ],
   "classification": "VALIDATION EVIDENCE — PREPARATION ONLY. Measurements re-derivable from the repository; no gate is passed here.",
   "date": "2026-12-04",
-  "digest": "24d4a921b6f470b649d2768edcf4c1a00bf58c378b823684774766b89773dc5e",
+  "digest": "748bad99f985a27f8c090b84739e8cdf3a00ebe69f0d127c94780054c199f993",
   "healthcareIdentity": {
     "assertion": "IDENTICAL",
     "checked": 24192,
@@ -212,6 +212,20 @@
           55,
           60,
           68.4,
+          75,
+          90
+        ],
+        "ratifier": null,
+        "thresholdRulings": []
+      },
+      {
+        "engineId": "sector.industrials",
+        "instrument": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
           75,
           90
         ],

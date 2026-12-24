@@ -19,7 +19,7 @@ import { DATASET_PATH, buildTechnologyDataset } from './w11-ev-technology-corpus
 
 const REPO = resolve(__dirname, '../..');
 const OUT = 'docs/integration/artifacts/w11-ev-technology-e06-2026-12-23/technology-verification-probes-2026-12-23.json';
-const EVIDENCE = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-23';
+const EVIDENCE = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24';
 
 /* My own copy of the approved ladder, sharing no code with the engine. */
 const LADDER = {
@@ -93,7 +93,7 @@ const pillarsByHand = (s: Scores): Record<string, number> => ({
 const closePillars = (a: Record<string, number>, b: Record<string, number>): boolean => PILLARS.every((p) => Math.abs(a[p] - b[p]) < 1e-9);
 
 /* V-01 and V-04: pins, range, two identical calls, and the hand computation on every record. */
-const manifest = json(`${EVIDENCE}/v3-a13-pin-manifest-rev23.json`);
+const manifest = json(`${EVIDENCE}/v3-a13-pin-manifest-rev25.json`);
 const pinned = manifest.entries.filter((e: any) => /technology/i.test(e.path)).map((e: any) => {
   need(sha256(e.path) === e.sha256, `${e.path} differs from its pin`);
   return { path: e.path, sha256: e.sha256 };
@@ -239,7 +239,7 @@ need(nil.presence === 'NIL_BY_DISCLOSURE', 'INFY FY25 borrowings should be a dis
 
 /* V-08: the scores the real records emit, against the ratified ladder. */
 const ascending = (xs: Iterable<number>): number[] => [...new Set(xs)].sort((a, b) => a - b);
-const ladder = json(`${EVIDENCE}/ratified-score-ladder-rev14.json`).engines.find((e: any) => e.engineId === 'sector.technology');
+const ladder = json(`${EVIDENCE}/ratified-score-ladder-rev15.json`).engines.find((e: any) => e.engineId === 'sector.technology');
 const emittedByRecords = ascending(records.flatMap((r) => METRICS.map((m) => v3.band(m, r.inputs[m]))));
 const notEmitted = ladder.emittedScores.filter((s: number) => !emittedByRecords.includes(s));
 need(same(ascending(ladder.emittedScores), ascending(ladder.ratifiedScores)), 'the ladder declares and emits different sets');
