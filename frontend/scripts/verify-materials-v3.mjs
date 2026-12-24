@@ -364,10 +364,10 @@ async function main() {
   });
   check('consumer execute (no apiVersion) -> 200', csDef.status === 200, `status ${csDef.status}: ${csDef.text.slice(0, 200)}`);
   check('  engineVersion is 3.0.0', csDef.json?.engineVersion === '3.0.0', `got ${csDef.json?.engineVersion}`);
-  check('  composite 82.3 / verdict Strong Buy', csDef.json?.composite === 82.3 && csDef.json?.verdict === 'Strong Buy', `got ${csDef.json?.composite}/${csDef.json?.verdict}`);
+  check('  composite 81.6 / verdict Strong Buy', csDef.json?.composite === 81.6 && csDef.json?.verdict === 'Strong Buy', `got ${csDef.json?.composite}/${csDef.json?.verdict}`);
   check('  verificationStatus VERIFIED', csDef.json?.verificationStatus === 'VERIFIED', `got ${csDef.json?.verificationStatus}`);
   check('  evidenceRef emitted (GDS-09)', /^ev_sector\.consumer_/.test(String(csDef.json?.evidenceRef ?? '')), `got ${csDef.json?.evidenceRef}`);
-  check('  capital-efficiency NA -> 0 (D-3)', Array.isArray(csDef.json?.notApplicableFields) && csDef.json.notApplicableFields.includes('capital-efficiency') && csDef.json?.pillars?.capitalEfficiency === 0, `na=${JSON.stringify(csDef.json?.notApplicableFields)}, ce=${csDef.json?.pillars?.capitalEfficiency}`);
+  check('  capitalEfficiency 75 via CM-010 (PA 032), nothing NA', Array.isArray(csDef.json?.notApplicableFields) && csDef.json.notApplicableFields.length === 0 && csDef.json?.pillars?.capitalEfficiency === 75, `na=${JSON.stringify(csDef.json?.notApplicableFields)}, ce=${csDef.json?.pillars?.capitalEfficiency}`);
 
   const csV1 = await post('/api/engines/sector.consumer/execute', {
     apiVersion: '1.0', engineId: 'sector.consumer', requestId: 'verify-cs-v1', inputs: CONSUMER,
@@ -377,7 +377,7 @@ async function main() {
   // 26. Consumer company/evidence surfaces on v3 ladders, with the honest limitations note.
   const csCompany = await request('/api/company/Consumer');
   check('GET /api/company/Consumer -> 200', csCompany.status === 200, `status ${csCompany.status}`);
-  check('  decision 82.3 / Strong Buy', csCompany.json?.decision?.composite === 82.3 && csCompany.json?.decision?.verdict === 'Strong Buy', `got ${csCompany.json?.decision?.composite}/${csCompany.json?.decision?.verdict}`);
+  check('  decision 81.6 / Strong Buy', csCompany.json?.decision?.composite === 81.6 && csCompany.json?.decision?.verdict === 'Strong Buy', `got ${csCompany.json?.decision?.composite}/${csCompany.json?.decision?.verdict}`);
   check('  calibrationVersion 3.0.0', csCompany.json?.calibrationVersion === '3.0.0', `got ${csCompany.json?.calibrationVersion}`);
   check('  verificationNote WITH LIMITATIONS (VR v2)', csCompany.json?.verificationNote === 'WITH LIMITATIONS (VR v2)', `got ${csCompany.json?.verificationNote}`);
 
@@ -386,7 +386,7 @@ async function main() {
     csEvidence.status === 200 && csEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
       && csEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-013 v3.0.0',
     `status ${csEvidence.status}, got ${csEvidence.json?.evidence?.provenance?.engineVersion}/${csEvidence.json?.evidence?.provenance?.methodologyVersion}`);
-  check('  evidence compositeScore 82.3', csEvidence.json?.evidence?.compositeScore === 82.3, `got ${csEvidence.json?.evidence?.compositeScore}`);
+  check('  evidence compositeScore 81.6', csEvidence.json?.evidence?.compositeScore === 81.6, `got ${csEvidence.json?.evidence?.compositeScore}`);
 
   // 27. Registry listing at apiVersion 3.0 shows consumer VERIFIED 3.0.0.
   const csEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.consumer');
@@ -394,8 +394,8 @@ async function main() {
 
   // 28. Screener: Consumer member at v3.0.0.
   const csFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Consumer' || f?.frame?.sector === 'Consumer');
-  check('POST /api/screener -> Consumer member at engineVersion 3.0.0, conviction 82.3',
-    screen.status === 200 && JSON.stringify(csFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(csFrame ?? '').includes('82.3'),
+  check('POST /api/screener -> Consumer member at engineVersion 3.0.0, conviction 81.6',
+    screen.status === 200 && JSON.stringify(csFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(csFrame ?? '').includes('81.6'),
     `status ${screen.status}, frame: ${JSON.stringify(csFrame ?? '').slice(0, 300)}`);
 
   // 29. Insurance direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
