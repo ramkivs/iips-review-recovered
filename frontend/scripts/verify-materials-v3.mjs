@@ -40,6 +40,12 @@ const INDUSTRIALS = {
   backlog: 2.5, bookToBill: 1.05, aftermarketShare: 30, fcfYield: 8,
   orderGrowth: 8, operatingMargin: 22, projectRiskExposure: 20,
 };
+const UTILITIES = {
+  id: 'UT-001', segment: 'regulated-electric', regulatoryPosture: 'constructive',
+  rateBaseGrowth: 7, allowedRoe: 10, ffoDebt: 18, omEfficiency: 18, demandGrowth: 2,
+  saidi: 90, transitionCapexIntensity: 30, ebitdaMargin: 42, revenueGrowth: 4,
+  debtEbitda: 3.5, peRatio: 18, roe: 11,
+};
 const ENERGY = {
   id: 'EN-001', segment: 'integrated', commodityExposure: 'diversified',
   productionGrowth: 4, liftingCost: 30, reserveReplacement: 1.1, ebitdaMargin: 32,
@@ -101,7 +107,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -198,9 +204,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names Materials & Metals + Industrials + Energy on v3.0.0',
+  check('GET /api/executive provenance names Materials & Metals + Industrials + Energy + Utilities on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -241,6 +247,45 @@ async function main() {
   check('POST /api/screener -> Energy member at engineVersion 3.0.0, conviction 73.5',
     screen.status === 200 && JSON.stringify(enFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(enFrame ?? '').includes('73.5'),
     `status ${screen.status}, frame: ${JSON.stringify(enFrame ?? '').slice(0, 300)}`);
+
+  // 17. Utilities direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const utDef = await post('/api/engines/sector.utilities/execute', {
+    engineId: 'sector.utilities', requestId: 'verify-ut-default', inputs: UTILITIES,
+  });
+  check('utilities execute (no apiVersion) -> 200', utDef.status === 200, `status ${utDef.status}: ${utDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', utDef.json?.engineVersion === '3.0.0', `got ${utDef.json?.engineVersion}`);
+  check('  composite 75.4 / verdict Buy', utDef.json?.composite === 75.4 && utDef.json?.verdict === 'Buy', `got ${utDef.json?.composite}/${utDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', utDef.json?.verificationStatus === 'VERIFIED', `got ${utDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.utilities_/.test(String(utDef.json?.evidenceRef ?? '')), `got ${utDef.json?.evidenceRef}`);
+
+  const utV1 = await post('/api/engines/sector.utilities/execute', {
+    apiVersion: '1.0', engineId: 'sector.utilities', requestId: 'verify-ut-v1', inputs: UTILITIES,
+  });
+  check('utilities execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', utV1.status === 200 && utV1.json?.engineVersion === '1.0.0', `status ${utV1.status}, got ${utV1.json?.engineVersion}`);
+
+  // 18. Utilities company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const utCompany = await request('/api/company/Utilities');
+  check('GET /api/company/Utilities -> 200', utCompany.status === 200, `status ${utCompany.status}`);
+  check('  decision 75.4 / Buy', utCompany.json?.decision?.composite === 75.4 && utCompany.json?.decision?.verdict === 'Buy', `got ${utCompany.json?.decision?.composite}/${utCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', utCompany.json?.calibrationVersion === '3.0.0', `got ${utCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR utilities-2026-12-22)', utCompany.json?.verificationNote === 'WITH LIMITATIONS (VR utilities-2026-12-22)', `got ${utCompany.json?.verificationNote}`);
+
+  const utEvidence = await request('/api/evidence/Utilities');
+  check('GET /api/evidence/Utilities -> engineVersion 3.0.0, methodology IES-012 v3.0.0',
+    utEvidence.status === 200 && utEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && utEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-012 v3.0.0',
+    `status ${utEvidence.status}, got ${utEvidence.json?.evidence?.provenance?.engineVersion}/${utEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 75.4', utEvidence.json?.evidence?.compositeScore === 75.4, `got ${utEvidence.json?.evidence?.compositeScore}`);
+
+  // 19. Registry listing at apiVersion 3.0 shows Utilities VERIFIED 3.0.0.
+  const utEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.utilities');
+  check('GET /api/engines?apiVersion=3.0 -> utilities 3.0.0 VERIFIED', utEntry?.engineVersion === '3.0.0' && utEntry?.verificationStatus === 'VERIFIED', `got ${utEntry?.engineVersion}/${utEntry?.verificationStatus}`);
+
+  // 20. Screener: Utilities member at v3.0.0.
+  const utFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Utilities' || f?.frame?.sector === 'Utilities');
+  check('POST /api/screener -> Utilities member at engineVersion 3.0.0, conviction 75.4',
+    screen.status === 200 && JSON.stringify(utFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(utFrame ?? '').includes('75.4'),
+    `status ${screen.status}, frame: ${JSON.stringify(utFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

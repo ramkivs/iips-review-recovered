@@ -5,14 +5,15 @@ const DECLARATIONS = ['subSegment', 'archetype', 'notApplicableFields', 'waivedF
 /**
  * Default apiVersion for direct engine dispatch when the caller does not specify one.
  * Migrated sectors score on their VERIFIED v3.0.0 hosts (Materials & Metals, Industrials,
- * Energy — owner-ordered per-sector switches, 2026-12-24); every other engine keeps the
- * historic '1.0' default — Banking has no v3 engine and stays '1.0' permanently.
+ * Energy, Utilities — owner-ordered per-sector switches, 2026-12-24); every other engine
+ * keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0' permanently.
  * An explicit apiVersion is always honoured — there is no cross-generation fallback.
  */
 export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
   'sector.materials': '3.0',
   'sector.industrials': '3.0',
   'sector.energy': '3.0',
+  'sector.utilities': '3.0',
 };
 
 export function resolveEngineApiVersion(engineId: string, requested?: string): string {

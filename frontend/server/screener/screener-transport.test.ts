@@ -151,11 +151,14 @@ describe('Screener transport (governed composition)', () => {
 // v3.0.0 host (conviction 73.5 vs 66.9 on v1, engine/calibration 3.0.0), so the exact
 // bodies moved again. The before/after DTO dump diff proved only the Energy member
 // changed; every other member (incl. Banking) is byte-identical.
+// Utilities v3 app switch (2026-12-24, re-pin): the Utilities member is now produced
+// by the v3.0.0 host (conviction 75.4 vs 74.1 on v1, engine/calibration 3.0.0), so
+// the exact bodies moved again; dump diff proved only the Utilities member changed.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '285292b7663686ff4dcd9f4408cd8292c97ee19095eda23fd1f496f315a70af1'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '5f82eb5cc6f88f9a8b323a875f3f3a3e18f4639bad8f6acff6003eb795f6b0c5'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'd17b75f47ba5770464585bf74721d315bdd3e74ac28761639ad56ba440896531'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '5c79887640ab4bd735526fced3f950613c2dc6d65343429cc4b19758b9891ace'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '602d69ef039aff9f99fd2e3c8a819efbac57c5856dec08c90f27d04d90c6d2f5'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'ccc9c4876e67b8af46a7001c73e942b9db335d1f9fad5c40d665ef550f5ceb69'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);
