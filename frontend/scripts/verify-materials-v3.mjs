@@ -66,6 +66,10 @@ const INSURANCE = {
   'IM-001': 92, 'IM-002': 1.7, 'IM-003': 1800, 'IM-004': 300,
   'IM-005': 88, 'IM-006': 5000, 'IM-007': 16, 'IM-008': 7.2,
 };
+const CAPITAL_MARKETS = {
+  'CM-001': 5000, 'CM-002': 22, 'CM-003': 0.6, 'CM-004': 45,
+  'CM-005': 85, 'CM-006': 12, 'CM-008': 800,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -122,7 +126,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -219,9 +223,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all seven v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all eight v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -420,6 +424,45 @@ async function main() {
   check('POST /api/screener -> Insurance member at engineVersion 3.0.0, conviction 73.2',
     screen.status === 200 && JSON.stringify(imFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(imFrame ?? '').includes('73.2'),
     `status ${screen.status}, frame: ${JSON.stringify(imFrame ?? '').slice(0, 300)}`);
+
+  // 33. Capital Markets direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const cmDef = await post('/api/engines/sector.capital-markets/execute', {
+    engineId: 'sector.capital-markets', requestId: 'verify-cm-default', inputs: CAPITAL_MARKETS,
+  });
+  check('capital-markets execute (no apiVersion) -> 200', cmDef.status === 200, `status ${cmDef.status}: ${cmDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', cmDef.json?.engineVersion === '3.0.0', `got ${cmDef.json?.engineVersion}`);
+  check('  composite 79.6 / verdict Buy', cmDef.json?.composite === 79.6 && cmDef.json?.verdict === 'Buy', `got ${cmDef.json?.composite}/${cmDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', cmDef.json?.verificationStatus === 'VERIFIED', `got ${cmDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.capital-markets_/.test(String(cmDef.json?.evidenceRef ?? '')), `got ${cmDef.json?.evidenceRef}`);
+
+  const cmV1 = await post('/api/engines/sector.capital-markets/execute', {
+    apiVersion: '1.0', engineId: 'sector.capital-markets', requestId: 'verify-cm-v1', inputs: CAPITAL_MARKETS,
+  });
+  check('capital-markets execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', cmV1.status === 200 && cmV1.json?.engineVersion === '1.0.0', `status ${cmV1.status}, got ${cmV1.json?.engineVersion}`);
+
+  // 34. Capital Markets company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const cmCompany = await request('/api/company/Capital%20Markets');
+  check('GET /api/company/Capital Markets -> 200', cmCompany.status === 200, `status ${cmCompany.status}`);
+  check('  decision 79.6 / Buy', cmCompany.json?.decision?.composite === 79.6 && cmCompany.json?.decision?.verdict === 'Buy', `got ${cmCompany.json?.decision?.composite}/${cmCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', cmCompany.json?.calibrationVersion === '3.0.0', `got ${cmCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR capital-markets-2026-12-22)', cmCompany.json?.verificationNote === 'WITH LIMITATIONS (VR capital-markets-2026-12-22)', `got ${cmCompany.json?.verificationNote}`);
+
+  const cmEvidence = await request('/api/evidence/Capital%20Markets');
+  check('GET /api/evidence/Capital Markets -> engineVersion 3.0.0, methodology IES-008 v3.0.0',
+    cmEvidence.status === 200 && cmEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && cmEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-008 v3.0.0',
+    `status ${cmEvidence.status}, got ${cmEvidence.json?.evidence?.provenance?.engineVersion}/${cmEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 79.6', cmEvidence.json?.evidence?.compositeScore === 79.6, `got ${cmEvidence.json?.evidence?.compositeScore}`);
+
+  // 35. Registry listing at apiVersion 3.0 shows capital-markets VERIFIED 3.0.0.
+  const cmEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.capital-markets');
+  check('GET /api/engines?apiVersion=3.0 -> capital-markets 3.0.0 VERIFIED', cmEntry?.engineVersion === '3.0.0' && cmEntry?.verificationStatus === 'VERIFIED', `got ${cmEntry?.engineVersion}/${cmEntry?.verificationStatus}`);
+
+  // 36. Screener: Capital Markets member at v3.0.0.
+  const cmFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Capital Markets' || f?.frame?.sector === 'Capital Markets');
+  check('POST /api/screener -> Capital Markets member at engineVersion 3.0.0, conviction 79.6',
+    screen.status === 200 && JSON.stringify(cmFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(cmFrame ?? '').includes('79.6'),
+    `status ${screen.status}, frame: ${JSON.stringify(cmFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

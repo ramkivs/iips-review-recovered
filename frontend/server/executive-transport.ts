@@ -73,7 +73,7 @@ function csipOutput(output: ReferenceEngineOutput): EngineOutput {
 const ENGINE_FACTORY: Record<string, () => unknown> = {
   [BANKING_ENGINE_ID]: () => new BankingEngine(),
   [INSURANCE_ENGINE_ID]: () => new InsuranceEngineV3(),
-  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngine(),
+  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngineV3(),
   [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngine(),
   [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngine(),
   [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
@@ -85,8 +85,8 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
   // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
   // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
-  // Consumer, Insurance 2026-12-24); every other sector keeps its v1.0.0 engine
-  // until its own switch.
+  // Consumer, Insurance, Capital Markets 2026-12-24); every other sector keeps
+  // its v1.0.0 engine until its own switch.
   // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
@@ -212,12 +212,13 @@ const GOLDEN_PILLARS = loadGoldenPillars();
  * stay absent (undefined), never null. Materials & Metals (IES-020, 2026-12-24);
  * Industrials (IES-014, 2026-12-24); Energy (IES-011, 2026-12-24); Utilities
  * (IES-012, 2026-12-24); Telecom (IES-016, 2026-12-24); Consumer (IES-013,
- * 2026-12-24); Insurance (IES-007, 2026-12-24).
+ * 2026-12-24); Insurance (IES-007, 2026-12-24); Capital Markets (IES-008,
+ * 2026-12-24).
  */
-const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID]);
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID]);
 
 /** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
-const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance on v3.0.0';
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets on v3.0.0';
 
 /**
  * Honest limitations note for a migrated sector: the governed registry's readiness
@@ -611,8 +612,8 @@ function computeCertifiedCompany(sectorId: string): unknown {
   const d = engineDetails[key];
   const golden = GOLDEN_PILLARS[key];
   // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy,
-  // Utilities, Telecom, Consumer, Insurance); v1 sectors (Banking) and plain-VERIFIED
-  // v3 (Materials) bytes stay untouched.
+  // Utilities, Telecom, Consumer, Insurance, Capital Markets); v1 sectors (Banking)
+  // and plain-VERIFIED v3 (Materials) bytes stay untouched.
   const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
     companyId: `${d.sector}-H1`,
@@ -653,7 +654,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';

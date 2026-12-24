@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { ConsumerEngineV3, EnergyEngineV3, IndustrialsEngineV3, InsuranceEngineV3, MaterialsEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
+import { CapitalMarketsEngineV3, ConsumerEngineV3, EnergyEngineV3, IndustrialsEngineV3, InsuranceEngineV3, MaterialsEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -258,6 +258,7 @@ const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Ob
   [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
   [CONSUMER_ENGINE_ID]: () => new ConsumerEngineV3(),
   [INSURANCE_ENGINE_ID]: () => new InsuranceEngineV3(),
+  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
