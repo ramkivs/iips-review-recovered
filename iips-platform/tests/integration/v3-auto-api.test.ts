@@ -52,6 +52,19 @@ test('registry: sector.auto v3.0.0 is VERIFIED, and neither live-qualified nor r
   assert.equal(getEngineEntryV2('sector.auto')?.engineVersion, '2.0.0');
 });
 
+test('the v3 host emits an authoritative evidenceRef (GDS-09, same pattern as the other v3 hosts)', () => {
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.auto',
+    requestId: 'au-v3-evidence',
+    inputs: OEM,
+  });
+  assert.equal(res.state, 'COMPLETED');
+  assert.equal(typeof res.evidenceRef, 'string');
+  assert.match(String(res.evidenceRef), /^ev_sector\.auto_/);
+  assert.equal(res.provenance.evidenceId, res.evidenceRef);
+});
+
 test("execute '3.0' scores an OEM and reports its posture", () => {
   const response = run(OEM);
   assert.equal(response.state, 'COMPLETED', String(response.reason));

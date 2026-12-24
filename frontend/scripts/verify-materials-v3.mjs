@@ -78,6 +78,11 @@ const HOSPITALITY = {
   revparGrowth: 12, gopMargin: 40, ebitdaMargin: 32, feeMix: 10,
   demandQualityMix: 70, debtEbitda: 3, roic: 12,
 };
+const AUTO_RAW = {
+  'AU-001': 125000, 'AU-002': 8.2, 'AU-003': 22, 'AU-004': 18,
+  'AU-005': 45, 'AU-006': 9.5, 'AU-007': 14, 'AU-008': 3.1,
+};
+const AUTO_OEM = { ...AUTO_RAW, subSegment: 'oem' };
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -134,7 +139,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance + Capital Markets + Healthcare + Hospitality) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (all 11 approved sectors, Materials through Automobile) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -231,9 +236,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all ten v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all eleven v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -549,6 +554,52 @@ async function main() {
   check('POST /api/screener -> Hospitality member at engineVersion 3.0.0, conviction 78',
     screen.status === 200 && JSON.stringify(hospFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(hospFrame ?? '').includes('78'),
     `status ${screen.status}, frame: ${JSON.stringify(hospFrame ?? '').slice(0, 300)}`);
+
+  // 45. Automobile direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const autoDef = await post('/api/engines/sector.auto/execute', {
+    engineId: 'sector.auto', requestId: 'verify-auto-default', inputs: AUTO_OEM,
+  });
+  check('auto execute (no apiVersion, governed OEM selector) -> 200', autoDef.status === 200, `status ${autoDef.status}: ${autoDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', autoDef.json?.engineVersion === '3.0.0', `got ${autoDef.json?.engineVersion}`);
+  check('  composite 68.8 / verdict Accumulate', autoDef.json?.composite === 68.8 && autoDef.json?.verdict === 'Accumulate', `got ${autoDef.json?.composite}/${autoDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', autoDef.json?.verificationStatus === 'VERIFIED', `got ${autoDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.auto_/.test(String(autoDef.json?.evidenceRef ?? '')), `got ${autoDef.json?.evidenceRef}`);
+
+  const autoRaw = await post('/api/engines/sector.auto/execute', {
+    engineId: 'sector.auto', requestId: 'verify-auto-raw', inputs: AUTO_RAW,
+  });
+  check('auto execute (raw baseline, no selector) fails closed selector-missing',
+    autoRaw.status === 400 && /selector-missing/.test(String(autoRaw.json?.reason ?? autoRaw.json?.error ?? '')),
+    `status ${autoRaw.status}: ${autoRaw.text.slice(0, 160)}`);
+
+  const autoV1 = await post('/api/engines/sector.auto/execute', {
+    apiVersion: '1.0', engineId: 'sector.auto', requestId: 'verify-auto-v1', inputs: AUTO_RAW,
+  });
+  check('auto execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', autoV1.status === 200 && autoV1.json?.engineVersion === '1.0.0', `status ${autoV1.status}, got ${autoV1.json?.engineVersion}`);
+
+  // 46. Automobile company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const autoCompany = await request('/api/company/Automobile');
+  check('GET /api/company/Automobile -> 200', autoCompany.status === 200, `status ${autoCompany.status}`);
+  check('  decision 68.8 / Accumulate', autoCompany.json?.decision?.composite === 68.8 && autoCompany.json?.decision?.verdict === 'Accumulate', `got ${autoCompany.json?.decision?.composite}/${autoCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', autoCompany.json?.calibrationVersion === '3.0.0', `got ${autoCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR auto-2026-12-23)', autoCompany.json?.verificationNote === 'WITH LIMITATIONS (VR auto-2026-12-23)', `got ${autoCompany.json?.verificationNote}`);
+
+  const autoEvidence = await request('/api/evidence/Automobile');
+  check('GET /api/evidence/Automobile -> engineVersion 3.0.0, methodology IES-017 v3.0.0',
+    autoEvidence.status === 200 && autoEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && autoEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-017 v3.0.0',
+    `status ${autoEvidence.status}, got ${autoEvidence.json?.evidence?.provenance?.engineVersion}/${autoEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 68.8', autoEvidence.json?.evidence?.compositeScore === 68.8, `got ${autoEvidence.json?.evidence?.compositeScore}`);
+
+  // 47. Registry listing at apiVersion 3.0 shows auto VERIFIED 3.0.0.
+  const autoEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.auto');
+  check('GET /api/engines?apiVersion=3.0 -> auto 3.0.0 VERIFIED', autoEntry?.engineVersion === '3.0.0' && autoEntry?.verificationStatus === 'VERIFIED', `got ${autoEntry?.engineVersion}/${autoEntry?.verificationStatus}`);
+
+  // 48. Screener: Automobile member at v3.0.0.
+  const autoFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Automobile' || f?.frame?.sector === 'Automobile');
+  check('POST /api/screener -> Automobile member at engineVersion 3.0.0, conviction 68.8',
+    screen.status === 200 && JSON.stringify(autoFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(autoFrame ?? '').includes('68.8'),
+    `status ${screen.status}, frame: ${JSON.stringify(autoFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;
