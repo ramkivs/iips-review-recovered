@@ -860,3 +860,4 @@ The specification is unchanged, so this is not a new revision. `sector.materials
 - **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`c0d297b68820950c4012ccd36915c8e4a3ca46983b57723e61085902ba18c68f`** (`gateRevision: 20`).
 - **Superseded Revision 19 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev19-9d1a3694.json`.
 - **Change:** `V-12` gains a `sector.technology` clause. A score may be higher than under `v1.0.0` only because the archetype multiplier is removed, and by exactly that amount. The basis artifacts stay in the Revision 19 directory; nothing else changes.
+- **Record:** `sector.technology` is VERIFIED for IT services under this revision (`verification-record-technology-2026-12-23.json`, tracker §16.667).

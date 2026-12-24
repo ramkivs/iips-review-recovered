@@ -2019,3 +2019,21 @@ test('SS16.662 — the materials verification record is sealed, complete, and ca
   assert.deepEqual(body.limitations, [], 'PA instruction of 2026-12-23: single user, no limitations carried');
   assert.equal(body.verifier.independenceAttested, false);
 });
+
+test('SS16.667 — the technology verification record is sealed, complete, and limited to IT services', () => {
+  const record = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-technology-2026-12-23.json'));
+  const { digest, ...body } = record;
+  assert.equal(digest, digestOf(body));
+  assert.deepEqual(Object.keys(record).sort(), Object.keys(buildVerificationRecordTemplate()).sort());
+  assert.equal(body.engineId, 'sector.technology');
+  assert.equal(body.gateRevision, 20);
+  assert.equal(body.outcome.verdict, 'VERIFIED');
+  assert.equal(body.observations.datasetDigest, state.technologyE06Entry.datasetDigest);
+  assert.equal(body.candidate.acceptanceDigest, gate.basis.acceptance.digest);
+  assert.equal(body.candidate.manifestDigest, gate.basis.manifest.digest);
+  assert.deepEqual(body.entry.map((entry: any) => entry.id), gate.entryCriteria.map((criterion: any) => criterion.id));
+  assert.deepEqual(body.exit.map((entry: any) => entry.id), gate.exitCriteria.map((criterion: any) => criterion.id));
+  assert.ok(body.entry.every((entry: any) => entry.satisfied === true) && body.exit.every((entry: any) => entry.status === 'SATISFIED'));
+  assert.match(body.outcome.rationale, /IT services/);
+  assert.deepEqual(body.limitations, []);
+});

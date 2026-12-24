@@ -30128,4 +30128,12 @@ Next free line: §16.650.
 - Two ladder scores, 30 and 55, belong to debt/EBITDA alone, which is waived. No record emits them; the boundary checks do.
 - Registry set to `VERIFIED` in this candidate commit for the record that follows (§16.667). Live qualification and routing stay off, and v1.0.0 still runs by default.
 
-Next free line: §16.667.
+## 16.667 — Technology (IES-015) v3.0.0 VERIFIED for IT services (2026-12-23)
+
+- `V-01` to `V-13` are met on candidate `02cdf46d`, re-run from a fresh clone. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-technology-2026-12-23.json`, VERIFIED. Live qualification and routing stay off, and v1.0.0 still runs by default.
+- Commit `c932001b` held a test fault in the scorer (top-10 share weight 0.34 instead of 0.35); `02cdf46d` restores the pinned file. Do not use `c932001b`.
+- The sealed set is unchanged: 12 company-years, dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1` (§16.665). The TM-003 and TM-011 waivers end on 2027-12-23.
+- Raw files stay on `evidence/technology-intake-raw` (`d4a6f5d3`). Keep that branch.
+- Next: P5, routing for all V3 engines together (`W-R2`, then `W-R5`), and the v1.0.0 freeze. Not started.
+
+Next free line: §16.668.
