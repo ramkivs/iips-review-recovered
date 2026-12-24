@@ -178,7 +178,7 @@ check('the gate records zero real observations', gateState.observations.every((o
 check('no role was filled by this tranche', gateState.roles.every((role: any) => role.independenceAttested !== true));
 check('the gate remains unsatisfied on E-06', /E-06/.test(rawEvidence.gateImpact.gateCriterion) && /OPEN/.test(rawEvidence.gateImpact.verdict));
 check('the registry still contains no v3 entry', !/V3/.test(read(REGISTRY)));
-check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24)', (read(REGISTRY).match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 5);
+check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24)', (read(REGISTRY).match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 5);
 for (const path of [
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
