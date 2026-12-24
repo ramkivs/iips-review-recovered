@@ -281,8 +281,8 @@ function computeCertifiedPlatform(): {
       qualityScore: csip.quality ?? null,
       riskScore: csip.risk ?? null,
       growthScore: csip.growth ?? null,
-      valuationScore: livePillars ? (typeof livePillars.valuation === 'number' ? livePillars.valuation : null) : (goldenPillars?.valuation ?? null),
-      capitalEfficiency: livePillars ? (typeof livePillars.capitalEfficiency === 'number' ? livePillars.capitalEfficiency : null) : (goldenPillars?.capitalEfficiency ?? null),
+      valuationScore: livePillars ? (typeof livePillars.valuation === 'number' ? livePillars.valuation : undefined) : (goldenPillars?.valuation ?? null),
+      capitalEfficiency: livePillars ? (typeof livePillars.capitalEfficiency === 'number' ? livePillars.capitalEfficiency : undefined) : (goldenPillars?.capitalEfficiency ?? null),
       franchiseScore: csip.quality ?? null,
       verdict: m.verdict as string | undefined,
     });
