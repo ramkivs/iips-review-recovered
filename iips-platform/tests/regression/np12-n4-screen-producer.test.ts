@@ -1186,7 +1186,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Nine v3 entries VERIFIED; materials remains PENDING_VERIFICATION.
     // Materials verification (SS16.662, 2026-12-23, PA-W11-VER-01 Rev 18): sector.materials flipped PENDING_VERIFICATION -> VERIFIED under VR materials-2026-12-23 (no limitations carried, PA instruction: single user; every input but reserve life is required, PA-W11-SCORE-08 §7); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All ten v3 entries VERIFIED.
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification). PR #902 resolution (2026-12-24, Gate Rev 19 / A13 Rev 23): sector.industrials enrolled in the gate, NOT ENTERED; this entry is unchanged — liveQualificationAllowed/routingEligible stay false. Posture unchanged: zero CERTIFIED, zero routable.
-    approvedBlob: '32a752ed20e56ae7757a9298ae044c993e37715f',
+    // Industrials verification (SS16.675, 2026-12-24, PA-W11-VER-01 Rev 20): sector.industrials flipped PENDING_VERIFICATION -> VERIFIED under VR industrials-2026-12-24 (VERIFIED WITH LIMITATIONS; LIM-INDUSTRIALS-SINGLE-SCORE / LIM-INDUSTRIALS-LEVERAGE-FLAT / LIM-INDUSTRIALS-SAME-READER / LIM-INDUSTRIALS-STUB-AND-BASIS carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
+    approvedBlob: '257b6ba0544ebfe8cb53aa70f65358ca059c43fa',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',

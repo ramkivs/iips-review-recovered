@@ -66,7 +66,7 @@ const KEC_SHAPED: Record<string, unknown> = {
   projectRiskExposure: 51.59,
 };
 
-test('registry posture: Industrials v3.0.0 enrolled PENDING under PA-W11-VER-01, non-live, non-routable; eleven v3 entries', () => {
+test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; eleven v3 entries', () => {
   assert.equal(CERTIFIED_ENGINES_V3.length, 11);
   const entry = getEngineEntryV3('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
@@ -74,7 +74,7 @@ test('registry posture: Industrials v3.0.0 enrolled PENDING under PA-W11-VER-01,
   assert.equal(entry.calibrationProfile, 'industrials-calibration-3.0.0');
   assert.equal(entry.calibrationVersion, '3.0.0');
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
-  assert.equal(entry.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
   assert.equal(entry.liveQualificationAllowed, false);
   assert.equal(entry.routingEligible, false);
@@ -83,7 +83,7 @@ test('registry posture: Industrials v3.0.0 enrolled PENDING under PA-W11-VER-01,
   assert.equal(listed.engines.length, 11);
   const listedInd = listed.engines.find((e) => e.engineId === 'sector.industrials')!;
   assert.equal(listedInd.engineVersion, '3.0.0');
-  assert.equal(listedInd.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(listedInd.verificationStatus, 'VERIFIED');
 });
 
 test('parity with 2.0: full capital-goods input completes identically (73.8 / Buy)', () => {
@@ -97,7 +97,7 @@ test('parity with 2.0: full capital-goods input completes identically (73.8 / Bu
   assert.equal(v3.engineVersion, '3.0.0');
   assert.equal(v3.composite, 73.8);
   assert.equal(v3.verdict, 'Buy');
-  assert.equal(v3.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(v3.verificationStatus, 'VERIFIED');
   assert.ok(typeof v3.evidenceRef === 'string' && v3.evidenceRef.length > 0, 'evidenceRef emitted like the v2 host (C5: Screen producer GDS-09 requires it)');
   assert.deepEqual(v3.waivedFields, []);
   assert.deepEqual(v3.notApplicableFields, []);

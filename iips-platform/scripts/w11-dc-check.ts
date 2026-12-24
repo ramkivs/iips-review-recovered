@@ -176,9 +176,9 @@ check('the eleven v3.0.0 entries exist on the EngineRegistryEntryV3 type', (regi
 check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 11);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
- * (VR capital-markets-2026-12-22, Rev 8) — nine entries remain PENDING (8 v2 + 1 v3:
- * industrials, enrolled NOT ENTERED at Gate Revision 19). */
-check('nine entries remain PENDING_VERIFICATION (8 v2 + 1 v3: industrials; the other ten v3 engines VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 9);
+ * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;
+ * industrials flipped VERIFIED WITH LIMITATIONS via VR industrials-2026-12-24, SS16.675). */
+check('eight entries remain PENDING_VERIFICATION (8 v2; the eleven v3 engines VERIFIED via their VRs, industrials last via VR industrials-2026-12-24 SS16.675)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 19);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
