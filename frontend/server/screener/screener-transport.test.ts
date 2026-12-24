@@ -140,11 +140,14 @@ describe('Screener transport (governed composition)', () => {
 
 // Old handler loaded from the unmodified 37e82b7 Git blob and executed in memory against
 // the same frozen native inputs; each body also matched the new handler byte-for-byte.
+// Materials v3 app switch (2026-12-24): the Materials & Metals member is now produced by
+// the v3.0.0 host (conviction 68.3, engine/calibration 3.0.0), so the exact bodies moved.
+// Verified against the starting baseline: every other member is byte-identical.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '5cc48af758aca2f1072c8c00c00bf7ff3cabc77fdd7f74ec974c7653843b8084'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '75c735611891f2c1a1c9d4e4f7c57355d2245cf5ecf5c52682915a41f4140dac'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, '51463f0bdf5cde473ff35da66d9382e9f42d74cf5107027ee4563c4e90362763'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '26d4610a00b85e4d084d5d6c44b3a412c18cdd5f132ec1af6aa48a75261f2367'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '151ee8e5b1c0927edc2b7b4c68e94db0bb2bec41b8c74cdec4e413ab2b593b76'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'd530a22e788020094b471437344cdba16554a38b6e283576b79756f04969e8f8'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);

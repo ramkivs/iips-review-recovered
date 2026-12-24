@@ -1154,7 +1154,7 @@ const A13_PROTECTED_PATHSPECS = Object.freeze([
   'ies-*',
 ]);
 const A13_ADAPTER_PATH = 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts';
-const A13_ADAPTER_APPROVED_BLOB = 'bdc9c58fe199ba02c37abe6c5a057b4e674e858d'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical)
+const A13_ADAPTER_APPROVED_BLOB = '928873939fe64d184207e824b57dee4c29e3554c'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical). Materials v3 app switch (2026-12-24): MaterialsEngineV3 added to the same opt-in factory (default registry still untouched, so default production is byte-identical; the app's screener registry opts Materials in).
 const A13_RELEASE_NOTES_PATH = 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md';
 const A13_RELEASE_NOTES_REFERENCE_BLOB = '5446ff70ca44f323c41208afae0c2fbcf12e20df';
 const A13_RELEASE_NOTES_APPROVED_BLOB = '23594e0545b9eea3b2daa51a0920382dcf42fda8';
@@ -1200,7 +1200,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Telecom v3.0.0 (local build, 2026-12-23): TelecomEngineV3 host added and 'sector.telecom' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
     // Auto verification (SS16.649, 2026-12-23): a supplier result keeps PENDING_VERIFICATION because the record covers carmakers only. A v3 host may lower the reported status, never raise it; no score changes.
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2 + C5, re-pinned at C5): IndustrialsEngineV3 host added and 'sector.industrials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0' (incl. top-level waivedFields merge for sector.industrials); C5 adds IndustrialsEvidenceV3 emission so the host satisfies the Screen producer GDS-09 evidenceRef rule under the governed opt-in. The 1.0/2.0 routes are unchanged; posture unchanged: zero CERTIFIED, zero routable, no silent fallback.
-    approvedBlob: '2b9cd3b32547c26c64285d51e23be4a1c216f8b1',
+    // Materials v3 app switch (2026-12-24): MaterialsEngineV3 now emits an inline evidence package (GDS-09, mirroring the Industrials v3 host) so the governed Screen producer accepts a v3 Materials member when a caller's registry resolves sector.materials at 3.0.0. Scores, pillars and posture unchanged; zero CERTIFIED, zero routable.
+    approvedBlob: '4e77f2f5f90776025315035ea9bd027f5352b4da',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1425,7 +1426,7 @@ function assertA13Policy(policy: A13Policy): void {
   ], 'A13 protected inventory must remain unchanged');
   assert.deepEqual(policy.diffFlags, ['--no-renames', '--name-status'], 'A13 comparison flags must remain unchanged');
   assert.equal(A13_ADAPTER_PATH, 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts');
-  assert.equal(A13_ADAPTER_APPROVED_BLOB, 'bdc9c58fe199ba02c37abe6c5a057b4e674e858d'); // Wave 4 Order 9 C5 re-pin (see pin definition)
+  assert.equal(A13_ADAPTER_APPROVED_BLOB, '928873939fe64d184207e824b57dee4c29e3554c'); // Wave 4 Order 9 C5 re-pin; Materials v3 opt-in re-pin 2026-12-24 (see pin definition)
   assert.equal(A13_RELEASE_NOTES_PATH, 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md');
   assert.equal(A13_RELEASE_NOTES_REFERENCE_BLOB, '5446ff70ca44f323c41208afae0c2fbcf12e20df');
   assert.equal(A13_RELEASE_NOTES_APPROVED_BLOB, '23594e0545b9eea3b2daa51a0920382dcf42fda8');

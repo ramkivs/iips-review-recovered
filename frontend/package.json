@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && npm run verify:browser-bundle",
     "verify:browser-bundle": "node scripts/verify-browser-bundle.mjs",
+    "verify:materials-v3": "node scripts/verify-materials-v3.mjs",
     "test:browser-bundle": "node --test scripts/verify-browser-bundle.test.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

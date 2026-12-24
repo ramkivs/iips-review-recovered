@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { IndustrialsEngineV3 } from '../../../integration/EngineApiAdapter';
+import { IndustrialsEngineV3, MaterialsEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -242,9 +242,15 @@ const ENGINE_FACTORY_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Objec
  * byte-identical. An engine with no v3 screener host falls through to the v1
  * factory and then fails the registry-identity check: fail-closed, never a
  * silent generation swap.
+ *
+ * Materials & Metals (owner instruction, 2026-12-24): the app's screener resolves
+ * `sector.materials` at v3.0.0 through its own registry override — same opt-in
+ * mechanics, activated by the app layer only. The default registry is unchanged,
+ * so every other caller still produces the v1 member byte-for-byte.
  */
 const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Object.freeze({
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
+  [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */

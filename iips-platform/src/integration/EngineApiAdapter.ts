@@ -819,6 +819,9 @@ export class HealthcareEngineV3 implements SectorPlugin {
  * (`diversified` only) from the raw input. `MM-007` is not a v3 input (`PA-PH-A-19`,
  * `PA-W11-SCORE-08`). As on every v3 host the verdict is a pure read of the calibration bands, so the
  * v1/v2 decision overrides (leverage alert, governance, commodity shock, disruption) are not applied.
+ * The host emits an evidence package (as the Industrials v3 host does) so the governed Screen
+ * producer's GDS-09 authoritative-evidenceRef rule accepts a v3 Materials member; the app's
+ * screener resolves `sector.materials` at v3.0.0 (owner instruction, 2026-12-24).
  */
 export class MaterialsEngineV3 implements SectorPlugin {
   readonly identity: PluginIdentity = {
@@ -839,6 +842,7 @@ export class MaterialsEngineV3 implements SectorPlugin {
   private readonly calibration = loadMaterialsCalibrationV3();
   private readonly scoreEngine = new MaterialsScoreEngineV3(this.calibration);
   private runtime!: RuntimeCoordinator;
+  private evidencePipeline!: EvidencePipeline;
 
   onDiscover(): void { /* no-op */ }
 
@@ -848,6 +852,7 @@ export class MaterialsEngineV3 implements SectorPlugin {
 
   onInitialize(ctx: Container): void {
     this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+    this.evidencePipeline = ctx.resolve<EvidencePipeline>('evidenceService');
   }
 
   execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
@@ -877,10 +882,31 @@ export class MaterialsEngineV3 implements SectorPlugin {
       verdict,
       request.requestId,
     );
+    /* Evidence emission mirrors the Industrials v3 host: the governed Screen producer
+     * requires an authoritative evidenceRef (GDS-09). Inline (no new evidence class);
+     * only numeric pillars are supporting scores — an omitted pillar stays null. */
+    const evidence = this.evidencePipeline.build({
+      engineId: this.identity.engineId,
+      recommendation: verdict,
+      compositeScore: score.composite,
+      confidence: 0.8,
+      supportingScores: Object.entries(pillars)
+        .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
+        .map(([id, value]) => ({ id, name: id, value })),
+      calibrationVersion: this.calibration.version,
+      replayReference: snapshot.snapshotId,
+      provenance: {
+        frameworkVersion: '1.0',
+        engineVersion: '3.0.0',
+        methodologyVersion: 'IES-020 v3.0',
+        snapshotId: snapshot.snapshotId,
+      },
+    });
 
     return {
       state: 'COMPLETED',
       snapshotRef: snapshot.snapshotId,
+      evidenceRef: evidence.evidenceId,
       metadata: {
         verdict,
         composite: score.composite,
