@@ -83,11 +83,12 @@ export interface EngineExecuteResponse {
 const BASE = '/api/engines';
 
 /**
- * Per-engine default apiVersion when a caller does not specify one. Migrated sectors
- * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals, Industrials,
- * Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets — owner-ordered
- * per-sector switches, 2026-12-24); every other engine keeps the historic '1.0'
- * default — Banking has no v3 engine and stays '1.0' permanently. An explicit
+ * Per-engine default apiVersion when a caller does not specify one (Phase 3
+ * consolidation — every baseline engine id has an explicit entry). Migrated sectors
+ * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals through
+ * Hospitality — all ten approved sectors, owner-ordered per-sector switches,
+ * 2026-12-24); Banking stays '1.0' permanently (no v3 engine); Technology/Auto are
+ * deferred (selector source) and stay '1.0' until their own switch. An explicit
  * version is always honoured — the server applies the same rule, so client and
  * server agree for raw API callers.
  */
@@ -102,6 +103,9 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' |
   'sector.capital-markets': '3.0',
   'sector.healthcare': '3.0',
   'sector.hospitality': '3.0',
+  'sector.banking': '1.0', // no v3 engine — permanent v1 control sector
+  'sector.technology': '1.0', // deferred (IES-015, selector source)
+  'sector.auto': '1.0', // deferred (IES-017, selector source)
 };
 
 export function defaultApiVersionForEngine(engineId: string): '1.0' | '2.0' | '3.0' {

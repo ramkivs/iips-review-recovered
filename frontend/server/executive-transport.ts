@@ -1377,7 +1377,7 @@ const server = http.createServer(async (req, res) => {
   }
   // E2E-025 Engine Integration — public certified-engine registry + direct dispatch (additive; uses governed runtime, not a scoring recomputation).
   // GET /api/engines[?apiVersion=1.0|2.0|3.0] — version list is opt-in; default stays '1.0'.
-  // POST execute: an omitted apiVersion defaults per-engine (Materials & Metals -> '3.0').
+  // POST execute: an omitted apiVersion defaults per-engine (the ten migrated sectors -> '3.0'; everything else -> '1.0').
   if (req.method === 'GET' && (req.url === '/api/engines' || req.url?.startsWith('/api/engines?'))) {
     try {
       const version = (new URL(req.url, 'http://local').searchParams.get('apiVersion') ?? '1.0') as '1.0' | '2.0' | '3.0';

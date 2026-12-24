@@ -39,10 +39,13 @@ function Badge({ label, symbol, colorVar, testid }: BadgeProps) {
 
 /** Authority badges (constitution-critical): CERTIFIED != AI != PLATFORM. */
 /**
- * Generation-aware certified-result label. The default names the v1.0.0 generation
- * shown on the mixed-sector surfaces (their provenance lines carve out Materials &
- * Metals on v3.0.0). Single-engine surfaces MUST pass certifiedLabelFor(their engine
- * version) so a v3.0.0 result is never badged as "v1.0.0, not V3-verified".
+ * Generation-aware certified-result label (Phase 3 consolidation). The default names
+ * the v1.0.0 generation; single-engine surfaces MUST pass
+ * certifiedLabelFor(their engine version) so a v3.0.0 result is never badged as
+ * "v1.0.0, not V3-verified". All ten approved sectors (Materials & Metals through
+ * Hospitality) score on v3.0.0 hosts; Banking stays v1.0.0 permanently; the v3
+ * sector with limitations keeps this plain VERIFIED label plus a separate
+ * LimitationsBadge carrying the VR reference (owner decision, 2026-12-24).
  */
 export function certifiedLabelFor(engineVersion: string | null | undefined): string {
   return engineVersion === '3.0.0'
