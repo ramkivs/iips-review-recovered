@@ -498,6 +498,11 @@ separate_direct_p1_paths = {
     "frontend/server/user-portfolio/userPortfolioDirectP1Integration.test.ts",
     "handoff/consumer-supplemental-filings-2026-12-13/extracts/ITC-Financial-Result-Q2-FY2027-cfs-p1.txt",
     "handoff/consumer-supplemental-filings-2026-12-13/extracts/emami-ltd-q4-fy26-results-p10.txt",
+    # Trips the classifier on its PA-RULINGS filename token (PA[_-]RULING). It is the arena-line
+    # Industrials intake staging note staged at SS16.669 (PR #902 resolution line, merged via
+    # PR #903), not a P-1 governance record; recorded exactly so the freshness guard stays
+    # fail-closed for every other new path.
+    "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/PA-RULINGS-STAGED-2026-12-23.md",
     "handoff/hdfc-bank-pilot-2026-12-13/P1-HOLDING-TO-SCREEN-TRACE.md",
     "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.json",
     "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.ts",
