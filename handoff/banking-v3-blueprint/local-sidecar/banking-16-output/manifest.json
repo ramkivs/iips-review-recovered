@@ -1,0 +1,50 @@
+{
+  "compiler_version": "banking-local-sidecar/0.1.0",
+  "datasets": {
+    "bvps": {
+      "capture_date": null,
+      "kind": "bvps",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "calendar": {
+      "capture_date": null,
+      "kind": "calendar",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "corporate_actions": {
+      "capture_date": null,
+      "kind": "corporate_actions",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "security_master": {
+      "capture_date": null,
+      "kind": "security_master",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    }
+  },
+  "input_sha256": "ca57321145cca19772e6429ba56895a3852ecd6c9e8d2cdb6b6859d400d6d008",
+  "market_feeds": [],
+  "ready_count": 0,
+  "request_count": 16,
+  "withheld_count": 16
+}

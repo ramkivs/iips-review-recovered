@@ -1,0 +1,1545 @@
+{
+  "counts": {
+    "AS_OF_MISSING_OR_INVALID": 16,
+    "BVPS_DATASET_UNAVAILABLE": 16,
+    "BVPS_JOIN_KEY_MISSING": 16,
+    "CALENDAR_UNAVAILABLE": 16,
+    "CORPORATE_ACTIONS_UNAVAILABLE": 16,
+    "CURRENCY_MISSING_OR_NOT_INR": 16,
+    "EOD_CLOSE_MISSING_OR_NOT_UNIQUE": 16,
+    "EXCHANGE_OR_SEGMENT_MISSING": 16,
+    "FEED_CAPTURE_DATE_MISSING_OR_INVALID": 16,
+    "FEED_ID_MISSING": 16,
+    "FEED_PROVENANCE_MISSING": 16,
+    "MARKET_DATE_MISSING_OR_INVALID": 16,
+    "MARKET_FEED_UNAVAILABLE": 16,
+    "PRICE_BASIS_UNKNOWN_OR_NOT_RAW": 16,
+    "PUBLICATION_DATE_MISSING_OR_INVALID": 16,
+    "SCOPE_MISSING_OR_INVALID": 16,
+    "SECURITY_MASTER_UNAVAILABLE": 16,
+    "SECURITY_OR_LISTING_ID_MISSING": 16,
+    "SOURCE_KIND_INVALID": 16
+  },
+  "exceptions": [
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q1FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q3FY26"
+    },
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "BVPS_JOIN_KEY_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SCOPE_MISSING_OR_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SECURITY_OR_LISTING_ID_MISSING",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "SBI",
+      "quarter": "Q4FY26"
+    }
+  ]
+}
