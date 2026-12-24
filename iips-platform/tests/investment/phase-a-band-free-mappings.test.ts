@@ -18,6 +18,14 @@
  * UPDATE (W11-ED, 2026-12-08): sector.utilities::peRatio is no longer in that list. `G-3.Utilities`
  * (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3) authorises its `v3.0.0` calibration, so it moved to `DERIVED`
  * on `PE_RATIO_X`. Its assertion lives in `g3-utilities-peratio.test.ts`.
+ *
+ * UPDATE (W11-EN): sector.energy::fcfYield left that list too — `DERIVED` on `EM-FCF-YIELD` under
+ * `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`.
+ *
+ * UPDATE (PA 032 / PA-PH-A-03 §9.1, owner decision 2026-12-24): sector.consumer::fcfYield left it
+ * as well — `DERIVED` on `FCF_YIELD_MCAP_PCT`, scored in `v3.0.0` through its own `CM-010-fcf-yield`
+ * family (a new family, not a re-anchor of `CM-002`). Its assertions live in
+ * `g3-consumer-fcfyield-disposition.test.ts`.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -158,17 +166,17 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     assert.equal(meta.range.max, null);
   });
 
-  test('the rows that would need a v3.0.0 band change stay CONFLICT and are untouched', () => {
+  test('the resolved band-change candidates stay DERIVED, and nothing reverts to CONFLICT', () => {
     // sector.utilities::peRatio left this list in W11-ED (G-3.Utilities grant): it is now DERIVED.
     // sector.energy::fcfYield left it in W11-EN (G-3.Energy fcfYield grant): it is now DERIVED on EM-FCF-YIELD.
     // sector.consumer::peRatio left it in W11-EU (G-3.Consumer grant): it is now DERIVED on PE_RATIO_X. The
     // CM-009-valuation family it scores through was already approved and live (PA-W11-DK-01 D-4); the grant
     // supplied only the registry admission, and changed no band.
-    // sector.consumer::fcfYield REMAINS CONFLICT — W11-EU was a one-row grant and this is the sharpest
-    // available check that it stayed one row. Row #7 is separately dispositioned (W11-DL / Option A).
-    for (const [engineId, field] of [['sector.consumer', 'fcfYield']] as const) {
-      assert.equal(row(engineId, field).status, 'CONFLICT', `${engineId}::${field} must stay CONFLICT`);
-    }
+    // sector.consumer::fcfYield left it under PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): it is
+    // now DERIVED on FCF_YIELD_MCAP_PCT and v3.0.0 scores it through the new CM-010-fcf-yield family —
+    // a new family, not a re-anchor of CM-002. The transitions are pinned so they cannot revert silently.
+    const fcf = row('sector.consumer', 'fcfYield');
+    assert.equal(fcf.status, 'DERIVED', 'PA 032 (2026-12-24) admitted sector.consumer::fcfYield as DERIVED');
     // The authorised transition, pinned so it cannot revert silently.
     const pe = row('sector.consumer', 'peRatio');
     assert.equal(pe.status, 'DERIVED', 'W11-EU admitted sector.consumer::peRatio as DERIVED');

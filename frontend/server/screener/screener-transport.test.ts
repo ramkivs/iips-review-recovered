@@ -176,11 +176,15 @@ describe('Screener transport (governed composition)', () => {
 // produced by the v3.0.0 host (conviction 68.8 vs 71.6 on v1, engine/calibration
 // 3.0.0, OEM reference subject via the governed selector source); dump diff
 // proved only that member changed.
+// PA 032 consumer re-score (2026-12-24, re-pin): main's PA 032 ruling (via #922)
+// re-admits fcfYield to Consumer v3 (CM-010-fcf-yield) — member conviction
+// 82.3 -> 81.6, capitalEfficiency 0 -> 75; every exact body that embeds the
+// Consumer member (ALL / NONE / NP12) moved with it and is re-pinned here.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '2803bb2588549e5e3d5abcf172bf4b950cbba941e70a5948ed6abd3d91d25b71'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '3746ce4d0f139b0eaf0dd47e51f03880e3b3b4d046f47c7886deb40def4c47c5'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'f1ad1b872d28eb33c82b2bcc32ca43526aa47154d6f7b958ee2aaf9aa827b1b4'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, 'eac5e669dff6536b3f267dc37aee807c47f2f595e2cc4c6a7e721f35e92f3902'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '52c6570229e0deeac0ee8e202d1128f93130d73985aeaf24baa5161bff3525d0'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'cc4473894c6fce3112bc91a0ff87fc8f1853bced557387661512044af1d5a209'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);

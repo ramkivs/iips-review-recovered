@@ -62,9 +62,9 @@ export interface EngineRegistryEntryV2 extends EngineRegistryEntry {
   readonly engineVersion: '2.0.0';
   readonly calibrationVersion: '2.0.0';
   readonly verificationStatus: EngineV2VerificationStatus;
-  readonly verificationGate: 'PA-B4-VER-01';
+  readonly verificationGate: 'PA-B4-VER-01' | 'PA-B4-QUAL-01';
   readonly frozenBaseline: string;
-  readonly liveQualificationAllowed: false;
+  readonly liveQualificationAllowed: boolean;
 }
 
 /**
@@ -329,7 +329,9 @@ export function assertNotTaxonomyResolved(requestedSector: string): void {
 /**
  * Batch 4 additive v2.0.0 engine registry (8 engines only — Part C §B.2).
  * Initialized strictly as PENDING_VERIFICATION under PA-B4-VER-01 (CRITERIA APPROVED ONLY).
- * Live W11 qualification / ordinary issuer execution remains blocked (liveQualificationAllowed: false).
+ * PA-B4-QUAL-01 (2026-12-24) promotes the three Batch-4 row engines — sector.telecom (PA-B4-CAL-051),
+ * sector.auto (PA-B4-CAL-055) and sector.materials (PA-B4-CAL-059 + PA-B4-NA-10) — to CERTIFIED with
+ * liveQualificationAllowed: true; the other five entries stay PENDING_VERIFICATION / false.
  */
 export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
   {
@@ -445,12 +447,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-016 v2.0 (PA-B4-CAL-051)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-016 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
   {
     engineId: AUTO_ENGINE_V2_ID,
@@ -465,12 +467,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-017 v2.0 (PA-B4-CAL-055 + PA-B4-NA-01)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-017 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
   {
     engineId: MATERIALS_ENGINE_V2_ID,
@@ -485,12 +487,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-020 v2.0 (PA-B4-CAL-059 + PA-B4-NA-10)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-020 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
 ] as const;
 
@@ -519,6 +521,15 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  * `G-3.Materials` (`IES-020`, 2026-12-22) — enrolled after `PA-W11-SCORE-08` removed `MM-007` and fixed
  * the generation's score instrument. Same posture as the Wave-3 admissions: `PENDING_VERIFICATION`, not
  * live-qualifiable, not routable, and dispatched only on an explicit `apiVersion '3.0'` request.
+ *
+ * `Lean v3.0.0 certification` (owner decision, 2026-12-24) — the `PA-W11-VER-01` "subsequent PA act"
+ * for the five scoring AMBER rows whose corrected readings sat in verified-but-unpromoted generations:
+ * `sector.hospitality` (`HM-011`/`HM-012`; thresholds confirmed as-is, `Q7`/`Q2`/`Q3` unchanged),
+ * `sector.healthcare` (`HC-007`/`HC-012`; subsector/`NOT_APPLICABLE` rules confirmed as-is) and
+ * `sector.consumer` (`CM-010-fcf-yield`; ladder confirmed as-is). Both flags flip to `true` on those
+ * three entries only. `verificationStatus` stays `VERIFIED` — `CERTIFIED` is the PA-B4-QUAL-01 v2
+ * vocabulary and is not claimed here. No manifest-rev25-pinned engine or calibration file, no acceptance
+ * evidence, no gate revision and no v1.0.0 byte changed; the other nine entries keep both flags false.
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
@@ -526,9 +537,11 @@ export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly verificationStatus: EngineV2VerificationStatus;
   readonly verificationGate: 'PA-W11-VER-01';
   readonly frozenBaseline: string;
-  readonly liveQualificationAllowed: false;
-  /** Registry entries never route. Routing is `W-R5`, and is opt-in and separately gated. */
-  readonly routingEligible: false;
+  readonly liveQualificationAllowed: boolean;
+  /** `W-R5` opt-in routing, gated per entry. False on the nine entries the lean v3.0.0 certification
+   *  (2026-12-24) did not touch; true on `sector.hospitality`, `sector.healthcare` and `sector.consumer`,
+   *  which that act promoted (flags only — no engine, calibration, acceptance or gate artefact moved). */
+  readonly routingEligible: boolean;
 }
 
 export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
@@ -550,8 +563,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-010 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR v4)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.consumer',
@@ -571,8 +584,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-013 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR v2)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.healthcare',
@@ -592,8 +605,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-009 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR healthcare-2026-12-21)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.insurance',
@@ -849,7 +862,7 @@ export function getEngineEntryByVersion(
   throw new Error(`unrecognised engine version: ${String(engineVersion)}`);
 }
 
-/** True ONLY after formal PA-B4-VER-01: PASS promotes an entry to verificationStatus === 'CERTIFIED'. */
+/** True ONLY after formal PA-B4-QUAL-01 (2026-12-24) promotes an entry to verificationStatus === 'CERTIFIED'. */
 export function isCertifiedV2Engine(engineId: string): boolean {
   return getEngineEntryV2(engineId)?.verificationStatus === 'CERTIFIED';
 }

@@ -23,7 +23,7 @@ import {
   renderMappingMatrixMarkdown,
 } from '../../src/investment/qualification';
 import { qualifyIssuerToEngines } from '../../src/investment/qualification';
-import { BANK, AS_OF, bankDataset, fieldOf, FY26 } from './w10Fixtures';
+import { BANK, AS_OF, bankDataset, fieldOf, FY26, metricRecord } from './w10Fixtures';
 
 const ROOT = resolve(__dirname, '..', '..', '..');
 const DOC = join(ROOT, 'docs', 'integration', 'W10-ISSUER-TO-ENGINE-MAPPING-2026-11-12.md');
@@ -143,7 +143,22 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
       'ISSUER_HYBRID_DOMINANT',
     ]);
     for (const mapping of MAPPINGS) {
-      if (mapping.status === 'MAPPED' && mapping.source.kind !== 'OPERATING_METRIC') {
+      if (mapping.status === 'MAPPED' && mapping.source.kind === 'SUBSECTOR_OPERATING_METRIC') {
+        // PA-B4-QUAL-01 (2026-12-24): MM-002 routes to the subsegment's own operating metric on v1 too —
+        // the multi-metric twin of the OPERATING_METRIC unit check above.
+        const metricBySubsector = (mapping.source as { metricBySubsector: Record<string, MetricId> }).metricBySubsector;
+        assert.ok(Object.keys(metricBySubsector).length > 0, `${mapping.engineId}/${mapping.field}: empty metricBySubsector`);
+        for (const [subsegment, metricId] of Object.entries(metricBySubsector)) {
+          const meta = OPERATING_METRICS[metricId];
+          assert.ok(meta !== undefined, `${mapping.engineId}/${mapping.field}: unknown metric ${metricId} for ${subsegment}`);
+          // engineUnit may carry the frozen scale qualifier (e.g. 'COUNT (tonnes/units)') around the
+          // canonical unit — the same wording the certified engine contract publishes.
+          assert.ok(
+            mapping.units.engineUnit.includes(meta.unit),
+            `${mapping.engineId}/${mapping.field}: engine unit '${mapping.units.engineUnit}' does not name canonical unit ${meta.unit} for ${subsegment}`,
+          );
+        }
+      } else if (mapping.status === 'MAPPED' && mapping.source.kind !== 'OPERATING_METRIC') {
         assert.equal(allowedSelectorKinds.has(mapping.source.kind), true, `${mapping.engineId}/${mapping.field}: unexpected mapped source`);
         assert.equal(mapping.units.engineUnit, 'ENUM');
       }
@@ -193,8 +208,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.equal(totals.fields, MAPPINGS.length);
     // G-2b (PA-PH-A-20) promotes materials archetype from CONDITIONAL/UNMAPPED to REQUIRED/MAPPED: 115 -> 116.
     // PA 049 Option A (contract flip executed 2026-12-22) moves technology usageGrowth REQUIRED -> OPTIONAL:
-    // 116 -> 115.
-    assert.equal(totals.required, 115);
+    // 116 -> 115. The Batch-6 cut-over (2026-12-24) moves TL-007 (PA-PH-A-17), AU-007 (PA-PH-A-18),
+    // MM-007 (PA-PH-A-19 Option B), brandLoyalty (PA 030 Option A) and demandQualityMix (PA 016 Option A)
+    // to DECLARED_UNUSED: they leave the required register, 115 -> 110.
+    assert.equal(totals.required, 110);
     // G-2a (PA-PH-A-09, -11, -16) wires three previously UNMAPPED REQUIRED rows
     // (utilities ffoDebt, industrials orderGrowth, industrials projectRiskExposure) to closed derivations,
     // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
@@ -212,9 +229,17 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // 102 -> 103, 14 -> 13 (6 UNMAPPED + 7 CONFLICT). W11-EU (G-3.Consumer, 2026-12-08) resolves
     // consumer peRatio to DERIVED (PE_RATIO_X): 103 -> 104, 13 -> 12 (6 UNMAPPED + 6 CONFLICT).
     // Telecom v3.0.0 (local build, 2026-12-23) resolves TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT:
-    // 104 -> 105, 11 -> 10 (4 UNMAPPED + 6 CONFLICT).
-    assert.equal(totals.requiredMappedOrDerived, 105);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 10);
+    // 104 -> 105, 11 -> 10 (4 UNMAPPED + 6 CONFLICT). PA 032 / PA-PH-A-03 §9.1 (owner decision
+    // 2026-12-24) resolves sector.consumer fcfYield to DERIVED on FCF_YIELD_MCAP_PCT:
+    // 105 -> 106, 10 -> 9 (4 UNMAPPED + 5 CONFLICT). The Batch-6 cut-over (2026-12-24) then removes
+    // five blocked rows from the required set entirely (115 -> 110), leaving 106 authorised and
+    // 4 blocked (0 UNMAPPED + 4 CONFLICT): TL-002, TL-005, AU-002, MM-002. PA-B4-QUAL-01 (2026-12-24)
+    // then promotes TL-005 -> DERIVED (GROSS_DEBT_TO_EBITDA_X), AU-002 -> MAPPED and MM-002 -> MAPPED
+    // (subsegment-routed V5 kt metrics): 106 -> 109 authorised, 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT):
+    // TL-002 only. The EV-1 TL-002 admission (2026-12-24) then promoted TL-002 -> MAPPED on the
+    // admitted nine-observation issuer corpus: 109 -> 110 authorised, 1 -> 0 blocked.
+    assert.equal(totals.requiredMappedOrDerived, 110);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 0);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -233,10 +258,15 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // liveQualificationAllowed false, so `sector.insurance` is no closer to certification or routing.
     // PA 049 Option A (2026-12-22): technology's last blocked REQUIRED row (usageGrowth) left the
     // required set, so sector.technology joins the structurally unblocked engines: 7 -> 8.
+    // The Batch-6 cut-over (2026-12-24) removes the last blocked rows on Consumer (brandLoyalty) and
+    // Hospitality (demandQualityMix): both join, 8 -> 10. PA-B4-QUAL-01 (2026-12-24) promotes Auto
+    // (AU-002) and Materials (MM-002): 10 -> 12. A mapping statement only — the certified v1 engines
+    // keep their frozen reads behind the promotion. The EV-1 TL-002 admission (2026-12-24) then
+    // promoted TL-002, so Telecom joins: 12 -> 13 — every engine is structurally clean.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      8,
-      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Insurance (after IM-007), Technology (after the PA 049 usageGrowth flip), Utilities (after peRatio)',
+      13,
+      'Auto (after the PA-B4-QUAL-01 AU-002 promotion), Banking (closing-balance ratio gate), Capital Markets (after CM-001), Consumer (after the Batch-6 brandLoyalty removal), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Hospitality (after the Batch-6 demandQualityMix removal), Industrials, Insurance (after IM-007), Materials (after the PA-B4-QUAL-01 MM-002 promotion), Technology (after the PA 049 usageGrowth flip), Telecom (after the EV-1 TL-002 admission), Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
@@ -260,23 +290,25 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.notEqual(energyEvEbitda?.status, 'MAPPED');
     assert.deepEqual(energyEvEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
 
-    // W11-EN resolves the last Energy row, fcfYield, on FCF_YIELD_MCAP_PCT. The OTHER sector's fcfYield rows
-    // were already resolved and are untouched; `sector.consumer::fcfYield` is governed by the same PA-PH-A-03
-    // ruling but is outside this grant and must still be held.
+    // W11-EN resolves the Energy row, fcfYield, on FCF_YIELD_MCAP_PCT. PA 032 / PA-PH-A-03 §9.1
+    // (owner decision 2026-12-24) resolves `sector.consumer::fcfYield` on the same derivation —
+    // the two rows now agree, and the consumer row carries its v3 CM-010-fcf-yield family.
     const energyFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'fcfYield');
     assert.equal(energyFcf?.status, 'DERIVED');
     assert.deepEqual(energyFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
     const consumerFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.consumer' && candidate.field === 'fcfYield');
-    assert.equal(consumerFcf?.status, 'CONFLICT');
+    assert.equal(consumerFcf?.status, 'DERIVED');
+    assert.deepEqual(consumerFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
 
     // Telecom v3.0.0 (local build, 2026-12-23): TL-006 resolves UNMAPPED -> DERIVED on
-    // TELECOM_FCF_YIELD_MCAP_PCT. TL-002 stays CONFLICT in the certified (v1) contract;
-    // its v3.0.0 millions unit/bands and TL-007's removal are laterVersions dispositions.
+    // TELECOM_FCF_YIELD_MCAP_PCT. TL-002 moved CONFLICT -> MAPPED with the EV-1 admission
+    // (2026-12-24, admitted nine-observation corpus); its v3.0.0 millions unit/bands and TL-007's
+    // removal stay laterVersions dispositions.
     const tl006 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-006');
     assert.equal(tl006?.status, 'DERIVED');
     assert.deepEqual(tl006?.source, { kind: 'DERIVATION', derivationId: 'TELECOM_FCF_YIELD_MCAP_PCT' });
     const tl002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-002');
-    assert.equal(tl002?.status, 'CONFLICT');
+    assert.equal(tl002?.status, 'MAPPED');
     assert.equal(tl002?.laterVersions?.[0]?.engineVersion, '3.0.0');
     assert.equal(tl002?.laterVersions?.[0]?.disposition, 'SCORED');
     const tl007 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.telecom' && candidate.field === 'TL-007');
@@ -296,7 +328,8 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.equal(au001?.applicability.kind, 'SUBSECTOR');
 
     const mm002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.materials' && candidate.field === 'MM-002');
-    assert.equal(mm002?.status, 'CONFLICT');
+    assert.equal(mm002?.status, 'MAPPED');
+    assert.equal(mm002?.source.kind, 'SUBSECTOR_OPERATING_METRIC');
 
     const feeMix = MAPPINGS.find((candidate) => candidate.engineId === 'sector.hospitality' && candidate.field === 'feeMix');
     assert.equal(feeMix?.status, 'DERIVED');
@@ -338,28 +371,37 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
 });
 
 describe('W10 mapping — status semantics are enforced by the resolver, not just declared', () => {
-  test('a CONFLICT field never yields a value even when its canonical metric is present', () => {
+  test('the last former CONFLICT field now yields its admitted value', () => {
+    // PA-B4-QUAL-01 (2026-12-24) promoted AU-002 / TL-005 / MM-002 out of CONFLICT; the EV-1 TL-002
+    // admission (2026-12-24) then promoted TL-002 (A-12, undeclared subscriber scale) to MAPPED on
+    // the admitted nine-observation corpus, leaving no REQUIRED CONFLICT row in the live registry —
+    // the same retarget pattern the Batch-6 cut-over used for the removal disposition. The proof
+    // now runs on the flip itself: with TL_SUBSCRIBERS present, TL-002 yields its value.
     const content = bankDataset({
       metrics: [
         ...bankDataset().operatingMetrics,
-        // AU_CAPACITY_UTILISATION is present, but AU-002 is a calibration conflict on Auto.
+        metricRecord({ issuerId: BANK, metricId: 'TL_SUBSCRIBERS', value: 4_800, unit: 'COUNT', periodEnd: FY26.periodEnd }),
       ],
     });
     const report = qualifyIssuerToEngines({
-      content: { ...content, issuers: [{ ...content.issuers[0]!, sector: 'Auto' }] },
+      content: { ...content, issuers: [{ ...content.issuers[0]!, sector: 'Telecom' }] },
       issuerId: BANK,
       asOf: AS_OF,
-      engineIds: ['sector.auto'],
+      engineIds: ['sector.telecom'],
       policy: { allowClosingBalanceRatioDerivations: true },
     });
-    const au002 = fieldOf(report, 'sector.auto', 'AU-002');
-    assert.equal(au002.status, 'CONFLICT');
-    assert.equal(au002.outcome, 'CONFLICT');
-    assert.equal(au002.value, null);
-    assert.deepEqual(au002.codes, ['FIELD_SEMANTIC_CONFLICT']);
+    const tl002 = fieldOf(report, 'sector.telecom', 'TL-002');
+    assert.equal(tl002.status, 'MAPPED');
+    assert.notEqual(tl002.outcome, 'CONFLICT');
+    assert.equal(tl002.value, 4_800);
+    assert.ok(!tl002.codes.includes('FIELD_SEMANTIC_CONFLICT'));
   });
 
-  test('an UNMAPPED required field refuses with FIELD_SOURCE_UNSUPPORTED and null value', () => {
+  test('a removal-dispositioned field is NOT_EVALUATED with no codes and never refuses', () => {
+    // Pre-cut-over this test proved the UNMAPPED + REQUIRED branch (FIELD_SOURCE_UNSUPPORTED). The
+    // Batch-6 cut-over (2026-12-24) left no UNMAPPED + REQUIRED row in the live registry — AU-007 is
+    // now DECLARED_UNUSED under PA-PH-A-18 — so the live semantics are the removal disposition:
+    // short-circuit to NOT_EVALUATED, no codes, no value, no demand for a source.
     const report = qualifyIssuerToEngines({
       content: bankDataset(),
       issuerId: BANK,
@@ -377,9 +419,10 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
     });
     const au007 = fieldOf(autoReport, 'sector.auto', 'AU-007');
     assert.equal(au007.status, 'UNMAPPED');
-    assert.equal(au007.outcome, 'UNSUPPORTED');
+    assert.equal(au007.requirement, 'DECLARED_UNUSED');
+    assert.equal(au007.outcome, 'NOT_EVALUATED');
     assert.equal(au007.value, null);
-    assert.deepEqual(au007.codes, ['FIELD_SOURCE_UNSUPPORTED']);
+    assert.deepEqual(au007.codes, []);
     assert.equal(report.engines[0]!.state, 'NOT_APPLICABLE');
   });
 

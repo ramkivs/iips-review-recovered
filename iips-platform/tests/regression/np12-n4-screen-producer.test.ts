@@ -1189,7 +1189,9 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Industrials verification (SS16.675, 2026-12-24, PA-W11-VER-01 Rev 20): sector.industrials flipped PENDING_VERIFICATION -> VERIFIED under VR industrials-2026-12-24 (VERIFIED WITH LIMITATIONS; LIM-INDUSTRIALS-SINGLE-SCORE / LIM-INDUSTRIALS-LEVERAGE-FLAT / LIM-INDUSTRIALS-SAME-READER / LIM-INDUSTRIALS-STUB-AND-BASIS carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Technology v3.0.0 (SS16.678, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology v3.0.0 enrolled PENDING_VERIFICATION, not live-qualifiable, not routable.
     // Technology verification (SS16.680, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All twelve v3 entries VERIFIED.
-    approvedBlob: '02b7752de535425e68de53a1cf8f3087c9287ca5',
+    // PA-B4-QUAL-01 (2026-12-24): CERTIFIED_ENGINES_V2 promotes sector.telecom / sector.auto / sector.materials to CERTIFIED with liveQualificationAllowed true (verificationGate PA-B4-QUAL-01); the other five v2 entries stay PENDING_VERIFICATION/false; V3 entries and v1.0.0 rows untouched.
+    // Lean v3.0.0 certification (2026-12-24, owner decision): sector.hospitality / sector.healthcare / sector.consumer promoted liveQualificationAllowed + routingEligible -> true (flags only; verificationStatus stays VERIFIED; no manifest-rev25-pinned engine/calibration file, acceptance evidence, gate revision or v1.0.0 byte moved — VR seal a0afa3a1… unchanged). Nine v3 entries keep both flags false; zero CERTIFIED.
+    approvedBlob: '7e5bc3538b6a4db8cc1df91462771bf955bb7172',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1204,16 +1206,19 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2 + C5, re-pinned at C5): IndustrialsEngineV3 host added and 'sector.industrials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0' (incl. top-level waivedFields merge for sector.industrials); C5 adds IndustrialsEvidenceV3 emission so the host satisfies the Screen producer GDS-09 evidenceRef rule under the governed opt-in. The 1.0/2.0 routes are unchanged; posture unchanged: zero CERTIFIED, zero routable, no silent fallback.
     // Materials v3 app switch (2026-12-24): MaterialsEngineV3 now emits an inline evidence package (GDS-09, mirroring the Industrials v3 host) so the governed Screen producer accepts a v3 Materials member when a caller's registry resolves sector.materials at 3.0.0. Scores, pillars and posture unchanged; zero CERTIFIED, zero routable.
     // Technology v3.0.0 (SS16.678, 2026-12-23): TechnologyEngineV3 host added and registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
+    // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): ConsumerEngineV3 `scoredFields` admits `fcfYield` so the host forwards it to `CM-010-fcf-yield`; `brandLoyalty` stays out. Scores, pillars and posture otherwise unchanged: zero CERTIFIED, zero routable.
+    // PA-B4-QUAL-01 (2026-12-24): executeMixed LIVE_QUALIFICATION now honours the registry posture — an entry with liveQualificationAllowed true passes the gate, every other engine (and any non-Batch-4 id) keeps the 422 live-qualification-blocked refusal; TEST_HARNESS_VERIFICATION routing unchanged.
     // Energy v3 app switch (2026-12-24): EnergyEngineV3 now emits an inline evidence package (GDS-09, mirroring the Materials/Industrials v3 hosts) so the governed Screen producer accepts a v3 Energy member when a caller's registry resolves sector.energy at 3.0.0. Scores, pillars and posture unchanged; zero CERTIFIED, zero routable.
     // Utilities v3 app switch (2026-12-24): UtilitiesEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.utilities to UtilitiesEngineV3 (opt-in only). Scores unchanged (75.4 Buy); zero CERTIFIED, zero routable.
     // Telecom v3 app switch (2026-12-24): TelecomEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.telecom to TelecomEngineV3 (opt-in only). Scores unchanged (70.3 Watch, 51-A leverage cap); zero CERTIFIED, zero routable.
-    // Consumer v3 app switch (2026-12-24): ConsumerEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.consumer to ConsumerEngineV3 (opt-in only). Scores unchanged (82.3 Strong Buy; capital-efficiency NA -> 0 per D-3); zero CERTIFIED, zero routable.
+    // Consumer v3 app switch (2026-12-24): ConsumerEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.consumer to ConsumerEngineV3 (opt-in only). Scores now 81.6 Strong Buy (PA 032 / PA-PH-A-03 §9.1(7) re-admits fcfYield through CM-010-fcf-yield: capitalEfficiency 75, nothing NA — supersedes the D-3 disposition); zero CERTIFIED, zero routable.
     // Insurance v3 app switch (2026-12-24): InsuranceEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.insurance to InsuranceEngineV3 (opt-in only). Scores unchanged (73.2 Buy; non-standard pillars underwriting/solvency/growth/persistency/profitability); zero CERTIFIED, zero routable.
     // Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.capital-markets to CapitalMarketsEngineV3 (opt-in only). Scores unchanged (79.6 Buy; non-standard pillars earnings-quality/growth/profitability/franchise/operating-efficiency); zero CERTIFIED, zero routable.
     // Healthcare v3 app switch (2026-12-24): HealthcareEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.healthcare to HealthcareEngineV3 (opt-in only). Scores unchanged (82.5 Strong Buy; non-standard pillars utilization/revenue-quality/profitability/clinical-quality/efficiency; absent HC-012 + qualityFlag score NOT_APPLICABLE 0 as-is); zero CERTIFIED, zero routable.
     // Hospitality v3 app switch (2026-12-24): HospitalityEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.hospitality to HospitalityEngineV3 (opt-in only). Scores unchanged (78 Buy, cal 3.1.0; non-standard pillars occupancy/demandRevpar/growth/profitability/earningsQuality/capitalRisk); zero CERTIFIED, zero routable.
     // Automobile v3 app switch (2026-12-24): AutoEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.auto to AutoEngineV3 (opt-in only). Scores unchanged (68.8 Accumulate vs 71.6 Buy on v1, cal 3.0.0; OEM reference subject via governed exact-input-match selector source); zero CERTIFIED, zero routable.
-    approvedBlob: 'e16d755ac200a6d31d0612735f51758f6ff4cbf0',
+    // Merge (2026-12-24): the PA-032/PA-B4-QUAL-01 adapter act and the ten-sector v3 app switch both live in the merged file; approvedBlob is the blob of that merged content.
+    approvedBlob: '7a2f5cc70cd0a8b3649e7bd97a05f43c070b54d0',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1327,9 +1332,12 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',
-  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1e98e67803f426be756d0ef461d25f1bfc2820eb',
+  // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): the engine and its calibration are
+  // re-pinned — `CM-010-fcf-yield` re-admits `fcfYield` to the v3.0.0 scored path (family count
+  // 7 -> 8) while D-3's CM-002 mis-anchor stays retired. `ConsumerCalibrationV3.ts` is unchanged.
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '4e5ada64305447f85ad4d479f2ba8e6e775c3cf1',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '14484a8b67fb63f60b6d44414dfe84243f6346cd',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '50ba80917db70af2c3251211f602f307b978673f',
   // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a

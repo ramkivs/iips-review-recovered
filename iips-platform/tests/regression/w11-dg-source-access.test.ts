@@ -305,10 +305,11 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:
-  // nothing may be CERTIFIED and no v3 entry may be routable.
+  // only PA-B4-QUAL-01's three Batch-4 v2 entries (2026-12-24) may be CERTIFIED, and no v3 entry
+  // may be routable.
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 12);
-  assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing may be CERTIFIED');
-  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 12, 'no v3 entry may be routable');
+  assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries may be CERTIFIED');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 9, 'nine v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)');
   const hospitality = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));
   assert.equal(hospitality.governance.status, 'PENDING_VERIFICATION');
   assert.equal(hospitality.governance.certified, false);

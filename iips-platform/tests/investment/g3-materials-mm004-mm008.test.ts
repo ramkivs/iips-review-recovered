@@ -284,7 +284,7 @@ describe('G-3.Materials — scope containment', () => {
   test('no other Materials row changed status', () => {
     const expected: Record<string, string> = {
       'MM-001': 'MAPPED',
-      'MM-002': 'CONFLICT',   // PA-B4-NA-10 volume scale; Batch 3, not this grant
+      'MM-002': 'MAPPED',     // PA-B4-QUAL-01 (2026-12-24) promoted it in a separate act, not this grant
       'MM-003': 'DERIVED',
       'MM-005': 'DERIVED',
       'MM-006': 'MAPPED',
@@ -320,11 +320,17 @@ describe('G-3.Materials — scope containment', () => {
       // W11-ED (G-3.Utilities, 2026-12-08) moved utilities peRatio to DERIVED under its own grant; it is
       // kept here as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.utilities', 'peRatio', 'DERIVED'],
-      ['sector.consumer', 'fcfYield', 'CONFLICT'],
+      // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24) moved consumer fcfYield to DERIVED on
+      // FCF_YIELD_MCAP_PCT. It stays here as an explicit assertion that the row did not silently
+      // return to CONFLICT.
+      ['sector.consumer', 'fcfYield', 'DERIVED'],
       // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as
       // an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.consumer', 'peRatio', 'DERIVED'],
-      ['sector.telecom', 'TL-002', 'CONFLICT'],
+      // The EV-1 TL-002 admission (2026-12-24) moved telecom TL-002 to MAPPED on the admitted
+      // nine-observation corpus; it stays in this list as an explicit assertion that the row did
+      // not silently return to CONFLICT.
+      ['sector.telecom', 'TL-002', 'MAPPED'],
       // Telecom v3.0.0 (local build, 2026-12-23) moved TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT.
       ['sector.telecom', 'TL-006', 'DERIVED'],
     ];

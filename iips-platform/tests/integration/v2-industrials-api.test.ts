@@ -4,7 +4,8 @@
  * Verifies the Batch-4 v2 generation for `sector.industrials` through the governed
  * adapter, against the pinned `IndustrialsScoreEngineV2` + `industrials-calibration-2.0.0`:
  *   - registry posture: registered PENDING_VERIFICATION under PA-B4-VER-01,
- *     `liveQualificationAllowed: false`, zero CERTIFIED among the eight v2 entries;
+ *     `liveQualificationAllowed: false` (PA-B4-QUAL-01 certified exactly three of the
+ *     eight v2 entries — telecom/auto/materials — on 2026-12-24; Industrials is not one);
  *   - full capital-goods execution COMPLETED deterministically;
  *   - `backlog` NOT_APPLICABLE is honoured ONLY when declared for `transportation`
  *     (in inputs or top-level), and is never auto-claimed from the subsegment alone —
@@ -45,9 +46,10 @@ const FULL: Record<string, unknown> = {
   projectRiskExposure: 20,
 };
 
-test('registry posture: Industrials v2.0.0 registered PENDING, non-live, nothing CERTIFIED among the eight', () => {
+test('registry posture: Industrials v2.0.0 registered PENDING, non-live; PA-B4-QUAL-01 promoted exactly three of the eight', () => {
   assert.equal(CERTIFIED_ENGINES_V2.length, 8);
-  assert.equal(CERTIFIED_ENGINES_V2.filter((e) => e.verificationStatus === 'CERTIFIED').length, 0);
+  // PA-B4-QUAL-01 (2026-12-24) promotes sector.telecom / sector.auto / sector.materials; the rest stay PENDING.
+  assert.equal(CERTIFIED_ENGINES_V2.filter((e) => e.verificationStatus === 'CERTIFIED').length, 3);
   const entry = getEngineEntryV2('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
   assert.equal(entry.engineVersion, '2.0.0');

@@ -8,8 +8,11 @@
  *    instead of reaching a neutral default.
  *
  * v1.0.0 is untouched and remains the live frozen engine; this file is additive and its calibration is
- * `PENDING_VERIFICATION` with `liveQualificationAllowed: false`. `fcfYield` deliberately keeps its
- * v1.0.0 band family here: that row is PA 032 (`PA-PH-A-03`) and is not part of this tranche.
+ * `PENDING_VERIFICATION` with `liveQualificationAllowed: false`. `fcfYield` was deliberately left on its
+ * v1.0.0 band family in the original D-3 disposition (PA 032 was not part of the W11-DB tranche); the
+ * owner's 2026-12-24 decision on PA 032 / PA-PH-A-03 §9.1 supersedes that disposition and re-admits it
+ * through its own family `CM-010-fcf-yield`, banded on the yield itself rather than on the
+ * `CM-002-revenue-growth` table.
  */
 import type { ConsumerInput } from '../metrics/ConsumerMetrics';
 import type { ConsumerCalibrationProfileV3 } from '../calibration/ConsumerCalibrationV3';
@@ -72,7 +75,8 @@ export class ConsumerScoreEngineV3 {
     // E-06 floor unreachable by any lawful route. The metric is decommissioned rather than
     // tolerated, and the family-count floor moves with it (8 -> 7) in the same act.
     // `PA-W11-VER-01` §4 forbids deleting a metric from the matrix while leaving it reachable in
-    // code; here both halves are removed together, exactly as D-3 removed `fcfYield`.
+    // code; here both halves are removed together, exactly as D-3 then removed `fcfYield`
+    // (re-admitted 2026-12-24 under PA 032 / PA-PH-A-03 §9.1 — see `sFcf` below).
     const sMr = band('CM-008-margin-resilience', value('marginResilience'));
     const sLev = band('CM-003-leverage', value('debtEbitda'));
     // W11-DL / D-4 (PA-W11-DK-01): `peRatio` gets its OWN valuation family. It was banded
@@ -81,14 +85,17 @@ export class ConsumerScoreEngineV3 {
     const sVal = band('CM-009-valuation', value('peRatio'));
     // W11-DB: a return measure gets a return band family.
     const sRoic = band('CM-005-roic', value('roic'));
-    // W11-DL / D-3 (PA-W11-DK-01): `fcfYield` is REMOVED from the scored path.
-    // It was banded through `CM-002-revenue-growth` — a yield read through a growth
-    // table, so a higher free-cash-flow yield scored higher purely because the growth
-    // band rewards `>10`. The `capitalEfficiency` pillar therefore carries no input and
-    // is reported NOT_APPLICABLE on every assessment rather than being deleted, so the
-    // absence stays visible (`PA-W11-VER-01` §4 accepts BOUNDED only when the metric is
-    // provably out of the scored path; it also forbids deleting a metric from the
-    // matrix while leaving it reachable in code — here both halves are removed together).
+    // PA 032 / PA-PH-A-03 §9.1(7) (owner decision 2026-12-24): `fcfYield` is RE-ADMITTED to the
+    // scored path through its own family. The original D-3 (W11-DL, PA-W11-DK-01) removed it
+    // because it was banded through `CM-002-revenue-growth` — a yield read through a growth
+    // table, so a higher free-cash-flow yield scored higher purely because the growth band
+    // rewards `>10`. That mis-anchoring is what D-3 retired; the metric itself is governed
+    // (`FCF_YIELD_MCAP_PCT`, PERCENT, issuer-comparable), so the 2026-12-24 ruling supersedes
+    // the removal: v3.0.0 bands the yield on its own descending table (PA-PH-A-03 §9.1(7):
+    // `>6 -> 90`, `3-6 -> 75`, `0-3 -> 60`, `<0 -> 40`) and v1.0.0 keeps its mis-anchored
+    // CM-002 read until certification. The family is identical point-for-point to the
+    // EM-FCF-YIELD ladder energy adopted under the same §9.1(7).
+    const sFcf = band('CM-010-fcf-yield', value('fcfYield'));
 
     // W11-DW / PA-W11-DW-01: the quality pillar renormalises over the two eligible inputs.
     // The former third input (`brandLoyalty`, weight 0.3) is decommissioned, so the two
@@ -109,10 +116,11 @@ export class ConsumerScoreEngineV3 {
     if (profitabilityRaw === null) notApplicable.push('profitability');
     if (sG === null) notApplicable.push('growth');
     if (sLev === null) notApplicable.push('risk');
-    // D-3: `capitalEfficiency` has no scored input in v3.0.0 and is NOT_APPLICABLE on every
-    // assessment. It stays in the pillar set and in the weight tables so the absence is
-    // visible to the caller rather than silently deleted.
-    notApplicable.push('capital-efficiency');
+    // PA 032 / PA-PH-A-03 §9.1(7) (2026-12-24): `capitalEfficiency` scores `fcfYield` through
+    // `CM-010-fcf-yield` and is NOT_APPLICABLE only when the input is absent — the pillar set
+    // and the weight tables keep it visible either way (`PA-W11-VER-01` §4), and supplying a
+    // value is now the scored path rather than the mis-anchored CM-002 read of D-3.
+    if (sFcf === null) notApplicable.push('capital-efficiency');
     if (sVal === null) notApplicable.push('valuation');
 
     const pillars: ConsumerPillarsV3 = {
@@ -120,7 +128,7 @@ export class ConsumerScoreEngineV3 {
       growth: sG ?? 0,
       risk: sLev ?? 0,
       profitability: profitabilityRaw === null ? 0 : r1h2e(profitabilityRaw),
-      capitalEfficiency: 0,
+      capitalEfficiency: sFcf ?? 0,
       valuation: sVal ?? 0,
     };
 

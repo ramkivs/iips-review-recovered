@@ -129,11 +129,17 @@ check(
  * (2026-12-22) closed grossMargin A -> G (115 | 71 | 33 | 11). The Materials sector suite (Phase 1a,
  * 2026-12-22) closed MM-003, MM-005, MM-006 and subsegment A -> G (115 | 75 | 29 | 11). The Auto sector suite and the
  * final AU-006 approval (PA-W11-SCORE-09, 2026-12-23) closed AU-003/004/005/006/008 (115 | 80 | 24 | 11).
- * The Telecom v3.0.0 local build (2026-12-23) moved TL-006 UNMAPPED -> DERIVED (115 | 80 | 25 | 10). */
-check('reconciliation still publishes 115 required', /\*\*Total\*\* \| \| \*\*115\*\*/.test(recon));
+ * The Telecom v3.0.0 local build (2026-12-23) moved TL-006 UNMAPPED -> DERIVED (115 | 80 | 25 | 10).
+ * PA-B4-QUAL-01 (2026-12-24): the Batch-6 cut-over retired TL-007 / AU-007 / MM-007 / brandLoyalty /
+ * demandQualityMix (110 | 106 | 4), then TL-005 -> DERIVED and AU-002 / MM-002 -> MAPPED published
+ * 110 required, G 88 / A 21 / R 1 (blocked = TL-002 only). The EV-1 TL-002 admission (2026-12-24)
+ * then promoted TL-002 -> MAPPED on the admitted nine-observation corpus: G 89 / A 21 / R 0.
+ * The lean v3.0.0 certification (2026-12-24) then certified the five scoring rows
+ * (hospitality ebitdaMargin/roic, healthcare HC-007/HC-012, consumer fcfYield): G 94 / A 16 / R 0. */
+check('reconciliation still publishes 110 required', /\*\*Total\*\* \| \| \*\*110\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-Telecom-Wave-1 totals 115 / 80 / 25 / 10',
-  /\| \*\*115\*\* \| \*\*80\*\* \| \*\*25\*\* \| \*\*10\*\* \|/.test(recon),
+  'reconciliation publishes the lean-certification totals 110 / 94 / 16 / 0',
+  /\| \*\*110\*\* \| \*\*94\*\* \| \*\*16\*\* \| \*\*0\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
@@ -173,14 +179,14 @@ const registry = read(REGISTRY);
  * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and none is certified or routable. */
 check('registry carries exactly twelve v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12);
 check('the twelve v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12 && /EngineRegistryEntryV3/.test(registry));
-check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 12);
+check('nine of the twelve v3.0.0 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 9);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
  * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;
  * industrials flipped VERIFIED WITH LIMITATIONS via VR industrials-2026-12-24, SS16.675). */
-check('eight entries remain PENDING_VERIFICATION (8 v2; the twelve v3 engines VERIFIED via their VRs, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
-check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 20);
-check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
+check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials on 2026-12-24; the twelve v3 engines stay PENDING/VERIFIED, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 5);
+check('fourteen entries keep liveQualificationAllowed false (five v2 pending + nine un-promoted v3); six are live-true — the three PA-B4-QUAL-01 v2 entries (telecom/auto/materials) plus the three lean-certified v3 entries (hospitality/healthcare/consumer, 2026-12-24)', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 14);
+check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED (telecom/auto/materials); five remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
 
 /* Report ------------------------------------------------------------------ */
 const total = passes.length + failures.length;

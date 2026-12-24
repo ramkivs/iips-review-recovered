@@ -3,20 +3,23 @@
  *
  * Verifies the consumer wrap end to end through the governed adapter:
  *   - W-R2 registry posture: sector.consumer is VERIFIED under PA-W11-VER-01
- *     VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried in the entry),
- *     liveQualificationAllowed false, routingEligible false — the wrap does
- *     not move certification, routing or live-qualification posture.
+ *     VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried in the entry); the lean
+ *     v3.0.0 certification (2026-12-24) promoted liveQualificationAllowed and
+ *     routingEligible to true (flags only; zero CERTIFIED). The wrap itself moves nothing.
  *   - execute apiVersion '3.0' on sector.consumer: COMPLETED from the pinned
  *     ConsumerScoreEngineV3 + consumer-calibration-3.0.0 pair, deterministic,
- *     six consumer pillars, capital-efficiency NOT_APPLICABLE on every
- *     assessment by D-3, absent inputs renormalised — never a neutral default.
+ *     six consumer pillars, capital-efficiency NOT_APPLICABLE while fcfYield
+ *     is absent (and scored through CM-010-fcf-yield when supplied, PA 032 /
+ *     PA-PH-A-03 §9.1, 2026-12-24), absent inputs renormalised — never a
+ *     neutral default.
  *   - Zero silent fallback: an unknown segment fails FAILED with
  *     `invalid segment` (never a v1 answer); sector.healthcare stays
  *     registered-but-unfactored (factory-missing) until its own wave.
  *
  * The registry entry was promoted by Wave 1C (VR v2); this file only proves
- * the wrap makes it dispatchable. `brandLoyalty` (PA 030 REJECT) and
- * `fcfYield` (PA 032 HOLD) are out of the scored path and never read.
+ * the wrap makes it dispatchable. `brandLoyalty` (PA 030 REJECT) is out of
+ * the scored path and never read; `fcfYield` (PA 032, decided 2026-12-24)
+ * scores through its own family when supplied.
  */
 
 import { test } from 'node:test';
@@ -47,8 +50,8 @@ test('Wave 1C registry posture: sector.consumer VERIFIED (VR v2) with the carrie
   assert.match(entry.freezeManifest, /VERIFIED \(VR v2\)/);
   assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS/);
   assert.match(entry.readinessCertificate, /LIM-V08-COHORT/);
-  assert.equal(entry.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
-  assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(entry.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-013');
+  assert.equal(entry.routingEligible, true, 'lean certification promoted W-R5 routing for IES-013');
   assert.equal(isRegisteredEngineV3('sector.consumer'), true);
   // The wrap itself: registered + factored, instantiable without factory-missing.
   assert.doesNotThrow(() => makeRegisteredEngineV3('sector.consumer'));
@@ -82,8 +85,36 @@ test("execute '3.0' on sector.consumer runs the v3 plugin end to end (agentV3 wr
   assert.deepEqual(
     res.notApplicableFields,
     ['capital-efficiency'],
-    'D-3: capital-efficiency is NA on every assessment; every other banded input was supplied',
+    'fcfYield is absent from this input, so capital-efficiency is NA; every other banded input was supplied',
   );
+});
+
+test("execute '3.0' scores a supplied fcfYield through CM-010-fcf-yield (PA 032, 2026-12-24)", () => {
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf',
+    inputs: { ...CONSUMER_FULL_INPUT, fcfYield: 8 },
+  });
+  assert.equal(res.state, 'COMPLETED');
+  assert.deepEqual(res.notApplicableFields, [], 'a supplied fcfYield leaves nothing NA');
+  const pillars = res.pillars as Record<string, number>;
+  assert.equal(pillars.capitalEfficiency, 90, '8% yield is >6 → 90 on CM-010-fcf-yield');
+  const without = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf-absent',
+    inputs: CONSUMER_FULL_INPUT,
+  });
+  assert.equal(without.state, 'COMPLETED');
+  assert.notEqual(res.composite, without.composite, 'the 0.10 capitalEfficiency weight participates when supplied');
+  const low = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf-low',
+    inputs: { ...CONSUMER_FULL_INPUT, fcfYield: -2 },
+  });
+  assert.equal((low.pillars as Record<string, number>).capitalEfficiency, 40, 'a signed negative yield lands lowest');
 });
 
 test("execute '3.0' on sector.consumer is deterministic: identical request, identical governed output", () => {
@@ -114,7 +145,7 @@ test("execute '3.0' with a missing consumer metric scores NOT_APPLICABLE, never 
   assert.deepEqual(
     res.notApplicableFields,
     ['capital-efficiency', 'valuation'],
-    'absent peRatio makes valuation inapplicable; capital-efficiency always is',
+    'absent peRatio makes valuation inapplicable; capital-efficiency is while fcfYield is absent',
   );
   const pillars = res.pillars as Record<string, number>;
   assert.equal(pillars.valuation, 0, 'an inapplicable pillar contributes zero, not a fabricated score');

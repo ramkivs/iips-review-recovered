@@ -153,7 +153,7 @@
       "pa": "PA-PH-A-03 §9.1(7)"
     }
   ],
-  "digest": "d7f164e3adb0868469eff62ac8ff125b4c3f4255bfd6203e5e007853844e692a",
+  "digest": "0eaf22c522aba394ca13a40c3b4459ca379628818b0e6cfce4a4ccad19a87fa0",
   "engines": [
     {
       "baseObservation": {
@@ -918,11 +918,9 @@
     {
       "baseObservation": {
         "composite": 74.6,
-        "notApplicable": [
-          "capital-efficiency"
-        ],
+        "notApplicable": [],
         "pillars": {
-          "capitalEfficiency": 0,
+          "capitalEfficiency": 75,
           "growth": 75,
           "profitability": 70.5,
           "quality": 75,
@@ -934,7 +932,7 @@
       "calibrationVersion": "3.0.0",
       "criteria": [
         {
-          "detail": "base composite 74.6; pillars {\"quality\":75,\"growth\":75,\"risk\":90,\"profitability\":70.5,\"capitalEfficiency\":0,\"valuation\":40}",
+          "detail": "base composite 74.6; pillars {\"quality\":75,\"growth\":75,\"risk\":90,\"profitability\":70.5,\"capitalEfficiency\":75,\"valuation\":40}",
           "id": "AC-01",
           "status": "PASS",
           "title": "Engine contract"
@@ -1516,35 +1514,35 @@
       },
       "notApplicablePaths": [
         {
-          "composite": 74.3,
+          "composite": 74.4,
           "dropped": [
             "priceContribution",
             "brandLoyalty",
             "marginResilience"
           ],
-          "renormalisedWeight": 0.55
+          "renormalisedWeight": 0.65
         },
         {
           "composite": 74.5,
           "dropped": [
             "revenueGrowth"
           ],
-          "renormalisedWeight": 0.75
+          "renormalisedWeight": 0.85
         },
         {
-          "composite": 71.5,
+          "composite": 71.9,
           "dropped": [
             "debtEbitda"
           ],
-          "renormalisedWeight": 0.75
+          "renormalisedWeight": 0.85
         },
         {
-          "composite": 75.7,
+          "composite": 75.6,
           "dropped": [
             "ebitdaMargin",
             "roic"
           ],
-          "renormalisedWeight": 0.7
+          "renormalisedWeight": 0.8
         },
         {
           "composite": 74.6,
@@ -1554,11 +1552,11 @@
           "renormalisedWeight": 0.9
         },
         {
-          "composite": 76.6,
+          "composite": 76.4,
           "dropped": [
             "peRatio"
           ],
-          "renormalisedWeight": 0.85
+          "renormalisedWeight": 0.95
         }
       ],
       "ratification": {
@@ -8418,7 +8416,7 @@
       "engine": "sector.consumer",
       "field": "fcfYield",
       "issue": "banded with CM-002-revenue-growth, a growth table applied to a yield",
-      "status": "KNOWN, OUT OF W11-DB SCOPE (PA 032 / A-03); the row is still RED and belongs to the G-3 queue"
+      "status": "KNOWN, OUT OF W11-DB SCOPE (PA 032 / A-03); resolved 2026-12-24 under PA 032 / PA-PH-A-03 §9.1(7): DERIVED on FCF_YIELD_MCAP_PCT, CM-010-fcf-yield in v3.0.0 — AMBER, corrected family not yet certified"
     },
     {
       "engine": "sector.consumer",
