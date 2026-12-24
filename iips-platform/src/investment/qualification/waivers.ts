@@ -24,6 +24,8 @@ export interface GovernanceWaiver {
   readonly engineVersion: string;
   readonly field: string;
   readonly issuerId: string;
+  /** Optional sub-tuple label within a multi-tuple instrument (GOV-WAIVER-03 family). */
+  readonly tupleId?: string;
   /** Closing period ends the ruling covers. A period outside this list never matches. */
   readonly periodEnds: readonly string[];
   /** The waiver matches only assessments dated on or before this ISO date (ruling/review-cycle bound). */
@@ -56,6 +58,13 @@ export interface WaiverBinding {
  * Rev 2 D1 flip, PA ruling of 2026-12-23): same engine, issuer, field and evidenced periods, new
  * `engineVersion` tuple. The scope tuple is exact, so GOV-WAIVER-01 can never match a v3.0.0 query and
  * GOV-WAIVER-02 can never match a v2.0.0 query; the v2.0.0 entry is left untouched.
+ *
+ * GOV-WAIVER-03 (tuple ids GW3-CUM / GW3-SIE / GW3-TCI) extends the identical treatment to the three
+ * Issuer-2 E-06 corpus issuers for `sector.industrials` v3.0.0 (PA instruction 2026-12-24, tracker
+ * §16.673): full-text READ1+READ2 proof that none of the custodied annual reports prints an
+ * aftermarket-share percentage (Cummins narrative without values and single-segment disclosure;
+ * Siemens zero hits; TCI services model with no aftermarket concept). Same field, same
+ * renormalisation, `proxyUsed` false throughout; periods are each issuer's frozen E-06 periods.
  */
 export const GOVERNANCE_WAIVERS: readonly GovernanceWaiver[] = Object.freeze([
   Object.freeze({
@@ -78,6 +87,42 @@ export const GOVERNANCE_WAIVERS: readonly GovernanceWaiver[] = Object.freeze([
     issuerId: 'IN:CIN:L45200MH2005PLC152061',
     periodEnds: Object.freeze(['2024-03-31', '2025-03-31', '2026-03-31']),
     expiresOn: '2027-12-21',
+    proxyUsed: false as const,
+  }),
+  Object.freeze({
+    waiverId: 'GOV-WAIVER-03',
+    rulingRef: 'Tracker §16.673 (2026-12-24, E-06 entry under PA-W11-VER-01 Rev 20; READ1/READ2 non-disclosure proof over custodied filings at evidence 81eb71d7)',
+    engineId: 'sector.industrials',
+    engineVersion: '3.0.0',
+    field: 'aftermarketShare',
+    issuerId: 'IN:CIN:L29112PN1962PLC012276',
+    tupleId: 'GW3-CUM',
+    periodEnds: Object.freeze(['2023-03-31', '2024-03-31', '2025-03-31', '2026-03-31']),
+    expiresOn: '2027-12-24',
+    proxyUsed: false as const,
+  }),
+  Object.freeze({
+    waiverId: 'GOV-WAIVER-03',
+    rulingRef: 'Tracker §16.673 (2026-12-24, E-06 entry under PA-W11-VER-01 Rev 20; READ1/READ2 non-disclosure proof over custodied filings at evidence 81eb71d7)',
+    engineId: 'sector.industrials',
+    engineVersion: '3.0.0',
+    field: 'aftermarketShare',
+    issuerId: 'IN:CIN:L28920MH1957PLC010839',
+    tupleId: 'GW3-SIE',
+    periodEnds: Object.freeze(['2023-09-30', '2024-09-30', '2025-09-30', '2026-03-31']),
+    expiresOn: '2027-12-24',
+    proxyUsed: false as const,
+  }),
+  Object.freeze({
+    waiverId: 'GOV-WAIVER-03',
+    rulingRef: 'Tracker §16.673 (2026-12-24, E-06 entry under PA-W11-VER-01 Rev 20; READ1/READ2 non-disclosure proof over custodied filings at evidence 81eb71d7)',
+    engineId: 'sector.industrials',
+    engineVersion: '3.0.0',
+    field: 'aftermarketShare',
+    issuerId: 'IN:CIN:L70109TG1995PLC019116',
+    tupleId: 'GW3-TCI',
+    periodEnds: Object.freeze(['2023-03-31', '2024-03-31', '2025-03-31', '2026-03-31']),
+    expiresOn: '2027-12-24',
     proxyUsed: false as const,
   }),
 ]);

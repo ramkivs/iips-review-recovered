@@ -19,7 +19,7 @@
       "projectRiskExposure (IM-012)"
     ]
   },
-  "corpusStatus": "INTAKE_VERIFIED_26_REPORT_BOUND (evidence tip 81eb71d7; checker PASS 26/26, 0 violations) - extraction NOT_ASSEMBLED pending PA rulings D-INT-1/4/5/6 + independent READ2",
+  "corpusStatus": "FROZEN_E06 (Gate Revision 20 entry, SS16.674; dataset 68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b) - INTAKE_VERIFIED_26_REPORT_BOUND (evidence tip 81eb71d7; checker PASS 26/26, 0 violations)",
   "primaryIssuers": [
     {
       "name": "Cummins India Ltd",

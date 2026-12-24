@@ -389,8 +389,20 @@ describe('KEC-1 — adapter 2.0 transport: declared waiver validated and echoed'
 describe('KEC-1 v3 — GOV-WAIVER-02 matcher isolation (both ways)', () => {
   const base3 = { engineId: 'sector.industrials', engineVersion: '3.0.0', field: 'aftermarketShare', issuerId: KEC_ID, periodEnd: '2026-03-31', asOf: '2026-03-31' };
 
-  test('registry holds exactly the two version-pinned entries; GOV-WAIVER-01 untouched', () => {
-    assert.equal(GOVERNANCE_WAIVERS.length, 2);
+  test('registry holds the two KEC version-pinned entries plus GOV-WAIVER-03; GOV-WAIVER-01 untouched', () => {
+    assert.equal(GOVERNANCE_WAIVERS.length, 5);
+    /* SS16.673 (2026-12-24): GOV-WAIVER-03 adds three issuer-pinned IM-008 tuples for the E-06
+     * corpus issuers; the KEC instruments are untouched and no KEC query binds a GW3 tuple. */
+    const gw3 = GOVERNANCE_WAIVERS.filter((w) => w.waiverId === 'GOV-WAIVER-03');
+    assert.deepEqual(gw3.map((w) => w.tupleId).sort(), ['GW3-CUM', 'GW3-SIE', 'GW3-TCI']);
+    for (const w of gw3) {
+      assert.equal(w.engineId, 'sector.industrials');
+      assert.equal(w.engineVersion, '3.0.0');
+      assert.equal(w.field, 'aftermarketShare');
+      assert.equal(w.expiresOn, '2027-12-24');
+      assert.equal(w.proxyUsed, false);
+      assert.equal(w.periodEnds.length, 4);
+    }
     const gov01 = GOVERNANCE_WAIVERS.find((w) => w.waiverId === 'GOV-WAIVER-01')!;
     const gov02 = GOVERNANCE_WAIVERS.find((w) => w.waiverId === 'GOV-WAIVER-02')!;
     assert.equal(gov01.engineVersion, '2.0.0');

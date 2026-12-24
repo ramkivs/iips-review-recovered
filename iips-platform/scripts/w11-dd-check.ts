@@ -24,7 +24,7 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV23,
+  buildPinManifestCurrentV24,
   buildScoreLadder,
   livePinManifestArtifact,
   stableStringify,
@@ -130,7 +130,7 @@ const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifestCurrentV23();
+const freshManifest = buildPinManifestCurrentV24();
 const freshLadder = buildScoreLadder();
 /* `buildValidationEvidence` is W11-DD's instrument and names the Revision 5 manifest. W11-ED changes no
  * validation measurement, so the frozen artifact is asserted as recorded and is NOT rebuilt against the
@@ -183,9 +183,14 @@ const manifestV12Frozen = JSON.parse(read('docs/integration/artifacts/w11-dw-202
 const manifestV11Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json'));
 const manifestV20Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev16-2026-12-23/v3-a13-pin-manifest-rev20.json'));
 const manifestV21Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev17-2026-12-23/v3-a13-pin-manifest-rev21.json'));
+const manifestV23Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/v3-a13-pin-manifest-rev23.json'));
 const manifestV22Frozen = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev18-2026-12-23/v3-a13-pin-manifest-rev22.json'));
-check('Revision 23 manifest supersedes the Revision 22 digest of record',
-  manifest.supersedes?.digest === manifestV22Frozen.digest, manifest.supersedes?.digest);
+check('Revision 24 manifest supersedes the Revision 23 digest of record',
+  manifest.supersedes?.digest === manifestV23Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 23 artifact retains its recorded digest',
+  manifestV23Frozen.digest === '501bd61482fac736e75afd1e02c3883522f6ba3cadc6d78083b57afdebfd9293', manifestV23Frozen.digest);
+check('the frozen Revision 23 artifact still supersedes the Revision 22 digest of record',
+  manifestV23Frozen.supersedes?.digest === manifestV22Frozen.digest, manifestV23Frozen.supersedes?.digest);
 check('the frozen Revision 22 artifact retains its recorded digest',
   manifestV22Frozen.digest === 'd8c7f803b2df437ebb6196f33cb60ba534770b9f40549226085718d0811d20f3', manifestV22Frozen.digest);
 check('the frozen Revision 22 artifact still supersedes the Revision 21 digest of record',
@@ -271,9 +276,9 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 23', manifest.revision === 23, String(manifest.revision));
+check('manifest is Revision 24', manifest.revision === 24, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
-check('manifest status is recorded', manifest.status === 'MEMBERSHIP — INDUSTRIALS V3.0.0 ADMITTED / PA-W11-VER-01 REV 19 / ACCEPTANCE REV 16', manifest.status);
+check('manifest status is recorded', manifest.status === 'MEMBERSHIP UNCHANGED (35 PATHS) — INDUSTRIALS V3.0.0 E-06 ENTERED / PA-W11-VER-01 REV 20 / ACCEPTANCE REV 16', manifest.status);
 check('manifest carries thirty-five entries', manifest.entries.length === 35, String(manifest.entries.length));  // Revision 23: the four Industrials paths, 31 -> 35
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
@@ -333,7 +338,7 @@ check('the registry holds exactly eleven v3 entries', (registry.match(/engineVer
   String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('nine registry entries are PENDING_VERIFICATION (8 v2 + 1 v3: industrials, enrolled NOT ENTERED at Gate Revision 19; materials VERIFIED via VR materials-2026-12-23 SS16.662, hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640, auto VERIFIED via VR auto-2026-12-23 SS16.649, telecom VERIFIED via VR telecom-2026-12-23 SS16.650)', pendingFieldCount === 9, String(pendingFieldCount));
+check('nine registry entries are PENDING_VERIFICATION (8 v2 + 1 v3: industrials, ENTERED at Gate Revision 20, registry flip pending its verification record; materials VERIFIED via VR materials-2026-12-23 SS16.662, hospitality VERIFIED via VR v4, consumer VERIFIED via VR v2, healthcare VERIFIED via VR healthcare-2026-12-21, capital-markets VERIFIED via VR capital-markets-2026-12-22, energy VERIFIED via VR energy-2026-12-22 SS16.635, insurance VERIFIED via VR insurance-2026-12-22 SS16.638, utilities VERIFIED via VR utilities-2026-12-22 SS16.640, auto VERIFIED via VR auto-2026-12-23 SS16.649, telecom VERIFIED via VR telecom-2026-12-23 SS16.650)', pendingFieldCount === 9, String(pendingFieldCount));
 check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 11);
 check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 19);
 check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));
