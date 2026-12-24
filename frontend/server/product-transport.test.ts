@@ -148,7 +148,7 @@ describe('Product transport (E2E Product HTTP)', () => {
     expect(body.decisions.length).toBe(13);
     expect(body.provenance.freshness).toBe('SNAPSHOT');
     expect(body.provenance.calibratedAt).toBe('2026-08-09T00:00:00.000Z');
-    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals on v3\.0\.0/);
+    expect(body.provenance.dataSource).toMatch(/v1\.0\.0 sector engines \(not V3-verified\), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3\.0\.0/);
     expect(body.provenance.transportSemantics).toMatch(/1:1 mapping/);
     const sectors = body.decisions.map((d) => d.sector);
     // All 13 certified sectors present
@@ -311,6 +311,61 @@ describe('Product transport (E2E Product HTTP)', () => {
 // Materials v3 app switch (2026-12-24): Materials & Metals now scores on the v3.0.0 host
 // (68.3 Accumulate; live v3 pillars), which moves every aggregate that includes it. The
 // Banking company hash below is unchanged; the baseline diff was verified Materials-only.
+// Capital Markets v3 app switch (2026-12-24, re-pin): Capital Markets now scores
+// on the v3.0.0 host (79.6 Buy vs 84.6 Strong Buy on v1; franchise 82.5 -> 57.5;
+// ranking swap Consumer #1 <-> Capital Markets #2, avgConviction 73.4 -> 73), so
+// the six hashes below are re-pinned. Banking company hash unchanged
+// (f58fc01d...); dump diff touched only Capital Markets + downstream aggregates.
+// Healthcare v3 app switch (2026-12-24, re-pin): Healthcare now scores on the
+// v3.0.0 host (82.5 Strong Buy vs 75.5 Buy on v1; revenue-quality 40 -> 0 and
+// clinical-quality 90 -> 0 as-live-value per the approved CSIP decision; ranking
+// Healthcare takes #1, avgQuality 70.4 -> 67.3, avgRisk 73.6 -> 66.7,
+// avgConviction 73 -> 73.6), so the six hashes below are re-pinned. Banking
+// company hash unchanged (f58fc01d...); dump diff touched only Healthcare +
+// downstream aggregates.
+// Hospitality v3 app switch (2026-12-24, re-pin): Hospitality now scores on the
+// v3.0.0 host (78 Buy vs 79 on v1, cal 3.1.0; demandRevpar 85.5 -> 90,
+// profitability 90 -> 84, capitalRisk 79.5 -> 75; avgConviction 73.6 -> 73.5,
+// avgRisk 66.7 -> 66.3), so the six hashes below are re-pinned. Banking company
+// hash unchanged (f58fc01d...); dump diff touched only Hospitality + downstream
+// aggregates.
+// Automobile v3 app switch (2026-12-24, re-pin): Automobile now scores on the
+// v3.0.0 host (68.8 Accumulate vs 71.6 Buy on v1, cal 3.0.0; growth 71.6 -> 55.8;
+// ranking Automobile <-> Telecommunications swap, avgConviction 73.5 -> 73.3), so
+// the six hashes below are re-pinned. Banking company hash unchanged
+// (f58fc01d...); dump diff touched only Automobile + downstream aggregates.
+// Insurance v3 app switch (2026-12-24, re-pin): Insurance now scores on the v3.0.0
+// host (73.2 Buy vs 72.3 on v1; underwriting 72.2 -> 75 through the LIVE governed
+// CSIP axis mapping — quality <- underwriting, risk <- solvency; avgQuality
+// 70.2 -> 70.4, avgConviction 73.3 -> 73.4), so the six hashes below are
+// re-pinned. Banking company hash unchanged (f58fc01d...); dump diff touched only
+// Insurance + downstream aggregates.
+// Consumer v3 app switch (2026-12-24, re-pin): Consumer now scores on the v3.0.0
+// host (82.3 Strong Buy vs 79.5 Buy on v1; capitalEfficiency 60 -> 0 (NA, D-3),
+// valuation 30 -> 60, profitability 90 -> 85.5), so the six hashes below are
+// re-pinned for those bytes (ranking reshuffles: Consumer -> #1, avgConviction
+// 73.1 -> 73.3). Banking company hash unchanged (f58fc01d...); dump diff touched
+// only Consumer + downstream aggregates.
+// Telecom v3 app switch (2026-12-24, re-pin): Telecom now scores on the v3.0.0
+// host (70.3 Watch vs 68.4 Accumulate on v1; leverage-alert cap applied, pillars
+// genuine), so the six hashes below are re-pinned for those bytes. Banking company
+// hash unchanged (f58fc01d...); dump diff touched only Telecom + downstream
+// aggregates (avgConviction 73 -> 73.1, avgRisk 75.3 -> 73.6).
+// Utilities v3 app switch (2026-12-24, re-pin): Utilities now scores on the v3.0.0
+// host (75.4 Buy vs 74.1 on v1; valuation 30 -> 55, avgConviction 72.9 -> 73), so
+// the six hashes below are re-pinned for those bytes. Banking company hash is
+// unchanged (f58fc01d...); dump diff touched only Utilities + downstream aggregates.
+// Energy v3 app switch (2026-12-24, re-pin): Energy now scores on the v3.0.0 host
+// (73.5 Buy vs 66.9 Accumulate on v1; valuation 30 -> 75, capitalEfficiency 75 ->
+// 82.5, profitability 79.5 -> 75), so the aggregates genuinely move (ranking reshuf-
+// fles Energy 11th -> 7th, avgConviction 72.4 -> 72.9) and the six hashes below are
+// re-pinned for those bytes. The Banking company hash is unchanged (f58fc01d…);
+// the before/after DTO dump diff touched only Energy + downstream aggregates.
+// Industrials v3 app switch (2026-12-24): Industrials now scores on the v3.0.0 host
+// (77.2 Buy; live v3 pillars byte-identical to the golden values on the reference input),
+// so only the aggregate provenance labels moved — the hashAsCaptured label substitution
+// keeps every pinned hash above unchanged. The Banking company hash is unchanged; the
+// before/after DTO dump diff touched only Industrials + downstream aggregates.
 describe('Stage A strict import closure — unchanged certified reference values', () => {
   const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   // The baseline was captured under these source labels. Restoring them before hashing keeps the original pins,
@@ -323,13 +378,13 @@ describe('Stage A strict import closure — unchanged certified reference values
     return hash({ ...(dto as object), provenance: { ...provenance, dataSource: `certified v2.0 platform (${captured}) ${overBaseline} inputs` } });
   };
   it('preserves complete reference and CSIP bytes against the starting baseline', () => {
-    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('777921e14770e3897c12344b4364ea3cc792f65a68b2ca8acac3ea8246b34812');
-    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('9274de47c31456f536a3838007b7fbca078956133b2ae1fe017a4faf483abd7b');
-    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('88873204d8eb4b0c89effbd08ceb2abe2653790c59a69be94cf793558b0eea3c');
-    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('4d3d6ddc18666ced165bfc31a0a7875786643b2a4e15794d7b1de5e81c983998');
+    expect(hashAsCaptured(computeCertifiedExecutive(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('20ccc0b262a7c17975c14a4cde5f469d7b0a22254f4d4f73052e48e1d90f5cb0');
+    expect(hashAsCaptured(computeCertifiedPortfolio(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0 + CSIP`, 'frozen sector engines + CSIP')).toBe('b20279f77e5b138f080d50b85c5ca966ddf57e494ee8bf57c0eea73dfa4b70bb');
+    expect(hashAsCaptured(computeCertifiedCrossSector(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0 + CSIP cross-sector engine`, 'CSIP cross-sector engine')).toBe('00c39450f270e41e712a55a7ef4769e53722c62e91056750d4bd7493eff05914');
+    expect(hashAsCaptured(computeCertifiedDecisionMatrix(), `${V1}s (not V3-verified), Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0 + CSIP NormalizedHolding quality/valuation`, 'CSIP NormalizedHolding quality/valuation + certified engine outputs')).toBe('a58d6a69a8723ceee0d89b5a107bbe23037359cd2383369a8bb093c5e0925e00');
     expect(hashAsCaptured(computeCertifiedCompany('Banking'), `${V1} (not V3-verified)`, 'frozen sector engine')).toBe('f58fc01d8123c65488ee44ed0e7b95843c266faff1aab06b143e544046dec02e');
     const platform = computeCertifiedPlatform();
-    expect(hash(platform.engineOutputs)).toBe('efca5b7acc8ffd9b57d02c818a14f174f80fe5a2503e6da3bfa639654ba20f55');
-    expect(hash(platform.csip)).toBe('c1f06afff1be468c5d831486c291385d37d268cabbcc3b151f604dc58d61d251');
+    expect(hash(platform.engineOutputs)).toBe('56b829dc52110310019ccefa665be97f861a8545ca047e9a654ccf4fd2b48bf1');
+    expect(hash(platform.csip)).toBe('f2f18c34c0f3c84f702c85d20c330985132eaa67ba719f873b93c6eb5b64fa6a');
   });
 });

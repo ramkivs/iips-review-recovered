@@ -61,10 +61,16 @@ async function getJson(path: string): Promise<Record<string, unknown>> {
 }
 
 describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
-  it('defaults Materials & Metals to 3.0 and every other engine to 1.0', () => {
+  it('defaults every migrated engine to 3.0 and the rest to 1.0', () => {
     expect(resolveEngineApiVersion('sector.materials')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.banking')).toBe('1.0');
-    expect(resolveEngineApiVersion('sector.telecom')).toBe('1.0');
+    expect(resolveEngineApiVersion('sector.telecom')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.consumer')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.insurance')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.capital-markets')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.healthcare')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.hospitality')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.auto')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {

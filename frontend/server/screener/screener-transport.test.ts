@@ -143,11 +143,44 @@ describe('Screener transport (governed composition)', () => {
 // Materials v3 app switch (2026-12-24): the Materials & Metals member is now produced by
 // the v3.0.0 host (conviction 68.3, engine/calibration 3.0.0), so the exact bodies moved.
 // Verified against the starting baseline: every other member is byte-identical.
+// Industrials v3 app switch (2026-12-24, re-pin): the Industrials member is now produced
+// by the v3.0.0 host (conviction 77.2 unchanged, engine/calibration 3.0.0), so the exact
+// bodies moved again. The before/after DTO dump diff proved only the Industrials member
+// changed; every other member (incl. Banking) is byte-identical.
+// Energy v3 app switch (2026-12-24, re-pin): the Energy member is now produced by the
+// v3.0.0 host (conviction 73.5 vs 66.9 on v1, engine/calibration 3.0.0), so the exact
+// bodies moved again. The before/after DTO dump diff proved only the Energy member
+// changed; every other member (incl. Banking) is byte-identical.
+// Utilities v3 app switch (2026-12-24, re-pin): the Utilities member is now produced
+// by the v3.0.0 host (conviction 75.4 vs 74.1 on v1, engine/calibration 3.0.0), so
+// the exact bodies moved again; dump diff proved only the Utilities member changed.
+// Telecom v3 app switch (2026-12-24, re-pin): the Telecommunications member is now
+// produced by the v3.0.0 host (conviction 70.3 Watch vs 68.4 on v1, engine/
+// calibration 3.0.0, evidence emitted); dump diff proved only that member changed.
+// Consumer v3 app switch (2026-12-24, re-pin): the Consumer member is now produced
+// by the v3.0.0 host (conviction 82.3 vs 79.5 on v1, engine/calibration 3.0.0);
+// dump diff proved only that member changed.
+// Insurance v3 app switch (2026-12-24, re-pin): the Insurance member is now produced
+// by the v3.0.0 host (conviction 73.2 vs 72.3 on v1, engine/calibration 3.0.0);
+// dump diff proved only that member changed.
+// Capital Markets v3 app switch (2026-12-24, re-pin): the Capital Markets member is
+// now produced by the v3.0.0 host (conviction 79.6 vs 84.6 on v1, engine/
+// calibration 3.0.0); dump diff proved only that member changed.
+// Healthcare v3 app switch (2026-12-24, re-pin): the Healthcare member is now
+// produced by the v3.0.0 host (conviction 82.5 vs 75.5 on v1, engine/calibration
+// 3.0.0); dump diff proved only that member changed.
+// Hospitality v3 app switch (2026-12-24, re-pin): the Hospitality member is now
+// produced by the v3.0.0 host (conviction 78 vs 79 on v1, engine 3.0.0 /
+// calibration 3.1.0); dump diff proved only that member changed.
+// Automobile v3 app switch (2026-12-24, re-pin): the Automobile member is now
+// produced by the v3.0.0 host (conviction 68.8 vs 71.6 on v1, engine/calibration
+// 3.0.0, OEM reference subject via the governed selector source); dump diff
+// proved only that member changed.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '26d4610a00b85e4d084d5d6c44b3a412c18cdd5f132ec1af6aa48a75261f2367'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '151ee8e5b1c0927edc2b7b4c68e94db0bb2bec41b8c74cdec4e413ab2b593b76'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'd530a22e788020094b471437344cdba16554a38b6e283576b79756f04969e8f8'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '2803bb2588549e5e3d5abcf172bf4b950cbba941e70a5948ed6abd3d91d25b71'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '3746ce4d0f139b0eaf0dd47e51f03880e3b3b4d046f47c7886deb40def4c47c5'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'f1ad1b872d28eb33c82b2bcc32ca43526aa47154d6f7b958ee2aaf9aa827b1b4'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);

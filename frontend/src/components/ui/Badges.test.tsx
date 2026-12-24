@@ -3,12 +3,38 @@
  */
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { CertifiedBadge, AiBadge, PlatformBadge, FreshnessBadge, StatusBadge } from './Badges';
+import { CertifiedBadge, AiBadge, PlatformBadge, FreshnessBadge, LimitationsBadge, StatusBadge, certifiedLabelFor } from './Badges';
 
 describe('Semantic badges (non-color-only)', () => {
   it('CertifiedBadge is visually distinct from AiBadge (authority separation)', () => {
     render(<CertifiedBadge />);
     expect(screen.getByTestId('badge-certified')).toHaveTextContent('CERTIFIED RESULT');
+  });
+
+  it('CertifiedBadge defaults to the v1.0.0 label and accepts a generation-aware label', () => {
+    const { unmount } = render(<CertifiedBadge />);
+    expect(screen.getByTestId('badge-certified')).toHaveTextContent('CERTIFIED RESULT · v1.0.0, not V3-verified');
+    unmount();
+    render(<CertifiedBadge label="CERTIFIED RESULT · v3.0.0 VERIFIED" />);
+    expect(screen.getByTestId('badge-certified')).toHaveTextContent('CERTIFIED RESULT · v3.0.0 VERIFIED');
+  });
+
+  it('certifiedLabelFor names the generation of the engine result shown', () => {
+    expect(certifiedLabelFor('3.0.0')).toBe('CERTIFIED RESULT · v3.0.0 VERIFIED');
+    expect(certifiedLabelFor('1.0.0')).toBe('CERTIFIED RESULT · v1.0.0, not V3-verified');
+    expect(certifiedLabelFor(undefined)).toBe('CERTIFIED RESULT · v1.0.0, not V3-verified');
+    expect(certifiedLabelFor(null)).toBe('CERTIFIED RESULT · v1.0.0, not V3-verified');
+  });
+
+  it('LimitationsBadge carries the governed VERIFIED WITH LIMITATIONS note as a second badge', () => {
+    const { unmount } = render(<LimitationsBadge label="WITH LIMITATIONS (VR industrials-2026-12-24)" />);
+    expect(screen.getByTestId('badge-limitations')).toHaveTextContent('WITH LIMITATIONS (VR industrials-2026-12-24)');
+    unmount();
+    render(<LimitationsBadge />);
+    expect(screen.getByTestId('badge-limitations')).toHaveTextContent('WITH LIMITATIONS');
+    // The certified label itself stays plain VERIFIED for a limited v3 sector;
+    // honesty is carried by the chip, never by relabelling the certified badge.
+    expect(certifiedLabelFor('3.0.0')).toBe('CERTIFIED RESULT · v3.0.0 VERIFIED');
   });
 
   it('AiBadge is labeled AI EXPLANATION (non-authoritative)', () => {

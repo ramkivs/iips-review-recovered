@@ -88,6 +88,16 @@ test("execute '3.0': the leverage cap never raises a worse verdict", () => {
   assert.equal(response.verdict, 'Watch');
 });
 
+test('the v3 host emits an authoritative evidenceRef (GDS-09, Materials/Industrials/Energy/Utilities pattern)', () => {
+  /* App-switch addition (2026-12-24): the governed Screen producer rejects members
+   * without an evidenceRef (GDS-09), so the host now emits one inline. Scores,
+   * pillars, caps and posture are unchanged — this test pins only the emission. */
+  const response = run(BASE);
+  assert.equal(typeof response.evidenceRef, 'string');
+  assert.match(String(response.evidenceRef), /^ev_sector\.telecom_/);
+  assert.equal(response.provenance.evidenceId, response.evidenceRef);
+});
+
 test("execute '3.0': a supplied TL-007 cannot move any pillar or the composite", () => {
   const without = run(BASE);
   assert.deepEqual(run({ ...BASE, 'TL-007': 999 }), without);

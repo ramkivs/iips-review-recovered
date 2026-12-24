@@ -18,6 +18,8 @@ export interface CompanyData {
   readonly calibrationVersion: string | null;
   readonly inputs: readonly { readonly key: string; readonly value: unknown }[];
   readonly evidence: { readonly evidenceId: string; readonly engineId: string; readonly recommendation: string; readonly compositeScore: number };
+  /** Present only on VERIFIED WITH LIMITATIONS v3.0.0 sectors (governed registry note). */
+  readonly verificationNote?: string;
   readonly provenance: ExecutiveProvenance;
 }
 

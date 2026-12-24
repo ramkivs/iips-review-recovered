@@ -38,9 +38,33 @@ function Badge({ label, symbol, colorVar, testid }: BadgeProps) {
 }
 
 /** Authority badges (constitution-critical): CERTIFIED != AI != PLATFORM. */
-/** Every surface carrying this badge shows v1.0.0 engine output, so the badge names that generation. */
-export function CertifiedBadge() {
-  return <Badge label="CERTIFIED RESULT · v1.0.0, not V3-verified" symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
+/**
+ * Generation-aware certified-result label (Phase 3 consolidation). The default names
+ * the v1.0.0 generation; single-engine surfaces MUST pass
+ * certifiedLabelFor(their engine version) so a v3.0.0 result is never badged as
+ * "v1.0.0, not V3-verified". All ten approved sectors (Materials & Metals through
+ * Hospitality) score on v3.0.0 hosts; Banking stays v1.0.0 permanently; the v3
+ * sector with limitations keeps this plain VERIFIED label plus a separate
+ * LimitationsBadge carrying the VR reference (owner decision, 2026-12-24).
+ */
+export function certifiedLabelFor(engineVersion: string | null | undefined): string {
+  return engineVersion === '3.0.0'
+    ? 'CERTIFIED RESULT · v3.0.0 VERIFIED'
+    : 'CERTIFIED RESULT · v1.0.0, not V3-verified';
+}
+
+export function CertifiedBadge({ label }: { readonly label?: string } = {}) {
+  return <Badge label={label ?? certifiedLabelFor(undefined)} symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
+}
+/**
+ * Verification-limitations chip (owner decision, 2026-12-24): a v3.0.0 sector whose
+ * readiness certificate says VERIFIED WITH LIMITATIONS keeps the plain VERIFIED
+ * certified label and carries this second badge with the governed VR reference —
+ * never labelled plain VERIFIED, never the v1 label. Absent for plain-VERIFIED v3
+ * sectors (Materials, Technology) and every v1 sector.
+ */
+export function LimitationsBadge({ label }: { readonly label?: string } = {}) {
+  return <Badge label={label ?? 'WITH LIMITATIONS'} symbol="!" colorVar="var(--color-status-warning)" testid="badge-limitations" />;
 }
 export function AiBadge() {
   return <Badge label="AI EXPLANATION" symbol="✦" colorVar="var(--color-authority-ai)" testid="badge-ai" />;

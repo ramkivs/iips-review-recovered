@@ -16,7 +16,7 @@ import { CompanyHeader } from '../../components/company/CompanyHeader';
 import { MetricGroup, MetricCard, DataTable } from '../../components/data/DataComponents';
 import { EvidenceCard } from '../../components/evidence/EvidenceComponents';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { StatusBadge } from '../../components/ui/Badges';
+import { StatusBadge, certifiedLabelFor } from '../../components/ui/Badges';
 
 export function CompanyIntelligence() {
   const { id } = useParams<{ id: string }>();
@@ -40,6 +40,9 @@ export function CompanyIntelligence() {
   if (!data) return <UnavailableState />;
 
   const pillarEntries = data.pillars ? Object.entries(data.pillars).map(([k, v]) => ({ key: k, value: v })) : null;
+  // CompanyData exposes calibrationVersion, which mirrors the engine generation in
+  // both generations (v1.0.0 / v3.0.0), so it drives the badge generation here.
+  const certifiedLabel = certifiedLabelFor(data.calibrationVersion);
 
   return (
     <section aria-label="Company intelligence">
@@ -50,6 +53,8 @@ export function CompanyIntelligence() {
         composite={data.decision.composite}
         confidence={data.decision.confidence}
         freshness={data.provenance.freshness}
+        certifiedLabel={certifiedLabel}
+        limitationsLabel={data.verificationNote ?? null}
         subLabel={data.resolvedSubsegment ? `${data.resolvedSubsegment}${data.resolvedArchetype ? ` · ${data.resolvedArchetype}` : ''}` : null}
       />
 

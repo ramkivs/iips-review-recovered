@@ -15,4 +15,17 @@ describe('CompanyHeader (reusable)', () => {
     render(<CompanyHeader companyName="X" sector="S" verdict="Watch" composite={47.1} confidence={null} freshness="SNAPSHOT" />);
     expect(screen.getByText('Confidence unavailable')).toBeInTheDocument();
   });
+
+  it('renders the limitations chip only when a governed note is supplied', () => {
+    const { unmount } = render(
+      <CompanyHeader companyName="Industrials (reference)" sector="Industrials" verdict="Buy" composite={77.2} confidence={null} freshness="SNAPSHOT"
+        certifiedLabel="CERTIFIED RESULT · v3.0.0 VERIFIED"
+        limitationsLabel="WITH LIMITATIONS (VR industrials-2026-12-24)" />,
+    );
+    expect(screen.getByTestId('badge-limitations')).toHaveTextContent('WITH LIMITATIONS (VR industrials-2026-12-24)');
+    expect(screen.getByTestId('badge-certified')).toHaveTextContent('CERTIFIED RESULT · v3.0.0 VERIFIED');
+    unmount();
+    render(<CompanyHeader companyName="Banking (reference)" sector="Banking" verdict="Watch" composite={47.1} confidence={null} freshness="SNAPSHOT" />);
+    expect(screen.queryByTestId('badge-limitations')).toBeNull();
+  });
 });

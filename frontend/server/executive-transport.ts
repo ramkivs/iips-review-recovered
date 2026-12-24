@@ -50,7 +50,7 @@ import { ConsumerEngine, CONSUMER_ENGINE_ID } from '../../iips-platform/src/sect
 import { IndustrialsEngine, INDUSTRIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/industrials/IndustrialsEngine';
 import { TechnologyEngine, TECHNOLOGY_ENGINE_ID } from '../../iips-platform/src/sector-engines/technology/TechnologyEngine';
 import { TelecomEngine, TELECOM_ENGINE_ID } from '../../iips-platform/src/sector-engines/telecom/TelecomEngine';
-import { AutoEngine, AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
+import { AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
 import { MATERIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/materials/MaterialsEngine';
 import type { EngineOutput } from '../../iips-platform/src/sector-engines/cross-sector/ontology/OntologyMapper';
 
@@ -72,19 +72,23 @@ function csipOutput(output: ReferenceEngineOutput): EngineOutput {
 
 const ENGINE_FACTORY: Record<string, () => unknown> = {
   [BANKING_ENGINE_ID]: () => new BankingEngine(),
-  [INSURANCE_ENGINE_ID]: () => new InsuranceEngine(),
-  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngine(),
-  [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngine(),
-  [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngine(),
-  [ENERGY_ENGINE_ID]: () => new EnergyEngine(),
-  [UTILITIES_ENGINE_ID]: () => new UtilitiesEngine(),
-  [CONSUMER_ENGINE_ID]: () => new ConsumerEngine(),
-  [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngine(),
+  [INSURANCE_ENGINE_ID]: () => new InsuranceEngineV3(),
+  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngineV3(),
+  [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngineV3(),
+  [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngineV3(),
+  [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
+  [UTILITIES_ENGINE_ID]: () => new UtilitiesEngineV3(),
+  [CONSUMER_ENGINE_ID]: () => new ConsumerEngineV3(),
+  [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
   [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngine(),
-  [TELECOM_ENGINE_ID]: () => new TelecomEngine(),
-  [AUTO_ENGINE_ID]: () => new AutoEngine(),
-  // Materials & Metals scores on the VERIFIED v3.0.0 host (IES-020, owner instruction
-  // 2026-12-24); every other sector keeps its v1.0.0 engine until its own switch.
+  [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
+  [AUTO_ENGINE_ID]: () => new AutoEngineV3(),
+  // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
+  // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
+  // Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile
+  // 2026-12-24); Banking keeps v1.0.0 permanently (no v3 engine) and Technology
+  // stays v1.0.0 by recorded deferral (see ENGINE_DEFAULT_API_VERSION).
+  // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
 
@@ -180,10 +184,9 @@ function loadGoldenPillars(): Record<string, { pillars: Record<string, number>; 
 // Governed CSIP quality/risk/growth mapping (mirrors the certified CSIP OntologyMapper).
 // For the 4 v1.0 sectors the OntologyMapper defines the mapping; the 6 later sectors use
 // the standard quality/risk/growth keys.
-function csipInputs(sector: string, golden: Record<string, { pillars: Record<string, number>; composite: number; confidence: number | null }>): {
+function csipFromPillars(sector: string, p: Record<string, number | null>): {
   quality: number | null; risk: number | null; growth: number | null;
 } {
-  const p = golden[sector]?.pillars ?? {};
   const pick = (...keys: string[]) => { for (const k of keys) if (typeof p[k] === 'number') return p[k]; return null; };
   const bySector: Record<string, () => { quality: number | null; risk: number | null; growth: number | null }> = {
     Banking: () => ({ quality: pick('asset-quality'), risk: pick('capital-strength'), growth: pick('growth') }),
@@ -195,22 +198,85 @@ function csipInputs(sector: string, golden: Record<string, { pillars: Record<str
   const fn = bySector[sector] ?? (() => ({ quality: pick('quality'), risk: pick('risk'), growth: pick('growth') }));
   return fn();
 }
+function csipInputs(sector: string, golden: Record<string, { pillars: Record<string, number>; composite: number; confidence: number | null }>): {
+  quality: number | null; risk: number | null; growth: number | null;
+} {
+  return csipFromPillars(sector, golden[sector]?.pillars ?? {});
+}
 
 const GOLDEN_PILLARS = loadGoldenPillars();
 
 /**
- * Frozen-baseline inputs for the engine actually dispatched. Materials runs the v3.0.0
- * host, whose scorer fails closed without `subsegment`/`archetype` selectors; the frozen
- * v1.1 baseline omits them, so they are completed from the sector's frozen expected-outputs
- * asset (the governed reference subject: steel/integrated). Every other sector: unchanged.
+ * Sectors the app has switched to their v3.0.0 hosts. Their pillars (and the CSIP
+ * axes fed from them) are the LIVE v3 pillars, never the v1 golden values; their
+ * resolved selectors come from the frozen baseline actually scored. Absent pillars
+ * stay absent (undefined), never null. Materials & Metals (IES-020, 2026-12-24);
+ * Industrials (IES-014, 2026-12-24); Energy (IES-011, 2026-12-24); Utilities
+ * (IES-012, 2026-12-24); Telecom (IES-016, 2026-12-24); Consumer (IES-013,
+ * 2026-12-24); Insurance (IES-007, 2026-12-24); Capital Markets (IES-008,
+ * 2026-12-24).
+ */
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID, AUTO_ENGINE_ID]);
+
+/** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0';
+
+/**
+ * Honest limitations note for a migrated sector: the governed registry's readiness
+ * certificate says VERIFIED WITH LIMITATIONS for all v3 entries except Materials &
+ * Technology. Only present on v3.0.0 DTOs (so v1 sector bytes, incl. Banking, are
+ * untouched); plain-VERIFIED sectors get no note (Materials bytes stay untouched).
+ */
+function verificationNoteFor(engineId: string): string | undefined {
+  const entry = getEngineEntryV3(engineId);
+  const m = entry ? /VERIFIED WITH LIMITATIONS \((VR [^;)]+)/.exec(entry.readinessCertificate) : null;
+  return m ? `WITH LIMITATIONS (${m[1]})` : undefined;
+}
+
+/**
+ * Frozen-baseline inputs for the engine actually dispatched. Migrated sectors fail
+ * closed without their reference selectors/declarations, which the frozen v1.1
+ * baseline may omit: Materials needs `subsegment`/`archetype`, completed from the
+ * sector's frozen expected-outputs asset (the governed reference subject:
+ * steel/integrated); Automobile needs `subSegment`, completed from the frozen
+ * automobile golden reference by exact-input match (the governed reference
+ * subject: AU-001 OEM). Industrials' baseline input already carries both. Every
+ * other sector: unchanged.
  */
 function withReferenceSelectors(engineId: string, input: Record<string, unknown>): Record<string, unknown> {
-  if (engineId !== MATERIALS_ENGINE_ID) return input;
-  const golden = GOLDEN_PILLARS['Materials & Metals'];
-  if (!golden?.subsegment || !golden?.archetype) {
-    throw new Error('materials v3 reference selectors unavailable from frozen expected-outputs');
+  if (engineId === MATERIALS_ENGINE_ID) {
+    const golden = GOLDEN_PILLARS['Materials & Metals'];
+    if (!golden?.subsegment || !golden?.archetype) {
+      throw new Error('materials v3 reference selectors unavailable from frozen expected-outputs');
+    }
+    return { ...input, subsegment: golden.subsegment, archetype: golden.archetype };
   }
-  return { ...input, subsegment: golden.subsegment, archetype: golden.archetype };
+  if (engineId === AUTO_ENGINE_ID) {
+    // Automobile v3 app switch (2026-12-24): the governed selector source for the
+    // frozen reference subject is the automobile golden reference itself. The
+    // baseline input must EXACTLY match a frozen 1.0.0 golden subject (fail closed
+    // on no match — never guess a segment), and the 2.0.0 golden must declare that
+    // same subject's subSegment (fail closed if absent). Baseline AU inputs match
+    // AU-001 "Auto OEM Leader" byte-for-byte; the 2.0.0 golden declares AU-001
+    // subSegment 'oem' (the v3 verification record covers carmakers only).
+    const g100 = JSON.parse(fs.readFileSync(
+      path.resolve(__dirname, '../../iips-platform/src/sector-engines/auto/automobile-golden-reference-1.0.0.json'), 'utf8',
+    )) as { providers: Array<Record<string, unknown>> };
+    const g200 = JSON.parse(fs.readFileSync(
+      path.resolve(__dirname, '../../iips-platform/src/sector-engines/auto/automobile-golden-reference-2.0.0.json'), 'utf8',
+    )) as { providers: Array<Record<string, unknown>> };
+    const auKeys = ['AU-001', 'AU-002', 'AU-003', 'AU-004', 'AU-005', 'AU-006', 'AU-007', 'AU-008'] as const;
+    const subject = g100.providers.find((p) => auKeys.every((k) => p[k] === input[k]));
+    if (!subject || typeof subject.id !== 'string') {
+      throw new Error('auto v3 reference selectors unavailable: frozen baseline input does not exactly match any frozen 1.0.0 golden-reference subject');
+    }
+    const decl = g200.providers.find((p) => p.id === subject.id);
+    if (typeof decl?.subSegment !== 'string') {
+      throw new Error(`auto v3 reference selectors unavailable: no 2.0.0 subSegment declaration for matched subject ${subject.id}`);
+    }
+    return { ...input, subSegment: decl.subSegment };
+  }
+  return input;
 }
 
 /** Build the certified runtime and execute all frozen engines on their frozen inputs. */
@@ -261,17 +327,17 @@ function computeCertifiedPlatform(): {
     // Pillars: source from the certified GOLDEN expected-outputs (governed, sector-specific keys).
     // The live engine exposes pillars in metadata only for Technology; for all sectors we use
     // the certified golden pillar values (frozen expected-outputs) as the traceable source.
-    // Materials & Metals is the exception: it now runs the v3.0.0 host, so its pillars (and
-    // the CSIP axes fed from them) are the LIVE v3 pillars, never the v1 golden values.
+    // Sectors on the v3.0.0 host are the exception: their pillars (and the CSIP axes fed
+    // from them) are the LIVE v3 pillars, never the v1 golden values.
     const goldenPillars = GOLDEN_PILLARS[s.sector]?.pillars ?? null;
-    const livePillars = s.engineId === MATERIALS_ENGINE_ID
+    const livePillars = V3_MIGRATED_ENGINE_IDS.has(s.engineId)
       ? ((m.pillars as Record<string, number | null> | undefined) ?? null)
       : null;
-    const csip = livePillars ? {
-      quality: typeof livePillars.quality === 'number' ? livePillars.quality : null,
-      risk: typeof livePillars.risk === 'number' ? livePillars.risk : null,
-      growth: typeof livePillars.growth === 'number' ? livePillars.growth : null,
-    } : csipInputs(s.sector, GOLDEN_PILLARS);
+    // Live v3 pillars feed the SAME governed per-sector CSIP axis mapping as the
+    // golden path (Insurance: quality <- underwriting, risk <- solvency — its v3
+    // pillars keep the non-standard keys; standard-key sectors pick quality/risk/
+    // growth directly). Absent axes stay null, never a fabricated number.
+    const csip = livePillars ? csipFromPillars(s.sector, livePillars) : csipInputs(s.sector, GOLDEN_PILLARS);
     // Engine output (for CSIP) — fed from governed golden pillar inputs (OntologyMapper mapping).
     engineOutputs.push({
       companyId: `${s.sector}-H1`,
@@ -293,12 +359,12 @@ function computeCertifiedPlatform(): {
       composite: m.composite as number,
       overrides: (m.overridesApplied as readonly string[]) ?? [],
       pillars: livePillars ?? goldenPillars, // live v3 pillars for Materials; certified golden pillars (sector-specific labels) elsewhere
-      // The v3 Materials host metadata carries no resolved selectors; report the
-      // selectors actually scored (completed from the frozen asset) for Materials.
+      // Migrated v3 hosts' metadata carries no resolved selectors; report the
+      // selectors actually scored (completed from the frozen asset / baseline).
       resolvedSubsegment: (m.resolvedSubsegment as string | undefined)
-        ?? (s.engineId === MATERIALS_ENGINE_ID && typeof referenceInputs.subsegment === 'string' ? referenceInputs.subsegment : undefined),
+        ?? (V3_MIGRATED_ENGINE_IDS.has(s.engineId) && typeof referenceInputs.subsegment === 'string' ? referenceInputs.subsegment : undefined),
       resolvedArchetype: (m.resolvedArchetype as string | undefined)
-        ?? (s.engineId === MATERIALS_ENGINE_ID && typeof referenceInputs.archetype === 'string' ? referenceInputs.archetype : undefined),
+        ?? (V3_MIGRATED_ENGINE_IDS.has(s.engineId) && typeof referenceInputs.archetype === 'string' ? referenceInputs.archetype : undefined),
       calibrationVersion: m.calibrationVersion as string | undefined,
       engineVersion: (m.engineVersion as string | undefined) ?? '1.0.0',
       inputs: { ...referenceInputs }, // certified frozen input metrics actually scored (traceable, SNAPSHOT)
@@ -343,7 +409,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP over frozen v1.1 Replay Baseline reference inputs',
+      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -396,7 +462,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP over frozen v1.1 Replay Baseline reference inputs',
+      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -413,12 +479,15 @@ function computeCertifiedDecisionMatrix(): unknown {
   // Valuation is null where the certified engine does not expose a valuation pillar.
   const companies = Object.values(engineDetails).map((d) => {
     const golden = GOLDEN_PILLARS[d.sector]?.pillars ?? {};
-    // Materials & Metals pillars in engineDetails are the LIVE v3.0.0 pillars; every other
+    // Migrated sectors' pillars in engineDetails are the LIVE v3.0.0 pillars; every other
     // sector's are the golden pillars, so preferring engineDetails is a no-op elsewhere.
     const pillars = d.pillars ?? golden;
-    const q = d.sector === 'Materials & Metals' && typeof pillars.quality === 'number'
-      ? pillars.quality
-      : csipInputs(d.sector, GOLDEN_PILLARS).quality; // governed quality mapping (OntologyMapper)
+    // Migrated v3 sectors take the LIVE quality axis through the governed per-sector
+    // mapping (standard-key sectors: quality directly; Insurance: underwriting);
+    // every other sector keeps the golden governed mapping (OntologyMapper).
+    const q = d.engineVersion === '3.0.0'
+      ? csipFromPillars(d.sector, pillars).quality
+      : csipInputs(d.sector, GOLDEN_PILLARS).quality;
     const valuation = typeof pillars.valuation === 'number' ? pillars.valuation : null;
     return {
       companyId: `${d.sector}-H1`,
@@ -439,7 +508,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs',
+      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -477,6 +546,8 @@ function computeCertifiedEvidence(sectorId: string): unknown {
   if (!key) throw new Error(`company not found: ${sectorId}`);
   const d = engineDetails[key];
   const golden = GOLDEN_PILLARS[key];
+  // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (see company DTO).
+  const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   // Governed evidence chain (from certified engine output + golden pillars).
   const supportingScores = d.pillars ? Object.entries(d.pillars).map(([id, value]) => ({ id, name: id, value })) : [];
   // Key metrics are the numeric scored inputs only. Selectors/ids (e.g. Materials
@@ -507,6 +578,7 @@ function computeCertifiedEvidence(sectorId: string): unknown {
         engineVersion: d.engineVersion ?? '1.0.0',
         methodologyVersion: `${getEngineEntry(ENGINE_ID_BY_SECTOR[d.sector])?.ies ?? `IES-${d.sector}`} v${d.engineVersion ?? '1.0.0'}`,
         snapshotId: `snap_${d.sector}`,
+        ...(verificationNote ? { verificationNote } : {}),
       },
       generatedAt: '2026-08-09T00:00:00.000Z',
     },
@@ -554,7 +626,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs',
+      dataSource: `v1.0.0 sector engines (not V3-verified), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -569,6 +641,10 @@ function computeCertifiedCompany(sectorId: string): unknown {
   if (!key) throw new Error(`company not found: ${sectorId}`);
   const d = engineDetails[key];
   const golden = GOLDEN_PILLARS[key];
+  // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy,
+  // Utilities, Telecom, Consumer, Insurance, Capital Markets); v1 sectors (Banking)
+  // and plain-VERIFIED v3 (Materials) bytes stay untouched.
+  const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
     companyId: `${d.sector}-H1`,
     sector: d.sector,
@@ -592,6 +668,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
       recommendation: d.verdict,
       compositeScore: d.composite,
     },
+    ...(verificationNote ? { verificationNote } : {}),
     provenance: {
       dataSource: d.engineVersion === '3.0.0'
         ? 'certified v3.0.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs'
@@ -607,10 +684,10 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, MaterialsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, AutoEngineV3, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
-import { getEngineEntry } from '../../iips-platform/src/integration/EngineRegistry';
+import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';
 const engineApi = new EngineApiAdapter();
 
 export function buildGovernedUniverseProvider(): import('./watchlists/watchlists-transport').GovernedUniverseProvider {
@@ -1330,7 +1407,7 @@ const server = http.createServer(async (req, res) => {
   }
   // E2E-025 Engine Integration — public certified-engine registry + direct dispatch (additive; uses governed runtime, not a scoring recomputation).
   // GET /api/engines[?apiVersion=1.0|2.0|3.0] — version list is opt-in; default stays '1.0'.
-  // POST execute: an omitted apiVersion defaults per-engine (Materials & Metals -> '3.0').
+  // POST execute: an omitted apiVersion defaults per-engine (the ten migrated sectors -> '3.0'; everything else -> '1.0').
   if (req.method === 'GET' && (req.url === '/api/engines' || req.url?.startsWith('/api/engines?'))) {
     try {
       const version = (new URL(req.url, 'http://local').searchParams.get('apiVersion') ?? '1.0') as '1.0' | '2.0' | '3.0';

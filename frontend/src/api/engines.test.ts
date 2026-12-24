@@ -1,20 +1,33 @@
 /**
- * Engine client apiVersion defaulting: Materials & Metals executes at '3.0' when the
- * caller does not specify a version (mirrors the server rule); an explicit version is
- * always honoured and every other engine keeps the historic '1.0' default.
+ * Engine client apiVersion defaulting: migrated engines (Materials & Metals, Industrials,
+ * Energy, Utilities, Telecom) execute at '3.0' when the caller does not specify a version
+ * (mirrors the server rule); an explicit version is always honoured and every other
+ * engine keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0'.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { executeEngine, resolveExecuteApiVersion } from './engines';
 
 describe('resolveExecuteApiVersion', () => {
-  it('defaults sector.materials to 3.0, everything else to 1.0', () => {
+  it('defaults migrated engines to 3.0, everything else to 1.0', () => {
     expect(resolveExecuteApiVersion('sector.materials')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.industrials')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.energy')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.utilities')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.telecom')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.consumer')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.insurance')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.capital-markets')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.healthcare')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.hospitality')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.auto')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.banking')).toBe('1.0');
-    expect(resolveExecuteApiVersion('sector.auto')).toBe('1.0');
+    
+    expect(resolveExecuteApiVersion('sector.technology')).toBe('1.0');
   });
 
   it('always honours an explicit version', () => {
     expect(resolveExecuteApiVersion('sector.materials', '1.0')).toBe('1.0');
+    expect(resolveExecuteApiVersion('sector.healthcare', '1.0')).toBe('1.0');
     expect(resolveExecuteApiVersion('sector.materials', '2.0')).toBe('2.0');
     expect(resolveExecuteApiVersion('sector.banking', '1.0')).toBe('1.0');
   });

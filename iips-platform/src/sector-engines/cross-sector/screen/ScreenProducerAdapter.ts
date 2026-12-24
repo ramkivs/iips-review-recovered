@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { IndustrialsEngineV3, MaterialsEngineV3 } from '../../../integration/EngineApiAdapter';
+import { AutoEngineV3, CapitalMarketsEngineV3, ConsumerEngineV3, EnergyEngineV3, HealthcareEngineV3, HospitalityEngineV3, IndustrialsEngineV3, InsuranceEngineV3, MaterialsEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -251,6 +251,20 @@ const ENGINE_FACTORY_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Objec
 const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Object.freeze({
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
+  // Energy (per-sector app switch, 2026-12-24): same opt-in mechanics — the app's
+  // screener resolves sector.energy at v3.0.0; the default registry stays v1.
+  [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
+  [UTILITIES_ENGINE_ID]: () => new UtilitiesEngineV3(),
+  [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
+  [CONSUMER_ENGINE_ID]: () => new ConsumerEngineV3(),
+  [INSURANCE_ENGINE_ID]: () => new InsuranceEngineV3(),
+  [CAPITAL_MARKETS_ENGINE_ID]: () => new CapitalMarketsEngineV3(),
+  // Healthcare (per-sector app switch, 2026-12-24): HealthcareEngineV3 (IES-009).
+  [HEALTHCARE_ENGINE_ID]: () => new HealthcareEngineV3(),
+  // Hospitality (per-sector app switch, 2026-12-24): HospitalityEngineV3 (IES-010, cal 3.1.0).
+  [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngineV3(),
+  // Automobile (per-sector app switch, 2026-12-24): AutoEngineV3 (IES-017, cal 3.0.0, OEM reference subject).
+  [AUTO_ENGINE_ID]: () => new AutoEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
