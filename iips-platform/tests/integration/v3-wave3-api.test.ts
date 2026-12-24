@@ -10,9 +10,10 @@
  *     Revision 10 (VR insurance-2026-12-22, SS16.638) and sector.utilities
  *     VERIFIED at Revision 11 (VR utilities-2026-12-22, SS16.640); sector.materials
  *     was enrolled PENDING_VERIFICATION at Revision 12 and is VERIFIED (SS16.662); sector.auto is VERIFIED (SS16.649); zero
- *     CERTIFIED among them, every v3 entry non-routable and
- *     non-live-qualifiable; sector.hospitality keeps its VERIFIED (VR v4)
- *     posture untouched.
+ *     CERTIFIED among them; the lean v3.0.0 certification (2026-12-24)
+ *     promoted hospitality/healthcare/consumer only — the Wave-3 four stay
+ *     non-routable and non-live-qualifiable; sector.hospitality keeps its
+ *     VERIFIED (VR v4) posture otherwise untouched.
  *   - listEngines('3.0') lists the twelve registered v3 entries.
  *   - execute apiVersion '3.0' on each Wave-3 engine: COMPLETED from the pinned
  *     v3 scorer + 3.0.0 calibration, deterministic, with each sector's genuine
@@ -97,7 +98,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     0,
     'CERTIFIED needs a PA act — out of scope',
   );
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 0, 'no v3 entry is routable');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 3, 'only the three lean-certified entries (hospitality/healthcare/consumer) are routable');
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 

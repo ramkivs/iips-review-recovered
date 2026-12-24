@@ -71,6 +71,17 @@ with the certified v1/v2 frozen bands byte-identical and the v3.0.0 millions lad
 blocked set — **`1 → 0` (`0 UNMAPPED + 0 CONFLICT`)** — and the structurally clean engines — **`12 → 13`**
 (telecom joins). **Live GRA: `89 / 21 / 0` of `110`.** Every engine is now structurally clean.
 
+**Lean v3.0.0 certification (2026-12-24) — the register stays `110`; five scoring AMBERs move `AMBER → GREEN`.**
+The owner act promoted `sector.hospitality`, `sector.healthcare` and `sector.consumer` in `CERTIFIED_ENGINES_V3`
+(`liveQualificationAllowed` + `routingEligible` → `true`; `verificationStatus` stays `VERIFIED`; flags only) and
+confirmed the five rows' parameters as-is with no band or rule edit: `HM-011` (`Q7`: 15 / 25 / 35 → 40 / 60 / 75 /
+90), `HM-012` (`Q2`/`Q3`: 6 / 10 / 15 → 40 / 60 / 75 / 90), the `HC-007` DSO bands (<30 / <40 / <50 / ≥50 → 90 /
+75 / 60 / 35), the `HC-012` subsector / `NOT_APPLICABLE` rules, and `CM-010-fcf-yield` (>6 / 3–6 / 0–3 / <0 →
+90 / 75 / 60 / 40). No manifest-rev25-pinned engine or calibration file, no acceptance evidence rev17, no gate
+rev21 and no v1.0.0 byte moved; VR seal `a0afa3a1…` unchanged (**CONSISTENT**). The AMBERs that stay in those
+engines are approval-not-final (`qualityFlag`, `businessModel`) or missing-proof (`priceContribution`,
+`marginResilience`). **Live GRA: `94 / 16 / 0` of `110`.**
+
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
 ---
@@ -100,8 +111,8 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **89** | 81% |
-| 🟡 AMBER | **21** | 19% |
+| 🟢 GREEN | **94** | 85% |
+| 🟡 AMBER | **16** | 15% |
 | 🔴 RED | **0** | 0% |
 | **Total** | **110** | 100% |
 
@@ -119,9 +130,9 @@ No REQUIRED row is blocked. PA-B4-QUAL-01 (2026-12-24) promoted `TL-005`, `AU-00
 | Engine | AMBER input IDs |
 | :--- | :--- |
 | Capital Markets (`IES-008`) | `CM-005` |
-| Healthcare (`IES-009`) | `HC-007`, `HC-012`, `qualityFlag` |
-| Hospitality (`IES-010`) | `businessModel`, `ebitdaMargin`, `roic` |
-| Consumer (`IES-013`) | `priceContribution`, `marginResilience`, `fcfYield` |
+| Healthcare (`IES-009`) | `qualityFlag` |
+| Hospitality (`IES-010`) | `businessModel` |
+| Consumer (`IES-013`) | `priceContribution`, `marginResilience` |
 | Energy (`IES-011`) | `productionGrowth`, `transitionMix` |
 | Utilities (`IES-012`) | `saidi` |
 | Industrials (`IES-014`) | `archetype`, `evEbitda`, `roce`, `aftermarketShare` |
@@ -136,11 +147,11 @@ No REQUIRED row is blocked. PA-B4-QUAL-01 (2026-12-24) promoted `TL-005`, `AU-00
 | Banking (`IES-006`) | `BM-001`, `BM-002`, `BM-003`, `BM-004`, `BM-005`, `BM-006`, `BM-014`, `BM-015` |
 | Insurance (`IES-007`) | `IM-001`, `IM-002`, `IM-003`, `IM-004`, `IM-005`, `IM-007` |
 | Capital Markets (`IES-008`) | `CM-001`, `CM-002`, `CM-004`, `CM-006` |
-| Healthcare (`IES-009`) | `HC-001`, `HC-004` |
-| Hospitality (`IES-010`) | `occupancy`, `revpar`, `revparGrowth`, `gopMargin`, `feeMix`, `debtEbitda` |
+| Healthcare (`IES-009`) | `HC-001`, `HC-004`, `HC-007`, `HC-012` |
+| Hospitality (`IES-010`) | `occupancy`, `revpar`, `revparGrowth`, `gopMargin`, `feeMix`, `debtEbitda`, `ebitdaMargin`, `roic` |
 | Energy (`IES-011`) | `segment`, `liftingCost`, `reserveReplacement`, `ebitdaMargin`, `debtEbitda`, `roce`, `evEbitda`, `fcfYield` |
 | Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
-| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic` |
+| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio`, `roic`, `fcfYield` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
 | Technology (`IES-015`) | `subsegment`, `archetype`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `rdIntensity`, `customerConcentration`, `capexIntensity`, `grossMargin` |
 | Telecom (`IES-016`) | `TL-001`, `TL-002`, `TL-003`, `TL-004`, `TL-005`, `TL-006`, `TL-008` |
@@ -156,17 +167,17 @@ No REQUIRED row is blocked. PA-B4-QUAL-01 (2026-12-24) promoted `TL-005`, `AU-00
 | `sector.banking` | `IES-006` | 8 | 8 | 0 | 0 | 0 |
 | `sector.insurance` | `IES-007` | 6 | 6 | 0 | 0 | 0 |
 | `sector.capital-markets` | `IES-008` | 5 | 4 | 1 | 0 | 0 |
-| `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
-| `sector.hospitality` | `IES-010` | 9 | 6 | 3 | 0 | 0 |
+| `sector.healthcare` | `IES-009` | 5 | 4 | 1 | 0 | 0 |
+| `sector.hospitality` | `IES-010` | 9 | 8 | 1 | 0 | 0 |
 | `sector.energy` | `IES-011` | 10 | 8 | 2 | 0 | 0 |
 | `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 0 |
-| `sector.consumer` | `IES-013` | 9 | 6 | 3 | 0 | 0 |
+| `sector.consumer` | `IES-013` | 9 | 7 | 2 | 0 | 0 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 13 | 12 | 1 | 0 | 0 |
 | `sector.telecom` | `IES-016` | 7 | 7 | 0 | 0 | 0 |
 | `sector.auto` | `IES-017` | 7 | 6 | 1 | 0 | 0 |
 | `sector.materials` | `IES-020` | 9 | 7 | 2 | 0 | 0 |
-| **Total** | | **110** | **89** | **21** | **0** | **0** |
+| **Total** | | **110** | **94** | **16** | **0** | **0** |
 
 Thirteen engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`), **`sector.industrials`** (14/14), **`sector.technology`** (13/13, after the PA 049 usageGrowth flip), **`sector.consumer`** (9/9, after the Batch-6 `brandLoyalty` removal), **`sector.hospitality`** (9/9, after the Batch-6 `demandQualityMix` removal), **`sector.auto`** (7/7, after the PA-B4-QUAL-01 `AU-002` promotion), **`sector.materials`** (9/9, after the PA-B4-QUAL-01 `MM-002` promotion) and **`sector.telecom`** (7/7, after the EV-1 `TL-002` admission). Banking, insurance and telecom are all GREEN; the others are GREEN or AMBER.
 
@@ -273,17 +284,17 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 18 | `CM-005` | Recurring revenue share | UNMAPPED → MAPPED | PA 006 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:887` · `operatingMetrics.ts:CM_RECURRING_REVENUE_PCT` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 | 19 | `CM-006` | Market share | UNMAPPED → MAPPED | PA 007 `APPROVE`; Batch 2 | `mapping.ts:905` · `operatingMetrics.ts:CM_MARKET_SHARE` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.4 `sector.healthcare` — Healthcare (`IES-009`): 5 required · 🟢 2 · 🟡 3 · 🔴 0
+### 4.4 `sector.healthcare` — Healthcare (`IES-009`): 5 required · 🟢 4 · 🟡 1 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | 20 | `HC-001` | Bed occupancy | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1401` · `operatingMetrics.ts:HC_OCCUPANCY` · `resolve.ts` | w10map · w10qual · w11exec · healthcare-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 21 | `HC-004` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1444` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · healthcare-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 22 | `HC-007` | Working capital / receivables (payer-mix proxy) | CONFLICT → DERIVED | `W11-DB` (PA 008; owner approval 2026-12-04) | `mapping.ts:1525` · `DERIVATIONS:RECEIVABLE_DAYS` (L286) · `resolve.ts` · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented, but the corrected reading is carried by an uncertified v3.0.0 engine. | Certify `v3.0.0`; no admitted issuer dataset yet. |
-| 23 | `HC-012` | Recurring revenue share | UNMAPPED → MAPPED | `W11-DB` (PA 009; owner approval 2026-12-04) | `mapping.ts:1596` · `operatingMetrics.ts:HC_RECURRING_REVENUE_PCT` (V6) · subsector applicability · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented with a closed-rule `NOT_APPLICABLE` set; engine-side renormalisation is v3.0.0 and uncertified. | Certify `v3.0.0`; confirm the subsector vocabulary against admitted issuers. |
+| 22 | `HC-007` | Working capital / receivables (payer-mix proxy) | CONFLICT → DERIVED | `W11-DB` (PA 008; owner approval 2026-12-04) | `mapping.ts:1525` · `DERIVATIONS:RECEIVABLE_DAYS` (L286) · `resolve.ts` · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested · certified (v3.0.0) | 🟢 G | Certified: lean v3.0.0 certification (2026-12-24) promoted sector.healthcare (liveQualificationAllowed/routingEligible true); DSO bands confirmed as-is (<30 / <40 / <50 / ≥50 days → 90 / 75 / 60 / 35) with no band edit. The one-directional read (no HC-012 substitution) is the certified generation; v1.0.0 keeps its byte-frozen double read for 1.0.0 callers. | None — certified as-is (flags only; no manifest-rev25-pinned file, acceptance evidence rev17 or gate rev21 moved). |
+| 23 | `HC-012` | Recurring revenue share | UNMAPPED → MAPPED | `W11-DB` (PA 009; owner approval 2026-12-04) | `mapping.ts:1596` · `operatingMetrics.ts:HC_RECURRING_REVENUE_PCT` (V6) · subsector applicability · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested · certified (v3.0.0) | 🟢 G | Certified: lean v3.0.0 certification (2026-12-24) promoted sector.healthcare; subsector vocabulary and NOT_APPLICABLE renormalisation rules confirmed as-is (pharma family applicable, acute-care hospitals NA; PA 009 / CR-3) with no rule edit. The closed-rule renormalisation is the certified generation; v1.0.0 keeps its byte-frozen HC-007 substitution for 1.0.0 callers. | None — certified as-is (flags only; no manifest-rev25-pinned file, acceptance evidence rev17 or gate rev21 moved). |
 | 24 | `qualityFlag` | Clinical quality flag | UNMAPPED → MAPPED | PA 010 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:1576` · `fundamentals/types.ts` (clinicalQuality) | w10map · w10qual · w11exec · healthcare-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 
-### 4.5 `sector.hospitality` — Hospitality (`IES-010`): 9 required · 🟢 6 · 🟡 3 · 🔴 0
+### 4.5 `sector.hospitality` — Hospitality (`IES-010`): 9 required · 🟢 8 · 🟡 1 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -292,10 +303,10 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 27 | `revpar` | RevPAR | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1654` · `operatingMetrics.ts:HM_REVPAR` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 28 | `revparGrowth` | RevPAR growth | UNMAPPED → MAPPED | PA 012 `APPROVE`; Batch 2 | `mapping.ts:1669` · `operatingMetrics.ts:HM_LFL_REVPAR_GROWTH_PCT` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 29 | `gopMargin` | GOP margin | UNMAPPED → MAPPED | PA 013 `APPROVE`; Batch 2 | `mapping.ts:1687` · `operatingMetrics.ts:HM_GOP_MARGIN_PCT` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 30 | `ebitdaMargin` | EBITDA margin | CONFLICT → DERIVED | `W11-DB` (PA 014; owner approval 2026-12-04) | `mapping.ts:1747` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `HospitalityScoreEngineV3.ts` · `hospitality-calibration-3.0.0.json` (`HM-011`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | The `× 2` defect is fixed only in the uncertified v3.0.0 engine; v1.0.0 still doubles. | Certify `v3.0.0`; confirm `HM-011` thresholds (`Q7`). |
+| 30 | `ebitdaMargin` | EBITDA margin | CONFLICT → DERIVED | `W11-DB` (PA 014; owner approval 2026-12-04) | `mapping.ts:1747` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `HospitalityScoreEngineV3.ts` · `hospitality-calibration-3.0.0.json` (`HM-011`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested · certified (v3.0.0) | 🟢 G | Certified: lean v3.0.0 certification (2026-12-24) promoted sector.hospitality; HM-011 thresholds confirmed as-is (Q7: 15 / 25 / 35 % → 40 / 60 / 75 / 90) with no band edit. The undoubled read is the certified generation; v1.0.0 keeps its byte-frozen × 2 behaviour for 1.0.0 callers. | None — certified as-is (flags only; no manifest-rev25-pinned file, acceptance evidence rev17 or gate rev21 moved). |
 | 31 | `feeMix` | Fee-income mix | UNMAPPED → DERIVED | PA 015 `APPROVE`; Batch 2 | `mapping.ts:1721` · `DERIVATIONS:FEE_MIX_PCT` (L160) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 32 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1758` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 33 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 017; owner approval 2026-12-04) | `mapping.ts:1815` · `DERIVATIONS:ROIC_PCT` (L298) · `resolve.ts` · `HospitalityScoreEngineV3.ts` (`HM-012`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shared `ROIC_PCT` implemented; the corrected band family lives in the uncertified v3.0.0 engine. | Certify `v3.0.0`; confirm `Q2`/`Q3` (tax convention, `CURRENT_INVESTMENTS`). |
+| 33 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 017; owner approval 2026-12-04) | `mapping.ts:1815` · `DERIVATIONS:ROIC_PCT` (L298) · `resolve.ts` · `HospitalityScoreEngineV3.ts` (`HM-012`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested · certified (v3.0.0) | 🟢 G | Certified: lean v3.0.0 certification (2026-12-24) promoted sector.hospitality; HM-012 thresholds confirmed as-is (Q2 / Q3: 6 / 10 / 15 % → 40 / 60 / 75 / 90) with no band edit. The corrected band family is the certified generation; v1.0.0 keeps its byte-frozen × 2 / RevPAR-growth read for 1.0.0 callers. | None — certified as-is (flags only; no manifest-rev25-pinned file, acceptance evidence rev17 or gate rev21 moved). |
 
 ### 4.6 `sector.energy` — Energy (`IES-011`): 10 required · 🟢 8 · 🟡 2 · 🔴 0
 
@@ -325,7 +336,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 50 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3093` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 51 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Utilities `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-SCORE-04` | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `UtilitiesScoreEngineV3` · `utilities-calibration-3.0.0.json` | w10map · w10qual · w11exec · utilities-acceptance · g3-utilities-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
 
-### 4.8 `sector.consumer` — Consumer (`IES-013`): 9 required · 🟢 6 · 🟡 3 · 🔴 0
+### 4.8 `sector.consumer` — Consumer (`IES-013`): 9 required · 🟢 7 · 🟡 2 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -333,7 +344,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 53 | `revenueGrowth` | Revenue growth | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:993` · `DERIVATIONS:REVENUE_GROWTH_YOY_PCT` (L62) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 54 | `priceContribution` | Price contribution | UNMAPPED → MAPPED | `W11-DB` (PA 029; owner approval 2026-12-04) | `mapping.ts:1048` · `operatingMetrics.ts:CM_PRICE_CONTRIBUTION_PCT` (V6) | w10map · w11db · consumer-acceptance | decided · implemented · tested | 🟡 A | Implemented as a governed operator-entered metric; no accepted real-issuer disclosure yet. | Admit a real issuer disclosure of volume growth; no engine change needed. |
 | 55 | `marginResilience` | Margin resilience | UNMAPPED → DERIVED | `W11-DB` (PA 031; owner approval 2026-12-04) | `mapping.ts:1078` · `DERIVATIONS:MARGIN_RESILIENCE_INDEX` (L311) · `resolve.ts` | w10map · w11db · consumer-acceptance | decided · implemented · tested | 🟡 A | Implemented; the three-period minimum and the multi-period resolver are new machinery. | Confirm `Q4` (3 vs 5 years) and run against a real issuer with five years of filings. |
-| 56 | `fcfYield` | Free-cash-flow yield | CONFLICT → DERIVED | PA 032 (owner decision 2026-12-24); boundaries `PA-PH-A-03` §9.1(7) | `mapping.ts` `DERIVATIONS:FCF_YIELD_MCAP_PCT` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` (`CM-010-fcf-yield`) | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-fcfyield-disposition | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented: `FCF_YIELD_MCAP_PCT` bound as `100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × SHARES_OUTSTANDING)`; `v3.0.0` scores it on `CM-010-fcf-yield` (>6 → 90, 3–6 → 75, 0–3 → 60, <0 → 40), pointwise identical to energy's `EM-FCF-YIELD`. | None for this row; the Batch-6 cut-over (2026-12-24) moved `brandLoyalty` to `DECLARED_UNUSED`, so Consumer is structurally clean. The corrected family is not yet certified — `v1.0.0` keeps the mis-anchored `CM-002-revenue-growth` read until then. |
+| 56 | `fcfYield` | Free-cash-flow yield | CONFLICT → DERIVED | PA 032 (owner decision 2026-12-24); boundaries `PA-PH-A-03` §9.1(7) | `mapping.ts` `DERIVATIONS:FCF_YIELD_MCAP_PCT` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` (`CM-010-fcf-yield`) | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-fcfyield-disposition | decided · implemented · tested · certified (v3.0.0) | 🟢 G | Certified: lean v3.0.0 certification (2026-12-24) promoted sector.consumer; CM-010-fcf-yield ladder confirmed as-is (>6 → 90, 3–6 → 75, 0–3 → 60, <0 → 40) with no band edit. The corrected family is the certified generation; v1.0.0 keeps its byte-frozen mis-anchored CM-002-revenue-growth read for 1.0.0 callers. | None — certified as-is; the Batch-6 cut-over already left Consumer structurally clean. |
 | 57 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1113` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 58 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1128` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 59 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Consumer `PHASEA-IMPL-G3-CONSUMER-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-DK-01` D-4 | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `VERIFIED` under PA-W11-VER-01 VR v2 (still uncertified and not routable), and awaits an admitted issuer dataset. |
@@ -496,5 +507,5 @@ The checker is deliberately blind to *why* a row has its colour. It proves only 
 
 - **Read-only reconciliation, one recorded promotion.** The only registry change since publication is the EV-1 TL-002 promotion (2026-12-24, `CONFLICT → MAPPED` in `mapping.ts`); no engine, calibration, contract, pin or certification state was changed.
 - **Head:** `ea9c99c` (the `W11-DB` record; `2b94fcbe` — the `b4031d72` named in the request is its parent — was the head when this reconciliation was first published). Re-published by the `W11-DC` documentation commit, which changes no count. Branch `arena/04f25b84-iips-review-recovered`; PR **#699** OPEN, unmerged.
-- **Totals:** 110 REQUIRED — **89 GREEN**, **21 AMBER**, **0 RED**. 110 authorised, 0 blocked (`0 UNMAPPED + 0 CONFLICT`), 13 engines with no structural blocker. (The `116 / 58 / 37 / 21` figures first published here are preserved as history in §3.4.)
+- **Totals:** 110 REQUIRED — **94 GREEN**, **16 AMBER**, **0 RED**. 110 authorised, 0 blocked (`0 UNMAPPED + 0 CONFLICT`), 13 engines with no structural blocker. (The `116 / 58 / 37 / 21` figures first published here are preserved as history in §3.4.)
 - **The honest caveat, repeated once:** not one input has an accepted real-issuer result. GREEN is plumbing, not proof.

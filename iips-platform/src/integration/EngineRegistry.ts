@@ -521,6 +521,15 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  * `G-3.Materials` (`IES-020`, 2026-12-22) — enrolled after `PA-W11-SCORE-08` removed `MM-007` and fixed
  * the generation's score instrument. Same posture as the Wave-3 admissions: `PENDING_VERIFICATION`, not
  * live-qualifiable, not routable, and dispatched only on an explicit `apiVersion '3.0'` request.
+ *
+ * `Lean v3.0.0 certification` (owner decision, 2026-12-24) — the `PA-W11-VER-01` "subsequent PA act"
+ * for the five scoring AMBER rows whose corrected readings sat in verified-but-unpromoted generations:
+ * `sector.hospitality` (`HM-011`/`HM-012`; thresholds confirmed as-is, `Q7`/`Q2`/`Q3` unchanged),
+ * `sector.healthcare` (`HC-007`/`HC-012`; subsector/`NOT_APPLICABLE` rules confirmed as-is) and
+ * `sector.consumer` (`CM-010-fcf-yield`; ladder confirmed as-is). Both flags flip to `true` on those
+ * three entries only. `verificationStatus` stays `VERIFIED` — `CERTIFIED` is the PA-B4-QUAL-01 v2
+ * vocabulary and is not claimed here. No manifest-rev25-pinned engine or calibration file, no acceptance
+ * evidence, no gate revision and no v1.0.0 byte changed; the other nine entries keep both flags false.
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
@@ -528,9 +537,11 @@ export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly verificationStatus: EngineV2VerificationStatus;
   readonly verificationGate: 'PA-W11-VER-01';
   readonly frozenBaseline: string;
-  readonly liveQualificationAllowed: false;
-  /** Registry entries never route. Routing is `W-R5`, and is opt-in and separately gated. */
-  readonly routingEligible: false;
+  readonly liveQualificationAllowed: boolean;
+  /** `W-R5` opt-in routing, gated per entry. False on the nine entries the lean v3.0.0 certification
+   *  (2026-12-24) did not touch; true on `sector.hospitality`, `sector.healthcare` and `sector.consumer`,
+   *  which that act promoted (flags only — no engine, calibration, acceptance or gate artefact moved). */
+  readonly routingEligible: boolean;
 }
 
 export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
@@ -552,8 +563,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-010 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR v4)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.consumer',
@@ -573,8 +584,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-013 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR v2)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.healthcare',
@@ -594,8 +605,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-009 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR healthcare-2026-12-21)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.insurance',

@@ -450,14 +450,17 @@ const registry = read(REGISTRY);
  * event existed. PA-W11-DK-01 D-2 authorises the event, so the old assertion can no
  * longer hold. Deleting it would remove the gate's proof that the posture did not move;
  * instead it is replaced by assertions that prove MORE than the original did: the v3
- * entries must exist AND all be non-certified AND non-routable AND on the v3 gate.
+ * entries must exist AND all be non-certified AND on the v3 gate — and, since the lean
+ * v3.0.0 certification (2026-12-24) promoted hospitality/healthcare/consumer flags only,
+ * nine of the twelve must remain non-routable (the three promoted entries are asserted
+ * by name in the same act's test re-pins, not here).
  */
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
 check('the registry holds exactly twelve v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12);
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
 check('five registry entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24; technology VERIFIED via VR technology-2026-12-23 SS16.680; eleven v3 entries VERIFIED via their VRs)', pendingFields === 5, String(pendingFields));
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED (telecom/auto/materials); no v3 entry is', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
-check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 12);
+check('nine of the twelve v3 entries are non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 9);
 check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 12);
 check('the v3 entries are named by getEngineEntryByVersion and getEngineEntryV3', /function getEngineEntryV3\b/.test(registry) && /engineVersion === '3\.0\.0'/.test(registry));
 check('D-1 holds: an unrecognised version refuses rather than downgrading', /unrecognised engine version/.test(registry));
