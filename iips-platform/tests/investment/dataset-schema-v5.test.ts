@@ -1022,7 +1022,9 @@ describe('V5 — selector governance, closed Energy segments, CR-3, and subsecto
       engineIds: ['sector.materials'],
     });
     assert.equal(goodMaterials.engines[0]!.fields.find((f) => f.field === 'MM-001')?.outcome, 'RESOLVED');
-    assert.equal(goodMaterials.engines[0]!.fields.find((f) => f.field === 'MM-002')?.outcome, 'CONFLICT');
+    // PA-B4-QUAL-01 (2026-12-24) cleared MM-002's CONFLICT, but a diversified issuer still has no
+    // single-commodity metric — the v1 selector fails closed (PA-B4-NA-10's NA is v2.0.0-only).
+    assert.equal(goodMaterials.engines[0]!.fields.find((f) => f.field === 'MM-002')?.outcome, 'SELECTOR_UNRESOLVED');
 
     // CR-3 restricted commercial feed citation (CRU/Platts/Fastmarkets/WoodMac) refused even under OPERATOR_ENTERED
     const badCr3Citation = qualifyIssuerToEngines({

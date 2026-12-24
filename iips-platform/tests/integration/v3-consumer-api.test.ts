@@ -8,15 +8,18 @@
  *     not move certification, routing or live-qualification posture.
  *   - execute apiVersion '3.0' on sector.consumer: COMPLETED from the pinned
  *     ConsumerScoreEngineV3 + consumer-calibration-3.0.0 pair, deterministic,
- *     six consumer pillars, capital-efficiency NOT_APPLICABLE on every
- *     assessment by D-3, absent inputs renormalised — never a neutral default.
+ *     six consumer pillars, capital-efficiency NOT_APPLICABLE while fcfYield
+ *     is absent (and scored through CM-010-fcf-yield when supplied, PA 032 /
+ *     PA-PH-A-03 §9.1, 2026-12-24), absent inputs renormalised — never a
+ *     neutral default.
  *   - Zero silent fallback: an unknown segment fails FAILED with
  *     `invalid segment` (never a v1 answer); sector.healthcare stays
  *     registered-but-unfactored (factory-missing) until its own wave.
  *
  * The registry entry was promoted by Wave 1C (VR v2); this file only proves
- * the wrap makes it dispatchable. `brandLoyalty` (PA 030 REJECT) and
- * `fcfYield` (PA 032 HOLD) are out of the scored path and never read.
+ * the wrap makes it dispatchable. `brandLoyalty` (PA 030 REJECT) is out of
+ * the scored path and never read; `fcfYield` (PA 032, decided 2026-12-24)
+ * scores through its own family when supplied.
  */
 
 import { test } from 'node:test';
@@ -82,8 +85,36 @@ test("execute '3.0' on sector.consumer runs the v3 plugin end to end (agentV3 wr
   assert.deepEqual(
     res.notApplicableFields,
     ['capital-efficiency'],
-    'D-3: capital-efficiency is NA on every assessment; every other banded input was supplied',
+    'fcfYield is absent from this input, so capital-efficiency is NA; every other banded input was supplied',
   );
+});
+
+test("execute '3.0' scores a supplied fcfYield through CM-010-fcf-yield (PA 032, 2026-12-24)", () => {
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf',
+    inputs: { ...CONSUMER_FULL_INPUT, fcfYield: 8 },
+  });
+  assert.equal(res.state, 'COMPLETED');
+  assert.deepEqual(res.notApplicableFields, [], 'a supplied fcfYield leaves nothing NA');
+  const pillars = res.pillars as Record<string, number>;
+  assert.equal(pillars.capitalEfficiency, 90, '8% yield is >6 → 90 on CM-010-fcf-yield');
+  const without = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf-absent',
+    inputs: CONSUMER_FULL_INPUT,
+  });
+  assert.equal(without.state, 'COMPLETED');
+  assert.notEqual(res.composite, without.composite, 'the 0.10 capitalEfficiency weight participates when supplied');
+  const low = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-fcf-low',
+    inputs: { ...CONSUMER_FULL_INPUT, fcfYield: -2 },
+  });
+  assert.equal((low.pillars as Record<string, number>).capitalEfficiency, 40, 'a signed negative yield lands lowest');
 });
 
 test("execute '3.0' on sector.consumer is deterministic: identical request, identical governed output", () => {
@@ -114,7 +145,7 @@ test("execute '3.0' with a missing consumer metric scores NOT_APPLICABLE, never 
   assert.deepEqual(
     res.notApplicableFields,
     ['capital-efficiency', 'valuation'],
-    'absent peRatio makes valuation inapplicable; capital-efficiency always is',
+    'absent peRatio makes valuation inapplicable; capital-efficiency is while fcfYield is absent',
   );
   const pillars = res.pillars as Record<string, number>;
   assert.equal(pillars.valuation, 0, 'an inapplicable pillar contributes zero, not a fabricated score');

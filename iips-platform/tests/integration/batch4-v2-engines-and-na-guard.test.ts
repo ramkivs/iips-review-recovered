@@ -2,7 +2,8 @@
  * W10 Batch 4 v2.0.0 Integration, Calibration, PA-B4-NA-GUARD & Replay Test Suite
  *
  * Verifies every PA-B4-VER-01 acceptance criterion from Part A, Part B, and Part C Rev 3:
- *   - EngineRegistry.ts (CERTIFIED_ENGINES unchanged 13x1.0.0; CERTIFIED_ENGINES_V2 8x2.0.0 at PENDING_VERIFICATION)
+ *   - EngineRegistry.ts (CERTIFIED_ENGINES unchanged 13x1.0.0; CERTIFIED_ENGINES_V2 8x2.0.0 — 5×
+ *     PENDING_VERIFICATION; PA-B4-QUAL-01 (2026-12-24) promotes sector.telecom/auto/materials to CERTIFIED)
  *   - EngineApiAdapter.ts (apiVersion '1.0' invariants, '2.0' 422 on 1.0-only engines, PA-B4-NA-GUARD, mixed test-harness routing, 0 v2->v1 fallback)
  *   - All 8 Batch 4 v2.0.0 golden-reference + expected-outputs datasets & standalone batch4-v2-replay-baseline.json
  *   - All Part A calibrations (PA051/055/059 + plausibility warning) & all 9 Part B NA rules (NA-01..08, 10; NA-09 unused)
@@ -80,7 +81,7 @@ function readJson<T>(relPath: string): T {
 // 1. Registry & API Version Boundary + Lifecycle Controls
 // ------------------------------------------------------------------
 
-test('[B4-V2-REG] CERTIFIED_ENGINES remains 13×v1.0.0 FROZEN; CERTIFIED_ENGINES_V2 has 8 Batch 4 engines at PENDING_VERIFICATION', () => {
+test('[B4-V2-REG] CERTIFIED_ENGINES remains 13×v1.0.0 FROZEN; CERTIFIED_ENGINES_V2 has 8 Batch 4 engines — 3 CERTIFIED under PA-B4-QUAL-01, 5 still PENDING_VERIFICATION', () => {
   assert.equal(CERTIFIED_ENGINES.length, 13);
   const v1List = adapter.listEngines();
   assert.equal(v1List.apiVersion, '1.0');
@@ -99,14 +100,23 @@ test('[B4-V2-REG] CERTIFIED_ENGINES remains 13×v1.0.0 FROZEN; CERTIFIED_ENGINES
     'sector.telecom',
     'sector.utilities',
   ]);
+  // PA-B4-QUAL-01 (2026-12-24): the three Batch-4 row engines (TL-005 / AU-002 / MM-002) are promoted.
+  const qualifiedV2 = new Set(['sector.auto', 'sector.materials', 'sector.telecom']);
   for (const e of CERTIFIED_ENGINES_V2) {
     assert.equal(e.engineVersion, '2.0.0');
     assert.equal(e.calibrationVersion, '2.0.0');
-    assert.equal(e.verificationStatus, 'PENDING_VERIFICATION');
-    assert.equal(e.verificationGate, 'PA-B4-VER-01');
-    assert.equal(e.liveQualificationAllowed, false);
+    if (qualifiedV2.has(e.engineId)) {
+      assert.equal(e.verificationStatus, 'CERTIFIED');
+      assert.equal(e.verificationGate, 'PA-B4-QUAL-01');
+      assert.equal(e.liveQualificationAllowed, true);
+      assert.equal(isCertifiedV2Engine(e.engineId), true, 'PA-B4-QUAL-01: PASS must report certified');
+    } else {
+      assert.equal(e.verificationStatus, 'PENDING_VERIFICATION');
+      assert.equal(e.verificationGate, 'PA-B4-VER-01');
+      assert.equal(e.liveQualificationAllowed, false);
+      assert.equal(isCertifiedV2Engine(e.engineId), false, 'must NOT report certified before PA-B4-QUAL-01: PASS');
+    }
     assert.equal(isRegisteredEngineV2(e.engineId), true);
-    assert.equal(isCertifiedV2Engine(e.engineId), false, 'must NOT report certified before PA-B4-VER-01: PASS');
   }
 
   const v2List = adapter.listEngines('2.0');
@@ -268,7 +278,11 @@ test('[B4-V2-GOLDEN] All 8 Batch 4 v2.0.0 golden reference datasets match *-expe
 
       assert.equal(res.state, 'COMPLETED', `${s.engineId} ${id} must complete (reason=${res.reason})`);
       assert.equal(res.engineVersion, '2.0.0');
-      assert.equal(res.verificationStatus, 'PENDING_VERIFICATION');
+      assert.equal(
+        res.verificationStatus,
+        ['sector.auto', 'sector.materials', 'sector.telecom'].includes(s.engineId) ? 'CERTIFIED' : 'PENDING_VERIFICATION',
+        `${s.engineId} verificationStatus`,
+      );
       assert.equal(res.provenance.calibrationVersion, '2.0.0');
       assert.equal(res.composite, exp[s.compositeKey], `${s.engineId} ${id} composite`);
       assert.equal(res.verdict, exp.verdict, `${s.engineId} ${id} verdict`);
@@ -560,10 +574,11 @@ test('[B4-V2-MIXED] BATCH4_V2_MIXED routes Batch 4->2.0.0 & non-Batch-4->1.0.0 s
   assert.equal(nonB4Profile?.targetApiVersion, '1.0');
   assert.equal(nonB4Profile?.entry.engineVersion, '1.0.0');
 
-  // LIVE_QUALIFICATION strictly blocked under PA-B4-VER-01 / PA-B4-QUAL-01
+  // LIVE_QUALIFICATION stays blocked for every entry that has NOT cleared PA-B4-QUAL-01
+  // (sector.insurance remains PENDING_VERIFICATION / liveQualificationAllowed: false).
   assert.throws(
     () => adapter.executeMixed({
-      engineId: 'sector.auto',
+      engineId: 'sector.insurance',
       requestId: 'mix-live-block',
       inputs: {},
       engineVersionMode: 'BATCH4_V2_MIXED',
@@ -572,7 +587,27 @@ test('[B4-V2-MIXED] BATCH4_V2_MIXED routes Batch 4->2.0.0 & non-Batch-4->1.0.0 s
     (e: unknown) => e instanceof ApiValidationError && e.status === 422 && /live-qualification-blocked/.test(e.message),
   );
 
-  // Verification-only mixed run: Batch 4 sector.auto executes v2.0.0 (PENDING_VERIFICATION); non-Batch-4 sector.banking executes v1.0.0 (CERTIFIED)
+  // PA-B4-QUAL-01 (2026-12-24): a promoted entry is no longer refused with live-qualification-blocked —
+  // sector.auto (liveQualificationAllowed: true) passes the gate and proceeds to engine validation.
+  let autoLiveError: unknown = null;
+  try {
+    adapter.executeMixed({
+      engineId: 'sector.auto',
+      requestId: 'mix-live-auto-open',
+      inputs: {},
+      engineVersionMode: 'BATCH4_V2_MIXED',
+      executionScope: 'LIVE_QUALIFICATION',
+    });
+  } catch (e) {
+    autoLiveError = e;
+  }
+  assert.ok(
+    autoLiveError === null || !/live-qualification-blocked/.test(String((autoLiveError as Error).message)),
+    'PA-B4-QUAL-01 must open LIVE_QUALIFICATION for sector.auto',
+  );
+
+  // Verification-only mixed run: Batch 4 sector.auto executes v2.0.0 (CERTIFIED after PA-B4-QUAL-01);
+  // non-Batch-4 sector.banking executes v1.0.0 (CERTIFIED)
   const baselineV1 = readJson<{ sectors: Array<{ engineId: string; input: Record<string, unknown>; expectedOutput: { composite: number; verdict: string } }> }>(
     '../../../program-v1.1-certification/PROGRAM_v1.1_REPLAY_BASELINE.json',
   );
@@ -602,7 +637,7 @@ test('[B4-V2-MIXED] BATCH4_V2_MIXED routes Batch 4->2.0.0 & non-Batch-4->1.0.0 s
   assert.equal(resAuto.state, 'COMPLETED');
   assert.equal(resAuto.apiVersion, '2.0');
   assert.equal(resAuto.engineVersion, '2.0.0');
-  assert.equal(resAuto.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(resAuto.verificationStatus, 'CERTIFIED');
   assert.equal(resAuto.composite, 71.6);
 
   // Zero v2->v1 fallback: invalid v2.0.0 input fails immediately even though v1.0.0 would have accepted defaults!

@@ -13,8 +13,8 @@
  * A SUITE THAT ONLY CHECKED THE NEW ROW WOULD MISS THE DEFECT IT EXISTS TO PREVENT, so this file is adversarial
  * in both directions: it proves the approved behaviour is reached at every boundary, and it proves the tranche
  * did not leak — `productionGrowth` still uses `EM-006`, `roce`/`evEbitda` are untouched, `sector.consumer::
- * fcfYield` (governed by the SAME `PA-PH-A-03` ruling) stays CONFLICT because it is out of grant scope, and the
- * eight prior band families are byte-identical.
+ * fcfYield` (governed by the SAME `PA-PH-A-03` ruling) was resolved outside this grant by PA 032 on
+ * 2026-12-24, and the eight prior band families are byte-identical.
  */
 
 import { describe, test } from 'node:test';
@@ -280,10 +280,15 @@ describe('G-3.Energy::fcfYield §5.6 — the mapping row', () => {
     assert.doesNotMatch(String(r.calibrationImplication), /PA-W11-SCORE-0[1-9]/);
   });
 
-  test('sector.consumer::fcfYield is governed by the SAME ruling but stays CONFLICT (out of grant scope)', () => {
-    // The single most important isolation assertion in this file: PA-PH-A-03 §9.1(7) names energy's
-    // calibration file only. Permission for one row is not permission for the sector pair.
-    assert.equal(row('sector.consumer', 'fcfYield').status, 'CONFLICT');
+  test('sector.consumer::fcfYield is governed by its own PA 032 ruling, not by the energy grant', () => {
+    // The isolation assertion in this file: PA-PH-A-03 §9.1(7) named energy's calibration file only.
+    // The consumer row stayed CONFLICT until the owner's separate PA 032 decision of 2026-12-24 —
+    // the same governed derivation (FCF_YIELD_MCAP_PCT), but its own family (CM-010-fcf-yield) and
+    // its own act; the energy grant's identifier may never appear on this row.
+    const r = row('sector.consumer', 'fcfYield');
+    assert.equal(r.status, 'DERIVED');
+    assert.deepEqual(r.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
+    assert.doesNotMatch(String(r.calibrationImplication), /PHASEA-IMPL-G3-ENERGY/);
   });
 });
 
@@ -346,8 +351,9 @@ describe('G-3.Energy::fcfYield §5.8 — the tranche did not leak', () => {
   test('no other sector row moved', () => {
     assert.equal(row('sector.materials', 'MM-004').status, 'DERIVED');
     assert.equal(row('sector.materials', 'MM-008').status, 'DERIVED');
-    assert.equal(row('sector.materials', 'MM-002').status, 'CONFLICT');
-    assert.equal(row('sector.auto', 'AU-002').status, 'CONFLICT');
+    // PA-B4-QUAL-01 (2026-12-24) promoted MM-002 and AU-002 in a separate act, not this grant.
+    assert.equal(row('sector.materials', 'MM-002').status, 'MAPPED');
+    assert.equal(row('sector.auto', 'AU-002').status, 'MAPPED');
     assert.equal(row('sector.auto', 'AU-007').status, 'UNMAPPED');
     assert.equal(row('sector.utilities', 'peRatio').status, 'DERIVED');
     assert.equal(row('sector.capital-markets', 'CM-001').status, 'MAPPED');

@@ -675,15 +675,17 @@ describe('W11-DD — layering and non-invasiveness', () => {
     }
   });
 
-  test('the v3.0.0 engines are nameable but none is certified or routable', () => {
+  test('the v3.0.0 engines are nameable; PA-B4-QUAL-01 certified three Batch-4 v2 entries, no v3 entry is certified or routable', () => {
     const registry = readFileSync(resolve(PLATFORM, 'src/integration/EngineRegistry.ts'), 'utf8');
     // W11-DL / D-2 replaced an absence assertion with a STRONGER presence-and-posture one.
     assert.match(registry, /interface EngineRegistryEntryV3\b/, 'the v3 entry type must exist (PA-W11-DK-01 D-2)');
     assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 12, 'exactly twelve v3 entries (hospitality/consumer/healthcare + Wave-3 insurance/utilities/capital-markets/energy + materials + auto + telecom + industrials — Wave 4 Order 9 + technology)');
-    assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
+    // PA-B4-QUAL-01 (2026-12-24) promotes exactly three Batch-4 v2 entries (telecom/auto/materials);
+    // no v3 entry joins them.
+    assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED');
     assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 12, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 8, '8 v2 (technology VERIFIED under VR technology-2026-12-23, SS16.680; industrials flipped VERIFIED WITH LIMITATIONS under VR industrials-2026-12-24, SS16.675; sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4; sector.consumer flipped VERIFIED under VR v2; sector.healthcare flipped VERIFIED under VR healthcare-2026-12-21; sector.capital-markets flipped VERIFIED under VR capital-markets-2026-12-22 (PA-W11-VER-01 Rev 8); sector.energy flipped VERIFIED under VR energy-2026-12-22 (PA-W11-VER-01 Rev 9, SS16.635); sector.insurance flipped VERIFIED under VR insurance-2026-12-22 (PA-W11-VER-01 Rev 10); sector.utilities flipped VERIFIED under VR utilities-2026-12-22 (PA-W11-VER-01 Rev 11, SS16.640); sector.auto flipped VERIFIED under VR auto-2026-12-23 (SS16.649); sector.telecom flipped VERIFIED under VR telecom-2026-12-23 (PA-W11-VER-01 Rev 16); sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — eleven v3 entries VERIFIED)');
+    assert.equal(pending, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING_VERIFICATION/VERIFIED with liveQualificationAllowed false (technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED)');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

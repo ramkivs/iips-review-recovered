@@ -115,12 +115,12 @@ describe('Materials MM-002 — v2.0.0 subsegment-keyed mapping', () => {
     );
   });
 
-  test('v1.0.0 is untouched: MM-002 stays CONFLICT and refuses even with a governed kt record', () => {
+  test('PA-B4-QUAL-01 (2026-12-24): the v1.0.0 profile promotes MM-002 to MAPPED and resolves the governed kt record', () => {
     const v1 = getEngineProfile('sector.materials')!;
     const v2 = getEngineProfileV2('sector.materials')!;
     assert.equal(v1.engineVersion, '1.0.0');
-    assert.equal(v1.fields.find((field) => field.field === 'MM-002')!.status, 'CONFLICT');
-    // Same declared inputs in the same order; MM-002 is the only row that gains a source.
+    assert.equal(v1.fields.find((field) => field.field === 'MM-002')!.status, 'MAPPED');
+    // Same declared inputs in the same order; MM-002's PA-B4-NA-10 applicability stays v2-only.
     assert.deepEqual(v2.fields.map((field) => field.field), v1.fields.map((field) => field.field));
     for (const field of v1.fields.filter((candidate) => candidate.field !== 'MM-002')) {
       const other = v2.fields.find((candidate) => candidate.field === field.field)!;
@@ -129,7 +129,14 @@ describe('Materials MM-002 — v2.0.0 subsegment-keyed mapping', () => {
     }
 
     const report = qualify({ subSegment: 'steel', metrics: [kt('MM_STEEL_PRODUCTION_KT', 6_000)] }, [v1]);
-    assertRefused(fieldIn(report, 'MM-002'), 'CONFLICT', 'FIELD_SEMANTIC_CONFLICT');
+    const steel = fieldIn(report, 'MM-002');
+    assert.equal(steel.outcome, 'RESOLVED', steel.note);
+    assert.equal(steel.value, 6_000);
+
+    // Fail-closed on v1.0.0: a diversified issuer has no single-commodity metric — PA-B4-NA-10's
+    // NOT_APPLICABLE renormalisation is v2.0.0-only, so the v1 selector stays unresolved.
+    const diversified = qualify({ subSegment: 'diversified', metrics: [kt('MM_STEEL_PRODUCTION_KT', 6_000)] }, [v1]);
+    assertRefused(fieldIn(diversified, 'MM-002'), 'SELECTOR_UNRESOLVED', 'FIELD_SELECTOR_UNRESOLVED');
   });
 
   for (const [subSegment, value] of [['steel', 18_500], ['cement', 24_000], ['aluminium', 1_350]] as const) {
@@ -214,11 +221,16 @@ describe('Materials MM-002 — v2.0.0 subsegment-keyed mapping', () => {
     }
   });
 
-  test('the profile still cannot qualify or execute: MM-007 stays CONFLICT', () => {
+  test('the profile still cannot qualify or execute: MM-007 is removal-dispositioned, MM-002 stays CONFLICT', () => {
     const spec: Case = { subSegment: 'steel', metrics: [kt('MM_STEEL_PRODUCTION_KT', 6_000)] };
     const report = qualify(spec);
     assert.equal(report.engines[0]!.state, 'NOT_QUALIFIED');
-    assertRefused(fieldIn(report, 'MM-007'), 'CONFLICT', 'FIELD_SEMANTIC_CONFLICT');
+    // PA-PH-A-19 Option B cut-over (2026-12-24): MM-007 is DECLARED_UNUSED — evaluated as
+    // NOT_EVALUATED with no codes, so it can no longer block; MM-002 (Batch 3, frozen) still refuses.
+    const mm007 = fieldIn(report, 'MM-007');
+    assert.equal(mm007.outcome, 'NOT_EVALUATED', mm007.note);
+    assert.deepEqual([...mm007.codes], [], mm007.note);
+    assert.equal(mm007.value, null);
 
     const prepared = prepareEngineExecution({
       content: content(spec),

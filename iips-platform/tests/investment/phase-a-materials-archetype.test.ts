@@ -158,7 +158,7 @@ test('G-2c: revenueMixPct is never substituted for a Materials archetype', () =>
   assert.deepEqual(declared.field.codes, []);
 });
 
-test('G-2c: the Materials engine stays NOT_QUALIFIED while the remaining blockers stand', () => {
+test('G-2c: the Materials engine stays NOT_QUALIFIED while its required inputs are unresolved', () => {
   const { report } = archetypeField({ archetype: 'producer' });
   const engine = report.engines[0]!;
   assert.equal(engine.state, 'NOT_QUALIFIED', 'archetype resolution is not engine qualification');
@@ -173,8 +173,11 @@ test('G-2c: the Materials engine stays NOT_QUALIFIED while the remaining blocker
     .map((candidate) => `${candidate.field}:${candidate.status}`)
     .sort();
   // G-2c observed four blockers. W11-DO (G-3.Materials, 2026-12-08) granted MM-004 and MM-008 only; MM-002
-  // (Batch 3) and MM-007 (Batch 6, the rejected inverted-quartile row) remain blocked and out of scope.
-  assert.deepEqual(blocked, ['MM-002:CONFLICT', 'MM-007:CONFLICT']);
+  // (Batch 3) and MM-007 (Batch 6, the rejected inverted-quartile row) remained blocked. The Batch-6
+  // cut-over (2026-12-24) moved MM-007 to DECLARED_UNUSED under PA-PH-A-19 Option B, leaving only MM-002;
+  // PA-B4-QUAL-01 (2026-12-24) then promoted MM-002 to MAPPED (subsegment-routed V5 kt metrics), so no
+  // structurally blocked REQUIRED materials row remains.
+  assert.deepEqual(blocked, []);
 });
 
 test('G-2c: the mapping row no longer records a resolver deviation, and no band or engine value moved', () => {

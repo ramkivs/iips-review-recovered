@@ -173,20 +173,58 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
   // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001, so the register stood at 18
   // (7 UNMAPPED + 11 CONFLICT). W11-EQ (G-3.Insurance) resolved IM-007 -> 13 (6 UNMAPPED + 7 CONFLICT). The
   // W11-DB dispositions this suite guards are unchanged; only the downstream total moved.
-  test('the blocked-required count is 10 (4 UNMAPPED + 6 CONFLICT) after the Telecom v3.0.0 TL-006 move', () => {
+  test('the blocked-required count is 0 (0 UNMAPPED + 0 CONFLICT) after the EV-1 TL-002 admission', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     // PA 049 Option A (contract flip executed 2026-12-22) moved technology usageGrowth
     // REQUIRED -> OPTIONAL, so it leaves this required register: 116 -> 115 and 12 -> 11.
-    assert.equal(required.length, 115);
+    assert.equal(required.length, 110);
     // W11-DO/DS/ED moved 21 -> 18. W11-EL moved energy roce and evEbitda to DERIVED: 18 -> 15.
     // W11-EN moved energy fcfYield (the last Energy row): 15 -> 14. W11-EQ moved insurance IM-007
     // (the last Insurance row): 14 -> 13. W11-EU moved consumer peRatio: 13 -> 12. PA 049 removed
     // usageGrowth from the required set entirely: 12 -> 11 (5 UNMAPPED + 6 CONFLICT). The Telecom
     // v3.0.0 local build (2026-12-23) then moved TL-006 to DERIVED: 11 -> 10 (4 UNMAPPED + 6 CONFLICT).
-    assert.equal(blocked.length, 10);
-    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 4);
-    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 6);
+    // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24) moved consumer fcfYield to DERIVED:
+    // 10 -> 9 (4 UNMAPPED + 5 CONFLICT). The Batch-6 cut-over (2026-12-24) then moved TL-007,
+    // AU-007, MM-007, brandLoyalty and demandQualityMix to DECLARED_UNUSED: they leave the register
+    // (115 -> 110) and the blocked set (9 -> 4 = 0 UNMAPPED + 4 CONFLICT: TL-002, TL-005, AU-002,
+    // MM-002). PA-B4-QUAL-01 (2026-12-24) then promotes TL-005 -> DERIVED, AU-002 -> MAPPED and
+    // MM-002 -> MAPPED: the blocked set drops 4 -> 1 (0 UNMAPPED + 1 CONFLICT: TL-002 only).
+    // The EV-1 TL-002 admission (2026-12-24) then promoted TL-002 -> MAPPED on the admitted
+    // nine-observation issuer corpus: 1 -> 0.
+    assert.equal(blocked.length, 0);
+    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 0);
+    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 0);
+    assert.deepEqual(blocked.map((r) => `${r.engineId}::${r.field}`), []);
+  });
+
+  test('the five Batch-6 removals are DECLARED_UNUSED with their statuses intact (2026-12-24)', () => {
+    // PA-PH-A-17 Option A, PA-PH-A-18, PA-PH-A-19 Option B, PA 030 Option A and PA 016 Option A:
+    // each row's laterVersions ruling already said DECOMMISSIONED/REMOVE, so the cut-over flips only
+    // the requirement. resolve.ts short-circuits DECLARED_UNUSED to NOT_EVALUATED with no codes
+    // (pinned per-row for AU-007 and MM-007 in their qualification suites, and for TL-007 in
+    // telecom-acceptance), inputs.ts strips the field before dispatch, and the certified v1 engines
+    // keep their frozen band families byte-identical behind the disposition.
+    const removals: [engineId: string, field: string, status: string][] = [
+      ['sector.telecom', 'TL-007', 'UNMAPPED'],
+      ['sector.auto', 'AU-007', 'UNMAPPED'],
+      ['sector.materials', 'MM-007', 'CONFLICT'],
+      ['sector.consumer', 'brandLoyalty', 'UNMAPPED'],
+      ['sector.hospitality', 'demandQualityMix', 'UNMAPPED'],
+    ];
+    for (const [engineId, field, status] of removals) {
+      const r = row(engineId, field);
+      assert.equal(r.requirement, 'DECLARED_UNUSED', `${engineId}::${field} requirement`);
+      assert.equal(r.status, status, `${engineId}::${field} status must not move with the cut-over`);
+    }
+    // The five rows are out of the required register: the blocked-count test above (110 / 4) is
+    // the arithmetic consequence, and consumer + hospitality therefore have no blocked row left.
+    const requiredIds = new Set(
+      rows.filter((r) => r.requirement === 'REQUIRED').map((r) => `${r.engineId}::${r.field}`),
+    );
+    for (const [engineId, field] of removals) {
+      assert.ok(!requiredIds.has(`${engineId}::${field}`), `${engineId}::${field} must have left the register`);
+    }
   });
 });
 

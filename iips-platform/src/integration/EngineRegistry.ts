@@ -62,9 +62,9 @@ export interface EngineRegistryEntryV2 extends EngineRegistryEntry {
   readonly engineVersion: '2.0.0';
   readonly calibrationVersion: '2.0.0';
   readonly verificationStatus: EngineV2VerificationStatus;
-  readonly verificationGate: 'PA-B4-VER-01';
+  readonly verificationGate: 'PA-B4-VER-01' | 'PA-B4-QUAL-01';
   readonly frozenBaseline: string;
-  readonly liveQualificationAllowed: false;
+  readonly liveQualificationAllowed: boolean;
 }
 
 /**
@@ -329,7 +329,9 @@ export function assertNotTaxonomyResolved(requestedSector: string): void {
 /**
  * Batch 4 additive v2.0.0 engine registry (8 engines only — Part C §B.2).
  * Initialized strictly as PENDING_VERIFICATION under PA-B4-VER-01 (CRITERIA APPROVED ONLY).
- * Live W11 qualification / ordinary issuer execution remains blocked (liveQualificationAllowed: false).
+ * PA-B4-QUAL-01 (2026-12-24) promotes the three Batch-4 row engines — sector.telecom (PA-B4-CAL-051),
+ * sector.auto (PA-B4-CAL-055) and sector.materials (PA-B4-CAL-059 + PA-B4-NA-10) — to CERTIFIED with
+ * liveQualificationAllowed: true; the other five entries stay PENDING_VERIFICATION / false.
  */
 export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
   {
@@ -445,12 +447,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-016 v2.0 (PA-B4-CAL-051)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-016 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
   {
     engineId: AUTO_ENGINE_V2_ID,
@@ -465,12 +467,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-017 v2.0 (PA-B4-CAL-055 + PA-B4-NA-01)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-017 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
   {
     engineId: MATERIALS_ENGINE_V2_ID,
@@ -485,12 +487,12 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
     contractVersion: 'IES-020 v2.0 (PA-B4-CAL-059 + PA-B4-NA-10)',
     capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
     ontologyDimensions: 8,
-    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
-    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
-    verificationStatus: 'PENDING_VERIFICATION',
-    verificationGate: 'PA-B4-VER-01',
-    frozenBaseline: 'PENDING PA-B4-VER-01',
-    liveQualificationAllowed: false,
+    freezeManifest: 'PA-B4-QUAL-01 PASS (2026-12-24) — Batch 4 v2.0.0 addendum (PA-B4-VER-01 PASS 2026-12-04)',
+    readinessCertificate: 'PA-B4-QUAL-01 PASS (2026-12-24; NP-12 N4 full-history + v2 suites under PA-B4-VER-01)',
+    verificationStatus: 'CERTIFIED',
+    verificationGate: 'PA-B4-QUAL-01',
+    frozenBaseline: 'IES-020 v2.0.0 — PA-B4-QUAL-01 PASS (2026-12-24)',
+    liveQualificationAllowed: true,
   },
 ] as const;
 
@@ -849,7 +851,7 @@ export function getEngineEntryByVersion(
   throw new Error(`unrecognised engine version: ${String(engineVersion)}`);
 }
 
-/** True ONLY after formal PA-B4-VER-01: PASS promotes an entry to verificationStatus === 'CERTIFIED'. */
+/** True ONLY after formal PA-B4-QUAL-01 (2026-12-24) promotes an entry to verificationStatus === 'CERTIFIED'. */
 export function isCertifiedV2Engine(engineId: string): boolean {
   return getEngineEntryV2(engineId)?.verificationStatus === 'CERTIFIED';
 }

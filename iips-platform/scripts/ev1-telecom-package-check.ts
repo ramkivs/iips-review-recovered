@@ -50,7 +50,7 @@ const VALUE_COLUMNS = [
 const STATUS = ['FOUND', 'MISSING EVIDENCE', 'CONFLICT', 'PENDING REVIEW'] as const;
 const FIGURE_STATUS = ['ORIGINAL', 'REVISED_OFFICIAL'] as const;
 const CHECKS = ['PASS', 'FAIL', 'PENDING', 'NA'] as const;
-const CONVERSIONS = ['NONE', 'MILLIONS_x1E6'] as const;
+const CONVERSIONS = ['NONE', 'MILLIONS_x1E6', 'THOUSANDS_x1E3'] as const;
 const MEASURE = 'India-only active subscribers (VLR), whole count';
 
 const EXPECTED: Array<{ id: string; issuer: string; fy: string; periodEnd: string; jio: boolean }> = [];

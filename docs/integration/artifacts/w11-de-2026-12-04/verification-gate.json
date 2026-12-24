@@ -8,13 +8,13 @@
     "acceptance": {
       "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/v3-acceptance-evidence-rev17.json",
       "criteria": 132,
-      "digest": "d7f164e3adb0868469eff62ac8ff125b4c3f4255bfd6203e5e007853844e692a",
+      "digest": "0eaf22c522aba394ca13a40c3b4459ca379628818b0e6cfce4a4ccad19a87fa0",
       "fail": 0,
       "open": 0,
       "pass": 132
     },
     "manifest": {
-      "digest": "8b1772ae399581328ed14bf5ae5d776ae5a9fdd1cac26dd3e64cb508fea41072",
+      "digest": "012f452ce2b61bd21a3abaa805badef1c1f11fee86d878b37ea44b954b0da149",
       "id": "PA-W11-A13-V3-MANIFEST",
       "paths": 38,
       "revision": 25
@@ -47,7 +47,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "b85898bba408893a8dbb1db0cb716c107320397f4ec030f53e0b14a5d3533cc2",
+  "digest": "9e297c99cae79765cc09b4a81c6bb3390d4ae1704e0a3687df3e971a3f382c49",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -1196,13 +1196,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest d7f164e3 reproduces; 132/132 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest 0eaf22c5 reproduces; 132/132 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest 8b1772ae reproduces; 38 entries, 0 barrels, every content hash matches",
+      "reason": "digest 012f452c reproduces; 38 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
