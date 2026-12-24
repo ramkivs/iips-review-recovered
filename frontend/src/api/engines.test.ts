@@ -11,9 +11,10 @@ describe('resolveExecuteApiVersion', () => {
   it('defaults migrated engines to 3.0, everything else to 1.0', () => {
     expect(resolveExecuteApiVersion('sector.materials')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.industrials')).toBe('3.0');
+    expect(resolveExecuteApiVersion('sector.energy')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.banking')).toBe('1.0');
     expect(resolveExecuteApiVersion('sector.auto')).toBe('1.0');
-    expect(resolveExecuteApiVersion('sector.energy')).toBe('1.0');
+    expect(resolveExecuteApiVersion('sector.telecom')).toBe('1.0');
   });
 
   it('always honours an explicit version', () => {

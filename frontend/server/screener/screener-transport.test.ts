@@ -147,11 +147,15 @@ describe('Screener transport (governed composition)', () => {
 // by the v3.0.0 host (conviction 77.2 unchanged, engine/calibration 3.0.0), so the exact
 // bodies moved again. The before/after DTO dump diff proved only the Industrials member
 // changed; every other member (incl. Banking) is byte-identical.
+// Energy v3 app switch (2026-12-24, re-pin): the Energy member is now produced by the
+// v3.0.0 host (conviction 73.5 vs 66.9 on v1, engine/calibration 3.0.0), so the exact
+// bodies moved again. The before/after DTO dump diff proved only the Energy member
+// changed; every other member (incl. Banking) is byte-identical.
 describe('ordinary Screener exact starting-baseline HTTP response bytes', () => {
   it.each([
-    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '6f003594f7ce3eee99d1ba63c609b9cfd04f469fe6ede8b0ca7d207a2a218991'],
-    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, 'e9305a686a1f6624a64dc22eb0824d138832c31572dbac12e0ad0dce0f06f24b'],
-    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, '2b92330b608f0353db78777267bc445afdff7141d24e583e2d09633d79bc175e'],
+    [{ definitionId: 'TEST-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] }, '285292b7663686ff4dcd9f4408cd8292c97ee19095eda23fd1f496f315a70af1'],
+    [{ definitionId: 'TEST-MATCH-NONE', version: '1', predicates: [{ field: 'quality', operator: 'gt', operand: '100' }] }, '5f82eb5cc6f88f9a8b323a875f3f3a3e18f4639bad8f6acff6003eb795f6b0c5'],
+    [{ definitionId: 'NP12-CERT-BASELINE-ALL', version: '01', predicates: [] }, 'd17b75f47ba5770464585bf74721d315bdd3e74ac28761639ad56ba440896531'],
   ] as const)('preserves original compact body for $definitionId', async (definition, expected) => {
     const response = await request({ definition });
     expect(response.status).toBe(200); expect(createHash('sha256').update(response.text).digest('hex')).toBe(expected);
