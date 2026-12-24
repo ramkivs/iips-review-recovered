@@ -339,6 +339,7 @@ export class InsuranceEngineV3 implements SectorPlugin {
   private readonly verdictBands = loadInsuranceCalibrationV2().verdictMapping;
   private readonly scoreEngine = new InsuranceScoreEngineV3(this.calibration);
   private runtime!: RuntimeCoordinator;
+  private evidencePipeline!: EvidencePipeline;
 
   onDiscover(): void { /* no-op */ }
 
@@ -348,6 +349,7 @@ export class InsuranceEngineV3 implements SectorPlugin {
 
   onInitialize(ctx: Container): void {
     this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+    this.evidencePipeline = ctx.resolve<EvidencePipeline>('evidenceService');
   }
 
   execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
@@ -374,9 +376,32 @@ export class InsuranceEngineV3 implements SectorPlugin {
       request.requestId,
     );
 
+    /* Evidence emission mirrors the other v3 hosts (GDS-09): the governed Screen
+     * producer requires an authoritative evidenceRef. Inline (no new evidence
+     * class); only numeric pillars are supporting scores (insurance pillars are
+     * the non-standard underwriting/solvency/growth/persistency/profitability set). */
+    const evidence = this.evidencePipeline.build({
+      engineId: this.identity.engineId,
+      recommendation: verdict,
+      compositeScore: score.composite,
+      confidence: 0.8,
+      supportingScores: Object.entries(score.pillars)
+        .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
+        .map(([id, value]) => ({ id, name: id, value })),
+      calibrationVersion: this.calibration.version,
+      replayReference: snapshot.snapshotId,
+      provenance: {
+        frameworkVersion: '1.0',
+        engineVersion: '3.0.0',
+        methodologyVersion: 'IES-007 v3.0',
+        snapshotId: snapshot.snapshotId,
+      },
+    });
+
     return {
       state: 'COMPLETED',
       snapshotRef: snapshot.snapshotId,
+      evidenceRef: evidence.evidenceId,
       metadata: {
         verdict,
         composite: score.composite,
