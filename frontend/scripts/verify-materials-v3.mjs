@@ -61,6 +61,26 @@ const post = (path, body) => request(path, {
   body: JSON.stringify(body),
 });
 
+/**
+ * Close the global fetch dispatcher (keep-alive sockets) so Node can exit on its own.
+ * This script deliberately never calls process.exit(): on Windows, exiting while
+ * libuv handles are still closing aborts with
+ * "Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)" (src/win/async.c),
+ * even when every check passed. Setting process.exitCode + draining handles is clean.
+ */
+async function closeFetchDispatcherQuietly() {
+  try {
+    const { getGlobalDispatcher } = await import('undici');
+    const timer = new Promise((resolve) => {
+      const t = setTimeout(resolve, 3000);
+      t.unref?.();
+    });
+    await Promise.race([getGlobalDispatcher().close(), timer]);
+  } catch {
+    /* No undici global dispatcher on this Node: natural event-loop exit still applies. */
+  }
+}
+
 async function main() {
   console.log(`Verifying Materials v3 wiring against ${BASE}\n`);
 
@@ -114,12 +134,16 @@ async function main() {
     `status ${screen.status}, frame: ${frameText.slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
-  process.exit(failures === 0 ? 0 : 1);
+  process.exitCode = failures === 0 ? 0 : 1;
 }
 
-main().catch((error) => {
-  console.error(`FAIL  could not reach the app server at ${BASE}`);
-  console.error('Start it first:  cd frontend && npm run server:dev');
-  console.error(String(error?.cause ?? error));
-  process.exit(1);
-});
+main()
+  .catch((error) => {
+    console.error(`FAIL  could not reach the app server at ${BASE}`);
+    console.error('Start it first:  cd frontend && npm run server:dev');
+    console.error(String(error?.cause ?? error));
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await closeFetchDispatcherQuietly();
+  });
