@@ -76,6 +76,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.telecom')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.consumer')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.insurance')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.capital-markets')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {
@@ -158,7 +159,7 @@ describe('Energy reference surface scores on v3.0.0', () => {
     const energy = decisions.find((d) => d.sector === 'Energy');
     expect(energy).toMatchObject({ composite: 73.5, verdict: 'Buy' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });

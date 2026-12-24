@@ -1154,7 +1154,7 @@ const A13_PROTECTED_PATHSPECS = Object.freeze([
   'ies-*',
 ]);
 const A13_ADAPTER_PATH = 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts';
-const A13_ADAPTER_APPROVED_BLOB = '518725d88e340e5db301813f75e959a622a48769'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical). Materials v3 app switch (2026-12-24): MaterialsEngineV3 added to the same opt-in factory (default registry still untouched, so default production is byte-identical; the app's screener registry opts Materials in). Energy v3 app switch (2026-12-24): EnergyEngineV3 added to the same opt-in factory (default registry still untouched; the app's screener registry opts Energy in). Utilities v3 app switch (2026-12-24): UtilitiesEngineV3 added likewise (opt-in only; default registry still untouched). Telecom v3 app switch (2026-12-24): TelecomEngineV3 added likewise. Consumer v3 app switch (2026-12-24): ConsumerEngineV3 added likewise. Insurance v3 app switch (2026-12-24): InsuranceEngineV3 added likewise.
+const A13_ADAPTER_APPROVED_BLOB = '9381f5e1ee6767e26fd4346b191d1f492ceb31b2'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical). Materials v3 app switch (2026-12-24): MaterialsEngineV3 added to the same opt-in factory (default registry still untouched, so default production is byte-identical; the app's screener registry opts Materials in). Energy v3 app switch (2026-12-24): EnergyEngineV3 added to the same opt-in factory (default registry still untouched; the app's screener registry opts Energy in). Utilities v3 app switch (2026-12-24): UtilitiesEngineV3 added likewise (opt-in only; default registry still untouched). Telecom v3 app switch (2026-12-24): TelecomEngineV3 added likewise. Consumer v3 app switch (2026-12-24): ConsumerEngineV3 added likewise. Insurance v3 app switch (2026-12-24): InsuranceEngineV3 added likewise. Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 added likewise.
 const A13_RELEASE_NOTES_PATH = 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md';
 const A13_RELEASE_NOTES_REFERENCE_BLOB = '5446ff70ca44f323c41208afae0c2fbcf12e20df';
 const A13_RELEASE_NOTES_APPROVED_BLOB = '23594e0545b9eea3b2daa51a0920382dcf42fda8';
@@ -1209,7 +1209,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Telecom v3 app switch (2026-12-24): TelecomEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.telecom to TelecomEngineV3 (opt-in only). Scores unchanged (70.3 Watch, 51-A leverage cap); zero CERTIFIED, zero routable.
     // Consumer v3 app switch (2026-12-24): ConsumerEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.consumer to ConsumerEngineV3 (opt-in only). Scores unchanged (82.3 Strong Buy; capital-efficiency NA -> 0 per D-3); zero CERTIFIED, zero routable.
     // Insurance v3 app switch (2026-12-24): InsuranceEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.insurance to InsuranceEngineV3 (opt-in only). Scores unchanged (73.2 Buy; non-standard pillars underwriting/solvency/growth/persistency/profitability); zero CERTIFIED, zero routable.
-    approvedBlob: 'f5bdb462b8c2d752cd563f2cd55c2ab06d242ee9',
+    // Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.capital-markets to CapitalMarketsEngineV3 (opt-in only). Scores unchanged (79.6 Buy; non-standard pillars earnings-quality/growth/profitability/franchise/operating-efficiency); zero CERTIFIED, zero routable.
+    approvedBlob: '29311758b87c50adb803171868fc75ddc666299d',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1441,7 +1442,7 @@ function assertA13Policy(policy: A13Policy): void {
   ], 'A13 protected inventory must remain unchanged');
   assert.deepEqual(policy.diffFlags, ['--no-renames', '--name-status'], 'A13 comparison flags must remain unchanged');
   assert.equal(A13_ADAPTER_PATH, 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts');
-  assert.equal(A13_ADAPTER_APPROVED_BLOB, '518725d88e340e5db301813f75e959a622a48769'); // Wave 4 Order 9 C5 re-pin; Materials/Energy/Utilities/Telecom/Consumer/Insurance v3 opt-in re-pins 2026-12-24 (see pin definition)
+  assert.equal(A13_ADAPTER_APPROVED_BLOB, '9381f5e1ee6767e26fd4346b191d1f492ceb31b2'); // Wave 4 Order 9 C5 re-pin; Materials/Energy/Utilities/Telecom/Consumer/Insurance/Capital Markets v3 opt-in re-pins 2026-12-24 (see pin definition)
   assert.equal(A13_RELEASE_NOTES_PATH, 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md');
   assert.equal(A13_RELEASE_NOTES_REFERENCE_BLOB, '5446ff70ca44f323c41208afae0c2fbcf12e20df');
   assert.equal(A13_RELEASE_NOTES_APPROVED_BLOB, '23594e0545b9eea3b2daa51a0920382dcf42fda8');
@@ -1961,16 +1962,29 @@ describe('Wave 4 Order 9 C5 — Screen producer Industrials v3.0.0 opt-in', () =
     assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
   });
 
-  test('fail-closed: a v3 registry entry without a v3 screener host (capital-markets) is refused, never silently produced at v1', () => {
+  test('fail-closed: a v3 registry entry without a v3 screener host (healthcare) is refused, never silently produced at v1', () => {
     /* Telecom graduated into the producer's opt-in factory in its own app switch
-     * (2026-12-24), so the example moves to Capital Markets — still enrolled in
-     * the v3 registry (IES-008) with no producer host. The invariant is unchanged:
-     * a v3 registry resolution without a v3 host refuses; it never falls back to v1. */
-    const cmReq = build13BaselineRequests().find((r) => r.sector === 'Capital Markets')!;
+     * (2026-12-24), then Capital Markets in its own — so the example moves to
+     * Healthcare, still enrolled in the v3 registry (IES-009) with no producer
+     * host. The invariant is unchanged: a v3 registry resolution without a v3
+     * host refuses; it never falls back to v1. */
+    const hcReq = build13BaselineRequests().find((r) => r.sector === 'Healthcare')!;
     assert.throws(
-      () => produceScreenMember({ ...cmReq, registry: v3Lookup('sector.capital-markets') }),
+      () => produceScreenMember({ ...hcReq, registry: v3Lookup('sector.healthcare') }),
       (err: unknown) => err instanceof ScreenProducerError && err.code === 'PRODUCER_METADATA_INVALID',
     );
+  });
+
+  test('Capital Markets v3 opt-in produces at engineVersion 3.0.0 with authoritative evidence (app switch 2026-12-24)', () => {
+    const cmReq = build13BaselineRequests().find((r) => r.sector === 'Capital Markets')!;
+    const produced = produceScreenMember({ ...cmReq, registry: v3Lookup('sector.capital-markets') });
+    assert.equal(produced.memberInput.engineVersion, '3.0.0');
+    assert.equal(produced.memberInput.calibrationVersion, '3.0.0');
+    assert.equal(produced.memberInput.conviction, '79.6');
+    assert.equal(produced.memberInput.quality, '90', 'governed quality axis = earnings-quality pillar');
+    assert.equal(produced.provenance.engineVersion, '3.0.0');
+    assert.ok(typeof produced.provenance.evidenceId === 'string' && produced.provenance.evidenceId.length > 0, 'GDS-09 evidenceRef present');
+    assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
   });
 
   test('Telecom v3 opt-in produces at engineVersion 3.0.0 with authoritative evidence (app switch 2026-12-24)', () => {
