@@ -84,7 +84,7 @@ export class TechnologyScoreEngineV3 {
     const pillars: Record<TechnologyV3Pillar, number> = {
       quality: s['TM-008'],
       growth: s['TM-002'],
-      risk: s['TM-003'] * 0.4 + s['TM-010'] * 0.34 + s['TM-011'] * 0.25,
+      risk: s['TM-003'] * 0.4 + s['TM-010'] * 0.35 + s['TM-011'] * 0.25,
       profitability: s['TM-001'] * 0.5 + s['TM-008'] * 0.5,
       capitalEfficiency: s['TM-005'],
       valuation: s['TM-004'],
