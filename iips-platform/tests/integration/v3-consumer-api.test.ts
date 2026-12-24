@@ -131,3 +131,19 @@ test("execute '3.0' rejects a segment outside the calibration with FAILED, not a
   assert.match(String(res.reason), /invalid segment/);
   assert.equal(res.engineVersion, '3.0.0', 'even the failure is attributed to v3, never downgraded');
 });
+
+test('the v3 host emits an authoritative evidenceRef (GDS-09, same pattern as the other v3 hosts)', () => {
+  /* App-switch addition (2026-12-24): the governed Screen producer rejects members
+   * without an evidenceRef (GDS-09), so the host now emits one inline. Scores,
+   * NA renormalisation and posture are unchanged — this test pins only the emission. */
+  const res = adapter.execute({
+    apiVersion: '3.0',
+    engineId: 'sector.consumer',
+    requestId: 'w1c-consumer-v3-evidence',
+    inputs: CONSUMER_FULL_INPUT,
+  });
+  assert.equal(res.state, 'COMPLETED', String(res.reason));
+  assert.equal(typeof res.evidenceRef, 'string');
+  assert.match(String(res.evidenceRef), /^ev_sector\.consumer_/);
+  assert.equal(res.provenance.evidenceId, res.evidenceRef);
+});

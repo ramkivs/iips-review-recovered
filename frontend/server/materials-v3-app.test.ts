@@ -65,6 +65,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.materials')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.banking')).toBe('1.0');
     expect(resolveEngineApiVersion('sector.telecom')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.consumer')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {
