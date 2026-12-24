@@ -38,9 +38,20 @@ function Badge({ label, symbol, colorVar, testid }: BadgeProps) {
 }
 
 /** Authority badges (constitution-critical): CERTIFIED != AI != PLATFORM. */
-/** Every surface carrying this badge shows v1.0.0 engine output, so the badge names that generation. */
-export function CertifiedBadge() {
-  return <Badge label="CERTIFIED RESULT · v1.0.0, not V3-verified" symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
+/**
+ * Generation-aware certified-result label. The default names the v1.0.0 generation
+ * shown on the mixed-sector surfaces (their provenance lines carve out Materials &
+ * Metals on v3.0.0). Single-engine surfaces MUST pass certifiedLabelFor(their engine
+ * version) so a v3.0.0 result is never badged as "v1.0.0, not V3-verified".
+ */
+export function certifiedLabelFor(engineVersion: string | null | undefined): string {
+  return engineVersion === '3.0.0'
+    ? 'CERTIFIED RESULT · v3.0.0 VERIFIED'
+    : 'CERTIFIED RESULT · v1.0.0, not V3-verified';
+}
+
+export function CertifiedBadge({ label }: { readonly label?: string } = {}) {
+  return <Badge label={label ?? certifiedLabelFor(undefined)} symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
 }
 export function AiBadge() {
   return <Badge label="AI EXPLANATION" symbol="✦" colorVar="var(--color-authority-ai)" testid="badge-ai" />;

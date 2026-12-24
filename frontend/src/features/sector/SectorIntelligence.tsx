@@ -25,7 +25,7 @@ import { MetricGroup, MetricCard, DataTable } from '../../components/data/DataCo
 import { EvidenceCard } from '../../components/evidence/EvidenceComponents';
 import { ReplaySummary } from '../../components/evidence/EvidenceExplorerComponents';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge, FreshnessBadge, StatusBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor, FreshnessBadge, StatusBadge } from '../../components/ui/Badges';
 
 /** All data required to render the sector surface. Each field is from a certified source. */
 interface SectorSurfaceData {
@@ -138,6 +138,7 @@ export function SectorIntelligence() {
         composite={company.decision.composite}
         confidence={company.decision.confidence}
         freshness={company.provenance.freshness}
+        certifiedLabel={certifiedLabelFor(engine.engineVersion)}
         subLabel={company.resolvedSubsegment
           ? `${company.resolvedSubsegment}${company.resolvedArchetype ? ` · ${company.resolvedArchetype}` : ''}`
           : null}
@@ -285,7 +286,7 @@ export function SectorIntelligence() {
 
       {/* Provenance footer */}
       <div data-testid="sector-provenance" style={{ marginTop: 24, padding: 12, border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-surface-1)', fontSize: 12 }}>
-        <CertifiedBadge /> <FreshnessBadge state="snapshot" />
+        <CertifiedBadge label={certifiedLabelFor(engine.engineVersion)} /> <FreshnessBadge state="snapshot" />
         <p style={{ marginTop: 8, color: 'var(--color-ink-secondary)' }}>
           {company.provenance.dataSource} · freshness {company.provenance.freshness} · calibrated at {company.provenance.calibratedAt}
         </p>

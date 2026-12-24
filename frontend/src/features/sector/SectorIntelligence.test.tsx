@@ -297,5 +297,40 @@ describe('Sector Intelligence', () => {
     const capabilities = screen.getByText(/Capabilities:/);
     expect(capabilities).toHaveTextContent('metrics, scoring, calibration');
     expect(capabilities).not.toHaveTextContent('ontology');
+    // Regression (2026-12-24): the certified badges must name the v3.0.0 generation
+    // on this page, never the v1.0.0 default label used on the mixed-sector surfaces.
+    expect(screen.getAllByTestId('badge-certified').map((b) => b.textContent)).toEqual([
+      expect.stringMatching(/v3\.0\.0/),
+      expect.stringMatching(/v3\.0\.0/),
+    ]);
+    expect(screen.queryByText(/not V3-verified/)).toBeNull();
+  });
+
+  it('keeps the v1.0.0 badge label on a v1 sector page', async () => {
+    const v1Entry = {
+      engineId: 'sector.banking', ies: 'IES-001', iesTitle: 'Banking Sector Engine',
+      sectorFamily: 'Banking', engineVersion: '1.0.0', secVersion: '1.0', semcVersion: '1.0',
+      calibrationProfile: 'banking-calibration-1.0.0', calibrationVersion: '1.0.0',
+      capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    };
+    globalThis.fetch = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      let body: unknown;
+      if (url.startsWith('/api/company/')) body = BANKING_COMPANY;
+      else if (url.startsWith('/api/evidence/')) body = BANKING_EVIDENCE;
+      else if (url.startsWith('/api/replay/')) body = BANKING_REPLAY;
+      else if (url.startsWith('/api/decision-matrix')) body = MATRIX_DATA;
+      else if (url.startsWith('/api/engines')) body = { apiVersion: '1.0', engines: [v1Entry], provenance: { certifiedCount: 1, source: 'test fixture', freshness: 'FROZEN', runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' } } };
+      else body = {};
+      return Promise.resolve({ ok: true, json: async () => body } as Response);
+    }) as typeof fetch;
+
+    renderSector('Banking');
+    await screen.findByTestId('sector-engine-identity');
+    expect(screen.getAllByText(/not V3-verified/).length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId('badge-certified').map((b) => b.textContent)).toEqual([
+      expect.stringMatching(/v1\.0\.0, not V3-verified/),
+      expect.stringMatching(/v1\.0\.0, not V3-verified/),
+    ]);
   });
 });

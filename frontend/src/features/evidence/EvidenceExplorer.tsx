@@ -15,7 +15,7 @@ import { DecisionBadge } from '../../components/decision/DecisionComponents';
 import { MetricCard, MetricGroup } from '../../components/data/DataComponents';
 import { EvidenceTimeline, EvidenceRecordCard, ProvenanceChain, SnapshotMetadataPanel, ReplaySummary } from '../../components/evidence/EvidenceExplorerComponents';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge, FreshnessBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor, FreshnessBadge } from '../../components/ui/Badges';
 
 export function EvidenceExplorer() {
   const { id } = useParams<{ id: string }>();
@@ -45,7 +45,7 @@ export function EvidenceExplorer() {
       <header style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>Evidence — {id}</h1>
-          <CertifiedBadge />
+          <CertifiedBadge label={certifiedLabelFor(evidence.provenance.engineVersion)} />
           <FreshnessBadge state={provenance.freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>{provenance.dataSource}</p>
