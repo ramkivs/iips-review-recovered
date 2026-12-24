@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Verify the app scores every migrated sector on its VERIFIED v3.0.0 engine
- * (currently Materials & Metals IES-020, Industrials IES-014 and Energy IES-011;
- * per-sector owner-ordered switches). Generalises the original Materials-only
- * script — add each newly migrated sector's block here in its switch PR.
+ * (Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer,
+ * Insurance — per-sector owner-ordered switches). Generalises the original
+ * Materials-only script — add each newly migrated sector's block here in its
+ * switch PR.
  *
  * Prerequisites (two terminals, from the frontend/ folder):
  *   1. npm ci                      (once, after cloning/pulling)
@@ -61,6 +62,10 @@ const CONSUMER = {
   fcfYield: 4, innovationIntensity: 20, privateLabelExposure: 5, ebitdaMargin: 28,
   debtEbitda: 2, peRatio: 25, roic: 18,
 };
+const INSURANCE = {
+  'IM-001': 92, 'IM-002': 1.7, 'IM-003': 1800, 'IM-004': 300,
+  'IM-005': 88, 'IM-006': 5000, 'IM-007': 16, 'IM-008': 7.2,
+};
 const BANKING = {
   'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
   'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
@@ -117,7 +122,7 @@ async function closeFetchDispatcherQuietly() {
 }
 
 async function main() {
-  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer) against ${BASE}\n`);
+  console.log(`Verifying app v3 sector wiring (Materials + Industrials + Energy + Utilities + Telecom + Consumer + Insurance) against ${BASE}\n`);
 
   // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
   const def = await post('/api/engines/sector.materials/execute', {
@@ -214,9 +219,9 @@ async function main() {
 
   // 12. Aggregate provenance names every migrated sector.
   const exec = await request('/api/executive');
-  check('GET /api/executive provenance names all six v3 sectors on v3.0.0',
+  check('GET /api/executive provenance names all seven v3 sectors on v3.0.0',
     exec.status === 200 && typeof exec.json?.provenance?.dataSource === 'string'
-      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer on v3.0.0'),
+      && exec.json.provenance.dataSource.includes('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance on v3.0.0'),
     `got ${exec.json?.provenance?.dataSource}`);
 
   // 13. Energy direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
@@ -375,6 +380,46 @@ async function main() {
   check('POST /api/screener -> Consumer member at engineVersion 3.0.0, conviction 82.3',
     screen.status === 200 && JSON.stringify(csFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(csFrame ?? '').includes('82.3'),
     `status ${screen.status}, frame: ${JSON.stringify(csFrame ?? '').slice(0, 300)}`);
+
+  // 29. Insurance direct dispatch: no apiVersion -> v3.0.0 (per-sector switch 2026-12-24).
+  const imDef = await post('/api/engines/sector.insurance/execute', {
+    engineId: 'sector.insurance', requestId: 'verify-im-default', inputs: INSURANCE,
+  });
+  check('insurance execute (no apiVersion) -> 200', imDef.status === 200, `status ${imDef.status}: ${imDef.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', imDef.json?.engineVersion === '3.0.0', `got ${imDef.json?.engineVersion}`);
+  check('  composite 73.2 / verdict Buy', imDef.json?.composite === 73.2 && imDef.json?.verdict === 'Buy', `got ${imDef.json?.composite}/${imDef.json?.verdict}`);
+  check('  verificationStatus VERIFIED', imDef.json?.verificationStatus === 'VERIFIED', `got ${imDef.json?.verificationStatus}`);
+  check('  evidenceRef emitted (GDS-09)', /^ev_sector\.insurance_/.test(String(imDef.json?.evidenceRef ?? '')), `got ${imDef.json?.evidenceRef}`);
+  check('  non-standard pillars (underwriting 75, solvency 75)', imDef.json?.pillars?.underwriting === 75 && imDef.json?.pillars?.solvency === 75, `uw=${imDef.json?.pillars?.underwriting}, solv=${imDef.json?.pillars?.solvency}`);
+
+  const imV1 = await post('/api/engines/sector.insurance/execute', {
+    apiVersion: '1.0', engineId: 'sector.insurance', requestId: 'verify-im-v1', inputs: INSURANCE,
+  });
+  check('insurance execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', imV1.status === 200 && imV1.json?.engineVersion === '1.0.0', `status ${imV1.status}, got ${imV1.json?.engineVersion}`);
+
+  // 30. Insurance company/evidence surfaces on v3 ladders, with the honest limitations note.
+  const imCompany = await request('/api/company/Insurance');
+  check('GET /api/company/Insurance -> 200', imCompany.status === 200, `status ${imCompany.status}`);
+  check('  decision 73.2 / Buy', imCompany.json?.decision?.composite === 73.2 && imCompany.json?.decision?.verdict === 'Buy', `got ${imCompany.json?.decision?.composite}/${imCompany.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', imCompany.json?.calibrationVersion === '3.0.0', `got ${imCompany.json?.calibrationVersion}`);
+  check('  verificationNote WITH LIMITATIONS (VR insurance-2026-12-22)', imCompany.json?.verificationNote === 'WITH LIMITATIONS (VR insurance-2026-12-22)', `got ${imCompany.json?.verificationNote}`);
+
+  const imEvidence = await request('/api/evidence/Insurance');
+  check('GET /api/evidence/Insurance -> engineVersion 3.0.0, methodology IES-007 v3.0.0',
+    imEvidence.status === 200 && imEvidence.json?.evidence?.provenance?.engineVersion === '3.0.0'
+      && imEvidence.json?.evidence?.provenance?.methodologyVersion === 'IES-007 v3.0.0',
+    `status ${imEvidence.status}, got ${imEvidence.json?.evidence?.provenance?.engineVersion}/${imEvidence.json?.evidence?.provenance?.methodologyVersion}`);
+  check('  evidence compositeScore 73.2', imEvidence.json?.evidence?.compositeScore === 73.2, `got ${imEvidence.json?.evidence?.compositeScore}`);
+
+  // 31. Registry listing at apiVersion 3.0 shows insurance VERIFIED 3.0.0.
+  const imEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.insurance');
+  check('GET /api/engines?apiVersion=3.0 -> insurance 3.0.0 VERIFIED', imEntry?.engineVersion === '3.0.0' && imEntry?.verificationStatus === 'VERIFIED', `got ${imEntry?.engineVersion}/${imEntry?.verificationStatus}`);
+
+  // 32. Screener: Insurance member at v3.0.0.
+  const imFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Insurance' || f?.frame?.sector === 'Insurance');
+  check('POST /api/screener -> Insurance member at engineVersion 3.0.0, conviction 73.2',
+    screen.status === 200 && JSON.stringify(imFrame ?? '').includes('"engineVersion":"3.0.0"') && JSON.stringify(imFrame ?? '').includes('73.2'),
+    `status ${screen.status}, frame: ${JSON.stringify(imFrame ?? '').slice(0, 300)}`);
 
   console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
   process.exitCode = failures === 0 ? 0 : 1;

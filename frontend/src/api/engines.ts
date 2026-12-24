@@ -85,7 +85,7 @@ const BASE = '/api/engines';
 /**
  * Per-engine default apiVersion when a caller does not specify one. Migrated sectors
  * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals, Industrials,
- * Energy, Utilities, Telecom, Consumer — owner-ordered per-sector switches,
+ * Energy, Utilities, Telecom, Consumer, Insurance — owner-ordered per-sector switches,
  * 2026-12-24); every other engine keeps the historic '1.0' default — Banking has no
  * v3 engine and stays '1.0' permanently. An explicit version is always honoured —
  * the server applies the same rule, so client and server agree for raw API callers.
@@ -97,6 +97,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' |
   'sector.utilities': '3.0',
   'sector.telecom': '3.0',
   'sector.consumer': '3.0',
+  'sector.insurance': '3.0',
 };
 
 export function defaultApiVersionForEngine(engineId: string): '1.0' | '2.0' | '3.0' {
