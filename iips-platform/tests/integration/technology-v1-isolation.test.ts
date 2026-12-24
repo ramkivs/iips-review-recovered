@@ -37,7 +37,7 @@ const refuses422 = (apiVersion: string, engineId: string) =>
 test('Technology v1.0.0 answers only on 1.0; 3.0 refuses a v1 input instead of falling back', () => {
   assert.equal(CERTIFIED_ENGINES.find((e) => e.engineId === TECH)?.engineVersion, '1.0.0');
   assert.ok(!CERTIFIED_ENGINES_V2.some((e) => e.engineId === TECH));
-  assert.equal(CERTIFIED_ENGINES_V3.find((e) => e.engineId === TECH)?.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(CERTIFIED_ENGINES_V3.find((e) => e.engineId === TECH)?.verificationStatus, 'VERIFIED');
   const v3 = adapter.execute({ apiVersion: '3.0', engineId: TECH, requestId: 'iso', inputs: inputFor(TECH) });
   assert.deepEqual([v3.state, v3.engineVersion, v3.composite], ['FAILED', '3.0.0', undefined]);
   for (const apiVersion of ['2.0', '1', '1.0.0', '3.0.0', '']) refuses422(apiVersion, TECH);

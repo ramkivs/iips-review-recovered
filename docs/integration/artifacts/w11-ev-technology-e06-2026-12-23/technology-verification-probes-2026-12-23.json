@@ -1,0 +1,1941 @@
+{
+ "artifactId": "technology-verification-probes",
+ "date": "2026-12-23",
+ "engineId": "sector.technology",
+ "datasetDigest": "98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1",
+ "pinned": [
+  {
+   "path": "iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts",
+   "sha256": "303f93ce47284f3eb7842e7cbd75a4b62abbc07012758ad163ea585523ddd7f1"
+  },
+  {
+   "path": "iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts",
+   "sha256": "481fd94ac3dd5709ef804fbf5603473a6d0ea06127e255f416efa345578e3811"
+  },
+  {
+   "path": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json",
+   "sha256": "0895ee289d8e1be7feb7221e787f28101ce8a504d8f61c4053a15136d67ef64b"
+  }
+ ],
+ "publishedBaseComposite": 68.3,
+ "replication": [
+  {
+   "recordId": "INFY-FY24",
+   "composite": 63.8,
+   "byHand": 63.8,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "INFY-FY25",
+   "composite": 68.3,
+   "byHand": 68.3,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "INFY-FY26",
+   "composite": 69.1,
+   "byHand": 69.1,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "PERSISTENT-FY24",
+   "composite": 63.2,
+   "byHand": 63.2,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "PERSISTENT-FY25",
+   "composite": 63.2,
+   "byHand": 63.2,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "PERSISTENT-FY26",
+   "composite": 65.2,
+   "byHand": 65.2,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "HCLTECH-FY24",
+   "composite": 68.3,
+   "byHand": 68.3,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "HCLTECH-FY25",
+   "composite": 68.3,
+   "byHand": 68.3,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "HCLTECH-FY26",
+   "composite": 68.3,
+   "byHand": 68.3,
+   "verdict": "Accumulate",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "TECHM-FY24",
+   "composite": 53.9,
+   "byHand": 53.9,
+   "verdict": "Hold",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "TECHM-FY25",
+   "composite": 56,
+   "byHand": 56,
+   "verdict": "Hold",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  },
+  {
+   "recordId": "TECHM-FY26",
+   "composite": 59,
+   "byHand": 59,
+   "verdict": "Hold",
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ]
+  }
+ ],
+ "combinationsChecked": 65536,
+ "switches": [
+  {
+   "metric": "TM-001",
+   "sweep": [
+    -50,
+    100
+   ],
+   "found": [
+    10,
+    20,
+    30
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 10,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 20,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 30,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "metric": "TM-002",
+   "sweep": [
+    -100,
+    200
+   ],
+   "found": [
+    5,
+    15,
+    25
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 15,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 25,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "metric": "TM-003",
+   "sweep": [
+    0,
+    20
+   ],
+   "found": [
+    1,
+    2,
+    3
+   ],
+   "rungs": [
+    90,
+    75,
+    55,
+    30
+   ],
+   "boundary": [
+    {
+     "cut": 1,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 2,
+     "below": 75,
+     "at": 55,
+     "above": 55
+    },
+    {
+     "cut": 3,
+     "below": 55,
+     "at": 30,
+     "above": 30
+    }
+   ]
+  },
+  {
+   "metric": "TM-004",
+   "sweep": [
+    0.001,
+    100
+   ],
+   "found": [
+    8,
+    12,
+    16
+   ],
+   "rungs": [
+    90,
+    75,
+    60,
+    40
+   ],
+   "boundary": [
+    {
+     "cut": 8,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 12,
+     "below": 75,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 16,
+     "below": 60,
+     "at": 40,
+     "above": 40
+    }
+   ]
+  },
+  {
+   "metric": "TM-005",
+   "sweep": [
+    -100,
+    100
+   ],
+   "found": [
+    2,
+    4,
+    7
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 2,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 4,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 7,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "metric": "TM-008",
+   "sweep": [
+    -100,
+    100
+   ],
+   "found": [
+    30,
+    50,
+    70
+   ],
+   "rungs": [
+    40,
+    60,
+    75,
+    90
+   ],
+   "boundary": [
+    {
+     "cut": 30,
+     "below": 40,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 50,
+     "below": 60,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 70,
+     "below": 75,
+     "at": 90,
+     "above": 90
+    }
+   ]
+  },
+  {
+   "metric": "TM-010",
+   "sweep": [
+    0,
+    100
+   ],
+   "found": [
+    10,
+    25,
+    50
+   ],
+   "rungs": [
+    90,
+    75,
+    60,
+    40
+   ],
+   "boundary": [
+    {
+     "cut": 10,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 25,
+     "below": 75,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 50,
+     "below": 60,
+     "at": 40,
+     "above": 40
+    }
+   ]
+  },
+  {
+   "metric": "TM-011",
+   "sweep": [
+    0,
+    200
+   ],
+   "found": [
+    5,
+    15,
+    30
+   ],
+   "rungs": [
+    90,
+    75,
+    60,
+    40
+   ],
+   "boundary": [
+    {
+     "cut": 5,
+     "below": 90,
+     "at": 75,
+     "above": 75
+    },
+    {
+     "cut": 15,
+     "below": 75,
+     "at": 60,
+     "above": 60
+    },
+    {
+     "cut": 30,
+     "below": 60,
+     "at": 40,
+     "above": 40
+    }
+   ]
+  }
+ ],
+ "leverageAlert": 2.5,
+ "posture": {
+  "calibrationStatus": "PENDING_VERIFICATION",
+  "calibrationLive": false,
+  "calibrationCertified": false,
+  "registryStatus": "VERIFIED",
+  "registryLive": false,
+  "registryRouting": false,
+  "certifiedEntries": 0
+ },
+ "weights": {
+  "profile": {
+   "quality": 0.25,
+   "growth": 0.15,
+   "risk": 0.2,
+   "profitability": 0.25,
+   "capitalEfficiency": 0.1,
+   "valuation": 0.05
+  },
+  "sum": 1,
+  "subsegments": [
+   "it-services"
+  ]
+ },
+ "corrections": [
+  {
+   "recordId": "INFY-FY24",
+   "v1Lowest": 60.4,
+   "v1Highest": 68.9,
+   "v3": 63.8,
+   "v1LargestRiseFromLeavingAFigureOut": 1.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "INFY-FY25",
+   "v1Lowest": 64.9,
+   "v1Highest": 73.4,
+   "v3": 68.3,
+   "v1LargestRiseFromLeavingAFigureOut": 1.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "INFY-FY26",
+   "v1Lowest": 65.7,
+   "v1Highest": 74.2,
+   "v3": 69.1,
+   "v1LargestRiseFromLeavingAFigureOut": 1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "PERSISTENT-FY24",
+   "v1Lowest": 60,
+   "v1Highest": 67.9,
+   "v3": 63.2,
+   "v1LargestRiseFromLeavingAFigureOut": 2,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "PERSISTENT-FY25",
+   "v1Lowest": 60,
+   "v1Highest": 67.9,
+   "v3": 63.2,
+   "v1LargestRiseFromLeavingAFigureOut": 2,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "PERSISTENT-FY26",
+   "v1Lowest": 62,
+   "v1Highest": 69.9,
+   "v3": 65.2,
+   "v1LargestRiseFromLeavingAFigureOut": 2,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "HCLTECH-FY24",
+   "v1Lowest": 64.9,
+   "v1Highest": 73.4,
+   "v3": 68.3,
+   "v1LargestRiseFromLeavingAFigureOut": 1.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "HCLTECH-FY25",
+   "v1Lowest": 64.9,
+   "v1Highest": 73.4,
+   "v3": 68.3,
+   "v1LargestRiseFromLeavingAFigureOut": 1.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "HCLTECH-FY26",
+   "v1Lowest": 64.9,
+   "v1Highest": 73.4,
+   "v3": 68.3,
+   "v1LargestRiseFromLeavingAFigureOut": 1.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "TECHM-FY24",
+   "v1Lowest": 50.7,
+   "v1Highest": 58.7,
+   "v3": 53.9,
+   "v1LargestRiseFromLeavingAFigureOut": 2.1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "TECHM-FY25",
+   "v1Lowest": 52.6,
+   "v1Highest": 61,
+   "v3": 56,
+   "v1LargestRiseFromLeavingAFigureOut": 1,
+   "v3LeftOutRefused": 8
+  },
+  {
+   "recordId": "TECHM-FY26",
+   "v1Lowest": 55.6,
+   "v1Highest": 64,
+   "v3": 59,
+   "v1LargestRiseFromLeavingAFigureOut": 1,
+   "v3LeftOutRefused": 8
+  }
+ ],
+ "refusals": [
+  {
+   "name": "INFY-FY25 with TM-001 empty",
+   "message": "Error: missing-or-invalid required field ebitdaMargin (TM-001): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-002 empty",
+   "message": "Error: missing-or-invalid required field revenueGrowth (TM-002): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-003 empty",
+   "message": "Error: missing-or-invalid required field debtEbitda (TM-003): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-004 empty",
+   "message": "Error: missing-or-invalid required field evRevenue (TM-004): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-005 empty",
+   "message": "Error: missing-or-invalid required field fcfYield (TM-005): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-008 empty",
+   "message": "Error: missing-or-invalid required field grossMargin (TM-008): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-010 empty",
+   "message": "Error: missing-or-invalid required field customerConcentration (TM-010): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-011 empty",
+   "message": "Error: missing-or-invalid required field capexIntensity (TM-011): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-001 not a number",
+   "message": "Error: missing-or-invalid required field ebitdaMargin (TM-001): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 with TM-008 given as text",
+   "message": "Error: missing-or-invalid required field grossMargin (TM-008): must be finite number"
+  },
+  {
+   "name": "INFY-FY25 without a subsegment",
+   "message": "Error: selector-missing: subsegment must be it-services"
+  },
+  {
+   "name": "INFY-FY25 as software-saas",
+   "message": "Error: subsegment-not-supported: v3.0.0 scores it-services only (got software-saas)"
+  },
+  {
+   "name": "INFY-FY25 without the NOT_APPLICABLE declaration",
+   "message": "Error: na-guard-required: it-services requires notApplicableFields = [nrr, recurringRevenuePct]"
+  },
+  {
+   "name": "INFY-FY25 with only nrr declared",
+   "message": "Error: na-guard-required: it-services requires notApplicableFields = [nrr, recurringRevenuePct]"
+  },
+  {
+   "name": "INFY-FY25 with TM-008 declared NOT_APPLICABLE",
+   "message": "Error: unauthorized-na-field: grossMargin may not be NOT_APPLICABLE on sector.technology v3"
+  },
+  {
+   "name": "INFY-FY25 with nrr declared and supplied",
+   "message": "Error: na-field-value-contradiction: nrr may not be supplied and NOT_APPLICABLE"
+  },
+  {
+   "name": "INFY-FY25 with negative debt/EBITDA",
+   "message": "Error: out-of-range debtEbitda (TM-003): -0.5"
+  },
+  {
+   "name": "INFY-FY25 with EV/EBITDA of zero",
+   "message": "Error: out-of-range evRevenue (TM-004): 0"
+  },
+  {
+   "name": "INFY-FY25 with negative EV/EBITDA",
+   "message": "Error: out-of-range evRevenue (TM-004): -4"
+  },
+  {
+   "name": "INFY-FY25 with a top-ten share above 100",
+   "message": "Error: out-of-range customerConcentration (TM-010): 100.1"
+  },
+  {
+   "name": "INFY-FY25 with nothing supplied",
+   "message": "Error: selector-missing: subsegment must be it-services"
+  }
+ ],
+ "zeroIsAValue": true,
+ "disclosedNil": {
+  "record": "INFY-FY25",
+  "field": "borrowingsCurrent",
+  "figure": {
+   "presence": "NIL_BY_DISCLOSURE",
+   "value": null,
+   "unit": null,
+   "page": 75,
+   "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+  }
+ },
+ "ladder": {
+  "ratified": [
+   30,
+   40,
+   55,
+   60,
+   75,
+   90
+  ],
+  "emittedByRecords": [
+   40,
+   60,
+   75,
+   90
+  ],
+  "reachedByBoundaryProbesOnly": [
+   30,
+   55
+  ],
+  "rungsByFamily": [
+   {
+    "metric": "TM-001",
+    "waived": false,
+    "rungs": [
+     60,
+     75
+    ]
+   },
+   {
+    "metric": "TM-002",
+    "waived": false,
+    "rungs": [
+     40,
+     60,
+     75
+    ]
+   },
+   {
+    "metric": "TM-003",
+    "waived": true,
+    "rungs": [
+     90
+    ]
+   },
+   {
+    "metric": "TM-004",
+    "waived": false,
+    "rungs": [
+     40,
+     60,
+     75
+    ]
+   },
+   {
+    "metric": "TM-005",
+    "waived": false,
+    "rungs": [
+     40,
+     60,
+     75
+    ]
+   },
+   {
+    "metric": "TM-008",
+    "waived": false,
+    "rungs": [
+     40,
+     60
+    ]
+   },
+   {
+    "metric": "TM-010",
+    "waived": false,
+    "rungs": [
+     60,
+     75
+    ]
+   },
+   {
+    "metric": "TM-011",
+    "waived": true,
+    "rungs": [
+     90
+    ]
+   }
+  ]
+ },
+ "residuals": [],
+ "v12": {
+  "summary": [
+   {
+    "archetype": "license",
+    "multiplier": 1.1,
+    "lowestDelta": -1.7,
+    "highestDelta": -1.5,
+    "rises": 0
+   },
+   {
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "lowestDelta": 3.2,
+    "highestDelta": 3.4,
+    "rises": 12
+   },
+   {
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "lowestDelta": 1.6,
+    "highestDelta": 1.7,
+    "rises": 12
+   },
+   {
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "lowestDelta": 1.6,
+    "highestDelta": 1.7,
+    "rises": 12
+   },
+   {
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "lowestDelta": -3.4,
+    "highestDelta": -3.1,
+    "rises": 0
+   },
+   {
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "lowestDelta": -5.1,
+    "highestDelta": -4.7,
+    "rises": 0
+   },
+   {
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "lowestDelta": -1.7,
+    "highestDelta": -1.5,
+    "rises": 0
+   },
+   {
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "lowestDelta": 1.6,
+    "highestDelta": 1.7,
+    "rises": 12
+   },
+   {
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "lowestDelta": 0,
+    "highestDelta": 0,
+    "rises": 0
+   }
+  ],
+  "rows": [
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 65.5,
+    "v3": 63.8,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 60.4,
+    "v3": 63.8,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 62.1,
+    "v3": 63.8,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 62.1,
+    "v3": 63.8,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 67.2,
+    "v3": 63.8,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 68.9,
+    "v3": 63.8,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 65.5,
+    "v3": 63.8,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 62.1,
+    "v3": 63.8,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY24",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 63.8,
+    "v3": 63.8,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 64.9,
+    "v3": 68.3,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 71.7,
+    "v3": 68.3,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 73.4,
+    "v3": 68.3,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY25",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 68.3,
+    "v3": 68.3,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 70.8,
+    "v3": 69.1,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 65.7,
+    "v3": 69.1,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 67.4,
+    "v3": 69.1,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 67.4,
+    "v3": 69.1,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 72.5,
+    "v3": 69.1,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 74.2,
+    "v3": 69.1,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 70.8,
+    "v3": 69.1,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 67.4,
+    "v3": 69.1,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "INFY-FY26",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 69.1,
+    "v3": 69.1,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 64.7,
+    "v3": 63.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 60,
+    "v3": 63.2,
+    "delta": 3.2,
+    "multiplierEffect": 3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 66.3,
+    "v3": 63.2,
+    "delta": -3.1,
+    "multiplierEffect": -3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 67.9,
+    "v3": 63.2,
+    "delta": -4.7,
+    "multiplierEffect": -4.77,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 64.7,
+    "v3": 63.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY24",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 63.2,
+    "v3": 63.2,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 64.7,
+    "v3": 63.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 60,
+    "v3": 63.2,
+    "delta": 3.2,
+    "multiplierEffect": 3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 66.3,
+    "v3": 63.2,
+    "delta": -3.1,
+    "multiplierEffect": -3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 67.9,
+    "v3": 63.2,
+    "delta": -4.7,
+    "multiplierEffect": -4.77,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 64.7,
+    "v3": 63.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 61.6,
+    "v3": 63.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY25",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 63.2,
+    "v3": 63.2,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 66.7,
+    "v3": 65.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 62,
+    "v3": 65.2,
+    "delta": 3.2,
+    "multiplierEffect": 3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 63.6,
+    "v3": 65.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 63.6,
+    "v3": 65.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 68.3,
+    "v3": 65.2,
+    "delta": -3.1,
+    "multiplierEffect": -3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 69.9,
+    "v3": 65.2,
+    "delta": -4.7,
+    "multiplierEffect": -4.77,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 66.7,
+    "v3": 65.2,
+    "delta": -1.5,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 63.6,
+    "v3": 65.2,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 65.2,
+    "v3": 65.2,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 64.9,
+    "v3": 68.3,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 71.7,
+    "v3": 68.3,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 73.4,
+    "v3": 68.3,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY24",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 68.3,
+    "v3": 68.3,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 64.9,
+    "v3": 68.3,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 71.7,
+    "v3": 68.3,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 73.4,
+    "v3": 68.3,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY25",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 68.3,
+    "v3": 68.3,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 64.9,
+    "v3": 68.3,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 71.7,
+    "v3": 68.3,
+    "delta": -3.4,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 73.4,
+    "v3": 68.3,
+    "delta": -5.1,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 70,
+    "v3": 68.3,
+    "delta": -1.7,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 66.6,
+    "v3": 68.3,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 68.3,
+    "v3": 68.3,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 55.5,
+    "v3": 53.9,
+    "delta": -1.6,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 50.7,
+    "v3": 53.9,
+    "delta": 3.2,
+    "multiplierEffect": 3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 52.3,
+    "v3": 53.9,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 52.3,
+    "v3": 53.9,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 57.1,
+    "v3": 53.9,
+    "delta": -3.2,
+    "multiplierEffect": -3.18,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 58.7,
+    "v3": 53.9,
+    "delta": -4.8,
+    "multiplierEffect": -4.77,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 55.5,
+    "v3": 53.9,
+    "delta": -1.6,
+    "multiplierEffect": -1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 52.3,
+    "v3": 53.9,
+    "delta": 1.6,
+    "multiplierEffect": 1.59,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY24",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 53.9,
+    "v3": 53.9,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 57.6,
+    "v3": 56,
+    "delta": -1.6,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 52.6,
+    "v3": 56,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 54.3,
+    "v3": 56,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 54.3,
+    "v3": 56,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 59.3,
+    "v3": 56,
+    "delta": -3.3,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 61,
+    "v3": 56,
+    "delta": -5,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 57.6,
+    "v3": 56,
+    "delta": -1.6,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 54.3,
+    "v3": 56,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY25",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 56,
+    "v3": 56,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "license",
+    "multiplier": 1.1,
+    "v1": 60.6,
+    "v3": 59,
+    "delta": -1.6,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "subscription",
+    "multiplier": 0.8,
+    "v1": 55.6,
+    "v3": 59,
+    "delta": 3.4,
+    "multiplierEffect": 3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "usage-based",
+    "multiplier": 0.9,
+    "v1": 57.3,
+    "v3": 59,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "transaction-platform",
+    "multiplier": 0.9,
+    "v1": 57.3,
+    "v3": 59,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "hardware",
+    "multiplier": 1.2,
+    "v1": 62.3,
+    "v3": 59,
+    "delta": -3.3,
+    "multiplierEffect": -3.39,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "foundry-manufacturing",
+    "multiplier": 1.3,
+    "v1": 64,
+    "v3": 59,
+    "delta": -5,
+    "multiplierEffect": -5.085,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "services-project",
+    "multiplier": 1.1,
+    "v1": 60.6,
+    "v3": 59,
+    "delta": -1.6,
+    "multiplierEffect": -1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "managed-services",
+    "multiplier": 0.9,
+    "v1": 57.3,
+    "v3": 59,
+    "delta": 1.7,
+    "multiplierEffect": 1.695,
+    "unexplained": 0
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "archetype": "hybrid",
+    "multiplier": 1,
+    "v1": 59,
+    "v3": 59,
+    "delta": 0,
+    "multiplierEffect": 0,
+    "unexplained": 0
+   }
+  ]
+ },
+ "sensitivity": {
+  "exceptionalItems": [
+   {
+    "recordId": "INFY-FY26",
+    "frozen": 69.1,
+    "other": 69.1,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "PERSISTENT-FY26",
+    "frozen": 65.2,
+    "other": 67,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "HCLTECH-FY26",
+    "frozen": 68.3,
+    "other": 68.3,
+    "verdict": "Accumulate / Accumulate"
+   },
+   {
+    "recordId": "TECHM-FY26",
+    "frozen": 59,
+    "other": 59,
+    "verdict": "Hold / Hold"
+   }
+  ],
+  "techMahindraFy25IssuedShares": {
+   "frozen": 56,
+   "other": 53.4,
+   "verdict": "Hold / Hold"
+  }
+ },
+ "digest": "b039553d882670678691ed6d784fb445cb1154bea6df082f4c09eb74561e66b9"
+}

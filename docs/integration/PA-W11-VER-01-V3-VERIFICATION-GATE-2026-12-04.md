@@ -852,3 +852,11 @@ The specification is unchanged, so this is not a new revision. `sector.materials
 | — | Observation rules | The family total moves from 67 to 75; the engine list names Technology. |
 | — | Criteria | No exit criterion or residual changes. |
 | — | Posture | Eleven engines entered. `sector.technology` is `PENDING_VERIFICATION`, not live and not routable. |
+
+## Revision 20 (2026-12-23 — `V-12` clause for Technology)
+
+- **Authority:** user reply, 2026-12-23 (tracker §16.666). This revision certifies and routes nothing.
+- **Live specification artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest **`9e8eeef4c2c0680f8ed446d758e895c9388162afe46d76e725b42baf1655a1c9`** (`revision: 20`).
+- **Live record template artifact:** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest **`c0d297b68820950c4012ccd36915c8e4a3ca46983b57723e61085902ba18c68f`** (`gateRevision: 20`).
+- **Superseded Revision 19 (archived byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev19-9d1a3694.json`.
+- **Change:** `V-12` gains a `sector.technology` clause. A score may be higher than under `v1.0.0` only because the archetype multiplier is removed, and by exactly that amount. The basis artifacts stay in the Revision 19 directory; nothing else changes.

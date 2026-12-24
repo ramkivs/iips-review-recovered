@@ -1663,7 +1663,7 @@
    "signed": true
   }
  ],
- "revision": 19,
+ "revision": 20,
  "roles": [
   {
    "applicability": "FILLED",
@@ -1700,7 +1700,7 @@
  ],
  "stateStatus": "ENTERED \u2014 sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities, sector.auto, sector.telecom, sector.materials and sector.technology (E-06) frozen and returned",
  "updatedAt": "2026-12-23",
- "updatedBy": "Implementation agent, on the user reply of 2026-12-23: Gate Revision 19 (SS16.665) - sector.technology v3.0.0 admitted and entered with 12 IT services company-years; no disposition or role changed",
+ "updatedBy": "Implementation agent, on the user reply of 2026-12-23: Gate Revision 20 (SS16.666) - V-12 gains a sector.technology clause; no observation, disposition or role changed",
  "utilitiesE06Entry": {
   "datasetDigest": "ecb66d06ec83a3538705ed302cf92950f06c6d80a1732cce8aeccbb5d55524ce",
   "engineId": "sector.utilities",

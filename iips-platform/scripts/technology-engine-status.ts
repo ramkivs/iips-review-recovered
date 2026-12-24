@@ -9,7 +9,7 @@
  * Covers, with live probes rather than restated memory:
  *  1. Transport/adapter posture — apiVersion '1.0' execute (golden TE-001), loud refusal on a
  *     non-numeric band input, documented missing-metric path, list entry, and no fallback: apiVersion '3.0'
- *     refuses a v1.0.0 input under engine version 3.0.0 (unverified, not routable).
+ *     refuses a v1.0.0 input under engine version 3.0.0 (not live, not routable).
  *  2. PA 046 Option A qualification behavior — absent TM_GROSS_MARGIN_PCT is explicitly
  *     NOT_APPLICABLE [FIELD_METRIC_NOT_REPORTED]; every disclosed value keeps the PERCENT unit,
  *     range and point-in-time guards (post-dated / out-of-range / wrong-unit / other-period all
@@ -278,7 +278,7 @@ const report = {
   engineId: 'sector.technology',
   ies: 'IES-015',
   posture: {
-    generation: "v1.0.0 by default; v3.0.0 (IT services only) is registered PENDING_VERIFICATION, opt-in on apiVersion '3.0'; no v2.0.0 (422)",
+    generation: "v1.0.0 by default; v3.0.0 (IT services only) is registered VERIFIED, opt-in on apiVersion '3.0'; no v2.0.0 (422)",
     transport: "apiVersion '1.0'",
     goldenPin: { provider: 'TE-001', composite: execA.composite, verdict: execA.verdict },
     grossMargin: 'PA 046 Option A: METRIC_ABSENT → NOT_APPLICABLE [FIELD_METRIC_NOT_REPORTED]; disclosed keeps PERCENT/range/PIT guards',

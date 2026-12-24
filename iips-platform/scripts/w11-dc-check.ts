@@ -178,7 +178,7 @@ check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
  * (VR capital-markets-2026-12-22, Rev 8) — eleven entries remain PENDING (8 v2 + 3 v3:
  * insurance / utilities / energy). */
-check('nine entries remain PENDING_VERIFICATION (8 v2 + technology v3; the other ten v3 engines VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 9);
+check('eight entries remain PENDING_VERIFICATION (8 v2 + 0 v3; all eleven v3 engines VERIFIED via their VRs)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 19);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 

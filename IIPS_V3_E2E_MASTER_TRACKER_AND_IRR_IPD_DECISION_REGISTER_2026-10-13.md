@@ -30120,4 +30120,12 @@ Next free line: §16.650.
 - `PA-W11-VER-01` moves to Gate Revision 19, digest `9d1a36945c19e26bde41b784b2f0463f820f689438a494cda21a48cc514123f0` (Revision 18 archived): one floor and one IT-services-only rule added, and the check now reads the `TM-003` and `TM-011` waivers. No exit criterion changes. Acceptance Revision 16 is 121/121; manifest Revision 23 pins 34 files.
 - Eleven engines are entered. The set holds exactly the 12 observations the floor asks for, so losing one record would take the engine back out. This entry verifies nothing.
 
-Next free line: §16.666.
+## 16.666 — Technology (IES-015) v3.0.0 verification checks run, Gate Revision 20 (user reply "yes, start P4", 2026-12-23)
+
+- User decision: a score may rise against v1.0.0 only because the archetype multiplier is removed. `V-12` gains a `sector.technology` clause saying so; `PA-W11-VER-01` moves to Gate Revision 20, digest `9e8eeef4c2c0680f8ed446d758e895c9388162afe46d76e725b42baf1655a1c9` (Revision 19 archived). Nothing else in the gate changes.
+- Checks: `iips-platform/scripts/w11-ev-technology-probes.ts` and `w11-ev-technology-second-read.py`; output under `docs/integration/artifacts/w11-ev-technology-e06-2026-12-23/`. All 205 printed figures behind the scores and all 12 closing prices were found again in the filings, and all 96 inputs rebuild. The composite and verdict equal a whole-number computation on all 65,536 band combinations.
+- Against v1.0.0 no band score or pillar differs. The composite is 1.6 to 1.7 higher than v1.0.0 `managed-services`, 1.5 to 1.7 lower than `services-project` and equal to `hybrid`, all from the multiplier.
+- Two ladder scores, 30 and 55, belong to debt/EBITDA alone, which is waived. No record emits them; the boundary checks do.
+- Registry set to `VERIFIED` in this candidate commit for the record that follows (§16.667). Live qualification and routing stay off, and v1.0.0 still runs by default.
+
+Next free line: §16.667.

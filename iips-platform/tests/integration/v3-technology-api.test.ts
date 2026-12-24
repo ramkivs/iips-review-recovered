@@ -25,28 +25,29 @@ function assertRefused(response: Response, reason: RegExp, label = ''): void {
   assert.equal(response.engineVersion, '3.0.0', 'a refusal is attributed to v3, never answered by v1');
 }
 
-test('registry: v3.0.0 is unverified, and neither live-qualified nor routable; there is no v2', () => {
+test('registry: v3.0.0 is VERIFIED, and neither live-qualified nor routable; there is no v2', () => {
   const entry = getEngineEntryV3('sector.technology');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-015');
   assert.equal(entry.calibrationProfile, 'technology-calibration-3.0.0');
   assert.deepEqual(
     [entry.verificationStatus, entry.verificationGate, entry.liveQualificationAllowed, entry.routingEligible],
-    ['PENDING_VERIFICATION', 'PA-W11-VER-01', false, false],
+    ['VERIFIED', 'PA-W11-VER-01', false, false],
   );
+  assert.match(entry.readinessCertificate, /VR technology-2026-12-23/);
   assert.equal(getEngineEntryByVersion('sector.technology', '3.0.0'), entry);
   assert.equal(getEngineEntry('sector.technology')?.engineVersion, '1.0.0');
   assert.equal(getEngineEntryV2('sector.technology'), undefined);
 });
 
-test("execute '3.0' scores an IT services company and reports itself unverified", () => {
+test("execute '3.0' scores an IT services company and reports itself verified", () => {
   const response = run(BASE);
   assert.equal(response.state, 'COMPLETED', String(response.reason));
   assert.deepEqual(response.pillars, { quality: 60, growth: 40, risk: 84.75, profitability: 67.5, capitalEfficiency: 60, valuation: 60 });
   assert.equal(response.composite, 63.8);
   assert.equal(response.verdict, 'Accumulate');
   assert.equal(response.engineVersion, '3.0.0');
-  assert.equal(response.verificationStatus, 'PENDING_VERIFICATION');
+  assert.equal(response.verificationStatus, 'VERIFIED');
   assert.equal(response.provenance.calibrationProfile, 'technology-calibration-3.0.0');
   assert.deepEqual(response.notApplicableFields, ['nrr', 'recurringRevenuePct']);
   assert.deepEqual(response.omittedPillars, []);

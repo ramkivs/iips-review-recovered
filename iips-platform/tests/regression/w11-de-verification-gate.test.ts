@@ -52,7 +52,9 @@ import {
   REVISION_17_GATE_ARTIFACT,
   archivedRevision17Gate,
   REVISION_18_GATE_ARTIFACT,
+  REVISION_19_GATE_ARTIFACT,
   archivedRevision18Gate,
+  archivedRevision19Gate,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -638,7 +640,7 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11, 'eleven v3 entries exist (3 + Wave-3 four + materials + auto + telecom + technology)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 11, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 9, '8 v2 + technology v3 (materials enrolled PENDING at Gate Rev 12; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640; auto VERIFIED via VR auto-2026-12-23, SS16.649; telecom VERIFIED via VR telecom-2026-12-23, Gate Rev 16; sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — ten v3 entries VERIFIED)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 8, '8 v2 + 0 v3 (technology VERIFIED via VR technology-2026-12-23, SS16.667; materials enrolled PENDING at Gate Rev 12; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640; auto VERIFIED via VR auto-2026-12-23, SS16.649; telecom VERIFIED via VR telecom-2026-12-23, Gate Rev 16; sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — ten v3 entries VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
@@ -1266,12 +1268,12 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedRev5OnDisk.supersedes.revision, 4);
   assert.equal(archivedRev5OnDisk.supersedes.digest, archivedRev4.digest);
 
-  /* The LIVE gate is Revision 19 and supersedes the archived Revision-18 specification.
+  /* The LIVE gate is Revision 20 and supersedes the archived Revision-19 specification.
    * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 19);
-  assert.equal(live.supersedes.revision, 18);
-  assert.equal(live.supersedes.digest, '07046043e4e9e8988d0562f72090ed7c5eea1f15c8f5ee276de173a0b20f7e35');
+  assert.equal(live.revision, 20);
+  assert.equal(live.supersedes.revision, 19);
+  assert.equal(live.supersedes.digest, '9d1a36945c19e26bde41b784b2f0463f820f689438a494cda21a48cc514123f0');
 
   /* The archived Revision-17 artifact reproduces its own specification digest, and Revision 18 (the
    * materials required-inputs change) moves no exit criterion, floor, rule or residual. */
@@ -1292,8 +1294,25 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   for (const field of ['exitCriteria', 'observationFloors', 'observationRules', 'residualTreatments', 'roles']) {
     assert.equal(digestOf(rev18Spec[field]), digestOf(rev17Spec[field]), `${field} changed at Revision 18`);
   }
+  /* The archived Revision-19 artifact reproduces its own specification digest. */
+  const archivedRev19OnDisk = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_19_GATE_ARTIFACT), 'utf8')) as any;
+  const rev19Spec = { ...archivedRev19OnDisk };
+  for (const key of [...SPECIFICATION_DIGEST_SCOPE_EXCLUDED, 'digest', 'specificationDigestScope']) delete rev19Spec[key];
+  assert.equal(digestOf(rev19Spec), archivedRev19OnDisk.digest, 'archived Revision-19 gate must reproduce its specification digest');
+  assert.equal(archivedRev19OnDisk.digest, archivedRevision19Gate().digest);
+  assert.equal(archivedRev19OnDisk.supersedes.digest, archivedRev18OnDisk.digest);
   for (const field of ['exitCriteria', 'residualTreatments', 'roles']) {
-    assert.equal(digestOf(live[field]), digestOf(rev18Spec[field]), `${field} changed at Revision 19`);
+    assert.equal(digestOf(rev19Spec[field]), digestOf(rev18Spec[field]), `${field} changed at Revision 19`);
+  }
+  /* Revision 20 appends one sector.technology clause to the `V-12` pass condition and changes nothing else. */
+  const { exitCriteria: liveExit, supersedes: _supersedes, revision: _revision, ...liveRest } = live;
+  for (const field of Object.keys(rev19Spec)) {
+    if (!['exitCriteria', 'supersedes', 'revision'].includes(field)) assert.equal(digestOf(liveRest[field]), digestOf(rev19Spec[field]), `${field} changed at Revision 20`);
+  }
+  for (const [index, criterion] of liveExit.entries()) {
+    const previous = rev19Spec.exitCriteria[index];
+    assert.equal(digestOf({ ...criterion, passCondition: criterion.id === 'V-12' ? previous.passCondition : criterion.passCondition }), digestOf(previous), `${criterion.id} changed at Revision 20`);
+    if (criterion.id === 'V-12') assert.ok(criterion.passCondition.startsWith(`${previous.passCondition} For sector.technology (Gate Revision 20)`), 'V-12 must only be appended to');
   }
   assert.equal(digestOf(live.observationFloors.slice(0, -1)), digestOf(rev18Spec.observationFloors), 'an earlier floor changed at Revision 19');
   assert.equal(live.observationFloors.at(-1).engineId, 'sector.technology');

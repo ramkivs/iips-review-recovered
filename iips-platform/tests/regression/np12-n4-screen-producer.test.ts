@@ -1186,7 +1186,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Auto verification (SS16.649, 2026-12-23, PA-W11-VER-01 Rev 15): sector.auto flipped PENDING_VERIFICATION -> VERIFIED under VR auto-2026-12-23 (VERIFIED WITH LIMITATIONS; carmakers only); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. Nine v3 entries VERIFIED; materials remains PENDING_VERIFICATION.
     // Materials verification (SS16.662, 2026-12-23, PA-W11-VER-01 Rev 18): sector.materials flipped PENDING_VERIFICATION -> VERIFIED under VR materials-2026-12-23 (no limitations carried, PA instruction: single user; every input but reserve life is required, PA-W11-SCORE-08 §7); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All ten v3 entries VERIFIED.
     // Technology v3.0.0 (SS16.665, 2026-12-23, PA-W11-VER-01 Rev 19): sector.technology v3.0.0 enrolled PENDING_VERIFICATION, not live-qualifiable, not routable.
-    approvedBlob: 'd7b5b07ca3f1d37e2dd581f4f9551295c359c10c',
+    // Technology verification (SS16.667, 2026-12-23, PA-W11-VER-01 Rev 20): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All eleven v3 entries VERIFIED.
+    approvedBlob: 'b8d6b5e214698df082a5a094b1e97e18c8b9c328',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
