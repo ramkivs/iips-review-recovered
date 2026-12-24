@@ -880,4 +880,3 @@ The specification is unchanged, so this is not a new revision. `sector.materials
 | — | NOT_APPLICABLE | 4 genuine `IM-006` backlog NOT_APPLICABLE observations (TCI, `transportation`, PA-B4-NA-04). Subsegments exercised: `capital-goods`, `electrical-equipment`, `transportation`. |
 
 - **Posture:** all eleven engines are entered. Gate outcome stays `IN PROGRESS`; `enginesEntered: 11`, `enginesVerified: 0`, `registryEligible: 0`, `routingEligible: 0`, `certified: 0`. Entry is not verification and not a certification.
-
