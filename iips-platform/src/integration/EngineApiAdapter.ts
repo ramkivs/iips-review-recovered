@@ -84,6 +84,8 @@ import { IndustrialsScoreEngineV3, type IndustrialsInputV3 } from '../sector-eng
 import { loadIndustrialsCalibrationV3 } from '../sector-engines/industrials/calibration/IndustrialsCalibrationV3';
 import { IndustrialsDecision } from '../sector-engines/industrials/decision/IndustrialsDecision';
 import { IndustrialsEvidenceV3 } from '../sector-engines/industrials/evidence/IndustrialsEvidenceV3';
+import { TechnologyScoreEngineV3 } from '../sector-engines/technology/scoring/TechnologyScoreEngineV3';
+import { TECHNOLOGY_V3_FIELDS, loadTechnologyCalibrationV3 } from '../sector-engines/technology/calibration/TechnologyCalibrationV3';
 
 import {
   CERTIFIED_ENGINES,
@@ -1231,6 +1233,72 @@ export class IndustrialsEngineV3 implements SectorPlugin {
   onComplete(): void { /* no-op */ }
 }
 
+/**
+ * Technology Sector Plugin v3.0.0 (IES-015, IT services only) — host over `TechnologyScoreEngineV3` and
+ * `technology-calibration-3.0.0`. The scorer reads the subsegment and the NOT_APPLICABLE declaration from the
+ * raw input, refuses any missing field, and applies the leverage cap itself.
+ */
+export class TechnologyEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.technology',
+    sectorFamily: 'Technology',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.technology',
+    sectorFamily: 'Technology',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-015 v3.0' },
+  };
+
+  private readonly calibration = loadTechnologyCalibrationV3();
+  private readonly scoreEngine = new TechnologyScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+    const score = this.scoreEngine.score(raw);
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      finiteMetrics(raw, Object.values(TECHNOLOGY_V3_FIELDS)),
+      { composite: score.composite, ...score.pillars },
+      score.verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict: score.verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: registryVerificationStatusV3(this.identity.engineId),
+        notApplicableFields: [...score.notApplicableFields],
+        omittedPillars: [...score.omittedPillars],
+        overridesApplied: [...score.overridesApplied],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+}
+
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.hospitality': () => new HospitalityEngineV3(),
   'sector.consumer': () => new ConsumerEngineV3(),
@@ -1243,6 +1311,7 @@ const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
   'sector.auto': () => new AutoEngineV3(),
   'sector.telecom': () => new TelecomEngineV3(),
   'sector.industrials': () => new IndustrialsEngineV3(),
+  'sector.technology': () => new TechnologyEngineV3(),
 };
 
 export function makeRegisteredEngineV3(engineId: string): SectorPlugin {

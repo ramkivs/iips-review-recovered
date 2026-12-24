@@ -158,13 +158,13 @@ test('[E2E-029] Sector → CSIP → portfolio DTO → provenance (full product E
 
   // Simulate the executive DTO shape: must carry governed source + freshness + semantics
   const dtoProvenance = {
-    dataSource: 'certified v2.0 platform (CSIP cross-sector engine) over frozen v1.1 Replay Baseline inputs',
+    dataSource: 'v1.0.0 sector engines (not V3-verified) + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs',
     freshness: 'SNAPSHOT' as const,
     calibratedAt: '2026-08-09T00:00:00.000Z',
     transportSemantics: '1:1 mapping; transport transformation != decision transformation',
   };
   assert.equal(dtoProvenance.freshness, 'SNAPSHOT');
-  assert.ok(dtoProvenance.dataSource.includes('certified v2.0 platform'));
+  assert.ok(dtoProvenance.dataSource.includes('not V3-verified'));
 
   // CSIP sectorExposure + decisions are the governed product surface (not invented)
   const exposures = pr.intelligence.sectorExposure;

@@ -200,6 +200,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // Telecom v3.0.0 (local build, 2026-12-23) adds the tenth, for TL-002/TL-006 with TL-007 removed.
     // Industrials v3.0.0 (Wave 4 Order 9 Rev 2 D1, local build 2026-12-23) adds the eleventh: a generation
     // clone of v2.0.0 whose body is deep-equal to industrials-calibration-2.0.0 (loader-enforced; no band change).
+    // Technology v3.0.0 (user decision, 2026-12-23) adds the twelfth, for IT services with no archetype multiplier.
     // All eleven are additive, PENDING_VERIFICATION and uncertified: a calibration decision is not a certification.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
@@ -214,6 +215,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'industrials/industrials-calibration-3.0.0.json',
         'insurance/insurance-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
+        'technology/technology-calibration-3.0.0.json',
         'telecom/telecommunications-calibration-3.0.0.json',
         'utilities/utilities-calibration-3.0.0.json',
       ],
@@ -250,6 +252,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           relativePath.startsWith('utilities/') ||
           relativePath.startsWith('insurance/') ||
           relativePath.startsWith('auto/') ||
+          relativePath.startsWith('technology/') ||
           relativePath.startsWith('telecom/') ||
           relativePath.startsWith('industrials/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
@@ -274,9 +277,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.
           assert.match(authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/, `${path} must cite its own grant authority`);
           assert.match(authority, /PA-W11-SCORE-04/, `${path} must cite the separate score decision`);
-        } else if (relativePath.startsWith('telecom/')) {
-          // Telecom v3.0.0 is a local, user-decided build (2026-12-23): no signed grant instrument exists for
-          // it, so the authority must name the user decision itself and must not invent a PA-/PHASEA- instrument.
+        } else if (relativePath.startsWith('technology/') || relativePath.startsWith('telecom/')) {
+          // Technology and Telecom v3.0.0 are local, user-decided builds (2026-12-23): no signed grant instrument exists for
+          // them, so the authority must name the user decision itself and must not invent a PA-/PHASEA- instrument.
           assert.match(authority, /User decision.*2026-12-23/, `${path} must cite the user decision that authorised it`);
           assert.doesNotMatch(authority, /PA-W11-SCORE|PHASEA-IMPL/, `${path} must not claim an instrument that does not exist`);
         } else if (relativePath.startsWith('industrials/')) {

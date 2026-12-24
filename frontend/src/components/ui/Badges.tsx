@@ -38,8 +38,9 @@ function Badge({ label, symbol, colorVar, testid }: BadgeProps) {
 }
 
 /** Authority badges (constitution-critical): CERTIFIED != AI != PLATFORM. */
+/** Every surface carrying this badge shows v1.0.0 engine output, so the badge names that generation. */
 export function CertifiedBadge() {
-  return <Badge label="CERTIFIED RESULT" symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
+  return <Badge label="CERTIFIED RESULT · v1.0.0, not V3-verified" symbol="✓" colorVar="var(--color-authority-certified)" testid="badge-certified" />;
 }
 export function AiBadge() {
   return <Badge label="AI EXPLANATION" symbol="✦" colorVar="var(--color-authority-ai)" testid="badge-ai" />;

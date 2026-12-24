@@ -8,7 +8,7 @@
  * proven in `v3-industrials-parity.test.ts`):
  *   - registry posture: enrolled PENDING_VERIFICATION under PA-W11-VER-01,
  *     `liveQualificationAllowed: false`, `routingEligible: false`, capabilities
- *     exactly metrics/scoring/calibration; `CERTIFIED_ENGINES_V3` now holds 11;
+ *     exactly metrics/scoring/calibration; `CERTIFIED_ENGINES_V3` now holds 12;
  *   - full-input execution COMPLETED with composite/verdict/pillars IDENTICAL
  *     to the `2.0` route (73.8 / Buy) — the clone must not drift;
  *   - `backlog` NOT_APPLICABLE honoured only for `transportation` (inputs or
@@ -66,8 +66,8 @@ const KEC_SHAPED: Record<string, unknown> = {
   projectRiskExposure: 51.59,
 };
 
-test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; eleven v3 entries', () => {
-  assert.equal(CERTIFIED_ENGINES_V3.length, 11);
+test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; twelve v3 entries', () => {
+  assert.equal(CERTIFIED_ENGINES_V3.length, 12);
   const entry = getEngineEntryV3('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
   assert.equal(entry.engineVersion, '3.0.0');
@@ -80,7 +80,7 @@ test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W1
   assert.equal(entry.routingEligible, false);
 
   const listed = adapter.listEngines('3.0');
-  assert.equal(listed.engines.length, 11);
+  assert.equal(listed.engines.length, 12);
   const listedInd = listed.engines.find((e) => e.engineId === 'sector.industrials')!;
   assert.equal(listedInd.engineVersion, '3.0.0');
   assert.equal(listedInd.verificationStatus, 'VERIFIED');

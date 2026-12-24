@@ -17,6 +17,7 @@ import { EngineApiAdapter } from '../../integration/EngineApiAdapter';
 import type { DatasetContent } from '../fundamentals/types';
 import { TRACKED_ENGINE_PROFILES, canonicalJson, mappingTotals } from '../qualification';
 import { datasetContentDigest, isValidIsoDate, prepareEngineExecution, sha256 } from './inputs';
+import { routeEngine, unknownEngineInSelection, unpublishableV3Result } from './route';
 import type {
   EngineExecutionOutcome,
   EngineExecutionPlan,
@@ -89,6 +90,7 @@ export function versionAwareEngineExecutor(): EngineExecutor {
       engineVersion?: string;
       apiVersion?: string;
       waivedFields?: readonly string[];
+      notApplicableFields?: readonly string[];
     }): EngineExecutionOutcome {
       const response = adapter.execute({
         apiVersion: request.apiVersion ?? apiVersionForEngineVersion(request.engineVersion ?? '1.0.0'),
@@ -96,6 +98,7 @@ export function versionAwareEngineExecutor(): EngineExecutor {
         requestId: request.requestId,
         inputs: { ...request.inputs },
         ...(request.waivedFields !== undefined && request.waivedFields.length > 0 ? { waivedFields: [...request.waivedFields] } : {}),
+        ...(request.notApplicableFields === undefined ? {} : { notApplicableFields: [...request.notApplicableFields] }),
       });
       return Object.freeze({
         state: response.state,
@@ -108,6 +111,11 @@ export function versionAwareEngineExecutor(): EngineExecutor {
       });
     },
   });
+}
+
+/** The frozen 1.0 path, unless the request names a version or a profile set; then dispatch follows the plan. */
+function defaultExecutor(request: Pick<PortfolioExecutionRequest, 'profiles' | 'engineVersions'>): EngineExecutor {
+  return request.profiles === undefined && request.engineVersions === undefined ? certifiedEngineExecutor() : versionAwareEngineExecutor();
 }
 
 const EMPTY_FIELDS = Object.freeze([]) as readonly { readonly field: string; readonly outcome: string; readonly codes: readonly string[] }[];
@@ -225,6 +233,8 @@ function executionRecord(
     inputs: plan.inputs,
     inputLineage: plan.inputLineage,
     omittedInputs: plan.omittedInputs,
+    ...(plan.notApplicableFields === undefined ? {} : { notApplicableFields: plan.notApplicableFields }),
+    ...(plan.waivedFields === undefined ? {} : { waivedFields: plan.waivedFields }),
     output: Object.freeze({
       state: outcome.state,
       verdict: outcome.verdict ?? null,
@@ -260,16 +270,44 @@ export function executeIssuerEngine(request: {
   readonly policy?: PortfolioExecutionRequest['policy'];
   readonly profiles?: PortfolioExecutionRequest['profiles'];
   readonly executor?: EngineExecutor;
+  readonly engineVersions?: PortfolioExecutionRequest['engineVersions'];
 }): ExecuteIssuerResult {
   const { content, issuerId, asOf, portfolio, holding } = request;
 
+  if (request.profiles !== undefined && request.engineVersions !== undefined) {
+    return {
+      record: null,
+      refusal: makeRefusal('ENGINE_VERSION_UNKNOWN', 'Both `profiles` and `engineVersions` were given, so the engine version is ambiguous.', { issuerId, holdingIndex: holding.holdingIndex }),
+    };
+  }
+  const selection = request.engineVersions ?? {};
+  const unknownEngine = unknownEngineInSelection(selection);
+  if (unknownEngine !== null) {
+    return {
+      record: null,
+      refusal: makeRefusal('ENGINE_VERSION_UNKNOWN', `A version was selected for '${unknownEngine}', which is not a registered engine.`, {
+        issuerId,
+        holdingIndex: holding.holdingIndex,
+      }),
+    };
+  }
+  // A sector has one engine id across versions. An issuer or sector with none is refused by name below.
+  const sector = content.issuers.find((candidate) => candidate.issuerId === issuerId)?.sector;
+  const sectorEngineId = TRACKED_ENGINE_PROFILES.find((profile) => profile.sectorFamily === sector)?.engineId;
+  // A caller that supplies its own `profiles` has chosen the generation itself, so there is nothing to route.
+  const route = sectorEngineId === undefined || request.profiles !== undefined ? null : routeEngine(sectorEngineId, selection);
+  if (route !== null && !route.ok) {
+    return { record: null, refusal: makeRefusal(route.code, route.detail, { issuerId, holdingIndex: holding.holdingIndex, engineId: sectorEngineId }) };
+  }
+
+  const profiles = request.profiles ?? route?.profiles;
   const plan = prepareEngineExecution({
     content,
     issuerId,
     asOf,
     ...(request.expectedDatasetDigest === undefined ? {} : { expectedDatasetDigest: request.expectedDatasetDigest }),
     ...(request.policy === undefined ? {} : { policy: request.policy }),
-    ...(request.profiles === undefined ? {} : { profiles: request.profiles }),
+    ...(profiles === undefined ? {} : { profiles }),
   });
   if (plan.kind === 'REFUSED') {
     return { record: null, refusal: makeRefusal(plan.refusal.code, plan.refusal.detail, { ...plan.refusal, holdingIndex: holding.holdingIndex }) };
@@ -281,7 +319,7 @@ export function executeIssuerEngine(request: {
     return { record: null, refusal: makeRefusal(binding.code, binding.detail, { issuerId, holdingIndex: holding.holdingIndex, engineId: plan.engineId }) };
   }
 
-  const executor = request.executor ?? certifiedEngineExecutor();
+  const executor = request.executor ?? defaultExecutor(request);
   let outcome: EngineExecutionOutcome;
   try {
     outcome = executor.execute({
@@ -291,6 +329,7 @@ export function executeIssuerEngine(request: {
       engineVersion: plan.engineVersion,
       apiVersion: apiVersionForEngineVersion(plan.engineVersion),
       ...(plan.waivedFields === undefined ? {} : { waivedFields: plan.waivedFields }),
+      ...(plan.notApplicableFields === undefined ? {} : { notApplicableFields: plan.notApplicableFields }),
     });
   } catch (error) {
     return {
@@ -307,6 +346,18 @@ export function executeIssuerEngine(request: {
     return {
       record: null,
       refusal: makeRefusal('ENGINE_EXECUTION_FAILED', `The engine returned ${outcome.state}${outcome.reason === undefined ? '' : `: ${outcome.reason}`}; no output is published.`, {
+        issuerId,
+        holdingIndex: holding.holdingIndex,
+        engineId: plan.engineId,
+      }),
+    };
+  }
+
+  const unpublishable = route?.engineVersion === '3.0.0' ? unpublishableV3Result(outcome) : null;
+  if (unpublishable !== null) {
+    return {
+      record: null,
+      refusal: makeRefusal('ENGINE_RESULT_NOT_VERIFIED', `No output is published: ${unpublishable}.`, {
         issuerId,
         holdingIndex: holding.holdingIndex,
         engineId: plan.engineId,
@@ -347,7 +398,7 @@ export function executePortfolioEngines(request: PortfolioExecutionRequest): Por
   const executions: EngineExecutionRecord[] = [];
   const holdings: HoldingExecutionLineage[] = [];
   const contentDigest = datasetContentDigest(content);
-  const executor = request.executor ?? certifiedEngineExecutor();
+  const executor = request.executor ?? defaultExecutor(request);
 
   const portfolioRefusal = (code: ExecutionRefusalCode, detail: string): PortfolioExecutionReport => {
     refusals.push(makeRefusal(code, detail));
@@ -401,6 +452,7 @@ export function executePortfolioEngines(request: PortfolioExecutionRequest): Por
       executor,
       ...(request.datasetVersion === undefined ? {} : { datasetVersion: request.datasetVersion }),
       ...(request.policy === undefined ? {} : { policy: request.policy }),
+      ...(request.engineVersions === undefined ? {} : { engineVersions: request.engineVersions }),
       ...(request.profiles === undefined ? {} : { profiles: request.profiles }),
     });
 

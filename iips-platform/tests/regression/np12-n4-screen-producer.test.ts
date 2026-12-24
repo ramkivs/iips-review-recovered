@@ -1187,7 +1187,9 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Materials verification (SS16.662, 2026-12-23, PA-W11-VER-01 Rev 18): sector.materials flipped PENDING_VERIFICATION -> VERIFIED under VR materials-2026-12-23 (no limitations carried, PA instruction: single user; every input but reserve life is required, PA-W11-SCORE-08 §7); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable. All ten v3 entries VERIFIED.
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2, re-pinned at C5): sector.industrials v3.0.0 enrolled PENDING_VERIFICATION under PA-W11-VER-01 (registration, not verification). PR #902 resolution (2026-12-24, Gate Rev 19 / A13 Rev 23): sector.industrials enrolled in the gate, NOT ENTERED; this entry is unchanged — liveQualificationAllowed/routingEligible stay false. Posture unchanged: zero CERTIFIED, zero routable.
     // Industrials verification (SS16.675, 2026-12-24, PA-W11-VER-01 Rev 20): sector.industrials flipped PENDING_VERIFICATION -> VERIFIED under VR industrials-2026-12-24 (VERIFIED WITH LIMITATIONS; LIM-INDUSTRIALS-SINGLE-SCORE / LIM-INDUSTRIALS-LEVERAGE-FLAT / LIM-INDUSTRIALS-SAME-READER / LIM-INDUSTRIALS-STUB-AND-BASIS carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
-    approvedBlob: '257b6ba0544ebfe8cb53aa70f65358ca059c43fa',
+    // Technology v3.0.0 (SS16.678, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology v3.0.0 enrolled PENDING_VERIFICATION, not live-qualifiable, not routable.
+    // Technology verification (SS16.680, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All twelve v3 entries VERIFIED.
+    approvedBlob: '02b7752de535425e68de53a1cf8f3087c9287ca5',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1201,7 +1203,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Auto verification (SS16.649, 2026-12-23): a supplier result keeps PENDING_VERIFICATION because the record covers carmakers only. A v3 host may lower the reported status, never raise it; no score changes.
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2 + C5, re-pinned at C5): IndustrialsEngineV3 host added and 'sector.industrials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0' (incl. top-level waivedFields merge for sector.industrials); C5 adds IndustrialsEvidenceV3 emission so the host satisfies the Screen producer GDS-09 evidenceRef rule under the governed opt-in. The 1.0/2.0 routes are unchanged; posture unchanged: zero CERTIFIED, zero routable, no silent fallback.
     // Materials v3 app switch (2026-12-24): MaterialsEngineV3 now emits an inline evidence package (GDS-09, mirroring the Industrials v3 host) so the governed Screen producer accepts a v3 Materials member when a caller's registry resolves sector.materials at 3.0.0. Scores, pillars and posture unchanged; zero CERTIFIED, zero routable.
-    approvedBlob: '4e77f2f5f90776025315035ea9bd027f5352b4da',
+    // Technology v3.0.0 (SS16.678, 2026-12-23): TechnologyEngineV3 host added and registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
+    approvedBlob: '7e6be6457df82aec753075869740aa60fc129dae',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1393,6 +1396,13 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '35a7f9179111694b49df4b03b1b64e43bb32ec60',
   'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
     '1acac6f71d854004b1b991cdb32c28d362f5390c',
+  // Technology v3.0.0 (user decision, 2026-12-23): Revision 25 admits three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts':
+    'd5aa31b156b49343c668bc2d7b18a821a515f2d4',
+  'iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts':
+    '79030cf1159879284b792a4901545450964dd716',
+  'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json':
+    '857189d86ce4cf95747a82ded8e84c5ec06f46b1',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1442,7 +1452,7 @@ function assertA13Policy(policy: A13Policy): void {
    * The assertion is not a literal the guard trusts blindly: A13_W11_A13_V3_MANIFEST is derived from the
    * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
    * revision that silently kept a stale count still fails. */
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 35, 'PA-W11-A13-V3-MANIFEST Revision 23 admits the Industrials v3.0.0 generation — 31 Revision 22 paths plus four Industrials files');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 38, 'PA-W11-A13-V3-MANIFEST Revision 25 admits the Technology v3.0.0 generation — 35 Revision 24 paths plus three Technology files');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

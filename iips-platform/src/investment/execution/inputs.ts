@@ -238,12 +238,15 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     .filter((field) => field.requirement === 'REQUIRED' && field.outcome === 'NOT_APPLICABLE')
     .filter((field) => {
       const mapping = profile.fields.find((candidate) => candidate.field === field.field);
-      return mapping === undefined || mapping.applicability.kind !== 'SUBSECTOR' || mapping.applicability.engineOmissionSafety !== 'SAFE_RENORM_OR_IGNORED';
+      if (mapping === undefined || mapping.applicability.kind === 'ALWAYS') return true;
+      // Only a v3.0.0 scorer can be told that a field is absent for a reason other than the issuer's subsegment.
+      if (mapping.applicability.kind !== 'SUBSECTOR' && profile.engineVersion !== '3.0.0') return true;
+      return mapping.applicability.engineOmissionSafety !== 'SAFE_RENORM_OR_IGNORED';
     });
   if (unsafeNotApplicable.length > 0) {
     return refused(
       'ENGINE_INPUT_UNAUTHORIZED',
-      `${profile.engineId} resolved required input(s) [${unsafeNotApplicable.map((field) => field.field).join(', ')}] to NOT_APPLICABLE, which cannot be safely omitted on v1.0.0 without triggering neutral defaults, NaN arithmetic, or errors (CR-5).`,
+      `${profile.engineId} resolved required input(s) [${unsafeNotApplicable.map((field) => field.field).join(', ')}] to NOT_APPLICABLE, which cannot be safely omitted on v${profile.engineVersion} without triggering neutral defaults, NaN arithmetic, or errors (CR-5).`,
       {
         issuerId,
         engineId: profile.engineId,
@@ -273,6 +276,14 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
   const waivedFields = engine.fields
     .filter((field) => field.outcome === 'WAIVED')
     .map((field) => field.field);
+  // Earlier versions are not told, and their digests must not change.
+  const notApplicableFields =
+    profile.engineVersion !== '3.0.0'
+      ? []
+      : engine.fields
+          .filter((field) => field.requirement === 'REQUIRED' && field.outcome === 'NOT_APPLICABLE')
+          .map((field) => field.field)
+          .sort();
   const omittedInputs: OmittedInput[] = engine.fields
     .filter((field) => field.outcome !== 'RESOLVED')
     .map((field) =>
@@ -296,6 +307,7 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
       // A waived preparation is a different execution than an identical-valued unwaived one; the digest
       // says so. Absent when nothing was waived, keeping unwaived digests byte-identical.
       ...(waivedFields.length === 0 ? {} : { waivedFields }),
+      ...(notApplicableFields.length === 0 ? {} : { notApplicableFields }),
     }),
   )}`;
 
@@ -319,6 +331,7 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     inputLineage: Object.freeze(inputLineage),
     omittedInputs: Object.freeze(omittedInputs),
     ...(waivedFields.length === 0 ? {} : { waivedFields: Object.freeze(waivedFields) }),
+    ...(notApplicableFields.length === 0 ? {} : { notApplicableFields: Object.freeze(notApplicableFields) }),
   });
 }
 

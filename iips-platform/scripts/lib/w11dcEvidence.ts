@@ -59,6 +59,10 @@ import { loadTelecomCalibrationV3 } from '../../src/sector-engines/telecom/calib
  * Its authority is cited in `governance.authority`, like the Wave-3 generations. */
 import { IndustrialsScoreEngineV3 } from '../../src/sector-engines/industrials/scoring/IndustrialsScoreEngineV3';
 import { loadIndustrialsCalibrationV3 } from '../../src/sector-engines/industrials/calibration/IndustrialsCalibrationV3';
+import { TechnologyScoreEngine } from '../../src/sector-engines/technology/scoring/TechnologyScoreEngine';
+import { TechnologyScoreEngineV3 } from '../../src/sector-engines/technology/scoring/TechnologyScoreEngineV3';
+import { loadTechnologyCalibration } from '../../src/sector-engines/technology/calibration/TechnologyCalibration';
+import { loadTechnologyCalibrationV3 } from '../../src/sector-engines/technology/calibration/TechnologyCalibrationV3';
 import { MaterialsScoreEngineV3 } from '../../src/sector-engines/materials/scoring/MaterialsScoreEngineV3';
 import { loadMaterialsCalibrationV3 } from '../../src/sector-engines/materials/calibration/MaterialsCalibrationV3';
 import { loadEnergyCalibrationV3 } from '../../src/sector-engines/energy/calibration/EnergyCalibrationV3';
@@ -1181,6 +1185,17 @@ const INDUSTRIALS_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'IM-012', field: 'projectRiskExposure', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 80] },
 ];
 
+const TECHNOLOGY_FAMILIES: readonly FamilySpec[] = [
+  { metricId: 'TM-001', field: 'ebitdaMargin', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-10, 50] },
+  { metricId: 'TM-002', field: 'revenueGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-20, 50] },
+  { metricId: 'TM-003', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 8] },
+  { metricId: 'TM-004', field: 'evRevenue', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0.5, 30] },
+  { metricId: 'TM-005', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-10, 15] },
+  { metricId: 'TM-008', field: 'grossMargin', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  { metricId: 'TM-010', field: 'customerConcentration', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 100] },
+  { metricId: 'TM-011', field: 'capexIntensity', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 60] },
+];
+
 /* Materials has two subsegment-banded metrics. The family matrix probes their steel ladders (the base
  * observation is a steel issuer, and the id says so); the other subsegment ladders are probed by the
  * defect check, AC-10. */
@@ -1240,6 +1255,9 @@ interface Wave3Descriptor {
   /** Telecom's zero-NA rules refuse every NOT_APPLICABLE declaration: AC-06 probes the refusal instead
    * of a renormalisation path. */
   readonly naRefused?: boolean;
+  /** Technology requires one fixed NOT_APPLICABLE declaration and omits no pillar: AC-06 runs this probe
+   * as well as recomputing the composite of each `naCases` entry. */
+  readonly naProbe?: (run: Wave3RunFn, baseInput: Record<string, unknown>) => { pass: boolean; detail: string };
   readonly defectProbe: (run: Wave3RunFn, baseInput: Record<string, unknown>, baseRaw: Record<string, unknown>) => { pass: boolean; detail: string };
 }
 
@@ -1326,6 +1344,7 @@ function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
 
   /* A zero-NA engine (Telecom) has no renormalisation path to probe: AC-06 instead proves the
    * declaration itself is refused fail-closed, and that an empty declaration scores identically. */
+  const naProbe = d.naProbe?.(run, d.baseInput) ?? null;
   const naRefusalProbe = d.naRefused === true ? (() => {
     let refused = false;
     try {
@@ -1380,10 +1399,10 @@ function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
       'NOT_APPLICABLE semantics and renormalisation',
       d.naRefused === true
         ? naRefusalProbe === true ? 'PASS' : 'FAIL'
-        : renormalisationOk && naPaths.length === d.naCases.length && d.naCases.length > 0 ? 'PASS' : 'FAIL',
+        : renormalisationOk && naPaths.length === d.naCases.length && d.naCases.length > 0 && naProbe?.pass !== false ? 'PASS' : 'FAIL',
       d.naRefused === true
         ? `zero-NA rules: a NOT_APPLICABLE declaration is refused fail-closed and an empty declaration scores identically to the base observation: ${naRefusalProbe === true}`
-        : `${d.naCases.length} governed NOT_APPLICABLE path(s) (${d.naCases.map((c) => c.dropped.join('+')).join('; ')}); composite recomputed from the returned pillars over the applicable weights`,
+        : `${d.naCases.length} governed NOT_APPLICABLE path(s) (${d.naCases.map((c) => c.dropped.join('+')).join('; ')}); composite recomputed from the returned pillars over the applicable weights${naProbe === null ? '' : `; ${naProbe.detail}`}`,
     ),
     criterion(
       'AC-07',
@@ -2088,6 +2107,73 @@ function industrialsDescriptor(): Wave3Descriptor {
   };
 }
 
+function technologyDescriptor(): Wave3Descriptor {
+  const TM_BASE: Record<string, unknown> = {
+    subsegment: 'it-services',
+    notApplicableFields: ['nrr', 'recurringRevenuePct'],
+    ebitdaMargin: 24, revenueGrowth: 8, debtEbitda: 0.5, evRevenue: 14, fcfYield: 5, grossMargin: 34, customerConcentration: 20, capexIntensity: 3,
+  };
+  const refuses = (run: Wave3RunFn, input: Record<string, unknown>, prefix: string): boolean => {
+    try {
+      run(input, {});
+      return false;
+    } catch (error) {
+      return String((error as Error).message).startsWith(prefix);
+    }
+  };
+  return {
+    engineId: 'sector.technology',
+    engineClass: 'TechnologyScoreEngineV3',
+    engineFile: 'iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts',
+    calibrationFile: 'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json',
+    authorityInstrument: 'User decision, 2026-12-23',
+    families: TECHNOLOGY_FAMILIES,
+    build: () => {
+      const calibration = loadTechnologyCalibrationV3();
+      const engine = new TechnologyScoreEngineV3(calibration);
+      const run = (input: Record<string, unknown>, raw: Record<string, unknown>): Wave3Run => {
+        const result = engine.score({ ...input, ...raw });
+        return {
+          pillars: { ...result.pillars },
+          composite: result.composite,
+          notApplicableFields: [...result.notApplicableFields],
+          raw: result,
+        };
+      };
+      return { calibration: calibration as never, run };
+    },
+    baseInput: TM_BASE,
+    baseRaw: {},
+    weightsFor: (_input, calibration) => ({ ...(calibration as unknown as { weights: Record<string, number> }).weights }),
+    weightProfiles: (calibration) => [{
+      profile: 'weights',
+      sum: round(Object.values((calibration as unknown as { weights: Record<string, number> }).weights).reduce((s, w) => s + w, 0), 6),
+    }],
+    naCases: [{ dropped: ['nrr', 'recurringRevenuePct'], input: TM_BASE, raw: {} }],
+    naProbe: (run, baseInput) => {
+      const pass =
+        refuses(run, { ...baseInput, notApplicableFields: undefined }, 'na-guard-required') &&
+        refuses(run, { ...baseInput, notApplicableFields: ['nrr'] }, 'na-guard-required') &&
+        refuses(run, { ...baseInput, notApplicableFields: ['nrr', 'recurringRevenuePct', 'grossMargin'] }, 'unauthorized-na-field') &&
+        refuses(run, { ...baseInput, nrr: 110 }, 'na-field-value-contradiction') &&
+        TECHNOLOGY_FAMILIES.every(({ field }) => refuses(run, { ...baseInput, [field]: undefined }, 'missing-or-invalid required field'));
+      return { pass, detail: `no pillar is omitted; an absent, partial, extended or contradicted declaration and each missing scored input are refused: ${pass}` };
+    },
+    defectProbe: (run: Wave3RunFn, baseInput, baseRaw) => {
+      const input = { ...baseInput, customerConcentration: 60, capexIntensity: 40 };
+      const v1 = new TechnologyScoreEngine(loadTechnologyCalibration());
+      const before = (archetype: string): number => v1.score({ ...input, archetype } as never, 'it-services', archetype).composite;
+      const [project, managed, neutral] = [before('services-project'), before('managed-services'), before('hybrid')];
+      const after = ['services-project', 'managed-services', 'hybrid'].map((archetype) => run({ ...input, archetype }, baseRaw).composite);
+      const pass = project !== managed && after.every((composite) => composite === neutral);
+      return {
+        pass,
+        detail: `one set of figures: v1.0.0 composite ${project} as services-project, ${managed} as managed-services, ${neutral} as hybrid; v3.0.0 ${[...new Set(after)].join(' / ')} whatever the archetype`,
+      };
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Assembly                                                            */
 /* ------------------------------------------------------------------ */
@@ -2107,6 +2193,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     wave3Evidence(autoDescriptor()),
     wave3Evidence(telecomDescriptor()),
     wave3Evidence(industrialsDescriptor()),
+    wave3Evidence(technologyDescriptor()),
   ];
 
   const allCriteria = engines.flatMap((engine) => engine.criteria);
@@ -2151,7 +2238,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
     classification:
       'ACCEPTANCE AND VERIFICATION EVIDENCE — PREPARATION ONLY. Established, verified and evidenced do not equal certified: no gate is passed here and no engine status changes.',
     nonClaims: [
-      'Not a certification: none of the nine engines in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.',
+      'Not a certification: no engine in this matrix is certified; a VERIFIED registry posture is granted by the gate process through a verification record, never by this evidence.',
       'Not a registry event: every v3.0.0 engine here was first registered at PENDING_VERIFICATION under PA-W11-VER-01 with liveQualificationAllowed false; registration is not routing, and no entry here is routable.',
       'Not a qualification: no real issuer dataset has produced a resolved value for any of the eight inputs (operatingMetricRecords: 0).',
       'Not a methodology change: no row in qualification/mapping.ts, no derivation and no dataset schema is touched by this evidence.',
@@ -2174,6 +2261,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       { input: 'auto::AU-002', pa: 'PA-B4-CAL-055 with PA-W11-SCORE-09', before: 'any realistic capacity utilisation scored 90 on the v1.0.0 <5 / 5-7 / 7-10 / >=10 bands', after: 'a 50% utilisation scores 40 on <60 / 60-75 / 75-85 / >=85', note: 'the bands are those of v2.0.0' },
       { input: 'auto::AU-007', pa: 'PA-PH-A-18 with PA-W11-SCORE-09', before: 'a dealer count scored at 40% of profitability', after: 'not read; profitability is AU-004', note: 'v1.0.0/v2.0.0 still read it' },
       { input: 'auto::AU-008', pa: 'PA-W11-SCORE-09', before: 'a negative leverage scored 90 (v2.0.0)', after: 'refused; zero is valid', note: 'no band changed' },
+      { input: 'technology::archetype', pa: 'User decision, 2026-12-23', before: 'a label for the business model multiplied the risk weight by 0.85 to 1.2, so the same figures gave different composites', after: 'not read', note: 'v1.0.0 still reads it' },
       { input: 'energy::fcfYield', pa: 'PA-PH-A-03 §9.1(7)', before: 'fcfYield read through EM-006-production-growth (v1.0.0/v2.0.0)', after: 'capitalEfficiency banded on EM-FCF-YIELD; growth pillar independent of fcfYield', note: 'a cash-yield was scored with a production-growth table' },
     ],
     residualScopeFlags: [
@@ -2407,6 +2495,9 @@ export function buildScoreLadder(): ScoreLadder {
     }),
     describe('sector.industrials', 'IndustrialsScoreEngineV3', 'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json', loadIndustrialsCalibrationV3() as never, INDUSTRIALS_FAMILIES, {
       authorityInstrument: 'User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23',
+    }),
+    describe('sector.technology', 'TechnologyScoreEngineV3', 'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json', loadTechnologyCalibrationV3() as never, TECHNOLOGY_FAMILIES, {
+      authorityInstrument: 'User decision, 2026-12-23',
     }),
   ];
 
@@ -2774,6 +2865,13 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance PENDING_VERIFICATION with liveQualificationAllowed false and certified false',
   'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
     'Industrials v3.0.0 evidence package builder (clone of IndustrialsEvidenceV2 with v3.0.0 stamps): the v3 host emissions satisfy the Screen producer GDS-09 authoritative evidenceRef rule under the governed opt-in',
+  // Technology v3.0.0 (user decision, 2026-12-23): Revision 25 admits three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/technology/scoring/TechnologyScoreEngineV3.ts':
+    'Technology v3.0.0, IT services only: archetype not read; every scored input required; TM-006 and TM-007 must be declared NOT_APPLICABLE; v1.0.0 bands and pillar weights preserved',
+  'iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts':
+    'Technology v3.0.0 typed loader: refuses any profile that does not declare exactly the eight families, or that reinstates the archetype multiplier',
+  'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json':
+    'Technology v3.0.0 calibration declaration: eight v1.0.0 ladders, pillar weights and leverage alert; no archetype multiplier',
 });
 
 /* ------------------------------------------------------------------ */
@@ -3708,6 +3806,62 @@ export function buildPinManifestCurrentV24(): PinManifestRev5 {
       'accompanies PA-W11-VER-01 Gate Revision 20 (sector.industrials E-06 entered on 12 frozen real-issuer observations under dataset 68e14c5f055f6a16c78649d1ccdc0d211f3b193e537d2192384b282367dc395b; GOV-WAIVER-03 waives IM-008 to 2027-12-24; eleven engines enrolled, eleven entered; Revision 19 archived byte-for-byte)',
       'Revision 23 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev19-2026-12-24/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves by this manifest',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+export function buildPinManifestCurrentV25(): PinManifestRev5 {
+  /* The digest of record is READ from the frozen Revision 24 artifact, never typed. */
+  const REV24_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 25 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV21' as const,
+    date: EVIDENCE_DATE,
+    status: 'MEMBERSHIP — TECHNOLOGY V3.0.0 ADMITTED / PA-W11-VER-01 REV 21 / ACCEPTANCE REV 17' as const,
+    supersedes: {
+      digest: REV24_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/v3-a13-pin-manifest-rev24.json',
+      workItem: 'W11-DE-PA-W11-VER-01-REV20',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: 'ef9ec88' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-24)',
+      'no change to the 35 pinned paths of Revision 24: they are byte-identical',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no engine is certified, verified, qualified or routable by this manifest: registry posture moves only through verification records under the gate',
+    ],
+    appliedChanges: [
+      'Revision 25 adds the three Technology v3.0.0 paths (35 -> 38) and moves no earlier blob',
+      'issued as the companion manifest to Acceptance Evidence Revision 17 and Ratified Score Ladder Revision 15 under docs/integration/artifacts/w11-de-pa-w11-ver-01-rev21-2026-12-24/',
+      'accompanies PA-W11-VER-01 Gate Revision 21 (twelve engines entered; Revision 20 archived byte-for-byte)',
+      'Revision 24 remains frozen at docs/integration/artifacts/w11-de-pa-w11-ver-01-rev20-2026-12-24/ and is never rewritten',
     ],
   };
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;

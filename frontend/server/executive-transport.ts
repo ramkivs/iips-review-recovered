@@ -343,7 +343,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engines + CSIP) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -396,7 +396,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engines + CSIP) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -439,7 +439,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: 'certified v2.0 platform (CSIP NormalizedHolding quality/valuation + certified engine outputs) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -554,7 +554,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: 'certified v2.0 platform (CSIP cross-sector engine) over frozen v1.1 Replay Baseline inputs',
+      dataSource: 'v1.0.0 sector engines (not V3-verified), Materials & Metals on v3.0.0 + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -595,7 +595,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
     provenance: {
       dataSource: d.engineVersion === '3.0.0'
         ? 'certified v3.0.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs'
-        : 'certified v2.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs',
+        : `v${d.engineVersion ?? '1.0.0'} sector engine (not V3-verified) over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -608,22 +608,10 @@ const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
 import { EngineApiAdapter, MaterialsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { engineRequestFromBody } from './engine-request';
+export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry } from '../../iips-platform/src/integration/EngineRegistry';
 const engineApi = new EngineApiAdapter();
-
-/**
- * Default apiVersion for direct engine dispatch when the caller does not specify one.
- * Materials & Metals defaults to '3.0' (the VERIFIED v3.0.0 host; owner instruction
- * 2026-12-24); every other engine keeps the historic '1.0' default. An explicit
- * apiVersion is always honoured — there is no cross-generation fallback.
- */
-export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
-  [MATERIALS_ENGINE_ID]: '3.0',
-};
-
-export function resolveEngineApiVersion(engineId: string, requested?: string): string {
-  return requested ?? ENGINE_DEFAULT_API_VERSION[engineId] ?? '1.0';
-}
 
 export function buildGovernedUniverseProvider(): import('./watchlists/watchlists-transport').GovernedUniverseProvider {
   return {
@@ -1371,12 +1359,7 @@ const server = http.createServer(async (req, res) => {
               if (bodyEngineId !== pathEngineId) {
                 res.writeHead(400); res.end(JSON.stringify({ error: 'engineId mismatch between path and body' })); return;
               }
-              const result = engineApi.execute({
-                apiVersion: resolveEngineApiVersion(pathEngineId, typeof body.apiVersion === 'string' ? body.apiVersion : undefined),
-                engineId: pathEngineId,
-                requestId: (body.requestId as string) ?? `req-${Date.now()}`,
-                inputs: (body.inputs as Record<string, unknown>) ?? {},
-              });
+              const result = engineApi.execute(engineRequestFromBody(pathEngineId, body));
               if (result.state === 'DENIED') { res.writeHead(404); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
               if (result.state === 'FAILED') { res.writeHead(400); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
               res.writeHead(200); res.end(JSON.stringify(result));

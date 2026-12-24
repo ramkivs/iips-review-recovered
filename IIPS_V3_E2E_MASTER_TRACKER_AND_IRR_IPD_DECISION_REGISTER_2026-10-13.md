@@ -30208,3 +30208,65 @@ Next free line: §16.659 (on this branch line; main already at §16.662 — renu
 - **Battery (final tree, all PASS):** `w11-de-check` **132**; `w11-dc-check` **96**; `w11-dd-check` **243**; regression **980/980** (979 + the new SS16.675 VR test; de-gate 63, np12 54, dc-acceptance 58, dg 19); integration **130**; investment **2711 pass / 0 fail** (1 skipped); `tsc --noEmit` PASS. Industrials enrolment under PA-W11-VER-01 is complete: entered at Revision 20 (§16.674), verified at §16.675 — **not certified, not live-qualifiable, not routable**.
 
 Next free line: §16.676.
+
+<!-- Technology sections renumbered at the merge (2026-12-24): old 16.663-16.668 are 16.676-16.681; see 16.682. -->
+## 16.676 — Technology (IES-015): v1.0.0 isolated, IT services filings read (PA session replies, 2026-12-23)
+
+- v1.0.0 is labelled superseded in the registry and API text, and tests pin its isolation from the V3 engines. No engine, calibration or score changes.
+- Filings: 12 company-years (Infosys, Persistent, HCLTech and Tech Mahindra, FY24–FY26) are read from 32 hashed files on `evidence/technology-intake-raw` (`d4a6f5d3`): 12 annual reports, 3 price files and 17 results releases. All 212 printed figures match a second, scripted read by the same agent. Figures: `evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/technology-extraction.json`; check: `iips-platform/scripts/w11-ev-technology-intake-check.ts`.
+- PA decisions: company results releases are accepted for top-10 customer share and gross margin; R&D intensity is left out of the IT services score, being incomplete for nine of the twelve company-years.
+- Every input for the IT services score is present for all 12. Tech Mahindra publishes its top-10 share by quarter only, so FY25 and FY26 are recorded as upper bounds (24.72 and 24.56), below the threshold of 25.
+- Open: `TM-003` (debt/EBITDA) and `TM-011` (capex) fall in one band for all 12, and `TM-006` (recurring revenue) and `TM-007` (NRR) are not disclosed by any of the four. Nothing is scored, frozen or entered at the gate.
+
+## 16.677 — Technology (IES-015) v3.0.0 scoring rules built, not registered (PA session replies, 2026-12-23)
+
+- PA decisions: IT services only; the archetype multiplier is removed. Four waivers, expiring 2027-12-23: `TM-003` (debt/EBITDA) and `TM-011` (capex) stay scored although the 12 company-years sit in one band; `TM-006` (recurring revenue) and `TM-007` (NRR) are not applicable and left out. The gate check does not read these waivers yet.
+- Built: `TechnologyScoreEngineV3`, its loader and `technology-calibration-3.0.0.json`. No threshold, score or pillar weight is new. Over all 65,536 band combinations the score and verdict equal v1.0.0 with a multiplier of 1.0.
+- Missing inputs, other subsegments, negative debt/EBITDA and an EV/EBITDA of zero or less are refused; v1.0.0 scored them.
+- Quality is now gross margin alone and growth is revenue growth alone, so gross margin carries 37.5 % of the composite; crossing its threshold of 30 moves a score by 7.5 points.
+- The 12 company-years score 53.9 (Tech Mahindra FY24, Hold) to 69.1 (Infosys FY26, Accumulate): `iips-platform/scripts/w11-ev-technology-scores.ts`.
+- Nothing is frozen, registered or entered at the gate. The three new files are pinned in the A13 guard outside the manifest until it admits them.
+
+## 16.678 — Technology (IES-015) v3.0.0 frozen, registered and entered at the gate, not verified (PA session reply "yes proceed", 2026-12-23)
+
+- PA decision: gross margin keeps 37.5 % of the composite; the 12 company-years are frozen; the engine is registered as unverified with live qualification and routing off.
+- Frozen: Infosys, Persistent, HCLTech and Tech Mahindra, FY24 to FY26, dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1`. The scores are those of §16.677. Every printed figure (212) was read twice with no mismatch; both reads are the agent's own.
+- Registered: `sector.technology` 3.0.0, `PENDING_VERIFICATION`, answering only on `apiVersion '3.0'`. v1.0.0 still answers 1.0 and is still what runs by default.
+- `PA-W11-VER-01` moves to Gate Revision 21, digest `b85898bba408893a8dbb1db0cb716c107320397f4ec030f53e0b14a5d3533cc2` (Revision 20 archived): one floor and one IT-services-only rule added, and the check now reads the `TM-003` and `TM-011` waivers. No exit criterion changes. Acceptance Revision 17 is 132/132; manifest Revision 25 pins 38 files.
+- Twelve engines are entered. The set holds exactly the 12 observations the floor asks for, so losing one record would take the engine back out. This entry verifies nothing.
+
+## 16.679 — Technology (IES-015) v3.0.0 verification checks run, Gate Revision 21 (user reply "yes, start P4", 2026-12-23)
+
+- User decision: a score may rise against v1.0.0 only because the archetype multiplier is removed. `V-12` gains a `sector.technology` clause saying so; It is part of Gate Revision 21 (§16.678).
+- Checks: `iips-platform/scripts/w11-ev-technology-probes.ts` and `w11-ev-technology-second-read.py`; output under `docs/integration/artifacts/w11-ev-technology-e06-2026-12-23/`. All 205 printed figures behind the scores and all 12 closing prices were found again in the filings, and all 96 inputs rebuild. The composite and verdict equal a whole-number computation on all 65,536 band combinations.
+- Against v1.0.0 no band score or pillar differs. The composite is 1.6 to 1.7 higher than v1.0.0 `managed-services`, 1.5 to 1.7 lower than `services-project` and equal to `hybrid`, all from the multiplier.
+- Two ladder scores, 30 and 55, belong to debt/EBITDA alone, which is waived. No record emits them; the boundary checks do.
+- Registry set to `VERIFIED` in this candidate commit for the record that follows (§16.680). Live qualification and routing stay off, and v1.0.0 still runs by default.
+
+## 16.680 — Technology (IES-015) v3.0.0 VERIFIED for IT services (2026-12-23)
+
+- `V-01` to `V-13` are met on candidate `02cdf46d`, re-run from a fresh clone. Record: `docs/integration/artifacts/w11-de-2026-12-04/verification-record-technology-2026-12-23.json`, VERIFIED. Live qualification and routing stay off, and v1.0.0 still runs by default.
+- Commit `c932001b` held a test fault in the scorer (top-10 share weight 0.34 instead of 0.35); `02cdf46d` restores the pinned file. Do not use `c932001b`.
+- The sealed set is unchanged: 12 company-years, dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1` (§16.678). The TM-003 and TM-011 waivers end on 2027-12-23.
+- Raw files stay on `evidence/technology-intake-raw` (`d4a6f5d3`). Keep that branch.
+- Next: P5, routing for all V3 engines together (`W-R2`, then `W-R5`), and the v1.0.0 freeze. Started in §16.681.
+
+## 16.681 — One version route for all v3.0.0 engines, built and switched off (`W-R5`; user reply "PROCEED", 2026-12-23)
+
+- `src/investment/execution/route.ts` picks the engine version for issuer and portfolio scoring. 1.0.0 answers unless the caller asks for 3.0.0 by engine and the registry entry is `VERIFIED` with `liveQualificationAllowed` and `routingEligible` both true. Both flags are false on all twelve, so every such request is refused by name. A refused request is never answered by 1.0.0.
+- v3.0.0 qualification profiles exist for all twelve engines; the Industrials one, with its waivers, is the one built in Phase 2V. The missing inputs that some v3 scorers skip quietly now block before dispatch. A result the engine itself marks unverified (auto suppliers) is not published.
+- Checked: 28 of the 29 frozen Technology and Materials company-years go from filed figures through v3 qualification to their frozen score. Nine other engines were checked on synthetic issuers or, for energy and utilities, only for the block below. 1.0.0 output is byte-identical to `426acd9` on the captured baseline.
+- HTTP and client pass `subSegment`, `archetype`, `notApplicableFields` and `waivedFields` on 2.0 and 3.0. On 1.0 they are still ignored. On 3.0 only Industrials reads `waivedFields`.
+- `POST /api/engines/:id/execute` with `apiVersion '3.0'` still runs a v3 engine directly, as before. The switch governs issuer and portfolio scoring only.
+- Open: energy (`commodityExposure`) and utilities (`regulatoryPosture`) have no dataset field for a required input, so neither can qualify. SAIL FY25 is refused because the shared enterprise-value derivation rejects its non-controlling interest of -0.01 crore; 1.0.0 has the same rule.
+- Next, by user decision: which engines to switch on, and the v1.0.0 freeze.
+
+## 16.682 — Technology and the version route merged onto the Industrials line (user request to merge, 2026-12-24)
+
+- `main` had published §16.663–§16.675 and Gate Revisions 19 and 20 for Industrials. The Technology sections written on the branch as §16.663–§16.668 are §16.676–§16.681 here, and its Gate Revisions 19 and 20 land as one Revision 21. The old artifacts stay in the branch history (`3b3f8e0`). The sealed Technology dataset still cites 16.663–16.665.
+- Twelve engines have a `v3.0.0` entry, all `VERIFIED`, with live qualification and routing off. No engine, calibration or score changes in this merge.
+- The issuer route refuses `v3.0.0` for all twelve. A caller that passes its own `profiles` now runs at the version those profiles name, instead of at 1.0.0; passing both `profiles` and `engineVersions` is refused.
+- The Technology record is resealed against Revision 21 on candidate `38904fbc`, the merge commit, re-run from a fresh clone; digest `d729a3fe3a9c0e11e72607e119ef1a0c01248b1318d205a9acb2ab5ec29f9f37`. Scorer, calibration and dataset are the same bytes as at `02cdf46d`.
+- The app scores Materials on `v3.0.0` (user instruction, 2026-12-24), so its data-source labels now say so instead of naming 1.0.0 for every sector.
+
+Next free line: §16.683.

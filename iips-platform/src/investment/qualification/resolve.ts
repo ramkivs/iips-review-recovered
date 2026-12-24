@@ -261,7 +261,17 @@ export class FieldResolver {
       }
     }
 
-    if (mapping.source.kind === 'OPERATING_METRIC') return this.resolveMetric(mapping, mapping.source.metricId);
+    if (mapping.source.kind === 'OPERATING_METRIC') {
+      const { metricId, scaleTo } = mapping.source;
+      const resolution = this.resolveMetric(mapping, metricId);
+      if (scaleTo === undefined || resolution.outcome !== 'RESOLVED') return resolution;
+      return {
+        ...resolution,
+        value: (resolution.value as number) / scaleTo.divideBy,
+        unit: scaleTo.unit,
+        note: `${resolution.note} Divided by ${scaleTo.divideBy} to give ${scaleTo.unit}.`,
+      };
+    }
     if (mapping.source.kind === 'SUBSECTOR_OPERATING_METRIC') {
       return this.resolveSubsectorMetric(mapping, mapping.source.metricBySubsector);
     }
@@ -295,8 +305,14 @@ export class FieldResolver {
       // source before ruling. A disclosed value must still resolve (populate-where-disclosed), and
       // any non-absence refusal (stale, invalid, mis-perioded …) must keep its own single code
       // from the normal dispatch — only a genuine `FIELD_METRIC_ABSENT` earns NOT_APPLICABLE here.
-      if (rule.naOnlyWhenAbsent === true && mapping.source.kind === 'OPERATING_METRIC') {
-        const probe = this.resolveOperatingMetricForPeriod(mapping.source.metricId, this.target as FinancialPeriodView, {
+      const probedMetric =
+        mapping.source.kind === 'OPERATING_METRIC'
+          ? mapping.source.metricId
+          : mapping.source.kind === 'DERIVATION'
+            ? DERIVATIONS[mapping.source.derivationId].requiresMetrics?.[0]
+            : undefined;
+      if (rule.naOnlyWhenAbsent === true && probedMetric !== undefined) {
+        const probe = this.resolveOperatingMetricForPeriod(probedMetric, this.target as FinancialPeriodView, {
           requiredScope: this.context.policy.requiredStatementScope,
           freshnessWindowDays: null,
         });

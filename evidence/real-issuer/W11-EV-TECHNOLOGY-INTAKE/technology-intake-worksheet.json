@@ -1,0 +1,526 @@
+{
+  "workItem": "W11-EV-TECHNOLOGY-INTAKE",
+  "status": "FILES_RECEIVED",
+  "engineId": "sector.technology",
+  "engineVersion": "3.0.0",
+  "standard": "IES-015",
+  "plan": "Technology V3 plan, phase P1 (corpus intake), agreed in chat 2026-12-23. No separate plan document exists. First freeze covers IT services only; the other subsegments stay PENDING_VERIFICATION.",
+  "floor": {
+    "status": "PROPOSED",
+    "minObservations": 12,
+    "minFiscalYears": 2,
+    "minGenuineNotApplicable": 1,
+    "observationUnit": "one issuer x one fiscal year, consolidated",
+    "plannedObservations": 12,
+    "slack": 0,
+    "note": "The gate has no Technology floor yet; 12 matches seven of the ten existing V3 engines. With zero slack, one unusable report drops the set below the floor. The optional extension adds four observations."
+  },
+  "corpusStatus": {
+    "admissibleObservations": 12,
+    "filesReceived": 32,
+    "filesExpected": 32,
+    "rawFiles": {
+      "branch": "evidence/technology-intake-raw",
+      "commit": "d4a6f5d386fbc58193c33be4f696265964860771",
+      "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/"
+    },
+    "note": "12 annual reports, 3 price files and 17 results releases, all hash-checked. The figures are in technology-extraction.json. Nothing is scored or frozen yet."
+  },
+  "primaryIssuers": [
+    {
+      "nseSymbol": "INFY",
+      "issuer": "Infosys Limited",
+      "isin": "INE009A01021",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "subSegment": "it-services",
+      "subSegmentStatus": "RECORDED",
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "note": "Subsegment it-services is already recorded for this issuer (A1-INFOSYS-SUBSEGMENT-2026-12-22). The repo holds transcribed FY22-FY26 figures but no archived filing, so none of them count towards the floor."
+    },
+    {
+      "nseSymbol": "PERSISTENT",
+      "issuer": "Persistent Systems Limited",
+      "isin": "INE262H01021",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "subSegment": "it-services",
+      "subSegmentStatus": "PROPOSED",
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "note": "FY24 share count is on the post-split basis (154.05 million, INR 5 face value), the same basis as the price."
+    },
+    {
+      "nseSymbol": "HCLTECH",
+      "issuer": "HCL Technologies Limited",
+      "isin": "INE860A01027",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "subSegment": "it-services",
+      "subSegmentStatus": "PROPOSED",
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "note": "Subsegment proposed as it-services; confirm from the filing's segment note, because the company also sells software products."
+    },
+    {
+      "nseSymbol": "TECHM",
+      "issuer": "Tech Mahindra Limited",
+      "isin": "INE669C01036",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "subSegment": "it-services",
+      "subSegmentStatus": "PROPOSED",
+      "fiscalYears": [
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "note": "Chosen as the fourth issuer: the user supplied its reports on 2026-12-23."
+    }
+  ],
+  "reserves": [
+    {
+      "priority": 1,
+      "nseSymbol": "COFORGE",
+      "issuer": "Coforge Limited",
+      "isin": "INE591G01025",
+      "isinNote": "INE591G01017 on 2024-03-28 and 2025-03-28; INE591G01025 on 2026-03-30. Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "note": "The ISIN change comes with a close of 8,109.20 on 2025-03-28 and 1,114.70 on 2026-03-30, consistent with a share split. Match price and share count for each year."
+    },
+    {
+      "priority": 2,
+      "nseSymbol": "WIPRO",
+      "issuer": "Wipro Limited",
+      "isin": "INE075A01022",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "note": "Close of 480.10 on 2024-03-28 and 262.25 on 2025-03-28 with the same ISIN. Check the FY25 report for a bonus issue or split before comparing share counts."
+    },
+    {
+      "priority": 3,
+      "nseSymbol": "LTM",
+      "issuer": "LTIMindtree Limited",
+      "isin": "INE214T01019",
+      "isinNote": "Read from the NSE bhavcopy files of 2024-03-28, 2025-03-28 and 2026-03-30 already in this repository (WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input).",
+      "note": "NSE symbol is LTIM in the 2024 and 2025 price files and LTM in the 2026 file; the ISIN is unchanged. Look it up by ISIN."
+    }
+  ],
+  "optionalExtension": {
+    "status": "NOT_REQUIRED",
+    "purpose": "Adds slack above the 12-observation floor and may help fill one-sided bands.",
+    "fiscalYear": "FY23",
+    "periodEnd": "2023-03-31",
+    "files": [
+      "TECH-INFY-FY23.pdf",
+      "TECH-PERSISTENT-FY23.pdf",
+      "TECH-HCLTECH-FY23.pdf",
+      "TECH-TECHM-FY23.pdf",
+      "TECH-PRICE-20230331.zip"
+    ],
+    "addsObservations": 4,
+    "priceSourceUrl": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2023/MAR/cm31MAR2023bhav.csv.zip",
+    "priceNote": "The same day's file is already on branch evidence/telecom-intake-raw as TL-PRICE-20230331.zip.",
+    "howToPush": "Pass these names to push-technology-intake.ps1 with -ExtraFiles."
+  },
+  "bhavcopyRequirement": {
+    "exchange": "NSE",
+    "segment": "capital market, series EQ",
+    "priceDateRule": "Last NSE trading day on or before the period end.",
+    "tradingDates": [
+      {
+        "tradeDate": "2024-03-28",
+        "periodEnd": "2024-03-31",
+        "fileName": "TECH-PRICE-20240328.zip"
+      },
+      {
+        "tradeDate": "2025-03-28",
+        "periodEnd": "2025-03-31",
+        "fileName": "TECH-PRICE-20250328.zip"
+      },
+      {
+        "tradeDate": "2026-03-30",
+        "periodEnd": "2026-03-31",
+        "fileName": "TECH-PRICE-20260330.zip"
+      }
+    ],
+    "reuse": "The three Telecom price files on evidence/telecom-intake-raw (TL-PRICE-<same date>.zip) are full-market files. If you still have them, copy them under the TECH-PRICE names instead of downloading again. NSE publishes 2024-03-28 in an old and a new layout, so the hash depends on which one you use; the closes for the four primary issuers are the same in both.",
+    "shareCountWarnings": [
+      {
+        "nseSymbol": "PERSISTENT",
+        "fiscalYear": "FY24",
+        "observed": "NSE previous close 8,099.65 and close 3,984.55 on 2024-03-28, consistent with a 1:2 split taking effect that day.",
+        "risk": "If the 2024-03-31 balance sheet still counts pre-split shares, multiplying it by this close halves the market cap and distorts fcfYield and evRevenue.",
+        "action": "Read the split record date and share count in the FY24 report, then put both on the same basis before computing market cap."
+      }
+    ]
+  },
+  "expectedFiles": [
+    {
+      "fileName": "TECH-INFY-FY24.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "INFY",
+      "fiscalYear": "FY24",
+      "periodEnd": "2024-03-31",
+      "document": "Infosys Limited annual report 2023-24, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff",
+      "bytes": 11304000
+    },
+    {
+      "fileName": "TECH-INFY-FY25.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "INFY",
+      "fiscalYear": "FY25",
+      "periodEnd": "2025-03-31",
+      "document": "Infosys Limited annual report 2024-25, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44",
+      "bytes": 7010611
+    },
+    {
+      "fileName": "TECH-INFY-FY26.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "INFY",
+      "fiscalYear": "FY26",
+      "periodEnd": "2026-03-31",
+      "document": "Infosys Limited annual report 2025-26, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f",
+      "bytes": 8933457
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY24.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "PERSISTENT",
+      "fiscalYear": "FY24",
+      "periodEnd": "2024-03-31",
+      "document": "Persistent Systems Limited annual report 2023-24, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "384c0187ca7b9569a8ba176cf5895b5a51e29538b7dad471f08c240a9a7b63ba",
+      "bytes": 13301426
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY25.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "PERSISTENT",
+      "fiscalYear": "FY25",
+      "periodEnd": "2025-03-31",
+      "document": "Persistent Systems Limited annual report 2024-25, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a",
+      "bytes": 18635196
+    },
+    {
+      "fileName": "TECH-PERSISTENT-FY26.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "PERSISTENT",
+      "fiscalYear": "FY26",
+      "periodEnd": "2026-03-31",
+      "document": "Persistent Systems Limited annual report 2025-26, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "a5da08e7acf848482dfaba14533a756369426137fdd5738bf34245917e8578eb",
+      "bytes": 12735002
+    },
+    {
+      "fileName": "TECH-HCLTECH-FY24.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "HCLTECH",
+      "fiscalYear": "FY24",
+      "periodEnd": "2024-03-31",
+      "document": "HCL Technologies Limited annual report 2023-24, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "eb3b87179fa84ece0c52feacc896dcaa03f6525f12e32b0d5609a996e06041c2",
+      "bytes": 32416421
+    },
+    {
+      "fileName": "TECH-HCLTECH-FY25.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "HCLTECH",
+      "fiscalYear": "FY25",
+      "periodEnd": "2025-03-31",
+      "document": "HCL Technologies Limited annual report 2024-25, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "9b92318dceffd61054f3d190bcfd9aa5311db94e38ae7eb72186821188295343",
+      "bytes": 18399935
+    },
+    {
+      "fileName": "TECH-HCLTECH-FY26.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "HCLTECH",
+      "fiscalYear": "FY26",
+      "periodEnd": "2026-03-31",
+      "document": "HCL Technologies Limited annual report 2025-26, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "6cb198ff3e8196c82447afc16f0c7a4691716db429756ccf6cc7e53ce78182d0",
+      "bytes": 16001821
+    },
+    {
+      "fileName": "TECH-TECHM-FY24.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "TECHM",
+      "fiscalYear": "FY24",
+      "periodEnd": "2024-03-31",
+      "document": "Tech Mahindra Limited annual report 2023-24, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "5a3e42c5dd875ade9b3cbe18e5cfaf27202adfd43a1c00a6b7276bc8e9ca0757",
+      "bytes": 14912817
+    },
+    {
+      "fileName": "TECH-TECHM-FY25.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "TECHM",
+      "fiscalYear": "FY25",
+      "periodEnd": "2025-03-31",
+      "document": "Tech Mahindra Limited annual report 2024-25, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8",
+      "bytes": 15215790
+    },
+    {
+      "fileName": "TECH-TECHM-FY26.pdf",
+      "kind": "ANNUAL_REPORT",
+      "nseSymbol": "TECHM",
+      "fiscalYear": "FY26",
+      "periodEnd": "2026-03-31",
+      "document": "Tech Mahindra Limited annual report 2025-26, with consolidated financial statements",
+      "sourceUrl": null,
+      "sha256": "a71fea4f438b5b91c688f47276dae6a9a9a685fa80e6fa39805f1fa473fbf722",
+      "bytes": 14652613
+    },
+    {
+      "fileName": "TECH-PRICE-20240328.zip",
+      "kind": "PRICE_FILE",
+      "tradeDate": "2024-03-28",
+      "periodEnd": "2024-03-31",
+      "document": "NSE capital-market bhavcopy, 2024-03-28",
+      "sourceUrl": "https://nsearchives.nseindia.com/content/historical/EQUITIES/2024/MAR/cm28MAR2024bhav.csv.zip",
+      "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+      "bytes": 102751
+    },
+    {
+      "fileName": "TECH-PRICE-20250328.zip",
+      "kind": "PRICE_FILE",
+      "tradeDate": "2025-03-28",
+      "periodEnd": "2025-03-31",
+      "document": "NSE capital-market bhavcopy, 2025-03-28",
+      "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+      "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+      "bytes": 170152
+    },
+    {
+      "fileName": "TECH-PRICE-20260330.zip",
+      "kind": "PRICE_FILE",
+      "tradeDate": "2026-03-30",
+      "periodEnd": "2026-03-31",
+      "document": "NSE capital-market bhavcopy, 2026-03-30",
+      "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+      "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+      "bytes": 192223
+    }
+  ],
+  "notes": [
+    "The operator manifest is the ground truth for what was downloaded. This worksheet only lists what is expected; sha256 and bytes are filled from the pushed files.",
+    "No figure here is extracted from a company filing. The only market data are ISINs, symbols and closing prices read from NSE files already in the repository.",
+    "File names must match exactly. Save the original PDF: do not print, compress or re-save it, because that changes the hash.",
+    "Fields needed from each report: ebitdaMargin, revenueGrowth, debtEbitda, fcfYield, rdIntensity, customerConcentration and capexIntensity, plus the inputs for EV/EBITDA, which evRevenue uses for IT services. FY24 growth uses the FY23 comparative inside the FY24 report.",
+    "grossMargin is NOT_APPLICABLE when the report shows expenses by nature. It is never derived. If all four issuers report that way, grossMargin has no scored observation.",
+    "nrr and recurringRevenuePct are proposed as NOT_APPLICABLE when an IT-services issuer does not disclose them. usageGrowth is not scored. The archetype multiplier is removed, so no archetype is recorded here.",
+    "V-09 needs observations on both sides of each band. An IT-services-only set will probably miss some, most likely nrr, recurringRevenuePct, rdIntensity, capexIntensity and debtEbitda. The waiver list will be drawn up from the real figures.",
+    "If a report does not disclose customer concentration, add the issuer's year-end investor fact sheet with -ExtraFiles. A missing value stays MISSING, never zero."
+  ],
+  "releaseFiles": [
+    {
+      "fileName": "HCLTech_Q4_FY24_Investor_Release.pdf",
+      "issuer": "HCLTech",
+      "fiscalYear": "FY24",
+      "period": "Q4",
+      "neededFor": "top-10 share and gross profit",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/document/Investor-Release-Q4-FY-2024.pdf",
+      "sha256": "0da55e3ec55bf3e0c409708fa82b428e799339e1513b6b861871b115d5d0c37b",
+      "bytes": 1273217,
+      "recordedAt": "2026-12-23T20:28:09+00:00"
+    },
+    {
+      "fileName": "HCLTech_Q4_FY25_Investor_Release.pdf",
+      "issuer": "HCLTech",
+      "fiscalYear": "FY25",
+      "period": "Q4",
+      "neededFor": "top-10 share and gross profit",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/document/open/quarter-results/2025-04/HCLTech-Q4-FY25-Investor-Release.pdf",
+      "sha256": "8545c8c2d2615fc943b19be927503a27f4c626460f3a9a345263603fc5b2940f",
+      "bytes": 1503111,
+      "recordedAt": "2026-12-23T20:28:09+00:00"
+    },
+    {
+      "fileName": "HCLTech_Q4_FY26_Investor_Release.pdf",
+      "issuer": "HCLTech",
+      "fiscalYear": "FY26",
+      "period": "Q4",
+      "neededFor": "top-10 share and gross profit",
+      "sourceUrl": "https://www.hcltech.com/sites/default/files/documents/investor-reports/hcltech-q4-fy26-investor-release.pdf",
+      "sha256": "527d7791d17f09a473307fac1e4d99d3ff63e4e5f3e770d32bdb1a84ce9645c4",
+      "bytes": 1708774,
+      "recordedAt": "2026-12-23T20:28:10+00:00"
+    },
+    {
+      "fileName": "TechM_Q4_FY24_Press_Release.html",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY24",
+      "period": "Q4",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.techmahindra.com/insights/press-releases/techmahindra-q4-fy24-results/",
+      "sha256": "ea7d515dabec0cbeedeb58a5e37d798ca915ab8f2da571fc7dfa16bdc7a2f84b",
+      "bytes": 164974,
+      "recordedAt": "2026-12-23T20:28:12+00:00"
+    },
+    {
+      "fileName": "TechM_Q4_FY25_Press_Release.html",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY25",
+      "period": "Q4",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.techmahindra.com/insights/press-releases/techmahindra-q4-fy25-results/",
+      "sha256": "759dddae26267f9e55ff437da31532898b42f61e7472314602aed853ecbd7213",
+      "bytes": 174101,
+      "recordedAt": "2026-12-23T20:28:13+00:00"
+    },
+    {
+      "fileName": "TechM_Q4_FY26_Press_Release.html",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY26",
+      "period": "Q4",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.techmahindra.com/insights/press-releases/techmahindra-q4-fy26-results/",
+      "sha256": "46547c01627e3bbd0a57a13d4875435fc26f6848752efbe3353470f95d162fa7",
+      "bytes": 167051,
+      "recordedAt": "2026-12-23T20:28:14+00:00"
+    },
+    {
+      "fileName": "TechM_Q1_FY25_Fact_Sheet.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY25",
+      "period": "Q1",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q1-fy-25-fact-sheet.pdf",
+      "sha256": "d23002492c3ad7daca179069d48863ea6b3d21c2e528e43f8feb6dcaa655e8ee",
+      "bytes": 127240,
+      "recordedAt": "2026-12-23T20:28:16+00:00"
+    },
+    {
+      "fileName": "TechM_Q2_FY25_Fact_Sheet.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY25",
+      "period": "Q2",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q2-fy-25-fact-sheet.pdf",
+      "sha256": "bfaaac7b343a1544fed4feaa22e16420ca5af6e68622d1ccf26ce0d5efd0fa49",
+      "bytes": 127308,
+      "recordedAt": "2026-12-23T20:28:16+00:00"
+    },
+    {
+      "fileName": "TechM_Q3_FY25_Fact_Sheet.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY25",
+      "period": "Q3",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q3-fy-25-fact-sheet.pdf",
+      "sha256": "15c2dd3b9dfd6edc8a4b02b8f53a2b72283ff9344d215077f28804c7405077d2",
+      "bytes": 132470,
+      "recordedAt": "2026-12-23T20:28:16+00:00"
+    },
+    {
+      "fileName": "TechM_Q4_FY25_Fact_Sheet.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY25",
+      "period": "Q4",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-25-fact-sheet.pdf",
+      "sha256": "c456c020126296f827b39593388ce2fab8e2dae0c1927c4c7598f008be13561a",
+      "bytes": 141630,
+      "recordedAt": "2026-12-23T20:28:16+00:00"
+    },
+    {
+      "fileName": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY26",
+      "period": "Q1",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q1-fy-26-earnings-presentation.pdf",
+      "sha256": "76348a224f04c4ae3f8bbee37b7ca32d61a670711e5ec2a480fc4860fadfc41a",
+      "bytes": 1202131,
+      "recordedAt": "2026-12-23T20:40:03+00:00"
+    },
+    {
+      "fileName": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY26",
+      "period": "Q2",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q2-fy-26-earnings-presentation.pdf",
+      "sha256": "37f2cd3e97176c1752e9863c70751cb2241a056139365e17f3dded1eeca49d24",
+      "bytes": 1184348,
+      "recordedAt": "2026-12-23T20:40:03+00:00"
+    },
+    {
+      "fileName": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY26",
+      "period": "Q3",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q3-fy-26-earnings-presentation.pdf",
+      "sha256": "959c9ddbac3752cebc0e3e9096c62e095012c6043242361a516e37f35eba12b0",
+      "bytes": 3629883,
+      "recordedAt": "2026-12-23T20:40:04+00:00"
+    },
+    {
+      "fileName": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+      "issuer": "Tech Mahindra",
+      "fiscalYear": "FY26",
+      "period": "Q4",
+      "neededFor": "quarterly top-10 share",
+      "sourceUrl": "https://insights.techmahindra.com/investors/tml-q4-fy-26-earnings-presentation.pdf",
+      "sha256": "a3e4d811719899298abe0483c5dac86c8f2f7a312f20ee57bec73ee9db2f8bd9",
+      "bytes": 3684195,
+      "recordedAt": "2026-12-23T20:40:04+00:00"
+    },
+    {
+      "fileName": "Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+      "issuer": "Persistent Systems",
+      "fiscalYear": "FY24",
+      "period": "FY",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2024/04/analyst-presentation-and-factsheet-q4fy24.pdf",
+      "sha256": "424ba0c8de198d3500876a8d5b3480300003594d177bb2db9a38839ffdf0186d",
+      "bytes": 3259372,
+      "recordedAt": "2026-12-23T20:28:53+00:00"
+    },
+    {
+      "fileName": "Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+      "issuer": "Persistent Systems",
+      "fiscalYear": "FY25",
+      "period": "FY",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2025/04/analyst-presentation-and-factsheet-q4fy25.pdf",
+      "sha256": "75bc25fdbd31c6442e9db0c9b31c7bd97ba5fd9182b1f1a86a91a73fdf8ae781",
+      "bytes": 4474254,
+      "recordedAt": "2026-12-23T20:28:54+00:00"
+    },
+    {
+      "fileName": "Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+      "issuer": "Persistent Systems",
+      "fiscalYear": "FY26",
+      "period": "FY",
+      "neededFor": "gross profit",
+      "sourceUrl": "https://www.persistent.com/wp-content/uploads/2026/04/analyst-presentation-and-factsheet-q4fy26.pdf",
+      "sha256": "255ffbf8519dd896488435a2c2c7b6b6a296b6381f892718b2267f6d3e5556c9",
+      "bytes": 3557946,
+      "recordedAt": "2026-12-23T20:28:54+00:00"
+    }
+  ],
+  "releaseFilesNote": "Names, hashes, sizes, links and times are from the user's manifest of 2026-12-23."
+}

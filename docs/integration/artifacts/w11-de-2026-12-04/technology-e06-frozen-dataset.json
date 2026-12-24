@@ -1,0 +1,2782 @@
+{
+ "datasetId": "technology-e06-frozen-dataset",
+ "status": "FROZEN",
+ "frozenAt": "2026-12-23",
+ "engineId": "sector.technology",
+ "engineVersion": "3.0.0",
+ "calibrationVersion": "3.0.0",
+ "mappingVersion": "issuer-engine-mapping/1.0.0",
+ "authority": "User decisions of 2026-12-23 (tracker 16.663-16.665)",
+ "source": {
+  "directory": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE",
+  "files": [
+   "technology-extraction.json",
+   "technology-intake-worksheet.json"
+  ],
+  "rawFiles": {
+   "branch": "evidence/technology-intake-raw",
+   "commit": "d4a6f5d386fbc58193c33be4f696265964860771"
+  }
+ },
+ "formulas": {
+  "ebitda": "reported profit before tax + finance costs + depreciation and amortisation",
+  "debt": "current and non-current borrowings and lease liabilities",
+  "enterpriseValue": "close x shares + debt - cash - current investments + non-controlling interest + preference capital - associates and joint ventures",
+  "TM-001": "100 x EBITDA / revenue from operations",
+  "TM-002": "growth of revenue from operations over the prior year, %",
+  "TM-003": "debt / EBITDA",
+  "TM-004": "enterprise value / EBITDA",
+  "TM-005": "100 x (operating cash flow - capital expenditure) / market capitalisation",
+  "TM-008": "100 x (1 - cost of sales / revenue from operations), cost as the company prints it",
+  "TM-010": "share of revenue from the ten largest customers, %",
+  "TM-011": "100 x capital expenditure / revenue from operations"
+ },
+ "bandFamiliesExercised": [
+  "TM-001",
+  "TM-002",
+  "TM-004",
+  "TM-005",
+  "TM-008",
+  "TM-010"
+ ],
+ "waivedBandFamilies": [
+  "TM-003",
+  "TM-011"
+ ],
+ "audit": {
+  "reader": "agent",
+  "independent": false,
+  "samplePercent": 100,
+  "agreementPercent": 100,
+  "figuresCompared": 212,
+  "method": "Every printed figure was read twice: from the page, then by a script that finds the row label. Both reads were made by the same agent."
+ },
+ "limitations": [
+  "The audit is the same agent checking its own read. As a check against other documents, 70 of 72 FY24 and FY25 figures match the next annual report; the two that differ are Persistent FY24 cash flow lines it later re-presented, and neither version moves a band.",
+  "TM-003 and TM-011 are scored, but every record sits in their best band, so their thresholds are untested (waiver to 2027-12-23).",
+  "TM-010 for Tech Mahindra FY25 and FY26 is an upper bound worked out from printed quarterly shares, not a printed yearly figure. Any share from 10 to 25 scores the same.",
+  "recurringRevenuePct and nrr are NOT_APPLICABLE by ruling B1 of 2026-12-21 for IT services companies that do not disclose them. HCLTech prints subscription revenue for its software arm only.",
+  "HCLTech sells software products: 9.2 % of FY26 revenue from external customers (annual report p428). It is scored as one IT services company.",
+  "EBITDA includes one-time charges. The four FY26 records carry the score without them.",
+  "TM-008 follows each company's own cost line: Infosys includes depreciation and the other three do not. Moving their depreciation into cost changes no band. HCLTech FY26 would fall just below 30 only if its one-time labour-code charge were added to cost as well.",
+  "Tech Mahindra share counts exclude 94,235,629 shares held by its benefit trust. Counting them would move FY25 TM-004 and TM-005 into other bands."
+ ],
+ "records": [
+  {
+   "recordId": "INFY-FY24",
+   "issuer": "Infosys Limited",
+   "identity": {
+    "isin": "INE009A01021",
+    "nseSymbol": "INFY"
+   },
+   "fiscalYear": "FY24",
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-INFY-FY24.pdf",
+     "sha256": "93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff"
+    },
+    {
+     "file": "TECH-PRICE-20240328.zip",
+     "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 153670,
+     "unit": "INR crore",
+     "page": 272,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 146767,
+     "unit": "INR crore",
+     "page": 272,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 35988,
+     "unit": "INR crore",
+     "page": 272,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 470,
+     "unit": "INR crore",
+     "page": 272,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4678,
+     "unit": "INR crore",
+     "page": 272,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 25210,
+     "unit": "INR crore",
+     "page": 279,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2201,
+     "unit": "INR crore",
+     "page": 279,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 6400,
+     "unit": "INR crore",
+     "page": 271,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 1959,
+     "unit": "INR crore",
+     "page": 271,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 72,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "borrowingsCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 72,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 14786,
+     "unit": "INR crore",
+     "page": 270,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 12915,
+     "unit": "INR crore",
+     "page": 270,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 345,
+     "unit": "INR crore",
+     "page": 271,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 306,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 270,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 4139950635,
+     "unit": "shares",
+     "page": 306,
+     "reason": "Net of treasury shares held by the controlled trust, as printed."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 20,
+     "unit": "PERCENT",
+     "page": 302,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 1118,
+     "unit": "INR crore",
+     "page": 289,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 107413,
+     "unit": "INR crore",
+     "page": 338,
+     "reason": null
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 272,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1498.05,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "TM-001": 26.769050562894513,
+    "TM-002": 4.7033733741236095,
+    "TM-003": 0.20320400622325943,
+    "TM-004": 14.614651518771272,
+    "TM-005": 3.7100201857562447,
+    "TM-008": 30.10151623609032,
+    "TM-010": 20,
+    "TM-011": 1.4322899720179605
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 40,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 60,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 63.8,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "INFY-FY25",
+   "issuer": "Infosys Limited",
+   "identity": {
+    "isin": "INE009A01021",
+    "nseSymbol": "INFY"
+   },
+   "fiscalYear": "FY25",
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-INFY-FY25.pdf",
+     "sha256": "a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44"
+    },
+    {
+     "file": "TECH-PRICE-20250328.zip",
+     "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 162990,
+     "unit": "INR crore",
+     "page": 276,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 153670,
+     "unit": "INR crore",
+     "page": 276,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 37608,
+     "unit": "INR crore",
+     "page": 276,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 416,
+     "unit": "INR crore",
+     "page": 276,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4812,
+     "unit": "INR crore",
+     "page": 276,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 35694,
+     "unit": "INR crore",
+     "page": 283,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2237,
+     "unit": "INR crore",
+     "page": 283,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 5772,
+     "unit": "INR crore",
+     "page": 275,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 2455,
+     "unit": "INR crore",
+     "page": 275,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 75,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "borrowingsCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 75,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 24455,
+     "unit": "INR crore",
+     "page": 274,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 12482,
+     "unit": "INR crore",
+     "page": 274,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 385,
+     "unit": "INR crore",
+     "page": 275,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 311,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 274,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 4143607528,
+     "unit": "shares",
+     "page": 311,
+     "reason": "Net of treasury shares held by the controlled trust, as printed."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 20.5,
+     "unit": "PERCENT",
+     "page": 306,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 1296,
+     "unit": "INR crore",
+     "page": 294,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 113347,
+     "unit": "INR crore",
+     "page": 346,
+     "reason": null
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 276,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1570.65,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "TM-001": 26.281366955027917,
+    "TM-002": 6.064944361293678,
+    "TM-003": 0.19205808198711363,
+    "TM-004": 14.531952478880383,
+    "TM-005": 5.140779356992594,
+    "TM-008": 30.457696791214182,
+    "TM-010": 20.5,
+    "TM-011": 1.3724768390698816
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 68.3,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "INFY-FY26",
+   "issuer": "Infosys Limited",
+   "identity": {
+    "isin": "INE009A01021",
+    "nseSymbol": "INFY"
+   },
+   "fiscalYear": "FY26",
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-INFY-FY26.pdf",
+     "sha256": "602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f"
+    },
+    {
+     "file": "TECH-PRICE-20260330.zip",
+     "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 178650,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 162990,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 39995,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 416,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4902,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 33986,
+     "unit": "INR crore",
+     "page": 294,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2727,
+     "unit": "INR crore",
+     "page": 294,
+     "reason": "Printed net of sale proceeds; gross not shown on the face."
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 6016,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 3160,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 80,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "borrowingsCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 80,
+     "reason": "No borrowings line on the balance sheet; MD&A states \"We have no outstanding borrowings\"."
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 22201,
+     "unit": "INR crore",
+     "page": 285,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 12950,
+     "unit": "INR crore",
+     "page": 285,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 445,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 323,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 285,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 4046940812,
+     "unit": "shares",
+     "page": 323,
+     "reason": "Net of treasury shares held by the controlled trust, as printed."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 20.5,
+     "unit": "PERCENT",
+     "page": 319,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 1832,
+     "unit": "INR crore",
+     "page": 306,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 123531,
+     "unit": "INR crore",
+     "page": 78,
+     "reason": null
+    },
+    "exceptionalItem": {
+     "presence": "PRESENT",
+     "value": 1289,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": "Charge already deducted from profit before tax. Not added back, following the Materials corpus."
+    }
+   },
+   "price": {
+    "close": 1250.6,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "TM-001": 25.36411978729359,
+    "TM-002": 9.607951408061854,
+    "TM-003": 0.20250259307483504,
+    "TM-004": 10.605795642502592,
+    "TM-005": 6.176320204332806,
+    "TM-008": 30.853064651553318,
+    "TM-010": 20.5,
+    "TM-011": 1.526448362720403
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 75,
+    "valuation": 75
+   },
+   "omittedPillars": [],
+   "composite": 69.1,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": {
+     "chargeAddedBack": 1289,
+     "composite": 69.1,
+     "verdict": "Accumulate"
+    }
+   }
+  },
+  {
+   "recordId": "PERSISTENT-FY24",
+   "issuer": "Persistent Systems Limited",
+   "identity": {
+    "isin": "INE262H01021",
+    "nseSymbol": "PERSISTENT"
+   },
+   "fiscalYear": "FY24",
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-PERSISTENT-FY24.pdf",
+     "sha256": "384c0187ca7b9569a8ba176cf5895b5a51e29538b7dad471f08c240a9a7b63ba"
+    },
+    {
+     "file": "TECH-PRICE-20240328.zip",
+     "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5"
+    },
+    {
+     "file": "TECH-PERSISTENT-FY25.pdf",
+     "sha256": "48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a"
+    },
+    {
+     "file": "Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+     "sha256": "424ba0c8de198d3500876a8d5b3480300003594d177bb2db9a38839ffdf0186d"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 98215.87,
+     "unit": "INR million",
+     "page": 246,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 83505.92,
+     "unit": "INR million",
+     "page": 246,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 14476.06,
+     "unit": "INR million",
+     "page": 246,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 467.27,
+     "unit": "INR million",
+     "page": 246,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 3093.73,
+     "unit": "INR million",
+     "page": 246,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 12213.07,
+     "unit": "INR million",
+     "page": 247,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2839.16,
+     "unit": "INR million",
+     "page": 247,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 1608.09,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 830.01,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 99.15,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 1974.04,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 6625.15,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 2726.54,
+     "unit": "INR million",
+     "page": 245,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 245,
+     "reason": "No non-controlling interest line in equity on the balance sheet."
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 289,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 245,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 154.05,
+     "unit": "million shares",
+     "page": 289,
+     "reason": "INR 5 face value. FY24 is on the post-split basis of 1 April 2024, the same basis as the 2024-03-28 ex-split close."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 39,
+     "unit": "PERCENT",
+     "page": 221,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 282.75,
+     "unit": "INR million",
+     "page": 319,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 116.53,
+     "unit": "INR million",
+     "page": 304,
+     "reason": "Additions to intangible assets under development; read from the FY25 report comparative, because the FY24 report shows no such line.",
+     "document": "TECH-PERSISTENT-FY25.pdf"
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 65231.09,
+     "unit": "INR million",
+     "document": "Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+     "page": 41,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation."
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 246,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 3984.55,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "TM-001": 18.364710305982122,
+    "TM-002": 17.615457682521196,
+    "TM-003": 0.25011226885091026,
+    "TM-004": 33.76268236065079,
+    "TM-005": 1.5271433167995347,
+    "TM-008": 33.58396153289688,
+    "TM-010": 39,
+    "TM-011": 2.890734460734299
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 75,
+    "risk": 79.5,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 40
+   },
+   "omittedPillars": [],
+   "composite": 63.2,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "PERSISTENT-FY25",
+   "issuer": "Persistent Systems Limited",
+   "identity": {
+    "isin": "INE262H01021",
+    "nseSymbol": "PERSISTENT"
+   },
+   "fiscalYear": "FY25",
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-PERSISTENT-FY25.pdf",
+     "sha256": "48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a"
+    },
+    {
+     "file": "TECH-PRICE-20250328.zip",
+     "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+    },
+    {
+     "file": "Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+     "sha256": "75bc25fdbd31c6442e9db0c9b31c7bd97ba5fd9182b1f1a86a91a73fdf8ae781"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 119387.17,
+     "unit": "INR million",
+     "page": 270,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 98215.87,
+     "unit": "INR million",
+     "page": 270,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 18223.08,
+     "unit": "INR million",
+     "page": 270,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 671.29,
+     "unit": "INR million",
+     "page": 270,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 3069.1,
+     "unit": "INR million",
+     "page": 270,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 11569.16,
+     "unit": "INR million",
+     "page": 271,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2366.91,
+     "unit": "INR million",
+     "page": 271,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 2156.67,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 952.3,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 0,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 0,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 6744.06,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 3388.17,
+     "unit": "INR million",
+     "page": 269,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 269,
+     "reason": "No non-controlling interest line in equity on the balance sheet."
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 314,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 269,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 155.85,
+     "unit": "million shares",
+     "page": 314,
+     "reason": null
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 40.9,
+     "unit": "PERCENT",
+     "page": 240,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 214.7,
+     "unit": "INR million",
+     "page": 346,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 703.96,
+     "unit": "INR million",
+     "page": 304,
+     "reason": "Additions to intangible assets under development."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 78740,
+     "unit": "INR million",
+     "document": "Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+     "page": 44,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation."
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 270,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 5513.75,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "TM-001": 18.396842809826214,
+    "TM-002": 21.55588501125123,
+    "TM-003": 0.14155185860886282,
+    "TM-004": 38.80510126587465,
+    "TM-005": 1.0708783790516418,
+    "TM-008": 34.04651437838756,
+    "TM-010": 40.9,
+    "TM-011": 1.9825497161880963
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 75,
+    "risk": 79.5,
+    "profitability": 60,
+    "capitalEfficiency": 40,
+    "valuation": 40
+   },
+   "omittedPillars": [],
+   "composite": 63.2,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "PERSISTENT-FY26",
+   "issuer": "Persistent Systems Limited",
+   "identity": {
+    "isin": "INE262H01021",
+    "nseSymbol": "PERSISTENT"
+   },
+   "fiscalYear": "FY26",
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-PERSISTENT-FY26.pdf",
+     "sha256": "a5da08e7acf848482dfaba14533a756369426137fdd5738bf34245917e8578eb"
+    },
+    {
+     "file": "TECH-PRICE-20260330.zip",
+     "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+    },
+    {
+     "file": "Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+     "sha256": "255ffbf8519dd896488435a2c2c7b6b6a296b6381f892718b2267f6d3e5556c9"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 147484.49,
+     "unit": "INR million",
+     "page": 307,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 119387.17,
+     "unit": "INR million",
+     "page": 307,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 24112.12,
+     "unit": "INR million",
+     "page": 307,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 726.82,
+     "unit": "INR million",
+     "page": 307,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4029.5,
+     "unit": "INR million",
+     "page": 307,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 17671.3,
+     "unit": "INR million",
+     "page": 308,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 2085.81,
+     "unit": "INR million",
+     "page": 308,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 2996.7,
+     "unit": "INR million",
+     "page": 305,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 1777.78,
+     "unit": "INR million",
+     "page": 305,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 305,
+     "reason": "No borrowings line on the balance sheet; the FY25 report printed both lines as nil and FY26 shows no new borrowing in the cash flow statement."
+    },
+    "borrowingsCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 305,
+     "reason": "No borrowings line on the balance sheet; the FY25 report printed both lines as nil and FY26 shows no new borrowing in the cash flow statement."
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 10749.15,
+     "unit": "INR million",
+     "page": 305,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 9146.28,
+     "unit": "INR million",
+     "page": 305,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 305,
+     "reason": "No non-controlling interest line in equity on the balance sheet."
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 354,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 305,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 157.75,
+     "unit": "million shares",
+     "page": 354,
+     "reason": null
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 41.6,
+     "unit": "PERCENT",
+     "page": 273,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 249.55,
+     "unit": "INR million",
+     "page": 391,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 1121.87,
+     "unit": "INR million",
+     "page": 343,
+     "reason": "Additions to intangible assets under development."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 95764.7,
+     "unit": "INR million",
+     "document": "Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+     "page": 43,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation. Includes the one-time labour-code charge."
+    },
+    "exceptionalItem": {
+     "presence": "PRESENT",
+     "value": 890.25,
+     "unit": "INR million",
+     "page": 307,
+     "reason": "Charge already deducted from profit before tax. Not added back, following the Materials corpus."
+    }
+   },
+   "price": {
+    "close": 4877.2,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "TM-001": 19.573881972267053,
+    "TM-002": 23.534622690193597,
+    "TM-003": 0.16538753046579585,
+    "TM-004": 26.12740245056539,
+    "TM-005": 2.025725186166545,
+    "TM-008": 35.067951891076824,
+    "TM-010": 41.6,
+    "TM-011": 1.4142571873150867
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 75,
+    "risk": 79.5,
+    "profitability": 60,
+    "capitalEfficiency": 60,
+    "valuation": 40
+   },
+   "omittedPillars": [],
+   "composite": 65.2,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": {
+     "chargeAddedBack": 890.25,
+     "composite": 67,
+     "verdict": "Accumulate"
+    }
+   }
+  },
+  {
+   "recordId": "HCLTECH-FY24",
+   "issuer": "HCL Technologies Limited",
+   "identity": {
+    "isin": "INE860A01027",
+    "nseSymbol": "HCLTECH"
+   },
+   "fiscalYear": "FY24",
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-HCLTECH-FY24.pdf",
+     "sha256": "eb3b87179fa84ece0c52feacc896dcaa03f6525f12e32b0d5609a996e06041c2"
+    },
+    {
+     "file": "TECH-PRICE-20240328.zip",
+     "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5"
+    },
+    {
+     "file": "HCLTech_Q4_FY24_Investor_Release.pdf",
+     "sha256": "0da55e3ec55bf3e0c409708fa82b428e799339e1513b6b861871b115d5d0c37b"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 109913,
+     "unit": "INR crore",
+     "page": 288,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 101456,
+     "unit": "INR crore",
+     "page": 288,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 20967,
+     "unit": "INR crore",
+     "page": 288,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 553,
+     "unit": "INR crore",
+     "page": 288,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4173,
+     "unit": "INR crore",
+     "page": 288,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 22448,
+     "unit": "INR crore",
+     "page": 291,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 1048,
+     "unit": "INR crore",
+     "page": 291,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 2339,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 1090,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 2223,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 104,
+     "unit": "INR crore",
+     "page": 287,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 9456,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 7043,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 8,
+     "unit": "INR crore",
+     "page": 286,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 314,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 286,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 2713665096,
+     "unit": "shares",
+     "page": 314,
+     "reason": "Issued shares, as printed. The controlled trust holds 5,674,579 of them; removing these changes no band."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 18.8,
+     "unit": "percent",
+     "document": "HCLTech_Q4_FY24_Investor_Release.pdf",
+     "page": 16,
+     "note": "Last twelve months to 31 March."
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 1651,
+     "unit": "INR crore",
+     "page": 345,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 70474,
+     "unit": "INR crore",
+     "document": "HCLTech_Q4_FY24_Investor_Release.pdf",
+     "page": 27,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation."
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 288,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1543.55,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "TM-001": 23.375760829019317,
+    "TM-002": 8.335633180886305,
+    "TM-003": 0.2240298914101117,
+    "TM-004": 15.884979406572997,
+    "TM-005": 5.109010821940753,
+    "TM-008": 35.88201577611384,
+    "TM-010": 18.8,
+    "TM-011": 0.9534813898264991
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 68.3,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "HCLTECH-FY25",
+   "issuer": "HCL Technologies Limited",
+   "identity": {
+    "isin": "INE860A01027",
+    "nseSymbol": "HCLTECH"
+   },
+   "fiscalYear": "FY25",
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-HCLTECH-FY25.pdf",
+     "sha256": "9b92318dceffd61054f3d190bcfd9aa5311db94e38ae7eb72186821188295343"
+    },
+    {
+     "file": "TECH-PRICE-20250328.zip",
+     "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+    },
+    {
+     "file": "HCLTech_Q4_FY25_Investor_Release.pdf",
+     "sha256": "8545c8c2d2615fc943b19be927503a27f4c626460f3a9a345263603fc5b2940f"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 117055,
+     "unit": "INR crore",
+     "page": 337,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 109913,
+     "unit": "INR crore",
+     "page": 337,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 23261,
+     "unit": "INR crore",
+     "page": 337,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 644,
+     "unit": "INR crore",
+     "page": 337,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4084,
+     "unit": "INR crore",
+     "page": 337,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 22261,
+     "unit": "INR crore",
+     "page": 341,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 1108,
+     "unit": "INR crore",
+     "page": 341,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 2638,
+     "unit": "INR crore",
+     "page": 336,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 1347,
+     "unit": "INR crore",
+     "page": 336,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 70,
+     "unit": "INR crore",
+     "page": 336,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 2221,
+     "unit": "INR crore",
+     "page": 336,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 8245,
+     "unit": "INR crore",
+     "page": 335,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 7473,
+     "unit": "INR crore",
+     "page": 335,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 18,
+     "unit": "INR crore",
+     "page": 335,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 366,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 335,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 2713665096,
+     "unit": "shares",
+     "page": 366,
+     "reason": "Issued shares, as printed. The controlled trust holds 4,754,103 of them; removing these changes no band."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 20.2,
+     "unit": "percent",
+     "document": "HCLTech_Q4_FY25_Investor_Release.pdf",
+     "page": 16,
+     "note": "Last twelve months to 31 March."
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 1658,
+     "unit": "INR crore",
+     "page": 404,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 76157,
+     "unit": "INR crore",
+     "document": "HCLTech_Q4_FY25_Investor_Release.pdf",
+     "page": 28,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation."
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 337,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1592.5,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "TM-001": 23.910982017000556,
+    "TM-002": 6.497866494409221,
+    "TM-003": 0.22423094787237843,
+    "TM-004": 15.103332256886633,
+    "TM-005": 4.894814971681899,
+    "TM-008": 34.939131177651525,
+    "TM-010": 20.2,
+    "TM-011": 0.9465635812225023
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 68.3,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "HCLTECH-FY26",
+   "issuer": "HCL Technologies Limited",
+   "identity": {
+    "isin": "INE860A01027",
+    "nseSymbol": "HCLTECH"
+   },
+   "fiscalYear": "FY26",
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-HCLTECH-FY26.pdf",
+     "sha256": "6cb198ff3e8196c82447afc16f0c7a4691716db429756ccf6cc7e53ce78182d0"
+    },
+    {
+     "file": "TECH-PRICE-20260330.zip",
+     "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+    },
+    {
+     "file": "HCLTech_Q4_FY26_Investor_Release.pdf",
+     "sha256": "527d7791d17f09a473307fac1e4d99d3ff63e4e5f3e770d32bdb1a84ce9645c4"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 130144,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 117055,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 22102,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 869,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 4355,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 19975,
+     "unit": "INR crore",
+     "page": 379,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 1422,
+     "unit": "INR crore",
+     "page": 379,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 3180,
+     "unit": "INR crore",
+     "page": 374,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 1876,
+     "unit": "INR crore",
+     "page": 374,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 37,
+     "unit": "INR crore",
+     "page": 374,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 122,
+     "unit": "INR crore",
+     "page": 374,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 8265,
+     "unit": "INR crore",
+     "page": 373,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 6960,
+     "unit": "INR crore",
+     "page": 373,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 32,
+     "unit": "INR crore",
+     "page": 373,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 404,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 373,
+     "reason": "No equity-accounted investment line on the balance sheet."
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 2713665096,
+     "unit": "shares",
+     "page": 404,
+     "reason": "Issued shares, as printed. The controlled trust holds 7,898,382 of them; removing these changes no band."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 19.1,
+     "unit": "percent",
+     "document": "HCLTech_Q4_FY26_Investor_Release.pdf",
+     "page": 14,
+     "note": "Last twelve months to 31 March."
+    },
+    "rdExpenseRecognised": {
+     "presence": "PRESENT",
+     "value": 2014,
+     "unit": "INR crore",
+     "page": 442,
+     "reason": null
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No capitalised amount disclosed on the consolidated basis; never taken as zero. A closing balance of INR 82 crore of intangible assets under development is shown (p373)."
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 85811,
+     "unit": "INR crore",
+     "document": "HCLTech_Q4_FY26_Investor_Release.pdf",
+     "page": 25,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation. Also excludes the one-time labour-code charge of INR 956 crore."
+    },
+    "exceptionalItem": {
+     "presence": "PRESENT",
+     "value": 956,
+     "unit": "INR crore",
+     "page": 375,
+     "reason": "Charge already deducted from profit before tax. Not added back, following the Materials corpus."
+    }
+   },
+   "price": {
+    "close": 1341.6,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "TM-001": 20.996742070322103,
+    "TM-002": 11.181923027636586,
+    "TM-003": 0.19084388494474128,
+    "TM-004": 12.957890261266192,
+    "TM-005": 5.096063680641333,
+    "TM-008": 34.06457462503073,
+    "TM-010": 19.1,
+    "TM-011": 1.092635849520531
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 60,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 67.5,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 68.3,
+   "verdict": "Accumulate",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": {
+     "chargeAddedBack": 956,
+     "composite": 68.3,
+     "verdict": "Accumulate"
+    }
+   }
+  },
+  {
+   "recordId": "TECHM-FY24",
+   "issuer": "Tech Mahindra Limited",
+   "identity": {
+    "isin": "INE669C01036",
+    "nseSymbol": "TECHM"
+   },
+   "fiscalYear": "FY24",
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-TECHM-FY24.pdf",
+     "sha256": "5a3e42c5dd875ade9b3cbe18e5cfaf27202adfd43a1c00a6b7276bc8e9ca0757"
+    },
+    {
+     "file": "TECH-PRICE-20240328.zip",
+     "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5"
+    },
+    {
+     "file": "TECH-TECHM-FY25.pdf",
+     "sha256": "4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8"
+    },
+    {
+     "file": "TechM_Q4_FY24_Press_Release.html",
+     "sha256": "ea7d515dabec0cbeedeb58a5e37d798ca915ab8f2da571fc7dfa16bdc7a2f84b"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 519955,
+     "unit": "INR million",
+     "page": 435,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 532902,
+     "unit": "INR million",
+     "page": 435,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 32244,
+     "unit": "INR million",
+     "page": 435,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 3922,
+     "unit": "INR million",
+     "page": 435,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 18171,
+     "unit": "INR million",
+     "page": 435,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 63764,
+     "unit": "INR million",
+     "page": 436,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 7911,
+     "unit": "INR million",
+     "page": 436,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 6709,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 3348,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 1025,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 14285,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 43471,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 27794,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 4774,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 522,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "PRESENT",
+     "value": 461,
+     "unit": "INR million",
+     "page": 434,
+     "reason": null
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 882522894,
+     "unit": "shares",
+     "page": 522,
+     "reason": "Net of 94,235,629 shares held by TML Benefit Trust, as printed in the consolidated notes. Issued shares are 976,758,523; using them would change no band."
+    },
+    "topTenCustomersPct": {
+     "presence": "PRESENT",
+     "value": 27,
+     "unit": "PERCENT",
+     "page": 8,
+     "reason": null
+    },
+    "rdExpenseRecognised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No consolidated figure. The Directors' Report gives a standalone INR 251 million (p242), which is not the consolidated basis."
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 564,
+     "unit": "INR million",
+     "page": 581,
+     "reason": "Read from the FY25 report, which restates the FY24 movement; the FY24 report gives the closing balance only.",
+     "document": "TECH-TECHM-FY25.pdf"
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 391147,
+     "unit": "INR million",
+     "document": "TechM_Q4_FY24_Press_Release.html",
+     "page": null,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation.",
+     "location": "Table 'P&L in INR Mn', full-year column"
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 435,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1248.1,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "TM-001": 10.45032743218163,
+    "TM-002": -2.4295273802687922,
+    "TM-003": 0.46684579568249995,
+    "TM-004": 19.505895135936836,
+    "TM-005": 5.0707376481240445,
+    "TM-008": 24.77291304055158,
+    "TM-010": 27,
+    "TM-011": 1.5214778201959784
+   },
+   "upperBoundInputs": [],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 40,
+    "growth": 40,
+    "risk": 79.5,
+    "profitability": 50,
+    "capitalEfficiency": 75,
+    "valuation": 40
+   },
+   "omittedPillars": [],
+   "composite": 53.9,
+   "verdict": "Hold",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "TECHM-FY25",
+   "issuer": "Tech Mahindra Limited",
+   "identity": {
+    "isin": "INE669C01036",
+    "nseSymbol": "TECHM"
+   },
+   "fiscalYear": "FY25",
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-TECHM-FY25.pdf",
+     "sha256": "4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8"
+    },
+    {
+     "file": "TECH-PRICE-20250328.zip",
+     "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9"
+    },
+    {
+     "file": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+     "sha256": "76348a224f04c4ae3f8bbee37b7ca32d61a670711e5ec2a480fc4860fadfc41a"
+    },
+    {
+     "file": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+     "sha256": "37f2cd3e97176c1752e9863c70751cb2241a056139365e17f3dded1eeca49d24"
+    },
+    {
+     "file": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+     "sha256": "959c9ddbac3752cebc0e3e9096c62e095012c6043242361a516e37f35eba12b0"
+    },
+    {
+     "file": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+     "sha256": "a3e4d811719899298abe0483c5dac86c8f2f7a312f20ee57bec73ee9db2f8bd9"
+    },
+    {
+     "file": "TechM_Q4_FY25_Press_Release.html",
+     "sha256": "759dddae26267f9e55ff437da31532898b42f61e7472314602aed853ecbd7213"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 529883,
+     "unit": "INR million",
+     "page": 551,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 519955,
+     "unit": "INR million",
+     "page": 551,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 56532,
+     "unit": "INR million",
+     "page": 551,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 3217,
+     "unit": "INR million",
+     "page": 551,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 18529,
+     "unit": "INR million",
+     "page": 551,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 57857,
+     "unit": "INR million",
+     "page": 552,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 5935,
+     "unit": "INR million",
+     "page": 552,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 11472,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 4066,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "PRESENT",
+     "value": 0,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 4714,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 43185,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 28928,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 4302,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 650,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "PRESENT",
+     "value": 539,
+     "unit": "INR million",
+     "page": 550,
+     "reason": null
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 884758083,
+     "unit": "shares",
+     "page": 650,
+     "reason": "Net of 94,235,629 shares held by TML Benefit Trust, as printed in the consolidated notes. Issued shares are 978,993,712; using them would move EV/EBITDA from 15.42 to 17.12 and FCF yield from 4.14 to 3.74, each into another band."
+    },
+    "topTenCustomersPct": {
+     "presence": "UPPER_BOUND",
+     "value": 24.72,
+     "unit": "percent",
+     "quarters": [
+      {
+       "quarter": "Q1 FY25",
+       "topTenPct": 25.1,
+       "revenue": 130055,
+       "document": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q2 FY25",
+       "topTenPct": 24.9,
+       "revenue": 133132,
+       "document": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q3 FY25",
+       "topTenPct": 24.2,
+       "revenue": 132856,
+       "document": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q4 FY25",
+       "topTenPct": 24.5,
+       "revenue": 133840,
+       "document": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      }
+     ],
+     "note": "The company publishes quarterly shares only. The ten largest customers of the year cannot have a larger share than the revenue-weighted average of the quarterly shares, taken here at the top of their rounding. Used only to place the year below 25; it is not an estimate of the full-year share. CARE Ratings (29 September 2025) states 24.7 for FY25."
+    },
+    "rdExpenseRecognised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No consolidated figure. The Directors' Report gives a standalone INR 197 million (p312), which is not the consolidated basis."
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 51,
+     "unit": "INR million",
+     "page": 581,
+     "reason": null
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 380848,
+     "unit": "INR million",
+     "document": "TechM_Q4_FY25_Press_Release.html",
+     "page": null,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation.",
+     "location": "Table 'P&L in INR Mn', full-year column"
+    },
+    "exceptionalItem": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 551,
+     "reason": "No exceptional item line for this year in the statement of profit and loss."
+    }
+   },
+   "price": {
+    "close": 1418.25,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "TM-001": 14.77269510439097,
+    "TM-002": 1.909396005423547,
+    "TM-003": 0.25871892485755893,
+    "TM-004": 15.41569982900368,
+    "TM-005": 4.137843697439767,
+    "TM-008": 28.126020272399753,
+    "TM-010": 24.72,
+    "TM-011": 1.1200585789693196
+   },
+   "upperBoundInputs": [
+    "TM-010"
+   ],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 40,
+    "growth": 40,
+    "risk": 84.75,
+    "profitability": 50,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 56,
+   "verdict": "Hold",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": null
+   }
+  },
+  {
+   "recordId": "TECHM-FY26",
+   "issuer": "Tech Mahindra Limited",
+   "identity": {
+    "isin": "INE669C01036",
+    "nseSymbol": "TECHM"
+   },
+   "fiscalYear": "FY26",
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "subSegment": "it-services",
+   "documents": [
+    {
+     "file": "TECH-TECHM-FY26.pdf",
+     "sha256": "a71fea4f438b5b91c688f47276dae6a9a9a685fa80e6fa39805f1fa473fbf722"
+    },
+    {
+     "file": "TECH-PRICE-20260330.zip",
+     "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca"
+    },
+    {
+     "file": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+     "sha256": "76348a224f04c4ae3f8bbee37b7ca32d61a670711e5ec2a480fc4860fadfc41a"
+    },
+    {
+     "file": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+     "sha256": "37f2cd3e97176c1752e9863c70751cb2241a056139365e17f3dded1eeca49d24"
+    },
+    {
+     "file": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+     "sha256": "959c9ddbac3752cebc0e3e9096c62e095012c6043242361a516e37f35eba12b0"
+    },
+    {
+     "file": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+     "sha256": "a3e4d811719899298abe0483c5dac86c8f2f7a312f20ee57bec73ee9db2f8bd9"
+    },
+    {
+     "file": "TechM_Q4_FY26_Press_Release.html",
+     "sha256": "46547c01627e3bbd0a57a13d4875435fc26f6848752efbe3353470f95d162fa7"
+    }
+   ],
+   "figures": {
+    "revenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 568154,
+     "unit": "INR million",
+     "page": 555,
+     "reason": null
+    },
+    "priorYearRevenueFromOperations": {
+     "presence": "PRESENT",
+     "value": 529883,
+     "unit": "INR million",
+     "page": 555,
+     "reason": null
+    },
+    "profitBeforeTax": {
+     "presence": "PRESENT",
+     "value": 65731,
+     "unit": "INR million",
+     "page": 555,
+     "reason": null
+    },
+    "financeCosts": {
+     "presence": "PRESENT",
+     "value": 3374,
+     "unit": "INR million",
+     "page": 555,
+     "reason": null
+    },
+    "depreciationAndAmortisation": {
+     "presence": "PRESENT",
+     "value": 18816,
+     "unit": "INR million",
+     "page": 555,
+     "reason": null
+    },
+    "operatingCashFlow": {
+     "presence": "PRESENT",
+     "value": 61720,
+     "unit": "INR million",
+     "page": 556,
+     "reason": null
+    },
+    "capitalExpenditure": {
+     "presence": "PRESENT",
+     "value": 6957,
+     "unit": "INR million",
+     "page": 556,
+     "reason": null
+    },
+    "leaseLiabilitiesNonCurrent": {
+     "presence": "PRESENT",
+     "value": 15888,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "leaseLiabilitiesCurrent": {
+     "presence": "PRESENT",
+     "value": 5278,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "borrowingsNonCurrent": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 554,
+     "reason": "No non-current borrowings line; the corporate governance report (p374) states the company has no long-term outstanding borrowing, and the FY25 comparative was nil."
+    },
+    "borrowingsCurrent": {
+     "presence": "PRESENT",
+     "value": 696,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "cashAndCashEquivalents": {
+     "presence": "PRESENT",
+     "value": 50461,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "currentInvestments": {
+     "presence": "PRESENT",
+     "value": 33355,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "nonControllingInterest": {
+     "presence": "PRESENT",
+     "value": 4616,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "preferenceCapital": {
+     "presence": "NIL_BY_DISCLOSURE",
+     "value": null,
+     "unit": null,
+     "page": 654,
+     "reason": "The share-capital note lists equity shares only."
+    },
+    "associatesAndJointVentures": {
+     "presence": "PRESENT",
+     "value": 550,
+     "unit": "INR million",
+     "page": 554,
+     "reason": null
+    },
+    "sharesOutstanding": {
+     "presence": "PRESENT",
+     "value": 885605623,
+     "unit": "shares",
+     "page": 654,
+     "reason": "Net of 94,235,629 shares held by TML Benefit Trust, as printed in the consolidated notes. Issued shares are 979,841,252; using them would change no band."
+    },
+    "topTenCustomersPct": {
+     "presence": "UPPER_BOUND",
+     "value": 24.56,
+     "unit": "percent",
+     "quarters": [
+      {
+       "quarter": "Q1 FY26",
+       "topTenPct": 25.2,
+       "revenue": 133512,
+       "document": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q2 FY26",
+       "topTenPct": 24.3,
+       "revenue": 139949,
+       "document": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q3 FY26",
+       "topTenPct": 24.3,
+       "revenue": 143932,
+       "document": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      },
+      {
+       "quarter": "Q4 FY26",
+       "topTenPct": 24.3,
+       "revenue": 150761,
+       "document": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+       "page": 9
+      }
+     ],
+     "note": "The company publishes quarterly shares only. The ten largest customers of the year cannot have a larger share than the revenue-weighted average of the quarterly shares, taken here at the top of their rounding. Used only to place the year below 25; it is not an estimate of the full-year share."
+    },
+    "rdExpenseRecognised": {
+     "presence": "MISSING",
+     "value": null,
+     "unit": null,
+     "page": null,
+     "reason": "No consolidated figure. The Directors' Report gives a standalone INR 247 million (p309), which is not the consolidated basis."
+    },
+    "rdDevelopmentCapitalised": {
+     "presence": "PRESENT",
+     "value": 0,
+     "unit": "INR million",
+     "page": 586,
+     "reason": null
+    },
+    "costOfSales": {
+     "presence": "PRESENT",
+     "value": 398688,
+     "unit": "INR million",
+     "document": "TechM_Q4_FY26_Press_Release.html",
+     "page": null,
+     "note": "Cost line printed in the company results release, from which it prints gross profit. Excludes depreciation. Also excludes the one-time labour-code charge of INR 2,724 million.",
+     "location": "Table 'P&L in INR Mn', full-year column"
+    },
+    "exceptionalItem": {
+     "presence": "PRESENT",
+     "value": 2724,
+     "unit": "INR million",
+     "page": 555,
+     "reason": "Charge already deducted from profit before tax. Not added back, following the Materials corpus."
+    }
+   },
+   "price": {
+    "close": 1384,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "TM-001": 15.474853648834648,
+    "TM-002": 7.222537805515561,
+    "TM-003": 0.2486550425950569,
+    "TM-004": 13.282266833088794,
+    "TM-005": 4.467975427307908,
+    "TM-008": 29.827476353242254,
+    "TM-010": 24.56,
+    "TM-011": 1.2244919511259271
+   },
+   "upperBoundInputs": [
+    "TM-010"
+   ],
+   "notApplicableFields": [
+    "nrr",
+    "recurringRevenuePct"
+   ],
+   "pillars": {
+    "quality": 40,
+    "growth": 60,
+    "risk": 84.75,
+    "profitability": 50,
+    "capitalEfficiency": 75,
+    "valuation": 60
+   },
+   "omittedPillars": [],
+   "composite": 59,
+   "verdict": "Hold",
+   "overridesApplied": [],
+   "sensitivity": {
+    "excludingExceptionalItems": {
+     "chargeAddedBack": 2724,
+     "composite": 59,
+     "verdict": "Hold"
+    }
+   }
+  }
+ ],
+ "digest": "98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1"
+}

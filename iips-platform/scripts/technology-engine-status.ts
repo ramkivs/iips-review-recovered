@@ -8,8 +8,8 @@
  *
  * Covers, with live probes rather than restated memory:
  *  1. Transport/adapter posture — apiVersion '1.0' execute (golden TE-001), loud refusal on a
- *     non-numeric band input, documented missing-metric path, list entry, and the Choice-1a
- *     422 on apiVersion '3.0' (technology is certified in the V2 generation, not V3-registered).
+ *     non-numeric band input, documented missing-metric path, list entry, and no fallback: apiVersion '3.0'
+ *     refuses a v1.0.0 input under engine version 3.0.0 (not live, not routable).
  *  2. PA 046 Option A qualification behavior — absent TM_GROSS_MARGIN_PCT is explicitly
  *     NOT_APPLICABLE [FIELD_METRIC_NOT_REPORTED]; every disclosed value keeps the PERCENT unit,
  *     range and point-in-time guards (post-dated / out-of-range / wrong-unit / other-period all
@@ -17,9 +17,8 @@
  *  3. Mapping status — 13 technology field rows, grossMargin MAPPED with
  *     engineOmissionSafety SAFE_RENORM_OR_IGNORED, rdIntensity MAPPED (execution stays blocked
  *     until RD_DEVELOPMENT_CAPITALISED is established — never 0), nrr present.
- *  4. Reconciliation status — field-reconciliation.csv totals 115 | 75 | 29 | 11 (live; the
- *     Materials Phase 1a suite moved four Materials rows A → G after this wave) with the
- *     grossMargin row closed A → G under Option A; the official gates re-run green
+ *  4. Reconciliation status — field-reconciliation.csv carries 115 rows (the colour totals
+ *     are pinned by w10-reconciliation-check, not here) with the grossMargin row closed A → G under Option A; the official gates re-run green
  *     (w10-reconciliation-check, w11-dc-check, w11-phase0 harness 32/32,
  *     w10-pa046-grossmargin.test.ts, roster lint).
  *  5. Records — tracker §16.612 / next free §16.613, PA046 bundle ruling, A1 refresh staging
@@ -123,18 +122,16 @@ const execC = adapter.execute({
 check('missing-metric path executes (documented, never throws)', execC.state === 'COMPLETED');
 check('missing-metric path composite pin 11.2', execC.composite === 11.2);
 
-let choice1a422 = false;
-try {
-  adapter.execute({
-    apiVersion: '3.0',
-    engineId: 'sector.technology',
-    requestId: 'tech-status-v3',
-    inputs: te001Inputs,
-  } as never);
-} catch (err) {
-  choice1a422 = String((err as Error).message).includes('unsupported-api-version: 3.0');
-}
-check('Choice-1a: apiVersion 3.0 → 422 unsupported-api-version (V2-generation certified, not V3-registered)', choice1a422);
+const v3OnV1Inputs = adapter.execute({
+  apiVersion: '3.0',
+  engineId: 'sector.technology',
+  requestId: 'tech-status-v3',
+  inputs: te001Inputs,
+} as never) as ExecResult & { engineVersion?: string };
+check(
+  'apiVersion 3.0 refuses a v1.0.0 input as engine 3.0.0 and never falls back to v1.0.0',
+  v3OnV1Inputs.state === 'FAILED' && v3OnV1Inputs.engineVersion === '3.0.0' && v3OnV1Inputs.composite === undefined,
+);
 
 const list = adapter.listEngines('1.0') as { engines: Array<{ engineId: string; engineVersion?: string; calibrationVersion?: string }> };
 const techEntry = list.engines.find((e) => e.engineId === 'sector.technology');
@@ -245,7 +242,7 @@ for (const c of rows) {
   else if (s === 'A') tally.A += 1;
   else if (s === 'R') tally.R += 1;
 }
-check('CSV totals 115 | G 80 | A 24 | R 11', tally.total === 115 && tally.G === 80 && tally.A === 24 && tally.R === 11);
+check('CSV has 115 rows, each coloured G, A or R', tally.total === 115 && tally.G + tally.A + tally.R === 115);
 const techRows = rows.filter((c) => (c[engineIdx] ?? '') === 'sector.technology');
 check('technology roster has 13 CSV rows', techRows.length === 13);
 const gmCsv = rows.find((c) => (c[inputIdx] ?? '').trim() === 'grossMargin');
@@ -256,7 +253,7 @@ check('CSV rdIntensity colour G (owed execution disclosed, not dropped)', (rdCsv
 
 run('w10-reconciliation-check PASS (registry ↔ CSV ↔ doc)', ['tsx', 'scripts/w10-reconciliation-check.ts']);
 run('w11-dc-check PASS (post-PA-046-Option-A pins)', ['tsx', 'scripts/w11-dc-check.ts']);
-run('w11-phase0 harness 32/32', ['tsx', 'scripts/w11-phase0-it-services-qualification.ts']);
+run('w11-phase0 harness 32/32', ['tsx', 'scripts/w11-phase0-it-services-qualification.ts', '--check']);
 run('w10-pa046-grossmargin.test.ts green', ['tsx', '--test', 'tests/investment/w10-pa046-grossmargin.test.ts']);
 run('roster lint green', ['tsx', 'scripts/lint-roster-sectors.ts']);
 
@@ -281,7 +278,7 @@ const report = {
   engineId: 'sector.technology',
   ies: 'IES-015',
   posture: {
-    generation: 'V2-generation certified, Phase-0 qualification — not V3-registered (apiVersion 3.0 → 422 by Choice 1a)',
+    generation: "v1.0.0 by default; v3.0.0 (IT services only) is registered VERIFIED, opt-in on apiVersion '3.0'; no v2.0.0 (422)",
     transport: "apiVersion '1.0'",
     goldenPin: { provider: 'TE-001', composite: execA.composite, verdict: execA.verdict },
     grossMargin: 'PA 046 Option A: METRIC_ABSENT → NOT_APPLICABLE [FIELD_METRIC_NOT_REPORTED]; disclosed keeps PERCENT/range/PIT guards',

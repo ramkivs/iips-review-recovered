@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EngineRegistry } from './EngineRegistry';
 import type { EngineListData } from '../../api/engines';
@@ -46,6 +46,30 @@ describe('Engine Registry (E2E-026)', () => {
     render(<MemoryRouter><EngineRegistry /></MemoryRouter>);
     await screen.findByText('Certified Engine Registry');
     expect(screen.getByRole('link', { name: /Banking →/ })).toHaveAttribute('href', '/research/company/Banking');
+  });
+
+  it('labels v1.0.0 engines as not V3-verified', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => REGISTRY }) as never;
+    render(<MemoryRouter><EngineRegistry /></MemoryRouter>);
+    expect(await screen.findAllByText('Not V3-verified (1.0.0)')).toHaveLength(2);
+    expect(screen.getByTestId('badge-certified')).toHaveTextContent('not V3-verified');
+  });
+
+  it('3.0 listing shows the registry status, no v1 certified badge, and labels result links as v1.0.0', async () => {
+    const v3: EngineListData = {
+      ...REGISTRY,
+      apiVersion: '3.0',
+      engines: [{ ...REGISTRY.engines[0], engineId: 'sector.auto', sectorFamily: 'Automobile', engineVersion: '3.0.0', verificationStatus: 'VERIFIED' }],
+    };
+    globalThis.fetch = vi.fn().mockImplementation(async (url: string) => ({
+      ok: true, json: async () => (String(url).includes('apiVersion=3.0') ? v3 : REGISTRY),
+    })) as never;
+    render(<MemoryRouter><EngineRegistry /></MemoryRouter>);
+    fireEvent.click(await screen.findByRole('button', { name: 'API version 3.0' }));
+    expect(await screen.findByText('VERIFIED')).toBeInTheDocument();
+    expect(screen.queryByTestId('badge-certified')).not.toBeInTheDocument();
+    expect(screen.queryByText('sector.technology')).not.toBeInTheDocument();
+    expect(screen.getByText('Explore a v1.0.0 reference result:')).toBeInTheDocument();
   });
 
   it('renders error state on failure', async () => {

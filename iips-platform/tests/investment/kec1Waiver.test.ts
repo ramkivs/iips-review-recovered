@@ -440,9 +440,8 @@ describe('KEC-1 v3 — GOV-WAIVER-02 matcher isolation (both ways)', () => {
 });
 
 describe('KEC-1 v3 — qualification under TRACKED_ENGINE_PROFILES_V3', () => {
-  test('profile set is Industrials-only, stamped 3.0.0, fields zero-delta vs V2 modulo the version stamp', () => {
-    assert.equal(TRACKED_ENGINE_PROFILES_V3.length, 1);
-    assert.equal(TRACKED_ENGINE_PROFILES_V3[0]!.engineId, 'sector.industrials');
+  test('the Industrials v3 profile is stamped 3.0.0, fields zero-delta vs V2 modulo the version stamp', () => {
+    assert.equal(TRACKED_ENGINE_PROFILES_V3.length, 12);
     const v3 = getEngineProfileV3('sector.industrials')!;
     const v2 = getEngineProfileV2('sector.industrials')!;
     assert.equal(v3.engineVersion, '3.0.0');
