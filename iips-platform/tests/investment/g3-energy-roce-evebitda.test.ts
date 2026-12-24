@@ -16,9 +16,10 @@
  * The suite is adversarial in both directions, following the Materials and Utilities tranches:
  *  1. it proves the approved behaviour is **reached** — every boundary value, both ladders, both directions,
  *     and the two specific defect the tranche removes;
- *  2. it proves the tranche **did not leak** — `fcfYield` stays `CONFLICT`, the six carried-forward band
- *     families are byte-identical to v2.0.0, the incumbent families are still serving their own rows, and no
- *     other sector moved.
+ *  2. it proves the tranche **did not leak** — `fcfYield` lay outside this tranche's grant (energy's now
+ *     resolves under `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`, consumer's under PA 032), the six carried-forward
+ *     band families are byte-identical to v2.0.0, the incumbent families are still serving their own rows,
+ *     and no other sector moved.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -510,13 +511,14 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     assert.equal(row('sector.energy', 'productionGrowth').status, 'MAPPED');
     assert.equal(row('sector.energy', 'liftingCost').status, 'MAPPED');
 
-    // Materials is excluded from this grant and must be exactly as W11-DO left it.
+    // Materials is excluded from this grant (MM-004/MM-008 as W11-DO left them; MM-002 was promoted
+    // by PA-B4-QUAL-01 in a separate act, 2026-12-24).
     assert.equal(row('sector.materials', 'MM-004').status, 'DERIVED');
     assert.equal(row('sector.materials', 'MM-008').status, 'DERIVED');
-    assert.equal(row('sector.materials', 'MM-002').status, 'CONFLICT');
+    assert.equal(row('sector.materials', 'MM-002').status, 'MAPPED');
 
-    // The other preserved invariant rows.
-    assert.equal(row('sector.auto', 'AU-002').status, 'CONFLICT');
+    // The other preserved invariant rows (AU-002 promoted by PA-B4-QUAL-01, a separate act).
+    assert.equal(row('sector.auto', 'AU-002').status, 'MAPPED');
     assert.equal(row('sector.auto', 'AU-007').status, 'UNMAPPED');
     assert.equal(row('sector.utilities', 'peRatio').status, 'DERIVED');
     assert.equal(row('sector.capital-markets', 'CM-001').status, 'MAPPED');

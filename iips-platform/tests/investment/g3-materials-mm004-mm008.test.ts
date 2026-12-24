@@ -284,7 +284,7 @@ describe('G-3.Materials — scope containment', () => {
   test('no other Materials row changed status', () => {
     const expected: Record<string, string> = {
       'MM-001': 'MAPPED',
-      'MM-002': 'CONFLICT',   // PA-B4-NA-10 volume scale; Batch 3, not this grant
+      'MM-002': 'MAPPED',     // PA-B4-QUAL-01 (2026-12-24) promoted it in a separate act, not this grant
       'MM-003': 'DERIVED',
       'MM-005': 'DERIVED',
       'MM-006': 'MAPPED',
@@ -320,7 +320,10 @@ describe('G-3.Materials — scope containment', () => {
       // W11-ED (G-3.Utilities, 2026-12-08) moved utilities peRatio to DERIVED under its own grant; it is
       // kept here as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.utilities', 'peRatio', 'DERIVED'],
-      ['sector.consumer', 'fcfYield', 'CONFLICT'],
+      // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24) moved consumer fcfYield to DERIVED on
+      // FCF_YIELD_MCAP_PCT. It stays here as an explicit assertion that the row did not silently
+      // return to CONFLICT.
+      ['sector.consumer', 'fcfYield', 'DERIVED'],
       // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as
       // an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.consumer', 'peRatio', 'DERIVED'],

@@ -641,12 +641,12 @@ export class EnergyEngineV3 implements SectorPlugin {
 /*  pair, capabilities exactly metrics/scoring/calibration, verdict a  */
 /*  pure read of the calibration verdict bands, absent inputs          */
 /*  renormalised NOT_APPLICABLE by the scorer — never a neutral        */
-/*  default. `brandLoyalty` (PA 030 REJECT) and `fcfYield` (PA 032     */
-/*  HOLD) are out of the scored path and are never read here;          */
-/*  `capital-efficiency` is NA on every assessment by D-3. The          */
-/*  registry entry is already VERIFIED (VR v2); this wrap only makes   */
-/*  it dispatchable — it does not change certification, routing or     */
-/*  live-qualification posture.                                        */
+/*  default. `brandLoyalty` (PA 030 REJECT) is out of the scored path  */
+/*  and is never read here; `fcfYield` (PA 032, decided 2026-12-24)    */
+/*  scores through `CM-010-fcf-yield` when supplied and is NA when     */
+/*  absent. The registry entry is already VERIFIED (VR v2); this wrap  */
+/*  only makes it dispatchable — it does not change certification,     */
+/*  routing or live-qualification posture.                             */
 /* ------------------------------------------------------------------ */
 
 export class ConsumerEngineV3 implements SectorPlugin {
@@ -687,7 +687,9 @@ export class ConsumerEngineV3 implements SectorPlugin {
       throw new Error(`invalid segment: expected one of ${Object.keys(this.calibration.segments).join(', ')}`);
     }
 
-    const scoredFields = ['revenueGrowth', 'priceContribution', 'marginResilience', 'ebitdaMargin', 'debtEbitda', 'peRatio', 'roic'] as const;
+    // PA 032 / PA-PH-A-03 §9.1 (2026-12-24): `fcfYield` returns to the scored path through
+    // `CM-010-fcf-yield`; `brandLoyalty` (PA 030 REJECT) remains out of it.
+    const scoredFields = ['revenueGrowth', 'priceContribution', 'marginResilience', 'ebitdaMargin', 'debtEbitda', 'peRatio', 'roic', 'fcfYield'] as const;
     // Partial input is deliberate: the v3 scorer marks absent metrics NOT_APPLICABLE and
     // renormalises over what is present instead of reaching for a neutral default.
     const metrics = finiteMetrics(raw, scoredFields);
@@ -2209,10 +2211,15 @@ export class EngineApiAdapter {
    */
   executeMixed(req: EngineApiMixedRequest): EngineApiResponse {
     if (req.executionScope !== 'TEST_HARNESS_VERIFICATION') {
-      throw new ApiValidationError(
-        422,
-        'live-qualification-blocked: BATCH4_V2_MIXED dispatch is restricted to TEST_HARNESS_VERIFICATION while PA-B4-VER-01/PA-B4-QUAL-01 remain unpassed',
-      );
+      // PA-B4-QUAL-01 (2026-12-24): an entry may go live only when the registry itself says so;
+      // every other engine (and any non-Batch-4 id) keeps failing closed on the old message.
+      const entry = CERTIFIED_ENGINES_V2.find((candidate) => candidate.engineId === req.engineId);
+      if (entry?.liveQualificationAllowed !== true) {
+        throw new ApiValidationError(
+          422,
+          'live-qualification-blocked: BATCH4_V2_MIXED dispatch is restricted to TEST_HARNESS_VERIFICATION until this engine clears PA-B4-QUAL-01 (liveQualificationAllowed: false)',
+        );
+      }
     }
     const mode: MixedVersionMode = req.engineVersionMode ?? 'V1_ONLY';
     const resolved = resolveMixedEngineProfile(req.engineId, mode);

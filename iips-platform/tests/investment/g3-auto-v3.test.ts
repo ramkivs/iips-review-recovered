@@ -185,9 +185,11 @@ describe('Auto v3.0.0 — measured against v1.0.0 (D5, D6)', () => {
   });
 });
 
-test('the v1.0.0 registry rows record the v3.0.0 dispositions and stay red', () => {
+test('the v1.0.0 registry rows record the v3.0.0 dispositions (AU-002 promoted by PA-B4-QUAL-01)', () => {
   const rows = getEngineProfile('sector.auto')!.fields;
-  for (const [field, status, disposition] of [['AU-002', 'CONFLICT', 'SCORED'], ['AU-007', 'UNMAPPED', 'DECOMMISSIONED']] as const) {
+  // AU-002 left CONFLICT when PA-B4-QUAL-01 (2026-12-24) authorised its source; AU-007 keeps its
+  // Batch-6 removal status.
+  for (const [field, status, disposition] of [['AU-002', 'MAPPED', 'SCORED'], ['AU-007', 'UNMAPPED', 'DECOMMISSIONED']] as const) {
     const row = rows.find((candidate) => candidate.field === field)!;
     assert.equal(row.status, status);
     assert.deepEqual(row.laterVersions?.map((entry) => [entry.engineVersion, entry.disposition, entry.authority]), [['3.0.0', disposition, 'PA-W11-SCORE-09']]);

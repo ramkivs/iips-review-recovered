@@ -27,10 +27,13 @@ const REPO = resolve(__dirname, '../../..');
 const SCRIPT = resolve(REPO, 'iips-platform/scripts/w10-reconciliation-check.ts');
 const DOC = resolve(REPO, 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md');
 
-// PA 049 Option A's contract flip (2026-12-22) moved usageGrowth out of the required set, and the
-// Telecom v3.0.0 local build (2026-12-23) moved TL-006 to DERIVED: the published sentence is now
-// 10 (4 UNMAPPED + 6 CONFLICT).
-const ORIGINAL_SENTENCE = '**Blocked inputs:** 10 — matching the registry (`4 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix.';
+// PA 049 Option A's contract flip (2026-12-22) moved usageGrowth out of the required set, the
+// Telecom v3.0.0 local build (2026-12-23) moved TL-006 to DERIVED, PA 032 / PA-PH-A-03 §9.1
+// (owner decision 2026-12-24) moved consumer fcfYield to DERIVED, the Batch-6 cut-over of
+// 2026-12-24 moved five removal-dispositioned rows to DECLARED_UNUSED, and PA-B4-QUAL-01
+// (2026-12-24) promoted TL-005 -> DERIVED and AU-002 / MM-002 -> MAPPED: the published
+// sentence is now 1 (0 UNMAPPED + 1 CONFLICT).
+const ORIGINAL_SENTENCE = '**Blocked inputs:** 1 — matching the registry (`0 UNMAPPED + 1 CONFLICT`) and the regenerated W10 matrix.';
 
 /** Run the checker with an arbitrary `--doc` (and optionally `--csv`) path. */
 function run(docPath?: string, csvPath?: string): { status: number | null; stdout: string; stderr: string } {
@@ -73,7 +76,8 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   test('a wrong UNMAPPED count is rejected', () => {
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-unmapped-'));
     try {
-      // 3 + 7 = 10: the total matches the registry, the split does not (registry: 4 + 6).
+      // 3 + 7 = 10: internally consistent, but both the total (registry: 1) and the split
+      // (registry: 0 + 1) are wrong.
       const path = docWithSentence('**Blocked inputs:** 10 — matching the registry (`3 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'an incorrect UNMAPPED count must be rejected');
@@ -87,8 +91,8 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-conflict-'));
     try {
       // 7 + 3 = 10, so the total and the internal arithmetic are both self-consistent and only the
-      // two category counts are wrong (registry: 4 + 6). The CONFLICT half is named; the UNMAPPED
-      // half is wrong too here (7 vs 4) so it is also named — the disjoint case is pinned next.
+      // two category counts are wrong (registry: 0 + 1). The CONFLICT half is named; the UNMAPPED
+      // half is wrong too here (7 vs 0) so it is also named — the disjoint case is pinned next.
       const path = docWithSentence('**Blocked inputs:** 10 — matching the registry (`7 UNMAPPED + 3 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'an incorrect CONFLICT count must be rejected');
@@ -100,11 +104,12 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   });
 
   test('the historical drift — 18 as "7 UNMAPPED + 11 CONFLICT" — is rejected on every component', () => {
-    // This is the exact sentence that was committed for two tranches. It is the regression this
-    // whole check exists to prevent, so it is pinned verbatim rather than approximated. It drifted
-    // from a registry of 14 (7 + 7); the registry is now 10 (4 + 6) after W11-EU, the PA 049
-    // usageGrowth flip and the Telecom v3.0.0 TL-006 move, so all three of this sentence's figures
-    // are stale and all three must be named.
+      // This is the exact sentence that was committed for two tranches. It is the regression this
+      // whole check exists to prevent, so it is pinned verbatim rather than approximated. It drifted
+      // from a registry of 14 (7 + 7); the registry is now 1 (0 + 1) after W11-EU, the PA 049
+      // usageGrowth flip, the Telecom v3.0.0 TL-006 move, the PA 032 consumer fcfYield move, the
+      // Batch-6 cut-over and the PA-B4-QUAL-01 promotion, so all three of this sentence's figures
+      // are stale and all three must be named.
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-historic-'));
     try {
       const path = docWithSentence('**Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix.', dir);
@@ -119,20 +124,20 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   });
 
   test('only the drifted category is named when the other category is correct', () => {
-    // 4 + 8 = 12, so this is internally consistent; the total is then rejected on its own. What this
-    // pins is that a correct UNMAPPED half is NOT reported: a checker that flags every component on
-    // any drift is no more useful than one that flags nothing. (Registry baseline: 4 UNMAPPED + 6
-    // CONFLICT after the Telecom v3.0.0 TL-006 move.)
+    // 0 + 12 = 12, so this is internally consistent; the total is then rejected on its own. What this
+      // pins is that a correct UNMAPPED half is NOT reported: a checker that flags every component on
+      // any drift is no more useful than one that flags nothing. (Registry baseline: 0 UNMAPPED + 1
+      // CONFLICT after PA-B4-QUAL-01 of 2026-12-24.)
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-disjoint-'));
     try {
-      const path = docWithSentence('**Blocked inputs:** 12 — matching the registry (`4 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
+      const path = docWithSentence('**Blocked inputs:** 12 — matching the registry (`0 UNMAPPED + 12 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'the wrong total must be rejected');
-      assert.ok(result.stderr.includes('sentence says 8 CONFLICT'), result.stderr);
+      assert.ok(result.stderr.includes('sentence says 12 CONFLICT'), result.stderr);
       assert.equal(
-        result.stderr.includes('sentence says 4 UNMAPPED'),
+        result.stderr.includes('sentence says 0 UNMAPPED'),
         false,
-        'the UNMAPPED half is correct at 4 and must not be named',
+        'the UNMAPPED half is correct at 0 and must not be named',
       );
     } finally {
       rmSync(dir, { recursive: true, force: true });

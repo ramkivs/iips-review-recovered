@@ -365,10 +365,13 @@ describe('G-3.Utilities — mapping row and scope', () => {
       ['sector.energy', 'roce', 'DERIVED'],
       ['sector.energy', 'evEbitda', 'DERIVED'],
       ['sector.energy', 'fcfYield', 'DERIVED'],
-      ['sector.consumer', 'fcfYield', 'CONFLICT'],
+      // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24) moved consumer fcfYield to DERIVED on
+      // FCF_YIELD_MCAP_PCT; it stays here as an explicit assertion that the row did not silently
+      // return to CONFLICT.
+      ['sector.consumer', 'fcfYield', 'DERIVED'],
       // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as an
-      // explicit assertion that the row did not silently return to CONFLICT. Consumer is NOT complete:
-      // `brandLoyalty` is still UNMAPPED and `fcfYield` is still CONFLICT, so the engine is not clean.
+      // explicit assertion that the row did not silently return to CONFLICT. Consumer is structurally clean:
+      // the Batch-6 cut-over (2026-12-24) moved `brandLoyalty` to `DECLARED_UNUSED` (fcfYield resolved the same day).
       ['sector.consumer', 'peRatio', 'DERIVED'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],
       // Telecom v3.0.0 (local build, 2026-12-23) moved TL-006 to DERIVED on TELECOM_FCF_YIELD_MCAP_PCT.

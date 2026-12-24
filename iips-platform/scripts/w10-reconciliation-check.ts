@@ -11,13 +11,14 @@
  * registry is still true, and that the CSV, the document and the registry agree with each other.
  *
  * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
- *   - 115 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row − the
- *     PA 049 Option A usageGrowth contract flip of 2026-12-22, which moved that row to OPTIONAL);
- *   - 10 blocked (4 UNMAPPED + 6 CONFLICT) — the reds, after the Telecom v3.0.0 local build
- *     (2026-12-23) moved TL-006 to DERIVED (it was 11: 5 UNMAPPED + 6 CONFLICT after the PA 049
- *     usageGrowth flip left the required set);
- *   - 7 engines with no structural blocker (banking, capital-markets, energy, healthcare, industrials,
- *     insurance, utilities).
+ *   - 110 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row − the
+ *     PA 049 Option A usageGrowth contract flip of 2026-12-22 − the Batch-6 cut-over of 2026-12-24, which
+ *     moved five removal-dispositioned rows to DECLARED_UNUSED);
+ *   - 1 blocked (0 UNMAPPED + 1 CONFLICT: TL-002) — the reds, after PA-B4-QUAL-01 (2026-12-24)
+ *     promoted TL-005 to DERIVED and AU-002 / MM-002 to MAPPED (it was 4: 0 UNMAPPED + 4 CONFLICT
+ *     after the Batch-6 cut-over, itself 9 after PA 032 / PA-PH-A-03 §9.1);
+ *   - 12 engines with no structural blocker (auto, banking, capital-markets, consumer, energy,
+ *     healthcare, hospitality, industrials, insurance, materials, technology, utilities).
  *
  * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>] [--doc=<path>]` — both arguments
  * exist so a negative control can run against a mutated copy without touching the committed one. The
@@ -60,7 +61,7 @@ for (const m of required) {
 const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k]) => k).sort();
 
 // ---- registry expectations -------------------------------------------------
-if (required.length !== 115) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 115`);
+if (required.length !== 110) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 110`);
 /* W11-DO (Materials) and W11-DS (Capital Markets) moved MM-004/MM-008 and CM-001 to DERIVED, so the
    blocked set fell from the 21 of the W11-DB baseline to 18. W11-ED (G-3.Utilities) moved utilities
    peRatio to DERIVED, so it was 17: 7 UNMAPPED + 10 CONFLICT. W11-EL (G-3.Energy) moved energy roce and
@@ -73,17 +74,26 @@ if (required.length !== 115) fail(`registry has ${required.length} REQUIRED inpu
 /* PA 049 Option A (contract flip executed 2026-12-22) removed technology `usageGrowth` from the
  * REQUIRED set: 116 -> 115 total and 12 -> 11 blocked (6 UNMAPPED -> 5; CONFLICT stays 6).
  * Telecom v3.0.0 (local build, 2026-12-23) then moved TL-006 to DERIVED on
- * TELECOM_FCF_YIELD_MCAP_PCT: 11 -> 10 blocked (5 UNMAPPED -> 4; CONFLICT stays 6). */
-if (blocked.length !== 10) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 10`);
-if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 4) fail('registry UNMAPPED count is not 4');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 6) fail('registry CONFLICT count is not 6');
+ * TELECOM_FCF_YIELD_MCAP_PCT: 11 -> 10 blocked (5 UNMAPPED -> 4; CONFLICT stays 6).
+ * PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24) then moved consumer fcfYield to DERIVED on
+ * FCF_YIELD_MCAP_PCT: 10 -> 9 blocked (4 UNMAPPED + 5 CONFLICT).
+ * The Batch-6 cut-over of 2026-12-24 moved TL-007, AU-007, MM-007, brandLoyalty and demandQualityMix
+ * to DECLARED_UNUSED: 115 -> 110 total and 9 -> 4 blocked (0 UNMAPPED + 4 CONFLICT).
+ * PA-B4-QUAL-01 (2026-12-24) then promoted TL-005 -> DERIVED, AU-002 -> MAPPED and MM-002 -> MAPPED:
+ * 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT: TL-002 only). */
+if (blocked.length !== 1) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 1`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 0) fail('registry UNMAPPED count is not 0');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 1) fail('registry CONFLICT count is not 1');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
    in W11-ED (peRatio was its only blocked REQUIRED row). W11-EQ did the same for Insurance (IM-007).
-   Materials still carries MM-002 (Batch 3) and MM-007 (Batch 6), both outside the Materials grant. */
+   Materials still carries MM-002 (Batch 3/4), outside the Materials grant. */
 // sector.technology joins this set on the PA 049 Option A flip (2026-12-22): its last blocked
 // REQUIRED row (usageGrowth) left the required set, so the clean count moves 7 -> 8.
-if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.energy,sector.healthcare,sector.industrials,sector.insurance,sector.technology,sector.utilities') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + energy + healthcare + industrials + insurance + technology + utilities`);
+// The Batch-6 cut-over (2026-12-24) then removed brandLoyalty and demandQualityMix, so consumer
+// and hospitality join: clean count 8 -> 10. PA-B4-QUAL-01 (2026-12-24) then promoted AU-002 and
+// MM-002, so auto and materials join: 10 -> 12.
+if (clean.join(',') !== 'sector.auto,sector.banking,sector.capital-markets,sector.consumer,sector.energy,sector.healthcare,sector.hospitality,sector.industrials,sector.insurance,sector.materials,sector.technology,sector.utilities') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says auto + banking + capital markets + consumer + energy + healthcare + hospitality + industrials + insurance + materials + technology + utilities`);
 }
 
 // ---- CSV ------------------------------------------------------------------
@@ -122,7 +132,7 @@ const csvEngine = csvRows.map((r) => r[idx('engine')]);
 const csvColour = csvRows.map((r) => r[idx('colour')]);
 const csvStatus = csvRows.map((r) => r[idx('current_status')]);
 
-if (csvRows.length !== 115) fail(`csv has ${csvRows.length} rows, reconciliation says 115`);
+if (csvRows.length !== 110) fail(`csv has ${csvRows.length} rows, reconciliation says 110`);
 
 const colourOf = (s: string) => (s === 'UNMAPPED' || s === 'CONFLICT' ? 'R' : null);
 const csvCounts = { G: 0, A: 0, R: 0 } as Record<string, number>;
@@ -143,7 +153,7 @@ for (let i = 0; i < csvRows.length; i += 1) {
   if (csvColour[i] !== 'R' && blockedKeys.has(key)) fail(`csv marks blocked row '${key}' as ${csvColour[i]}`);
   if (colourOf(csvStatus[i]) === 'R' && csvColour[i] !== 'R') fail(`csv row '${key}' is blocked but not red`);
 }
-if (csvCounts.G + csvCounts.A + csvCounts.R !== 115) fail('csv colour counts do not sum to 115');
+if (csvCounts.G + csvCounts.A + csvCounts.R !== 110) fail('csv colour counts do not sum to 110');
 
 // ---- per-sector agreement --------------------------------------------------
 for (const [engine, v] of bySector) {
@@ -160,7 +170,7 @@ const doc = readFileSync(DOC, 'utf8');
 // silently drifted to 118 during W11-DC.
 const FIELD_ROW = /^\| \d+ \| `[^`]+` \| [^|]+ \| [A-Z/]+ → [A-Z/]+ \|/;
 const tableRows = doc.split('\n').filter((l) => FIELD_ROW.test(l));
-if (tableRows.length !== 115) fail(`document's field-by-field tables carry ${tableRows.length} rows, expected 115`);
+if (tableRows.length !== 110) fail(`document's field-by-field tables carry ${tableRows.length} rows, expected 110`);
 
 // Each sector section's heading must agree with the sector totals table. The W10-DB re-baseline moved the
 // totals and left four headings behind; a reconciliation whose headings contradict its tables is worse than
@@ -317,7 +327,7 @@ console.log('W10 required-input reconciliation check');
 // read "14 blocked (9 UNMAPPED + 12 CONFLICT)". A count that disagrees with itself is a reporting defect.
 const blockedUnmapped = blocked.filter((r) => r.status === 'UNMAPPED').length;
 const blockedConflict = blocked.filter((r) => r.status === 'CONFLICT').length;
-console.log(`  registry: 115 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (${blockedUnmapped} UNMAPPED + ${blockedConflict} CONFLICT)`);
+console.log(`  registry: ${required.length} REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (${blockedUnmapped} UNMAPPED + ${blockedConflict} CONFLICT)`);
 console.log(`  clean engines: ${clean.join(', ')}`);
 console.log(`  csv:      ${csvRows.length} rows · G ${csvCounts.G} / A ${csvCounts.A} / R ${csvCounts.R}`);
 console.log(`  document: ${tableRows.length} table rows · G ${docGreen} / A ${docAmber} / R ${docRed}`);

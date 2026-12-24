@@ -651,14 +651,15 @@ test('W11-DE — the gate is downstream of registry eligibility and upstream of 
   assert.equal(gate.downstream.forbiddenShortcuts.length, 5);
 });
 
-test('W11-DE — the gate still certifies and routes nothing', () => {
+test('W11-DE — the gate still routes nothing, and certifies only PA-B4-QUAL-01\'s three v2 entries', () => {
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: the registry KNOWS about v3; W-R2 then promoted sector.hospitality to
-  // VERIFIED (VR v4). CERTIFIED and routing posture must not have moved either way.
+  // VERIFIED (VR v4). Routing posture must not move; PA-B4-QUAL-01 (2026-12-24) certifies exactly
+  // three Batch-4 v2 entries (telecom/auto/materials) and nothing else.
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 12, 'twelve v3 entries exist (3 + Wave-3 four + materials + auto + telecom + industrials — Wave 4 Order 9 + technology)');
-  assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
+  assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 12, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 8, '8 v2 (technology VERIFIED under VR technology-2026-12-23, SS16.680; industrials flipped VERIFIED WITH LIMITATIONS under VR industrials-2026-12-24, SS16.675; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640; auto VERIFIED via VR auto-2026-12-23, SS16.649; telecom VERIFIED via VR telecom-2026-12-23, Gate Rev 16; sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — eleven v3 entries VERIFIED)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING_VERIFICATION/VERIFIED with liveQualificationAllowed false (technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',

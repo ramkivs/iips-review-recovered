@@ -347,7 +347,7 @@ check('the verification gate is still not entered', /NOT ENTERED/.test(gateState
 check('the gate still records zero real observations', gateState.observations.every((entry: any) => entry.realIssuerObservations === 0));
 check('no role was attested by this tranche', gateState.roles.every((role: any) => role.independenceAttested !== true));
 check('the registry still contains no v3 entry', !/V3/.test(read(REGISTRY)));
-check('the v2.0.0 entries remain PENDING_VERIFICATION', (read(REGISTRY).match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 8);
+check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24)', (read(REGISTRY).match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 5);
 check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
 check('the hospitality calibration remains PENDING_VERIFICATION and uncertified', (() => {
   const profile = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));

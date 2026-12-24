@@ -614,7 +614,7 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'MAPPED',
     meaning: 'Utilised capacity as a share of installed capacity.',
     engineUnit: 'PERCENT',
     currency: null,
@@ -623,7 +623,9 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     calibration:
       'Feeds the growth pillar (weight 0.5, with revenue growth). The frozen bands are `<5`, `5–7`, `7–10`, `≥10`, which cannot be a percentage of installed capacity: any realistic utilisation (e.g. 78%) lands in the top band and scores 90 regardless of the issuer. The canonical metric’s own range (0–100 PERCENT) confirms the mismatch.',
     source: metric('AU_CAPACITY_UTILISATION'),
-    /* PA-W11-SCORE-09 (D3, D11): the certified v1.0.0 bands are still wrong, so the row above stands. */
+    /* PA-B4-QUAL-01 (2026-12-24): the PA-B4-CAL-055 Option 5-A source is authorised, so the row is
+     * MAPPED and resolves on AU_CAPACITY_UTILISATION. The certified v1.0.0 bands stay byte-identical
+     * (frozen engine-side); PA-W11-SCORE-09 (D3, D11) record the corrected bands version-keyed below. */
     laterVersions: [
       {
         engineVersion: '3.0.0',
@@ -711,7 +713,13 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     label: 'Dealer network',
     type: 'number',
     optional: true,
-    requirement: 'REQUIRED',
+    /* Batch-6 cut-over (2026-12-24), matching the `laterVersions[0]` ruling already on this row:
+     * PA-PH-A-18 removes the field from the scored path (`v3.0.0` DECOMMISSIONED; profitability is
+     * `AU-004` alone). `DECLARED_UNUSED` is the active removal disposition: the row leaves the REQUIRED
+     * register and can no longer block qualification, while `status: 'UNMAPPED'` keeps recording that no
+     * canonical source ever existed. `inputs.ts` strips the field before dispatch; the certified
+     * `v1.0.0`/`v2.0.0` engines are untouched and keep their frozen AU-007 reads. */
+    requirement: 'DECLARED_UNUSED',
     status: 'UNMAPPED',
     meaning: 'Size of the distribution / dealer network.',
     engineUnit: 'COUNT (outlets)',
@@ -1152,7 +1160,7 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     label: 'Brand loyalty',
     type: 'number',
     optional: false,
-    requirement: 'REQUIRED',
+    requirement: 'DECLARED_UNUSED',
     status: 'UNMAPPED',
     meaning: 'Brand loyalty / repeat-purchase measure.',
     engineUnit: 'PERCENT',
@@ -1164,10 +1172,13 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
       'v1.0.0: weight 0.3 of the quality pillar through `CM-007-brand-loyalty`; a survey-style brand measure with no canonical metric. ' +
       'v3.0.0: DECOMMISSIONED under PA-W11-DW-01 — the family is removed from `bandScores` and the band call is deleted, so the field is not declared, not banded and not scored, and the quality pillar renormalises over `CM-006` (0.4) and `CM-008` (0.3).',
     source: none('no canonical brand-loyalty metric'),
-    /* PA-W11-DW-01. The certified `v1.x` rows above are deliberately untouched: `ConsumerScoreEngine`
-     * (v1.0.0) still declares `brandLoyalty` and still scores it at weight 0.3, so a `REQUIRED`/`UNMAPPED`
-     * row is the true statement about that contract. The fact that `v3.0.0` no longer reads it is recorded
-     * here, version-keyed, rather than by overwriting the certified row. */
+    /* Batch-6 cut-over (2026-12-24), matching `laterVersions[0]` (PA-W11-DW-01) and the PA 030
+     * Option A ruling: "the field cannot be a required scored input". `DECLARED_UNUSED` is the active
+     * removal disposition — the row leaves the REQUIRED register, so it can no longer block Consumer
+     * qualification, while `status: 'UNMAPPED'` keeps recording that no governed source exists (CR-3).
+     * `inputs.ts` strips the field before dispatch; the certified `v1.0.0` ConsumerEngine is untouched
+     * and keeps its frozen `CM-007` weight-0.3 read for historical reproducibility. v3.0.0 already
+     * dropped the family (quality renormalises over `CM-006` 0.4 / `CM-008` 0.3). */
     laterVersions: [
       {
         engineVersion: '3.0.0',
@@ -1221,15 +1232,15 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Free cash flow relative to enterprise or market value.',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT',
     calibration:
-      'The frozen scoring bands this field with `CM-002-revenue-growth` (thresholds 2/5/10), so a genuine FCF yield of 6% would be scored as 6% revenue growth. No free-cash-flow-yield derivation is authorized while the band family belongs to another metric.',
-    source: none('no canonical FCF-yield metric; frozen consumption uses revenue-growth bands'),
+      'PA-PH-A-03 §9.1(7) bands v3.0.0 on the yield itself through `CM-010-fcf-yield` (>6 -> 90, 3-6 -> 75, 0-3 -> 60, <0 -> 40; pointwise identical to the `EM-FCF-YIELD` family energy adopted under the same §9.1(7)). Owner decision 2026-12-24 supersedes the PA 032 / W11-DL D-3 removal: v1.0.0 keeps its mis-anchored `CM-002-revenue-growth` read (2/5/10 growth thresholds) until certification. Signed negative FCF stays negative and lands in the lowest band (FCF_YIELD_MCAP_PCT deviation clause).',
+    source: derived('FCF_YIELD_MCAP_PCT'),
   },
   unused({
     field: 'innovationIntensity',
@@ -1903,7 +1914,7 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     label: 'Demand-quality mix',
     type: 'number',
     optional: false,
-    requirement: 'REQUIRED',
+    requirement: 'DECLARED_UNUSED',
     status: 'UNMAPPED',
     meaning: 'Share of high-quality demand (corporate, negotiated, long-stay).',
     engineUnit: 'PERCENT',
@@ -1912,6 +1923,28 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     sourceUnit: null,
     calibration: 'Weight 0.3 of the demand/RevPAR pillar. No canonical metric exists.',
     source: none('no canonical demand-quality metric'),
+    /* Batch-6 cut-over (2026-12-24), matching `laterVersions[0]` (PA 016 Option A / PA-PH-A-02, the
+     * D-0 retirement): `demandQualityMix` is REMOVE for the scored path with `demandRevpar` = RevPAR at
+     * weight 1.0. `DECLARED_UNUSED` is the active removal disposition — the row leaves the REQUIRED
+     * register, so it can no longer block Hospitality qualification, while `status: 'UNMAPPED'` keeps
+     * recording that no canonical source exists. `inputs.ts` strips the field before dispatch; the
+     * certified `v1.0.0` HospitalityEngine is untouched and keeps its frozen 0.3 weight read for
+     * historical reproducibility. v3.0.0 already dropped the family (PA-W11-VER-02 Option C). */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'DECOMMISSIONED',
+        bandFamily: 'demandQualityBands',
+        authority: 'PA 016 (PA-PH-A-02), owner decision 2026-12-24; implemented under PA-W11-VER-02 Option C',
+        authorityDate: '2026-12-24',
+        effect:
+          'PA 016 ruled the demand-quality mix REMOVE for v3 with weights renormalised: the field is not declared, not banded and not scored in `v3.0.0` (`demandQualityBands` retired from `hospitality-calibration-3.1.0.json`, the D-0 retirement; `demandRevpar` = RevPAR at weight 1.0, so no renormalisation artefact appears). Supplying a value cannot move any pillar or the composite; omitting it changes nothing. v1.0.0 keeps its frozen 0.3 weight read until certification.',
+        evidence: [
+          'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json',
+        ],
+      },
+    ],
   },
   {
     field: 'debtEbitda',
@@ -2504,17 +2537,39 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Production volume in the period (frozen unnormalised raw band scale cannot evaluate subsector-specific steel/cement/aluminium kt).',
+    status: 'MAPPED',
+    meaning: 'Annual production of the issuer’s own commodity in the period, routed to the subsegment’s own kt metric.',
     engineUnit: 'COUNT (tonnes/units)',
     currency: null,
     scale: '1 = one unit; frozen bands <1,000 / 1,000–2,500 / 2,500–4,000 / ≥4,000',
     sourceUnit: 'COUNT (kt) via MM_STEEL_PRODUCTION_KT | MM_CEMENT_PRODUCTION_KT | MM_ALUMINIUM_PRODUCTION_KT (V5)',
     calibration:
-      'PA 059 records a structural calibration conflict (`CONFLICT`) on frozen Materials v1.0.0: `<1,000 / 1,000–2,500 / 2,500–4,000 / ≥4,000` conflates diverse commodities on one hard-coded scale (e.g., 1,500 kt steel vs 1,500 kt aluminium). V5 defines MM_STEEL_PRODUCTION_KT, MM_CEMENT_PRODUCTION_KT, and MM_ALUMINIUM_PRODUCTION_KT for governed v2.0.0 normalised scaling; v1.0.0 keeps MM-002 blocked with FIELD_SEMANTIC_CONFLICT.',
-    source: none(
-      'frozen MM-002 unnormalised scale conflicts across steel/cement/aluminium kt; V5 defines commodity-specific *_KT metrics pending Materials v2.0.0 normalisation (PA 059)',
-    ),
+      'PA 059 recorded a structural calibration conflict (`CONFLICT`) on frozen Materials v1.0.0: `<1,000 / 1,000–2,500 / 2,500–4,000 / ≥4,000` conflates diverse commodities on one hard-coded scale (e.g., 1,500 kt steel vs 1,500 kt aluminium). V5 defines MM_STEEL_PRODUCTION_KT, MM_CEMENT_PRODUCTION_KT, and MM_ALUMINIUM_PRODUCTION_KT for commodity-specific routing. PA-B4-QUAL-01 (2026-12-24) clears the conflict at the registry layer: the row resolves on the subsegment’s own metric while the frozen unnormalised band scale stays byte-identical for replay; the commodity-specific v2.0.0 scales are version-keyed below. A diversified issuer has no single-commodity metric and fails closed with FIELD_SELECTOR_UNRESOLVED on v1.0.0 — PA-B4-NA-10’s NOT_APPLICABLE renormalisation is v2.0.0-only.',
+    source: subsectorMetric({
+      steel: 'MM_STEEL_PRODUCTION_KT',
+      cement: 'MM_CEMENT_PRODUCTION_KT',
+      aluminium: 'MM_ALUMINIUM_PRODUCTION_KT',
+    }),
+    /* PA-B4-QUAL-01 (Batch 4 qualification, released 2026-12-24): the row is MAPPED — the source
+     * routes to the subsegment’s own V5 kt metric — while the certified v1.0.0 band scale stays
+     * byte-identical (v1.0.0 still bands on the frozen unnormalised family). The ratified v2.0.0
+     * calibration and the PA-B4-NA-10 NOT_APPLICABLE guard are recorded here, version-keyed. */
+    laterVersions: [
+      {
+        engineVersion: '2.0.0',
+        disposition: 'SCORED',
+        bandFamily: 'MM-002',
+        authority: 'PA-B4-CAL-059 (59-Scale-A) with PA-B4-NA-10',
+        authorityDate: '2026-12-04',
+        effect:
+          'v2.0.0 scores MM-002 per subsegment on PA-B4-CAL-059: steel <2,000 / 2,000–5,000 / 5,000–12,000 / ≥12,000 kt, cement <5,000 / 5,000–15,000 / 15,000–35,000 / ≥35,000 kt, aluminium <400 / 400–1,000 / 1,000–1,800 / ≥1,800 kt, each → 40 / 60 / 75 / 90, fail-closed above `maxPlausibleKt` 500,000. PA-B4-NA-10: diversified alone may declare NOT_APPLICABLE (composite = `1.00 × MM-003` renormalised); steel / cement / aluminium refuse (`mm002-unauthorized-na`). The certified row’s frozen scale is unchanged.',
+        evidence: [
+          'iips-platform/src/sector-engines/materials/materials-metals-calibration-2.0.0.json',
+          'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV2.ts',
+          'docs/integration/W10-PA059-MATERIALS-MM002-DECISION-BRIEF-2026-12-04.md',
+        ],
+      },
+    ],
   },
   {
     field: 'MM-003',
@@ -2588,7 +2643,14 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     label: 'Cost position',
     type: 'number',
     optional: true,
-    requirement: 'REQUIRED',
+    /* Batch-6 cut-over (2026-12-24), matching the `laterVersions[0]` ruling already on this row:
+     * PA-PH-A-19 Option B removes the field from the scored path (`v3.0.0` DECOMMISSIONED;
+     * `quality = 100% MM-001`, `risk = 100% MM-005`). `DECLARED_UNUSED` is the active removal
+     * disposition: the row leaves the REQUIRED register and can no longer block qualification, while
+     * `status: 'CONFLICT'` keeps recording the inverted-quartile ruling (PA 061 REJECT). `inputs.ts`
+     * strips the field before dispatch; the certified `v1.0.0`/`v2.0.0` engines are untouched and keep
+     * their frozen MM-007 reads. */
+    requirement: 'DECLARED_UNUSED',
     status: 'CONFLICT',
     meaning: 'Cost position within the global cost curve.',
     engineUnit: 'INDEX/percent, ascending score with value',
@@ -3216,15 +3278,35 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Leverage: debt over EBITDA (lower is better).',
     engineUnit: 'TIMES',
     currency: 'INR',
     scale: 'frozen bands <2 → 40, 2–5 → 60, 5–9 → 68.4, ≥9 → 90 — the score RISES with leverage',
-    sourceUnit: 'INR debt over INR EBITDA (the derivation is available but not authorized for this field)',
+    sourceUnit: 'INR debt over INR EBITDA (GROSS_DEBT_TO_EBITDA_X, authorised for this field by PA-B4-QUAL-01)',
     calibration:
-      'The frozen bands reward higher leverage: 1× scores 40 and 9× scores 90, while the sector’s own `leverageAlert` is 9 and the decision engine treats debt/EBITDA as a risk input. Feeding a correct leverage ratio would invert the risk pillar. This is a semantic conflict in the calibration, not a source gap.',
+      'The frozen bands reward higher leverage: 1× scores 40 and 9× scores 90, while the sector’s own `leverageAlert` is 9 and the decision engine treats debt/EBITDA as a risk input. Feeding a correct leverage ratio would invert the risk pillar. This was a semantic conflict in the calibration, not a source gap; PA-B4-QUAL-01 (2026-12-24) clears it at the registry layer — the derivation resolves, the frozen v1 bands stay byte-identical, and the corrected descending family is version-keyed below.',
     source: derived('GROSS_DEBT_TO_EBITDA_X'),
+    /* PA-B4-QUAL-01 (Batch 4 qualification, released 2026-12-24): the PA-B4-CAL-051 derivation is
+     * authorised for this field, so the row is DERIVED and resolves on GROSS_DEBT_TO_EBITDA_X. The
+     * certified v1.0.0 row's inverted band family stays byte-identical — v1.0.0 still reads it; the
+     * ratified descending v2.0.0 calibration is recorded below, version-keyed. */
+    laterVersions: [
+      {
+        engineVersion: '2.0.0',
+        disposition: 'SCORED',
+        bandFamily: 'TL-005',
+        authority: 'PA-B4-CAL-051 (PA-B4-QUAL-01)',
+        authorityDate: '2026-12-04',
+        effect:
+          'v2.0.0 scores TL-005 on the ratified descending family (<2.0 → 90, 2.0–3.5 → 75, 3.5–5.5 → 55, ≥5.5 → 30) with `leverageAlert` at 5.5x and `>=` comparisons, fail-closed on a negative debt/EBITDA (`invalid-negative-debt-ebitda`) and on a missing value. The certified row’s inverted v1.0.0 read is unchanged.',
+        evidence: [
+          'iips-platform/src/sector-engines/telecom/telecommunications-calibration-2.0.0.json',
+          'iips-platform/src/sector-engines/telecom/decision/TelecomDecisionV2.ts',
+          'docs/integration/W10-PA051-TELECOM-TL005-DECISION-BRIEF-2026-12-04.md',
+        ],
+      },
+    ],
   },
   {
     field: 'TL-006',
@@ -3246,7 +3328,14 @@ const TELECOM_FIELDS: readonly FieldDeclaration[] = [
     label: 'Network quality',
     type: 'number',
     optional: true,
-    requirement: 'REQUIRED',
+    /* Batch-6 cut-over (2026-12-24), matching the `laterVersions[0]` ruling already on this row:
+     * PA-PH-A-17 Option A removes the field from the scored path (`v3.0.0` DECOMMISSIONED;
+     * `quality = 100% TL-001`). `DECLARED_UNUSED` is the active removal disposition: the row leaves the
+     * REQUIRED register, so it can no longer block qualification or appear among the blocked inputs,
+     * while `status: 'UNMAPPED'` keeps recording that no canonical source ever existed. `inputs.ts`
+     * strips the field before dispatch; the certified `v1.0.0` engine and calibration are untouched and
+     * keep their frozen TL-007 read for historical reproducibility. */
+    requirement: 'DECLARED_UNUSED',
     status: 'UNMAPPED',
     meaning: 'Network-quality index.',
     engineUnit: 'INDEX',
@@ -3827,7 +3916,10 @@ const FIELDS_V3 = {
       },
     },
   }),
-  'sector.consumer': fieldsV3(CONSUMER_FIELDS, { drop: ['brandLoyalty', 'fcfYield'] }),
+  /* PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): `fcfYield` returns to the v3.0.0 scored
+   * path through `CM-010-fcf-yield`, superseding the W11-DL D-3 drop. `brandLoyalty` stays out
+   * (PA 030 / PA-W11-DW-01 decommission). */
+  'sector.consumer': fieldsV3(CONSUMER_FIELDS, { drop: ['brandLoyalty'] }),
   'sector.technology': fieldsV3(TECHNOLOGY_FIELDS, {
     drop: ['subsegments', 'subsegmentDominant', 'archetype', 'hybridDominant', 'rdIntensity', 'usageGrowth'],
     change: {

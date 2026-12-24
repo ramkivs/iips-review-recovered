@@ -1189,7 +1189,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Industrials verification (SS16.675, 2026-12-24, PA-W11-VER-01 Rev 20): sector.industrials flipped PENDING_VERIFICATION -> VERIFIED under VR industrials-2026-12-24 (VERIFIED WITH LIMITATIONS; LIM-INDUSTRIALS-SINGLE-SCORE / LIM-INDUSTRIALS-LEVERAGE-FLAT / LIM-INDUSTRIALS-SAME-READER / LIM-INDUSTRIALS-STUB-AND-BASIS carried); liveQualificationAllowed/routingEligible stay false; zero CERTIFIED, zero routable.
     // Technology v3.0.0 (SS16.678, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology v3.0.0 enrolled PENDING_VERIFICATION, not live-qualifiable, not routable.
     // Technology verification (SS16.680, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All twelve v3 entries VERIFIED.
-    approvedBlob: '02b7752de535425e68de53a1cf8f3087c9287ca5',
+    // PA-B4-QUAL-01 (2026-12-24): CERTIFIED_ENGINES_V2 promotes sector.telecom / sector.auto / sector.materials to CERTIFIED with liveQualificationAllowed true (verificationGate PA-B4-QUAL-01); the other five v2 entries stay PENDING_VERIFICATION/false; V3 entries and v1.0.0 rows untouched.
+    approvedBlob: '52b4e96c3b2b2724c4196a3551ca227a247b3540',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1204,7 +1205,9 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip; Phase 2V C2 + C5, re-pinned at C5): IndustrialsEngineV3 host added and 'sector.industrials' registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0' (incl. top-level waivedFields merge for sector.industrials); C5 adds IndustrialsEvidenceV3 emission so the host satisfies the Screen producer GDS-09 evidenceRef rule under the governed opt-in. The 1.0/2.0 routes are unchanged; posture unchanged: zero CERTIFIED, zero routable, no silent fallback.
     // Materials v3 app switch (2026-12-24): MaterialsEngineV3 now emits an inline evidence package (GDS-09, mirroring the Industrials v3 host) so the governed Screen producer accepts a v3 Materials member when a caller's registry resolves sector.materials at 3.0.0. Scores, pillars and posture unchanged; zero CERTIFIED, zero routable.
     // Technology v3.0.0 (SS16.678, 2026-12-23): TechnologyEngineV3 host added and registered in ENGINE_FACTORY_V3 — dispatchable only under apiVersion '3.0'; the 1.0/2.0 routes are unchanged.
-    approvedBlob: '7e6be6457df82aec753075869740aa60fc129dae',
+    // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): ConsumerEngineV3 `scoredFields` admits `fcfYield` so the host forwards it to `CM-010-fcf-yield`; `brandLoyalty` stays out. Scores, pillars and posture otherwise unchanged: zero CERTIFIED, zero routable.
+    // PA-B4-QUAL-01 (2026-12-24): executeMixed LIVE_QUALIFICATION now honours the registry posture — an entry with liveQualificationAllowed true passes the gate, every other engine (and any non-Batch-4 id) keeps the 422 live-qualification-blocked refusal; TEST_HARNESS_VERIFICATION routing unchanged.
+    approvedBlob: '16d0c63b3f17f5722ef359042b91717657a4aa5f',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1318,9 +1321,12 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',
-  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1e98e67803f426be756d0ef461d25f1bfc2820eb',
+  // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): the engine and its calibration are
+  // re-pinned — `CM-010-fcf-yield` re-admits `fcfYield` to the v3.0.0 scored path (family count
+  // 7 -> 8) while D-3's CM-002 mis-anchor stays retired. `ConsumerCalibrationV3.ts` is unchanged.
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '4e5ada64305447f85ad4d479f2ba8e6e775c3cf1',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '14484a8b67fb63f60b6d44414dfe84243f6346cd',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '50ba80917db70af2c3251211f602f307b978673f',
   // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a

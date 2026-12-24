@@ -178,9 +178,9 @@ check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
  * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;
  * industrials flipped VERIFIED WITH LIMITATIONS via VR industrials-2026-12-24, SS16.675). */
-check('eight entries remain PENDING_VERIFICATION (8 v2; the twelve v3 engines VERIFIED via their VRs, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 8);
+check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials on 2026-12-24; the twelve v3 engines stay PENDING/VERIFIED, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 5);
 check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 20);
-check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
+check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED (telecom/auto/materials); five remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
 
 /* Report ------------------------------------------------------------------ */
 const total = passes.length + failures.length;

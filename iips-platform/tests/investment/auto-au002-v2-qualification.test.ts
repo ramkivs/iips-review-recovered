@@ -82,8 +82,15 @@ describe('Auto AU-002 — v2.0.0 mapping', () => {
     assert.deepEqual(changed.map((field) => [field.field, field.status]), [['AU-002', 'MAPPED']]);
   });
 
-  test('v1.0.0 is untouched: AU-002 stays CONFLICT with a valid record on file', () => {
-    assertRefused(fieldFor({}, 'AU-002', [getEngineProfile('sector.auto')!]), 'CONFLICT', 'FIELD_SEMANTIC_CONFLICT');
+  test('PA-B4-QUAL-01 (2026-12-24): the v1.0.0 profile promotes AU-002 to MAPPED and resolves the canonical metric', () => {
+    const v1 = getEngineProfile('sector.auto')!;
+    const row = v1.fields.find((field) => field.field === 'AU-002')!;
+    assert.equal(row.status, 'MAPPED');
+    assert.equal(row.source.kind, 'OPERATING_METRIC');
+    // The certified v1.0.0 bands stay frozen engine-side; only the registry-layer source is authorised.
+    const field = fieldFor({}, 'AU-002', [v1]);
+    assert.equal(field.outcome, 'RESOLVED', field.note);
+    assert.equal(field.unit, 'PERCENT');
   });
 
   test('a consolidated annual figure resolves for either segment', () => {
@@ -125,7 +132,13 @@ describe('Auto AU-002 — v2.0.0 mapping', () => {
     assert.equal(fieldFor({ ...spec, periodEnd: END }).value, 78);
   });
 
-  test('the profile still cannot qualify: v2.0.0 requires AU-007, which has no source', () => {
-    assertRefused(fieldFor({}, 'AU-007'), 'UNSUPPORTED', 'FIELD_SOURCE_UNSUPPORTED');
+  test('the profile no longer qualifies on AU-007: the Batch-6 removal leaves it NOT_EVALUATED', () => {
+    // PA-PH-A-18 cut-over (2026-12-24): AU-007 is DECLARED_UNUSED, so the resolver short-circuits to
+    // NOT_EVALUATED with no codes — non-blocking, no source is demanded, and the v2.0.0 profile's
+    // remaining rows decide qualification.
+    const field = fieldFor({}, 'AU-007');
+    assert.equal(field.outcome, 'NOT_EVALUATED', field.note);
+    assert.deepEqual([...field.codes], [], field.note);
+    assert.equal(field.value, null);
   });
 });

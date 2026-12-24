@@ -2269,7 +2269,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
         engine: 'sector.consumer',
         field: 'fcfYield',
         issue: 'banded with CM-002-revenue-growth, a growth table applied to a yield',
-        status: 'KNOWN, OUT OF W11-DB SCOPE (PA 032 / A-03); the row is still RED and belongs to the G-3 queue',
+        status: 'KNOWN, OUT OF W11-DB SCOPE (PA 032 / A-03); resolved 2026-12-24 under PA 032 / PA-PH-A-03 §9.1(7): DERIVED on FCF_YIELD_MCAP_PCT, CM-010-fcf-yield in v3.0.0 — AMBER, corrected family not yet certified',
       },
       {
         engine: 'sector.consumer',

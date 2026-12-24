@@ -17,7 +17,9 @@
  *  2. **The V6 dataset restriction holds.** `PE_RATIO_X` is a V6 metric; a V5 dataset must refuse
  *     with `FIELD_SOURCE_UNSUPPORTED` via `smuggleProbeV6`, never silently score.
  *  3. **The authorised one-row transition is pinned** and `sector.consumer::fcfYield` is asserted to
- *     stay `CONFLICT` — the sharpest available check that a one-row grant stayed one row.
+ *     have moved only under the separate PA 032 / PA-PH-A-03 §9.1 decision of 2026-12-24 (DERIVED on
+ *     FCF_YIELD_MCAP_PCT), never under this grant — the sharpest available check that a one-row grant
+ *     stayed one row.
  *  4. **Consumer scoring did not move.** All four bands, their boundaries and monotonicity are
  *     asserted against the frozen family, so a careless change to the shared `band()` operator or
  *     the calibration would be caught.
@@ -135,8 +137,15 @@ describe('W11-EU — the authorised mapping transition (one row)', () => {
     assert.equal((pe.source as { derivationId?: string }).derivationId, 'PE_RATIO_X');
   });
 
-  test('EU-2 the grant stayed one row: consumer::fcfYield is still CONFLICT', () => {
-    assert.equal(row('sector.consumer', 'fcfYield').status, 'CONFLICT');
+  test('EU-2 the grant stayed one row: consumer::fcfYield moved only under PA 032 (2026-12-24)', () => {
+    // W11-EU itself resolved peRatio alone; `sector.consumer::fcfYield` stayed CONFLICT through that
+    // grant and until the owner's 2026-12-24 decision on PA 032 / PA-PH-A-03 §9.1 resolved it to
+    // DERIVED on the common FCF_YIELD_MCAP_PCT derivation — a separate act, pinned here so the
+    // boundary between the two remains visible.
+    const fcf = row('sector.consumer', 'fcfYield');
+    assert.equal(fcf.status, 'DERIVED');
+    assert.equal(fcf.source.kind, 'DERIVATION');
+    assert.equal((fcf.source as { derivationId?: string }).derivationId, 'FCF_YIELD_MCAP_PCT');
   });
 
   test('EU-3 the stale leverage sentence is gone and the valuation family is cited', () => {
@@ -279,14 +288,17 @@ describe('W11-EU — existing Consumer scoring is preserved', () => {
     assert.deepEqual(bands['CM-003-leverage'], [['lt', 1.5, 90], ['range', 1.5, 2.5, 75], ['range', 2.5, 3.5, 55], ['gt', 3.5, 30]]);
   });
 
-  test('EU-15 the calibration declares exactly seven families, and CM-007 is decommissioned not re-tuned', () => {
+  test('EU-15 the calibration declares exactly eight families, and CM-007 is decommissioned not re-tuned', () => {
     const bands = (calibration as unknown as { bandScores: Record<string, unknown[]> }).bandScores;
     const families = Object.keys(bands);
-    /* PA-W11-DW-01: `CM-007-brand-loyalty` is removed from the scored path and from `bandScores`. The
-     * count moves 8 -> 7 and the family must be ABSENT — this is a stricter claim than the old count
-     * alone, because a re-tuned replacement table would satisfy a bare count and fail here. */
-    assert.equal(families.length, 7);
+    /* PA-W11-DW-01: `CM-007-brand-loyalty` is removed from the scored path and from `bandScores`
+     * (count 8 -> 7 at that act) and the family must be ABSENT — a stricter claim than a bare count,
+     * because a re-tuned replacement table would satisfy the count and fail here. PA 032 /
+     * PA-PH-A-03 §9.1 (owner decision 2026-12-24) then adds `CM-010-fcf-yield`, moving the count
+     * 7 -> 8: the decommissioned family stays absent while the sanctioned FCF-yield family appears. */
+    assert.equal(families.length, 8);
     assert.equal(families.includes('CM-007-brand-loyalty'), false, 'a decommissioned family may not reappear');
+    assert.equal(families.includes('CM-010-fcf-yield'), true, 'PA 032 (2026-12-24) admits the FCF-yield family');
     assert.equal(families.includes('CM-009-valuation'), true, 'CM-009-valuation is unaffected');
     assert.deepEqual(bands['CM-009-valuation'], [['lt', 12, 90], ['range', 12, 20, 75], ['range', 20, 32, 60], ['gt', 32, 40]]);
   });
