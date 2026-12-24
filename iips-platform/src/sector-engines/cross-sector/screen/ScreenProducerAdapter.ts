@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { EnergyEngineV3, IndustrialsEngineV3, MaterialsEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
+import { EnergyEngineV3, IndustrialsEngineV3, MaterialsEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -255,6 +255,7 @@ const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Ob
   // screener resolves sector.energy at v3.0.0; the default registry stays v1.
   [ENERGY_ENGINE_ID]: () => new EnergyEngineV3(),
   [UTILITIES_ENGINE_ID]: () => new UtilitiesEngineV3(),
+  [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */
