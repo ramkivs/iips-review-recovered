@@ -683,9 +683,9 @@ describe('W11-DD — layering and non-invasiveness', () => {
     // PA-B4-QUAL-01 (2026-12-24) promotes exactly three Batch-4 v2 entries (telecom/auto/materials);
     // no v3 entry joins them.
     assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED');
-    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 12, 'no v3 entry may be routable');
+    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 9, 'nine v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING_VERIFICATION/VERIFIED with liveQualificationAllowed false (technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED)');
+    assert.equal(pending, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING/VERIFIED — liveQualificationAllowed is true only on the three lean-certified entries (hospitality/healthcare/consumer, 2026-12-24); technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

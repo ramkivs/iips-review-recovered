@@ -346,8 +346,8 @@ check('the registry holds exactly twelve v3 entries', (registry.match(/engineVer
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
 check('five registry entries are PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24; technology VERIFIED via VR technology-2026-12-23 SS16.680; eleven v3 entries VERIFIED via their VRs)', pendingFieldCount === 5, String(pendingFieldCount));
-check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 12);
-check('no v3 entry permits live qualification', (registry.slice(registry.indexOf('export const CERTIFIED_ENGINES_V3')).match(/liveQualificationAllowed: true,/g) ?? []).length === 0);
+check('nine of twelve v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/routingEligible: false,/g) ?? []).length === 9);
+check('exactly the three lean-certified v3 entries permit live qualification', (registry.slice(registry.indexOf('export const CERTIFIED_ENGINES_V3')).match(/liveQualificationAllowed: true,/g) ?? []).length === 3);
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED and zero v3 entries are', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
 check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 12);
 check('D-1 is applied: an unrecognised version throws rather than falling through',

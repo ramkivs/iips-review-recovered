@@ -1239,7 +1239,7 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     scale: '1 = one percentage point',
     sourceUnit: 'PERCENT',
     calibration:
-      'PA-PH-A-03 §9.1(7) bands v3.0.0 on the yield itself through `CM-010-fcf-yield` (>6 -> 90, 3-6 -> 75, 0-3 -> 60, <0 -> 40; pointwise identical to the `EM-FCF-YIELD` family energy adopted under the same §9.1(7)). Owner decision 2026-12-24 supersedes the PA 032 / W11-DL D-3 removal: v1.0.0 keeps its mis-anchored `CM-002-revenue-growth` read (2/5/10 growth thresholds) until certification. Signed negative FCF stays negative and lands in the lowest band (FCF_YIELD_MCAP_PCT deviation clause).',
+      'PA-PH-A-03 §9.1(7) bands v3.0.0 on the yield itself through `CM-010-fcf-yield` (>6 -> 90, 3-6 -> 75, 0-3 -> 60, <0 -> 40; pointwise identical to the `EM-FCF-YIELD` family energy adopted under the same §9.1(7)). Owner decision 2026-12-24 supersedes the PA 032 / W11-DL D-3 removal. Lean v3.0.0 certification (2026-12-24) confirmed the `CM-010` ladder as-is and promoted `sector.consumer`; v1.0.0 keeps its byte-frozen mis-anchored `CM-002-revenue-growth` read (2/5/10 growth thresholds) for 1.0.0 callers. Signed negative FCF stays negative and lands in the lowest band (FCF_YIELD_MCAP_PCT deviation clause).',
     source: derived('FCF_YIELD_MCAP_PCT'),
   },
   unused({
@@ -3985,7 +3985,8 @@ const FIELDS_V3 = {
 
 /**
  * The `v3.0.0` qualification profiles, one per `CERTIFIED_ENGINES_V3` entry. Opt-in like the v2 set: nothing
- * reads them unless `execution/route.ts` selects `3.0.0`, which it refuses while the registry flags are off.
+ * reads them unless `execution/route.ts` selects `3.0.0`, which refuses the nine entries whose registry flags
+ * are still off (the lean v3.0.0 certification of 2026-12-24 promoted hospitality, healthcare and consumer).
  */
 export const TRACKED_ENGINE_PROFILES_V3: readonly EngineQualificationProfile[] = Object.freeze(
   CERTIFIED_ENGINES_V3.map((entry) => {

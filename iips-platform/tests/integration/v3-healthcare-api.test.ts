@@ -3,9 +3,9 @@
  *
  * Verifies the `HealthcareEngineV3` wrap end to end through the governed adapter:
  *   - Registry posture: sector.healthcare is VERIFIED on PA-W11-VER-01 (VR
- *     healthcare-2026-12-21, VERIFIED WITH LIMITATIONS, HC-R1/HC-R2 bounds carried),
- *     zero CERTIFIED, liveQualificationAllowed false, routingEligible false — VERIFIED
- *     is not CERTIFIED: the entry still never routes and never live-qualifies.
+ *     healthcare-2026-12-21, VERIFIED WITH LIMITATIONS, HC-R1/HC-R2 bounds carried);
+ *     the lean v3.0.0 certification (2026-12-24) promoted liveQualificationAllowed and
+ *     routingEligible to true (flags only). Zero CERTIFIED.
  *   - execute apiVersion '3.0' on sector.healthcare: COMPLETED from the pinned
  *     HealthcareScoreEngineV3 + healthcare-calibration-3.0.0 pair, deterministic, five
  *     healthcare pillars, absent inputs renormalised NOT_APPLICABLE (revenue-quality from
@@ -46,8 +46,8 @@ test('W-R2 registry posture: sector.healthcare is VERIFIED under VR healthcare-2
   assert.match(entry.readinessCertificate, /HC-R1 bound 90/);
   assert.match(entry.readinessCertificate, /HC-R2 bound 25/);
   assert.match(entry.readinessCertificate, /verification-record-healthcare-2026-12-21\.json/);
-  assert.equal(entry.liveQualificationAllowed, false, 'VERIFIED ≠ live qualification');
-  assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(entry.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-009');
+  assert.equal(entry.routingEligible, true, 'lean certification promoted W-R5 routing for IES-009');
   assert.equal(isRegisteredEngineV3('sector.healthcare'), true);
   // The wrap itself: registered + factored, instantiable without factory-missing.
   assert.doesNotThrow(() => makeRegisteredEngineV3('sector.healthcare'));

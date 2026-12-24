@@ -658,8 +658,8 @@ test('W11-DE — the gate still routes nothing, and certifies only PA-B4-QUAL-01
   // three Batch-4 v2 entries (telecom/auto/materials) and nothing else.
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 12, 'twelve v3 entries exist (3 + Wave-3 four + materials + auto + telecom + industrials — Wave 4 Order 9 + technology)');
   assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED');
-  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 12, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING_VERIFICATION/VERIFIED with liveQualificationAllowed false (technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED)');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 9, 'nine v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING/VERIFIED — liveQualificationAllowed is true only on the three lean-certified entries (hospitality/healthcare/consumer, 2026-12-24); technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',

@@ -1,7 +1,8 @@
 /**
  * W-R5 — engine version route (`src/investment/execution/route.ts`) and the v3.0.0 qualification profiles.
  *
- * 1. Off, as shipped: `1.0.0` answers by default, and a `3.0.0` request is refused and never answered by `1.0.0`.
+ * 1. As shipped: `1.0.0` answers by default. Nine engines still refuse `3.0.0` (never answered by `1.0.0`);
+ *    hospitality, healthcare and consumer were promoted by the lean v3.0.0 certification (2026-12-24).
  * 2. Profiles: filed figures from the frozen Technology and Materials sets go through v3 qualification and
  *    dispatch and must give the frozen scores. The other nine use synthetic issuers, which prove wiring only.
  * 3. On: the registry lookup is replaced in this process only. The product has no switch that does this.
@@ -271,7 +272,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, every 3.0.0 engine is off', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; nine 3.0.0 engines off, three lean-certified', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -280,11 +281,16 @@ describe('W-R5 route — as shipped, every 3.0.0 engine is off', () => {
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('all twelve 3.0.0 engines are refused by name', () => {
+  test('the nine un-promoted 3.0.0 engines are refused by name; the three lean-certified answer', () => {
     assert.equal(V3_IDS.length, 12);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
-      assert.equal(route.ok, false);
+      if (PROMOTED.has(engineId)) {
+        assert.equal(route.ok, true, `${engineId} was promoted by the lean v3.0.0 certification (2026-12-24)`);
+        continue;
+      }
+      assert.equal(route.ok, false, engineId);
       if (route.ok) continue;
       assert.equal(route.code, 'ENGINE_VERSION_NOT_ROUTABLE');
       assert.match(route.detail, /liveQualificationAllowed is false; routingEligible is false/);

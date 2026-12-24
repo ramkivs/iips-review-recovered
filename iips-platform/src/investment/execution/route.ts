@@ -3,7 +3,9 @@
  *
  * `1.0.0` answers unless the caller asks for `3.0.0` by engine. Asking is not enough: the registry entry must
  * also be VERIFIED with `liveQualificationAllowed` and `routingEligible` both true. All three are data in
- * `CERTIFIED_ENGINES_V3`, and both flags are false on every entry today, so every such request is refused.
+ * `CERTIFIED_ENGINES_V3`. Nine entries keep both flags false and are refused; `sector.hospitality`,
+ * `sector.healthcare` and `sector.consumer` were promoted by the lean v3.0.0 certification (2026-12-24)
+ * and now answer a `3.0.0` request.
  *
  * A refused `3.0.0` request stays refused. It is never answered by `1.0.0`, because that would hand back a
  * different score than the one asked for. To roll back, stop asking for `3.0.0` or turn the flags off.

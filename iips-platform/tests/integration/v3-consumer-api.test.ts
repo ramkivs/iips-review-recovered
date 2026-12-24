@@ -3,9 +3,9 @@
  *
  * Verifies the consumer wrap end to end through the governed adapter:
  *   - W-R2 registry posture: sector.consumer is VERIFIED under PA-W11-VER-01
- *     VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried in the entry),
- *     liveQualificationAllowed false, routingEligible false — the wrap does
- *     not move certification, routing or live-qualification posture.
+ *     VR v2 (VERIFIED WITH LIMITATIONS, five LIM-* carried in the entry); the lean
+ *     v3.0.0 certification (2026-12-24) promoted liveQualificationAllowed and
+ *     routingEligible to true (flags only; zero CERTIFIED). The wrap itself moves nothing.
  *   - execute apiVersion '3.0' on sector.consumer: COMPLETED from the pinned
  *     ConsumerScoreEngineV3 + consumer-calibration-3.0.0 pair, deterministic,
  *     six consumer pillars, capital-efficiency NOT_APPLICABLE while fcfYield
@@ -50,8 +50,8 @@ test('Wave 1C registry posture: sector.consumer VERIFIED (VR v2) with the carrie
   assert.match(entry.freezeManifest, /VERIFIED \(VR v2\)/);
   assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS/);
   assert.match(entry.readinessCertificate, /LIM-V08-COHORT/);
-  assert.equal(entry.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
-  assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(entry.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-013');
+  assert.equal(entry.routingEligible, true, 'lean certification promoted W-R5 routing for IES-013');
   assert.equal(isRegisteredEngineV3('sector.consumer'), true);
   // The wrap itself: registered + factored, instantiable without factory-missing.
   assert.doesNotThrow(() => makeRegisteredEngineV3('sector.consumer'));

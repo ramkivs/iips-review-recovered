@@ -3,9 +3,9 @@
  *
  * Verifies the first ENGINE_FACTORY_V3 route end to end through the governed adapter:
  *   - W-R2 registry posture: sector.hospitality VERIFIED (VR v4, LIM-RD02-HM010 carried),
- *     sector.consumer VERIFIED (VR v2), sector.healthcare + the Wave-3 four still
- *     PENDING_VERIFICATION, zero CERTIFIED, every v3 entry non-routable and
- *     non-live-qualifiable.
+ *     sector.consumer VERIFIED (VR v2), sector.healthcare VERIFIED (VR healthcare-2026-12-21);
+ *     the lean v3.0.0 certification (2026-12-24) promoted those three to live-qualifiable and
+ *     routable (flags only). Zero CERTIFIED; nine v3 entries stay non-routable.
  *   - listEngines('3.0') lists the twelve registered v3 entries with registry posture.
  *   - execute apiVersion '3.0' on sector.hospitality: COMPLETED, engineVersion '3.0.0',
  *     verificationStatus VERIFIED, composite/pillars/verdict from HospitalityScoreEngineV3
@@ -40,22 +40,22 @@ const FULL_INPUT: Record<string, unknown> = {
   roic: 12,
 };
 
-test('W-R2 posture: hospitality, consumer and healthcare VERIFIED, nothing CERTIFIED or routable', () => {
+test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certified; nothing CERTIFIED, nine entries non-routable', () => {
   const hospitality = getEngineEntryV3('sector.hospitality');
   assert.ok(hospitality, 'sector.hospitality must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(hospitality.verificationStatus, 'VERIFIED', 'VR v4 registry eligibility is realised as VERIFIED');
   assert.match(hospitality.readinessCertificate, /VERIFIED WITH LIMITATIONS/, 'the bounded-RD-02 posture travels with the entry');
   assert.match(hospitality.readinessCertificate, /LIM-RD02-HM010/, 'the unexercised fee-mix band stays visible');
-  assert.equal(hospitality.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
-  assert.equal(hospitality.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(hospitality.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-010');
+  assert.equal(hospitality.routingEligible, true, 'lean certification promoted W-R5 routing for IES-010');
 
   const consumer = getEngineEntryV3('sector.consumer');
   assert.ok(consumer, 'sector.consumer must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(consumer.verificationStatus, 'VERIFIED', 'VR v2 registry eligibility is realised as VERIFIED');
   assert.match(consumer.readinessCertificate, /VERIFIED WITH LIMITATIONS/, 'the bounded-waiver posture travels with the entry');
   assert.match(consumer.readinessCertificate, /LIM-V08-COHORT/, 'the carried cohort limitation stays visible');
-  assert.equal(consumer.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
-  assert.equal(consumer.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(consumer.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-013');
+  assert.equal(consumer.routingEligible, true, 'lean certification promoted W-R5 routing for IES-013');
 
   const healthcare = getEngineEntryV3('sector.healthcare');
   assert.ok(healthcare, 'sector.healthcare must remain registered');
@@ -63,12 +63,12 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED, nothing CERTI
   assert.match(healthcare.readinessCertificate, /VERIFIED WITH LIMITATIONS/, 'the HC-R1/HC-R2 bounded posture travels with the entry');
   assert.match(healthcare.readinessCertificate, /HC-R1 bound 90/, 'the clinical-standing bound stays visible');
   assert.match(healthcare.readinessCertificate, /HC-R2 bound 25/, 'the dataset-dependence bound stays visible');
-  assert.equal(healthcare.liveQualificationAllowed, false, 'VERIFIED is not CERTIFIED — live qualification stays blocked');
-  assert.equal(healthcare.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+  assert.equal(healthcare.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-009');
+  assert.equal(healthcare.routingEligible, true, 'lean certification promoted W-R5 routing for IES-009');
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 12, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 0, 'no v3 entry is routable');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 3, 'the three lean-certified entries (hospitality/healthcare/consumer) are routable; nine are not');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
