@@ -1,0 +1,1364 @@
+{
+ "datasetId": "W11-EV-INDUSTRIALS-E06",
+ "engineId": "sector.industrials",
+ "engineVersion": "3.0.0",
+ "standard": "PA-W11-VER-01",
+ "gateRevisionBasis": 19,
+ "sealedAt": "2026-12-24",
+ "corpusStatus": "FROZEN_E06",
+ "source": {
+  "read1": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/extraction-read1.json",
+  "worksheet": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/industrials-intake-worksheet.json",
+  "evidenceBranch": "evidence/industrials-intake-raw",
+  "evidenceTip": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
+  "custody": "INTAKE_VERIFIED_26_REPORT_BOUND (checker PASS 26 verified / 0 awaited / 7 windows / 0 violations, 2026-12-24)",
+  "corrigenda": [
+   "E-C1 Cummins FY24 contractAssets 2.85 (₹ crore)",
+   "E-S1 Siemens closing shares 356,120,255 @2023-09-30 / 356,120,505 @2024-09-30 and @2026-03-31"
+  ]
+ },
+ "summary": {
+  "records": 12,
+  "scored": 1,
+  "refused": 11,
+  "bandFamiliesExercised": 10,
+  "bandFamilies": [
+   "IM-001",
+   "IM-002",
+   "IM-003",
+   "IM-004",
+   "IM-005",
+   "IM-006",
+   "IM-009",
+   "IM-010",
+   "IM-011",
+   "IM-012"
+  ],
+  "fiscalYears": 4,
+  "subSegmentsExercised": [
+   "capital-goods",
+   "electrical-equipment",
+   "transportation"
+  ],
+  "notApplicableObservations": [
+   {
+    "field": "IM-006",
+    "genuine": true,
+    "reason": "Transport Corporation of India is a transportation services issuer with no order book (PA-B4-NA-04): IM-006 backlog is NOT_APPLICABLE and growth renormalises over IM-010/IM-002. The engine authorises the backlog NA only for transportation.",
+    "recordId": "TCI-2023-03-31"
+   },
+   {
+    "field": "IM-006",
+    "genuine": true,
+    "reason": "Transport Corporation of India is a transportation services issuer with no order book (PA-B4-NA-04): IM-006 backlog is NOT_APPLICABLE and growth renormalises over IM-010/IM-002. The engine authorises the backlog NA only for transportation.",
+    "recordId": "TCI-2024-03-31"
+   },
+   {
+    "field": "IM-006",
+    "genuine": true,
+    "reason": "Transport Corporation of India is a transportation services issuer with no order book (PA-B4-NA-04): IM-006 backlog is NOT_APPLICABLE and growth renormalises over IM-010/IM-002. The engine authorises the backlog NA only for transportation.",
+    "recordId": "TCI-2025-03-31"
+   },
+   {
+    "field": "IM-006",
+    "genuine": true,
+    "reason": "Transport Corporation of India is a transportation services issuer with no order book (PA-B4-NA-04): IM-006 backlog is NOT_APPLICABLE and growth renormalises over IM-010/IM-002. The engine authorises the backlog NA only for transportation.",
+    "recordId": "TCI-2026-03-31"
+   }
+  ]
+ },
+ "audit": {
+  "reader": "agent",
+  "independent": false,
+  "sampledRecords": [
+   "CUMMINSIND-2024-03-31",
+   "SIEMENS-2024-09-30",
+   "SIEMENS-2025-09-30",
+   "TCI-2025-03-31",
+   "CUMMINSIND-2026-03-31"
+  ],
+  "samplePercent": 41,
+  "agreementPercent": 100,
+  "method": "READ2 second read of all 12 custodied filings (152 checks): every derived IM value and indicative band reproduced with 0 mismatches after corrigenda E-C1/E-S1. READ2 independence waived by PA decision form item 6 (2026-12-24) for this local single-user build; the audit remains the same agent checking its own read.",
+  "correction": "E-C1: Cummins FY24 contractAssets 2.85 not 2.58 (₹ crore). E-S1: Siemens closing shares corrected from 356,000,000 to 356,120,255 (2023-09-30) and 356,120,505 (2024-09-30, 2026-03-31). No other value changed."
+ },
+ "limitations": [
+  "One read by one reader; READ2 independence waived (PA form item 6, 2026-12-24). The audit is the same agent checking its own read.",
+  "Only SIEMENS-2024-09-30 scores end-to-end. Cummins prints no order values in any custodied AR; TCI has no order book and no book-to-bill/order-growth prints; Siemens FY23 lacks full-year intake and FY26 revenue growth is NOT_COMPARABLE_18M_VS_12M. The other eleven records are retained REFUSED with the scorer error — the corpus proves the refusal behaviour and one full score.",
+  "Siemens 2025-09-30 is an unaudited 12-month stub (NOT_ADMITTED basis, D-INT-6(b) not invoked): no annual period ended 2025-09-30 exists. It is carried as a refused record and its computed inputs still lack IM-007/IM-010.",
+  "Siemens order intake/backlog are standalone Directors-report highlights scored against consolidated revenue (basis caveat recorded per record).",
+  "IM-008 aftermarketShare is waived in every record under GOV-WAIVER-03 tuples GW3-CUM/GW3-SIE/GW3-TCI (proxyUsed false); quality renormalises intra-pillar. IM-007 bookToBill is validated but is not a declared band family, so the set exercises 10 of the 11 declared families with the IM-008 band-family waiver (sealed 2026-12-24, expires 2027-12-24).",
+  "TCI IM-012 uses own-year contractAssets (FY25 1,470.77 ₹ crore) rather than the FY26 comparative (1,575.45); band-identical (90) either way — READ2 open item, disposition recorded here before freeze.",
+  "Siemens FY26 is an 18-month transitional period; IM-002 is not computed across unequal durations."
+ ],
+ "records": [
+  {
+   "recordId": "CUMMINSIND-2023-03-31",
+   "issuer": "Cummins India Ltd",
+   "identity": {
+    "cin": "L29112PN1962PLC012276",
+    "isin": "INE298A01020",
+    "issuerId": "IN:CIN:L29112PN1962PLC012276",
+    "nseSymbol": "CUMMINSIND"
+   },
+   "periodEnd": "2023-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "CRORE",
+   "subSegment": "capital-goods",
+   "archetype": "oem",
+   "documents": [
+    {
+     "slotId": "IND-CUMMINS-FY23",
+     "file": "IND-CUMMINS-FY23.pdf",
+     "sha256": "2cd35387709a8d5c8d9ae6209105a4877e755e3418c629954d7446b90496b5a4",
+     "gitBlob": "d1f3d589bb1eb815a4778ec984113a9687ad21ee"
+    }
+   ],
+   "figures": {
+    "revenue": 7772.09,
+    "revenuePrior": 6170.92,
+    "pbt": 1591.29,
+    "finance": 16.24,
+    "depreciation": 142.04,
+    "equity": 5758.24,
+    "grossDebt": 350.04,
+    "cash": 396.69,
+    "currentInvestments": 1047.92,
+    "otherBankBalances": 989.54,
+    "nci": 0,
+    "preference": 0,
+    "assocJV": 409.52,
+    "opsCF": 819.66,
+    "capex": 162.06,
+    "contractAssets": 0.86,
+    "shares": 277200000
+   },
+   "price": {
+    "close": 1629.6,
+    "tradeDate": "2023-03-31"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 22.51
+    },
+    "IM-011": {
+     "value": 20.68
+    },
+    "IM-003": {
+     "value": 0.2
+    },
+    "IM-005": {
+     "value": 26.32
+    },
+    "IM-002": {
+     "value": 25.95
+    },
+    "IM-004": {
+     "value": 24.39
+    },
+    "IM-009": {
+     "value": 1.46
+    },
+    "IM-012": {
+     "value": 0.01
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 75,
+    "IM-011": 75,
+    "IM-003": 90,
+    "IM-005": 90,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-CUM"
+   }
+  },
+  {
+   "recordId": "CUMMINSIND-2024-03-31",
+   "issuer": "Cummins India Ltd",
+   "identity": {
+    "cin": "L29112PN1962PLC012276",
+    "isin": "INE298A01020",
+    "issuerId": "IN:CIN:L29112PN1962PLC012276",
+    "nseSymbol": "CUMMINSIND"
+   },
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "CRORE",
+   "subSegment": "capital-goods",
+   "archetype": "oem",
+   "documents": [
+    {
+     "slotId": "IND-CUMMINS-FY24",
+     "file": "IND-CUMMINS-FY24.pdf",
+     "sha256": "4fa137edb259956f2a869558e7a2f038c264fcb9ea473f326e1ced0f72ece768",
+     "gitBlob": "3c4ac6430d496f0a48f1a3760cefe2425a063097"
+    }
+   ],
+   "figures": {
+    "revenue": 9000.2,
+    "revenuePrior": 7772.09,
+    "pbt": 2204.61,
+    "finance": 27.4,
+    "depreciation": 159.18,
+    "equity": 6612.32,
+    "grossDebt": 100,
+    "cash": 299.89,
+    "currentInvestments": 1178.19,
+    "otherBankBalances": 1212.89,
+    "nci": 0,
+    "preference": 0,
+    "assocJV": 463.31,
+    "opsCF": 1285.34,
+    "capex": 286.02,
+    "contractAssets": 2.85,
+    "shares": 277200000
+   },
+   "price": {
+    "close": 3006.25,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 26.57
+    },
+    "IM-011": {
+     "value": 24.8
+    },
+    "IM-003": {
+     "value": 0.04
+    },
+    "IM-005": {
+     "value": 33.25
+    },
+    "IM-002": {
+     "value": 15.8
+    },
+    "IM-004": {
+     "value": 33.57
+    },
+    "IM-009": {
+     "value": 1.2
+    },
+    "IM-012": {
+     "value": 0.03
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 90,
+    "IM-011": 75,
+    "IM-003": 90,
+    "IM-005": 90,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-CUM"
+   }
+  },
+  {
+   "recordId": "CUMMINSIND-2025-03-31",
+   "issuer": "Cummins India Ltd",
+   "identity": {
+    "cin": "L29112PN1962PLC012276",
+    "isin": "INE298A01020",
+    "issuerId": "IN:CIN:L29112PN1962PLC012276",
+    "nseSymbol": "CUMMINSIND"
+   },
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "CRORE",
+   "subSegment": "capital-goods",
+   "archetype": "oem",
+   "documents": [
+    {
+     "slotId": "IND-CUMMINS-FY25",
+     "file": "IND-CUMMINS-FY25.pdf",
+     "sha256": "0a484782a1ea145dd9a7c8a9cbe5c9fb6275384d1eb78c1521f27291e42628a7",
+     "gitBlob": "3fe943fd591b52fcbb568393190116d31f00e2d8"
+    }
+   ],
+   "figures": {
+    "revenue": 10390.69,
+    "revenuePrior": 9000.2,
+    "pbt": 2592.81,
+    "finance": 15.85,
+    "depreciation": 185.07,
+    "equity": 7561.4,
+    "grossDebt": 0,
+    "cash": 234.99,
+    "currentInvestments": 932.12,
+    "otherBankBalances": 2275.3,
+    "nci": 0,
+    "preference": 0,
+    "assocJV": 550.15,
+    "opsCF": 1682.59,
+    "capex": 226.04,
+    "contractAssets": 8.85,
+    "shares": 277200000
+   },
+   "price": {
+    "close": 3051.85,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 26.89
+    },
+    "IM-011": {
+     "value": 25.11
+    },
+    "IM-003": {
+     "value": 0
+    },
+    "IM-005": {
+     "value": 34.5
+    },
+    "IM-002": {
+     "value": 15.45
+    },
+    "IM-004": {
+     "value": 28.85
+    },
+    "IM-009": {
+     "value": 1.72
+    },
+    "IM-012": {
+     "value": 0.09
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 90,
+    "IM-011": 75,
+    "IM-003": 90,
+    "IM-005": 90,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-CUM"
+   }
+  },
+  {
+   "recordId": "CUMMINSIND-2026-03-31",
+   "issuer": "Cummins India Ltd",
+   "identity": {
+    "cin": "L29112PN1962PLC012276",
+    "isin": "INE298A01020",
+    "issuerId": "IN:CIN:L29112PN1962PLC012276",
+    "nseSymbol": "CUMMINSIND"
+   },
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "CRORE",
+   "subSegment": "capital-goods",
+   "archetype": "oem",
+   "documents": [
+    {
+     "slotId": "IND-CUMMINS-FY26",
+     "file": "IND-CUMMINS-FY26.pdf",
+     "sha256": "5524525f662b112874b8f251a5254753e0dd036a1afa010241a21303527c93f5",
+     "gitBlob": "181f59813bf8077d46a5dd714430845607f6745a"
+    }
+   ],
+   "figures": {
+    "revenue": 12143.19,
+    "revenuePrior": 10390.69,
+    "pbt": 3085.95,
+    "finance": 12.41,
+    "depreciation": 198.56,
+    "equity": 8475.16,
+    "grossDebt": 0,
+    "cash": 500.01,
+    "currentInvestments": 1548.43,
+    "otherBankBalances": 1874.06,
+    "nci": 0,
+    "preference": 0,
+    "assocJV": 602.09,
+    "opsCF": 1734.26,
+    "capex": 251.71,
+    "contractAssets": 74.12,
+    "shares": 277200000
+   },
+   "price": {
+    "close": 4500.1,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 27.15
+    },
+    "IM-011": {
+     "value": 25.52
+    },
+    "IM-003": {
+     "value": 0
+    },
+    "IM-005": {
+     "value": 36.56
+    },
+    "IM-002": {
+     "value": 16.87
+    },
+    "IM-004": {
+     "value": 36.46
+    },
+    "IM-009": {
+     "value": 1.19
+    },
+    "IM-012": {
+     "value": 0.61
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 90,
+    "IM-011": 75,
+    "IM-003": 90,
+    "IM-005": 90,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-CUM"
+   }
+  },
+  {
+   "recordId": "SIEMENS-2023-09-30",
+   "issuer": "Siemens Ltd",
+   "identity": {
+    "cin": "L28920MH1957PLC010839",
+    "isin": "INE003A01024",
+    "issuerId": "IN:CIN:L28920MH1957PLC010839",
+    "nseSymbol": "SIEMENS"
+   },
+   "periodEnd": "2023-09-30",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "electrical-equipment",
+   "archetype": "diversified",
+   "documents": [
+    {
+     "slotId": "IND-SIEMENS-FY23",
+     "file": "IND-SIEMENS-FY23.pdf",
+     "sha256": "fec87281719ab7152b0d0fd909baaf97f36b4854186cb25ecac6b3942082f6ce",
+     "gitBlob": "8b47d39ac08d6139d2446513386b8ce0e372d267"
+    }
+   ],
+   "figures": {
+    "revenue": 195538,
+    "revenuePrior": 161378,
+    "pbt": 26397,
+    "finance": 228,
+    "depreciation": 3208,
+    "equity": 130957,
+    "grossDebt": 0,
+    "cash": 11917,
+    "currentInvestments": 0,
+    "otherBankBalances": 64590,
+    "nci": 86,
+    "preference": 0,
+    "assocJV": 13,
+    "opsCF": 14000,
+    "capex": 2020,
+    "contractAssets": 17176,
+    "shares": 356120255
+   },
+   "price": {
+    "close": 3672.5,
+    "tradeDate": "2023-09-29"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 15.26
+    },
+    "IM-011": {
+     "value": 13.62
+    },
+    "IM-003": {
+     "value": 0
+    },
+    "IM-005": {
+     "value": 20.33
+    },
+    "IM-002": {
+     "value": 21.17
+    },
+    "IM-004": {
+     "value": 41.28
+    },
+    "IM-009": {
+     "value": 0.92
+    },
+    "IM-012": {
+     "value": 8.78
+    },
+    "IM-006": {
+     "value": 2.33
+    },
+    "IM-007": {
+     "value": 2.37
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 75,
+    "IM-011": 60,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90,
+    "IM-006": 75,
+    "IM-007": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field orderGrowth: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-SIE"
+   }
+  },
+  {
+   "recordId": "SIEMENS-2024-09-30",
+   "issuer": "Siemens Ltd",
+   "identity": {
+    "cin": "L28920MH1957PLC010839",
+    "isin": "INE003A01024",
+    "issuerId": "IN:CIN:L28920MH1957PLC010839",
+    "nseSymbol": "SIEMENS"
+   },
+   "periodEnd": "2024-09-30",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "electrical-equipment",
+   "archetype": "diversified",
+   "documents": [
+    {
+     "slotId": "IND-SIEMENS-FY24",
+     "file": "IND-SIEMENS-FY24.pdf",
+     "sha256": "b71466b171c1c40dd66f91643bf47592e3c01eb73c366a691a10a6595561a61c",
+     "gitBlob": "7d406406a4050c7efa900c1a8db5a59e26977904"
+    }
+   ],
+   "figures": {
+    "revenue": 222397,
+    "revenuePrior": 195538,
+    "pbt": 36392,
+    "finance": 605,
+    "depreciation": 3296,
+    "equity": 153661,
+    "grossDebt": 0,
+    "cash": 18359,
+    "currentInvestments": 0,
+    "otherBankBalances": 77320,
+    "nci": 94,
+    "preference": 0,
+    "assocJV": 13,
+    "opsCF": 16695,
+    "capex": 3423,
+    "contractAssets": 30835,
+    "shares": 356120505
+   },
+   "price": {
+    "close": 7250,
+    "tradeDate": "2024-09-30"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 18.12
+    },
+    "IM-011": {
+     "value": 16.64
+    },
+    "IM-003": {
+     "value": 0
+    },
+    "IM-005": {
+     "value": 24.08
+    },
+    "IM-002": {
+     "value": 13.74
+    },
+    "IM-004": {
+     "value": 61.7
+    },
+    "IM-009": {
+     "value": 0.51
+    },
+    "IM-012": {
+     "value": 13.86
+    },
+    "IM-006": {
+     "value": 2.17
+    },
+    "IM-007": {
+     "value": 1.06
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": -49.2
+    }
+   },
+   "bandScores": {
+    "IM-001": 75,
+    "IM-011": 60,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 90,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90,
+    "IM-006": 75,
+    "IM-007": 75,
+    "IM-010": 40
+   },
+   "scoring": {
+    "status": "SCORED",
+    "composite": 67.3,
+    "pillars": {
+     "quality": 63.125,
+     "growth": 66.5,
+     "risk": 90,
+     "profitability": 69,
+     "capitalEfficiency": 57.5,
+     "valuation": 40
+    },
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-SIE"
+   }
+  },
+  {
+   "recordId": "SIEMENS-2025-09-30",
+   "issuer": "Siemens Ltd",
+   "identity": {
+    "cin": "L28920MH1957PLC010839",
+    "isin": "INE003A01024",
+    "issuerId": "IN:CIN:L28920MH1957PLC010839",
+    "nseSymbol": "SIEMENS"
+   },
+   "periodEnd": "2025-09-30",
+   "periodExistenceFinding": "NO Siemens Ltd annual period ended 2025-09-30 exists. Siemens changed its financial year Sep->Mar; FY2024-26 is one 18-month transitional period (2024-10-01..2026-03-31). Siemens India annual-reports index lists Annual Report 2026 then Annual Report 2024 (no 2025). Custody PDF IND-SIEMENS-FY25.pdf is the Siemens AG (Germany) fiscal-2025 group report in EUR - wrong entity, wrong currency, wrong perimeter. Do NOT download a \"correct AR 2025\"; PA must rule on corpus re-cut (3 Siemens annual obs, or governed use of exchange Q4-2025 audited results as a stub period, or a reserve top-up to restore the 12-observation floor).",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "electrical-equipment",
+   "archetype": "diversified",
+   "documents": [
+    {
+     "slotId": "IND-SIEMENS-FY25",
+     "file": "IND-SIEMENS-FY25.pdf",
+     "sha256": "5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1",
+     "gitBlob": "5ed2c0e6f5e02c5b0530efec75007ff5c1dcef07"
+    }
+   ],
+   "figures": {
+    "revenue": null,
+    "revenuePrior": null,
+    "pbt": null,
+    "finance": null,
+    "depreciation": null,
+    "equity": null,
+    "grossDebt": null,
+    "cash": null,
+    "currentInvestments": null,
+    "otherBankBalances": null,
+    "nci": null,
+    "preference": null,
+    "assocJV": null,
+    "opsCF": null,
+    "capex": null,
+    "contractAssets": null,
+    "shares": 356000000
+   },
+   "stubContinuingBasisRsMillion": {
+    "revenue": 173642,
+    "pbt": 22819,
+    "finance": 151,
+    "depreciation": 2803,
+    "totalEquity": 132381,
+    "nci": 105,
+    "grossDebt": 0,
+    "cash": 21504,
+    "otherBankBalances": 45242,
+    "currentInvestments": 0,
+    "assocJV": 14,
+    "opsCF": 3747,
+    "capex": 3804,
+    "contractAssets": 28886,
+    "backlogPressRelease": 422530,
+    "sharesUsed": 356120505,
+    "r6Close": 3129.2,
+    "r6Date": "2025-09-30"
+   },
+   "price": {
+    "close": null,
+    "tradeDate": null
+   },
+   "inputs": {
+    "IM-001": 14.84,
+    "IM-011": 13.23,
+    "IM-002": 7.97,
+    "IM-003": 0,
+    "IM-004": 40.65,
+    "IM-005": 17.35,
+    "IM-006": 2.43,
+    "IM-007": "MISSING full-year intake not printed in pack (Q4-only new orders INR 4,800 cr)",
+    "IM-009": -0.01,
+    "IM-010": "MISSING full-year intake not printed in pack",
+    "IM-012": 16.64
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 60,
+    "IM-002": 75,
+    "IM-003": 90,
+    "IM-004": 40,
+    "IM-005": 75,
+    "IM-006": 75,
+    "IM-009": 40,
+    "IM-012": 75
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-SIE"
+   }
+  },
+  {
+   "recordId": "SIEMENS-2026-03-31",
+   "issuer": "Siemens Ltd",
+   "identity": {
+    "cin": "L28920MH1957PLC010839",
+    "isin": "INE003A01024",
+    "issuerId": "IN:CIN:L28920MH1957PLC010839",
+    "nseSymbol": "SIEMENS"
+   },
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "electrical-equipment",
+   "archetype": "diversified",
+   "documents": [
+    {
+     "slotId": "IND-SIEMENS-FY26",
+     "file": "IND-SIEMENS-FY26.pdf",
+     "sha256": "abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
+     "gitBlob": "5ca6175863f06a74b33501742e14004a7f287366"
+    }
+   ],
+   "figures": {
+    "revenue": 248456,
+    "revenuePrior": null,
+    "pbt": 30540,
+    "finance": 338,
+    "depreciation": 4151,
+    "equity": 138514,
+    "grossDebt": 0,
+    "cash": 16935,
+    "currentInvestments": 0,
+    "otherBankBalances": 39183,
+    "nci": 112,
+    "preference": 0,
+    "assocJV": 13,
+    "opsCF": -5354,
+    "capex": 5525,
+    "contractAssets": 28832,
+    "shares": 356120505
+   },
+   "price": {
+    "close": 2935,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 14.1
+    },
+    "IM-011": {
+     "value": 12.43
+    },
+    "IM-003": {
+     "value": 0
+    },
+    "IM-005": {
+     "value": 22.29
+    },
+    "IM-004": {
+     "value": 28.24
+    },
+    "IM-009": {
+     "value": -1.04
+    },
+    "IM-012": {
+     "value": 11.6
+    },
+    "IM-006": {
+     "value": 1.75
+    },
+    "IM-007": {
+     "value": 1.36
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": 43.73
+    },
+    "IM-002": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 60,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-004": 40,
+    "IM-009": 40,
+    "IM-012": 90,
+    "IM-006": 60,
+    "IM-007": 90,
+    "IM-010": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field revenueGrowth: must be finite number",
+    "notApplicableFields": [],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-SIE"
+   }
+  },
+  {
+   "recordId": "TCI-2023-03-31",
+   "issuer": "Transport Corporation of India Ltd",
+   "identity": {
+    "cin": "L70109TG1995PLC019116",
+    "isin": "INE688A01022",
+    "issuerId": "IN:CIN:L70109TG1995PLC019116",
+    "nseSymbol": "TCI"
+   },
+   "periodEnd": "2023-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "transportation",
+   "archetype": "distributor",
+   "documents": [
+    {
+     "slotId": "IND-TCI-FY23",
+     "file": "IND-TCI-FY23.pdf",
+     "sha256": "8719ed5ec2a458f1b822a87769a915bbd5d18d1188405ba5d9a2792139d27362",
+     "gitBlob": "73b607ad4f0f9897b0c57fa94711e8582207ce91"
+    }
+   ],
+   "figures": {
+    "revenue": 37825.73,
+    "revenuePrior": 32588.05,
+    "pbt": 3640.29,
+    "finance": 98.21,
+    "depreciation": 1214.07,
+    "equity": 17017.88,
+    "grossDebt": 625.22,
+    "cash": 1699.36,
+    "currentInvestments": 881.83,
+    "otherBankBalances": 146.45,
+    "nci": 301.17,
+    "preference": 0,
+    "assocJV": 1977.13,
+    "opsCF": 3611.58,
+    "capex": 1560.38,
+    "contractAssets": 1102.92,
+    "shares": 77563450
+   },
+   "price": {
+    "close": 626.85,
+    "tradeDate": "2023-03-31"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 13.09
+    },
+    "IM-011": {
+     "value": 9.88
+    },
+    "IM-003": {
+     "value": 0.13
+    },
+    "IM-005": {
+     "value": 21.19
+    },
+    "IM-002": {
+     "value": 16.07
+    },
+    "IM-004": {
+     "value": 9.05
+    },
+    "IM-009": {
+     "value": 4.22
+    },
+    "IM-012": {
+     "value": 2.92
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 40,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 90,
+    "IM-004": 75,
+    "IM-009": 60,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [
+     "backlog"
+    ],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-TCI"
+   }
+  },
+  {
+   "recordId": "TCI-2024-03-31",
+   "issuer": "Transport Corporation of India Ltd",
+   "identity": {
+    "cin": "L70109TG1995PLC019116",
+    "isin": "INE688A01022",
+    "issuerId": "IN:CIN:L70109TG1995PLC019116",
+    "nseSymbol": "TCI"
+   },
+   "periodEnd": "2024-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "transportation",
+   "archetype": "distributor",
+   "documents": [
+    {
+     "slotId": "IND-TCI-FY24",
+     "file": "IND-TCI-FY24.pdf",
+     "sha256": "29aa6da2d6cd46b94f1f950bf80092938590faadda7f6918cf06bf4ff09f6ab4",
+     "gitBlob": "76900cfa354907ae806cf24a2d405bf69918f949"
+    }
+   ],
+   "figures": {
+    "revenue": 40242.64,
+    "revenuePrior": 37825.73,
+    "pbt": 3880.89,
+    "finance": 132.71,
+    "depreciation": 1284.5,
+    "equity": 20038.23,
+    "grossDebt": 1503.35,
+    "cash": 830.71,
+    "currentInvestments": 3306.08,
+    "otherBankBalances": 125.25,
+    "nci": 332.63,
+    "preference": 0,
+    "assocJV": 2120.6,
+    "opsCF": 2993.1,
+    "capex": 2426.57,
+    "contractAssets": 1203.8,
+    "shares": 77745000
+   },
+   "price": {
+    "close": 811.6,
+    "tradeDate": "2024-03-28"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 13.17
+    },
+    "IM-011": {
+     "value": 9.97
+    },
+    "IM-003": {
+     "value": 0.28
+    },
+    "IM-005": {
+     "value": 18.63
+    },
+    "IM-002": {
+     "value": 6.39
+    },
+    "IM-004": {
+     "value": 11.05
+    },
+    "IM-009": {
+     "value": 0.9
+    },
+    "IM-012": {
+     "value": 2.99
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 40,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 75,
+    "IM-004": 75,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [
+     "backlog"
+    ],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-TCI"
+   }
+  },
+  {
+   "recordId": "TCI-2025-03-31",
+   "issuer": "Transport Corporation of India Ltd",
+   "identity": {
+    "cin": "L70109TG1995PLC019116",
+    "isin": "INE688A01022",
+    "issuerId": "IN:CIN:L70109TG1995PLC019116",
+    "nseSymbol": "TCI"
+   },
+   "periodEnd": "2025-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "transportation",
+   "archetype": "distributor",
+   "documents": [
+    {
+     "slotId": "IND-TCI-FY25",
+     "file": "IND-TCI-FY25.pdf",
+     "sha256": "ece36d845f0b4a2077d93e08b62d14a3525dde449fa71a60b575336cfeb64728",
+     "gitBlob": "9e8d5eb5c610e1475681c767f5b059930187ed50"
+    }
+   ],
+   "figures": {
+    "revenue": 44917.76,
+    "revenuePrior": 40242.64,
+    "pbt": 4593.99,
+    "finance": 201.56,
+    "depreciation": 1178.25,
+    "equity": 21547.49,
+    "grossDebt": 1552.49,
+    "cash": 510.11,
+    "currentInvestments": 1711.38,
+    "otherBankBalances": 338.86,
+    "nci": 363.09,
+    "preference": 0,
+    "assocJV": 2400.37,
+    "opsCF": 3591.9,
+    "capex": 3540.31,
+    "contractAssets": 1470.77,
+    "shares": 76610000
+   },
+   "price": {
+    "close": 1102.5,
+    "tradeDate": "2025-03-28"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 13.3
+    },
+    "IM-011": {
+     "value": 10.68
+    },
+    "IM-003": {
+     "value": 0.26
+    },
+    "IM-005": {
+     "value": 20.76
+    },
+    "IM-002": {
+     "value": 11.62
+    },
+    "IM-004": {
+     "value": 13.63
+    },
+    "IM-009": {
+     "value": 0.06
+    },
+    "IM-012": {
+     "value": 3.27
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 60,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 90,
+    "IM-004": 60,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [
+     "backlog"
+    ],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-TCI"
+   }
+  },
+  {
+   "recordId": "TCI-2026-03-31",
+   "issuer": "Transport Corporation of India Ltd",
+   "identity": {
+    "cin": "L70109TG1995PLC019116",
+    "isin": "INE688A01022",
+    "issuerId": "IN:CIN:L70109TG1995PLC019116",
+    "nseSymbol": "TCI"
+   },
+   "periodEnd": "2026-03-31",
+   "statementScope": "CONSOLIDATED",
+   "scale": "MILLION",
+   "subSegment": "transportation",
+   "archetype": "distributor",
+   "documents": [
+    {
+     "slotId": "IND-TCI-FY26",
+     "file": "IND-TCI-FY26.pdf",
+     "sha256": "5e4906b56a2502324b4ffa9cef5874e177db27b87b8fe0aecdeb9817940b5c66",
+     "gitBlob": "d6020712da1891cab482cc4641d73612bf4be8a0"
+    }
+   ],
+   "figures": {
+    "revenue": 49167.73,
+    "revenuePrior": 44917.76,
+    "pbt": 4998.97,
+    "finance": 227.93,
+    "depreciation": 1272.97,
+    "equity": 25659.89,
+    "grossDebt": 2186.88,
+    "cash": 932.43,
+    "currentInvestments": 2014.93,
+    "otherBankBalances": 200.05,
+    "nci": 393.24,
+    "preference": 0,
+    "assocJV": 2850.9,
+    "opsCF": 4443.91,
+    "capex": 4135.48,
+    "contractAssets": 1448.79,
+    "shares": 76745000
+   },
+   "price": {
+    "close": 923,
+    "tradeDate": "2026-03-30"
+   },
+   "inputs": {
+    "IM-001": {
+     "value": 13.22
+    },
+    "IM-011": {
+     "value": 10.63
+    },
+    "IM-003": {
+     "value": 0.34
+    },
+    "IM-005": {
+     "value": 18.77
+    },
+    "IM-002": {
+     "value": 9.46
+    },
+    "IM-004": {
+     "value": 10.37
+    },
+    "IM-009": {
+     "value": 0.44
+    },
+    "IM-012": {
+     "value": 2.95
+    },
+    "IM-006": {
+     "value": null
+    },
+    "IM-007": {
+     "value": null
+    },
+    "IM-008": {
+     "value": null
+    },
+    "IM-010": {
+     "value": null
+    }
+   },
+   "bandScores": {
+    "IM-001": 60,
+    "IM-011": 60,
+    "IM-003": 90,
+    "IM-005": 75,
+    "IM-002": 75,
+    "IM-004": 75,
+    "IM-009": 40,
+    "IM-012": 90
+   },
+   "scoring": {
+    "status": "REFUSED",
+    "error": "missing-or-invalid required field bookToBill: must be finite number",
+    "notApplicableFields": [
+     "backlog"
+    ],
+    "waivedFields": [
+     "aftermarketShare"
+    ],
+    "waiverId": "GOV-WAIVER-03",
+    "waiverTupleId": "GW3-TCI"
+   }
+  }
+ ]
+}
