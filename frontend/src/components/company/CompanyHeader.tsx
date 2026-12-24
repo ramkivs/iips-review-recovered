@@ -5,7 +5,7 @@
  */
 import type { Verdict } from '../decision/DecisionComponents';
 import { DecisionBadge } from '../decision/DecisionComponents';
-import { CertifiedBadge, FreshnessBadge } from '../ui/Badges';
+import { CertifiedBadge, FreshnessBadge, LimitationsBadge } from '../ui/Badges';
 
 export interface CompanyHeaderProps {
   readonly companyName: string;
@@ -17,15 +17,18 @@ export interface CompanyHeaderProps {
   readonly subLabel?: string | null;
   /** Generation-aware badge label (see certifiedLabelFor); default is the v1.0.0 label. */
   readonly certifiedLabel?: string;
+  /** VERIFIED WITH LIMITATIONS note (governed registry); rendered as a second badge when present. */
+  readonly limitationsLabel?: string | null;
 }
 
-export function CompanyHeader({ companyName, sector, verdict, composite, confidence, freshness, subLabel, certifiedLabel }: CompanyHeaderProps) {
+export function CompanyHeader({ companyName, sector, verdict, composite, confidence, freshness, subLabel, certifiedLabel, limitationsLabel }: CompanyHeaderProps) {
   return (
     <header data-testid="company-header">
       <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
         <h1 style={{ fontSize: 24, margin: 0 }}>{companyName}</h1>
         <span style={{ color: 'var(--color-ink-secondary)' }}>{sector}</span>
         <CertifiedBadge label={certifiedLabel} />
+        {limitationsLabel && <LimitationsBadge label={limitationsLabel} />}
         <FreshnessBadge state={freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
       </div>
       {subLabel && <p style={{ color: 'var(--color-ink-secondary)', margin: '4px 0 8px', fontSize: 13 }}>{subLabel}</p>}

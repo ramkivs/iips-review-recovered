@@ -54,6 +54,7 @@ export function CompanyIntelligence() {
         confidence={data.decision.confidence}
         freshness={data.provenance.freshness}
         certifiedLabel={certifiedLabel}
+        limitationsLabel={data.verificationNote ?? null}
         subLabel={data.resolvedSubsegment ? `${data.resolvedSubsegment}${data.resolvedArchetype ? ` · ${data.resolvedArchetype}` : ''}` : null}
       />
 
