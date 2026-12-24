@@ -16,6 +16,7 @@ import { AddressInfo } from 'node:net';
 // We boot a minimal server that delegates to the same EngineApiAdapter used by the executive transport.
 
 import { EngineApiAdapter } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { resolveEngineApiVersion } from './executive-transport';
 
 const adapter = new EngineApiAdapter();
 
@@ -38,7 +39,7 @@ function startTestServer(): http.Server {
           const bodyEngineId = typeof body.engineId === 'string' ? body.engineId : pathEngineId;
           if (bodyEngineId !== pathEngineId) { res.writeHead(400); res.end(JSON.stringify({ error: 'engineId mismatch' })); return; }
           const result = adapter.execute({
-            apiVersion: (body.apiVersion as string) ?? '1.0',
+            apiVersion: resolveEngineApiVersion(pathEngineId, typeof body.apiVersion === 'string' ? body.apiVersion : undefined),
             engineId: pathEngineId,
             requestId: (body.requestId as string) ?? `req-test`,
             inputs: (body.inputs as Record<string, unknown>) ?? {},
@@ -103,6 +104,17 @@ describe('Engine transport (E2E-025 HTTP)', () => {
     expect(body.snapshotRef).toMatch(/^SNAP_/);
     expect(body.evidenceRef).toMatch(/^ev_/);
     expect(body.provenance.deterministic).toBe(true);
+  });
+
+  it('POST /api/engines/sector.materials/execute with no apiVersion defaults to v3.0.0', async () => {
+    const input = { subsegment: 'steel', archetype: 'integrated', 'MM-001': 65, 'MM-002': 3200, 'MM-003': 16, 'MM-004': 16, 'MM-005': 2.5, 'MM-006': 20, 'MM-008': 6 } as Record<string, unknown>;
+    const { status, json } = await request('POST', '/api/engines/sector.materials/execute', { engineId: 'sector.materials', requestId: 'mat-default', inputs: input });
+    expect(status).toBe(200);
+    const body = json as { state: string; engineVersion: string; composite: number; verdict: string };
+    expect(body.state).toBe('COMPLETED');
+    expect(body.engineVersion).toBe('3.0.0');
+    expect(body.composite).toBe(79.5);
+    expect(body.verdict).toBe('Buy');
   });
 
   it('POST with unsupported apiVersion → 422', async () => {

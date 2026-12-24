@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+/**
+ * Verify the app scores Materials & Metals on the VERIFIED v3.0.0 engine.
+ *
+ * Prerequisites (two terminals, from the frontend/ folder):
+ *   1. npm ci                      (once, after cloning/pulling)
+ *   2. npm run build:broker-import (once; the dev/test hooks also run this)
+ *   3. npm run server:dev          (app server on http://127.0.0.1:8787)
+ * Then, in the other terminal:
+ *   npm run verify:materials-v3
+ *
+ * Optional UI check: `npm run dev` (http://localhost:5173) -> open the
+ * Materials & Metals sector page: decision Accumulate 68.3, calibration
+ * materials-metals-calibration-3.0.0, engine version 3.0.0.
+ *
+ * Environment:
+ *   IIPS_APP_URL           base URL of the app server (default http://127.0.0.1:8787)
+ *   EXEC_TRANSPORT_PORT    port override used to build the default URL (8787)
+ *
+ * Exit code 0 = every check passed, 1 = at least one failed (or server unreachable).
+ */
+const BASE = (process.env.IIPS_APP_URL ?? `http://127.0.0.1:${process.env.EXEC_TRANSPORT_PORT ?? 8787}`).replace(/\/$/, '');
+
+/* Test construction from iips-platform/tests/integration/v3-materials-api.test.ts (not issuer data). */
+const STEEL = {
+  subsegment: 'steel', archetype: 'integrated',
+  'MM-001': 65, 'MM-002': 3200, 'MM-003': 16, 'MM-004': 16, 'MM-005': 2.5, 'MM-006': 20, 'MM-008': 6,
+};
+const BANKING = {
+  'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0,
+  'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0,
+};
+
+let failures = 0;
+function check(label, condition, detail = '') {
+  if (condition) {
+    console.log(`PASS  ${label}`);
+  } else {
+    failures += 1;
+    console.log(`FAIL  ${label}${detail ? ` -- ${detail}` : ''}`);
+  }
+}
+
+async function request(path, init) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 60000);
+  try {
+    const res = await fetch(`${BASE}${path}`, { ...init, signal: controller.signal });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch { /* keep null; checks below report it */ }
+    return { status: res.status, json, text };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const post = (path, body) => request(path, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
+
+async function main() {
+  console.log(`Verifying Materials v3 wiring against ${BASE}\n`);
+
+  // 1. Direct dispatch: no apiVersion -> Materials defaults to v3.0.0.
+  const def = await post('/api/engines/sector.materials/execute', {
+    engineId: 'sector.materials', requestId: 'verify-mat-default', inputs: STEEL,
+  });
+  check('materials execute (no apiVersion) -> 200', def.status === 200, `status ${def.status}: ${def.text.slice(0, 200)}`);
+  check('  engineVersion is 3.0.0', def.json?.engineVersion === '3.0.0', `got ${def.json?.engineVersion}`);
+  check('  composite 79.5 / verdict Buy', def.json?.composite === 79.5 && def.json?.verdict === 'Buy', `got ${def.json?.composite}/${def.json?.verdict}`);
+  check('  verificationStatus VERIFIED', def.json?.verificationStatus === 'VERIFIED', `got ${def.json?.verificationStatus}`);
+
+  // 2. Explicit versions are still honoured (no silent swap).
+  const v1 = await post('/api/engines/sector.materials/execute', {
+    apiVersion: '1.0', engineId: 'sector.materials', requestId: 'verify-mat-v1', inputs: STEEL,
+  });
+  check('materials execute (explicit apiVersion 1.0) -> engineVersion 1.0.0', v1.status === 200 && v1.json?.engineVersion === '1.0.0', `status ${v1.status}, got ${v1.json?.engineVersion}`);
+
+  // 3. Other engines keep their historic 1.0 default.
+  const bank = await post('/api/engines/sector.banking/execute', {
+    engineId: 'sector.banking', requestId: 'verify-bank-default', inputs: BANKING,
+  });
+  check('banking execute (no apiVersion) -> engineVersion 1.0.0 (unchanged)', bank.status === 200 && bank.json?.engineVersion === '1.0.0', `status ${bank.status}, got ${bank.json?.engineVersion}`);
+
+  // 4. Sector/company surface: frozen reference subject scores on v3 ladders.
+  const company = await request('/api/company/Materials%20%26%20Metals');
+  check('GET /api/company/Materials & Metals -> 200', company.status === 200, `status ${company.status}`);
+  check('  decision 68.3 / Accumulate', company.json?.decision?.composite === 68.3 && company.json?.decision?.verdict === 'Accumulate', `got ${company.json?.decision?.composite}/${company.json?.decision?.verdict}`);
+  check('  calibrationVersion 3.0.0', company.json?.calibrationVersion === '3.0.0', `got ${company.json?.calibrationVersion}`);
+  check('  pillars are the v3 pillars (risk 60, valuation 35)', company.json?.pillars?.risk === 60 && company.json?.pillars?.valuation === 35, `got risk ${company.json?.pillars?.risk}, valuation ${company.json?.pillars?.valuation}`);
+
+  // 5. Evidence surface stamps the v3 engine version.
+  const evidence = await request('/api/evidence/Materials%20%26%20Metals');
+  check('GET /api/evidence/Materials & Metals -> engineVersion 3.0.0', evidence.status === 200 && evidence.json?.evidence?.provenance?.engineVersion === '3.0.0', `status ${evidence.status}, got ${evidence.json?.evidence?.provenance?.engineVersion}`);
+  check('  evidence compositeScore 68.3', evidence.json?.evidence?.compositeScore === 68.3, `got ${evidence.json?.evidence?.compositeScore}`);
+
+  // 6. Registry listing at apiVersion 3.0 shows Materials VERIFIED 3.0.0.
+  const listing = await request('/api/engines?apiVersion=3.0');
+  const matEntry = listing.json?.engines?.find((e) => e.engineId === 'sector.materials');
+  check('GET /api/engines?apiVersion=3.0 -> materials 3.0.0 VERIFIED', matEntry?.engineVersion === '3.0.0' && matEntry?.verificationStatus === 'VERIFIED', `got ${matEntry?.engineVersion}/${matEntry?.verificationStatus}`);
+
+  // 7. Governed screener: the Materials member is produced at v3.0.0.
+  const screen = await post('/api/screener', {
+    definition: { definitionId: 'VERIFY-MATCH-ALL', version: '1', predicates: [{ field: 'conviction', operator: 'gte', operand: '0' }] },
+  });
+  const frames = screen.json?.result?.frames ?? screen.json?.execution?.members ?? [];
+  const matFrame = (Array.isArray(frames) ? frames : []).find((f) => f?.sector === 'Materials & Metals' || f?.frame?.sector === 'Materials & Metals');
+  const frameText = JSON.stringify(matFrame ?? '');
+  check('POST /api/screener -> Materials member at engineVersion 3.0.0, conviction 68.3',
+    screen.status === 200 && frameText.includes('"engineVersion":"3.0.0"') && frameText.includes('68.3'),
+    `status ${screen.status}, frame: ${frameText.slice(0, 300)}`);
+
+  console.log(failures === 0 ? '\nALL CHECKS PASSED' : `\n${failures} CHECK(S) FAILED`);
+  process.exit(failures === 0 ? 0 : 1);
+}
+
+main().catch((error) => {
+  console.error(`FAIL  could not reach the app server at ${BASE}`);
+  console.error('Start it first:  cd frontend && npm run server:dev');
+  console.error(String(error?.cause ?? error));
+  process.exit(1);
+});

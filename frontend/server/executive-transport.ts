@@ -51,7 +51,7 @@ import { IndustrialsEngine, INDUSTRIALS_ENGINE_ID } from '../../iips-platform/sr
 import { TechnologyEngine, TECHNOLOGY_ENGINE_ID } from '../../iips-platform/src/sector-engines/technology/TechnologyEngine';
 import { TelecomEngine, TELECOM_ENGINE_ID } from '../../iips-platform/src/sector-engines/telecom/TelecomEngine';
 import { AutoEngine, AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
-import { MaterialsEngine, MATERIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/materials/MaterialsEngine';
+import { MATERIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/materials/MaterialsEngine';
 import type { EngineOutput } from '../../iips-platform/src/sector-engines/cross-sector/ontology/OntologyMapper';
 
 // Keep the established reference projection (including nulls) separate from the frozen
@@ -83,7 +83,9 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngine(),
   [TELECOM_ENGINE_ID]: () => new TelecomEngine(),
   [AUTO_ENGINE_ID]: () => new AutoEngine(),
-  [MATERIALS_ENGINE_ID]: () => new MaterialsEngine(),
+  // Materials & Metals scores on the VERIFIED v3.0.0 host (IES-020, owner instruction
+  // 2026-12-24); every other sector keeps its v1.0.0 engine until its own switch.
+  [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
 
 // Frozen certified reference inputs (the v1.1 Replay Baseline).
@@ -129,7 +131,7 @@ export function resolveSectorEngine(sectorKey: string): import('./ai-advisory-tr
     sector: entry.sector,
     engineId: entry.engineId,
     makeEngine: factory as () => import('../../iips-platform/src/plugin-loader/PluginContract').SectorPlugin,
-    inputs: entry.input,
+    inputs: withReferenceSelectors(entry.engineId, entry.input),
   };
 }
 
@@ -152,7 +154,7 @@ const ASSET_PREFIX: Record<string, string> = {
  * Load the certified GOLDEN pillar scores from each sector's frozen expected-outputs-1.0.0.json.
  * These are the certified reference pillar values (governed source). Keys are sector-specific.
  */
-function loadGoldenPillars(): Record<string, { pillars: Record<string, number>; composite: number; confidence: number | null }> {
+function loadGoldenPillars(): Record<string, { pillars: Record<string, number>; composite: number; confidence: number | null; subsegment?: string; archetype?: string }> {
   const out: Record<string, { pillars: Record<string, number>; composite: number; confidence: number | null }> = {};
   for (const [sector, dir] of Object.entries(SECTOR_DIR)) {
     const base = path.resolve(__dirname, `../../iips-platform/src/sector-engines/${dir}`);
@@ -160,12 +162,16 @@ function loadGoldenPillars(): Record<string, { pillars: Record<string, number>; 
     const file = fs.existsSync(path.join(base, `${prefix}-expected-outputs-1.0.0.json`))
       ? path.join(base, `${prefix}-expected-outputs-1.0.0.json`)
       : path.join(base, 'frozen-assets', `${prefix}-expected-outputs-1.0.0.json`);
-    const d = JSON.parse(fs.readFileSync(file, 'utf8')) as { expected: Array<{ pillars?: Record<string, number>; composite?: number; compositeScore?: number; confidence?: number }> };
+    const d = JSON.parse(fs.readFileSync(file, 'utf8')) as { expected: Array<{ pillars?: Record<string, number>; composite?: number; compositeScore?: number; confidence?: number; subsegment?: string; archetype?: string }> };
     const first = d.expected[0];
     out[sector] = {
       pillars: first.pillars ?? {},
       composite: first.composite ?? first.compositeScore ?? 0,
       confidence: typeof first.confidence === 'number' ? first.confidence : null,
+      // Reference selectors recorded in the frozen asset (Materials: steel/integrated).
+      // The v1 baseline inputs omit them; the v3 Materials scorer requires them.
+      ...(typeof first.subsegment === 'string' ? { subsegment: first.subsegment } : {}),
+      ...(typeof first.archetype === 'string' ? { archetype: first.archetype } : {}),
     };
   }
   return out;
@@ -192,6 +198,21 @@ function csipInputs(sector: string, golden: Record<string, { pillars: Record<str
 
 const GOLDEN_PILLARS = loadGoldenPillars();
 
+/**
+ * Frozen-baseline inputs for the engine actually dispatched. Materials runs the v3.0.0
+ * host, whose scorer fails closed without `subsegment`/`archetype` selectors; the frozen
+ * v1.1 baseline omits them, so they are completed from the sector's frozen expected-outputs
+ * asset (the governed reference subject: steel/integrated). Every other sector: unchanged.
+ */
+function withReferenceSelectors(engineId: string, input: Record<string, unknown>): Record<string, unknown> {
+  if (engineId !== MATERIALS_ENGINE_ID) return input;
+  const golden = GOLDEN_PILLARS['Materials & Metals'];
+  if (!golden?.subsegment || !golden?.archetype) {
+    throw new Error('materials v3 reference selectors unavailable from frozen expected-outputs');
+  }
+  return { ...input, subsegment: golden.subsegment, archetype: golden.archetype };
+}
+
 /** Build the certified runtime and execute all frozen engines on their frozen inputs. */
 function computeCertifiedPlatform(): {
   engineOutputs: ReferenceEngineOutput[];
@@ -200,10 +221,11 @@ function computeCertifiedPlatform(): {
     verdict: string;
     composite: number;
     overrides: readonly string[];
-    pillars: Record<string, number> | null;
+    pillars: Record<string, number | null> | null;
     resolvedSubsegment?: string;
     resolvedArchetype?: string;
     calibrationVersion?: string;
+    engineVersion?: string;
     inputs: Record<string, unknown>;
   }>;
   csip: ReturnType<CrossSectorEngine['run']>;
@@ -227,18 +249,29 @@ function computeCertifiedPlatform(): {
   const engineOutputs: ReferenceEngineOutput[] = [];
   const engineDetails: Record<string, {
     sector: string; verdict: string; composite: number;
-    overrides: readonly string[]; pillars: Record<string, number> | null;
+    overrides: readonly string[]; pillars: Record<string, number | null> | null;
     resolvedSubsegment?: string; resolvedArchetype?: string; calibrationVersion?: string;
+    engineVersion?: string;
     inputs: Record<string, unknown>;
   }> = {};
   for (const s of BASELINE.sectors) {
-    const r = runtime.execute(s.engineId, { requestId: `exe-${s.engineId}`, inputs: s.input as never }).result;
+    const referenceInputs = withReferenceSelectors(s.engineId, s.input);
+    const r = runtime.execute(s.engineId, { requestId: `exe-${s.engineId}`, inputs: referenceInputs as never }).result;
     const m = r.metadata as Record<string, unknown>;
     // Pillars: source from the certified GOLDEN expected-outputs (governed, sector-specific keys).
     // The live engine exposes pillars in metadata only for Technology; for all sectors we use
     // the certified golden pillar values (frozen expected-outputs) as the traceable source.
+    // Materials & Metals is the exception: it now runs the v3.0.0 host, so its pillars (and
+    // the CSIP axes fed from them) are the LIVE v3 pillars, never the v1 golden values.
     const goldenPillars = GOLDEN_PILLARS[s.sector]?.pillars ?? null;
-    const csip = csipInputs(s.sector, GOLDEN_PILLARS);
+    const livePillars = s.engineId === MATERIALS_ENGINE_ID
+      ? ((m.pillars as Record<string, number | null> | undefined) ?? null)
+      : null;
+    const csip = livePillars ? {
+      quality: typeof livePillars.quality === 'number' ? livePillars.quality : null,
+      risk: typeof livePillars.risk === 'number' ? livePillars.risk : null,
+      growth: typeof livePillars.growth === 'number' ? livePillars.growth : null,
+    } : csipInputs(s.sector, GOLDEN_PILLARS);
     // Engine output (for CSIP) — fed from governed golden pillar inputs (OntologyMapper mapping).
     engineOutputs.push({
       companyId: `${s.sector}-H1`,
@@ -248,8 +281,8 @@ function computeCertifiedPlatform(): {
       qualityScore: csip.quality ?? null,
       riskScore: csip.risk ?? null,
       growthScore: csip.growth ?? null,
-      valuationScore: goldenPillars?.valuation ?? null,
-      capitalEfficiency: goldenPillars?.capitalEfficiency ?? null,
+      valuationScore: livePillars ? (typeof livePillars.valuation === 'number' ? livePillars.valuation : null) : (goldenPillars?.valuation ?? null),
+      capitalEfficiency: livePillars ? (typeof livePillars.capitalEfficiency === 'number' ? livePillars.capitalEfficiency : null) : (goldenPillars?.capitalEfficiency ?? null),
       franchiseScore: csip.quality ?? null,
       verdict: m.verdict as string | undefined,
     });
@@ -259,11 +292,12 @@ function computeCertifiedPlatform(): {
       verdict: m.verdict as string,
       composite: m.composite as number,
       overrides: (m.overridesApplied as readonly string[]) ?? [],
-      pillars: goldenPillars, // certified golden pillar scores (sector-specific labels)
+      pillars: livePillars ?? goldenPillars, // live v3 pillars for Materials; certified golden pillars (sector-specific labels) elsewhere
       resolvedSubsegment: m.resolvedSubsegment as string | undefined,
       resolvedArchetype: m.resolvedArchetype as string | undefined,
       calibrationVersion: m.calibrationVersion as string | undefined,
-      inputs: { ...s.input }, // certified frozen input metrics (traceable, SNAPSHOT)
+      engineVersion: (m.engineVersion as string | undefined) ?? '1.0.0',
+      inputs: { ...referenceInputs }, // certified frozen input metrics actually scored (traceable, SNAPSHOT)
     };
   }
 
@@ -375,8 +409,13 @@ function computeCertifiedDecisionMatrix(): unknown {
   // Valuation is null where the certified engine does not expose a valuation pillar.
   const companies = Object.values(engineDetails).map((d) => {
     const golden = GOLDEN_PILLARS[d.sector]?.pillars ?? {};
-    const q = csipInputs(d.sector, GOLDEN_PILLARS).quality; // governed quality mapping (OntologyMapper)
-    const valuation = typeof golden.valuation === 'number' ? golden.valuation : null;
+    // Materials & Metals pillars in engineDetails are the LIVE v3.0.0 pillars; every other
+    // sector's are the golden pillars, so preferring engineDetails is a no-op elsewhere.
+    const pillars = d.pillars ?? golden;
+    const q = d.sector === 'Materials & Metals' && typeof pillars.quality === 'number'
+      ? pillars.quality
+      : csipInputs(d.sector, GOLDEN_PILLARS).quality; // governed quality mapping (OntologyMapper)
+    const valuation = typeof pillars.valuation === 'number' ? pillars.valuation : null;
     return {
       companyId: `${d.sector}-H1`,
       sector: d.sector,
@@ -457,7 +496,7 @@ function computeCertifiedEvidence(sectorId: string): unknown {
       replayReference: null,
       provenance: {
         frameworkVersion: '1.0',
-        engineVersion: '1.0.0',
+        engineVersion: d.engineVersion ?? '1.0.0',
         methodologyVersion: `IES-${d.sector}`,
         snapshotId: `snap_${d.sector}`,
       },
@@ -558,8 +597,22 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, MaterialsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 const engineApi = new EngineApiAdapter();
+
+/**
+ * Default apiVersion for direct engine dispatch when the caller does not specify one.
+ * Materials & Metals defaults to '3.0' (the VERIFIED v3.0.0 host; owner instruction
+ * 2026-12-24); every other engine keeps the historic '1.0' default. An explicit
+ * apiVersion is always honoured — there is no cross-generation fallback.
+ */
+export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
+  [MATERIALS_ENGINE_ID]: '3.0',
+};
+
+export function resolveEngineApiVersion(engineId: string, requested?: string): string {
+  return requested ?? ENGINE_DEFAULT_API_VERSION[engineId] ?? '1.0';
+}
 
 export function buildGovernedUniverseProvider(): import('./watchlists/watchlists-transport').GovernedUniverseProvider {
   return {
@@ -1278,6 +1331,7 @@ const server = http.createServer(async (req, res) => {
   }
   // E2E-025 Engine Integration — public certified-engine registry + direct dispatch (additive; uses governed runtime, not a scoring recomputation).
   // GET /api/engines[?apiVersion=1.0|2.0|3.0] — version list is opt-in; default stays '1.0'.
+  // POST execute: an omitted apiVersion defaults per-engine (Materials & Metals -> '3.0').
   if (req.method === 'GET' && (req.url === '/api/engines' || req.url?.startsWith('/api/engines?'))) {
     try {
       const version = (new URL(req.url, 'http://local').searchParams.get('apiVersion') ?? '1.0') as '1.0' | '2.0' | '3.0';
@@ -1307,7 +1361,7 @@ const server = http.createServer(async (req, res) => {
                 res.writeHead(400); res.end(JSON.stringify({ error: 'engineId mismatch between path and body' })); return;
               }
               const result = engineApi.execute({
-                apiVersion: (body.apiVersion as string) ?? '1.0',
+                apiVersion: resolveEngineApiVersion(pathEngineId, typeof body.apiVersion === 'string' ? body.apiVersion : undefined),
                 engineId: pathEngineId,
                 requestId: (body.requestId as string) ?? `req-${Date.now()}`,
                 inputs: (body.inputs as Record<string, unknown>) ?? {},

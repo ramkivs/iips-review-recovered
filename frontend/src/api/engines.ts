@@ -74,6 +74,28 @@ export interface EngineExecuteResponse {
 
 const BASE = '/api/engines';
 
+/**
+ * Per-engine default apiVersion when a caller does not specify one. Materials &
+ * Metals defaults to '3.0' (the VERIFIED v3.0.0 host; owner instruction
+ * 2026-12-24); every other engine keeps the historic '1.0' default. An explicit
+ * version is always honoured — the server applies the same rule, so client and
+ * server agree even for raw API callers.
+ */
+export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' | '3.0'>> = {
+  'sector.materials': '3.0',
+};
+
+export function defaultApiVersionForEngine(engineId: string): '1.0' | '2.0' | '3.0' {
+  return ENGINE_DEFAULT_API_VERSION[engineId] ?? '1.0';
+}
+
+export function resolveExecuteApiVersion(
+  engineId: string,
+  apiVersion?: '1.0' | '2.0' | '3.0',
+): '1.0' | '2.0' | '3.0' {
+  return apiVersion ?? defaultApiVersionForEngine(engineId);
+}
+
 export async function fetchEngines(
   baseUrl = '',
   apiVersion: '1.0' | '2.0' | '3.0' = '1.0',
@@ -89,10 +111,10 @@ export async function executeEngine(
   inputs: Record<string, unknown>,
   requestId?: string,
   baseUrl = '',
-  apiVersion: '1.0' | '2.0' | '3.0' = '1.0',
+  apiVersion?: '1.0' | '2.0' | '3.0',
 ): Promise<EngineExecuteResponse> {
   const body: EngineExecuteRequest = {
-    apiVersion,
+    apiVersion: resolveExecuteApiVersion(engineId, apiVersion),
     engineId,
     requestId: requestId ?? `req-${Date.now()}`,
     inputs,
