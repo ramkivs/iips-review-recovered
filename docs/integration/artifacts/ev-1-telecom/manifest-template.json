@@ -423,7 +423,8 @@
     {
       "id": "G1",
       "topic": "VLR is not an issuer-reported metric",
-      "status": "OPEN"
+      "status": "DECIDED",
+      "basis": "Owner decision 2026-12-24: capture India-only active subscribers on the VLR basis as recorded in D3; the issuer filing's VLR disclosure is the accepted measure for EV-1 (TL-002)."
     },
     {
       "id": "G2",
@@ -443,7 +444,8 @@
     {
       "id": "G5",
       "topic": "India-only scope versus the CONSOLIDATED statement policy",
-      "status": "OPEN"
+      "status": "DECIDED",
+      "basis": "Owner decision 2026-12-24 (single user, PA and implementer): admit the India-only VLR scope of D3 as a declared deviation from requiredStatementScope CONSOLIDATED, recorded per observation in checks.indiaOnlyScope, rather than restating the statement policy."
     },
     {
       "id": "G6",
@@ -458,7 +460,8 @@
     {
       "id": "G8",
       "topic": "No admission schema exists for EV-1",
-      "status": "OPEN"
+      "status": "DECIDED",
+      "basis": "Owner decision 2026-12-24 (single user, PA and implementer): admit iips-ev-1-telecom-subscriber-manifest/1 itself as the EV-1 admission schema — admissionGate (nine required observations; each FOUND row carrying value, page/table reference, filing date, and document + page-text digests) is the schema's required field set."
     }
   ],
   "prohibitions": [
