@@ -42,10 +42,12 @@ function Badge({ label, symbol, colorVar, testid }: BadgeProps) {
  * Generation-aware certified-result label (Phase 3 consolidation). The default names
  * the v1.0.0 generation; single-engine surfaces MUST pass
  * certifiedLabelFor(their engine version) so a v3.0.0 result is never badged as
- * "v1.0.0, not V3-verified". All ten approved sectors (Materials & Metals through
- * Hospitality) score on v3.0.0 hosts; Banking stays v1.0.0 permanently; the v3
- * sector with limitations keeps this plain VERIFIED label plus a separate
- * LimitationsBadge carrying the VR reference (owner decision, 2026-12-24).
+ * "v1.0.0, not V3-verified". All eleven approved sectors (Materials & Metals
+ * through Automobile) score on v3.0.0 hosts; Banking stays v1.0.0 permanently
+ * (no v3 engine); Technology stays v1.0.0 by recorded deferral (subject
+ * mismatch); the v3 sector with limitations keeps this plain VERIFIED label plus
+ * a separate LimitationsBadge carrying the VR reference (owner decision,
+ * 2026-12-24).
  */
 export function certifiedLabelFor(engineVersion: string | null | undefined): string {
   return engineVersion === '3.0.0'

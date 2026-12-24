@@ -86,11 +86,13 @@ const BASE = '/api/engines';
  * Per-engine default apiVersion when a caller does not specify one (Phase 3
  * consolidation — every baseline engine id has an explicit entry). Migrated sectors
  * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals through
- * Hospitality — all ten approved sectors, owner-ordered per-sector switches,
- * 2026-12-24); Banking stays '1.0' permanently (no v3 engine); Technology/Auto are
- * deferred (selector source) and stay '1.0' until their own switch. An explicit
- * version is always honoured — the server applies the same rule, so client and
- * server agree for raw API callers.
+ * Automobile — all eleven approved sectors, owner-ordered per-sector switches,
+ * 2026-12-24); Banking stays '1.0' permanently (no v3 engine); Technology stays
+ * '1.0' by recorded deferral (v3 calibration scores only it-services and refuses
+ * software-saas — the frozen reference subject TE-001 is software-saas; a
+ * governance decision, never a selector injection). An explicit version is always
+ * honoured — the server applies the same rule, so client and server agree for raw
+ * API callers.
  */
 export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' | '3.0'>> = {
   'sector.materials': '3.0',
