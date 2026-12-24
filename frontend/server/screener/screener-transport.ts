@@ -44,6 +44,7 @@ import { INSURANCE_ENGINE_ID } from '../../../iips-platform/src/sector-engines/i
 import { CAPITAL_MARKETS_ENGINE_ID } from '../../../iips-platform/src/sector-engines/capital-markets/CapitalMarketsEngine';
 import { HEALTHCARE_ENGINE_ID } from '../../../iips-platform/src/sector-engines/healthcare/HealthcareEngine';
 import { HOSPITALITY_ENGINE_ID } from '../../../iips-platform/src/sector-engines/hospitality/HospitalityEngine';
+import { AUTO_ENGINE_ID } from '../../../iips-platform/src/sector-engines/auto/AutoEngine';
 import { CANONICAL_SCREEN_SECTORS } from '../../../iips-platform/src/sector-engines/cross-sector/screen/ScreenMemberInput';
 import { compareMembers, populationIdentity } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
 import type { CanonicalSector, PopulationMember } from '../../../iips-platform/src/sector-engines/cross-sector/population/ScreeningPopulation';
@@ -86,7 +87,7 @@ function readJson(req: http.IncomingMessage): Promise<unknown> {
  * registry does — Banking has no v3 entry and never resolves here as v3. The
  * producer's v3 opt-in host selection keys off this resolution, fail-closed.
  */
-const APP_V3_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID]);
+const APP_V3_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID, AUTO_ENGINE_ID]);
 
 export const APP_SCREEN_REGISTRY: EngineRegistryLookup = Object.freeze({
   getEngine(engineId: string) {

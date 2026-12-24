@@ -50,7 +50,7 @@ import { ConsumerEngine, CONSUMER_ENGINE_ID } from '../../iips-platform/src/sect
 import { IndustrialsEngine, INDUSTRIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/industrials/IndustrialsEngine';
 import { TechnologyEngine, TECHNOLOGY_ENGINE_ID } from '../../iips-platform/src/sector-engines/technology/TechnologyEngine';
 import { TelecomEngine, TELECOM_ENGINE_ID } from '../../iips-platform/src/sector-engines/telecom/TelecomEngine';
-import { AutoEngine, AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
+import { AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
 import { MATERIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/materials/MaterialsEngine';
 import type { EngineOutput } from '../../iips-platform/src/sector-engines/cross-sector/ontology/OntologyMapper';
 
@@ -82,11 +82,12 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
   [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngine(),
   [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
-  [AUTO_ENGINE_ID]: () => new AutoEngine(),
+  [AUTO_ENGINE_ID]: () => new AutoEngineV3(),
   // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
   // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
-  // Consumer, Insurance, Capital Markets, Healthcare, Hospitality 2026-12-24);
-  // every other sector keeps its v1.0.0 engine until its own switch.
+  // Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile
+  // 2026-12-24); Banking keeps v1.0.0 permanently (no v3 engine) and Technology
+  // stays v1.0.0 by recorded deferral (see ENGINE_DEFAULT_API_VERSION).
   // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
@@ -215,10 +216,10 @@ const GOLDEN_PILLARS = loadGoldenPillars();
  * 2026-12-24); Insurance (IES-007, 2026-12-24); Capital Markets (IES-008,
  * 2026-12-24).
  */
-const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID]);
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID, AUTO_ENGINE_ID]);
 
 /** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
-const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0';
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0';
 
 /**
  * Honest limitations note for a migrated sector: the governed registry's readiness
@@ -237,16 +238,45 @@ function verificationNoteFor(engineId: string): string | undefined {
  * closed without their reference selectors/declarations, which the frozen v1.1
  * baseline may omit: Materials needs `subsegment`/`archetype`, completed from the
  * sector's frozen expected-outputs asset (the governed reference subject:
- * steel/integrated). Industrials' baseline input already carries both. Every other
- * sector: unchanged.
+ * steel/integrated); Automobile needs `subSegment`, completed from the frozen
+ * automobile golden reference by exact-input match (the governed reference
+ * subject: AU-001 OEM). Industrials' baseline input already carries both. Every
+ * other sector: unchanged.
  */
 function withReferenceSelectors(engineId: string, input: Record<string, unknown>): Record<string, unknown> {
-  if (engineId !== MATERIALS_ENGINE_ID) return input;
-  const golden = GOLDEN_PILLARS['Materials & Metals'];
-  if (!golden?.subsegment || !golden?.archetype) {
-    throw new Error('materials v3 reference selectors unavailable from frozen expected-outputs');
+  if (engineId === MATERIALS_ENGINE_ID) {
+    const golden = GOLDEN_PILLARS['Materials & Metals'];
+    if (!golden?.subsegment || !golden?.archetype) {
+      throw new Error('materials v3 reference selectors unavailable from frozen expected-outputs');
+    }
+    return { ...input, subsegment: golden.subsegment, archetype: golden.archetype };
   }
-  return { ...input, subsegment: golden.subsegment, archetype: golden.archetype };
+  if (engineId === AUTO_ENGINE_ID) {
+    // Automobile v3 app switch (2026-12-24): the governed selector source for the
+    // frozen reference subject is the automobile golden reference itself. The
+    // baseline input must EXACTLY match a frozen 1.0.0 golden subject (fail closed
+    // on no match — never guess a segment), and the 2.0.0 golden must declare that
+    // same subject's subSegment (fail closed if absent). Baseline AU inputs match
+    // AU-001 "Auto OEM Leader" byte-for-byte; the 2.0.0 golden declares AU-001
+    // subSegment 'oem' (the v3 verification record covers carmakers only).
+    const g100 = JSON.parse(fs.readFileSync(
+      path.resolve(__dirname, '../../iips-platform/src/sector-engines/auto/automobile-golden-reference-1.0.0.json'), 'utf8',
+    )) as { providers: Array<Record<string, unknown>> };
+    const g200 = JSON.parse(fs.readFileSync(
+      path.resolve(__dirname, '../../iips-platform/src/sector-engines/auto/automobile-golden-reference-2.0.0.json'), 'utf8',
+    )) as { providers: Array<Record<string, unknown>> };
+    const auKeys = ['AU-001', 'AU-002', 'AU-003', 'AU-004', 'AU-005', 'AU-006', 'AU-007', 'AU-008'] as const;
+    const subject = g100.providers.find((p) => auKeys.every((k) => p[k] === input[k]));
+    if (!subject || typeof subject.id !== 'string') {
+      throw new Error('auto v3 reference selectors unavailable: frozen baseline input does not exactly match any frozen 1.0.0 golden-reference subject');
+    }
+    const decl = g200.providers.find((p) => p.id === subject.id);
+    if (typeof decl?.subSegment !== 'string') {
+      throw new Error(`auto v3 reference selectors unavailable: no 2.0.0 subSegment declaration for matched subject ${subject.id}`);
+    }
+    return { ...input, subSegment: decl.subSegment };
+  }
+  return input;
 }
 
 /** Build the certified runtime and execute all frozen engines on their frozen inputs. */
@@ -654,7 +684,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, AutoEngineV3, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';

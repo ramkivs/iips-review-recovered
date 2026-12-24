@@ -82,6 +82,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.capital-markets')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.healthcare')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.hospitality')).toBe('3.0');
+    expect(resolveEngineApiVersion('sector.auto')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {
@@ -158,7 +159,7 @@ describe('Consumer reference surface scores on v3.0.0', () => {
     const consumer = decisions.find((d) => d.sector === 'Consumer');
     expect(consumer).toMatchObject({ composite: 82.3, verdict: 'Strong Buy' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });

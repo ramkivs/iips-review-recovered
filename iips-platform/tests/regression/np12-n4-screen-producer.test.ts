@@ -1154,7 +1154,7 @@ const A13_PROTECTED_PATHSPECS = Object.freeze([
   'ies-*',
 ]);
 const A13_ADAPTER_PATH = 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts';
-const A13_ADAPTER_APPROVED_BLOB = '50eb345c3ef29b433056a0ac8d46f63d546d86b0'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical). Materials v3 app switch (2026-12-24): MaterialsEngineV3 added to the same opt-in factory (default registry still untouched, so default production is byte-identical; the app's screener registry opts Materials in). Energy v3 app switch (2026-12-24): EnergyEngineV3 added to the same opt-in factory (default registry still untouched; the app's screener registry opts Energy in). Utilities v3 app switch (2026-12-24): UtilitiesEngineV3 added likewise (opt-in only; default registry still untouched). Telecom v3 app switch (2026-12-24): TelecomEngineV3 added likewise. Consumer v3 app switch (2026-12-24): ConsumerEngineV3 added likewise. Insurance v3 app switch (2026-12-24): InsuranceEngineV3 added likewise. Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 added likewise. Healthcare v3 app switch (2026-12-24): HealthcareEngineV3 added likewise. Hospitality v3 app switch (2026-12-24): HospitalityEngineV3 added likewise (cal 3.1.0).
+const A13_ADAPTER_APPROVED_BLOB = '42d2650e2a9ce97611a53ded12b14a70ab01e68d'; // Wave 4 Order 9 C5: Industrials v3.0.0 governed opt-in factory (default registry untouched; golden IN-001 byte-identical). Materials v3 app switch (2026-12-24): MaterialsEngineV3 added to the same opt-in factory (default registry still untouched, so default production is byte-identical; the app's screener registry opts Materials in). Energy v3 app switch (2026-12-24): EnergyEngineV3 added to the same opt-in factory (default registry still untouched; the app's screener registry opts Energy in). Utilities v3 app switch (2026-12-24): UtilitiesEngineV3 added likewise (opt-in only; default registry still untouched). Telecom v3 app switch (2026-12-24): TelecomEngineV3 added likewise. Consumer v3 app switch (2026-12-24): ConsumerEngineV3 added likewise. Insurance v3 app switch (2026-12-24): InsuranceEngineV3 added likewise. Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 added likewise. Healthcare v3 app switch (2026-12-24): HealthcareEngineV3 added likewise. Hospitality v3 app switch (2026-12-24): HospitalityEngineV3 added likewise (cal 3.1.0). Automobile v3 app switch (2026-12-24): AutoEngineV3 added likewise (IES-017, cal 3.0.0, OEM reference subject).
 const A13_RELEASE_NOTES_PATH = 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md';
 const A13_RELEASE_NOTES_REFERENCE_BLOB = '5446ff70ca44f323c41208afae0c2fbcf12e20df';
 const A13_RELEASE_NOTES_APPROVED_BLOB = '23594e0545b9eea3b2daa51a0920382dcf42fda8';
@@ -1212,7 +1212,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Capital Markets v3 app switch (2026-12-24): CapitalMarketsEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.capital-markets to CapitalMarketsEngineV3 (opt-in only). Scores unchanged (79.6 Buy; non-standard pillars earnings-quality/growth/profitability/franchise/operating-efficiency); zero CERTIFIED, zero routable.
     // Healthcare v3 app switch (2026-12-24): HealthcareEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.healthcare to HealthcareEngineV3 (opt-in only). Scores unchanged (82.5 Strong Buy; non-standard pillars utilization/revenue-quality/profitability/clinical-quality/efficiency; absent HC-012 + qualityFlag score NOT_APPLICABLE 0 as-is); zero CERTIFIED, zero routable.
     // Hospitality v3 app switch (2026-12-24): HospitalityEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.hospitality to HospitalityEngineV3 (opt-in only). Scores unchanged (78 Buy, cal 3.1.0; non-standard pillars occupancy/demandRevpar/growth/profitability/earningsQuality/capitalRisk); zero CERTIFIED, zero routable.
-    approvedBlob: 'a301f3e6ec4741baf2d7786340d19149a4f6af67',
+    // Automobile v3 app switch (2026-12-24): AutoEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.auto to AutoEngineV3 (opt-in only). Scores unchanged (68.8 Accumulate vs 71.6 Buy on v1, cal 3.0.0; OEM reference subject via governed exact-input-match selector source); zero CERTIFIED, zero routable.
+    approvedBlob: 'e16d755ac200a6d31d0612735f51758f6ff4cbf0',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1444,7 +1445,7 @@ function assertA13Policy(policy: A13Policy): void {
   ], 'A13 protected inventory must remain unchanged');
   assert.deepEqual(policy.diffFlags, ['--no-renames', '--name-status'], 'A13 comparison flags must remain unchanged');
   assert.equal(A13_ADAPTER_PATH, 'iips-platform/src/sector-engines/cross-sector/screen/ScreenProducerAdapter.ts');
-  assert.equal(A13_ADAPTER_APPROVED_BLOB, '50eb345c3ef29b433056a0ac8d46f63d546d86b0'); // Wave 4 Order 9 C5 re-pin; Materials/Energy/Utilities/Telecom/Consumer/Insurance/Capital Markets/Healthcare/Hospitality v3 opt-in re-pins 2026-12-24 (see pin definition)
+  assert.equal(A13_ADAPTER_APPROVED_BLOB, '42d2650e2a9ce97611a53ded12b14a70ab01e68d'); // Wave 4 Order 9 C5 re-pin; Materials/Energy/Utilities/Telecom/Consumer/Insurance/Capital Markets/Healthcare/Hospitality/Automobile v3 opt-in re-pins 2026-12-24 (see pin definition)
   assert.equal(A13_RELEASE_NOTES_PATH, 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md');
   assert.equal(A13_RELEASE_NOTES_REFERENCE_BLOB, '5446ff70ca44f323c41208afae0c2fbcf12e20df');
   assert.equal(A13_RELEASE_NOTES_APPROVED_BLOB, '23594e0545b9eea3b2daa51a0920382dcf42fda8');
@@ -1976,6 +1977,25 @@ describe('Wave 4 Order 9 C5 — Screen producer Industrials v3.0.0 opt-in', () =
       () => produceScreenMember({ ...techReq, registry: v3Lookup('sector.technology') }),
       (err: unknown) => err instanceof ScreenProducerError && err.code === 'PRODUCER_METADATA_INVALID',
     );
+  });
+
+  test('Automobile v3 opt-in produces at engineVersion 3.0.0 with authoritative evidence (app switch 2026-12-24)', () => {
+    const autoReq = build13BaselineRequests().find((r) => r.sector === 'Automobile')!;
+    // The v3 scorer requires subSegment (fail-closed: selector-missing). In the app
+    // the governed selector source is executive-transport's withReferenceSelectors:
+    // exact-input match of the frozen baseline against automobile-golden-reference
+    // 1.0.0 (AU-001 "Auto OEM Leader", byte-identical) -> subSegment 'oem' declared
+    // by the 2.0.0 golden for the same subject. This test injects the same resolved
+    // selector explicitly; the raw-baseline refusal is covered by v3-auto-api.
+    const produced = produceScreenMember({ ...autoReq, inputs: { ...autoReq.inputs, subSegment: 'oem' }, registry: v3Lookup('sector.auto') });
+    assert.equal(produced.memberInput.engineVersion, '3.0.0');
+    assert.equal(produced.memberInput.calibrationVersion, '3.0.0');
+    assert.equal(produced.memberInput.conviction, '68.8');
+    // Governed quality axis for Automobile = quality pillar (71.6 live, OEM reference subject).
+    assert.equal(produced.memberInput.quality, '71.6');
+    assert.equal(produced.provenance.engineVersion, '3.0.0');
+    assert.ok(typeof produced.provenance.evidenceId === 'string' && produced.provenance.evidenceId.length > 0, 'GDS-09 evidenceRef present');
+    assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
   });
 
   test('Hospitality v3 opt-in produces at engineVersion 3.0.0 with authoritative evidence (app switch 2026-12-24)', () => {
