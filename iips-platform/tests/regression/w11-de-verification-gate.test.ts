@@ -638,7 +638,7 @@ test('W11-DE — the gate still certifies and routes nothing', () => {
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 11, 'eleven v3 entries exist (3 + Wave-3 four + materials + auto + telecom + industrials — Wave 4 Order 9)');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 11, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 9, '8 v2 + 1 v3 (industrials enrolled PENDING at Gate Rev 19, PR #902 resolution; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640; auto VERIFIED via VR auto-2026-12-23, SS16.649; telecom VERIFIED via VR telecom-2026-12-23, Gate Rev 16; sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — ten v3 entries VERIFIED)');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 8, '8 v2 (industrials flipped VERIFIED WITH LIMITATIONS under VR industrials-2026-12-24, SS16.675; hospitality VERIFIED via VR v4; consumer VERIFIED via VR v2; healthcare VERIFIED via VR healthcare-2026-12-21; capital-markets VERIFIED via VR capital-markets-2026-12-22; energy VERIFIED via VR energy-2026-12-22, SS16.635; insurance VERIFIED via VR insurance-2026-12-22, Gate Rev 10; utilities VERIFIED via VR utilities-2026-12-22, Gate Rev 11, SS16.640; auto VERIFIED via VR auto-2026-12-23, SS16.649; telecom VERIFIED via VR telecom-2026-12-23, Gate Rev 16; sector.materials flipped VERIFIED under VR materials-2026-12-23 (SS16.662) — eleven v3 entries VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
@@ -2010,5 +2010,27 @@ test('SS16.662 — the materials verification record is sealed, complete, and ca
   assert.deepEqual(body.exit.map((entry: any) => entry.id), gate.exitCriteria.map((criterion: any) => criterion.id));
   assert.ok(body.entry.every((entry: any) => entry.satisfied === true) && body.exit.every((entry: any) => entry.status === 'SATISFIED'));
   assert.deepEqual(body.limitations, [], 'PA instruction of 2026-12-23: single user, no limitations carried');
+  assert.equal(body.verifier.independenceAttested, false);
+});
+
+test('SS16.675 — the industrials verification record is sealed, complete, and limited to the frozen set', () => {
+  const record = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-industrials-2026-12-24.json'));
+  const { digest, ...body } = record;
+  assert.equal(digest, digestOf(body));
+  assert.deepEqual(Object.keys(record).sort(), Object.keys(buildVerificationRecordTemplate()).sort());
+  assert.equal(body.engineId, 'sector.industrials');
+  assert.equal(body.gateRevision, 20);
+  assert.equal(body.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(body.outcome.registryEligible, true);
+  assert.equal(body.observations.datasetDigest, state.industrialsE06Entry.datasetDigest);
+  assert.equal(body.observations.realIssuerObservations, 12);
+  assert.equal(body.observations.bandFamiliesExercised, 10);
+  assert.equal(body.observations.rejectedObservations.length, 5, 'eleven refused records are named in five groups');
+  assert.deepEqual(body.entry.map((entry: any) => entry.id), gate.entryCriteria.map((criterion: any) => criterion.id));
+  assert.deepEqual(body.exit.map((entry: any) => entry.id), gate.exitCriteria.map((criterion: any) => criterion.id));
+  assert.ok(body.entry.every((entry: any) => entry.satisfied === true) && body.exit.every((entry: any) => entry.status === 'SATISFIED'));
+  for (const id of ['LIM-INDUSTRIALS-SINGLE-SCORE', 'LIM-INDUSTRIALS-LEVERAGE-FLAT', 'LIM-INDUSTRIALS-SAME-READER', 'LIM-INDUSTRIALS-STUB-AND-BASIS']) {
+    assert.ok(body.limitations.some((limitation: any) => limitation.id === id), `${id} is carried`);
+  }
   assert.equal(body.verifier.independenceAttested, false);
 });
