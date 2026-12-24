@@ -293,8 +293,12 @@ function computeCertifiedPlatform(): {
       composite: m.composite as number,
       overrides: (m.overridesApplied as readonly string[]) ?? [],
       pillars: livePillars ?? goldenPillars, // live v3 pillars for Materials; certified golden pillars (sector-specific labels) elsewhere
-      resolvedSubsegment: m.resolvedSubsegment as string | undefined,
-      resolvedArchetype: m.resolvedArchetype as string | undefined,
+      // The v3 Materials host metadata carries no resolved selectors; report the
+      // selectors actually scored (completed from the frozen asset) for Materials.
+      resolvedSubsegment: (m.resolvedSubsegment as string | undefined)
+        ?? (s.engineId === MATERIALS_ENGINE_ID && typeof referenceInputs.subsegment === 'string' ? referenceInputs.subsegment : undefined),
+      resolvedArchetype: (m.resolvedArchetype as string | undefined)
+        ?? (s.engineId === MATERIALS_ENGINE_ID && typeof referenceInputs.archetype === 'string' ? referenceInputs.archetype : undefined),
       calibrationVersion: m.calibrationVersion as string | undefined,
       engineVersion: (m.engineVersion as string | undefined) ?? '1.0.0',
       inputs: { ...referenceInputs }, // certified frozen input metrics actually scored (traceable, SNAPSHOT)
@@ -475,7 +479,11 @@ function computeCertifiedEvidence(sectorId: string): unknown {
   const golden = GOLDEN_PILLARS[key];
   // Governed evidence chain (from certified engine output + golden pillars).
   const supportingScores = d.pillars ? Object.entries(d.pillars).map(([id, value]) => ({ id, name: id, value })) : [];
-  const keyMetrics = Object.entries(d.inputs).map(([id, value]) => ({ id, name: id, value: typeof value === 'number' ? value : 0 }));
+  // Key metrics are the numeric scored inputs only. Selectors/ids (e.g. Materials
+  // subsegment 'steel') are not metrics and must not be coerced to 0.
+  const keyMetrics = Object.entries(d.inputs)
+    .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
+    .map(([id, value]) => ({ id, name: id, value }));
   return {
     referenceOnly: true,
     decision: {
@@ -497,7 +505,7 @@ function computeCertifiedEvidence(sectorId: string): unknown {
       provenance: {
         frameworkVersion: '1.0',
         engineVersion: d.engineVersion ?? '1.0.0',
-        methodologyVersion: `IES-${d.sector}`,
+        methodologyVersion: `${getEngineEntry(ENGINE_ID_BY_SECTOR[d.sector])?.ies ?? `IES-${d.sector}`} v${d.engineVersion ?? '1.0.0'}`,
         snapshotId: `snap_${d.sector}`,
       },
       generatedAt: '2026-08-09T00:00:00.000Z',
@@ -585,7 +593,9 @@ function computeCertifiedCompany(sectorId: string): unknown {
       compositeScore: d.composite,
     },
     provenance: {
-      dataSource: 'certified v2.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs',
+      dataSource: d.engineVersion === '3.0.0'
+        ? 'certified v3.0.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs'
+        : 'certified v2.0 platform (frozen sector engine) over frozen v1.1 Replay Baseline inputs',
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -598,6 +608,7 @@ const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
 import { EngineApiAdapter, MaterialsEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { getEngineEntry } from '../../iips-platform/src/integration/EngineRegistry';
 const engineApi = new EngineApiAdapter();
 
 /**

@@ -111,6 +111,9 @@ describe('Materials & Metals reference surface scores on v3.0.0', () => {
     expect(decision.composite).toBe(68.3);
     expect(decision.verdict).toBe('Accumulate');
     expect(body.calibrationVersion).toBe('3.0.0');
+    expect(body.resolvedSubsegment).toBe('steel');
+    expect(body.resolvedArchetype).toBe('integrated');
+    expect((body.provenance as { dataSource: string }).dataSource).toContain('certified v3.0.0 platform');
     const pillars = body.pillars as Record<string, number>;
     expect(pillars).toMatchObject({ quality: 74.9, growth: 67.4, risk: 60, profitability: 82.4, capitalEfficiency: 74.9, valuation: 35 });
     const inputs = body.inputs as Array<{ key: string; value: unknown }>;
@@ -120,10 +123,20 @@ describe('Materials & Metals reference surface scores on v3.0.0', () => {
 
   it('GET /api/evidence stamps engineVersion 3.0.0 over the v3 composite', async () => {
     const body = await getJson('/api/evidence/Materials%20%26%20Metals');
-    const evidence = body.evidence as { compositeScore: number; calibrationVersion: string; provenance: { engineVersion: string } };
+    const evidence = body.evidence as {
+      compositeScore: number; calibrationVersion: string;
+      keyMetrics: Array<{ id: string; value: unknown }>;
+      provenance: { engineVersion: string; methodologyVersion: string };
+    };
     expect(evidence.compositeScore).toBe(68.3);
     expect(evidence.calibrationVersion).toBe('3.0.0');
     expect(evidence.provenance.engineVersion).toBe('3.0.0');
+    expect(evidence.provenance.methodologyVersion).toBe('IES-020 v3.0.0');
+    // Selectors are not metrics: no coerced 0 rows for subsegment/archetype.
+    expect(evidence.keyMetrics.every((m) => typeof m.value === 'number')).toBe(true);
+    expect(evidence.keyMetrics.map((m) => m.id)).not.toContain('subsegment');
+    expect(evidence.keyMetrics.map((m) => m.id)).not.toContain('archetype');
+    expect(evidence.keyMetrics.map((m) => m.id)).toContain('MM-001');
   }, 60000);
 
   it('GET /api/executive decisions carry the v3 Materials composite/verdict', async () => {
