@@ -33,7 +33,15 @@ export interface EngineListData {
   };
 }
 
-export interface EngineExecuteRequest {
+/** What a '2.0' or '3.0' request may state besides its inputs. '1.0' does not read these. */
+export interface EngineDeclarations {
+  readonly subSegment?: string;
+  readonly archetype?: string;
+  readonly notApplicableFields?: readonly string[];
+  readonly waivedFields?: readonly string[];
+}
+
+export interface EngineExecuteRequest extends EngineDeclarations {
   readonly apiVersion: '1.0' | '2.0' | '3.0';
   readonly engineId: string;
   readonly requestId: string;
@@ -90,8 +98,10 @@ export async function executeEngine(
   requestId?: string,
   baseUrl = '',
   apiVersion: '1.0' | '2.0' | '3.0' = '1.0',
+  declarations: EngineDeclarations = {},
 ): Promise<EngineExecuteResponse> {
   const body: EngineExecuteRequest = {
+    ...declarations,
     apiVersion,
     engineId,
     requestId: requestId ?? `req-${Date.now()}`,

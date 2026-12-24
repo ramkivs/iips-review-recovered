@@ -12,10 +12,12 @@ export {
   DERIVATIONS,
   TRACKED_ENGINE_PROFILES,
   TRACKED_ENGINE_PROFILES_V2,
+  TRACKED_ENGINE_PROFILES_V3,
   allFieldMappings,
   canonicalJson,
   getEngineProfile,
   getEngineProfileV2,
+  getEngineProfileV3,
   type DerivationDefinition,
   type FieldDeclaration,
 } from './mapping';

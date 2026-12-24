@@ -17,7 +17,7 @@
  * `metrics/*Metrics.ts` interfaces and the consumption evidence comes from the frozen `scoring/`,
  * `decision/` and `calibration` files named in each profile.
  */
-import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2 } from '../../integration/EngineRegistry';
+import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V2, CERTIFIED_ENGINES_V3 } from '../../integration/EngineRegistry';
 import type { MetricId } from '../contracts/operatingMetrics';
 import type { LineItemId } from '../contracts/lineItems';
 import type {
@@ -3663,6 +3663,237 @@ export const TRACKED_ENGINE_PROFILES_V2: readonly EngineQualificationProfile[] =
 
 export function getEngineProfileV2(engineId: string): EngineQualificationProfile | undefined {
   return TRACKED_ENGINE_PROFILES_V2.find((profile) => profile.engineId === engineId);
+}
+
+/* ========================================================= v3.0.0 profiles === */
+
+/**
+ * What a `v3.0.0` scorer reads, stated as changes to the v1/v2 rows above.
+ *
+ * `drop` lists rows the scorer no longer reads. `change` overrides a row. `add` appends a row the scorer
+ * needs and v1 never declared. Every other row carries over, because the source of the number is the same.
+ */
+interface FieldChangesV3 {
+  readonly drop?: readonly string[];
+  readonly change?: Readonly<Record<string, Partial<FieldDeclaration>>>;
+  readonly add?: readonly FieldDeclaration[];
+}
+
+/**
+ * On v1.0.0 leaving a NOT_APPLICABLE input out can trigger a neutral default, so those rows are marked
+ * unsafe. The v3.0.0 scorers take the omission as an explicit declaration, so the row is safe here.
+ */
+function safeToOmitV3(rule: FieldApplicability): FieldApplicability {
+  if (rule.kind === 'ALWAYS') return rule;
+  return Object.freeze({
+    ...rule,
+    engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' as const,
+    rationale: `${rule.rationale} On v3.0.0 the field is declared NOT_APPLICABLE to the scorer, which accepts it.`,
+  });
+}
+
+function fieldsV3(base: readonly FieldDeclaration[], changes: FieldChangesV3): readonly FieldDeclaration[] {
+  const { drop = [], change = {}, add = [] } = changes;
+  const known = new Set(base.map((row) => row.field));
+  for (const field of [...drop, ...Object.keys(change)]) {
+    if (!known.has(field)) throw new Error(`W10 mapping (v3): '${field}' is not a row of the profile it changes`);
+  }
+  const rows = base
+    .filter((row) => !drop.includes(row.field))
+    .map((row): FieldDeclaration => ({ ...row, ...change[row.field] }));
+  return [...rows, ...add].map(({ laterVersions: _described, ...row }) => ({
+    ...row,
+    ...(row.applicability === undefined ? {} : { applicability: safeToOmitV3(row.applicability) }),
+  }));
+}
+
+function naFor(
+  notApplicableSubsectors: readonly string[],
+  applicableSubsectors: readonly string[],
+  rationale: string,
+  naOnlyWhenAbsent = false,
+): FieldApplicability {
+  return Object.freeze({
+    kind: 'SUBSECTOR' as const,
+    applicableSubsectors,
+    notApplicableSubsectors,
+    engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' as const,
+    ...(naOnlyWhenAbsent ? { naOnlyWhenAbsent } : {}),
+    rationale,
+  });
+}
+
+function selectorRow(field: string, label: string, vocabulary: readonly string[], calibration: string): FieldDeclaration {
+  return {
+    field,
+    label,
+    type: 'string',
+    optional: false,
+    requirement: 'REQUIRED',
+    status: 'MAPPED',
+    meaning: `${label} (${vocabulary.join(' | ')}).`,
+    engineUnit: 'ENUM',
+    currency: null,
+    scale: 'exact enum literal',
+    sourceUnit: 'free-text issuer.subSegment',
+    calibration,
+    source: subsector(vocabulary),
+  };
+}
+
+const LIFE_INSURERS = ['life', 'life-insurance', 'life-insurer'];
+const NON_LIFE_INSURERS = [
+  'general', 'general-insurance', 'property-casualty', 'p-c', 'pc', 'health', 'health-insurance',
+  'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life',
+];
+const ASSET_MANAGERS = ['asset-management', 'amc', 'asset-manager', 'mutual-fund'];
+const NOT_ASSET_MANAGERS = [
+  'brokerage', 'broking', 'investment-banking', 'infrastructure', 'exchange', 'depository',
+  'distribution-wealth', 'wealth-management', 'wealth',
+];
+const HOSPITALS = ['hospitals', 'hospital', 'hospital-networks', 'acute-care', 'healthcare-providers', 'clinics', 'single-specialty-hospitals'];
+const NOT_HOSPITALS = ['pharma', 'pharmaceuticals', 'branded-pharma', 'pharma-branded', 'api', 'api-cdmo', 'cdmo', 'crams', 'diagnostics', 'diagnostic-labs'];
+
+const FIELDS_V3 = {
+  'sector.insurance': fieldsV3(INSURANCE_FIELDS, {
+    change: {
+      'IM-001': { applicability: naFor(LIFE_INSURERS, NON_LIFE_INSURERS, 'A life insurer publishes no combined ratio. A published one still resolves.', true) },
+      'IM-005': { applicability: naFor(NON_LIFE_INSURERS, LIFE_INSURERS, 'A non-life insurer publishes no persistency ratio. A published one still resolves.', true) },
+    },
+    add: [selectorRow('subSegment', 'Insurance subsegment', [...LIFE_INSURERS, ...NON_LIFE_INSURERS], 'Decides which inputs may be declared NOT_APPLICABLE.')],
+  }),
+  'sector.capital-markets': fieldsV3(CAPITAL_MARKETS_FIELDS, {
+    change: {
+      'CM-001': { applicability: naFor(NOT_ASSET_MANAGERS, ASSET_MANAGERS, 'Only an asset manager has assets under management as its base. A missing figure for one is MISSING and blocks.') },
+    },
+    add: [selectorRow('subSegment', 'Capital-markets subsegment', [...ASSET_MANAGERS, ...NOT_ASSET_MANAGERS], 'Decides whether CM-001 and CM-002 may be declared NOT_APPLICABLE.')],
+  }),
+  'sector.healthcare': fieldsV3(HEALTHCARE_FIELDS, {
+    change: {
+      'HC-001': { applicability: naFor(NOT_HOSPITALS, HOSPITALS, 'Only hospitals have beds to occupy.') },
+    },
+  }),
+  'sector.hospitality': fieldsV3(HOSPITALITY_FIELDS, { drop: ['demandQualityMix'] }),
+  'sector.energy': fieldsV3(ENERGY_FIELDS, {
+    change: {
+      commodityExposure: {
+        requirement: 'REQUIRED',
+        calibration: 'The v3.0.0 scorer refuses to run without it, and no governed field holds it. It blocks until one does; it is never assumed.',
+        source: none('no governed commodity-exposure field'),
+      },
+    },
+  }),
+  'sector.utilities': fieldsV3(UTILITIES_FIELDS, {
+    change: {
+      regulatoryPosture: {
+        requirement: 'REQUIRED',
+        calibration: 'The v3.0.0 scorer refuses to run without it, and no governed field holds it. It blocks until one does; it is never assumed.',
+        source: none('no governed regulatory-posture field'),
+      },
+      rateBaseGrowth: {
+        applicability: naFor(
+          ['ipp-merchant', 'regulated-electric'],
+          ['gas-distribution', 'water-utilities', 'multi-utility'],
+          'A merchant generator has no regulated asset base, and regulated-electric filings do not print one. A published one still resolves.',
+          true,
+        ),
+      },
+      saidi: {
+        applicability: naFor(
+          ['gas-distribution', 'water-utilities', 'ipp-merchant', 'regulated-electric'],
+          [],
+          'Only electricity distributors measure SAIDI, and regulated-electric filings do not print it. A published one still resolves. multi-utility is refused, as the scorer refuses it.',
+          true,
+        ),
+      },
+      omEfficiency: {
+        applicability: {
+          kind: 'METRIC_ABSENT',
+          metricId: 'UM_OM_EFFICIENCY_PCT',
+          engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+          rationale: 'No percentage is computed from undisclosed cost lines.',
+        },
+      },
+    },
+  }),
+  'sector.consumer': fieldsV3(CONSUMER_FIELDS, { drop: ['brandLoyalty', 'fcfYield'] }),
+  'sector.technology': fieldsV3(TECHNOLOGY_FIELDS, {
+    drop: ['subsegments', 'subsegmentDominant', 'archetype', 'hybridDominant', 'rdIntensity', 'usageGrowth'],
+    change: {
+      subsegment: {
+        meaning: 'Subsegment. v3.0.0 scores it-services only.',
+        calibration: 'Any other subsegment is refused.',
+        source: subsector(['it-services']),
+      },
+      evRevenue: { applicability: { kind: 'ALWAYS' } },
+      grossMargin: { applicability: { kind: 'ALWAYS' } },
+      /* The approved v3.0.0 score leaves these two out whether or not the issuer publishes them. */
+      nrr: { applicability: naFor(['it-services'], [], 'Left out of the v3.0.0 IT-services score (user decision, 2026-12-23).') },
+      recurringRevenuePct: { applicability: naFor(['it-services'], [], 'Left out of the v3.0.0 IT-services score (user decision, 2026-12-23).') },
+    },
+  }),
+  'sector.telecom': fieldsV3(TELECOM_FIELDS, {
+    drop: ['TL-007'],
+    change: {
+      'TL-002': {
+        status: 'MAPPED',
+        engineUnit: 'MILLIONS',
+        scale: '1 = one million subscribers; v3.0.0 bands <100 / 100–200 / 200–350 / ≥350',
+        sourceUnit: 'COUNT; canonical TL_SUBSCRIBERS range 0+',
+        calibration: 'The v3.0.0 bands are in millions of subscribers, so the reported count is divided by 1,000,000.',
+        source: { kind: 'OPERATING_METRIC', metricId: 'TL_SUBSCRIBERS', scaleTo: Object.freeze({ divideBy: 1_000_000, unit: 'MILLIONS' }) },
+        transformation: 'the canonical count divided by 1,000,000; nothing else is changed',
+      },
+      'TL-005': {
+        status: 'DERIVED',
+        scale: '1 = one turn; v3.0.0 bands <2 → 90, 2–3.5 → 75, 3.5–5.5 → 55, ≥5.5 → 30 — the score falls with leverage',
+        sourceUnit: 'INR debt over INR EBITDA, converted to a multiple by the declared derivation',
+        calibration: 'v3.0.0 scores higher leverage lower, which removes the conflict recorded against v1.0.0.',
+      },
+    },
+  }),
+  'sector.auto': fieldsV3(AUTO_FIELDS_V2, {
+    drop: ['AU-007'],
+    add: [selectorRow('segment', 'Auto segment', ['oem', 'supplier'], 'v3.0.0 has no default segment. An alias such as tier-1 is refused.')],
+  }),
+  'sector.materials': fieldsV3(MATERIALS_FIELDS_V2, {
+    drop: ['MM-007'],
+    change: {
+      /* May be absent, but a stale or invalid figure still blocks instead of being left out quietly. */
+      'MM-006': {
+        requirement: 'CONDITIONAL',
+        applicability: {
+          kind: 'METRIC_ABSENT',
+          metricId: 'MM_RESERVE_LIFE',
+          engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+          rationale: 'An issuer that publishes no reserve life is scored without the capital-efficiency pillar.',
+        },
+      },
+    },
+  }),
+} satisfies Readonly<Record<string, readonly FieldDeclaration[]>>;
+
+/**
+ * The `v3.0.0` qualification profiles, one per `CERTIFIED_ENGINES_V3` entry. Opt-in like the v2 set: nothing
+ * reads them unless `execution/route.ts` selects `3.0.0`, which it refuses while the registry flags are off.
+ */
+export const TRACKED_ENGINE_PROFILES_V3: readonly EngineQualificationProfile[] = Object.freeze(
+  CERTIFIED_ENGINES_V3.map((entry) => {
+    const base = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === entry.engineId);
+    const fields = (FIELDS_V3 as Readonly<Record<string, readonly FieldDeclaration[]>>)[entry.engineId];
+    if (base === undefined || fields === undefined) throw new Error(`W10 mapping (v3): ${entry.engineId} has no field list`);
+    return Object.freeze({
+      ...base,
+      ies: entry.ies,
+      engineVersion: entry.engineVersion,
+      calibrationVersion: entry.calibrationProfile,
+      fields: Object.freeze(fields.map((declaration) => materialize(entry.engineId, entry.engineVersion, declaration))),
+    });
+  }),
+);
+
+export function getEngineProfileV3(engineId: string): EngineQualificationProfile | undefined {
+  return TRACKED_ENGINE_PROFILES_V3.find((candidate) => candidate.engineId === engineId);
 }
 
 /** Every mapping record in registry order — the audited inventory behind the published matrix. */

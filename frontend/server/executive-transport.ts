@@ -559,6 +559,7 @@ const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
 import { EngineApiAdapter } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { engineRequestFromBody } from './engine-request';
 const engineApi = new EngineApiAdapter();
 
 export function buildGovernedUniverseProvider(): import('./watchlists/watchlists-transport').GovernedUniverseProvider {
@@ -1306,12 +1307,7 @@ const server = http.createServer(async (req, res) => {
               if (bodyEngineId !== pathEngineId) {
                 res.writeHead(400); res.end(JSON.stringify({ error: 'engineId mismatch between path and body' })); return;
               }
-              const result = engineApi.execute({
-                apiVersion: (body.apiVersion as string) ?? '1.0',
-                engineId: pathEngineId,
-                requestId: (body.requestId as string) ?? `req-${Date.now()}`,
-                inputs: (body.inputs as Record<string, unknown>) ?? {},
-              });
+              const result = engineApi.execute(engineRequestFromBody(pathEngineId, body));
               if (result.state === 'DENIED') { res.writeHead(404); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
               if (result.state === 'FAILED') { res.writeHead(400); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
               res.writeHead(200); res.end(JSON.stringify(result));

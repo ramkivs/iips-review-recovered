@@ -16,6 +16,7 @@ import { AddressInfo } from 'node:net';
 // We boot a minimal server that delegates to the same EngineApiAdapter used by the executive transport.
 
 import { EngineApiAdapter } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { engineRequestFromBody } from './engine-request';
 
 const adapter = new EngineApiAdapter();
 
@@ -37,12 +38,7 @@ function startTestServer(): http.Server {
           const body = raw ? JSON.parse(raw) as Record<string, unknown> : {};
           const bodyEngineId = typeof body.engineId === 'string' ? body.engineId : pathEngineId;
           if (bodyEngineId !== pathEngineId) { res.writeHead(400); res.end(JSON.stringify({ error: 'engineId mismatch' })); return; }
-          const result = adapter.execute({
-            apiVersion: (body.apiVersion as string) ?? '1.0',
-            engineId: pathEngineId,
-            requestId: (body.requestId as string) ?? `req-test`,
-            inputs: (body.inputs as Record<string, unknown>) ?? {},
-          });
+          const result = adapter.execute(engineRequestFromBody(pathEngineId, body));
           if (result.state === 'DENIED') { res.writeHead(404); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
           if (result.state === 'FAILED') { res.writeHead(400); res.end(JSON.stringify({ ...result, error: result.reason })); return; }
           res.writeHead(200); res.end(JSON.stringify(result));
@@ -127,5 +123,28 @@ describe('Engine transport (E2E-025 HTTP)', () => {
     const a = await request('POST', '/api/engines/sector.banking/execute', body);
     const b = await request('POST', '/api/engines/sector.banking/execute', body);
     expect((a.json as { snapshotRef: string }).snapshotRef).toBe((b.json as { snapshotRef: string }).snapshotRef);
+  });
+
+  const INFY_FY24 = {
+    subsegment: 'it-services', ebitdaMargin: 26.769050562894513, revenueGrowth: 4.7033733741236095, debtEbitda: 0.20320400622325943,
+    evRevenue: 14.614651518771272, fcfYield: 3.7100201857562447, grossMargin: 30.10151623609032, customerConcentration: 20, capexIntensity: 1.4322899720179605,
+  };
+
+  it("'3.0' reads what the caller declares not applicable at the top level", async () => {
+    const path = '/api/engines/sector.technology/execute';
+    const body = { apiVersion: '3.0', requestId: 'v3-na', inputs: INFY_FY24 };
+    const declared = await request('POST', path, { ...body, notApplicableFields: ['nrr', 'recurringRevenuePct'] });
+    expect(declared.status).toBe(200);
+    expect(declared.json).toMatchObject({ engineVersion: '3.0.0', composite: 63.8 });
+    expect((await request('POST', path, body)).status).toBe(400);
+  });
+
+  it("'1.0', and a request with no version, still ignore those fields and answer from 1.0.0", async () => {
+    const path = '/api/engines/sector.banking/execute';
+    const inputs = { 'BM-001': 0.55, 'BM-002': 9.5, 'BM-003': 2.6, 'BM-004': 40.0, 'BM-005': 6.5, 'BM-006': 3.0, 'BM-014': 11.0, 'BM-015': 13.0 };
+    const plain = await request('POST', path, { apiVersion: '1.0', requestId: 'same', inputs });
+    expect(plain.status).toBe(200);
+    expect(plain.json).toMatchObject({ engineVersion: '1.0.0' });
+    expect(await request('POST', path, { requestId: 'same', inputs, subSegment: 'x', notApplicableFields: ['y'] })).toEqual(plain);
   });
 });

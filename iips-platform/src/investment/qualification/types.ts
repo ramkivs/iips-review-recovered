@@ -267,7 +267,12 @@ export type FieldApplicability =
 
 /** How the field's value is obtained from the dataset, if at all. */
 export type FieldSource =
-  | { readonly kind: 'OPERATING_METRIC'; readonly metricId: MetricId }
+  | {
+      readonly kind: 'OPERATING_METRIC';
+      readonly metricId: MetricId;
+      /** Set only where the engine's bands use a multiple of the canonical unit. */
+      readonly scaleTo?: { readonly divideBy: number; readonly unit: string };
+    }
   | { readonly kind: 'DERIVATION'; readonly derivationId: DerivationId }
   /** A governed classification on the issuer record, matched against a closed vocabulary. */
   | { readonly kind: 'ISSUER_SUBSECTOR'; readonly vocabulary: readonly string[] }

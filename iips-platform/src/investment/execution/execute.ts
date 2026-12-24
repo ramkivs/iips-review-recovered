@@ -17,6 +17,7 @@ import { EngineApiAdapter } from '../../integration/EngineApiAdapter';
 import type { DatasetContent } from '../fundamentals/types';
 import { TRACKED_ENGINE_PROFILES, canonicalJson, mappingTotals } from '../qualification';
 import { datasetContentDigest, isValidIsoDate, prepareEngineExecution, sha256 } from './inputs';
+import { routeEngine, unknownEngineInSelection, unpublishableV3Result } from './route';
 import type {
   EngineExecutionOutcome,
   EngineExecutionPlan,
@@ -33,16 +34,23 @@ import type {
 import { W11_EXECUTION_SCHEMA_VERSION } from './types';
 import { ISSUER_QUALIFICATION_MAPPING_VERSION, ISSUER_QUALIFICATION_POLICY_VERSION } from '../qualification/types';
 
+/** Closed: a version missing here is refused, never sent as another one. */
+const API_VERSION = Object.freeze({ '1.0.0': '1.0', '3.0.0': '3.0' } as const);
+
 /** The certified dispatch path, adapted to the W11 executor contract. Nothing about it is modified. */
 export function certifiedEngineExecutor(): EngineExecutor {
   const adapter = new EngineApiAdapter();
   return Object.freeze({
-    execute(request: { engineId: string; requestId: string; inputs: Readonly<Record<string, unknown>> }): EngineExecutionOutcome {
+    execute(request: Parameters<EngineExecutor['execute']>[0]): EngineExecutionOutcome {
+      const apiVersion = API_VERSION[request.engineVersion ?? '1.0.0'];
+      if (apiVersion === undefined) throw new Error(`no dispatch route for engine version ${String(request.engineVersion)}`);
       const response = adapter.execute({
-        apiVersion: '1.0',
+        apiVersion,
         engineId: request.engineId,
         requestId: request.requestId,
         inputs: { ...request.inputs },
+        ...(request.notApplicableFields === undefined ? {} : { notApplicableFields: request.notApplicableFields }),
+        ...(request.waivedFields === undefined ? {} : { waivedFields: request.waivedFields }),
       });
       return Object.freeze({
         state: response.state,
@@ -172,6 +180,8 @@ function executionRecord(
     inputs: plan.inputs,
     inputLineage: plan.inputLineage,
     omittedInputs: plan.omittedInputs,
+    ...(plan.notApplicableFields === undefined ? {} : { notApplicableFields: plan.notApplicableFields }),
+    ...(plan.waivedFields === undefined ? {} : { waivedFields: plan.waivedFields }),
     output: Object.freeze({
       state: outcome.state,
       verdict: outcome.verdict ?? null,
@@ -206,8 +216,28 @@ export function executeIssuerEngine(request: {
   readonly expectedDatasetDigest?: string | null;
   readonly policy?: PortfolioExecutionRequest['policy'];
   readonly executor?: EngineExecutor;
+  readonly engineVersions?: PortfolioExecutionRequest['engineVersions'];
 }): ExecuteIssuerResult {
   const { content, issuerId, asOf, portfolio, holding } = request;
+
+  const selection = request.engineVersions ?? {};
+  const unknownEngine = unknownEngineInSelection(selection);
+  if (unknownEngine !== null) {
+    return {
+      record: null,
+      refusal: makeRefusal('ENGINE_VERSION_UNKNOWN', `A version was selected for '${unknownEngine}', which is not a registered engine.`, {
+        issuerId,
+        holdingIndex: holding.holdingIndex,
+      }),
+    };
+  }
+  // A sector has one engine id across versions. An issuer or sector with none is refused by name below.
+  const sector = content.issuers.find((candidate) => candidate.issuerId === issuerId)?.sector;
+  const sectorEngineId = TRACKED_ENGINE_PROFILES.find((profile) => profile.sectorFamily === sector)?.engineId;
+  const route = sectorEngineId === undefined ? null : routeEngine(sectorEngineId, selection);
+  if (route !== null && !route.ok) {
+    return { record: null, refusal: makeRefusal(route.code, route.detail, { issuerId, holdingIndex: holding.holdingIndex, engineId: sectorEngineId }) };
+  }
 
   const plan = prepareEngineExecution({
     content,
@@ -215,6 +245,7 @@ export function executeIssuerEngine(request: {
     asOf,
     ...(request.expectedDatasetDigest === undefined ? {} : { expectedDatasetDigest: request.expectedDatasetDigest }),
     ...(request.policy === undefined ? {} : { policy: request.policy }),
+    ...(route?.profiles === undefined ? {} : { profiles: route.profiles }),
   });
   if (plan.kind === 'REFUSED') {
     return { record: null, refusal: makeRefusal(plan.refusal.code, plan.refusal.detail, { ...plan.refusal, holdingIndex: holding.holdingIndex }) };
@@ -229,7 +260,18 @@ export function executeIssuerEngine(request: {
   const executor = request.executor ?? certifiedEngineExecutor();
   let outcome: EngineExecutionOutcome;
   try {
-    outcome = executor.execute({ engineId: plan.engineId, requestId: plan.requestId, inputs: plan.inputs });
+    outcome = executor.execute({
+      engineId: plan.engineId,
+      requestId: plan.requestId,
+      inputs: plan.inputs,
+      ...(route === null || route.engineVersion === '1.0.0'
+        ? {}
+        : {
+            engineVersion: route.engineVersion,
+            ...(plan.notApplicableFields === undefined ? {} : { notApplicableFields: plan.notApplicableFields }),
+            ...(plan.waivedFields === undefined ? {} : { waivedFields: plan.waivedFields }),
+          }),
+    });
   } catch (error) {
     return {
       record: null,
@@ -245,6 +287,18 @@ export function executeIssuerEngine(request: {
     return {
       record: null,
       refusal: makeRefusal('ENGINE_EXECUTION_FAILED', `The engine returned ${outcome.state}${outcome.reason === undefined ? '' : `: ${outcome.reason}`}; no output is published.`, {
+        issuerId,
+        holdingIndex: holding.holdingIndex,
+        engineId: plan.engineId,
+      }),
+    };
+  }
+
+  const unpublishable = route?.engineVersion === '3.0.0' ? unpublishableV3Result(outcome) : null;
+  if (unpublishable !== null) {
+    return {
+      record: null,
+      refusal: makeRefusal('ENGINE_RESULT_NOT_VERIFIED', `No output is published: ${unpublishable}.`, {
         issuerId,
         holdingIndex: holding.holdingIndex,
         engineId: plan.engineId,
@@ -339,6 +393,7 @@ export function executePortfolioEngines(request: PortfolioExecutionRequest): Por
       executor,
       ...(request.datasetVersion === undefined ? {} : { datasetVersion: request.datasetVersion }),
       ...(request.policy === undefined ? {} : { policy: request.policy }),
+      ...(request.engineVersions === undefined ? {} : { engineVersions: request.engineVersions }),
     });
 
     if (result.record === null) {

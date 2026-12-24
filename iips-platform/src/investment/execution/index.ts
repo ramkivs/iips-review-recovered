@@ -8,3 +8,4 @@
 export * from './types';
 export { datasetContentDigest, prepareEngineExecution, sha256 } from './inputs';
 export { certifiedEngineExecutor, executeIssuerEngine, executePortfolioEngines, type ExecuteIssuerResult } from './execute';
+export { DEFAULT_ENGINE_VERSION, routeEngine, type EngineRoute } from './route';

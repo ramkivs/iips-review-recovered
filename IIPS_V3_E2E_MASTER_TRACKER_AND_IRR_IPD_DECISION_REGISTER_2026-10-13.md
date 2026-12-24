@@ -30134,6 +30134,16 @@ Next free line: §16.650.
 - Commit `c932001b` held a test fault in the scorer (top-10 share weight 0.34 instead of 0.35); `02cdf46d` restores the pinned file. Do not use `c932001b`.
 - The sealed set is unchanged: 12 company-years, dataset `98e9a3fa98e90040b5eafef393281bdf929d89188ba05cfcd403ea647a0e8ca1` (§16.665). The TM-003 and TM-011 waivers end on 2027-12-23.
 - Raw files stay on `evidence/technology-intake-raw` (`d4a6f5d3`). Keep that branch.
-- Next: P5, routing for all V3 engines together (`W-R2`, then `W-R5`), and the v1.0.0 freeze. Not started.
+- Next: P5, routing for all V3 engines together (`W-R2`, then `W-R5`), and the v1.0.0 freeze. Started in §16.668.
 
-Next free line: §16.668.
+## 16.668 — One version route for all eleven v3.0.0 engines, built and switched off (`W-R5`; user reply "PROCEED", 2026-12-23)
+
+- `src/investment/execution/route.ts` picks the engine version for issuer and portfolio scoring. 1.0.0 answers unless the caller asks for 3.0.0 by engine and the registry entry is `VERIFIED` with `liveQualificationAllowed` and `routingEligible` both true. Both flags are false on all eleven, so every such request is refused by name. A refused request is never answered by 1.0.0.
+- v3.0.0 qualification profiles exist for all eleven engines. The missing inputs that some v3 scorers skip quietly now block before dispatch. A result the engine itself marks unverified (auto suppliers) is not published.
+- Checked: 28 of the 29 frozen Technology and Materials company-years go from filed figures through v3 qualification to their frozen score. The other nine engines were checked on synthetic issuers or, for energy and utilities, only for the block below. 1.0.0 output is byte-identical to `426acd9` on the captured baseline.
+- HTTP and client pass `subSegment`, `archetype`, `notApplicableFields` and `waivedFields` on 2.0 and 3.0. On 1.0 they are still ignored. The adapter does not read `waivedFields` on 3.0.
+- `POST /api/engines/:id/execute` with `apiVersion '3.0'` still runs a v3 engine directly, as before. The switch governs issuer and portfolio scoring only.
+- Open: energy (`commodityExposure`) and utilities (`regulatoryPosture`) have no dataset field for a required input, so neither can qualify. SAIL FY25 is refused because the shared enterprise-value derivation rejects its non-controlling interest of -0.01 crore; 1.0.0 has the same rule.
+- Next, by user decision: which engines to switch on, and the v1.0.0 freeze.
+
+Next free line: §16.669.

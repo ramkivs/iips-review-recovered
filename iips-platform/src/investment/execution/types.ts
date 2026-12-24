@@ -42,11 +42,22 @@ export const EXECUTION_REFUSAL_CODES = [
   'NO_ENGINE_FOR_SECTOR',
   'ENGINE_NOT_CERTIFIED',
   'ENGINE_NOT_APPLICABLE',
+  /** The version asked for does not exist for this engine. */
+  'ENGINE_VERSION_UNKNOWN',
+  /** The version exists but the registry does not allow it to be routed. */
+  'ENGINE_VERSION_NOT_ROUTABLE',
+  /** The routed engine answered, but its result is not verified for this issuer's segment. */
+  'ENGINE_RESULT_NOT_VERIFIED',
   'QUALIFICATION_NOT_QUALIFIED',
   'ENGINE_INPUT_UNAUTHORIZED',
   'ENGINE_EXECUTION_FAILED',
 ] as const;
 export type ExecutionRefusalCode = (typeof EXECUTION_REFUSAL_CODES)[number];
+
+export type RoutableEngineVersion = '1.0.0' | '3.0.0';
+
+/** Engine version by engine id, for example `{ 'sector.technology': '3.0.0' }`. An engine not listed runs `1.0.0`. */
+export type EngineVersionSelection = Readonly<Record<string, RoutableEngineVersion>>;
 
 /**
  * The portfolio revision a caller read, with the provenance needed to prove it.
@@ -130,6 +141,10 @@ export interface EngineExecutor {
     readonly engineId: string;
     readonly requestId: string;
     readonly inputs: Readonly<Record<string, unknown>>;
+    /** The three below are sent only for a version other than `1.0.0`. */
+    readonly engineVersion?: RoutableEngineVersion;
+    readonly notApplicableFields?: readonly string[];
+    readonly waivedFields?: readonly string[];
   }): EngineExecutionOutcome;
 }
 
@@ -187,6 +202,9 @@ export interface EngineExecutionRecord {
   readonly inputs: Readonly<Record<string, number | string | boolean>>;
   readonly inputLineage: readonly EngineInputLine[];
   readonly omittedInputs: readonly OmittedInput[];
+  /** Required fields declared NOT_APPLICABLE to the engine. Never present on `1.0.0`. */
+  readonly notApplicableFields?: readonly string[];
+  readonly waivedFields?: readonly string[];
   readonly output: {
     readonly state: string;
     readonly verdict: string | null;
@@ -256,6 +274,8 @@ export interface PortfolioExecutionRequest {
   /** Qualification policy overrides (for example enabling the declared closing-balance ratio deviation). */
   readonly policy?: Partial<QualificationPolicy>;
   readonly executor?: EngineExecutor;
+  /** Opt-in engine versions. Absent means `1.0.0` for every engine. See `route.ts`. */
+  readonly engineVersions?: EngineVersionSelection;
 }
 
 /** The single-issuer preparation result: a plan that may execute, or a refusal that may not. */
@@ -279,6 +299,8 @@ export type EngineExecutionPlan =
       readonly inputs: Readonly<Record<string, number | string | boolean>>;
       readonly inputLineage: readonly EngineInputLine[];
       readonly omittedInputs: readonly OmittedInput[];
+      /** Required fields the engine must be told are NOT_APPLICABLE. Never present on `1.0.0`. */
+      readonly notApplicableFields?: readonly string[];
       /**
        * Required fields waived under the governance waiver registry (outcome `WAIVED`): no value reaches
        * the engine for these; the caller declares them waived to the scorer, which renormalises strictly
