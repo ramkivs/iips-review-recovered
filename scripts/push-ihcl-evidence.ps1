@@ -2,22 +2,23 @@
 .SYNOPSIS
   Verify and push the six files listed in the supplied IHCL evidence manifest.
 .DESCRIPTION
-  Inspired by push-telecom-ev1-intake.ps1. Files must already exist at their
-  manifest paths under the repository root. Validates the exact expected six
-  paths, sizes, hashes and PDF headers; never downloads or overwrites evidence.
-  Copies the supplied manifest to a new review-sidecar path, stages only those
-  seven files, commits and pushes only the current Arena branch.
+  Inspired by push-telecom-ev1-intake.ps1. Reads files from InputRoot (by default
+  inferred from the manifest under handoff/consumer-e06-2026-12-13/reviews).
+  Verifies the expected paths, sizes, hashes and PDF headers, then copies only
+  absent files and the manifest into RepoRoot, without overwriting evidence.
+  Stages only those seven files and pushes only the current Arena branch.
   A matching hash does not establish authenticity, dates, listing/action coverage,
   market-session eligibility or readiness. Nothing is promoted by this script.
   -WhatIf validates local inputs but makes no copies, commits or network calls.
 .EXAMPLE
-  .\scripts\push-ihcl-evidence.ps1 -Manifest 'C:\path\IHCL_manifest.csv' -WhatIf
+  .\scripts\push-ihcl-evidence.ps1 -Manifest 'G:\w05-filings\IHCL\handoff\consumer-e06-2026-12-13\reviews\IHCL_manifest.csv' -WhatIf
 .EXAMPLE
   .\scripts\push-ihcl-evidence.ps1 -Manifest 'C:\path\IHCL_manifest.csv'
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [Parameter(Mandatory = $true)][string]$Manifest,
+    [string]$InputRoot = '',
     [string]$RepoRoot = ''
 )
 Set-StrictMode -Version Latest
@@ -57,6 +58,40 @@ function Assert-NoReparse([string]$Path, [string]$Root) {
         }
     }
 }
+function Ensure-SafeDestination([string]$Path, [string]$Root, [bool]$Create) {
+    $full = [IO.Path]::GetFullPath($Path)
+    $base = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/')
+    if (-not $full.StartsWith($base + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw "Destination outside RepoRoot: $full"
+    }
+    $relative = $full.Substring($base.Length).TrimStart('\', '/')
+    $current = $base
+    foreach ($component in ($relative -split '[\\/]')) {
+        $current = Join-Path $current $component
+        if (Test-Path -LiteralPath $current) {
+            $item = Get-Item -LiteralPath $current -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Destination reparse point: $current" }
+            if (-not $item.PSIsContainer) { throw "Destination parent is not a directory: $current" }
+        } elseif ($Create) {
+            New-Item -ItemType Directory -Path $current -ErrorAction Stop | Out-Null
+        }
+    }
+}
+function Copy-VerifiedNoOverwrite([string]$Source, [string]$Destination, [string]$ExpectedHash) {
+    if (Test-Path -LiteralPath $Destination) {
+        Assert-NoReparse $Destination $repo
+        if (-not (Test-Path -LiteralPath $Destination -PathType Leaf) -or (Get-LocalSha256 $Destination) -cne $ExpectedHash) {
+            throw "Destination exists with different bytes: $Destination"
+        }
+        return
+    }
+    $inputStream = [IO.File]::Open($Source, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
+    try {
+        $outputStream = [IO.File]::Open($Destination, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+        try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() }
+    } finally { $inputStream.Dispose() }
+    if ((Get-LocalSha256 $Destination) -cne $ExpectedHash) { throw "Copied file hash mismatch: $Destination; nothing committed or pushed." }
+}
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is required.' }
 if (-not $RepoRoot) {
     $candidate = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -71,6 +106,18 @@ $repo = (Resolve-Path -LiteralPath $RepoRoot).Path
 if (((Get-Item -LiteralPath $repo -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'RepoRoot must not be a reparse point.' }
 if (-not (Test-Path -LiteralPath $Manifest -PathType Leaf)) { throw "Manifest not found: $Manifest" }
 $manifestFull = (Resolve-Path -LiteralPath $Manifest).Path
+if (-not $InputRoot) {
+    $reviews = Split-Path -Parent $manifestFull
+    $consumer = Split-Path -Parent $reviews
+    $handoff = Split-Path -Parent $consumer
+    if ((Split-Path -Leaf $reviews) -ine 'reviews' -or (Split-Path -Leaf $consumer) -ine 'consumer-e06-2026-12-13' -or (Split-Path -Leaf $handoff) -ine 'handoff') {
+        throw 'Cannot infer InputRoot from manifest location; pass -InputRoot to the directory containing handoff.'
+    }
+    $InputRoot = Split-Path -Parent $handoff
+}
+if (-not (Test-Path -LiteralPath $InputRoot -PathType Container)) { throw "InputRoot not found: $InputRoot" }
+$sourceRoot = (Resolve-Path -LiteralPath $InputRoot).Path
+if (((Get-Item -LiteralPath $sourceRoot -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'InputRoot must not be a reparse point.' }
 $manifestHash = Get-LocalSha256 $manifestFull
 if ($manifestHash -cne '110c9d32258352a2c5ce8011d6a4c1abcce494ced036081b09500df9405fdff7') {
     throw 'Manifest bytes differ from the attached IHCL_manifest.csv; do not rewrite provenance or line endings.'
@@ -90,8 +137,8 @@ foreach ($row in $rows) {
     if ($row.sha256 -cne $pin[0] -or $row.size_bytes -cne [string]$pin[1] -or $row.Status -cne $pin[2]) {
         throw "Manifest claim does not match the supplied evidence list: $rel"
     }
-    $file = Join-Path $repo ($rel -replace '/', [IO.Path]::DirectorySeparatorChar)
-    Assert-NoReparse $file $repo
+    $file = Join-Path $sourceRoot ($rel -replace '/', [IO.Path]::DirectorySeparatorChar)
+    Assert-NoReparse $file $sourceRoot
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Not a file: $file" }
     $before = Get-Item -LiteralPath $file
     if ($before.Length -ne [long]$pin[1]) { throw "Size mismatch: $rel" }
@@ -105,12 +152,18 @@ foreach ($row in $rows) {
     if ((Get-LocalSha256 $file) -cne $pin[0]) { throw "SHA-256 mismatch: $rel" }
     $after = Get-Item -LiteralPath $file
     if ($before.Length -ne $after.Length -or $before.LastWriteTimeUtc -ne $after.LastWriteTimeUtc) { throw "File changed while verifying: $rel" }
-    $verified += [pscustomobject]@{ Relative = $rel; Path = $file; Sha256 = $pin[0] }
+    $destination = Join-Path $repo ($rel -replace '/', [IO.Path]::DirectorySeparatorChar)
+    Ensure-SafeDestination (Split-Path -Parent $destination) $repo $false
+    if (Test-Path -LiteralPath $destination) {
+        Assert-NoReparse $destination $repo
+        if (-not (Test-Path -LiteralPath $destination -PathType Leaf) -or (Get-LocalSha256 $destination) -cne $pin[0]) { throw "Destination exists with different bytes: $destination" }
+    }
+    $verified += [pscustomobject]@{ Relative = $rel; Path = $file; Destination = $destination; Sha256 = $pin[0] }
 }
 if ((Get-LocalSha256 $manifestFull) -cne $manifestHash) { throw 'Input manifest changed during validation.' }
 $destManifest = Join-Path $repo ($manifestTarget -replace '/', [IO.Path]::DirectorySeparatorChar)
 $destParent = Split-Path -Parent $destManifest
-Assert-NoReparse $destParent $repo
+Ensure-SafeDestination $destParent $repo $false
 if (Test-Path -LiteralPath $destManifest) {
     Assert-NoReparse $destManifest $repo
     if (-not (Test-Path -LiteralPath $destManifest -PathType Leaf) -or (Get-LocalSha256 $destManifest) -cne $manifestHash) {
@@ -136,7 +189,7 @@ try {
     Write-Host "Verified six local file hashes and sizes on $branch. Evidence remains unverified and WITHHELD."
     Write-Warning '20260330 bhavcopy carries MarketDate 2026-12-24; the derived listing file does not assert coverage bounds. Validate sources, dates and action coverage separately.'
     Write-Warning 'The manifest records 2026-12-24 and 2026-12-25 dates. Check the actual operator clock and eligibility; the script does not authenticate or backdate them.'
-    if (-not $PSCmdlet.ShouldProcess("$($paths.Count) exact review paths on $branch", 'Copy manifest, commit and push')) {
+    if (-not $PSCmdlet.ShouldProcess("$($paths.Count) exact review paths on $branch", 'Copy verified sources and manifest, commit and push')) {
         Write-Host 'Dry run: no copy, commit, push, or network call.'
         return
     }
@@ -148,16 +201,19 @@ try {
     $remoteHead = & git rev-parse FETCH_HEAD
     if ($LASTEXITCODE -ne 0 -or $localHead -cne $remoteHead) { throw 'Local HEAD differs from remote session branch; reconcile safely before retrying.' }
     if ((Get-LocalSha256 $manifestFull) -cne $manifestHash) { throw 'Input manifest changed before copy.' }
-    if (-not (Test-Path -LiteralPath $destManifest)) {
-        $inputStream = [IO.File]::Open($manifestFull, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
-        try {
-            $outputStream = [IO.File]::Open($destManifest, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
-            try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose() }
-        } finally { $inputStream.Dispose() }
+    foreach ($entry in $verified) {
+        Assert-NoReparse $entry.Path $sourceRoot
+        if ((Get-LocalSha256 $entry.Path) -cne $entry.Sha256) { throw "Source changed before copying: $($entry.Relative)" }
     }
     foreach ($entry in $verified) {
-        Assert-NoReparse $entry.Path $repo
-        if ((Get-LocalSha256 $entry.Path) -cne $entry.Sha256) { throw "File changed before staging: $($entry.Relative)" }
+        Ensure-SafeDestination (Split-Path -Parent $entry.Destination) $repo $true
+        Copy-VerifiedNoOverwrite $entry.Path $entry.Destination $entry.Sha256
+    }
+    Ensure-SafeDestination $destParent $repo $true
+    Copy-VerifiedNoOverwrite $manifestFull $destManifest $manifestHash
+    foreach ($entry in $verified) {
+        Assert-NoReparse $entry.Destination $repo
+        if ((Get-LocalSha256 $entry.Destination) -cne $entry.Sha256) { throw "Destination changed before staging: $($entry.Relative)" }
     }
     Assert-NoReparse $destManifest $repo
     if ((Get-LocalSha256 $destManifest) -cne $manifestHash) { throw 'Destination manifest hash mismatch.' }
