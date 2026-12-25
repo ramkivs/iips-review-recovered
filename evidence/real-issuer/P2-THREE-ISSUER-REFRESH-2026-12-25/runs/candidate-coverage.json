@@ -4,8 +4,8 @@
   "asOf": "2026-12-25",
   "generatedAt": "2026-12-25T00:00:00.000Z",
   "dataset": {
-    "datasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
-    "contentDigest": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
+    "datasetVersion": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+    "contentDigest": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
     "provider": "operator-file-input",
     "licence": "operator-supplied; not redistributable",
     "dataAsOf": "2026-09-30",
@@ -18,10 +18,10 @@
       "schema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
       "annualPeriods": 13,
       "schemaItemCount": 57,
-      "populatedAnnualCells": 409,
+      "populatedAnnualCells": 410,
       "imputedAnnualCells": 0,
       "expectedAnnualCells": 741,
-      "completenessPct": 55.2,
+      "completenessPct": 55.3,
       "denominator": "SCHEMA_PERMITTED_LINE_ITEMS",
       "excludesPricesAndMetrics": true
     },
@@ -595,7 +595,7 @@
         "IN:CIN:L85110KA1981PLC013115"
       ],
       "annualPeriodsConsidered": 5,
-      "statementCoveragePct": 80,
+      "statementCoveragePct": 82.5,
       "operatingMetricCoveragePct": 0,
       "stage": "G2_PARTIAL",
       "measured": true,
@@ -636,7 +636,6 @@
           "state": "WITHHELD",
           "reason": "STATEMENT_INPUT_MISSING",
           "missing": [
-            "EBITDA",
             "NET_DEBT"
           ],
           "issuersAvailable": [],

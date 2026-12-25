@@ -91,7 +91,7 @@ export interface AuthorizationRecord {
 const REL_1_INPUT = 'sha256:da0253c8813952a2bfef281b253147a585385dd873be3d9b77a1a8f0662c300c';
 const S4_R3_MARICO_INPUT = 'sha256:31d8e5039c502cae98e9c68f6d8fb47aaec44712f81c7005f5f9b8bd4d09c63d';
 const S4_R3_KEC_INPUT = 'sha256:22ea501869731e52f734c765f933cce2637c7c6c00f2d9ada7d741b5b44c181a';
-const P2_INFOSYS_INPUT = 'sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb';
+const P2_INFOSYS_INPUT = 'sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11';
 const P2_MARICO_INPUT = 'sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253';
 const P2_KEC_INPUT = 'sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65';
 
@@ -196,7 +196,7 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
     decision: 'O3',
     decisionDate: '2026-12-25',
     record: 'docs/integration/IID-O3-P2-THREE-ISSUER-REFRESH-PA-DECISION-2026-12-25.md',
-    recordSha256: 'af31eafbbe9d910ef50efa575b927f0450253453e4d61c5321cd93acee8a406e',
+    recordSha256: 'ae04584ee9636769c5292671615cb5a8851a0514a0fa5ca860e1042e127b6e4f',
     operativeText: 'O3 — ADMITTED for local personal investment analysis.',
     admittedInputs: Object.freeze([
       Object.freeze({
@@ -222,7 +222,7 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
       Object.freeze({
         label: 'P2 three-issuer V5 candidate dataset',
         inputDigests: Object.freeze([P2_INFOSYS_INPUT, P2_MARICO_INPUT, P2_KEC_INPUT]),
-        datasetVersion: 'sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05',
+        datasetVersion: 'sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6',
       }),
     ]),
     restrictions: Object.freeze([

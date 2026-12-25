@@ -2,7 +2,7 @@
   "schema": "P2-THREE-ISSUER-REFRESH-DIGESTS/1",
   "recordedAt": "2026-12-25",
   "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
-  "candidateDatasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
+  "candidateDatasetVersion": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
   "supersedesCandidateDatasetVersion": "sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b",
   "crossCheckedAgainst": {
     "s4r3InfosysCandidate": "sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003"
@@ -13,9 +13,12 @@
       "source": "main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/roster.json"
     },
     "ingest-input/infosys/periods.csv": {
-      "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60",
-      "source": "main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv",
+      "sha256": "37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e",
+      "source": "derived from main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv + PDF-verified FY25 D&A (4812) and FY25-FY26 borrowings citations (runs/infosys-fy24-fy26-pdf-verification.json)",
       "crossChecked": [
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY24.pdf (sha256:93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff)",
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY25.pdf (sha256:a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44)",
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY26.pdf (sha256:602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f)",
         "main:evidence/real-issuer/S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/periods.csv (sha256:87728ec81892ec08cc707a651a9d00861ef7a0993f65f0db7346da9c55f2b8dd)",
         "main:evidence/real-issuer/S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv (sha256:97d7cf7ca366a049832756b59c6c5396f5166b10ed6ba5f54e88fe2f5260fc83)"
       ]
@@ -138,9 +141,16 @@
       }
     }
   },
-  "previousP2CandidateDatasetVersion": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+  "previousP2CandidateDatasetVersions": [
+    "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+    "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05"
+  ],
+  "pdfVerification": {
+    "path": "runs/infosys-fy24-fy26-pdf-verification.json",
+    "sha256": "e468c7ecc596dd78c4bcb3cfcc124fd14c2e3105f172ccc36107c59eacddabb0"
+  },
   "inputDigests": {
-    "infosys": "sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb",
+    "infosys": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
     "marico": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
     "kec": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65"
   }

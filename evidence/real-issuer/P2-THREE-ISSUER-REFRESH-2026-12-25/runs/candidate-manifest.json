@@ -1,6 +1,6 @@
 {
   "completenessPct": 100,
-  "contentDigest": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
+  "contentDigest": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
   "coverage": {
     "annualPeriods": 13,
     "corporateActions": 2,
@@ -15,7 +15,7 @@
   },
   "dataAsOf": "2026-09-30",
   "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
-  "datasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
+  "datasetVersion": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
   "digestScope": {
     "excluded": [
       "lastImportAt",
@@ -42,7 +42,7 @@
     "issues.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "listings.json": "77f8d13490332c05589d3ebbdb59bda98ef7cebc853371d652698824ab992130",
     "operatingMetrics.json": "2905e82ab05a6e59bff796e64d3825cbb176a5f0c65f291c7d3109741905ca39",
-    "periods.json": "936abc12589e96dc53c13d5ccdc0f6c83364533378ff6e7813dcbbc9dbbef0ab",
+    "periods.json": "d55e4481b9920b0c47084ca5da00fecb9d92e91258a21791f4b0099f9ac85f46",
     "prices.json": "1ac3be1a1446de195885b291bf49b22ec1fc3110db7dffbfacd673b71b4e6681",
     "securities.json": "d25abfdede4a4bb89f44babcf8a3690f294e5c2bd93651109ddebe6590abc5ab"
   },
@@ -60,7 +60,7 @@
         },
         {
           "name": "periods.csv",
-          "sha256": "08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60"
+          "sha256": "37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e"
         },
         {
           "name": "prices.json",
@@ -71,7 +71,7 @@
           "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c"
         }
       ],
-      "inputDigest": "sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb",
+      "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
       "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
       "issuerIds": [
         "IN:CIN:L85110KA1981PLC013115"

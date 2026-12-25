@@ -1,0 +1,115 @@
+{
+  "schema": "INFOSYS-FY24-FY26-PDF-VERIFICATION/1",
+  "verifiedAt": "2026-12-25",
+  "issuerId": "IN:CIN:L85110KA1981PLC013115",
+  "custodyBranch": "evidence/technology-intake-raw",
+  "custodyCommit": "d4a6f5d386fbc58193c33be4f696265964860771",
+  "sourceScale": "CRORE",
+  "verificationMethod": "Independently extracted directly from origin git objects via pdf-lib stream decompression and verified SHA-256 byte-for-byte. No raw PDFs merged into main.",
+  "documents": [
+    {
+      "file": "TECH-INFY-FY24.pdf",
+      "custodyRef": "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY24.pdf",
+      "bytes": 11304000,
+      "pages": 352,
+      "sha256": "93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff",
+      "consolidatedDepreciationAndAmortisation": {
+        "value": 4678,
+        "pnlPdfPage": 272,
+        "pnlPrintedPage": 299,
+        "cashFlowPdfPage": 279,
+        "cashFlowPrintedPage": 306,
+        "segmentsPdfPage": 337,
+        "segmentsPrintedPage": 364,
+        "priorCsvValue": 4678,
+        "action": "UNCHANGED_CONFIRMED"
+      },
+      "standaloneDepreciationAndAmortisationRef": {
+        "value": 2944,
+        "pnlPdfPage": 192,
+        "cashFlowPdfPage": 200,
+        "note": "Reference only; not substituted into consolidated statement."
+      },
+      "noOutstandingBorrowings": {
+        "consolidatedLiquidityRiskPdfPage": 302,
+        "consolidatedQuote": "The Group has no outstanding borrowings.",
+        "standaloneLiquidityRiskPdfPage": 225,
+        "standaloneQuote": "The Company has no outstanding borrowings.",
+        "caro3ixAPdfPage": 188,
+        "caroQuote": "The Company has not taken any loans or other borrowings from any lender. Hence reporting under clause 3(ix)(a) of the Order is not applicable."
+      }
+    },
+    {
+      "file": "TECH-INFY-FY25.pdf",
+      "custodyRef": "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY25.pdf",
+      "bytes": 7010611,
+      "pages": 369,
+      "sha256": "a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44",
+      "consolidatedDepreciationAndAmortisation": {
+        "value": 4812,
+        "pnlPdfPage": 276,
+        "pnlPrintedPage": 304,
+        "cashFlowPdfPage": 283,
+        "cashFlowPrintedPage": 311,
+        "segmentsPdfPage": 345,
+        "segmentsPrintedPage": 373,
+        "priorCsvValue": null,
+        "action": "UPDATED_TO_4812"
+      },
+      "standaloneDepreciationAndAmortisationRef": {
+        "value": 2619,
+        "pnlPdfPage": 196,
+        "cashFlowPdfPage": 203,
+        "note": "Reference only; not substituted into consolidated statement."
+      },
+      "noOutstandingBorrowings": {
+        "consolidatedLiquidityRiskPdfPage": 307,
+        "consolidatedQuote": "The Group has no outstanding borrowings.",
+        "standaloneLiquidityRiskPdfPage": 228,
+        "standaloneQuote": "The Company has no outstanding borrowings.",
+        "caro3ixAPdfPage": 192,
+        "caroQuote": "The Company has not taken any loans or other borrowings from any lender. Hence reporting under clause 3(ix)(a) of the Order is not applicable."
+      },
+      "failClosedUnpopulated": {
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT": "EMPTY_NOT_REPORTED (no 'current maturities' disclosure hit across FY25 PDF)",
+        "PREFERENCE_CAPITAL": "EMPTY_NOT_REPORTED (Note 2.12 Equity on PDF p.309 consolidated / p.230 standalone states 'only one class of shares referred to as equity shares having a par value of ₹5/-'; kept blank pending explicit operator adoption)"
+      }
+    },
+    {
+      "file": "TECH-INFY-FY26.pdf",
+      "custodyRef": "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY26.pdf",
+      "bytes": 8933457,
+      "pages": 383,
+      "sha256": "602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f",
+      "consolidatedDepreciationAndAmortisation": {
+        "value": 4902,
+        "pnlPdfPage": 287,
+        "pnlPrintedPage": 318,
+        "cashFlowPdfPage": 294,
+        "cashFlowPrintedPage": 325,
+        "segmentsPdfPage": 356,
+        "segmentsPrintedPage": 387,
+        "priorCsvValue": 4902,
+        "action": "UNCHANGED_CONFIRMED"
+      },
+      "standaloneDepreciationAndAmortisationRef": {
+        "value": 2394,
+        "pnlPdfPage": 209,
+        "cashFlowPdfPage": 216,
+        "note": "Reference only; not substituted into consolidated statement."
+      },
+      "noOutstandingBorrowings": {
+        "consolidatedLiquidityRiskPdfPage": 319,
+        "consolidatedQuote": "The Group has no outstanding borrowings.",
+        "standaloneLiquidityRiskPdfPage": 241,
+        "standaloneQuote": "The Company has no outstanding borrowings.",
+        "caro3ixAPdfPage": 205,
+        "caroQuote": "The Company has not taken any loans or other borrowings from any lender. Hence reporting under clause 3(ix)(a) of the Order is not applicable."
+      },
+      "failClosedUnpopulated": {
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT": "EMPTY_NOT_REPORTED (no 'current maturities' disclosure hit across FY26 PDF)",
+        "PREFERENCE_CAPITAL": "EMPTY_NOT_REPORTED (Note 2.12 Equity on PDF p.321 consolidated / p.242 standalone states 'only one class of shares referred to as equity shares having a par value of ₹5/-'; kept blank pending explicit operator adoption)"
+      }
+    }
+  ]
+}

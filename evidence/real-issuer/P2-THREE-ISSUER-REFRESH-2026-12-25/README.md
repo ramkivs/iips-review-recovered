@@ -5,17 +5,21 @@ Append-only Phase 2 successor candidate bundle for the 3 currently structured re
 ## Candidate Summary
 
 - **Schema:** `IIPS_INVESTMENT_FUNDAMENTALS_V5` (supports bound `NIL_BY_DISCLOSURE`, `SHARES_OUTSTANDING`, `RD_EXPENSE_RECOGNISED`)
-- **Dataset version (`contentDigest`):** `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` (refreshed with verified `2026-12-21` & `2026-12-24` NSE CM Bhavcopy closes; supersedes initial un-authorized P2 candidate `sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6`)
+- **Dataset version (`contentDigest`):** `sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6` (updated with PDF-verified Infosys `FY25` consolidated D&A `4,812` and `FY25–FY26` borrowings citations; supersedes prior P2 builds `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` and `sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6`)
 - **Supersedes:** `sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b` (V1, 3 issuers, 11A + 2Q, 0 prices, 0 metrics, 0 corporate actions)
 - **Cross-checked:** `S4-R3-INFOSYS-REFRESH-2026-11-19` (`sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003`)
 - **Population:** 3 issuers, 3 securities, 5 listings, **13 annual periods**, **5 quarterly periods**, **28 closing prices**, **4 operating metric records**, **2 corporate actions**, **0 ingestion issues**
-- **Completeness honesty:** Legacy manifest reports `quality: good` / `completenessPct: 100` (legacy cap). Phase 1 `statementCompleteness` reports **`55.2%`** (`409 / 741` `PRESENT` cells across `57` permitted V5 line items, `0 IMPUTED`, excluding prices/metrics/corporate actions).
+- **Completeness honesty:** Legacy manifest reports `quality: good` / `completenessPct: 100` (legacy cap). Phase 1 `statementCompleteness` reports **`55.3%`** (`410 / 741` `PRESENT` cells across `57` permitted V5 line items, `0 IMPUTED`, excluding prices/metrics/corporate actions).
 
 ## Provenance & Fail-Closed Decisions
 
 1. **Infosys (`Technology`, `subSegment: "it-services"`):**
-   - `roster.json`, `periods.csv`, `operating-metrics.csv` copied verbatim from `A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/`.
-   - `FY24` Note 2.11 bound-nil borrowings verified against `S4-R2-INFOSYS-BORROWINGS-2026-11-17`. `FY22–FY23` borrowings remain empty (`NOT_REPORTED`). `FY25–FY26` `LONG_TERM_BORROWINGS` and `SHORT_TERM_BORROWINGS` carry the `A1-refresh` operator-transcribed `NIL[...]` markers (`[B] p.25 and p.1`); `CURRENT_MATURITIES_OF_LONG_TERM_DEBT` and `PREFERENCE_CAPITAL` remain empty (`NOT_REPORTED`).
+   - `roster.json` and `operating-metrics.csv` copied verbatim from `A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/`.
+   - `periods.csv` derives from `A1-INFOSYS-SUBSEGMENT-2026-12-22` with PDF-verified updates recorded in `runs/infosys-fy24-fy26-pdf-verification.json` (source: `evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771`):
+     - `FY24` (`TECH-INFY-FY24.pdf`, 352 pp, `sha256:93fcc9d4…`): consolidated D&A `4,678` confirmed (PDF pp. 272, 279, 337; standalone ref `2,944`); no-outstanding-borrowings & CARO 3(ix)(a) confirmed (PDF pp. 302, 225, 188); Note 2.11 bound-nil borrowings & `WI5-preference-capital-review` preserved untouched.
+     - `FY25` (`TECH-INFY-FY25.pdf`, 369 pp, `sha256:a2b9acdf…`): consolidated D&A updated to **`4,812`** (PDF pp. 276, 283, 345; standalone ref `2,619`); `LONG_TERM_BORROWINGS` & `SHORT_TERM_BORROWINGS` bound-nil text cites PDF pp. 307, 228, 192 (CARO 3(ix)(a)).
+     - `FY26` (`TECH-INFY-FY26.pdf`, 383 pp, `sha256:602f04ec…`): consolidated D&A `4,902` confirmed (PDF pp. 287, 294, 356; standalone ref `2,394`); `LONG_TERM_BORROWINGS` & `SHORT_TERM_BORROWINGS` bound-nil text cites PDF pp. 319, 241, 205 (CARO 3(ix)(a)).
+     - `FY22–FY23` borrowings and `FY25–FY26` `CURRENT_MATURITIES_OF_LONG_TERM_DEBT` & `PREFERENCE_CAPITAL` remain strictly empty (`NOT_REPORTED`, fail-closed, no zero-backfills).
    - `corporate-actions.json` copied verbatim from `L031-INFOSYS-WINDOW-COVERAGE-2026-11-20` (strict superset of `S4-R8`: `CA-INFY-BONUS-2018-09-06` + `CA-INFY-BUYBACK-TENDER-2025-12-04`).
    - `TM_NRR` and `TM_RECURRING_REVENUE_PCT` remain strictly **absent**.
 2. **Marico (`Consumer`):**

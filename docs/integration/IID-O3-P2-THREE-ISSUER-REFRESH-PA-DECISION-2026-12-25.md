@@ -42,15 +42,16 @@ Admission is per exact identity and digest. It is not inherited by association, 
 
 | Property | Verified value |
 |---|---|
-| Candidate `datasetVersion` | `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` |
-| Candidate `contentDigest` | `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` |
+| Candidate `datasetVersion` | `sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6` |
+| Candidate `contentDigest` | `sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6` |
 | Schema | `IIPS_INVESTMENT_FUNDAMENTALS_V5` |
 | Manifest evidence | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/runs/candidate-manifest.json` |
-| Manifest SHA-256 | `097245d237e4db2cf45b1c246f1935839b8cc0bde296320fc3415baa9405443d` |
+| Manifest SHA-256 | `7aaa65f56c0a1bd5039f963554e57bed503c75bc95f1c0f7df6f1ce38fbdb883` |
 | Recorded population | 3 issuers; 3 securities; 5 listings; 13 `ANNUAL` + 5 `QUARTER`; 28 prices; 4 operating metrics; 2 corporate actions; 0 issues |
-| Statement completeness (V5) | `55.2%` (`409 / 741` `PRESENT` cells, `0 IMPUTED`, `57` permitted V5 line items) |
+| Statement completeness (V5) | `55.3%` (`410 / 741` `PRESENT` cells, `0 IMPUTED`, `57` permitted V5 line items) |
 
 Supersession context (quoted as history only — NOT admitted by this record):
+- Prior P2 candidate `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` (pre-FY25 D&A PDF verification; superseded on this PR before merge).
 - Prior unauthorized P2 candidate `sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6` (23 prices; superseded by the 2026-12-21 / 2026-12-24 Bhavcopy refresh).
 - Prior active S4-R3 candidate `sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b` (V1; remains governed by the 2026-11-14 O3 record).
 
@@ -58,7 +59,7 @@ Supersession context (quoted as history only — NOT admitted by this record):
 
 | Role | Exact input path | Issuer | Verified `inputDigest` |
 |---|---|---|---|
-| P2 Infosys refresh | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys` | `IN:CIN:L85110KA1981PLC013115` | `sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb` |
+| P2 Infosys refresh | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys` | `IN:CIN:L85110KA1981PLC013115` | `sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11` |
 | P2 Marico refresh | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico` | `IN:CIN:L15140MH1988PLC049208` | `sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253` |
 | P2 KEC refresh | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec` | `IN:CIN:L45200MH2005PLC152061` | `sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65` |
 
@@ -68,7 +69,7 @@ Exact consumed-file hashes:
 |---|---|---|
 | P2 Infosys refresh | `corporate-actions.json` | `9364d39df722bbd68996b87dae6b7deef3e2a57903cbe2bd9a6b7b3ec13e79d6` |
 | P2 Infosys refresh | `operating-metrics.csv` | `56cacd652a3676c77debab52979e8f0c8c5cd13700179414e66f8061953f08de` |
-| P2 Infosys refresh | `periods.csv` | `08a6ee07ce70fc1e5ae1803e69e8457a8209eadf5033eaa549389a3bbf862f60` |
+| P2 Infosys refresh | `periods.csv` | `37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e` |
 | P2 Infosys refresh | `prices.json` | `3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829` |
 | P2 Infosys refresh | `roster.json` | `81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c` |
 | P2 Marico refresh | `periods.csv` | `59464d497418c2a989e7ed9e64446b103bf9fe5a3d214800871e0dda1cb014e6` |
@@ -84,7 +85,8 @@ No raw PDF, CSV, or ZIP binary is merged into `main`. All referenced custody bra
 
 | Artifact | Path | SHA-256 | Custody Branch / Ref |
 |---|---|---|---|
-| P2 bundle ledger | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/digests.json` | `04d2b4aabf0607bfe1d4a3b2b9969b832aa74e8ef05ba1b56f3c9ab40ab82e31` | `arena/1ade3677-iips-review-recovered` |
+| P2 bundle ledger | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/digests.json` | `f9867046047cf6401693dd7111d0a84ecbda7042094d550ba9aff99cbeb863e7` | `arena/1ade3677-iips-review-recovered` |
+| Infosys FY24–FY26 PDF verification | `evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/runs/infosys-fy24-fy26-pdf-verification.json` | `e468c7ecc596dd78c4bcb3cfcc124fd14c2e3105f172ccc36107c59eacddabb0` | `evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771` |
 | Bhavcopy 2026-12-21 & 2026-12-24 addendum | `evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw-push-addendum.json` | `26d328e276a1cf0931a621a99129c300c287692364db9a182620fb5e97e06249` | `evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507` |
 | LICI raw-push addendum | `evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw-push-addendum.json` | `eba29b7f93f5b5a66f7b3df79946a5ba843469b0d106fb482e8dd31c0503634b` | `evidence/insurance-life-intake-raw@9b577559285125db523c09e03fd8ffccaf02b934` |
 | HDFC AMC raw-push addendum | `evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw-push-addendum.json` | `6b9cb7c0ed1a0de4c89364b4a0ef84cb83e9a1f5c2b048d9618fe5715b78b46e` | `evidence/capital-markets-amc-raw@c30f7475e3e129a16f67f4b09af9875a75417ed5` |
@@ -95,8 +97,8 @@ No raw PDF, CSV, or ZIP binary is merged into `main`. All referenced custody bra
 |---|---|
 | `REL-1`, `WI7`, `WI8` original bundles | Remain covered by the 2026-11-13 O3 record. |
 | `S4-R3-FILING-REFRESH-2026-11-14` (`V1`, `sha256:bdfb2527…`) | Remains covered by the 2026-11-14 O3 record. |
-| `P2-THREE-ISSUER-REFRESH-2026-12-25` (`V5`, `sha256:a832d5b7…`) | **Admitted as candidate input** at the exact digest in §3.1. Admission is not live installation. |
-| Prior P2 candidate (`sha256:d322cdb0…`), future restatements, Phase 3 sectors | **Not admitted by this record.** |
+| `P2-THREE-ISSUER-REFRESH-2026-12-25` (`V5`, `sha256:295ae099…`) | **Admitted as candidate input** at the exact digest in §3.1. Admission is not live installation. |
+| Prior P2 candidates (`sha256:a832d5b7…`, `sha256:d322cdb0…`), future restatements, Phase 3 sectors | **Not admitted by this record.** |
 
 ## 5. Preserved restrictions
 
@@ -123,7 +125,7 @@ No raw PDF, CSV, or ZIP binary is merged into `main`. All referenced custody bra
 - **Statement freshness:** all 3 issuers remain `STALE` (`VALUATION_BASIS_BEYOND_PNL_WINDOW`) — annual basis `2026-03-31` is 269 days old; latest reported `Q2 FY27` (`2026-09-30`) is 86 days old; 0 sequence gaps.
 - **Withheld method inputs (fail-closed, un-imputed):**
   - `Industrials` (`EV_REVENUE`): `IN_BOOK_TO_BILL` absent.
-  - `Technology` (`EV_EBITDA`): Infosys `FY25` D&A and `FY25–FY26` `CURRENT_MATURITIES_OF_LONG_TERM_DEBT` absent.
+  - `Technology` (`EV_EBITDA`): Infosys `FY25–FY26` `CURRENT_MATURITIES_OF_LONG_TERM_DEBT` and `PREFERENCE_CAPITAL` remain fail-closed (`NOT_REPORTED`). Consolidated `FY25` D&A (`4,812`) is verified from `TECH-INFY-FY25.pdf`.
   - `Technology` (`EV_REVENUE`): `TM_NRR` and `TM_RECURRING_REVENUE_PCT` absent (`NOT_APPLICABLE` for `it-services` per PA-W11-D3 B1).
 
 ## 7. Execution boundary confirmations
