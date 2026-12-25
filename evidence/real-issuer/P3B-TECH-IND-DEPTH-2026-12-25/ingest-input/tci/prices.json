@@ -1,5 +1,44 @@
 {
-  "_stagingStatus": "PENDING_BHAVCOPY_EOD_BINDING",
-  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
-  "prices": []
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE688A01022",
+      "value": 811.6,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json:2024-03-28:TCI:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE688A01022",
+      "value": 1102.5,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json:2025-03-28:TCI:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE688A01022",
+      "value": 923.0,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json:2026-03-30:TCI:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE688A01022",
+      "value": 749.8,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a:2026-12-24:TCI:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
 }

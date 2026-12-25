@@ -1,33 +1,16 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "FAIL-CLOSED: CIN absent (PENDING_ISSUER_KEY:TCI). Worksheet carries isin=null (verify from filing cover); extraction-read1.json records INE688A01022.",
-  "_custodyFlag": "FY24-FY26 annual PDFs only (FY23 out-of-scope); decision point D-INT-1 (aftermarket ruling for transport services) pending; no V5 build.",
-  "_pinnedAnnualReportPdfsFY24FY26": [
-    {
-      "file": "IND-TCI-FY24.pdf",
-      "bytes": 6889364,
-      "sha256": "sha256:29aa6da2d6cd46b94f1f950bf80092938590faadda7f6918cf06bf4ff09f6ab4",
-      "gitBlobSha": "76900cfa354907ae806cf24a2d405bf69918f949"
-    },
-    {
-      "file": "IND-TCI-FY25.pdf",
-      "bytes": 23887328,
-      "sha256": "sha256:ece36d845f0b4a2077d93e08b62d14a3525dde449fa71a60b575336cfeb64728",
-      "gitBlobSha": "9e8d5eb5c610e1475681c767f5b059930187ed50"
-    },
-    {
-      "file": "IND-TCI-FY26.pdf",
-      "bytes": 9742506,
-      "sha256": "sha256:5e4906b56a2502324b4ffa9cef5874e177db27b87b8fe0aecdeb9817940b5c66",
-      "gitBlobSha": "d6020712da1891cab482cc4641d73612bf4be8a0"
-    }
-  ],
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "IND-TCI-FY{25,26}.pdf (FY25: 12 hits, FY26: 1 hit)",
+    "isinEvidence": "5/5 NSE Bhavcopy files + extraction-read1.json confirm INE688A01022 (worksheet had isin=null)."
+  },
+  "_notes": "Decision point D-INT-1 (aftermarket ruling for transport services) remains open.",
   "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:TCI",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
       "legalName": "Transport Corporation of India Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Industrials",
       "subSegment": "transportation",
       "reportingCurrency": "INR",
@@ -36,23 +19,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:TCI",
-      "issuerId": "PENDING_ISSUER_KEY:TCI",
+      "securityId": "IN:ISIN:INE688A01022",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "FY24-FY26 annual PDFs only (FY23 out-of-scope); decision point D-INT-1 (aftermarket ruling for transport services) pending; no V5 build."
+      "status": "ASSESSABLE",
+      "statusReason": "Decision point D-INT-1 (aftermarket ruling for transport services) remains open."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:TCI:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:TCI",
-      "issuerId": "PENDING_ISSUER_KEY:TCI",
+      "securityId": "IN:ISIN:INE688A01022",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
       "exchange": "NSE",
       "symbol": "TCI",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]

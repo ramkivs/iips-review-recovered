@@ -1,0 +1,95 @@
+{
+  "schema": "P3B-TECH-IND-IDENTITY-RESOLUTION/1",
+  "recordedAt": "2026-12-25",
+  "baseMainCommit": "afbc2cbfd571f8b3c2b352ae2448cc987079d26f",
+  "resolvedCount": 6,
+  "issuers": {
+    "hcltech": {
+      "ticker": "HCLTECH",
+      "legalName": "HCL Technologies Limited",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "cin": "L74140DL1991PLC046369",
+      "isin": "INE860A01027",
+      "fye": "03-31",
+      "cinEvidence": "TECH-HCLTECH-FY26.pdf (2 exact regex hits in decompressed streams)",
+      "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24) + technology-extraction.json",
+      "notes": "subSegment it-services PROPOSED (confirm software-products split from segment note)."
+    },
+    "persistent": {
+      "ticker": "PERSISTENT",
+      "legalName": "Persistent Systems Limited",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "cin": "L72300PN1990PLC056696",
+      "isin": "INE262H01021",
+      "fye": "03-31",
+      "cinEvidence": "TECH-PERSISTENT-FY26.pdf (1 exact regex hit in decompressed streams)",
+      "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24) + technology-extraction.json",
+      "notes": "FY24 share count post-split (154,050,000 shares, INR 5 FV)."
+    },
+    "techm": {
+      "ticker": "TECHM",
+      "legalName": "Tech Mahindra Limited",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "cin": "L64200MH1986PLC041370",
+      "isin": "INE669C01036",
+      "fye": "03-31",
+      "cinEvidence": "TECH-TECHM-FY{24,25,26}.pdf (3/3 annual reports)",
+      "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24) + technology-extraction.json",
+      "notes": "3 HTML press releases skipped. FY25/FY26 topTenCustomersPct are UPPER_BOUND only \u2014 omitted from TM_TOP10_CUSTOMER_PCT rows."
+    },
+    "cummins": {
+      "ticker": "CUMMINSIND",
+      "legalName": "Cummins India Limited",
+      "sector": "Industrials",
+      "subSegment": "capital-goods",
+      "cin": "L29112PN1962PLC012276",
+      "isin": "INE298A01020",
+      "fye": "03-31",
+      "cinEvidence": "IND-CUMMINS-FY{25,26}.pdf (FY25: 2 hits, FY26: 1 hit)",
+      "isinEvidence": "RESOLVED CONFLICT: 5/5 NSE Bhavcopy files + extraction-read1.json confirm INE298A01020 (superseding typo INE049A01027 in industrials-intake-worksheet.json).",
+      "notes": "aftermarket % / GOV-WAIVER-03 check still open."
+    },
+    "siemens": {
+      "ticker": "SIEMENS",
+      "legalName": "Siemens Limited",
+      "sector": "Industrials",
+      "subSegment": "electrical-equipment",
+      "cin": "L28920MH1957PLC010839",
+      "isin": "INE003A01024",
+      "fye": "03-31",
+      "cinEvidence": "IND-SIEMENS-FY{25,26}.pdf (FY25: 2 hits, FY26: 1 hit)",
+      "isinEvidence": "5/5 NSE Bhavcopy files + 3 Sep-end Bhavcopy files + extraction-read1.json confirm INE003A01024 (worksheet had isin=null).",
+      "notes": "CRITICAL: IND-SIEMENS-FY25.pdf is WRONG ENTITY (Siemens AG EUR parent group report, NOT Siemens Limited India) \u2014 FY25 row EXCLUDED from periods.csv! FY26 is 18-month transition period (2024-10-01 to 2026-03-31)."
+    },
+    "tci": {
+      "ticker": "TCI",
+      "legalName": "Transport Corporation of India Limited",
+      "sector": "Industrials",
+      "subSegment": "transportation",
+      "cin": "L70109TG1995PLC019116",
+      "isin": "INE688A01022",
+      "fye": "03-31",
+      "cinEvidence": "IND-TCI-FY{25,26}.pdf (FY25: 12 hits, FY26: 1 hit)",
+      "isinEvidence": "5/5 NSE Bhavcopy files + extraction-read1.json confirm INE688A01022 (worksheet had isin=null).",
+      "notes": "Decision point D-INT-1 (aftermarket ruling for transport services) remains open."
+    }
+  },
+  "criticalDataFlags": [
+    "CUMMINSIND ISIN conflict RESOLVED: 5/5 official NSE Bhavcopy files + extraction-read1.json confirm INE298A01020 (supersedes typo INE049A01027 in industrials-intake-worksheet.json).",
+    "IND-SIEMENS-FY25.pdf WRONG ENTITY EXCLUDED: supplied FY25 PDF is Siemens AG EUR parent group report, NOT Siemens Limited India \u2014 FY25 row omitted fail-closed from ingest-input/siemens/periods.csv.",
+    "SIEMENS FY26 18-MONTH TRANSITION: period_start=2024-10-01, period_end=2026-03-31 (continuing operations basis).",
+    "TECHM FY25/FY26 topTenCustomersPct are UPPER_BOUND only \u2014 omitted from TM_TOP10_CUSTOMER_PCT rows.",
+    "TM_GROSS_MARGIN_PCT nuance (PA 046 review note): costOfSales figures in technology-extraction.json exclude depreciation; HCLTECH FY26 excludes INR 956 Cr one-time labour-code charge, TECHM FY26 excludes INR 2,724 Mn labour-code charge, PERSISTENT FY26 includes it. TECHM costOfSales comes from the 3 skipped HTML press releases (TechM_Q4_FY{24,25,26}_Press_Release.html).",
+    "SIEMENS IN_ORDER_BOOK rows carry statement_scope=STANDALONE (matching Directors report highlights) converted from INR million to INR_CRORE (divide by 10); FY26 is 18-month period ending 2026-03-31."
+  ],
+  "countsPopulated": {
+    "techAnnualPeriods": 9,
+    "techOperatingMetrics": 16,
+    "indAnnualPeriods": 8,
+    "indOperatingMetrics": 2,
+    "totalPriceObservations": 24
+  }
+}
