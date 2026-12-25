@@ -1,0 +1,242 @@
+{
+  "schema": "P3B-COMBINED-22-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "status": "STAGED_CANDIDATE_NOT_ADMITTED",
+  "baseMainCommit": "fe7641dc54cfbb1bbe71552cfe01c3dab3316875",
+  "componentCandidates": {
+    "P3A-COMBINED-16-2026-12-25": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+    "P3B-TECH-IND-DEPTH-2026-12-25": "sha256:6268c69155b87fe64e6a1f4ecf45f228b069ba8ecdd41302c168740e69794038"
+  },
+  "stagedCandidate": {
+    "buildDir": "/tmp/p3b-combined-22-v5",
+    "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+    "datasetVersion": "sha256:662f4f1fd1571ee7b8bf4fedcb2048ee6351db515efab8918345ae2470be3c93",
+    "contentDigest": "sha256:662f4f1fd1571ee7b8bf4fedcb2048ee6351db515efab8918345ae2470be3c93",
+    "issuers": 22,
+    "securities": 22,
+    "listings": 24,
+    "annualPeriods": 56,
+    "quarterlyPeriods": 5,
+    "earliestPeriodEnd": "2022-03-31",
+    "latestPeriodEnd": "2026-09-30",
+    "operatingMetrics": 58,
+    "prices": 65,
+    "corporateActions": 2,
+    "presenceCounts": {},
+    "basisCounts": {},
+    "manifestFiles": {
+      "corporateActions.json": "f118919b04d2d4217df8b02193916850d52020920d6fedae28ae414343142320",
+      "issuers.json": "6fb294bd9816e146a0e807cf01185e273a73d28e7385871c197a0e334ef9eba8",
+      "issues.json": "31568e2cc966df6ea461ba762cd3b3e68eb55bf8caf6351644a17a3a3bf5379e",
+      "listings.json": "f2da31b6878b6e018d639600e6ba200bcdfe5e1f7a0410e2064feae392570955",
+      "operatingMetrics.json": "8682de3d8f815713ed37d1ade40da983c95d17304f0ffbc39c9af072598c9bf7",
+      "periods.json": "f25786bd054a615e30f17ba79b3356b0f9b3034cc80cb85c95e2bbdcd97b3785",
+      "prices.json": "b42001304b290f32a921e25d13ec93ac656c146e0a3f63356653fb823d80ab3d",
+      "securities.json": "868bd69c29aaf1baab7bea6368b06fef4e5fffcf87a499e83a3f06d4907673c7"
+    },
+    "ingestionIssuesVerbatim": [
+      {
+        "code": "METRIC_PERIOD_NOT_IN_DATASET",
+        "detail": "no period for 2024-09-30 (STANDALONE)",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK"
+      },
+      {
+        "code": "METRIC_PERIOD_NOT_IN_DATASET",
+        "detail": "no period for 2026-03-31 (STANDALONE)",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK"
+      },
+      {
+        "code": "SIGN_RULE_VIOLATION",
+        "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -6.37",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L55101MH1986PLC038538#2"
+      },
+      {
+        "code": "SIGN_RULE_VIOLATION",
+        "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -5.45",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L55101MH1986PLC038538#3"
+      }
+    ]
+  },
+  "crossBundleCollisions": {
+    "issuerId": 0,
+    "securityId": 0,
+    "listingId": 0,
+    "symbol": 0
+  },
+  "bundleInputDigests": [
+    {
+      "label": "P2 Infosys refresh",
+      "path": "evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
+      "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+      "fileCount": 5
+    },
+    {
+      "label": "P2 Marico refresh",
+      "path": "evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico",
+      "issuerId": "IN:CIN:L15140MH1988PLC049208",
+      "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+      "fileCount": 3
+    },
+    {
+      "label": "P2 KEC refresh",
+      "path": "evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec",
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+      "fileCount": 3
+    },
+    {
+      "label": "PR-3A-2 Chalet Hotels",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "inputDigest": "sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 EIH Limited",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel",
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "inputDigest": "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Hyundai Motor India",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "inputDigest": "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Indian Hotels",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "inputDigest": "sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Lemon Tree Hotels",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "inputDigest": "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Maruti Suzuki",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "inputDigest": "sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Royal Orchid Hotels",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "inputDigest": "sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-2 Sinclairs Hotels",
+      "path": "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "inputDigest": "sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-3 Apollo Hospitals",
+      "path": "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "inputDigest": "sha256:dcc198c02adeea1e429003e38eb41c5c02a80f53da5b59bd78771facc57eec08",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-3 Cipla",
+      "path": "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "inputDigest": "sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-3 Dr Reddys Labs",
+      "path": "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "inputDigest": "sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-3 Dr Lal PathLabs",
+      "path": "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "inputDigest": "sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3A-3 Max Healthcare",
+      "path": "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "inputDigest": "sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B HCL Technologies",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech",
+      "issuerId": "IN:CIN:L74140DL1991PLC046369",
+      "inputDigest": "sha256:34b80686efb8eff21b0ce95d3367ae1686486029164b0acbc642881ccf863055",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B Persistent Systems",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent",
+      "issuerId": "IN:CIN:L72300PN1990PLC056696",
+      "inputDigest": "sha256:9756d7b083950794a0ab22020ba5ec472a3b2e03b083cc172e6beaa94b2774c6",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B Tech Mahindra",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm",
+      "issuerId": "IN:CIN:L64200MH1986PLC041370",
+      "inputDigest": "sha256:65128fcdb8ad2fa05c45871c3f56c79f3724c1a85ea4ed3cc776df363fd2562b",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B Cummins India",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
+      "inputDigest": "sha256:55a88bb33fea4603ec90eb5c1d2df6d6148f139f14d22e1c2770f8881c71adf7",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B Siemens India",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "inputDigest": "sha256:8b64e5f2f99a241423cee901d71e4b82820c638377133c320a92e480981727f6",
+      "fileCount": 4
+    },
+    {
+      "label": "PR-3B TCI",
+      "path": "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
+      "inputDigest": "sha256:cb8469dccf42bba4e5327dc8180137d943e08e326e078acdd7430e43250ab221",
+      "fileCount": 4
+    }
+  ],
+  "forbiddenContentTokens": {
+    "\"IMPUTED\"": 0,
+    "HC_RECURRING_REVENUE_PCT": 0,
+    "HC-003": 0,
+    "HC-006": 0,
+    "HC-008": 0,
+    "HC-009": 0,
+    "HC-010": 0,
+    "HC-011": 0,
+    "clinicalQuality": 0
+  },
+  "runs": {
+    "evidence/real-issuer/P3B-COMBINED-22-2026-12-25/runs/candidate-coverage.json": "sha256:881246940c8ac3abd72152ddaeeac7ab266bcd43b67c0ef9dad593b7bd9c99d1",
+    "evidence/real-issuer/P3B-COMBINED-22-2026-12-25/runs/candidate-manifest.json": "sha256:1ee910c655c66ecbdf58f8d5be99179e4242ff6f40a12ca69335ce855424ead9",
+    "evidence/real-issuer/P3B-COMBINED-22-2026-12-25/runs/verify-installed-dataset.json": "sha256:9cc4560f59cf4275ac2e651440ce738c0fd212853cac2f555eb57999f10b47b3"
+  }
+}
