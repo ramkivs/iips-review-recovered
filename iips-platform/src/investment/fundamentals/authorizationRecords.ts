@@ -91,6 +91,9 @@ export interface AuthorizationRecord {
 const REL_1_INPUT = 'sha256:da0253c8813952a2bfef281b253147a585385dd873be3d9b77a1a8f0662c300c';
 const S4_R3_MARICO_INPUT = 'sha256:31d8e5039c502cae98e9c68f6d8fb47aaec44712f81c7005f5f9b8bd4d09c63d';
 const S4_R3_KEC_INPUT = 'sha256:22ea501869731e52f734c765f933cce2637c7c6c00f2d9ada7d741b5b44c181a';
+const P2_INFOSYS_INPUT = 'sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb';
+const P2_MARICO_INPUT = 'sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253';
+const P2_KEC_INPUT = 'sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65';
 
 /**
  * The decision records this build knows. Order is the order of decision.
@@ -178,6 +181,48 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
         label: 'S4-R3 candidate dataset',
         inputDigests: Object.freeze([REL_1_INPUT, S4_R3_MARICO_INPUT, S4_R3_KEC_INPUT]),
         datasetVersion: 'sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b',
+      }),
+    ]),
+    restrictions: Object.freeze([
+      'Local personal use only',
+      'Single user; local host only.',
+      'No commercial or production deployment.',
+      'No SaaS, multi-user, hosted or service-bureau use.',
+      'No redistribution',
+      'No re-licensing or transfer',
+    ]),
+  }),
+  Object.freeze({
+    decision: 'O3',
+    decisionDate: '2026-12-25',
+    record: 'docs/integration/IID-O3-P2-THREE-ISSUER-REFRESH-PA-DECISION-2026-12-25.md',
+    recordSha256: 'af31eafbbe9d910ef50efa575b927f0450253453e4d61c5321cd93acee8a406e',
+    operativeText: 'O3 — ADMITTED for local personal investment analysis.',
+    admittedInputs: Object.freeze([
+      Object.freeze({
+        label: 'P2 Infosys refresh',
+        inputDigest: P2_INFOSYS_INPUT,
+        establishedBy: 'STATED' as const,
+        datasetVersionsAlone: Object.freeze([]),
+      }),
+      Object.freeze({
+        label: 'P2 Marico refresh',
+        inputDigest: P2_MARICO_INPUT,
+        establishedBy: 'STATED' as const,
+        datasetVersionsAlone: Object.freeze([]),
+      }),
+      Object.freeze({
+        label: 'P2 KEC refresh',
+        inputDigest: P2_KEC_INPUT,
+        establishedBy: 'STATED' as const,
+        datasetVersionsAlone: Object.freeze([]),
+      }),
+    ]),
+    admittedDatasets: Object.freeze([
+      Object.freeze({
+        label: 'P2 three-issuer V5 candidate dataset',
+        inputDigests: Object.freeze([P2_INFOSYS_INPUT, P2_MARICO_INPUT, P2_KEC_INPUT]),
+        datasetVersion: 'sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05',
       }),
     ]),
     restrictions: Object.freeze([
