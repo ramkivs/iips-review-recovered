@@ -1,0 +1,74 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 456.35,
+      "currency": "INR",
+      "asOf": "2023-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv:sha256:00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f:2023-03-31:KEC:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 662.5,
+      "currency": "INR",
+      "asOf": "2023-09-29",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv:sha256:4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a:2023-09-29:KEC:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 694.25,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv:sha256:70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0:2024-03-28:KEC:EQ:CLOSE (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20240328.zip)",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 1038.55,
+      "currency": "INR",
+      "asOf": "2024-09-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv:sha256:5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607:2024-09-30:KEC:EQ:ClsPric",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 782.75,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:sha256:817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e:2025-03-28:KEC:EQ:ClsPric (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20250328.zip)",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 872.95,
+      "currency": "INR",
+      "asOf": "2025-09-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv:sha256:4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632:2025-09-30:KEC:EQ:ClsPric",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "value": 511.3,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:sha256:82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626:2026-03-30:KEC:EQ:ClsPric (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20260330.zip)",
+      "adjustment": null
+    }
+  ]
+}

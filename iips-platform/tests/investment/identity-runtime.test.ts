@@ -133,6 +133,69 @@ describe('runtime financial-coverage disclosure', () => {
     assert.throws(() => investmentCoverageFromLocalDataset('2026-11-10', dataRoot));
   });
 
+  test('evaluates listing expiry against the report asOf (2026-12-25), not an older dataAsOf', () => {
+    const dataRoot = mkdtempSync(join(tmpdir(), 'iid-runtime-asof-'));
+    const datasetDir = join(dataRoot, 'investment', 'dataset');
+    const identityDir = runtimeIdentityDir(dataRoot);
+    mkdirSync(identityDir, { recursive: true });
+
+    const roster = JSON.parse(readFileSync(join(IDENTITY_FIXTURES, IDENTITY_FILE_NAMES.roster), 'utf8')) as {
+      issuers: Array<{ issuerId: string; legalName: string; sector: string; subSegment: string | null; status: string; foreignIssuer: boolean }>;
+      securities: Array<{ securityId: string; issuerId: string; status: string }>;
+    };
+    const eligibleIssuer = roster.issuers.find((i) => i.status === 'ELIGIBLE' && !i.foreignIssuer)!;
+    const issuerSecurityIds = new Set(
+      roster.securities.filter((s) => s.issuerId === eligibleIssuer.issuerId).map((s) => s.securityId),
+    );
+    const listingMap = JSON.parse(readFileSync(join(IDENTITY_FIXTURES, IDENTITY_FILE_NAMES.listingMap), 'utf8')) as {
+      entries: Array<{ securityId: string; effectiveFrom: string; effectiveTo: string | null }>;
+    };
+    const expiringListingMap = {
+      ...listingMap,
+      entries: listingMap.entries.map((entry) =>
+        issuerSecurityIds.has(entry.securityId) ? { ...entry, effectiveTo: '2026-10-31' } : entry,
+      ),
+    };
+    writeFileSync(join(identityDir, IDENTITY_FILE_NAMES.roster), readFileSync(join(IDENTITY_FIXTURES, IDENTITY_FILE_NAMES.roster), 'utf8'));
+    writeFileSync(join(identityDir, IDENTITY_FILE_NAMES.listingMap), JSON.stringify(expiringListingMap, null, 2));
+    writeFileSync(join(identityDir, IDENTITY_FILE_NAMES.corporateActions), readFileSync(join(IDENTITY_FIXTURES, IDENTITY_FILE_NAMES.corporateActions), 'utf8'));
+
+    writeDataset({
+      dir: datasetDir,
+      content: {
+        issuers: [
+          {
+            issuerId: eligibleIssuer.issuerId,
+            legalName: eligibleIssuer.legalName,
+            issuerKeyBasis: 'CIN',
+            sector: eligibleIssuer.sector as never,
+            subSegment: eligibleIssuer.subSegment,
+            reportingCurrency: 'INR',
+            fiscalYearEnd: '03-31',
+          },
+        ],
+        securities: [],
+        listings: [],
+        periods: [],
+        prices: [],
+        corporateActions: [],
+        operatingMetrics: [],
+        issues: [],
+      },
+      provider: 'synthetic-test-fixture',
+      licence: 'synthetic-test-fixture',
+      sourceRights: { state: 'SYNTHETIC', basis: '', note: 'phase 2 asOf expiry test' },
+      importRunId: 'run-phase2-asof',
+      now: '2026-09-30T00:00:00.000Z',
+    });
+
+    const atOlderDataDate = investmentCoverageFromLocalDataset('2026-09-30', dataRoot);
+    assert.equal(atOlderDataDate.issuers[0]?.identityDependency, 'RESOLVED');
+
+    const atReportAsOf = investmentCoverageFromLocalDataset('2026-12-25', dataRoot);
+    assert.equal(atReportAsOf.issuers[0]?.identityDependency, 'UNRESOLVED');
+  });
+
   test('annualCompletenessDetail uses schema-permitted line items and separates PRESENT from IMPUTED', () => {
     const content = {
       issuers: [],
