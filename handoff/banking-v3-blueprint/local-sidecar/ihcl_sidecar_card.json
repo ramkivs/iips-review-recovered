@@ -1,0 +1,97 @@
+{
+  "instrument": {
+    "symbol_nse": "INDHOTEL",
+    "code_bse": "500850",
+    "isin": "INE053A01029"
+  },
+  "mode": "personal_non_prod_soft_warning",
+  "manifest_path": "handoff\\consumer-e06-2026-12-13\\reviews\\IHCL_manifest.csv",
+  "operator_clock_date": "2026-12-25",
+  "manifest_capture_date": "2026-12-25",
+  "all_hashes_verified": true,
+  "caveats": [
+    "2026-03-31 is a trading holiday per NSE calendar PDF page 1; use 2026-03-30 bhavcopy for reference.",
+    "2026-12-25 is a holiday/capture date; 2026-12-24 bhavcopy is the latest prior session in manifest.",
+    "BVPS / period-row extraction from IHCL_FY26_Results_20260511.pdf remains unparsed (display as N/A, do not block)."
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\_sources\\EQUITY_L.csv",
+      "source_type": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:41",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 188103,
+      "expected_size_bytes": 188103,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    },
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\_sources\\BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "source_type": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:42",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 871851,
+      "expected_size_bytes": 871851,
+      "hash_and_size_ok": true,
+      "notes": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV"
+    },
+    {
+      "artifact_id": "2",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+      "source_type": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:42",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 859726,
+      "expected_size_bytes": 859726,
+      "hash_and_size_ok": true,
+      "notes": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV"
+    },
+    {
+      "artifact_id": "3",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\Exchange_Trading_Calendar_2026.pdf",
+      "source_type": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:43",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 176256,
+      "expected_size_bytes": 176256,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf"
+    },
+    {
+      "artifact_id": "5",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\IHCL_FY2026_Periods_BVPS_Source.pdf",
+      "source_type": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_11052026173116_OutcomeofBM.pdf",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:44",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 11370143,
+      "expected_size_bytes": 11370143,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_11052026173116_OutcomeofBM.pdf"
+    },
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\IHCL_BSE_NSE_Listing_Window_2026.csv",
+      "source_type": "derived from EQUITY_L.csv and BSE bhavcopies",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T15:19:00",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 342,
+      "expected_size_bytes": 342,
+      "hash_and_size_ok": true,
+      "notes": "covered_from / covered_through not asserted; BSE evidence is bhavcopy rows, not the BSE scrip master"
+    }
+  ]
+}

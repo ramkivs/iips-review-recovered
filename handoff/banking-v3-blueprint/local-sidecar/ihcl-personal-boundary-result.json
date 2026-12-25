@@ -1,0 +1,749 @@
+{
+  "status": "WITHHELD",
+  "identity_and_document_join": {
+    "join_version": "hosp-identity-join/0.2.0",
+    "status": "WITHHELD",
+    "identity_record": {
+      "path": "evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json",
+      "sha256": "0884a37888c4efae1409f6f153dfe2390a144ab3b6c14a8feb90a0a825b7255c",
+      "work_item_claim": "W11-DJ-IDENTITY-02"
+    },
+    "adapter_report": {
+      "adapter_version": "hosp-doc-intake-adapter/0.1.0",
+      "status": "WITHHELD",
+      "manifest_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json",
+      "manifest_sha256": "8bba3df9e5b9cf4f2d35eba1e50ca72f35c7d52be31bcb07b1c23c6efa163c29",
+      "manifest_id": "W11-DJ-HOSP-1",
+      "issuer_claim": {
+        "legalName": "The Indian Hotels Company Limited",
+        "sector": "Hospitality",
+        "subSegment": "owned-leased-managed",
+        "businessModel": "owned",
+        "reportingCurrency": "INR",
+        "lei": "33580076CH5SBY5HWA22",
+        "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+        "leiVerifiedAt": "2026-12-04",
+        "leiVerifiedBy": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+        "cin": "L74999MH1902PLC000183",
+        "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+        "identitySourceIntakeId": "IHCL-IAR-FY2026"
+      },
+      "selected_document_id": "IHCL-IAR-FY2026",
+      "documents": [
+        {
+          "intake_id": "IHCL-IAR-FY2026",
+          "kind": "ANNUAL_REPORT",
+          "fiscal_year": "FY2026",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+          "declared_sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+          "declared_bytes": 29439451,
+          "published_at": "2026-05-11",
+          "retrieved_at": "2026-12-04",
+          "publisher": "The Indian Hotels Company Limited",
+          "provenance_claim": "ISSUER_PRIMARY",
+          "locator_claim": "348 pages; financial statements pp. 217-348",
+          "source_entry": {
+            "intakeId": "IHCL-IAR-FY2026",
+            "kind": "ANNUAL_REPORT",
+            "fiscalYear": "FY2026",
+            "periodStart": "2025-04-01",
+            "periodEnd": "2026-03-31",
+            "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+            "publisher": "The Indian Hotels Company Limited",
+            "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+            "declaredSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+            "declaredBytes": 29439451,
+            "provenance": "ISSUER_PRIMARY",
+            "sourceBytesClass": "PRIMARY_BYTES",
+            "sourceUrl": "https://ir.ihcltata.com/",
+            "publishedAt": "2026-05-11",
+            "retrievedAt": "2026-12-04",
+            "declaration": {
+              "declaredBy": "Ramki",
+              "declaredRole": "Principal / Program Authority",
+              "declaredAt": "2026-12-04",
+              "method": "MANUAL_DOWNLOAD",
+              "statement": "Placed the IHCL Integrated Annual Report 2025-26 on branch w11-dj-ihcl-report-evidence; not re-downloaded or re-sourced in this session."
+            },
+            "locator": "348 pages; financial statements pp. 217-348"
+          },
+          "computed_sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+          "computed_bytes": 29439451,
+          "bytes_match": true,
+          "ephemeral_alias": "documents/document-0000.pdf"
+        },
+        {
+          "intake_id": "IHCL-IAR-FY2025",
+          "kind": "ANNUAL_REPORT",
+          "fiscal_year": "FY2025",
+          "period_start": "2024-04-01",
+          "period_end": "2025-03-31",
+          "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+          "declared_sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+          "declared_bytes": 43663104,
+          "published_at": "2025-06-12",
+          "retrieved_at": "2026-12-07",
+          "publisher": "The Indian Hotels Company Limited",
+          "provenance_claim": "ISSUER_PRIMARY",
+          "locator_claim": null,
+          "source_entry": {
+            "intakeId": "IHCL-IAR-FY2025",
+            "kind": "ANNUAL_REPORT",
+            "fiscalYear": "FY2025",
+            "periodStart": "2024-04-01",
+            "periodEnd": "2025-03-31",
+            "title": "The Indian Hotels Company Limited Integrated Annual Report 2024-25",
+            "publisher": "The Indian Hotels Company Limited",
+            "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+            "declaredSha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+            "declaredBytes": 43663104,
+            "provenance": "ISSUER_PRIMARY",
+            "sourceBytesClass": "PRIMARY_BYTES",
+            "sourceUrl": "https://ir.ihcltata.com/",
+            "publishedAt": "2025-06-12",
+            "retrievedAt": "2026-12-07",
+            "declaration": {
+              "declaredBy": "Ramki",
+              "declaredRole": "Principal / Program Authority",
+              "declaredAt": "2026-12-07",
+              "method": "MANUAL_DOWNLOAD",
+              "statement": "Placed the IHCL Integrated Annual Report FY2024-25 PDF (43,663,104 bytes, SHA-256 478a6dc0...b829d) into documents/ unmodified. The file was originally retrieved from the issuer on 2026-12-07 and carried in the repository as sources/ihcl-fy2025/ before being copied here byte-for-byte for intake. No text was extracted or re-serialised to produce the archived file; the extracted .txt is a separate derivative and is not ingested."
+            }
+          },
+          "computed_sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+          "computed_bytes": 43663104,
+          "bytes_match": true,
+          "ephemeral_alias": "documents/document-0001.pdf"
+        }
+      ],
+      "envelope": {
+        "issuer": "L74999MH1902PLC000183",
+        "period": {
+          "periods_path": null,
+          "period_type": "ANNUAL",
+          "fiscal_year": "2026",
+          "period_end": "2026-03-31",
+          "scope": null,
+          "as_of": null,
+          "market_date": null
+        },
+        "source_manifest": {
+          "digests_path": "digests.json",
+          "source_bytes_path": "source-bytes.json",
+          "pdf_directory": "documents",
+          "document_ids": [
+            "IHCL-IAR-FY2026",
+            "IHCL-IAR-FY2025"
+          ]
+        },
+        "identity": {},
+        "market_data": {}
+      },
+      "envelope_storage": "EPHEMERAL_REMOVED_AFTER_RUN",
+      "shared_wrapper_report": {
+        "wrapper_version": "shared-intake-wrapper/0.1.0",
+        "issuer": "L74999MH1902PLC000183",
+        "period": {
+          "periods_path": null,
+          "period_type": "ANNUAL",
+          "fiscal_year": "2026",
+          "period_end": "2026-03-31",
+          "scope": null,
+          "as_of": null,
+          "market_date": null
+        },
+        "source_manifest": {
+          "digests_path": "digests.json",
+          "digests_sha256": "6a00e03d44e5f4a5a53424c16bd3d3e1fa431162384a23a446cccad05120c4e1",
+          "manifest_pdf_checks": [
+            {
+              "path": "documents/document-0000.pdf",
+              "verified": true
+            },
+            {
+              "path": "documents/document-0001.pdf",
+              "verified": true
+            }
+          ],
+          "source_bytes_path": "source-bytes.json",
+          "source_bytes_sha256": "63c9dbf033aa9facbb7408c19994893ffcd434eb63a05000840de86d171b31cc",
+          "documents": [
+            {
+              "document_id": "IHCL-IAR-FY2026",
+              "path": "documents/document-0000.pdf",
+              "declared_sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+              "declared_bytes": 29439451,
+              "verified": true
+            },
+            {
+              "document_id": "IHCL-IAR-FY2025",
+              "path": "documents/document-0001.pdf",
+              "declared_sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+              "declared_bytes": 43663104,
+              "verified": true
+            }
+          ]
+        },
+        "identity_candidate": null,
+        "market_data": {},
+        "bvps_candidate": null,
+        "statement_row": null,
+        "unsupported_non_bvps_metrics": {},
+        "exceptions": [
+          "AS_OF_MISSING_OR_INVALID",
+          "BVPS_DATASET_UNAVAILABLE",
+          "CALENDAR_UNAVAILABLE",
+          "CORPORATE_ACTIONS_COVERAGE_UNVERIFIED",
+          "IDENTITY_LISTING_MAP_UNAVAILABLE",
+          "MARKET_DATA_UNAVAILABLE",
+          "MARKET_DATE_MISSING_OR_INVALID",
+          "PERIODS_UNAVAILABLE",
+          "PERIOD_MISSING_OR_INVALID"
+        ],
+        "interpretation": "Caller claims and local byte checks only; not source authentication or compiler admission.",
+        "status": "WITHHELD"
+      },
+      "exceptions": [
+        "AS_OF_MISSING_OR_INVALID",
+        "BVPS_DATASET_UNAVAILABLE",
+        "CALENDAR_UNAVAILABLE",
+        "CORPORATE_ACTIONS_COVERAGE_UNVERIFIED",
+        "IDENTITY_LISTING_MAP_UNAVAILABLE",
+        "MARKET_DATA_UNAVAILABLE",
+        "MARKET_DATE_MISSING_OR_INVALID",
+        "PERIODS_UNAVAILABLE",
+        "PERIOD_MISSING_OR_INVALID"
+      ],
+      "interpretation": "Byte matching and schema translation only; issuer, scope, rights, completeness and source authenticity remain unverified."
+    },
+    "document_anchor": {
+      "path": {
+        "result": "MATCH",
+        "intake_claim": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+        "identity_claim": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+        "intake_locator": "documents[intakeId=IHCL-IAR-FY2026].archivePath",
+        "identity_locator": "documentUnderTest.path"
+      },
+      "sha256": {
+        "result": "MATCH",
+        "intake_claim": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+        "identity_claim": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+        "intake_locator": "documents[intakeId=IHCL-IAR-FY2026].declaredSha256",
+        "identity_locator": "documentUnderTest.sha256"
+      },
+      "bytes": {
+        "result": "MATCH",
+        "intake_claim": 29439451,
+        "identity_claim": 29439451,
+        "intake_locator": "documents[intakeId=IHCL-IAR-FY2026].declaredBytes",
+        "identity_locator": "documentUnderTest.bytes"
+      },
+      "identity_source_intake_id": {
+        "result": "MATCH",
+        "selected_document_id": "IHCL-IAR-FY2026",
+        "intake_claim": "IHCL-IAR-FY2026",
+        "intake_locator": "issuer.identitySourceIntakeId"
+      },
+      "actual_bytes_match_intake": true,
+      "computed_sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "computed_bytes": 29439451,
+      "identity_source_pages": 348,
+      "intake_source_locator": "348 pages; financial statements pp. 217-348"
+    },
+    "identity_claim_comparisons": {
+      "legalName": {
+        "result": "MATCH",
+        "intake_claim": "The Indian Hotels Company Limited",
+        "identity_claim": "The Indian Hotels Company Limited",
+        "intake_locator": "issuer.legalName",
+        "identity_locator": "claimedIdentity.legalName",
+        "verification_record_claims": {
+          "legalName": {
+            "status": "VERIFIED",
+            "pages": 223,
+            "firstPages": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "verification_locators": [
+          "internalVerification.legalName"
+        ],
+        "verification_value_results": [],
+        "verification_evidence": "RECORD_CLAIM_ONLY"
+      },
+      "cin": {
+        "result": "MATCH",
+        "intake_claim": "L74999MH1902PLC000183",
+        "identity_claim": "L74999MH1902PLC000183",
+        "intake_locator": "issuer.cin",
+        "identity_locator": "claimedIdentity.cin",
+        "verification_record_claims": {
+          "cin": {
+            "status": "VERIFIED",
+            "value": "L74999MH1902PLC000183",
+            "pages": [
+              94,
+              101,
+              106,
+              247,
+              341,
+              343
+            ],
+            "structure": {
+              "listingFlag": "L",
+              "industryCode": "74999",
+              "stateCode": "MH",
+              "incorporationYear": "1902",
+              "ownershipClass": "PLC",
+              "registrationNumber": "000183",
+              "decodesTo": "a listed (L) company registered in Maharashtra (MH) in 1902 as a public limited company (PLC)"
+            }
+          }
+        },
+        "verification_locators": [
+          "internalVerification.cin"
+        ],
+        "verification_value_results": [
+          "MATCH"
+        ],
+        "verification_evidence": "RECORD_CLAIM_ONLY"
+      },
+      "isin": {
+        "result": "UNVERIFIED",
+        "intake_claim": null,
+        "identity_claim": "INE053A01029",
+        "intake_locator": "issuer.isin",
+        "identity_locator": "claimedIdentity.isin",
+        "verification_record_claims": {
+          "isin": {
+            "status": "VERIFIED",
+            "value": "INE053A01029",
+            "pages": [
+              94
+            ]
+          }
+        },
+        "verification_locators": [
+          "internalVerification.isin"
+        ],
+        "verification_value_results": [
+          "MATCH"
+        ],
+        "verification_evidence": "RECORD_CLAIM_ONLY"
+      },
+      "lei": {
+        "result": "MATCH",
+        "intake_claim": "33580076CH5SBY5HWA22",
+        "identity_claim": "33580076CH5SBY5HWA22",
+        "intake_locator": "issuer.lei",
+        "identity_locator": "claimedIdentity.lei",
+        "verification_record_claims": {
+          "leiShape": {
+            "status": "VERIFIED_STRUCTURALLY",
+            "value": "33580076CH5SBY5HWA22",
+            "length": 20,
+            "reservedDigits": "00",
+            "entityIdentifier": "76CH5SBY5HWA",
+            "checkDigits": {
+              "stated": "22",
+              "computed": "22",
+              "match": true
+            },
+            "algorithm": "ISO 17442 / ISO 7064 MOD 97-10",
+            "note": "a valid checksum proves the string is a well-formed LEI. It proves nothing about whose LEI it is."
+          },
+          "leiInFiling": {
+            "status": "ABSENT",
+            "pages": [],
+            "note": "the LEI appears nowhere in the 348-page annual report, so the filing corroborates the CIN and ISIN but not the LEI"
+          }
+        },
+        "verification_locators": [
+          "internalVerification.leiShape",
+          "internalVerification.leiInFiling"
+        ],
+        "verification_value_results": [
+          "MATCH"
+        ],
+        "verification_evidence": "UNVERIFIED"
+      }
+    },
+    "governed_issuer_comparisons": {
+      "legalName": {
+        "result": "MATCH",
+        "intake_claim": "The Indian Hotels Company Limited",
+        "identity_claim": "The Indian Hotels Company Limited",
+        "intake_locator": "issuer.legalName",
+        "identity_locator": "governedIdentity.issuer.legalName"
+      },
+      "sector": {
+        "result": "MATCH",
+        "intake_claim": "Hospitality",
+        "identity_claim": "Hospitality",
+        "intake_locator": "issuer.sector",
+        "identity_locator": "governedIdentity.issuer.sector"
+      },
+      "subSegment": {
+        "result": "MATCH",
+        "intake_claim": "owned-leased-managed",
+        "identity_claim": "owned-leased-managed",
+        "intake_locator": "issuer.subSegment",
+        "identity_locator": "governedIdentity.issuer.subSegment"
+      },
+      "businessModel": {
+        "result": "MATCH",
+        "intake_claim": "owned",
+        "identity_claim": "owned",
+        "intake_locator": "issuer.businessModel",
+        "identity_locator": "governedIdentity.issuer.businessModel"
+      },
+      "reportingCurrency": {
+        "result": "MATCH",
+        "intake_claim": "INR",
+        "identity_claim": "INR",
+        "intake_locator": "issuer.reportingCurrency",
+        "identity_locator": "governedIdentity.issuer.reportingCurrency"
+      },
+      "lei": {
+        "result": "MATCH",
+        "intake_claim": "33580076CH5SBY5HWA22",
+        "identity_claim": "33580076CH5SBY5HWA22",
+        "intake_locator": "issuer.lei",
+        "identity_locator": "governedIdentity.issuer.lei"
+      },
+      "leiSourceUrl": {
+        "result": "MISMATCH",
+        "intake_claim": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+        "identity_claim": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+        "intake_locator": "issuer.leiSourceUrl",
+        "identity_locator": "governedIdentity.issuer.leiSourceUrl"
+      },
+      "leiVerifiedAt": {
+        "result": "MISMATCH",
+        "intake_claim": "2026-12-04",
+        "identity_claim": "2026-12-07",
+        "intake_locator": "issuer.leiVerifiedAt",
+        "identity_locator": "governedIdentity.issuer.leiVerifiedAt"
+      },
+      "leiVerifiedBy": {
+        "result": "MISMATCH",
+        "intake_claim": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+        "identity_claim": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy record, LOU 335800FVH4MOKZS9VH40, archived with SHA-256",
+        "intake_locator": "issuer.leiVerifiedBy",
+        "identity_locator": "governedIdentity.issuer.leiVerifiedBy"
+      },
+      "cin": {
+        "result": "MATCH",
+        "intake_claim": "L74999MH1902PLC000183",
+        "identity_claim": "L74999MH1902PLC000183",
+        "intake_locator": "issuer.cin",
+        "identity_locator": "governedIdentity.issuer.cin"
+      },
+      "registeredOffice": {
+        "result": "MATCH",
+        "intake_claim": "Mandlik House, Mandlik Road, Mumbai",
+        "identity_claim": "Mandlik House, Mandlik Road, Mumbai",
+        "intake_locator": "issuer.registeredOffice",
+        "identity_locator": "governedIdentity.issuer.registeredOffice"
+      },
+      "identitySourceIntakeId": {
+        "result": "MATCH",
+        "intake_claim": "IHCL-IAR-FY2026",
+        "identity_claim": "IHCL-IAR-FY2026",
+        "intake_locator": "issuer.identitySourceIntakeId",
+        "identity_locator": "governedIdentity.issuer.identitySourceIntakeId"
+      }
+    },
+    "filing_isin_comparison": {
+      "claim_file": {
+        "path": "handoff/banking-v3-blueprint/local-sidecar/ihcl-filing-isin-claims.json",
+        "sha256": "cab4831ba15b6a7e1cd776b7f7b19b8e3f78ebfa35bf8d32a9bcda2f5a7d87d1"
+      },
+      "claim": {
+        "schema": "HOSP-FILING-ISIN-CLAIMS-V1",
+        "issuer_cin": "L74999MH1902PLC000183",
+        "isin": "INE053A01029",
+        "scope_claim": "Equity Shares",
+        "sources": [
+          {
+            "document_id": "IHCL-IAR-FY2026",
+            "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+            "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+            "pdf_page": 94,
+            "locator": "Identification Number (ISIN) in NSDL and CDSL",
+            "isin": "INE053A01029"
+          },
+          {
+            "document_id": "IHCL-IAR-FY2025",
+            "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+            "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+            "pdf_page": 76,
+            "locator": "Dematerialization of Shares and Liquidity",
+            "isin": "INE053A01029"
+          }
+        ]
+      },
+      "comparison": {
+        "issuer_cin": "MATCH",
+        "identity_cin": "MATCH",
+        "identity_isin": "MATCH",
+        "verification_isin": "MATCH"
+      },
+      "source_comparisons": [
+        {
+          "source_claim": {
+            "document_id": "IHCL-IAR-FY2026",
+            "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+            "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+            "pdf_page": 94,
+            "locator": "Identification Number (ISIN) in NSDL and CDSL",
+            "isin": "INE053A01029"
+          },
+          "claim_isin": "MATCH",
+          "intake_path": "MATCH",
+          "intake_sha256": "MATCH",
+          "rehash_sha256": "MATCH",
+          "byte_check": "MATCH",
+          "locator": "PRESENT_NOT_INDEPENDENTLY_CHECKED",
+          "result": "MATCH"
+        },
+        {
+          "source_claim": {
+            "document_id": "IHCL-IAR-FY2025",
+            "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+            "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+            "pdf_page": 76,
+            "locator": "Dematerialization of Shares and Liquidity",
+            "isin": "INE053A01029"
+          },
+          "claim_isin": "MATCH",
+          "intake_path": "MATCH",
+          "intake_sha256": "MATCH",
+          "rehash_sha256": "MATCH",
+          "byte_check": "MATCH",
+          "locator": "PRESENT_NOT_INDEPENDENTLY_CHECKED",
+          "result": "MATCH"
+        }
+      ],
+      "result": "MATCH",
+      "evidence_status": "UNVERIFIED",
+      "interpretation": "MATCH compares supplied claims and hashes only; page text, authenticity, listing identity and LEI-to-ISIN binding are not verified."
+    },
+    "identity_source_references": {
+      "document_under_test": {
+        "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+        "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+        "bytes": 29439451,
+        "pages": 348
+      },
+      "external_verification": {
+        "status": "PERFORMED_VIA_GLEIF",
+        "reason": "The four originally supplied sources remain unreachable. External corroboration was instead obtained from the GLEIF Golden Copy LEI record, archived with its SHA-256 under sources/gleif/.",
+        "sources": [
+          {
+            "id": "SRC-1",
+            "name": "Bloomberg LEI Registry",
+            "url": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+            "wouldEstablish": "LEI ↔ legal name",
+            "attemptedOn": "2026-12-04",
+            "result": "ECONNRESET at TLS connect",
+            "bytesObtained": 0,
+            "archived": false,
+            "status": "SOURCE_UNREACHABLE",
+            "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+          },
+          {
+            "id": "SRC-2",
+            "name": "IHCL published application form",
+            "url": "https://investor.ihcltata.com/files/Application_Form.pdf",
+            "wouldEstablish": "CIN ↔ LEI co-printed",
+            "attemptedOn": "2026-12-04",
+            "result": "ECONNRESET at TLS connect",
+            "bytesObtained": 0,
+            "archived": false,
+            "status": "SOURCE_UNREACHABLE",
+            "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+          },
+          {
+            "id": "SRC-3",
+            "name": "IHCL FY2025-26 BRSR",
+            "url": "https://ir.ihcltata.com/ihcl-brsr-fy-2025-26.pdf",
+            "wouldEstablish": "CIN ↔ LEI co-printed",
+            "attemptedOn": "2026-12-04",
+            "result": "ECONNRESET at TLS connect",
+            "bytesObtained": 0,
+            "archived": false,
+            "status": "SOURCE_UNREACHABLE",
+            "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+          },
+          {
+            "id": "SRC-4",
+            "name": "SEC EDGAR cross-reference",
+            "url": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626010064/primary_doc.xml",
+            "wouldEstablish": "independent registry corroboration",
+            "attemptedOn": "2026-12-04",
+            "result": "ECONNRESET at TLS connect",
+            "bytesObtained": 0,
+            "archived": false,
+            "status": "SOURCE_UNREACHABLE",
+            "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+          }
+        ],
+        "consequence": "LEI <-> legal name and LEI <-> CIN are now corroborated by a published, dated, hashed registry record. LEI <-> ISIN remains unverified. The corroboration is the managing LOU's assertion, published by GLEIF, that it validated the LEI against the MCA using CIN L74999MH1902PLC000183. It is NOT independent MCA verification and NOT independent corroboration of Bloomberg.",
+        "gleifRecord": {
+          "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+          "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+          "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+          "bytes": 3094,
+          "retrievedAt": "2026-12-07",
+          "goldenCopyPublishDate": "2026-12-07",
+          "custody": "CUSTODY_VERIFIED"
+        }
+      },
+      "cross_reference": {
+        "cinMatchesFiling": true,
+        "isinMatchesFiling": true,
+        "nameMatchesFiling": true,
+        "leiMatchesFiling": false,
+        "leiBindsToCin": true,
+        "leiBindsToIsin": false,
+        "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is not printed anywhere in that filing. The LEI is now bound to the CIN by an external registry record (GLEIF Golden Copy 2026-12-07, LOU 335800FVH4MOKZS9VH40), whose validation authority is the MCA (RA000394). That binding rests on the LOU's assertion, not on a second validation of the LOU by GLEIF and not on a direct read of the MCA register."
+      },
+      "status_by_question": [
+        {
+          "question": "Is the entity the documents say it is?",
+          "answer": "ESTABLISHED",
+          "basis": "legal name, CIN and ISIN all verified against the archived filing; LEI is well-formed",
+          "doesNotMean": "that the LEI belongs to this entity on the authority of the MCA directly. The LEI-to-CIN binding is now externally corroborated by a registry record, but that record carries the LOU's assertion, not an MCA attestation."
+        },
+        {
+          "question": "Is the LEI verified against a registrar?",
+          "answer": "NOT VERIFIED",
+          "basis": "all four supplied sources unreachable; zero bytes obtained",
+          "doesNotMean": "that the LEI is wrong — it means nobody looked"
+        },
+        {
+          "question": "Is the issuer observation-qualified?",
+          "answer": "NO",
+          "basis": "one fiscal year, three of nine inputs, no observation record",
+          "doesNotMean": "nothing; it means the observation pipeline has not run on this issuer"
+        },
+        {
+          "question": "Is the issuer certified or registered?",
+          "answer": "NO",
+          "basis": "no EngineRegistryEntryV3, no CERTIFIED_ENGINES_V3, gate NOT ENTERED, W-R4 open",
+          "doesNotMean": "nothing; certification is a separate gate that has not been approached"
+        }
+      ],
+      "record_digest_claim": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
+    },
+    "exceptions": [
+      "AS_OF_MISSING_OR_INVALID",
+      "BVPS_DATASET_UNAVAILABLE",
+      "CALENDAR_UNAVAILABLE",
+      "CORPORATE_ACTIONS_COVERAGE_UNVERIFIED",
+      "IDENTITY_CLAIM_MISMATCH",
+      "IDENTITY_CLAIM_UNVERIFIED",
+      "IDENTITY_LISTING_MAP_UNAVAILABLE",
+      "MARKET_DATA_UNAVAILABLE",
+      "MARKET_DATE_MISSING_OR_INVALID",
+      "PERIODS_UNAVAILABLE",
+      "PERIOD_MISSING_OR_INVALID"
+    ],
+    "interpretation": "Exact comparison of recorded claims only. Record verification labels, source hashes and locators are not independently authenticated. No identity, action, market or readiness state is promoted."
+  },
+  "personal_card_path": "handoff/banking-v3-blueprint/local-sidecar/ihcl_sidecar_card.json",
+  "personal_card_artifacts_as_supplied": [
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\_sources\\EQUITY_L.csv",
+      "source_type": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:41",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 188103,
+      "expected_size_bytes": 188103,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    },
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\_sources\\BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "source_type": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:42",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 871851,
+      "expected_size_bytes": 871851,
+      "hash_and_size_ok": true,
+      "notes": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV"
+    },
+    {
+      "artifact_id": "2",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+      "source_type": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:42",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 859726,
+      "expected_size_bytes": 859726,
+      "hash_and_size_ok": true,
+      "notes": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV"
+    },
+    {
+      "artifact_id": "3",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\Exchange_Trading_Calendar_2026.pdf",
+      "source_type": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:43",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 176256,
+      "expected_size_bytes": 176256,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf"
+    },
+    {
+      "artifact_id": "5",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\IHCL_FY2026_Periods_BVPS_Source.pdf",
+      "source_type": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_11052026173116_OutcomeofBM.pdf",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T14:43:44",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 11370143,
+      "expected_size_bytes": 11370143,
+      "hash_and_size_ok": true,
+      "notes": "https://nsearchives.nseindia.com/corporate/bakhtawar_irani_tajhotels_com_11052026173116_OutcomeofBM.pdf"
+    },
+    {
+      "artifact_id": "1",
+      "relative_path": "handoff\\consumer-e06-2026-12-13\\reviews\\IHCL_BSE_NSE_Listing_Window_2026.csv",
+      "source_type": "derived from EQUITY_L.csv and BSE bhavcopies",
+      "declared_date": "2026-12-24",
+      "capture_date": "2026-12-25T15:19:00",
+      "status": "retrieved_later",
+      "exists": true,
+      "actual_size_bytes": 342,
+      "expected_size_bytes": 342,
+      "hash_and_size_ok": true,
+      "notes": "covered_from / covered_through not asserted; BSE evidence is bhavcopy rows, not the BSE scrip master"
+    }
+  ],
+  "personal_card_caveats_as_supplied": [
+    "2026-03-31 is a trading holiday per NSE calendar PDF page 1; use 2026-03-30 bhavcopy for reference.",
+    "2026-12-25 is a holiday/capture date; 2026-12-24 bhavcopy is the latest prior session in manifest.",
+    "BVPS / period-row extraction from IHCL_FY26_Results_20260511.pdf remains unparsed (display as N/A, do not block)."
+  ],
+  "interpretation": "The document adapter invokes the shared wrapper. Identity comparisons and personal artifact claims are retained alongside its report, not promoted into a listing map, BVPS, or compiler input. Dates and retrieved_later labels are claims; no source authentication or readiness is implied."
+}
