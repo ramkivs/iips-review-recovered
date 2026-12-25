@@ -1,6 +1,17 @@
 # W10 — Telecom Acceptance-Suite Gap Note (`sector.telecom`, IES-016) — 2026-12-24
 
-**Status: GAP NOTE (interim sufficiency record). Owner decision batch of 2026-12-24; single-user release
+> **Status: CLOSED (2026-12-24; doc-hygiene reconciled 2026-12-25).** The gap recorded in §§1–6
+> below is **historical** and was discharged the same day in §7: `iips-platform/tests/regression/telecom-acceptance.test.ts`
+> exists on `main` and passes **`26/26` tests (`7` `describe` suites + `1` top-level `test`, `0` failed)**.
+> The five interim AMBER rows (`TL-001`, `TL-003`, `TL-004`, `TL-006`, `TL-008`) moved **AMBER → GREEN**;
+> `TL-002` (`EV-1` admitted `9/9`) and `TL-005` (`PA-B4-QUAL-01` versioned `v2.0.0`/`v3.0.0` `51-A`)
+> moved **RED → GREEN** in the reconciliation ledger (`docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md`);
+> `TL-007` is `DECLARED_UNUSED` on `v3.0.0` (`v1.0.0` retains its frozen read). Raw `E-06` corpus
+> custody lives on `origin/evidence/telecom-intake-raw` (`fb5afa5a066bd4c88d89fbe332da46a6c9cc7503`,
+> `18` raw blobs); see `evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/ledger.json` for
+> remaining non-doc admission gates (`TL-005` opt-in config, `IDEA` W07 gross-debt extraction, zero-NA guard).
+
+**Original note header (retained verbatim for audit trail):** GAP NOTE (interim sufficiency record). Owner decision batch of 2026-12-24; single-user release
 gates — passing tests, fail-closed missing-metric handling, clean versioned contracts. No committee
 sign-off is required or implied.**
 
@@ -92,8 +103,8 @@ gap **DF**.
 
 ## 7. Outcome (2026-12-24, same act)
 
-- **Suite written:** `iips-platform/tests/regression/telecom-acceptance.test.ts` — 8 suites /
-  26 tests, green, wired automatically by the `tests/regression/*.test.ts` runner glob. §3's
+- **Suite written:** `iips-platform/tests/regression/telecom-acceptance.test.ts` — `7` `describe` suites + `1` top-level `test` (`8` TAP entries) /
+  `26` tests, **26/26 green** (re-verified `2026-12-25`), wired automatically by the `tests/regression/*.test.ts` runner glob. §3's
   assertion list is implemented (TL-006 first), plus the §4 v1 replay pins (68.4 / Accumulate,
   TL-007 band moves) and the §5 RED/AMBER contract pins.
 - **Gap `DF` closed:** every engine now has a sector acceptance suite (materials 2026-12-22,

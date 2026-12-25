@@ -5,7 +5,7 @@
   "pr": 930,
   "mode": "ADDITIVE_FAIL_CLOSED_LEDGER_NO_V5_BUILD",
   "files": {
-    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/README.md": "sha256:e9b3710d2b57a230af1fadf30e27fea2102e911b5e464fc9342232b1e4d711c6",
-    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/ledger.json": "sha256:ad0856a0b21d57e25dfe297d51129e7d9d175bdcd83007ba472b40f572bbecd0"
+    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/README.md": "sha256:d39d3dae61321da0bce9a40b47df25c179eadd6f2b7cb83c48c56d73fa3b1e00",
+    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/ledger.json": "sha256:0f7e03c7a4ee48d709a2c10d9dc6b73c4efdf9f67387baaed6d12fd9e4f9c679"
   }
 }
