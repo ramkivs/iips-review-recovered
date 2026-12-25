@@ -1,0 +1,3 @@
+issuer_id,metric_id,value,unit,period_end,statement_scope,source_class,source_ref,observed_at
+IN:CIN:L11101AS1959GOI001148,EM_RESERVE_REPLACEMENT,0.97,RATIO,2024-03-31,STANDALONE,OPERATOR_ENTERED,NRG-L1B-OIL-FY24|evidence/energy-intake-raw@21ef05dd:evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY24.pdf:sha256:89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6:enr-extraction.json,2026-12-25
+IN:CIN:L11101AS1959GOI001148,EM_RESERVE_REPLACEMENT,1.02,RATIO,2026-03-31,STANDALONE,OPERATOR_ENTERED,NRG-L1B-OIL-FY26|evidence/energy-intake-raw@21ef05dd:evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY26.pdf:sha256:cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651:enr-extraction.json,2026-12-25

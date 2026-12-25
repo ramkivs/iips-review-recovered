@@ -1,0 +1,54 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "value": 600.25,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20240328.zip:BhavCopy_NSE_CM_0_0_0_20240328_F_0000.csv:OIL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "value": 386.75,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20250328.zip:BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:OIL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "value": 475.45,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20260330.zip:BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:OIL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "value": 425.5,
+      "currency": "INR",
+      "asOf": "2026-12-21",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv:OIL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "value": 416.3,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:OIL:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}

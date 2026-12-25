@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L11101AS1959GOI001148); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24).",
+  "_custodyFlag": "PA D01 standalone-primary (SS16.575); INR crore as filed. FY25 1:2 bonus issue (shares 1,084.41M -> 1,626.61M). FY24 includes exceptional expense INR 2,362.72 Cr (Service Tax/GST on royalty). OIL-FY25 RRR omitted (comparative-only 0.94 in FY26 AR not promoted). EM_LIFTING_COST_USD_BOE omitted (MISSING).",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "legalName": "Oil India Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "upstream",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Energy staging pack; COALINDIA refused fail-closed, RELIANCE & GAIL pending PA decision."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:OIL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE274J01014",
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "exchange": "NSE",
+      "symbol": "OIL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

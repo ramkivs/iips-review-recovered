@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L23201MH1959GOI011388); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24).",
+  "_custodyFlag": "PA D01 standalone-primary (SS16.575); INR crore as filed. Downstream refining/marketing archetype (UPSTREAM EM_LIFTING_COST & EM_RESERVE_REPLACEMENT N/A, omitted cleanly). CAPEX = PPE/Intangibles purchase + CWIP expenditure. FY25 includes exceptional gain INR 1,838.02 Cr. SHARES_OUTSTANDING uses standalone EPS weighted shares (13,771,560,699 excl. treasury).",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "legalName": "Indian Oil Corporation Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "downstream",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE242A01010",
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Energy staging pack; COALINDIA refused fail-closed, RELIANCE & GAIL pending PA decision."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:IOC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE242A01010",
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "exchange": "NSE",
+      "symbol": "IOC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}
