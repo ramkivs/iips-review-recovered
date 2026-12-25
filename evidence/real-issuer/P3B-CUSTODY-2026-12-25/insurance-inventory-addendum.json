@@ -1,0 +1,181 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Insurance",
+  "recordedAt": "2026-12-25",
+  "onMainFolders": {
+    "life": {
+      "folder": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE",
+      "fileCount": 9,
+      "totalBytes": 495044,
+      "extensions": {
+        ".json": 6,
+        ".txt": 3
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "freeze-signoff-act.json": {
+          "bytes": 2419,
+          "sha256": "sha256:3eee01076e340696e60a528ca5ce6223161b1e3832dc9cd0aed1aec5282c7fa5"
+        },
+        "insurance-intake-request.json": {
+          "bytes": 2553,
+          "sha256": "sha256:1ee3cbd3d02ab013826f8f81aa4765fe6b09880b4400b1dc408733ec7ec3e2d9"
+        },
+        "insurance-intake-spec.json": {
+          "bytes": 6530,
+          "sha256": "sha256:ec87b0210cc7767735db2fbafec59ce047188db5c969a28f7b716722fc6f940f"
+        },
+        "lici-corpus-manifest.json": {
+          "bytes": 11203,
+          "sha256": "sha256:973aace3a2f02b23fbbb096718b439571ba6afd86970f878bccb62b0b7cf9700"
+        },
+        "lici-extraction.json": {
+          "bytes": 19125,
+          "sha256": "sha256:8cbdc5ef43bbda63e1a483704e5ed75bf50408569f15b33d885382df03032231"
+        },
+        "lici_fy24_extracts.txt": {
+          "bytes": 128671,
+          "sha256": "sha256:37261a4c63d062186917162e006a127ec246d29c6cd6c4a3f4388b095d78d2f5"
+        },
+        "lici_fy25_extracts.txt": {
+          "bytes": 137536,
+          "sha256": "sha256:a770712f13e316f54032e9293c3ba0e7620074c6e1b2678f99e817b143008ae5"
+        },
+        "lici_fy26_extracts.txt": {
+          "bytes": 183105,
+          "sha256": "sha256:7dc90dbdbcaa0b770bb74c9f08942fa3f0fb68a7a2bbed2f573a2a722c1e6779"
+        },
+        "raw-push-addendum.json": {
+          "bytes": 3902,
+          "sha256": "sha256:eba29b7f93f5b5a66f7b3df79946a5ba843469b0d106fb482e8dd31c0503634b"
+        }
+      }
+    },
+    "nonLife": {
+      "folder": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE",
+      "fileCount": 10,
+      "totalBytes": 144273,
+      "extensions": {
+        ".json": 7,
+        ".txt": 3
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "freeze-signoff-act.json": {
+          "bytes": 3606,
+          "sha256": "sha256:92cf7d930d2b1b04b2b267e3824bcc9573b6eb64daee71786e0da760fe60d7b9"
+        },
+        "ins-nl-intake-spec.json": {
+          "bytes": 10666,
+          "sha256": "sha256:c1de5ba0b9f138e2bf42239d53d4e6056e17945b41f204eb816d614239a35368"
+        },
+        "ins-nl-intake-worksheet.json": {
+          "bytes": 5878,
+          "sha256": "sha256:c02c85e9a61ce82c902b469dc85fc22e99cc9180d43ff394ff73bafe6d605331"
+        },
+        "insnl-corpus-manifest.json": {
+          "bytes": 11754,
+          "sha256": "sha256:6b607b33e3118259af9519e3faef3f41c835d1533dc7d0c6a0632759664321a1"
+        },
+        "insnl-extraction.json": {
+          "bytes": 12532,
+          "sha256": "sha256:ae92c6b806d6cb3e9b11ba912fd18f393406b23de864a28bfdad47f1cf012387"
+        },
+        "insnl-operator-manifest.json": {
+          "bytes": 2254,
+          "sha256": "sha256:90e6449350974ac6f4bcca678c12c8f56793224a211fba6014516c72564725ec"
+        },
+        "insnl_icicigi_fy24_extracts.txt": {
+          "bytes": 28986,
+          "sha256": "sha256:e084b62ce3686831cfff5f3df3c67a9b0620ef2ed381f9d58160f2dc5e7e538c"
+        },
+        "insnl_icicigi_fy25_extracts.txt": {
+          "bytes": 31981,
+          "sha256": "sha256:cc8016880d74ba7ec6496506d2c42ac246de8b92a1a9edae62cbc9c35037c60c"
+        },
+        "insnl_icicigi_fy26_extracts.txt": {
+          "bytes": 32070,
+          "sha256": "sha256:893e0641ab0f37d5bb393895b5df7cea0f1a4ed457f94938f0bec050a4d44f20"
+        },
+        "raw-push-addendum.json": {
+          "bytes": 4546,
+          "sha256": "sha256:adb0f1bf496a20b4ffeee149eea2f323f6dfa0867b2fb42af08d3461ee215c37"
+        }
+      }
+    }
+  },
+  "remoteCustodyBranches": {
+    "life": {
+      "branch": "evidence/insurance-life-intake-raw",
+      "tipSha": "9b577559285125db523c09e03fd8ffccaf02b934",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/",
+      "scopedBlobCount": 4,
+      "scopedTotalBytes": 31027973,
+      "scopedPdfCount": 3,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 0,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/Annual Report of the Corporation for FY 2024-25.pdf",
+          "size": 8835857,
+          "gitBlobSha": "c32e76c76ffba0f10040bdab41e14b1b615aa6f4"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/FY26_dhan_lodr_candidate.pdf",
+          "size": 11549718,
+          "gitBlobSha": "f17aa494ab9516a249ecd201133cfc6751b48697"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/LICI_FY24_NSE.pdf",
+          "size": 10640975,
+          "gitBlobSha": "e74686d0370524e39522e387e2fa17aab0b721dc"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/download_manifest.json",
+          "size": 1423,
+          "gitBlobSha": "73c3c4ebff391f3bbef3c9376d67bee7726d3141"
+        }
+      ]
+    },
+    "nonLife": {
+      "branch": "evidence/insurance-nonlife-intake-raw",
+      "tipSha": "99b26c2c8abbd2c5ae489be210e1a693c34eb33d",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/",
+      "scopedBlobCount": 3,
+      "scopedTotalBytes": 52026479,
+      "scopedPdfCount": 3,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 0,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "size": 12384288,
+          "gitBlobSha": "322f82562ff0ff7041c0fcb181633cf96c4fa492"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+          "size": 27611504,
+          "gitBlobSha": "754bf329e51678c14b53e3b6a040a5bb9fd1a024"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf",
+          "size": 12030687,
+          "gitBlobSha": "5eea2403e5b6eb1b375629fe86ea7e0a70d0fe81"
+        }
+      ]
+    }
+  },
+  "findingsAndBlockers": [
+    "Life (LICI): 3 PDFs (29.59 MiB) on remote branch (LICI_FY24_NSE.pdf, Annual Report FY 2024-25.pdf, FY26_dhan_lodr_candidate.pdf \u2014 note candidate filename & non-standardized naming). Status = SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION.",
+    "Non-life (ICICIGI): 3 PDFs (49.62 MiB) on remote branch (FY24-FY26). NL-30 standalone return NOT in any AR and not pushed (zero literal hits; gap flagged fail-closed to freeze). IM-003/IM-004 NOT_APPLICABLE by archetype lock.",
+    "NIACL marked BACKUP_INACTIVE_SS16580 (0 slots created). Status = SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION."
+  ]
+}

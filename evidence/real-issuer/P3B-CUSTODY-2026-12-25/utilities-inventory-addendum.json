@@ -1,0 +1,154 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Utilities",
+  "recordedAt": "2026-12-25",
+  "onMainFolder": {
+    "folder": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE",
+    "fileCount": 16,
+    "totalBytes": 2615534,
+    "extensions": {
+      ".json": 6,
+      ".txt": 10
+    },
+    "lfsPointers": [],
+    "htmlStubs": [],
+    "invalidPdfs": [],
+    "duplicateGroupsCount": 0,
+    "duplicateGroupsSample": {},
+    "smallFileDigests": {
+      "freeze-signoff-act.json": {
+        "bytes": 4017,
+        "sha256": "sha256:ee24fddb0d4ae6141d00f475ad80bf03519e2396e968d3b4b378f361c831cef0"
+      },
+      "raw-push-addendum.json": {
+        "bytes": 3768,
+        "sha256": "sha256:b88cc0b65db684dfb50a2d6db1a9694b695ea69e9437da913bd072b69d9fd20d"
+      },
+      "utl-corpus-manifest.json": {
+        "bytes": 26723,
+        "sha256": "sha256:32cf280aac063bcaffc13f3f838fd5701238867f552941a2731d580588352169"
+      },
+      "utl-extraction.json": {
+        "bytes": 24327,
+        "sha256": "sha256:f0e69cdc26dd26e2b094ad536abaf57f79ab293f16bb4d1bf4431abd1284b5f1"
+      },
+      "utl-jsw-fy23-append.json": {
+        "bytes": 540,
+        "sha256": "sha256:e2ddcac0f3345f64a0b4aaf47d944263c51b3a94d4e78a67ba3c66a776ad14dc"
+      },
+      "utl-operator-manifest.json": {
+        "bytes": 14670,
+        "sha256": "sha256:a715580b66a0e89007fe0db79e67d7c802afd16e49dd5366ecbd2740afcc6de1"
+      },
+      "utl_brsr_tor_fy25_extracts.txt": {
+        "bytes": 20857,
+        "sha256": "sha256:2e82a09310bf01114716e198e1c6ac9117f7038401c0590a7bebfccfbb052762"
+      },
+      "utl_ces_fy24_extracts.txt": {
+        "bytes": 209000,
+        "sha256": "sha256:9d7d42378d9cc1e38a2028d087dcf0624dc6336efd97851841f0d0ccc6a0e52e"
+      },
+      "utl_ces_fy25_extracts.txt": {
+        "bytes": 166415,
+        "sha256": "sha256:67d86b74e73fcecb315bfcd359ec6ac32001a5deba36ae59f0f1b3259efef278"
+      },
+      "utl_ces_fy26_extracts.txt": {
+        "bytes": 269772,
+        "sha256": "sha256:ced7c08475e0d890977e0e9ad176a9396ad3252315ed08d59f78b3197870b64c"
+      },
+      "utl_jsw_fy24_extracts.txt": {
+        "bytes": 252265,
+        "sha256": "sha256:671638e3ec10b66477e91d4317bc2f3cd543142913f876371fab4c2d9f9f2a17"
+      },
+      "utl_jsw_fy25_extracts.txt": {
+        "bytes": 283704,
+        "sha256": "sha256:7ff417050b76afe93e374fd68b60943821dafe078394429f8f9762a8e25efd99"
+      },
+      "utl_jsw_fy26_extracts.txt": {
+        "bytes": 500924,
+        "sha256": "sha256:e3205c59dc8ff7e3c59602e7a309c15c389bf0498a3028af9f1ba57a29f5290d"
+      },
+      "utl_tor_fy24_extracts.txt": {
+        "bytes": 347395,
+        "sha256": "sha256:1a6916a9175c65305aa25a8eb7ce66dc553a10893a40361be7eb38590835c8b2"
+      },
+      "utl_tor_fy25_extracts.txt": {
+        "bytes": 214230,
+        "sha256": "sha256:e49906a6f1196c1ed7ed2daf4a9e167f9b43b2b7e615ec4e23ad01f3de01bfc8"
+      },
+      "utl_tor_fy26_extracts.txt": {
+        "bytes": 276927,
+        "sha256": "sha256:2e8ccec0fa75bad0da872261a6c79a8b983cd1d85845ccebbd67cd51256b7f46"
+      }
+    }
+  },
+  "remoteCustodyBranch": {
+    "branch": "evidence/utilities-intake-raw",
+    "tipSha": "24e2d4504421d2a161d98dcb5e43ef049ad1de85",
+    "scopedPrefix": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/",
+    "scopedBlobCount": 10,
+    "scopedTotalBytes": 125263835,
+    "scopedPdfCount": 10,
+    "scopedHtmlCount": 0,
+    "scopedZipCount": 0,
+    "scopedBlobs": [
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-BRSR-TOR-FY25.pdf",
+        "size": 1109293,
+        "gitBlobSha": "8303125b4925a1cf6b10f2cb94e2c30dee3accdf"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY24.pdf",
+        "size": 6856714,
+        "gitBlobSha": "a94141d57f5e6e19a2c64544a7db2f0afc8f8145"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY25.pdf",
+        "size": 18133296,
+        "gitBlobSha": "de6efaa8f31ace0c56fe84909732003b0dff28bb"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY26.pdf",
+        "size": 16917908,
+        "gitBlobSha": "e3456257715c6c2f9f501f7ec6aea6053e7f50e9"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY24.pdf",
+        "size": 7972249,
+        "gitBlobSha": "fc2d2e8fbe3162fc180d7379c35e9e0dc5f3cf90"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY25.pdf",
+        "size": 19393444,
+        "gitBlobSha": "7071b3903fc79a463175f3cce5bd633c6fc73a28"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY26.pdf",
+        "size": 5329039,
+        "gitBlobSha": "8614ba54c06a10e6ddf3d88106100f78cfa989e8"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY24.pdf",
+        "size": 15826508,
+        "gitBlobSha": "2be43704e88da21b9da438a1d59e4ee96a842ce6"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY25.pdf",
+        "size": 16989558,
+        "gitBlobSha": "a266612ac9f59612594761b7f68d00b55d802eba"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY26.pdf",
+        "size": 16735826,
+        "gitBlobSha": "fa014fb8a5ebaefb496cd018187d4e013b31f314"
+      }
+    ]
+  },
+  "manifestDigest": "sha256:32cf280aac063bcaffc13f3f838fd5701238867f552941a2731d580588352169",
+  "findingsAndBlockers": [
+    "RAW CORPUS ON REMOTE BRANCH: 10 PDFs (119.46 MiB) \u2014 Torrent (FY24-FY26 + UTL-BRSR-TOR-FY25.pdf BRSR report), CESC (FY24-FY26), JSW Energy/IPP (FY24-FY26).",
+    "BRSR FILE PRESENT: UTL-BRSR-TOR-FY25.pdf (1,109,293 B) is a BRSR sustainability report (no financial statements).",
+    "DISCLOSURE GAP (UT-001 SAIDI): no numeric SAIDI values printed in any attached PDF; both GERC regulator tariff filing slots returned 404_NOT_FOUND.",
+    "Freeze status: SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION."
+  ]
+}

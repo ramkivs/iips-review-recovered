@@ -1,0 +1,212 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Energy",
+  "recordedAt": "2026-12-25",
+  "onMainFolder": {
+    "folder": "evidence/real-issuer/W11-EV-ENERGY-INTAKE",
+    "fileCount": 620,
+    "totalBytes": 216579831,
+    "extensions": {
+      ".json": 35,
+      ".pdf": 10,
+      ".png": 18,
+      ".txt": 556,
+      ".zip": 1
+    },
+    "lfsPointers": [
+      {
+        "path": "raw/67184500312.pdf",
+        "bytes": 133,
+        "pointerText": "version https://git-lfs.github.com/spec/v1\noid sha256:483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17\nsize 17337753"
+      },
+      {
+        "path": "raw/NRG-L1-ONG-FY21.pdf",
+        "bytes": 134,
+        "pointerText": "version https://git-lfs.github.com/spec/v1\noid sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d\nsize 256637068"
+      }
+    ],
+    "htmlStubs": [],
+    "invalidPdfs": [
+      {
+        "path": "raw/67184500312.pdf",
+        "bytes": 133,
+        "head": "version https://git-lfs.github.com/spec/v1\noid s"
+      },
+      {
+        "path": "raw/NRG-L1-ONG-FY21.pdf",
+        "bytes": 134,
+        "head": "version https://git-lfs.github.com/spec/v1\noid s"
+      }
+    ],
+    "duplicateGroupsCount": 7,
+    "duplicateGroupsSample": {
+      "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+        "ocr_blobs/OIL-FY21/pages/p376.txt",
+        "ocr_blobs/OIL-FY21/pages/p377.txt",
+        "ocr_blobs/ONG-FY21_probe/p029.txt",
+        "ocr_blobs/ONG-FY21_probe/p038.txt"
+      ],
+      "sha256:88d6258d70545d874a68895fe87122aef5e7b787880ba317f43388bcff482494": [
+        "ocr_blobs/ONG-FY21_probe/p150.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p150.txt"
+      ],
+      "sha256:8230b335e04616aa6662cb147f7858ba5259cfe095c14cf5ee55eb43ec8a1613": [
+        "ocr_blobs/ONG-FY21_probe/p151.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p151.txt"
+      ],
+      "sha256:d063001bc662be31e0cfced9d11f76fbb186e809c7242a338b9953b19d391fae": [
+        "ocr_blobs/ONG-FY21_probe/p152.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p152.txt"
+      ],
+      "sha256:5cd0692bd68ac88f217af0f76dd4110cb563e778d4d26403b706408def104792": [
+        "ocr_blobs/ONG-FY21_probe/p153.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p153.txt"
+      ],
+      "sha256:a666f2ca7785d6cad9027042cf616a3b7d3b8a02d15b5d79d716e8fa604824eb": [
+        "ocr_blobs/ONG-FY21_probe/p154.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p154.txt"
+      ],
+      "sha256:babd4a714077b51a08ef93b85aa9dfc9d407ec5c62072220d6853cb08bcb44f8": [
+        "ocr_blobs/ONG-FY21_probe/p155.txt",
+        "ocr_blobs/ONG-FY21_scout_146_220/p155.txt"
+      ]
+    },
+    "smallFileDigests": null
+  },
+  "onMainRawArchives": [
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/67184500312.pdf",
+      "bytes": 133,
+      "sha256": "sha256:c1115b6a1c4aee2bc7f09f34da683d12954e921b94d268b678dc5410a6ba39e4",
+      "kind": "LFS_POINTER"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf",
+      "bytes": 134,
+      "sha256": "sha256:ff0db4f35b3de4a4f7e91db9adde690f80640e01c55d47c50fb931ca8f4671a9",
+      "kind": "LFS_POINTER"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY22.pdf",
+      "bytes": 25816741,
+      "sha256": "sha256:bb65e0c746f492e932c759d63d339af39a4ea9d2e7c8f9e52111292a18370379",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY23.pdf",
+      "bytes": 17123164,
+      "sha256": "sha256:fa0649cda5c52e48bb164e84d3f794613b88fe992c4669bd6d786e257917c424",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY21.pdf",
+      "bytes": 10209904,
+      "sha256": "sha256:5de708516edfaebd966f4c44cf78d33dbe43ac515ce78072634bfcac97094b54",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY22.pdf",
+      "bytes": 19175084,
+      "sha256": "sha256:cd01458af40aebd3220ac1ef94e33d5ac1efed02165067681a6a046970fd32dd",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY23.pdf",
+      "bytes": 5615501,
+      "sha256": "sha256:c3ed786f5b1921997feaf3273d74e0938c1636e64e2e57caea65e6a0cca3cc33",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-R1-HOEC-FY26-CORR.pdf",
+      "bytes": 168603,
+      "sha256": "sha256:c7a1b3952abc9aa0f55b391c25e9ae305bcfdfe246595647f18a0b656e53c818",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-R1-HOEC-FY26.pdf",
+      "bytes": 8520792,
+      "sha256": "sha256:cb6a9549c9586062bc3be1ff0a1ea0a43fde1d5f16e02eeaa0ccd7100331b189",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-R2-HOEC-FY25.pdf",
+      "bytes": 52094567,
+      "sha256": "sha256:04564b9d1291af5160eff013a7b1df94dcdef7e502bd9d431a60a05efd465fbb",
+      "kind": "PDF"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/cm31MAR2020bhav.csv.zip",
+      "bytes": 67328,
+      "sha256": "sha256:4c0db14d6cf4fe218dff20074d086886d93ba85a8c3ad803412fb1275a8b891b",
+      "kind": "ZIP"
+    }
+  ],
+  "remoteCustodyBranch": {
+    "branch": "evidence/energy-intake-raw",
+    "tipSha": "21ef05ddbbe5463297cbf25b007664a0ca47838e",
+    "scopedPrefix": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/",
+    "scopedBlobCount": 9,
+    "scopedTotalBytes": 177104012,
+    "scopedPdfCount": 9,
+    "scopedHtmlCount": 0,
+    "scopedZipCount": 0,
+    "scopedBlobs": [
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY24.pdf",
+        "size": 20060120,
+        "gitBlobSha": "384f548e5cd6452b51b97d3481befbf29bd370b5"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY25.pdf",
+        "size": 6499254,
+        "gitBlobSha": "e65b20c74c4615ad7654b7941f1ffb96e46aaca9"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY26.pdf",
+        "size": 16249022,
+        "gitBlobSha": "0ae641b956f51bfe561574c073928689d68182d5"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY24.pdf",
+        "size": 11541783,
+        "gitBlobSha": "b29be26c5fbc5fb7e4afcfb13320fcbd037af3ce"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY25.pdf",
+        "size": 6535251,
+        "gitBlobSha": "1be98fb734447f98628f93b141279315bc9fbdcb"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1B-OIL-FY26.pdf",
+        "size": 19897572,
+        "gitBlobSha": "6c49c9db69ae89a1a733e1fd0558c87b0d30d21e"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY24.pdf",
+        "size": 24107110,
+        "gitBlobSha": "044557d4bef43f3ac9dd455ed10bfa59330c8182"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY25.pdf",
+        "size": 45935321,
+        "gitBlobSha": "41bfe9808c1ed2f068ccdf14da3694e8278e7707"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L2A-IOC-FY26.pdf",
+        "size": 26278579,
+        "gitBlobSha": "163ff4fd409d9f6e373980f59d12a855d960727d"
+      }
+    ]
+  },
+  "manifestDigest": "sha256:c78685eaa5d1510eeed0835d25208aa58319920e8e874df332d5841c966cf8bc",
+  "rawManifestDigest": "sha256:153975dc53166f60535dc017c0a47c9174996a7dffcb67e059c5b820bb73c19f",
+  "findingsAndBlockers": [
+    "LFS POINTER STUBS ON MAIN: raw/67184500312.pdf (133 B -> oid sha256:483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17, real size 17,337,753 B) and raw/NRG-L1-ONG-FY21.pdf (134 B -> oid sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d, real size 256,637,068 B). Neither is hydrated locally.",
+    "VOGL CUSTODY HOLD: NRG-L1C-VOGL-FY26 status = FAIL_CUSTODY_HOLD (demerger effective 2026-05-01, listed 2026-06-15, no 2026-03-31 close, discontinued MALCO ops; routed to HOEC reserves R1-R3).",
+    "QUARANTINED ISSUERS: COALINDIA REFUSED_FAIL_CLOSED (no mining segment in governed enum); RELIANCE PENDING_PA_DECISION (conglomerate segment governance undecided); GAIL quarantined.",
+    "OCR ARTIFACTS ON MAIN: 556 .txt OCR blobs + 18 .png images (206.55 MiB total); 7 duplicate SHA-256 groups including 4 zero-byte empty files (ocr_blobs/OIL-FY21/pages/p376.txt, p377.txt, ocr_blobs/ONG-FY21_probe/p029.txt, p038.txt).",
+    "DISCLOSURE GAPS: liftingCost MISSING x6 upstream vintages; OIL-FY25 reserveReplacement NOT_DISCLOSED_IN_VINTAGE; productionGrowth NOT_DISCLOSED x9 vintages.",
+    "Remote branch evidence/energy-intake-raw (21ef05ddbbe5) holds 9 PDFs (ONGC/OIL/IOC FY24-FY26, 168.90 MiB) without the 2 LFS pointer stubs.",
+    "Freeze status: SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION."
+  ]
+}

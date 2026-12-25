@@ -1,0 +1,410 @@
+{
+  "schema": "P3B-DEEPER-HOLDINGS-ADDENDUM/1",
+  "sectors": [
+    "Technology",
+    "Industrials"
+  ],
+  "recordedAt": "2026-12-25",
+  "onMainFolders": {
+    "technology": {
+      "folder": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE",
+      "fileCount": 2,
+      "totalBytes": 137540,
+      "extensions": {
+        ".json": 2
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "technology-extraction.json": {
+          "bytes": 114322,
+          "sha256": "sha256:e0c7e514d941e071b3bc87d373430d70e6a8581254a2a5102265dea58921dad7"
+        },
+        "technology-intake-worksheet.json": {
+          "bytes": 23218,
+          "sha256": "sha256:f402d663ee78bd219a593d52db2a3ce5c6949c3d6cb3d1e4b1f01f24014cba10"
+        }
+      }
+    },
+    "industrials": {
+      "folder": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE",
+      "fileCount": 10,
+      "totalBytes": 123966,
+      "extensions": {
+        ".json": 3,
+        ".md": 7
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "INTAKE-PLAN-ISSUER2-2026-12-23.md": {
+          "bytes": 13771,
+          "sha256": "sha256:144c14b4a23fdd9670c9211fc19819a62172da1b0388a49edb98fd8184f75091"
+        },
+        "PA-DECISION-AND-READ2-PACKAGE-2026-12-23.md": {
+          "bytes": 9134,
+          "sha256": "sha256:8369a6f88cfda9897000a13da48fc803cf043438fe274cdefead92515c5a1a3d"
+        },
+        "PA-DECISION-SIGNOFF-2026-12-24.md": {
+          "bytes": 3827,
+          "sha256": "sha256:00f3e73bee53d53877b61b9aeadcdeb1ab8bae300851d1c55f4d060dc0e7cdb8"
+        },
+        "PA-RULINGS-STAGED-2026-12-23.md": {
+          "bytes": 4442,
+          "sha256": "sha256:ecfd902a794b1d5c06beb53c7a8590788d03c40e0e744262abdc7390cfd38600"
+        },
+        "PR902-RENUMBER-PREP-2026-12-24.md": {
+          "bytes": 7018,
+          "sha256": "sha256:0e25da7ef4f3b3f9b75171be5d1f7828e3fd2622967b3b3a968795a89a67e5f2"
+        },
+        "READ2-HEAD-CHECK-SIEMENS-FY25-FINDING-2026-12-23.md": {
+          "bytes": 8264,
+          "sha256": "sha256:e6474da1bb3e29a2afdca3c7d224eaa2d4f2e77a8e3b03e06d90c45340b0fb85"
+        },
+        "READ2-SIGNOFF-2026-12-23.md": {
+          "bytes": 4158,
+          "sha256": "sha256:19c9b8f85ea01a025dc2639bd1715f04b2307570f9b586e61bc25eedca0f68ab"
+        },
+        "extraction-read1.json": {
+          "bytes": 58009,
+          "sha256": "sha256:5426b17fa4c8401718c0bde969318cbc52d95b6471c9624d9e387d85a7c61110"
+        },
+        "gov-waiver-03-draft-tuples.json": {
+          "bytes": 2009,
+          "sha256": "sha256:4eae67cde193447d827e587683c7791b22bb53b659a0d5f13e2b6ea71b49acc9"
+        },
+        "industrials-intake-worksheet.json": {
+          "bytes": 13334,
+          "sha256": "sha256:d4691c3b38115be689a20a9f5d22f756839d2855d35a1d814f6b45c48ae8d7a3"
+        }
+      }
+    }
+  },
+  "remoteCustodyBranches": {
+    "technology": {
+      "branch": "evidence/technology-intake-raw",
+      "tipSha": "d4a6f5d386fbc58193c33be4f696265964860771",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/",
+      "scopedBlobCount": 32,
+      "scopedTotalBytes": 210496220,
+      "scopedPdfCount": 26,
+      "scopedHtmlCount": 3,
+      "scopedZipCount": 3,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY24_Investor_Release.pdf",
+          "size": 1273217,
+          "gitBlobSha": "cc37840ee35d85464ec15a1ff1e75ae3301b8f7d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY25_Investor_Release.pdf",
+          "size": 1503111,
+          "gitBlobSha": "781d661a84717c43f08658c285173b7d5b709170"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY26_Investor_Release.pdf",
+          "size": 1708774,
+          "gitBlobSha": "4f30f6feed049f7468ae0ea1dcebf67e15f0629f"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+          "size": 3259372,
+          "gitBlobSha": "8809230547639e193643785a60a06a0b66273985"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+          "size": 4474254,
+          "gitBlobSha": "8abe8b33db30ae590a412019453bda68f3293ee6"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+          "size": 3557946,
+          "gitBlobSha": "d7616513943b89e7f000a59316cb8e66cae0a141"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY24.pdf",
+          "size": 32416421,
+          "gitBlobSha": "f6a5dc08c2cec97ad4b4b7fbf7bd38e241f2650f"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY25.pdf",
+          "size": 18399935,
+          "gitBlobSha": "351275b19372b2ce46af3ce3355b063970395eba"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY26.pdf",
+          "size": 16001821,
+          "gitBlobSha": "6c516ef9359b939f2d085775bfcbc070f4ced11e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY24.pdf",
+          "size": 11304000,
+          "gitBlobSha": "59bccc9d1cc83f38b5d2855f8144e2bb022e096d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY25.pdf",
+          "size": 7010611,
+          "gitBlobSha": "0f175e5f74303173246e331fa3ab490efcd97702"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY26.pdf",
+          "size": 8933457,
+          "gitBlobSha": "f8f09e125d3fe7a1656f188095ae92b9d851e2dd"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY24.pdf",
+          "size": 13301426,
+          "gitBlobSha": "6090bf926f84a3ec18aed14a6de1acf7ebd7da33"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY25.pdf",
+          "size": 18635196,
+          "gitBlobSha": "61a56b3ed9cfd284e961ef8cd108b5d0fb2613d0"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY26.pdf",
+          "size": 12735002,
+          "gitBlobSha": "b1d8e61bf0fea9436e1a1e772594cd97f8adbfdd"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20240328.zip",
+          "size": 102751,
+          "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20250328.zip",
+          "size": 170152,
+          "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20260330.zip",
+          "size": 192223,
+          "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY24.pdf",
+          "size": 14912817,
+          "gitBlobSha": "dec5c846bdee4f594a5b1c154e88982af3f9ceff"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY25.pdf",
+          "size": 15215790,
+          "gitBlobSha": "63d766a41ed2712ef4568e5dcd3e0690df942c66"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY26.pdf",
+          "size": 14652613,
+          "gitBlobSha": "4c5d27c4ca23f32fd3bfd5d9afca051cd128efb0"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q1_FY25_Fact_Sheet.pdf",
+          "size": 127240,
+          "gitBlobSha": "53976fd6d4e8a4c45a936d0e7b3a9794b3841dbd"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q1_FY26_Earnings_Presentation.pdf",
+          "size": 1202131,
+          "gitBlobSha": "35eb6fdda8b955be3617a47994dd1751b0908ebc"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q2_FY25_Fact_Sheet.pdf",
+          "size": 127308,
+          "gitBlobSha": "bf973a17c9b5895b89841980f6e425810bafd098"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q2_FY26_Earnings_Presentation.pdf",
+          "size": 1184348,
+          "gitBlobSha": "7ebb0d15e5e586e0b3cc55de1255e50fd3f73d7e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q3_FY25_Fact_Sheet.pdf",
+          "size": 132470,
+          "gitBlobSha": "f48ea6a8b0ece91b71357663d6cb6072ff5d45df"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q3_FY26_Earnings_Presentation.pdf",
+          "size": 3629883,
+          "gitBlobSha": "f84328587896248cdcce525b57c7f8079d8f7636"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY24_Press_Release.html",
+          "size": 164974,
+          "gitBlobSha": "925d0399c17e15d4897e5f9c03b29260c8896384"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY25_Fact_Sheet.pdf",
+          "size": 141630,
+          "gitBlobSha": "6bc80bd090dcf63a5a5f48a4cc62d891be010762"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY25_Press_Release.html",
+          "size": 174101,
+          "gitBlobSha": "eb44707fcb895e0c89ba0f344d8bcc04d7a6e1d4"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY26_Earnings_Presentation.pdf",
+          "size": 3684195,
+          "gitBlobSha": "96fb0e940234802d9143ebaaa52150888c5f7d5e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY26_Press_Release.html",
+          "size": 167051,
+          "gitBlobSha": "85c8946b581b5de610a7b5c9ff1390adb700789b"
+        }
+      ]
+    },
+    "industrials": {
+      "branch": "evidence/industrials-intake-raw",
+      "tipSha": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/",
+      "scopedBlobCount": 26,
+      "scopedTotalBytes": 160305176,
+      "scopedPdfCount": 12,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 7,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY23.pdf",
+          "size": 5804176,
+          "gitBlobSha": "d1f3d589bb1eb815a4778ec984113a9687ad21ee"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY24.pdf",
+          "size": 18700493,
+          "gitBlobSha": "3c4ac6430d496f0a48f1a3760cefe2425a063097"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY25.pdf",
+          "size": 11672337,
+          "gitBlobSha": "3fe943fd591b52fcbb568393190116d31f00e2d8"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY26.pdf",
+          "size": 14503202,
+          "gitBlobSha": "181f59813bf8077d46a5dd714430845607f6745a"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY23.pdf",
+          "size": 16583933,
+          "gitBlobSha": "8b47d39ac08d6139d2446513386b8ce0e372d267"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY24.pdf",
+          "size": 11104293,
+          "gitBlobSha": "7d406406a4050c7efa900c1a8db5a59e26977904"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY25.pdf",
+          "size": 6821647,
+          "gitBlobSha": "5ed2c0e6f5e02c5b0530efec75007ff5c1dcef07"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY26.pdf",
+          "size": 20723969,
+          "gitBlobSha": "5ca6175863f06a74b33501742e14004a7f287366"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY23.pdf",
+          "size": 10012989,
+          "gitBlobSha": "73b607ad4f0f9897b0c57fa94711e8582207ce91"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY24.pdf",
+          "size": 6889364,
+          "gitBlobSha": "76900cfa354907ae806cf24a2d405bf69918f949"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY25.pdf",
+          "size": 23887328,
+          "gitBlobSha": "9e8d5eb5c610e1475681c767f5b059930187ed50"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY26.pdf",
+          "size": 9742506,
+          "gitBlobSha": "d6020712da1891cab482cc4641d73612bf4be8a0"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+          "size": 503617,
+          "gitBlobSha": "b241ba3d50b1d83c98754b1d39dc0d440d048d10"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+          "size": 170547,
+          "gitBlobSha": "32161ff0fb7d30c7f0051e604ac03789dc5e3d76"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+          "size": 518722,
+          "gitBlobSha": "9a753a95f3736977f13c815bcbe83e62be9479f5"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+          "size": 170152,
+          "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+          "size": 539800,
+          "gitBlobSha": "24e6d7a7c79379ff15d6dee35e042d706bf82eda"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+          "size": 175937,
+          "gitBlobSha": "3e938675c2f09f90ccf820cb4d383b844ab2abd3"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+          "size": 589844,
+          "gitBlobSha": "8de0f3ca99490f5eb57d83a446993ad0a68c8c5b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+          "size": 192223,
+          "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv",
+          "size": 254012,
+          "gitBlobSha": "4e77be80b69f63ea4fca4ad36562cf41c6b06d3b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv.zip",
+          "size": 102751,
+          "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv",
+          "size": 234630,
+          "gitBlobSha": "2201adbec785a5f3ecad06eb9c59f24d8213e7b8"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv.zip",
+          "size": 94151,
+          "gitBlobSha": "25b4fd78a77b8557ce1ca689ea216ffa7e93b653"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv",
+          "size": 222817,
+          "gitBlobSha": "9e49086c3335c19dda68303ec515d2967f6cd05d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv.zip",
+          "size": 89736,
+          "gitBlobSha": "199cd202c6817faf10bbc79f55703e9ffd4c11dc"
+        }
+      ]
+    }
+  },
+  "findingsAndNotes": [
+    "Technology (beyond INFY): 32 files (26 PDFs, 3 ZIPs, 3 HTML press releases \u2014 TechM_Q4_FY{24,25,26}_Press_Release.html, 200.74 MiB) covering HCLTECH, INFY, PERSISTENT, TECHM (FY24-FY26). Note HTML press releases and quarterly fact sheets mixed with annual PDFs.",
+    "Industrials (beyond KEC): 26 files (12 PDFs, 14 bhavcopy CSV/ZIP files, 152.88 MiB) covering CUMMINS, SIEMENS, TCI (FY23-FY26). Both raw CSVs and compressed .csv.zip pairs are stored side-by-side.",
+    "Both sectors already sit at G2_PARTIAL inside the staged 16-issuer combined V5 candidate (sha256:56c7b714\u2026); adding these issuers would deepen coverage."
+  ]
+}
