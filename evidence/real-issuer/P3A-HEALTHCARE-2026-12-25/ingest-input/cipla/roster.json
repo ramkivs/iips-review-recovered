@@ -1,0 +1,35 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "legalName": "Cipla Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:CIPLA:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "exchange": "NSE",
+      "symbol": "CIPLA",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

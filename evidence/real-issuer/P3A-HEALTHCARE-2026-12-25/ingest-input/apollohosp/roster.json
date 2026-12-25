@@ -1,0 +1,35 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "legalName": "Apollo Hospitals Enterprise Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:APOLLOHOSP:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "exchange": "NSE",
+      "symbol": "APOLLOHOSP",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
