@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24-FY26; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "legalName": "HDFC Asset Management Company Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Capital Markets",
+      "subSegment": "asset-management",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:HDFCAMC",
+      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24-FY26; PA-W11-VER-01 PENDING_VERIFICATION."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:HDFCAMC:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:HDFCAMC",
+      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "exchange": "NSE",
+      "symbol": "HDFCAMC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

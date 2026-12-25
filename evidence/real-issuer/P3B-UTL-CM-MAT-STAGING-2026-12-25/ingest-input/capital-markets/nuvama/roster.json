@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "Unnormalized filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf; CM-001/002 N/A; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "legalName": "Nuvama Wealth Management Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Capital Markets",
+      "subSegment": "wealth-management",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:NUVAMA",
+      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Unnormalized filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf; CM-001/002 N/A; PA-W11-VER-01 PENDING_VERIFICATION."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:NUVAMA:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:NUVAMA",
+      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "exchange": "NSE",
+      "symbol": "NUVAMA",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

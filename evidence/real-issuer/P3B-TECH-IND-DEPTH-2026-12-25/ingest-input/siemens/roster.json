@@ -1,0 +1,59 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "FAIL-CLOSED: CIN absent (PENDING_ISSUER_KEY:SIEMENS). Worksheet carries isin=null (verify from filing cover); extraction-read1.json records INE003A01024.",
+  "_custodyFlag": "FY24-FY26 annual PDFs only (FY23 out-of-scope); FISCAL YEAR-END TRANSITION: FY24 ended 2024-09-30, FY25 ended 2025-09-30, FY26 is 18-month transition ended 2026-03-31; no V5 build.",
+  "_pinnedAnnualReportPdfsFY24FY26": [
+    {
+      "file": "IND-SIEMENS-FY24.pdf",
+      "bytes": 11104293,
+      "sha256": "sha256:b71466b171c1c40dd66f91643bf47592e3c01eb73c366a691a10a6595561a61c",
+      "gitBlobSha": "7d406406a4050c7efa900c1a8db5a59e26977904"
+    },
+    {
+      "file": "IND-SIEMENS-FY25.pdf",
+      "bytes": 6821647,
+      "sha256": "sha256:5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1",
+      "gitBlobSha": "5ed2c0e6f5e02c5b0530efec75007ff5c1dcef07"
+    },
+    {
+      "file": "IND-SIEMENS-FY26.pdf",
+      "bytes": 20723969,
+      "sha256": "sha256:abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
+      "gitBlobSha": "5ca6175863f06a74b33501742e14004a7f287366"
+    }
+  ],
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:SIEMENS",
+      "legalName": "Siemens Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Industrials",
+      "subSegment": "electrical-equipment",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:SIEMENS",
+      "issuerId": "PENDING_ISSUER_KEY:SIEMENS",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY24-FY26 annual PDFs only (FY23 out-of-scope); FISCAL YEAR-END TRANSITION: FY24 ended 2024-09-30, FY25 ended 2025-09-30, FY26 is 18-month transition ended 2026-03-31; no V5 build."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SIEMENS:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:SIEMENS",
+      "issuerId": "PENDING_ISSUER_KEY:SIEMENS",
+      "exchange": "NSE",
+      "symbol": "SIEMENS",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

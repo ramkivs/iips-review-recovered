@@ -1,0 +1,11 @@
+{
+  "schema": "P3B-GATED-REMEDIATION-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "baseCommit": "7541725f3751e124a8309dbb4ef8c9d4e63ae363",
+  "pr": 930,
+  "mode": "ADDITIVE_FAIL_CLOSED_LEDGER_NO_V5_BUILD",
+  "files": {
+    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/README.md": "sha256:e9b3710d2b57a230af1fadf30e27fea2102e911b5e464fc9342232b1e4d711c6",
+    "evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/ledger.json": "sha256:ad0856a0b21d57e25dfe297d51129e7d9d175bdcd83007ba472b40f572bbecd0"
+  }
+}

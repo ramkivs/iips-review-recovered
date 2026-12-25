@@ -1,0 +1,268 @@
+{
+  "schema": "P3B-MATERIALS-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Materials",
+  "engineId": "sector.materials",
+  "ies": "IES-020",
+  "remoteBranch": "evidence/materials-intake-raw",
+  "remoteTipSha": "bbb402215db2e1934435adc257ce3146b59075a2",
+  "operatorManifestPath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/materials-operator-manifest.json",
+  "operatorManifestSha256": "sha256:ebcbcf140843ab9f51d2f3cccef67b600c0ec6ac27781d42dbbce47a25c4d610",
+  "operatorManifestEncoding": "UTF-8 with BOM (requires utf-8-sig)",
+  "engineVersionDrift": "Registry marks sector.materials v3.0.0 VERIFIED (2026-12-23); application still scores materials with v1.0.0.",
+  "counts": {
+    "operatorManifestEntries": 17,
+    "exactMatches": 15,
+    "reconciledMismatches": 2,
+    "totalRemoteObjects": 23,
+    "unlistedRemoteFiles": 7,
+    "lfsPointers": 0
+  },
+  "caveatsCarried": [
+    "materials-operator-manifest.json carries a UTF-8 BOM (parse with utf-8-sig).",
+    "MAT-TATASTEEL-FY26.html (MANUAL_PDF_NEEDED) superseded by remote MAT-TATASTEEL-FY26.pdf (34,574,951 B).",
+    "MAT-NATIONALUM-FY26.pdf (FAILED, 0 B) superseded by remote patched PDF (19,731,355 B).",
+    "8 remote files unlisted in operator manifest, including duplicate-format MAT-SERIES-WPI.xls (canonical) + MAT-SERIES-WPI.xlsx (unused).",
+    "VEDL FY26 excluded (four-way demerger effective 2026-05-01); VEDL FY24 is statements-only (2,026,993 B); share count printed rounded in crore (372).",
+    "MM-006 (reserve life) MISSING across all 17 company-years (no exact year count printed).",
+    "Engine drift: registry sector.materials v3.0.0 VERIFIED vs app runtime v1.0.0.",
+    "Shared Bhavcopy ZIPs (20240328, 20250328, 20260330) deduplicated in shared-bhavcopy-index.json."
+  ],
+  "operatorManifestReconciliation": [
+    {
+      "file": "MAT-TATASTEEL-FY25.pdf",
+      "operatorStatus": "OK_MANUAL",
+      "operatorBytes": 9137576,
+      "remoteBytes": 9137576,
+      "sha256": "sha256:40fe520d35a1b277e3d20eaf1c10ecc5115425f3f678145efcc7c62c28a93dfa",
+      "gitBlobSha": "0da05a5d6c9aa14e21f9f4a2bbcbc3cb599bbbd8",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-ULTRACEMCO-FY25.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 18870678,
+      "remoteBytes": 18870678,
+      "sha256": "sha256:ee6a023dfc36b3899d42f01b262cfe67db91d57f6ab959de0dd17ff8e496e4d9",
+      "gitBlobSha": "7bb5fb7c9b73a07d43ee011263d1a5bd7c120045",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-NATIONALUM-FY25.pdf",
+      "operatorStatus": "OK_MANUAL",
+      "operatorBytes": 36073278,
+      "remoteBytes": 36073278,
+      "sha256": "sha256:a2f688e0d2cf46251be937cd553ae7185ce6efe6234b2d48bf24d1557ce79e2e",
+      "gitBlobSha": "4ed8aa4d74d9ad8eee49ced51d08b42da66acf85",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-VEDL-FY25.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 17160958,
+      "remoteBytes": 17160958,
+      "sha256": "sha256:f7832b1486831e05d37185b711e6035b04da2e187dd86fafa5c0301d7bc798c8",
+      "gitBlobSha": "c526d219b56358ff8af87875af55fad5f3258878",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-TATASTEEL-FY24.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 25690663,
+      "remoteBytes": 25690663,
+      "sha256": "sha256:128706186e05b5fe07e6e9184252e423340634e22fbc2edb5e9423db4cffd232",
+      "gitBlobSha": "60694061d8cb5b694ee08d2163830985c2df9866",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-TATASTEEL-FY26.html",
+      "operatorStatus": "MANUAL_PDF_NEEDED",
+      "operatorBytes": 196129,
+      "operatorSha256": "a735f2d078bb0b2418cbbf77570eeb99fdd982bfaf1e4964c1fabff4f2e5d3c1",
+      "reconciliation": "SUPERSEDED_BY_REMOTE_PDF",
+      "supersededBy": "MAT-TATASTEEL-FY26.pdf",
+      "remotePresent": false
+    },
+    {
+      "file": "MAT-SAIL-FY24.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 9614945,
+      "remoteBytes": 9614945,
+      "sha256": "sha256:b9476ef399f2069048116283e3903db2b442f405bedf3ec59c9756b7048977ae",
+      "gitBlobSha": "9713c757117bcd2b20f5ff6ca93ec55c309b029d",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-SAIL-FY25.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 9271779,
+      "remoteBytes": 9271779,
+      "sha256": "sha256:ee91ed384a8b4e2cb3c7c43990884bdbba2f3f5fa36cf8f08898307b064ca7ce",
+      "gitBlobSha": "efd4884d5621adcde9e3217a1f34b5524dc88b22",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-SAIL-FY26.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 11080872,
+      "remoteBytes": 11080872,
+      "sha256": "sha256:c71a6fef0c077b5214d75a67a1eb56c86079b279d2a9278d26fc071695b3913b",
+      "gitBlobSha": "77f4208d82c86df2453e6613edd8269a91ae205a",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-ULTRACEMCO-FY24.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 29791394,
+      "remoteBytes": 29791394,
+      "sha256": "sha256:ba44a17149b78d4870f44d5792bdc8243e317422076bca8a4b92411992efb110",
+      "gitBlobSha": "211ae54ecded22849c06c49337bfec1785d3c9eb",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-ULTRACEMCO-FY26.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 20670730,
+      "remoteBytes": 20670730,
+      "sha256": "sha256:45a82eb8451218715d9f889f3d55b79bc026059bb83bb2f7541a1f8bae16520c",
+      "gitBlobSha": "5b0b04533ea53f079ac16ecb99fb0ab517523dee",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-SHREECEM-FY24.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 9472968,
+      "remoteBytes": 9472968,
+      "sha256": "sha256:8848925b82a2b407f895b06d527257ecf648b3521168cd50918a6e19ebe350a6",
+      "gitBlobSha": "ef92424b97469ef0e1e448050c851c42a210e4af",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-SHREECEM-FY25.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 16617915,
+      "remoteBytes": 16617915,
+      "sha256": "sha256:59932c87b3cb2648135c0045f3c27de0e61bae4f3d3eaa1400adb6d652944b86",
+      "gitBlobSha": "528f3caf5f2432f9a307ecd86230d6868a2cf7bf",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-SHREECEM-FY26.pdf",
+      "operatorStatus": "OK",
+      "operatorBytes": 15627016,
+      "remoteBytes": 15627016,
+      "sha256": "sha256:793854e96f0e4ae7653c61b7cdf3f629ffd794a68811803a52aae077526216af",
+      "gitBlobSha": "4f2bd1e9f3f60634c32c533f2a73e785644d5d8e",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-NATIONALUM-FY24.pdf",
+      "operatorStatus": "OK_MANUAL",
+      "operatorBytes": 35579333,
+      "remoteBytes": 35579333,
+      "sha256": "sha256:40cbc9bd7a951479675801858fab2b466078c9db4470a6a017e4246be2be5e24",
+      "gitBlobSha": "c80f60328445d8671108e953ccfcf1c92c7a1ca3",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-NATIONALUM-FY26.pdf",
+      "operatorStatus": "FAILED",
+      "operatorBytes": 0,
+      "operatorSha256": null,
+      "remoteBytes": 19731355,
+      "remoteSha256": "sha256:4c9b97844771ca234658df8ea8d58da8576ffb93a8b665020067d61c8c6193c6",
+      "gitBlobSha": "8e24725a28f028161e9a33d5f88a8203844cf9ee",
+      "reconciliation": "MISMATCH_RECONCILED_REMOTE_PATCHED_PDF",
+      "remotePresent": true
+    },
+    {
+      "file": "MAT-VEDL-FY24.pdf",
+      "operatorStatus": "OK_STATEMENTS_ONLY",
+      "operatorBytes": 2026993,
+      "remoteBytes": 2026993,
+      "sha256": "sha256:693064379d8f6b5f43e8459784c5ee093a527c9ca2cdcef4f084230a7ce8825d",
+      "gitBlobSha": "f5baf6a75080057e1fb28307e839f47ba7da1a91",
+      "reconciliation": "EXACT_MATCH",
+      "remotePresent": true
+    }
+  ],
+  "unlistedRemoteFiles": [
+    {
+      "file": "MAT-PRICE-20240328.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20240328.zip",
+      "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d",
+      "bytes": 102751,
+      "sha256": "sha256:dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+      "isLfsPointer": false,
+      "note": "Shared Bhavcopy ZIP \u2014 deduplicated in shared-bhavcopy-index.json."
+    },
+    {
+      "file": "MAT-PRICE-20250328.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20250328.zip",
+      "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e",
+      "bytes": 170152,
+      "sha256": "sha256:410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+      "isLfsPointer": false,
+      "note": "Shared Bhavcopy ZIP \u2014 deduplicated in shared-bhavcopy-index.json."
+    },
+    {
+      "file": "MAT-PRICE-20260330.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20260330.zip",
+      "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590",
+      "bytes": 192223,
+      "sha256": "sha256:8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+      "isLfsPointer": false,
+      "note": "Shared Bhavcopy ZIP \u2014 deduplicated in shared-bhavcopy-index.json."
+    },
+    {
+      "file": "MAT-SERIES-PINKSHEET.xlsx",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-PINKSHEET.xlsx",
+      "gitBlobSha": "7230bb7e885df3c326b74ceea8cbdf1ad30b6937",
+      "bytes": 588632,
+      "sha256": "sha256:d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+      "isLfsPointer": false,
+      "note": "World Bank Pink Sheet commodities series (updated 2026-12-02)."
+    },
+    {
+      "file": "MAT-SERIES-WPI.xls",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-WPI.xls",
+      "gitBlobSha": "c38c7759a3fb04293bbaa5546ad75c7070ee4b59",
+      "bytes": 1339904,
+      "sha256": "sha256:3265d404b82f5911660797d270a4f813e33b3aa48184dae234478b044bc91d59",
+      "isLfsPointer": false,
+      "note": "Canonical WPI 2011-12 monthly series (869 rows, Apr 2012\u2013Apr 2026)."
+    },
+    {
+      "file": "MAT-SERIES-WPI.xlsx",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-WPI.xlsx",
+      "gitBlobSha": "6f5aaede6b635472fc515ac4ce74dfa7fb627698",
+      "bytes": 22072,
+      "sha256": "sha256:d2674e778222625f2298889c257a1af02566fafa827440edc7401286d93feff9",
+      "isLfsPointer": false,
+      "note": "Earlier duplicate-format WPI extract retained unused (all 3,444 values match .xls)."
+    },
+    {
+      "file": "MAT-TATASTEEL-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-TATASTEEL-FY26.pdf",
+      "gitBlobSha": "dbce1eaf76e7918f81c66f92c1a492155d3f4d46",
+      "bytes": 34574951,
+      "sha256": "sha256:6cc3e65ac9d045e2d64831305d178d8ad30602b03040be4ad58a2ef38c47fea5",
+      "isLfsPointer": false,
+      "note": "Patched FY26 annual report PDF resolving operator-manifest HTML/FAILED entry."
+    }
+  ]
+}

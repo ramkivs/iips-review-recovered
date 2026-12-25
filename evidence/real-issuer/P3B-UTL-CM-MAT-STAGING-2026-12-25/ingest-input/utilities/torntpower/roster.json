@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "UTL-BRSR-TOR-FY25.pdf excluded from financial statement slots. UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "legalName": "Torrent Power Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Utilities",
+      "subSegment": "regulated-discom",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:TORNTPOWER",
+      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "UTL-BRSR-TOR-FY25.pdf excluded from financial statement slots. UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:TORNTPOWER:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:TORNTPOWER",
+      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "exchange": "NSE",
+      "symbol": "TORNTPOWER",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

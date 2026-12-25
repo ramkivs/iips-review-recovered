@@ -1,0 +1,404 @@
+{
+  "schema": "P3B-CAPITAL-MARKETS-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Capital Markets",
+  "engineId": "sector.capital-markets",
+  "ies": "IES-008",
+  "verificationStatus": "PENDING_VERIFICATION (PA-W11-VER-01 untouched)",
+  "legs": {
+    "amc": {
+      "remoteBranch": "evidence/capital-markets-amc-raw",
+      "remoteTipSha": "c30f7475e3e129a16f67f4b09af9875a75417ed5",
+      "freezeSignoffActRef": "\u00a716.565 (assembly \u00a716.564)",
+      "freezeSignoffApprovedFingerprint": "bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e",
+      "counts": {
+        "totalRemoteObjects": 3,
+        "pdfs": 2,
+        "manifests": 1,
+        "lfsPointers": 0
+      },
+      "verifiedRemoteObjects": [
+        {
+          "file": "HDFCAMC_AR_2024_2025.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2024_2025.pdf",
+          "gitBlobSha": "4d34325962282e0c530acc9fb06bb1c059d08452",
+          "bytes": 6541417,
+          "sha256": "sha256:a2842968c9fe4f00d5e9b330ce3591581c848f089facc4e66ddd7c0338314d5f",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_CUSTODY_OBJECT",
+          "note": null
+        },
+        {
+          "file": "HDFCAMC_AR_2025_2026.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2025_2026.pdf",
+          "gitBlobSha": "25c8ffece3d2c38f3b18e2a71432359362278569",
+          "bytes": 31712136,
+          "sha256": "sha256:96be0cd9d14364954a340766aee4bc919a2db8e3374165fedec742fa250e9148",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_CUSTODY_OBJECT",
+          "note": null
+        },
+        {
+          "file": "manifest.json",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/manifest.json",
+          "gitBlobSha": "e035266065b1e9966308b865db6fe289ff6adbab",
+          "bytes": 980,
+          "sha256": "sha256:3b559c9f3a110c86e99e04810ea23546358d2d556bc27b61f728cdb0098315f3",
+          "pdfHeader": null,
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_CUSTODY_OBJECT",
+          "note": null
+        }
+      ]
+    },
+    "brokerageE06": {
+      "remoteBranch": "evidence/capital-markets-e06-raw",
+      "remoteTipSha": "f9448fac5b3e808021775341c6fb96ba353ce56d",
+      "sealedManifestStatusLiteral": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+      "freezeSignoffActRef": "SS16.590 (complete seal SS16.588; custody close SS16.589; partial seal SS16.587; custody SS16.586; intake SS16.585)",
+      "freezeSignoffApprovedFingerprint": "6afa35afbc8a7362bfb9fd7ba54eff68df621940e4a4417b68ca5af044e61cbf",
+      "counts": {
+        "totalRemoteObjects": 9,
+        "pdfs": 9,
+        "unnormalizedFilenames": 2,
+        "lfsPointers": 0
+      },
+      "unnormalizedFilenames": [
+        "Nuvama-Annual-Report-FY-24-25-1.pdf (CME06-L2-NUVAMA-FY25)",
+        "SEAnnualReport.pdf (CME06-L2-NUVAMA-FY26)"
+      ],
+      "quarantinedExcludedSlots": [
+        {
+          "issuer": "Groww (Groww Inc / Billionbrains Garage Ventures)",
+          "ticker": "GROWW",
+          "disposition": "INACTIVE_BACKUP",
+          "slotsCreated": 0
+        },
+        {
+          "issuer": "360 ONE WAM Ltd",
+          "ticker": "360ONE",
+          "subsector": "wealth-management",
+          "disposition": "QUARANTINED_PENDING_OVERLAP_AUDIT",
+          "slotsCreated": 0
+        }
+      ],
+      "caveatsCarried": [
+        "CM-001/CM-002 NOT_APPLICABLE x9 (renormalised to CM-006 on brokerage/wealth archetype).",
+        "360ONE QUARANTINED_PENDING_OVERLAP_AUDIT (0 slots).",
+        "GROWW INACTIVE_BACKUP (0 slots)."
+      ],
+      "verifiedRemoteObjects": [
+        {
+          "file": "ANGELONE_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY24.pdf",
+          "gitBlobSha": "37fd3f72c7188e54d069acf0975d4a7f857cb3b6",
+          "bytes": 9279535,
+          "sha256": "sha256:61f9da1cbb46e19935dd6a6295c3bb239bf7dafb244f2440add5be0a40cb99ff",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "ANGELONE_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY25.pdf",
+          "gitBlobSha": "e2b50145e8d757ea77316b5a098b0acc017cbb0b",
+          "bytes": 21507927,
+          "sha256": "sha256:bbf4b5122ab378e5b1bb0ce587684f37c217440278c2e597fda13ae3f51be16d",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "ANGELONE_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY26.pdf",
+          "gitBlobSha": "7cdf72e77107915883ddeb8da157bd007bb5be4e",
+          "bytes": 9386010,
+          "sha256": "sha256:0848c861ee643d31a50c1258487583cca1f148a2fcadc0c9477be53754f7f0b7",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "MOTILALOFS_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY24.pdf",
+          "gitBlobSha": "d09fdac711cd45551df4b219386e1abeedbfe946",
+          "bytes": 17504678,
+          "sha256": "sha256:07f159f5cb3097595a9f82a048bef62201b1fbebb64da099a03dae21f182572b",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "MOTILALOFS_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY25.pdf",
+          "gitBlobSha": "4c921c91bdba091be9e00fc7559df5b2a0139278",
+          "bytes": 19266091,
+          "sha256": "sha256:a5c397c5d8195ea47530d432c86024176c4e89b76424da4ecbcd603ed0a89609",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "MOTILALOFS_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY26.pdf",
+          "gitBlobSha": "acf43178a777e11fdf58a37cff6efd8ffa429602",
+          "bytes": 8195250,
+          "sha256": "sha256:1d8d6d4e456486916314d543f8a6e00299f5558dffa763007c7382867134c0b0",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "NUVAMA_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/NUVAMA_FY24.pdf",
+          "gitBlobSha": "bf2e3dc6e1584c41b89dceccbbd21fb93453cc5f",
+          "bytes": 14121215,
+          "sha256": "sha256:4b4b6b1d79ddffdb010a6c70008a3839bc91de82240688e8b3fa47b93fc290d9",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "Nuvama-Annual-Report-FY-24-25-1.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/Nuvama-Annual-Report-FY-24-25-1.pdf",
+          "gitBlobSha": "3cccb64aad9231b2542f8e1655f7e573ab49738c",
+          "bytes": 7989852,
+          "sha256": "sha256:8f14cdbbdbc259319233fd8a96b4b5153c2265a780df1b3909d7d872cacca046",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_UNNORMALIZED_FILENAME",
+          "note": "CME06-L2-NUVAMA-FY25 (Nuvama FY25 AR; unnormalized filename preserved at custody)."
+        },
+        {
+          "file": "SEAnnualReport.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/SEAnnualReport.pdf",
+          "gitBlobSha": "685afe2e7278f6d4394b61be0086eda4c131d383",
+          "bytes": 10223359,
+          "sha256": "sha256:fdbc00cb3a540b94534977318e986c5776593e5d3bbed49ca0c6edef1a317135",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_UNNORMALIZED_FILENAME",
+          "note": "CME06-L2-NUVAMA-FY26 (Nuvama FY26 AR; unnormalized filename preserved at custody)."
+        }
+      ]
+    },
+    "ev3BoundaryAmcs": {
+      "remoteBranch": "evidence/capital-markets-ev3-raw",
+      "remoteTipSha": "771f14e85c7832497de8f3bb43e6424c8a0648d6",
+      "sealedManifestStatusLiteral": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+      "freezeSignoffActRef": "SS16.598 (complete reseal SS16.596; custody close SS16.597; extraction/seal SS16.595; custody SS16.594)",
+      "freezeSignoffApprovedFingerprint": "7b8b9521333910b0f39b07393022e299435e22b2948f4bcd9baf23c663182a5b",
+      "counts": {
+        "totalRemoteObjects": 16,
+        "canonicalSlotPdfs": 15,
+        "alternateRetainedPdfs": 1,
+        "lfsPointers": 0
+      },
+      "kotakFy26Disambiguation": {
+        "authoritativeCanonical": {
+          "slotId": "EV3-KOTAKAMC-FY26",
+          "file": "KOTAKAMC_FY 2025-26.pdf",
+          "bytes": 992866,
+          "pages": 105,
+          "docClass": "AMC_ENTITY_AR",
+          "sha256": "sha256:c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2"
+        },
+        "alternateRetained": {
+          "slotId": "EV3-KOTAKAMC-FY26-ALT",
+          "file": "KOTAKAMC_FY26.pdf",
+          "bytes": 11729303,
+          "pages": 260,
+          "docClass": "MF_ABRIDGED_AR",
+          "sha256": "sha256:b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24"
+        }
+      },
+      "verifiedRemoteObjects": [
+        {
+          "file": "AXISAMC_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY24.pdf",
+          "gitBlobSha": "f1509157c91569a831cafa3ae234a3ba3dea8c01",
+          "bytes": 2145467,
+          "sha256": "sha256:62d1452675a616f403ff9d6c5e92d0675a528d91cf92c041ef2f061282aee7d5",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "AXISAMC_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY25.pdf",
+          "gitBlobSha": "bb63b9cfd883229481b77cf4160def7c1bd19829",
+          "bytes": 5538498,
+          "sha256": "sha256:2707a5d16490f2f63864f13e6bdc97f04f5a73ca167f979845a52044dea2c2a6",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "AXISAMC_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY26.pdf",
+          "gitBlobSha": "55ee6fc1b22eab607c9d5fe041d48a7b33354869",
+          "bytes": 18149793,
+          "sha256": "sha256:72cfc102d689496e7ab52e441c410dd1b921aed804b2951b6c6ac3c99a37e1fb",
+          "pdfHeader": "%PDF-1.3",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "BARODABNP_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY24.pdf",
+          "gitBlobSha": "38e010b30e5eb78fc2c475c31da3d8a45079ad12",
+          "bytes": 4310917,
+          "sha256": "sha256:56f260c5eea65b92e76656cf0dcfdc4d57182b89d46bfd42d37452886f27bc8b",
+          "pdfHeader": "%PDF-1.5",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "BARODABNP_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY25.pdf",
+          "gitBlobSha": "87c738cf33865a8b231c76171f4caf59b763322b",
+          "bytes": 19872522,
+          "sha256": "sha256:5de9ef0333a8df8daa3741f72bd4e381a8f5a41aa3127010990df78b0a4e119f",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "BARODABNP_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY26.pdf",
+          "gitBlobSha": "efea2256ddb87e6ad659b85a069da5da32d09d8b",
+          "bytes": 22315850,
+          "sha256": "sha256:fe2de0e2ad6a8f2aec2132b2a16454b0fc28bcbcbe1f37631b6817d5afbfde7f",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "KOTAKAMC_FY 2025-26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY 2025-26.pdf",
+          "gitBlobSha": "8eeed3e56a4e3dcd74dbbd36a6d0fd52ecd8b355",
+          "bytes": 992866,
+          "sha256": "sha256:c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_AUTHORITATIVE_KOTAK_FY26",
+          "note": "EV3-KOTAKAMC-FY26 (AMC_ENTITY_AR, 105 pp, supersedes MF abridged alternate per SS16.596)."
+        },
+        {
+          "file": "KOTAKAMC_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY24.pdf",
+          "gitBlobSha": "3e187375e3499590ee016d2b3eff482deae79b1d",
+          "bytes": 713298,
+          "sha256": "sha256:305cacdd7e1d1eb1ac9079bbbc4a426d99efae8e894444ed413dc3c0c69829b2",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "KOTAKAMC_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY25.pdf",
+          "gitBlobSha": "c05d75ed51b99d6e4938ce3c1655bf70c83bc3a6",
+          "bytes": 740862,
+          "sha256": "sha256:7ce0a08ec5883ddbe046b0e8ce063f6c95dd97dd1dc7e2655cb204ff206940a7",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "KOTAKAMC_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY26.pdf",
+          "gitBlobSha": "1fc72c8e2905a85599b75a024152c2751b15e04c",
+          "bytes": 11729303,
+          "sha256": "sha256:b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "ALTERNATE_RETAINED_DO_NOT_DOUBLE_COUNT",
+          "note": "EV3-KOTAKAMC-FY26-ALT (MF_ABRIDGED_AR, 260 pp, retained on evidence branch \u2014 excluded from canonical slot count)."
+        },
+        {
+          "file": "SUNDARAMAMC_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY24.pdf",
+          "gitBlobSha": "e41c78708aae7b1d56a42c04eaea74770d2028ea",
+          "bytes": 776899,
+          "sha256": "sha256:33e91cf150ea4b4e99066481fe6f2d4a0249b9465bc6a05ea7e56993258a1658",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "SUNDARAMAMC_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY25.pdf",
+          "gitBlobSha": "7d457d4b7f32dcf1ace0bd5c37cb2e5667f67505",
+          "bytes": 776025,
+          "sha256": "sha256:15c70162b28aa7dd069eed42d5bec350b2cbbf49276e3900e971ea7fcb8d0e95",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "SUNDARAMAMC_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY26.pdf",
+          "gitBlobSha": "d0ab50ba49d987643dcfbc965f111ac7e6a04bdf",
+          "bytes": 944460,
+          "sha256": "sha256:e3fce46c6dc3b18d10c2b46209b3ed8f91f320ef2d4a5695bd87440f254e2500",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "TATAAMC_FY24.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY24.pdf",
+          "gitBlobSha": "8ae851ca185df783d7f54a4ca3053844fc8c2e3e",
+          "bytes": 5142361,
+          "sha256": "sha256:ac9aaed99ff0b273582c4c260c8b015fe6aa8c9632816b2a568b49cc9020c402",
+          "pdfHeader": "%PDF-1.4",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "TATAAMC_FY25.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY25.pdf",
+          "gitBlobSha": "47facf2258b5fb4e405b37b02d6c3297d7164f29",
+          "bytes": 4694812,
+          "sha256": "sha256:031f53ab0e080dfba8b8bc8df4fdcfe86af0afb17f41bdd2efc4d19fc2a4eae9",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        },
+        {
+          "file": "TATAAMC_FY26.pdf",
+          "remotePath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY26.pdf",
+          "gitBlobSha": "7a9d07b120b056d24c01bb615f3aa8e1fb9716f3",
+          "bytes": 52887894,
+          "sha256": "sha256:d966ae5e206b4adb7302ab4543dde0ae27f6380225059eddce4cc2ffa19985ad",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "slotRole": "CANONICAL_ANNUAL_REPORT",
+          "note": null
+        }
+      ]
+    }
+  }
+}

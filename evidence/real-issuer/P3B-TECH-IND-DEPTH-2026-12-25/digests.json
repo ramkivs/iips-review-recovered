@@ -1,0 +1,50 @@
+{
+  "schema": "P3B-TECH-IND-DEPTH-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "baseCommit": "28bf155f3387ad9b83eee4a5338f8704eddca684",
+  "stagingMode": "ADDITIVE_SKELETON_NO_V5_BUILD",
+  "sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "remoteBranchTips": {
+    "evidence/technology-intake-raw": "d4a6f5d386fbc58193c33be4f696265964860771",
+    "evidence/industrials-intake-raw": "81eb71d7c897a9d9e8c27993555347e2dca0da30"
+  },
+  "rehashSummary": {
+    "totalObjectsRehashed": 58,
+    "lfsPointerStubsFound": 0,
+    "techHtmlPressReleasesSkipped": 3,
+    "indCsvZipPairsDeduplicatedExactSha256": 7,
+    "sharedBhavcopyZipsReferencedNotRepinned": 4,
+    "indSepEndZipsPinned": 3,
+    "depthAnnualPdfsFY24FY26": 18
+  },
+  "fileCount": 28,
+  "files": {
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/README.md": "sha256:fcce62c8c729c849fce404add8715fd110769890d62dec097e02ede33fa7658e",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/industrials-provenance.json": "sha256:391bd540d99b8509b425bfc40aeb929e7bc399c5daffd20c21760096273f3846",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins/roster.json": "sha256:fa35be8e0c08a1532f37101f00ec55f681ffc3d18ea948d62a9bb9055539a464",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech/roster.json": "sha256:8c6473fb0f9405cb41e70f90e8c87fe1f6f008b6e26f6da1b2b8d7edee0ab07d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent/roster.json": "sha256:d796a02a35ee9af6056fe8127f24f49f1ade532582519138087ff6070321b682",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens/roster.json": "sha256:891c6216d6c9d9a5cb2f818140fd66a04fdec2c2be467f8ceee3bda43a3d10ef",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci/roster.json": "sha256:56756452704f077bc42c7226aa7b336b2eb79c993ac0ae1a1a68f8ec833c5e56",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm/operating-metrics.csv": "sha256:990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm/prices.json": "sha256:74a4ee43c29d0d1a481af2687f4bb386e6d05d81d56d1dfd0c82ec5686dac549",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm/roster.json": "sha256:b121bdc6d4c1c668048db7ce48cd5b64955bbd41fe2c8c5242ad85c1669ccccd",
+    "evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/technology-provenance.json": "sha256:386cff9f47fbae0d799dc37c4acfad3383e71ca4649a30cdd129e7c4e3c77dbd"
+  }
+}

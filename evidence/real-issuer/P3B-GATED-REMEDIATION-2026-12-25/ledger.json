@@ -1,0 +1,210 @@
+{
+  "schema": "P3B-GATED-REMEDIATION-LEDGER/1",
+  "recordedAt": "2026-12-25",
+  "baseCommit": "7541725f3751e124a8309dbb4ef8c9d4e63ae363",
+  "pr": 930,
+  "branch": "arena/1ade3677-iips-review-recovered",
+  "mode": "ADDITIVE_FAIL_CLOSED_LEDGER_NO_V5_BUILD",
+  "guardrails": {
+    "v5CandidateBuilt": false,
+    "activeV5BaselineUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+    "iipsG3DatabasePathTouched": false,
+    "authorizationRecordsTouched": false,
+    "priorO3RecordsTouched": false,
+    "paW11Ver01Touched": false,
+    "mainMutated": false,
+    "pr930Merged": false,
+    "rawPdfsCsvsZipsModified": false,
+    "bankingIntakeManifestCsvModified": false
+  },
+  "sectors": {
+    "telecom": {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "ies": "IES-016",
+      "admissionStatus": "GATED_FAIL_CLOSED",
+      "remoteCustodyBranches": {
+        "intakeRaw": {
+          "branch": "evidence/telecom-intake-raw",
+          "tipSha": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "rawBlobs": 18,
+          "notes": "13 PDFs + 5 bhavcopy ZIPs (158.12 MiB) for BHARTIARTL (FY22-FY26), IDEA (FY23-FY26), TATACOMM (FY23-FY26)."
+        },
+        "ev1IntakeDocsOnly": {
+          "branch": "evidence/telecom-ev1-intake",
+          "tipSha": "65e1b973ad5e09b53322bee860380d3c9d32c9af",
+          "rawPdfs": 0,
+          "notes": "Docs/artifacts only (130 matching docs/ paths, zero raw PDFs under W11-EV-TELECOM-EV1*)."
+        }
+      },
+      "blockers": [
+        {
+          "id": "TEL-BLK-01",
+          "topic": "telecom-acceptance.test.ts status reconciliation (stale 0G/5A/3R gap note)",
+          "status": "DISCREPANCY_REQUIRES_DOC_RECONCILIATION",
+          "observedFact": "iips-platform/tests/regression/telecom-acceptance.test.ts EXISTS on main (landed 2026-12-24) and passes 26/26 tests (7 suites, 0 failed) \u2014 pinning the 5 gap-note AMBER rows GREEN, EV-1 TL-002 admission, PA-B4-QUAL-01 TL-005 51-A promotion, and Batch-6 TL-007 DECLARED_UNUSED removal. Earlier W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md and P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json still carry the stale 0G/5A/3R / missing-suite text.",
+          "requiredClearanceEvidence": "Update/supersede stale gap-note status wording and cross-reference passing telecom-acceptance.test.ts (26/26 PASS) in documentation; retain suite as regression gate on all future W11 edits."
+        },
+        {
+          "id": "TEL-BLK-02",
+          "topic": "TL-005 (Debt / EBITDA) Candidate 51-A (>=5.5x) opt-in gating",
+          "status": "OPEN_POLICY_GATE",
+          "observedFact": "PA-B4-CAL-051 Candidate 51-A (uniform leverageAlert >= 5.5x across integrated/wireless/wireline) applies exclusively to opt-in v2.0.0 / v3.0.0 paths; frozen v1.0.0 retains TL-005=CONFLICT. Rejects non-finite and negative TL-005 values fail-closed.",
+          "requiredClearanceEvidence": "Explicit version selection (v2.0.0 or v3.0.0) in ingestion/qualification config with v1.0.0 isolation test passing."
+        },
+        {
+          "id": "TEL-BLK-03",
+          "topic": "IDEA load-bearing W07 gross-debt components",
+          "status": "OPEN_DATA_EXTRACTION_GATE",
+          "observedFact": "IDEA (FY23-FY26) is load-bearing for exercising the >=5.5x leverage-alert branch and requires all four W07 gross-debt components extracted directly from audited filings.",
+          "requiredClearanceEvidence": "Verified SHA-256-cited extraction of all four W07 gross-debt components (long-term borrowings, short-term borrowings, current maturities, lease liabilities) for IDEA FY23-FY26 plus BHARTIARTL/TATACOMM debt checks."
+        },
+        {
+          "id": "TEL-BLK-04",
+          "topic": "Zero-NA guard (no NOT_APPLICABLE)",
+          "status": "OPEN_SCHEMA_GUARD",
+          "observedFact": "v3.0.0 refuses NOT_APPLICABLE (unauthorized-na-field); any absent Telecom metric must be encoded strictly as MISSING.",
+          "requiredClearanceEvidence": "Zero NOT_APPLICABLE tokens in staged Telecom operating-metrics/periods inputs and passing fail-closed validation check."
+        },
+        {
+          "id": "TEL-BLK-05",
+          "topic": "Stale on-main README",
+          "status": "OPEN_DOC_HYGIENE",
+          "observedFact": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/README.md still states \"Status: proposed, 2026-12-23. Nothing is downloaded, scored or frozen\", even though origin/evidence/telecom-intake-raw (fb5afa5a066b) carries 18 raw blobs.",
+          "requiredClearanceEvidence": "Additive addendum or README update linking fb5afa5a066b with re-hashed object manifest (without rewriting sealed specs)."
+        },
+        {
+          "id": "TEL-BLK-06",
+          "topic": "Docs-only telecom-ev1-intake branch",
+          "status": "INFO_CUSTODY_BOUNDARY",
+          "observedFact": "origin/evidence/telecom-ev1-intake (65e1b973ad5e) contains docs/artifacts only (0 raw PDFs under W11-EV-TELECOM-EV1*).",
+          "requiredClearanceEvidence": "Ensure extraction provenance points exclusively to evidence/telecom-intake-raw (fb5afa5a066b), never telecom-ev1-intake."
+        }
+      ],
+      "admissionRules": [
+        "Verify V5 dataset grammar supports all Telecom operating metrics before staging any V5 candidate.",
+        "Pin bhavcopy price files via shared-bhavcopy-index.json (20230331, 20240328, 20250328, 20260330); only TL-PRICE-20220331.zip is Telecom-specific.",
+        "Keep TL-007 out of v3.0.0 scored path (DECLARED_UNUSED) and never emit NOT_APPLICABLE."
+      ]
+    },
+    "energy": {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "admissionStatus": "GATED_FAIL_CLOSED",
+      "remoteCustodyBranch": {
+        "branch": "evidence/energy-intake-raw",
+        "tipSha": "21ef05ddbbe5463297cbf25b007664a0ca47838e",
+        "rawBlobs": 9,
+        "notes": "9 PDFs (ONGC/OIL/IOC FY24-FY26, 168.90 MiB); does NOT contain the 2 on-main LFS pointer stubs."
+      },
+      "blockers": [
+        {
+          "id": "ENR-BLK-01",
+          "topic": "Two unhydrated Git LFS pointer stubs on main",
+          "status": "OPEN_CUSTODY_HYDRATION_BLOCKER",
+          "observedFact": [
+            "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/67184500312.pdf (133 B pointer -> oid sha256:483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17, real size 17,337,753 B)",
+            "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf (134 B pointer -> oid sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d, real size 256,637,068 B)"
+          ],
+          "requiredClearanceEvidence": "Hydrate/verify real %PDF- binaries off-main on a raw custody branch (never merge 256 MB PDFs into main) OR formally retire FY21/67184500312 slots if FY24-FY26 on evidence/energy-intake-raw supersedes them."
+        },
+        {
+          "id": "ENR-BLK-02",
+          "topic": "NRG-L1C-VOGL-FY26 FAIL_CUSTODY_HOLD",
+          "status": "OPEN_CUSTODY_HOLD",
+          "observedFact": "Demerger effective 2026-05-01; listed 2026-06-15 (no 2026-03-31 close); FY26 filing reflects discontinued MALCO operations; no FY25 book. Routed to HOEC reserves (NRG-R1-HOEC-FY26, NRG-R2-HOEC-FY25, NRG-R3-HOEC-FY24).",
+          "requiredClearanceEvidence": "Keep VOGL excluded fail-closed; execute HOEC reserve replacement intake or PA ruling confirming ONGC/OIL/IOC FY24-FY26 scope."
+        },
+        {
+          "id": "ENR-BLK-03",
+          "topic": "Quarantined / refused issuers (COALINDIA, RELIANCE, GAIL)",
+          "status": "OPEN_GOVERNANCE_EXCLUSION",
+          "observedFact": [
+            "COALINDIA: REFUSED_FAIL_CLOSED (no mining segment in governed enum; PA ruling SS16.575, 0 slots).",
+            "RELIANCE: PENDING_PA_DECISION (conglomerate segment governance undecided; no downloads, 0 slots).",
+            "GAIL: PENDING_PA_DECISION (midstream slate-expansion pending; would activate PNGRB regulatory sidecars; 0 slots)."
+          ],
+          "requiredClearanceEvidence": "Explicit PA governance decision per issuer; no slots or downloads permitted prior to ruling."
+        },
+        {
+          "id": "ENR-BLK-04",
+          "topic": "4 zero-byte duplicate OCR .txt files on main",
+          "status": "OPEN_HYGIENE_ITEM",
+          "observedFact": "Empty SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 duplicated across 4 zero-byte OCR blobs: ocr_blobs/OIL-FY21/pages/p376.txt, ocr_blobs/OIL-FY21/pages/p377.txt, ocr_blobs/ONG-FY21_probe/p029.txt, ocr_blobs/ONG-FY21_probe/p038.txt (among 556 .txt OCR blobs / 7 duplicate hash groups).",
+          "requiredClearanceEvidence": "Exclude zero-byte OCR blobs from any automated extraction pipeline; confirm non-empty page replacement or blank-page attestation before using FY21 OCR artifacts."
+        },
+        {
+          "id": "ENR-BLK-05",
+          "topic": "Canonical disclosure gaps (liftingCost, reserveReplacement, productionGrowth)",
+          "status": "OPEN_DISCLOSURE_GAP",
+          "observedFact": "liftingCost MISSING x6 upstream vintages (no USD/boe issuer print; INR prints not FX-converted, MISSING never 0); OIL-FY25 reserveReplacement NOT_DISCLOSED_IN_VINTAGE (0.94 appears only as FY26 AR p.10 comparative); productionGrowth canonical NOT_DISCLOSED x9 vintages.",
+          "requiredClearanceEvidence": "Preserve MISSING / NOT_DISCLOSED_IN_VINTAGE (never impute 0 or blend FY26 comparatives back into FY25 without PA freeze decision)."
+        }
+      ],
+      "admissionRules": [
+        "Do not treat unhydrated LFS pointers as PDFs; require %PDF- magic-byte verification on every source.",
+        "Keep SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION and voglGate intact until PA freeze decision.",
+        "Never merge raw PDFs/OCR dumps into main."
+      ]
+    },
+    "bankingAnnualV5": {
+      "sector": "Banking",
+      "admissionStatus": "BLOCKED_PENDING_AUDITED_FY24_FY26_ANNUAL_REPORTS",
+      "sourceArtifactRef": "evidence/real-issuer/P3A-BANKING-PREFLIGHT-2026-12-25/preflight-diagnostics.json",
+      "quarterlyExecutionBoundary": "WITHHELD (QUARTERLY_PATH_DISABLED; 16/16 issuer-quarters WITHHELD)",
+      "blockers": [
+        {
+          "id": "BNK-BLK-01",
+          "topic": "Missing audited FY24-FY26 annual reports",
+          "status": "HARD_ADMISSION_BLOCKER",
+          "observedFact": "Only 43 quarterly PDFs (Q3FY26-Q2FY27, 87.43 MiB) exist on main. Q4FY26 balancing figures are NOT interchangeable with audited FY26 annual reports.",
+          "requiredClearanceEvidence": "Custody and SHA-256 verification of audited FY24-FY26 annual reports for HDFCBANK, ICICIBANK, SBIN, and AUBANK on a raw custody branch."
+        },
+        {
+          "id": "BNK-BLK-02",
+          "topic": "43/43 blank ContentChecked column in intake-manifest.csv",
+          "status": "OPEN_ATTESTATION_GAP",
+          "observedFact": "0/43 rows have ContentChecked populated in evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv (file left unmodified).",
+          "requiredClearanceEvidence": "Operator content-review attestation recorded in an append-only addendum (do not rewrite historical intake-manifest.csv)."
+        },
+        {
+          "id": "BNK-BLK-03",
+          "topic": "5 missing optional PressRelease items",
+          "status": "OPEN_OPTIONAL_COVERAGE_GAP",
+          "observedFact": "Required=False PressRelease PDFs missing: SBIN (Q3FY26, Q4FY26, Q1FY27, Q2FY27 \u2014 all 4 quarters) and HDFCBANK (Q1FY27).",
+          "requiredClearanceEvidence": "Attach optional press releases on raw custody branch or formally accept absence in review sign-off."
+        },
+        {
+          "id": "BNK-BLK-04",
+          "topic": "HDFCBANK Q2FY27 CIN typo",
+          "status": "OPEN_IDENTITY_DISCREPANCY_LOGGED",
+          "observedFact": "HDFC_Bank Q2FY27_Results.pdf prints L66920MH1994PLC080618 (digit 3 = 6), whereas Q3FY26/Q4FY26/Q1FY27 print canonical L65920MH1994PLC080618 (held at canonical L65920MH1994PLC080618 in eligible-roster.json).",
+          "requiredClearanceEvidence": "Keep canonical IN:CIN:L65920MH1994PLC080618; confirm canonical CIN from audited FY24-FY26 annual reports upon arrival."
+        },
+        {
+          "id": "BNK-BLK-05",
+          "topic": "SBIN statutory bank (no MCA CIN)",
+          "status": "OPEN_IDENTITY_RULE",
+          "observedFact": "SBI_Q4FY26_Results.pdf contains no MCA CIN (statutory bank constituted under the State Bank of India Act, 1955). Keyed as IN:EQISIN:INE062A01020.",
+          "requiredClearanceEvidence": "Maintain IN:EQISIN:INE062A01020 key basis in Banking rosters; never fabricate a CIN."
+        },
+        {
+          "id": "BNK-BLK-06",
+          "topic": "evidenceDiagnostics.ts count and byte-size caps exceeded",
+          "status": "HARD_GUARDRAIL_REFUSAL",
+          "observedFact": [
+            "MAX_SOURCES=32: whole corpus has 43 PDFs (43 > 32 -> SOURCE_COUNT_LIMIT).",
+            "MAX_SOURCE_BYTES=10 MiB (10,485,760 B): SBI_Q1FY27_Results.pdf is 10,761,160 B (10.26 MiB > 10 MiB -> SOURCE_SIZE_LIMIT).",
+            "MAX_TOTAL_BYTES=32 MiB (33,554,432 B): AUBANK totals 43.43 MiB (43.43 MiB > 32 MiB -> SOURCE_TOTAL_SIZE_LIMIT)."
+          ],
+          "requiredClearanceEvidence": "Do not silently raise guardrail caps or truncate filings; any future quarterly-evidence admission requires explicit PA policy approval and per-bundle chunking/cap review."
+        }
+      ],
+      "admissionRules": [
+        "Never force quarterly Banking PDFs or Q4FY26 balancing figures into the annual V5 fundamentals dataset.",
+        "Leave intake-manifest.csv and all 43 raw PDFs byte-identical.",
+        "Keep prepareQuarterlyBanking(...) withheld (QUARTERLY_PATH_DISABLED) until explicit policy/rights/methodology approvals land."
+      ]
+    }
+  }
+}
