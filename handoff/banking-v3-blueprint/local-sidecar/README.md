@@ -41,3 +41,40 @@ The compiler rejects malformed or ambiguous joins and path escapes; missing requ
 ## Focused tests
 
 `python3 -m unittest discover -s handoff/banking-v3-blueprint/local-sidecar -p 'test_compiler.py' -v` uses **fictional** temporary inputs to check a conditional path, missing prerequisites, basis and calendar failures, identity mismatch, date/action failures, duplicate closes, multiple feeds and path containment. These are local unit checks, not the full regression suite or evidence that any actual bank close exists.
+
+## Source adapters (offline, one bank-quarter)
+
+`adapters.py` converts a local source bundle into the existing compiler contract. It does **not** download, authenticate sources, infer a trading session, adjust a price, certify ordinary-share identity, or decide whether BVPS is eligible. A successful adapter status is `ADAPTED_NOT_AUTHENTICATED`, not a release decision; a successful compiler result is still only `CONDITIONAL_RESEARCH_READY`. All identifiers, coverage, provider and date metadata are caller claims to be independently checked. SHA-256 identifies the actual input bytes, not their origin. Unknowns must remain missing; do not backdate captures to make the checks pass.
+
+```sh
+python3 handoff/banking-v3-blueprint/local-sidecar/adapters.py \
+  --input /path/to/local-bundle/bundle.json --output-dir /path/to/new-empty-adapter-output
+python3 handoff/banking-v3-blueprint/local-sidecar/compiler.py \
+  --input /path/to/new-empty-adapter-output/compiler-input.json --output-dir /path/to/new-empty-compiler-output
+```
+
+Every source path in `bundle.json` must resolve to a file **inside the bundle's directory**, including after symlink resolution. The adapter output directory must be new or empty and must not contain the bundle or source files. The compiler's output must be separate. The adapter writes deterministic `compiler-input.json`, `adapter-report.json`, and, when validated, `feed.csv`, `calendar.json` and `corporate-actions.json`. Optional `security_master` and `bvps` inputs are copied byte-for-byte into the output; they remain independently validated by the compiler. The adapter's report records source paths, raw-byte SHA-256, metadata, and the original CSV data-record number (1-based, excluding header) or JSON array index (0-based). The compiler's `CSV data record 1` refers to the **adapted** file; use the adapter report to locate the original row. Status `WITHHELD` is a diagnostic even if other components could be adapted. Missing/invalid sources are omitted from `compiler-input.json`, so the compiler also withholds; do not ignore either report.
+
+### Bundle JSON schema
+
+Top-level object:
+
+- `request`: one object with the **same request fields** as the compiler: `issuer`, `quarter`, `period_end`, `scope`, `as_of`, `market_date`, `feed_id`, `security_id`, `listing_id`, `bvps_join_key`. The adapter requires issuer and quarter to run; incomplete other fields generate errors or remain for the compiler to reject. Dates must be actual `YYYY-MM-DD` dates. Supply the actual intended as-of; `market_date` must equal it. No date is chosen automatically.
+- `listing`: object with `ticker` and `instrument_id` as strings. It selects a raw row; it does not prove that `security_id`, `listing_id`, ticker or instrument are correctly linked. The compiler separately checks its security master.
+- `feed`: object with `path`, `feed_id`, `provider`, `locator`, `capture_date`, `publication_date`, `currency`, `exchange`, `segment`, `basis`, `record_kind`; `document_date` is optional. Exact accepted values: `INR`, `RAW_UNADJUSTED`, `SOURCED_MARKET_CLOSE`. The `feed_id` must equal the request, publication date must equal market date, capture must be at/after publication and at/before as-of, and optional document date cannot be after publication. These restrictions match the current compiler, including its historical-capture limitation.
+- `calendar` and `corporate_actions`: each object has `path`, `version`, `provider`, `locator`, `capture_date`. Capture must be a valid date no later than as-of. Descriptors and coverage are assertions, not automatically verified facts.
+- Optional `security_master` and `bvps`: existing compiler descriptors (`path`, `version`, `provider`, `locator`, `capture_date`); files must be JSON arrays in the compiler schemas above. They are copied, not built or certified by the adapter.
+
+### Raw source files
+
+Each `path` must end in `.csv` or `.json` (case-insensitive). CSV must have unique headers; JSON must be an array of objects. **All listed columns must be present and string-valued in every row**, even when an inapplicable column is empty; omit a record rather than inventing a value. Dates use `YYYY-MM-DD`. Extra columns are ignored. UTF-8 with or without BOM is supported.
+
+| Source | Required columns | Acceptance |
+|---|---|---|
+| `feed` | `TradDt, ISIN, TckrSymb, FinInstrmId, ClsPric, Src, Sgmt` | Exactly one row must match requested date and security, supplied ticker/instrument, exchange and segment. `ClsPric` must be a positive decimal string accepted by the compiler. Duplicates and unknown/adjusted basis fail closed. No historical price substitution. |
+| `calendar` | `exchange, date, status, covered_from, covered_through` | Dates and coverage must be valid; each row's date must be inside its coverage. Exactly one row must match the feed exchange and market date with `status` `OPEN`; `CLOSED`, duplicate or out-of-window is withheld. This checks a **declared** coverage window, not independent exchange-calendar authenticity. |
+| `corporate_actions` | `record_type, security_id, covered_from, covered_through, coverage_status, checked_types, check_reference, event_type, event_date` | One `COVERAGE` row for the selected security must cover **period end through market date, inclusive**, with `coverage_status` `VERIFIED`, a nonempty `check_reference`, and `checked_types` containing exactly `SPLIT`, `BONUS`, `RIGHTS`, `DIVIDEND` separated by `\|` characters (actual separator is `|`, without backslashes). Its event columns must be empty. `EVENT` rows have `security_id`, `event_type` (one of those four) and a valid `event_date`; unused required columns can be empty strings. Any event in the window, including a dividend, produces a basis conflict and no no-action record; the prototype does not judge materiality. Malformed event/coverage rows and unverified or absent coverage fail closed. |
+
+For actions, `VERIFIED` means a caller supplies an explicit, source-backed assertion that **all four event types were checked** across the full window and supplies all relevant event rows. An empty events list by itself is not evidence of no action. Do not turn a partial exchange list or a mere absence of rows into verified coverage. The adapter emits compiler `VERIFIED_NO_ACTION` only after the declared coverage and event checks pass; the compiler itself does not re-audit raw action events.
+
+Run focused synthetic-only tests with `python3 -m unittest discover -s handoff/banking-v3-blueprint/local-sidecar -p 'test_*.py' -v`. Test data lives in temporary directories and is not a real-evidence bundle. Full regression is not required for this isolated prototype.
