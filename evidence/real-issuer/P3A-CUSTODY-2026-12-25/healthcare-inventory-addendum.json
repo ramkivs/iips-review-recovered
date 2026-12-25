@@ -1,0 +1,456 @@
+{
+  "schema": "P3A-MAIN-INVENTORY-ADDENDUM/1",
+  "sector": "Healthcare",
+  "recordedAt": "2026-12-25",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "custodyLocation": "main:evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/",
+  "dedicatedCustodyBranch": null,
+  "metadataFiles": {
+    "manifestSealed": {
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/manifest.sealed.json",
+      "bytes": 31200,
+      "sha256": "45f702544d1e3538209f9e56d1a083e191f6b4127cc0fa79c083f60cb4f2a40b",
+      "gitBlob": "53d21204c3f5285592f28d1eae9161cf1c1f6111",
+      "isLfsPointer": false
+    },
+    "transferReceipt": {
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/transfer-receipt.json",
+      "bytes": 14257,
+      "sha256": "009593e9f5105bf05b54203b32262a01e2a6e6cf85ce5beae5a2122de8dccc6f",
+      "gitBlob": "c9affa7889cc886ca0b38dd0856573fe00af1de3",
+      "isLfsPointer": false
+    }
+  },
+  "transferredFileCount": 30,
+  "sha256MismatchesVsReceipt": [],
+  "lfsPointerCount": 0,
+  "failedDownloads": [
+    {
+      "recordId": "max_healthcare_institute_fy202425_ar",
+      "reason": "curl exit 22",
+      "sourceUrl": "https://www.sustainabilityreports.com/max-healthcare-institute/2025/integrated-annual-report",
+      "patchStatus": "UNPATCHED_MISSING_PDF"
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202526_ar",
+      "reason": "curl exit 22",
+      "sourceUrl": "https://www.maxhealthcare.in/investors/corporategovernance/general-meetings-and-postal-ballot",
+      "patchStatus": "PATCHED_BY_max_healthcare_institute_fy202526_ar_v2.pdf"
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202425_ar",
+      "reason": "curl exit 22",
+      "sourceUrl": "https://www.sustainabilityreports.com/dr-reddys-laboratories/2025/integrated-annual-report",
+      "patchStatus": "PATCHED_BY_dr_reddy_s_laboratories_fy202425_20f.pdf"
+    },
+    {
+      "recordId": "cipla_fy202425_extra1",
+      "reason": "curl exit 22",
+      "sourceUrl": "https://bseindia.com/xml-data/corpfiling/AttachLive/7df04df6-1591-4b69-9127-ec80043a747f.pdf",
+      "patchStatus": "UNPATCHED_MISSING_PDF"
+    }
+  ],
+  "htmlLandingPagesFlagged": [
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202425_ar",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/apollo_hospitals_enterprise_fy202425_ar.html",
+      "bytes": 367842,
+      "sha256": "7d0cc95cf064d71211c9c7243524eec5807eafa400e64518eae3b830e1624117",
+      "patchStatus": "UNPATCHED_NO_FY2425_AR_PDF"
+    },
+    {
+      "recordId": "cipla_fy202425_ar",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/cipla_fy202425_ar.html",
+      "bytes": 4212,
+      "sha256": "7e637200f6d77c7aea17f5df4454a1f0af638c9742c317416819be0533adc4e0",
+      "patchStatus": "PATCHED_BY_cipla_fy202425_ar_v2.pdf"
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_ar",
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html",
+      "bytes": 1604524,
+      "sha256": "1bdf073103ea967d8a35d1d2dd74d0c1129962f883b42c7d77e801bc7ae9b9d5",
+      "patchStatus": "PATCHED_BY_dr_reddy_s_laboratories_fy202526_ar_v2.pdf"
+    }
+  ],
+  "flags": [
+    "4 failed downloads recorded in transfer-receipt.json (curl exit 22): 2 unpatched (max_healthcare_institute_fy202425_ar, cipla_fy202425_extra1) and 2 patched (_v2 / _20f PDFs).",
+    "3 annual_report records are HTML landing pages: apollo_hospitals_enterprise_fy202425_ar (UNPATCHED), cipla_fy202425_ar (patched by _ar_v2.pdf), dr_reddy_s_laboratories_fy202526_ar (patched by _ar_v2.pdf).",
+    "Byte-identical duplicate supporting PDFs: dr_reddy_s_laboratories_fy202526_extra1.pdf == extra2.pdf (1,298,305 B, sha256:eea9e760...).",
+    "manifest.sealed.json and 9 landing pages are CRLF/whitespace-pinned via root .gitattributes; left byte-untouched.",
+    "6 HEALTHCARE_FIELDS (HC-003, HC-006, HC-008, HC-009, HC-010, HC-011) remain UNMAPPED; HC_RECURRING_REVENUE_PCT requires V6."
+  ],
+  "files": [
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202425_ar",
+      "role": "annual_report",
+      "declaredSha256": "7d0cc95cf064d71211c9c7243524eec5807eafa400e64518eae3b830e1624117",
+      "declaredBytes": 367842,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/apollo_hospitals_enterprise_fy202425_ar.html",
+      "bytes": 367842,
+      "sha256": "7d0cc95cf064d71211c9c7243524eec5807eafa400e64518eae3b830e1624117",
+      "gitBlob": "ea81508f9ca648ecf28d7faa022470c16887508f",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202425_sup",
+      "role": "supporting",
+      "declaredSha256": "a67f627ca6b9eeb55fc27b4aa0e7309fea42ed1c6442cab3f723df48ab312fa9",
+      "declaredBytes": 473724,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/apollo_hospitals_enterprise_fy202425_sup.pdf",
+      "bytes": 473724,
+      "sha256": "a67f627ca6b9eeb55fc27b4aa0e7309fea42ed1c6442cab3f723df48ab312fa9",
+      "gitBlob": "64abc0463a972f4d3a37d316209e497eb38a7b8c",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202425_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "0aa1d915ae8d6697990c588ea9c5f44c0c5ebe64541123611d58333ec200468e",
+      "declaredBytes": 272103,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/apollo_hospitals_enterprise_fy202425_extra1.html",
+      "bytes": 272103,
+      "sha256": "0aa1d915ae8d6697990c588ea9c5f44c0c5ebe64541123611d58333ec200468e",
+      "gitBlob": "81d3b650242e0293456ded3ff93121c54d3adc8f",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202526_ar",
+      "role": "annual_report",
+      "declaredSha256": "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f",
+      "declaredBytes": 3801088,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf",
+      "bytes": 3801088,
+      "sha256": "d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f",
+      "gitBlob": "32db46d999bcde7c42298527dd2a71a44953a7ba",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "apollo_hospitals_enterprise_fy202526_sup",
+      "role": "supporting",
+      "declaredSha256": "45e285116fe95e217082b636162b684c309b707bc2c4a67f8dd296b0ac81ee91",
+      "declaredBytes": 635114,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/apollo_hospitals_enterprise_fy202526_sup.pdf",
+      "bytes": 635114,
+      "sha256": "45e285116fe95e217082b636162b684c309b707bc2c4a67f8dd296b0ac81ee91",
+      "gitBlob": "f2ac3098e8b7832d64d9acc3dc55023b8ebd27c2",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202425_sup",
+      "role": "supporting",
+      "declaredSha256": "b1b370932ede1a159b95e110c5672cc9116ee63f743e3bbe2ce48d0a7617275b",
+      "declaredBytes": 2259865,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/max_healthcare_institute_fy202425_sup.pdf",
+      "bytes": 2259865,
+      "sha256": "b1b370932ede1a159b95e110c5672cc9116ee63f743e3bbe2ce48d0a7617275b",
+      "gitBlob": "0aea1f02f9d1059d66188ce6c016415610b5d154",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202425_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "cbdbec066997b2024dc0345affbdeaa0844b5001345ab11aab17b480bedd1562",
+      "declaredBytes": 1170956,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/max_healthcare_institute_fy202425_extra1.html",
+      "bytes": 1170956,
+      "sha256": "cbdbec066997b2024dc0345affbdeaa0844b5001345ab11aab17b480bedd1562",
+      "gitBlob": "6227349ac975d62374c9fa4d5451bae3cec5c22e",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202526_sup",
+      "role": "supporting",
+      "declaredSha256": "8673910520b48c476d51b8d0b959c2e24b8ccfe8149d01d08a9d0006beb16051",
+      "declaredBytes": 2459980,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/max_healthcare_institute_fy202526_sup.pdf",
+      "bytes": 2459980,
+      "sha256": "8673910520b48c476d51b8d0b959c2e24b8ccfe8149d01d08a9d0006beb16051",
+      "gitBlob": "df72f3ba285107773fffab5009c48572e5cf2223",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202526_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "219dd8c79429e491421606baf4ef2e0dd60f857eefc23daeb0e47767a4189b84",
+      "declaredBytes": 256978,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/max_healthcare_institute_fy202526_extra1.html",
+      "bytes": 256978,
+      "sha256": "219dd8c79429e491421606baf4ef2e0dd60f857eefc23daeb0e47767a4189b84",
+      "gitBlob": "e7e0d408ce32f34a3f678ec08aa901144c6ea0df",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202425_sup",
+      "role": "supporting",
+      "declaredSha256": "1eccca6e8462cd532ba4e56612cf41ae241f87f72a5653f177212bb0acc4e07f",
+      "declaredBytes": 261194,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202425_sup.html",
+      "bytes": 261194,
+      "sha256": "1eccca6e8462cd532ba4e56612cf41ae241f87f72a5653f177212bb0acc4e07f",
+      "gitBlob": "6567dfdaa24ab8a848c77b00863f3e4fbb3c0f28",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202425_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "58b065b4e09a97ee0101fc4dbb42dd599ac105c74484a41128a8e059fb71f8ac",
+      "declaredBytes": 1171545,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202425_extra1.html",
+      "bytes": 1171545,
+      "sha256": "58b065b4e09a97ee0101fc4dbb42dd599ac105c74484a41128a8e059fb71f8ac",
+      "gitBlob": "8a6d8da4236efaf677976b4acea5c0116c0922a1",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_ar",
+      "role": "annual_report",
+      "declaredSha256": "1bdf073103ea967d8a35d1d2dd74d0c1129962f883b42c7d77e801bc7ae9b9d5",
+      "declaredBytes": 1604524,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_reddy_s_laboratories_fy202526_ar.html",
+      "bytes": 1604524,
+      "sha256": "1bdf073103ea967d8a35d1d2dd74d0c1129962f883b42c7d77e801bc7ae9b9d5",
+      "gitBlob": "6af811f8222e11726d7bddbf6515f9040cf3e486",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_sup",
+      "role": "supporting",
+      "declaredSha256": "27376bd65c17aba7f22111a3c4651a12c6ea7066b5fbfa17c485fd3e4f3db2f3",
+      "declaredBytes": 3412434,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_sup.pdf",
+      "bytes": 3412434,
+      "sha256": "27376bd65c17aba7f22111a3c4651a12c6ea7066b5fbfa17c485fd3e4f3db2f3",
+      "gitBlob": "84f196f31e726888628f1fcee072110a37dbb7b1",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "declaredBytes": 1298305,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_extra1.pdf",
+      "bytes": 1298305,
+      "sha256": "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "gitBlob": "fe59fa13bb55183e38a989f9c518a8f7f4d88209",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_extra2",
+      "role": "notes_extra",
+      "declaredSha256": "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "declaredBytes": 1298305,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_extra2.pdf",
+      "bytes": 1298305,
+      "sha256": "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "gitBlob": "fe59fa13bb55183e38a989f9c518a8f7f4d88209",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202425_ar",
+      "role": "annual_report",
+      "declaredSha256": "7e637200f6d77c7aea17f5df4454a1f0af638c9742c317416819be0533adc4e0",
+      "declaredBytes": 4212,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/cipla_fy202425_ar.html",
+      "bytes": 4212,
+      "sha256": "7e637200f6d77c7aea17f5df4454a1f0af638c9742c317416819be0533adc4e0",
+      "gitBlob": "617fda1935a3fab5943bb963f1fadf17ef7edb32",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202425_sup",
+      "role": "supporting",
+      "declaredSha256": "67929dd2593609abbde2e2666c8e83d2c8677a71b008aae1240a5787903e147f",
+      "declaredBytes": 2745915,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/cipla_fy202425_sup.pdf",
+      "bytes": 2745915,
+      "sha256": "67929dd2593609abbde2e2666c8e83d2c8677a71b008aae1240a5787903e147f",
+      "gitBlob": "d2eac21d3db63af8866738d210529ce599e93b35",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202526_ar",
+      "role": "annual_report",
+      "declaredSha256": "f6f1f80d8af8a98814baa88eef1fa4d1d9acae3b5793003d6c9bb3f3fd060983",
+      "declaredBytes": 20106651,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202526_ar.pdf",
+      "bytes": 20106651,
+      "sha256": "f6f1f80d8af8a98814baa88eef1fa4d1d9acae3b5793003d6c9bb3f3fd060983",
+      "gitBlob": "a721def3a9cc0374b59316cb773db4313470309a",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202526_sup",
+      "role": "supporting",
+      "declaredSha256": "7ed0d019712f602b6d5d2a89195f0cab5d68f7a7ee69cb8c822af1d68eabf3ba",
+      "declaredBytes": 1115493,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/cipla_fy202526_sup.pdf",
+      "bytes": 1115493,
+      "sha256": "7ed0d019712f602b6d5d2a89195f0cab5d68f7a7ee69cb8c822af1d68eabf3ba",
+      "gitBlob": "1adfb9c2606402218ef093acd96f7faec3887381",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202526_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "deffcf367f212e2c969ce1f8851ef11d8f34561d10bb26d2b1f5ffe83c4c2b57",
+      "declaredBytes": 517355,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/cipla_fy202526_extra1.pdf",
+      "bytes": 517355,
+      "sha256": "deffcf367f212e2c969ce1f8851ef11d8f34561d10bb26d2b1f5ffe83c4c2b57",
+      "gitBlob": "9194f69c357023a56f69580c0ac4a701099114d4",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202425_ar",
+      "role": "annual_report",
+      "declaredSha256": "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89",
+      "declaredBytes": 13612474,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf",
+      "bytes": 13612474,
+      "sha256": "950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89",
+      "gitBlob": "7b04d7ecf39aa40b8be4237cb318d858fba10965",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202425_sup",
+      "role": "supporting",
+      "declaredSha256": "46dc85039c6e41e81624bd5cd893105ece7a950b320bcae540ddb6a98ee1ee72",
+      "declaredBytes": 1879070,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_lal_pathlabs_fy202425_sup.pdf",
+      "bytes": 1879070,
+      "sha256": "46dc85039c6e41e81624bd5cd893105ece7a950b320bcae540ddb6a98ee1ee72",
+      "gitBlob": "87b3e69d1a6596fe679815c754f8aa7c50ec7bc7",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202425_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "fea840f8559d3c97087ff3fee8ab312fe338dffa13f949ca4689f22720f7f0de",
+      "declaredBytes": 401892,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_lal_pathlabs_fy202425_extra1.pdf",
+      "bytes": 401892,
+      "sha256": "fea840f8559d3c97087ff3fee8ab312fe338dffa13f949ca4689f22720f7f0de",
+      "gitBlob": "6588b8902dbcd40de4910b50cbdeb93fe38a7a1c",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202526_ar",
+      "role": "annual_report",
+      "declaredSha256": "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1",
+      "declaredBytes": 828492,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf",
+      "bytes": 828492,
+      "sha256": "63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1",
+      "gitBlob": "cb7b2cbe9753e07a7fc636a1aea629159a3e1c05",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202526_sup",
+      "role": "supporting",
+      "declaredSha256": "faaf407851a3e10917437400321cb3e5e6cff65273f66e7d01506ebc0a2a0676",
+      "declaredBytes": 2095566,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_lal_pathlabs_fy202526_sup.pdf",
+      "bytes": 2095566,
+      "sha256": "faaf407851a3e10917437400321cb3e5e6cff65273f66e7d01506ebc0a2a0676",
+      "gitBlob": "71fc4104059e7395a90be8896145c446a893c77b",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_lal_pathlabs_fy202526_extra1",
+      "role": "notes_extra",
+      "declaredSha256": "c79f73eb1ce210a8aff9e1d8f0057eb48f3f32ec1134f5904b85ef13f5413b13",
+      "declaredBytes": 293291,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/landing_pages_html/dr_lal_pathlabs_fy202526_extra1.html",
+      "bytes": 293291,
+      "sha256": "c79f73eb1ce210a8aff9e1d8f0057eb48f3f32ec1134f5904b85ef13f5413b13",
+      "gitBlob": "79ec7bbdc50203e3032173f532af8213c8b82d12",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "cipla_fy202425_ar_v2",
+      "role": "annual_report_patch",
+      "declaredSha256": "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a",
+      "declaredBytes": 13660877,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf",
+      "bytes": 13660877,
+      "sha256": "b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a",
+      "gitBlob": "5b196a836e55f7081ce6ac3c026f6ebfa2d66a37",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202425_20f",
+      "role": "annual_report_patch",
+      "declaredSha256": "3d7f420225442a6c14917a9fe3aef3afa0b3090e185346368e663f263074942c",
+      "declaredBytes": 6384701,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202425_20f.pdf",
+      "bytes": 6384701,
+      "sha256": "3d7f420225442a6c14917a9fe3aef3afa0b3090e185346368e663f263074942c",
+      "gitBlob": "fc66c8edc0333c1225015027225d5a7865a7188b",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "max_healthcare_institute_fy202526_ar_v2",
+      "role": "annual_report_patch",
+      "declaredSha256": "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c",
+      "declaredBytes": 14660266,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf",
+      "bytes": 14660266,
+      "sha256": "4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c",
+      "gitBlob": "6c1751947f71fd114f50b5251a7475823131e427",
+      "isLfsPointer": false
+    },
+    {
+      "recordId": "dr_reddy_s_laboratories_fy202526_ar_v2",
+      "role": "annual_report_patch",
+      "declaredSha256": "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9",
+      "declaredBytes": 25681937,
+      "sha256MatchesReceipt": true,
+      "path": "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf",
+      "bytes": 25681937,
+      "sha256": "edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9",
+      "gitBlob": "317abbf7150588d2c7aed45f4c36e4c9e89c1a32",
+      "isLfsPointer": false
+    }
+  ],
+  "duplicateFilesFlagged": [
+    {
+      "recordIds": [
+        "dr_reddy_s_laboratories_fy202526_extra1",
+        "dr_reddy_s_laboratories_fy202526_extra2"
+      ],
+      "bytes": 1298305,
+      "sha256": "eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "note": "Byte-identical supporting_filings PDFs recorded as separate records in transfer-receipt.json; left untouched."
+    }
+  ]
+}
