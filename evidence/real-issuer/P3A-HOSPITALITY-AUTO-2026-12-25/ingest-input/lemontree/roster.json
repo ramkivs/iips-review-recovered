@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "legalName": "Lemon Tree Hotels Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "archetype": "asset-owner-operator",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:LEMONTREE:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "exchange": "NSE",
+      "symbol": "LEMONTREE",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

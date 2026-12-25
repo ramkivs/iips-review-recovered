@@ -1,0 +1,237 @@
+{
+  "schema": "P3A-HOSPITALITY-AUTO-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-2",
+  "baseCommit": "bce0dccc58e3ac04e5b5a9ca939868592aee57fc",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "stagedCandidate": {
+    "buildDir": "/tmp/p3a-hosp-auto-v5/investment/dataset",
+    "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+    "datasetVersion": "sha256:9370685c712cd3f1eb9cf9c68692cd578a764c82391d129348595f90f201be49",
+    "contentDigest": "sha256:9370685c712cd3f1eb9cf9c68692cd578a764c82391d129348595f90f201be49",
+    "dataAsOf": "2026-03-31",
+    "knownAsOf": "2026-12-25T10:00:00Z",
+    "priceAsOf": "2026-12-24",
+    "coverage": {
+      "annualPeriods": 19,
+      "corporateActions": 0,
+      "earliestPeriodEnd": "2023-03-31",
+      "issuers": 8,
+      "latestPeriodEnd": "2026-03-31",
+      "listings": 8,
+      "operatingMetricRecords": 33,
+      "prices": 8,
+      "quarterlyPeriods": 0,
+      "securities": 8
+    },
+    "presenceCounts": {
+      "PRESENT": 734,
+      "MISSING": 154,
+      "NIL_BY_DISCLOSURE": 4,
+      "IMPUTED": 0
+    },
+    "basisCounts": {
+      "AS_FILED": 650,
+      "DERIVED": 107,
+      "IMPUTED": 0
+    },
+    "sectorSummary": {
+      "Auto": {
+        "status": "G1_ENABLED",
+        "usable": 3,
+        "withheld": 0,
+        "statementCoveragePct": 95.0,
+        "metricCoveragePct": 100.0
+      },
+      "Hospitality": {
+        "status": "G1_ENABLED",
+        "usable": 3,
+        "withheld": 0,
+        "statementCoveragePct": 90.2,
+        "metricCoveragePct": 57.1
+      },
+      "measuredSectors": "2/13"
+    },
+    "verifyManifest": {
+      "ok": true,
+      "mismatches": [],
+      "digestOk": true
+    },
+    "verifyInstalledDatasetIsolated": {
+      "targetRoot": "/tmp/p3a-isolated-target",
+      "passed": 27,
+      "failed": 2,
+      "failedChecks": [
+        "ingestion-issues",
+        "coverage-issues"
+      ],
+      "reason": "2 genuine Ind AS negative-NCI SIGN_RULE_VIOLATION warnings on CHALET (NON_CONTROLLING_INTEREST = -6.37 FY26, -5.45 FY25 per Consolidated BS p.254); sign preserved verbatim so EQUITY_ATTRIBUTABLE_TO_OWNERS + NCI === TOTAL_EQUITY holds exactly."
+    },
+    "manifestFiles": {
+      "corporateActions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "issuers.json": "3519c57be67337ca2761c2a3f067ca625afd57c9098a64afb6cfcd07339c59b7",
+      "issues.json": "49ead262b0e284ce2ef08e540702e728ee7170f1bb408435303ab97e122e6633",
+      "listings.json": "286997a33abc4a2c319cd2ad22a84077dc433c423c079f775e6803282c8250af",
+      "operatingMetrics.json": "1b6af3a7f302c3af25d271becde4563c23e7937dba78a31f49fd15a7c4ce17ee",
+      "periods.json": "98162329abcd3eb561509d6f091ece3400070d2c11d45cea0b66abf6ec2747b9",
+      "prices.json": "3d3e1beaa269c777beef1b4144bab357b6169baf51784130d1bf8cf602be3381",
+      "securities.json": "fba587d5eed2db81a91a151cfa8eff57620a79a9bca342f0a605b2bb5a920fd7"
+    }
+  },
+  "custodySources": {
+    "bhavcopy20261224": "evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a)",
+    "autoRaw": "evidence/auto-intake-raw@4fcd5e27578272eee65a8f19b2c6a64f861d2421",
+    "hospitalityMain": "main@5c1872fbae4ff385e1691327f9af247a95bffe08 (both W11-EV-LEMON-TREE-INTAKE and W11-EV-LEMON_TREE-INTAKE pinned verbatim)"
+  },
+  "failClosedOmissionsAndFlags": {
+    "excludedIssuers": [
+      "TATAMOTORS (demerged into TMPV/TMCV)",
+      "ATULAUTO (stale FY18-FY20)",
+      "SMLMAH (incomplete FY25 disclosures, CIN unverified)"
+    ],
+    "hyundaiCinDrift": "Staged using post-IPO listed CIN L29309TN1996PLC035377 (AUTO-HYUNDAI-FY26.pdf pp.96,98,124-126,153,158-160,187); auto-e06-frozen-dataset.json carries pre-IPO U29309TN1996PLC035377 (printed on FY24 AR p.51).",
+    "marutiFy25Fy26MarketShare": "Strictly omitted / NOT_REPORTED (full domestic units undisclosed in auto-e06-frozen-dataset.json); MARUTI FY24 complete.",
+    "hospitalityDemandQualityMixAndDebtEbitda": "Strictly fail-closed / omitted (not in V5 operatingMetrics permit; zero-backfills forbidden).",
+    "hospitalityNonLflRevparGrowth": "CHALET FY25/FY26 and LEMONTREE FY24-FY26 portfolio RevPAR growth omitted from HM_LFL_REVPAR_GROWTH_PCT (only INDHOTEL FY25 12% and FY26 8% explicitly declare like-for-like basis).",
+    "hospitalityMissingOperatingMetrics": "ROHLTD (FY25-FY26) and SINCLAIR (FY25-FY26) and EIHOTEL (FY24-FY25) carry no verified occupancy/RevPAR; omitted without zero-backfill.",
+    "sinclairMissingGleifLei": "SINCLAIR has no GLEIF LEI JSON in W11-HOSP-GLEIF-LEI/; admitted as STANDALONE sole entity (CARO 2020 clause 3(ix)(e)) with borrowings NIL_BY_DISCLOSURE.",
+    "eihotelBorrowings": "EIH Consolidated BS prints no borrowings line (lease liabilities only); left blank pending positive NIL wording.",
+    "lemonTreeSplitFolders": [
+      "evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE (FY26)",
+      "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE (FY24, FY25)"
+    ],
+    "currentMaturitiesAndPreferenceCapital": "Left blank (NOT_REPORTED) across all 19 rows.",
+    "chaletNegativeNci": "CHALET NON_CONTROLLING_INTEREST is -6.37 (FY26) and -5.45 (FY25) million INR per Consolidated BS p.254; triggers 2 SIGN_RULE_VIOLATION warnings vs schema POSITIVE_MAGNITUDE rule without sign coercion."
+  },
+  "inputFiles": {
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet/operating-metrics.csv": {
+      "bytes": 1430,
+      "sha256": "2048c73ad1fe07f54dd346a830a2b7b8ed246bf21506805c50056a5acac8ab91"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet/periods.csv": {
+      "bytes": 2173,
+      "sha256": "09fa0668596e182af3d95d30254f213d5a56c478ae9b31d395504a3b6f27139a"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet/prices.json": {
+      "bytes": 529,
+      "sha256": "1ab6af9a9ea29c23d7a4c576d91a64704382e1cf1f6dca2b18a7156780e84870"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet/roster.json": {
+      "bytes": 889,
+      "sha256": "43b7d4652dda5269279b24ccbe4be2c1ebc3b25c8baaa50a59c1b4df5be51464"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel/operating-metrics.csv": {
+      "bytes": 732,
+      "sha256": "2ecd78559956ef4cd8112981ceaf141a74235295007f439355496070c92bf8d0"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel/periods.csv": {
+      "bytes": 2626,
+      "sha256": "330567eed638bbf5ee854b6ec70fef2987db032f88e03c3a2f6831b1df169c4c"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel/prices.json": {
+      "bytes": 529,
+      "sha256": "fd2a6684da119d167ff86c38eaa60cf93e99300aac0f60690cca89a4f0c158ca"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel/roster.json": {
+      "bytes": 898,
+      "sha256": "6859c9578c1c121c39f45b3cc4aa40622abee3d6b6569cb303058a6787eb11b5"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai/operating-metrics.csv": {
+      "bytes": 4426,
+      "sha256": "89f9968bded3f7ab42b59582cb74293166cd5cfe50fa68ed789ba82c639e57fd"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai/periods.csv": {
+      "bytes": 3523,
+      "sha256": "86fcb9d2d966ae1dff77ef164d77ef2cc5742c173a6173e68efce5c7a6d20d41"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai/prices.json": {
+      "bytes": 530,
+      "sha256": "f9c5dac3b5f51f71602e4c1fd60abf64aa19ed05c46ab393bc15bf743c388194"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai/roster.json": {
+      "bytes": 882,
+      "sha256": "f5b58c57c12044d4b443d2b0150efb12dc7cedf3429ad2dc1c83dcacb0ebe248"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel/operating-metrics.csv": {
+      "bytes": 2156,
+      "sha256": "becf9950a12105edef48b0aa8fb0706f0c9de11a7b64a3c656b2af92ecb93540"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel/periods.csv": {
+      "bytes": 2052,
+      "sha256": "f1fb501abcf335151c1bd95dbf2de46e9eff7b6cc2a426f0719581dd6759b685"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel/prices.json": {
+      "bytes": 530,
+      "sha256": "1aa03420ca79854d1f155ceeeeec704bd5590efbd0d48c5b5a632bdca8fa2b2d"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel/roster.json": {
+      "bytes": 922,
+      "sha256": "ffa7063789942855c6502646486e5e2115632b01f2013b27e3752df297bec88a"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree/operating-metrics.csv": {
+      "bytes": 2149,
+      "sha256": "4df25f7a8e79978f5df264efe66427215e79006b9208da2df93673eeb469796c"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree/periods.csv": {
+      "bytes": 2879,
+      "sha256": "60dbc6a38cbceddcacdd637dc1d8fd90924da50f17ba7ce8c7efb43e36feacb9"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree/prices.json": {
+      "bytes": 531,
+      "sha256": "b1dc8e2629a44754e748da145ed059fd41741f4c2ac2a3b30e4c74b84f596246"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree/roster.json": {
+      "bytes": 916,
+      "sha256": "cc7dbc79be6a0635a0876f3c69187172abe77e1c654bc9bacd9ceb4f18be5aa9"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti/operating-metrics.csv": {
+      "bytes": 1190,
+      "sha256": "2ae5266199a2027243116879a4e1aab6875b34565a84f428dedf9e5b55ba70e6"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti/periods.csv": {
+      "bytes": 1488,
+      "sha256": "546fbf165d02c85bf0bba055a2a1b78308ad5b904d244d176b93a04f6658c8cb"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti/prices.json": {
+      "bytes": 530,
+      "sha256": "0104a9fea501df1c20bb6081cd03807823ce6fe43ed1a724b198d55c85b7d454"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti/roster.json": {
+      "bytes": 880,
+      "sha256": "f3869522f2f34013b99f298df301fc5896904d8bb2e33eb6e2855b23197cd85b"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd/operating-metrics.csv": {
+      "bytes": 94,
+      "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd/periods.csv": {
+      "bytes": 2190,
+      "sha256": "1224a37367309b6b74ee5859966931a20ce89180fd5dfcc03480c3527447c070"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd/prices.json": {
+      "bytes": 528,
+      "sha256": "cc22942daa44999b0ff9d0fb67f05e36d41a0f1ac476eeb8465805aaefdec5e1"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd/roster.json": {
+      "bytes": 901,
+      "sha256": "cc2b29c267c659e13451bec3ebbc214773fc8599727f5227b398179938e47b28"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair/operating-metrics.csv": {
+      "bytes": 94,
+      "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair/periods.csv": {
+      "bytes": 2822,
+      "sha256": "7f82d7bc589d83ec33961cf2bc4fbb6ba8f39fd211d34d5833d3bd2326f99029"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair/prices.json": {
+      "bytes": 530,
+      "sha256": "4600bc8ed022b4d7b9d9e5273283df82e7a09df5823056ed290dc9ffb4f654e2"
+    },
+    "evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair/roster.json": {
+      "bytes": 896,
+      "sha256": "f629d38125eaf636573e78f64a58cd4d1c040fa454b83e56f3f512b48f82c0c0"
+    }
+  }
+}

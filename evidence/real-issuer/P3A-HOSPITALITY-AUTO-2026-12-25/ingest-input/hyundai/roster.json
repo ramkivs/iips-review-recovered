@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "legalName": "Hyundai Motor India Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "archetype": "cyclical-oem",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:HYUNDAI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "exchange": "NSE",
+      "symbol": "HYUNDAI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
