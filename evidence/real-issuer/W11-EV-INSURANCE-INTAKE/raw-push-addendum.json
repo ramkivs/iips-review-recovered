@@ -1,0 +1,73 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (append-only; outside the sealed LICI corpus manifest fingerprinted at 042493c8...)",
+  "recordedAt": "2026-12-25",
+  "issuerId": "LIC",
+  "engineId": "sector.insurance",
+  "branch": "evidence/insurance-life-intake-raw",
+  "commits": {
+    "push": "9b577559285125db523c09e03fd8ffccaf02b934"
+  },
+  "baseBranch": "main",
+  "pushedBy": "Operator running scripts/push-operator-custody-intake.ps1 -Target LICI from G:\\W05_Filings\\LICI\\raw; manifest-pinned file list with pre/post-copy size + SHA-256 + %PDF + LFS-exclusion verification.",
+  "verifiedBy": "Independent agent re-hash directly from origin git blob objects (raw blob stream + git blob SHA-1 + commit tree entry check): 4/4 objects exact match on bytes, SHA-256, gitBlob, and header. Zero Git LFS pointer stubs. Zero merges into main.",
+  "sealedManifestRef": {
+    "path": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+    "fingerprintSha256": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+    "modified": false
+  },
+  "files": [
+    {
+      "slotId": "INSL-L1-LICI-FY24",
+      "file": "LICI_FY24_NSE.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/LICI_FY24_NSE.pdf",
+      "bytes": 10640975,
+      "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+      "gitBlob": "e74686d0370524e39522e387e2fa17aab0b721dc",
+      "pdfHeader": "PDF-1.6",
+      "isLfsPointer": false,
+      "required": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://nsearchives.nseindia.com/annual_reports/AR_26329_LICI_2023_2024_1810202412230.pdf"
+    },
+    {
+      "slotId": "INSL-L1-LICI-FY25",
+      "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/Annual Report of the Corporation for FY 2024-25.pdf",
+      "bytes": 8835857,
+      "sha256": "445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+      "gitBlob": "c32e76c76ffba0f10040bdab41e14b1b615aa6f4",
+      "pdfHeader": "PDF-1.6",
+      "isLfsPointer": false,
+      "required": false,
+      "verifiedOnEvidenceBranch": true,
+      "note": "Present locally and pushed intact; reconciles gap vs download_manifest.json (which only listed AGM page discovery links for FY25)."
+    },
+    {
+      "slotId": "INSL-L1-LICI-FY26",
+      "file": "FY26_dhan_lodr_candidate.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/FY26_dhan_lodr_candidate.pdf",
+      "bytes": 11549718,
+      "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+      "gitBlob": "f17aa494ab9516a249ecd201133cfc6751b48697",
+      "pdfHeader": "PDF-1.7",
+      "isLfsPointer": false,
+      "required": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://lodr-files.dhan.co/lodr-inputs/Company/INE0J1Y01017/f8daeaf3-487f-4147-9fc3-076efb2b783d.pdf",
+      "note": "974pp LODR wrapper; AR body starts PDF p.39 (printed page = PDF page - 40); tail pp.971-974 excluded from metrics extraction per lici-corpus-manifest.json."
+    },
+    {
+      "slotId": "LOCAL-MANIFEST",
+      "file": "download_manifest.json",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/download_manifest.json",
+      "bytes": 1423,
+      "sha256": "42342e45156bc97ad7e808787da54effc559e4eaf313edbde246e5a747a8a4ca",
+      "gitBlob": "73c3c4ebff391f3bbef3c9376d67bee7726d3141",
+      "isLfsPointer": false,
+      "required": false,
+      "verifiedOnEvidenceBranch": true
+    }
+  ],
+  "skippedOptional": [],
+  "boundariesHeld": "PA-W11-VER-01 untouched; lici-corpus-manifest.json (fp 042493c8...) and freeze-signoff-act.json byte-untouched; custody-only branch, no PR, no merge into main; independentSourceRightsVerification: NOT_CLAIMED; redistribution: NOT_AUTHORISED."
+}
