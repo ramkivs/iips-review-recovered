@@ -1,0 +1,24 @@
+{
+  "schema": "HOSP-FILING-ISIN-CLAIMS-V1",
+  "issuer_cin": "L74999MH1902PLC000183",
+  "isin": "INE053A01029",
+  "scope_claim": "Equity Shares",
+  "sources": [
+    {
+      "document_id": "IHCL-IAR-FY2026",
+      "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+      "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "pdf_page": 94,
+      "locator": "Identification Number (ISIN) in NSDL and CDSL",
+      "isin": "INE053A01029"
+    },
+    {
+      "document_id": "IHCL-IAR-FY2025",
+      "archive_path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+      "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "pdf_page": 76,
+      "locator": "Dematerialization of Shares and Liquidity",
+      "isin": "INE053A01029"
+    }
+  ]
+}

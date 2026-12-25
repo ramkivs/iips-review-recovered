@@ -7,7 +7,7 @@ from pathlib import Path
 
 from hosp_doc_adapter import audit_manifest
 
-VERSION = 'hosp-identity-join/0.1.0'
+VERSION = 'hosp-identity-join/0.2.0'
 IDENTITY_FIELDS = ('legalName', 'cin', 'isin', 'lei')
 GOVERNED_FIELDS = ('legalName', 'sector', 'subSegment', 'businessModel', 'reportingCurrency', 'lei',
                    'leiSourceUrl', 'leiVerifiedAt', 'leiVerifiedBy', 'cin', 'registeredOffice', 'identitySourceIntakeId')
@@ -27,7 +27,60 @@ def compare(left, right):
     return 'MATCH' if left == right else 'MISMATCH'
 
 
-def run_join(manifest_path, identity_path, repo_root, document_id):
+def filing_isin_comparison(root, path, adapter, record):
+    """Compare explicit filing claims; byte matching does not verify page text."""
+    path = Path(path).resolve(); path.relative_to(root)
+    raw = path.read_bytes(); data = json.loads(raw.decode('utf-8-sig'))
+    if not isinstance(data, dict) or data.get('schema') != 'HOSP-FILING-ISIN-CLAIMS-V1':
+        raise ValueError('expected HOSP-FILING-ISIN-CLAIMS-V1')
+    if not isinstance(data.get('sources'), list):
+        raise ValueError('filing ISIN sources must be an array')
+    issuer = obj(adapter.get('issuer_claim')); identity = obj(record.get('claimedIdentity'))
+    verification = obj(obj(record.get('internalVerification')).get('isin'))
+    isin = data.get('isin'); cin = data.get('issuer_cin')
+    comparisons = {'issuer_cin': compare(cin, issuer.get('cin')),
+                   'identity_cin': compare(cin, identity.get('cin')),
+                   'identity_isin': compare(isin, identity.get('isin')),
+                   'verification_isin': compare(isin, verification.get('value'))}
+    issuer_isin = issuer.get('isin')
+    if present(issuer_isin):
+        comparisons['intake_isin'] = compare(isin, issuer_isin)
+    source_results = []; seen = set()
+    for source in data['sources']:
+        if not isinstance(source, dict):
+            source_results.append({'source_claim': source, 'result': 'UNVERIFIED'}); continue
+        docid = source.get('document_id'); docs = [x for x in adapter['documents'] if x.get('intake_id') == docid]
+        result = {'source_claim': source, 'claim_isin': compare(isin, source.get('isin')),
+                  'intake_path': 'UNVERIFIED', 'intake_sha256': 'UNVERIFIED',
+                  'rehash_sha256': 'UNVERIFIED', 'byte_check': 'UNVERIFIED',
+                  'locator': 'UNVERIFIED'}
+        if present(docid) and docid not in seen and len(docs) == 1:
+            entry = docs[0]
+            result['intake_path'] = compare(source.get('archive_path'), entry.get('archive_path'))
+            result['intake_sha256'] = compare(source.get('sha256'), entry.get('declared_sha256'))
+            result['rehash_sha256'] = compare(source.get('sha256'), entry.get('computed_sha256'))
+            result['byte_check'] = 'MATCH' if entry.get('bytes_match') else 'UNVERIFIED'
+        elif present(docid) and docid in seen:
+            result['duplicate_document_id'] = True
+        if present(docid): seen.add(docid)
+        if type(source.get('pdf_page')) is int and source['pdf_page'] > 0 and present(source.get('locator')):
+            result['locator'] = 'PRESENT_NOT_INDEPENDENTLY_CHECKED'
+        checks = [result[k] for k in ('claim_isin', 'intake_path', 'intake_sha256', 'rehash_sha256', 'byte_check')]
+        result['result'] = ('MISMATCH' if 'MISMATCH' in checks else
+                            'UNVERIFIED' if 'UNVERIFIED' in checks or result['locator'] == 'UNVERIFIED' else
+                            'MATCH')
+        source_results.append(result)
+    all_results = list(comparisons.values()) + [s['result'] for s in source_results]
+    if not source_results or not present(data.get('scope_claim')):
+        all_results.append('UNVERIFIED')
+    overall = 'MISMATCH' if 'MISMATCH' in all_results else 'UNVERIFIED' if 'UNVERIFIED' in all_results else 'MATCH'
+    return {'claim_file': {'path': str(path.relative_to(root)), 'sha256': hashlib.sha256(raw).hexdigest()},
+            'claim': data, 'comparison': comparisons, 'source_comparisons': source_results,
+            'result': overall, 'evidence_status': 'UNVERIFIED',
+            'interpretation': 'MATCH compares supplied claims and hashes only; page text, authenticity, listing identity and LEI-to-ISIN binding are not verified.'}
+
+
+def run_join(manifest_path, identity_path, repo_root, document_id, filing_isin_path=None):
     root = Path(repo_root).resolve()
     identity_path = Path(identity_path).resolve()
     identity_path.relative_to(root)
@@ -96,6 +149,9 @@ def run_join(manifest_path, identity_path, repo_root, document_id):
                    'status_by_question': record.get('statusByQuestion'),
                    'record_digest_claim': record.get('digest')}
     errors = set(adapter['exceptions'])
+    filing_isin = filing_isin_comparison(root, filing_isin_path, adapter, record) if filing_isin_path else None
+    if filing_isin and filing_isin['result'] != 'MATCH':
+        errors.add('FILING_ISIN_' + filing_isin['result'])
     if any(v['result'] == 'MISMATCH' for v in claims.values()) or any(v['result'] == 'MISMATCH' for v in governed_claims.values()):
         errors.add('IDENTITY_CLAIM_MISMATCH')
     if (any(v['result'] == 'UNVERIFIED' or v['verification_evidence'] == 'UNVERIFIED' or
@@ -113,6 +169,7 @@ def run_join(manifest_path, identity_path, repo_root, document_id):
                                 'work_item_claim': record.get('workItem')},
             'adapter_report': adapter, 'document_anchor': doc_anchor,
             'identity_claim_comparisons': claims, 'governed_issuer_comparisons': governed_claims,
+            'filing_isin_comparison': filing_isin,
             'identity_source_references': source_refs, 'exceptions': sorted(errors),
             'interpretation': 'Exact comparison of recorded claims only. Record verification labels, source hashes and locators are not independently authenticated. No identity, action, market or readiness state is promoted.'}
 
@@ -123,9 +180,10 @@ def main():
     parser.add_argument('--manifest', required=True)
     parser.add_argument('--identity-record', required=True)
     parser.add_argument('--document-id', required=True)
+    parser.add_argument('--filing-isin-claims', help='optional repo-local filing-anchored ISIN claim JSON')
     args = parser.parse_args()
     try:
-        print(json.dumps(run_join(args.manifest, args.identity_record, args.repo_root, args.document_id),
+        print(json.dumps(run_join(args.manifest, args.identity_record, args.repo_root, args.document_id, args.filing_isin_claims),
                          indent=2, ensure_ascii=False, sort_keys=True))
         return 0
     except (OSError, UnicodeError, ValueError, TypeError) as exc:

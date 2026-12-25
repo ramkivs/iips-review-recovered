@@ -114,6 +114,75 @@ class IdentityJoinTests(unittest.TestCase):
         self.assertIn('IDENTITY_DOCUMENT_ANCHOR_UNVERIFIED', r['exceptions'])
         self.assertEqual(r['status'], 'WITHHELD')
 
+    def filing_fixture(self):
+        self.filing_path = self.f.repo / 'filing-isin.json'
+        self.filing = {'schema': 'HOSP-FILING-ISIN-CLAIMS-V1', 'issuer_cin': 'TEST-CIN',
+                       'isin': 'TEST-ISIN', 'scope_claim': 'Equity Shares',
+                       'sources': [{'document_id': 'test-document', 'archive_path': self.f.item['archivePath'],
+                                    'sha256': self.f.item['declaredSha256'], 'pdf_page': 7,
+                                    'locator': 'fictional page', 'isin': 'TEST-ISIN'}]}
+
+    def filing_check(self):
+        self.f.save(); self.path.write_text(json.dumps(self.record), encoding='utf-8')
+        self.filing_path.write_text(json.dumps(self.filing), encoding='utf-8')
+        return join.run_join(self.f.path, self.path, self.f.repo, 'test-document', self.filing_path)
+
+    def test_filing_isin_match_keeps_intake_missing_and_status_withheld(self):
+        self.filing_fixture(); del self.f.manifest['issuer']['isin']
+        r = self.filing_check(); f = r['filing_isin_comparison']
+        self.assertEqual(f['result'], 'MATCH'); self.assertEqual(f['evidence_status'], 'UNVERIFIED')
+        self.assertEqual(f['source_comparisons'][0]['locator'], 'PRESENT_NOT_INDEPENDENTLY_CHECKED')
+        self.assertEqual(f['source_comparisons'][0]['source_claim']['pdf_page'], 7)
+        self.assertEqual(f['source_comparisons'][0]['source_claim']['sha256'], self.f.item['declaredSha256'])
+        self.assertEqual(r['identity_claim_comparisons']['isin']['result'], 'UNVERIFIED')
+        self.assertNotIn('isin', r['adapter_report']['issuer_claim'])
+        self.assertIn('IDENTITY_CLAIM_UNVERIFIED', r['exceptions'])
+        self.assertEqual(r['status'], 'WITHHELD')
+        self.assertEqual(r['adapter_report']['shared_wrapper_report']['status'], 'WITHHELD')
+
+    def test_filing_isin_missing_and_conflicting_values(self):
+        self.filing_fixture(); self.filing['sources'][0]['isin'] = 'OTHER'
+        r = self.filing_check(); self.assertEqual(r['filing_isin_comparison']['result'], 'MISMATCH')
+        self.assertIn('FILING_ISIN_MISMATCH', r['exceptions']); self.assertEqual(r['status'], 'WITHHELD')
+        self.filing['sources'][0].pop('isin'); r = self.filing_check()
+        self.assertEqual(r['filing_isin_comparison']['result'], 'UNVERIFIED')
+        self.assertIn('FILING_ISIN_UNVERIFIED', r['exceptions'])
+
+    def test_filing_claim_conflicts_with_identity_or_issuer(self):
+        self.filing_fixture(); self.record['claimedIdentity']['isin'] = 'OTHER'
+        r = self.filing_check(); self.assertEqual(r['filing_isin_comparison']['comparison']['identity_isin'], 'MISMATCH')
+        self.assertIn('FILING_ISIN_MISMATCH', r['exceptions'])
+        self.record['claimedIdentity']['isin'] = 'TEST-ISIN'; self.filing['issuer_cin'] = 'OTHER'
+        self.assertEqual(self.filing_check()['filing_isin_comparison']['result'], 'MISMATCH')
+
+    def test_missing_filing_anchor_and_locator_are_unverified(self):
+        self.filing_fixture(); self.filing['sources'][0]['document_id'] = 'missing'
+        self.assertIn('FILING_ISIN_UNVERIFIED', self.filing_check()['exceptions'])
+        self.filing['sources'][0]['document_id'] = 'test-document'; self.filing['sources'][0]['pdf_page'] = None
+        self.assertIn('FILING_ISIN_UNVERIFIED', self.filing_check()['exceptions'])
+        self.filing['sources'] = []
+        self.assertIn('FILING_ISIN_UNVERIFIED', self.filing_check()['exceptions'])
+
+    def test_filing_hash_path_and_bytes_conflict_withhold(self):
+        self.filing_fixture(); self.filing['sources'][0]['sha256'] = '0' * 64
+        self.assertIn('FILING_ISIN_MISMATCH', self.filing_check()['exceptions'])
+        self.filing['sources'][0]['sha256'] = self.f.item['declaredSha256']
+        self.filing['sources'][0]['archive_path'] = 'other.pdf'
+        self.assertIn('FILING_ISIN_MISMATCH', self.filing_check()['exceptions'])
+        self.filing['sources'][0]['archive_path'] = self.f.item['archivePath']
+        (self.f.bundle / 'documents' / 'fiction.pdf').write_bytes(b'%PDF-tampered')
+        r = self.filing_check(); self.assertIn('FILING_ISIN_MISMATCH', r['exceptions'])
+        self.assertEqual(r['filing_isin_comparison']['source_comparisons'][0]['byte_check'], 'UNVERIFIED')
+
+    def test_duplicate_filing_document_and_missing_identity_fail_closed(self):
+        self.filing_fixture(); self.filing['sources'].append(copy.deepcopy(self.filing['sources'][0]))
+        r = self.filing_check(); self.assertIn('FILING_ISIN_UNVERIFIED', r['exceptions'])
+        self.filing['sources'].pop(); del self.record['internalVerification']['isin']['value']
+        self.assertIn('FILING_ISIN_UNVERIFIED', self.filing_check()['exceptions'])
+
+    def test_optional_claim_is_absent_without_flag(self):
+        self.assertIsNone(self.run_check()['filing_isin_comparison'])
+
     def test_cli_read_only(self):
         self.run_check()
         before = {str(p.relative_to(self.f.repo)): p.read_bytes() for p in self.f.repo.rglob('*') if p.is_file()}
