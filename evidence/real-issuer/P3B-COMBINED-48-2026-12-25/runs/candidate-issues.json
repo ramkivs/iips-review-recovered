@@ -1,0 +1,98 @@
+[
+  {
+    "code": "METRIC_PERIOD_NOT_IN_DATASET",
+    "detail": "no period for 2024-09-30 (STANDALONE)",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK"
+  },
+  {
+    "code": "METRIC_PERIOD_NOT_IN_DATASET",
+    "detail": "no period for 2026-03-31 (STANDALONE)",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK"
+  },
+  {
+    "code": "METRIC_PERIOD_NOT_IN_DATASET",
+    "detail": "no period for 2024-03-31 (STANDALONE)",
+    "severity": "WARNING",
+    "subject": "IN:CIN:U65991MH2003PTC142972/CM_AUM"
+  },
+  {
+    "code": "METRIC_PERIOD_NOT_IN_DATASET",
+    "detail": "no period for 2026-03-31 (STANDALONE)",
+    "severity": "WARNING",
+    "subject": "IN:CIN:U65991MH2009PLC189558/CM_AUM"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -0.01",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L27109DL1973GOI006454#3"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"EQUITY_ATTRIBUTABLE_TO_OWNERS\" declared POSITIVE_MAGNITUDE but is -74359.1",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#2"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"TOTAL_EQUITY\" declared POSITIVE_MAGNITUDE but is -74359.1",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#2"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"EQUITY_ATTRIBUTABLE_TO_OWNERS\" declared POSITIVE_MAGNITUDE but is -104166.8",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#3"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"TOTAL_EQUITY\" declared POSITIVE_MAGNITUDE but is -104166.8",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#3"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"EQUITY_ATTRIBUTABLE_TO_OWNERS\" declared POSITIVE_MAGNITUDE but is -70320",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#4"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"TOTAL_EQUITY\" declared POSITIVE_MAGNITUDE but is -70320",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#4"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"EQUITY_ATTRIBUTABLE_TO_OWNERS\" declared POSITIVE_MAGNITUDE but is -35758",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#5"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"TAX_EXPENSE\" declared POSITIVE_MAGNITUDE but is -4",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#5"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"TOTAL_EQUITY\" declared POSITIVE_MAGNITUDE but is -35758",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L32100GJ1996PLC030976#5"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -6.37",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L55101MH1986PLC038538#2"
+  },
+  {
+    "code": "SIGN_RULE_VIOLATION",
+    "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -5.45",
+    "severity": "WARNING",
+    "subject": "IN:CIN:L55101MH1986PLC038538#3"
+  }
+]
