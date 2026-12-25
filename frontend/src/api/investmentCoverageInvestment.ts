@@ -115,6 +115,37 @@ export interface InvestmentCoverageIssuerRow {
  * the count rendered as `undefined` (an empty cell) on every sector row. The server's own HTML view
  * of the same report derives the count exactly this way (`investmentCoverageView.ts`).
  */
+export interface InvestmentCoverageMethodRow {
+  readonly methodId: string;
+  readonly role: string;
+  readonly state: string;
+  readonly reason: string | null;
+  readonly missing: readonly string[];
+  readonly issuersAvailable: readonly string[];
+  readonly issuersConsidered: number;
+}
+
+export interface InvestmentCoverageOffVocabularyIssuer {
+  readonly issuerId: string;
+  readonly legalName: string;
+  readonly sectorAsWritten: string;
+  readonly reason: string;
+  readonly canonicalSector: string | null;
+  readonly correction: string | null;
+}
+
+export interface InvestmentCoverageStatementCompleteness {
+  readonly schema: string;
+  readonly annualPeriods: number;
+  readonly schemaItemCount: number;
+  readonly populatedAnnualCells: number;
+  readonly imputedAnnualCells: number;
+  readonly expectedAnnualCells: number;
+  readonly completenessPct: number;
+  readonly denominator: 'SCHEMA_PERMITTED_LINE_ITEMS';
+  readonly excludesPricesAndMetrics: true;
+}
+
 export interface InvestmentCoverageSectorRow {
   readonly sector: string;
   /** `G1_ENABLED` | `G2_PARTIAL` | `G3_WITHHELD` | `UNMEASURED`. */
@@ -125,6 +156,9 @@ export interface InvestmentCoverageSectorRow {
   readonly annualPeriodsConsidered: number;
   readonly statementCoveragePct: number;
   readonly operatingMetricCoveragePct: number;
+  readonly usableMethods?: readonly string[];
+  readonly withheldMethods?: readonly string[];
+  readonly methods?: readonly InvestmentCoverageMethodRow[];
 }
 
 export interface InvestmentCoverageReport {
@@ -147,6 +181,7 @@ export interface InvestmentCoverageReport {
     readonly importRunId: string;
     readonly quality: 'good' | 'stale' | 'partial' | 'unavailable';
     readonly completenessPct: number;
+    readonly statementCompleteness?: InvestmentCoverageStatementCompleteness | null;
     readonly datasetClass: 'SYNTHETIC_FIXTURE' | 'OPERATOR_SUPPLIED' | 'UNKNOWN' | 'NONE';
     readonly sourceRights?: {
       readonly state: 'SYNTHETIC' | 'OPERATOR_ASSERTED' | 'UNKNOWN';
@@ -186,6 +221,7 @@ export interface InvestmentCoverageReport {
   readonly measuredSectors: number;
   readonly totalSectors: number;
   readonly outstandingSectors: readonly string[];
+  readonly offVocabularyIssuers?: readonly InvestmentCoverageOffVocabularyIssuer[];
   readonly issuers: readonly InvestmentCoverageIssuerRow[];
   readonly counts: Readonly<Record<InvestmentCoverageState | 'observed', number>>;
   readonly issues: readonly { readonly code: string; readonly subject: string; readonly detail: string }[];

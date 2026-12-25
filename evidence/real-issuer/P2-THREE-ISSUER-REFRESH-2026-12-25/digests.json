@@ -1,0 +1,157 @@
+{
+  "schema": "P2-THREE-ISSUER-REFRESH-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "candidateDatasetVersion": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "supersedesCandidateDatasetVersion": "sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b",
+  "crossCheckedAgainst": {
+    "s4r3InfosysCandidate": "sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003"
+  },
+  "inputs": {
+    "ingest-input/infosys/roster.json": {
+      "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c",
+      "source": "main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/roster.json"
+    },
+    "ingest-input/infosys/periods.csv": {
+      "sha256": "37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e",
+      "source": "derived from main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/periods.csv + PDF-verified FY25 D&A (4812) and FY25-FY26 borrowings citations (runs/infosys-fy24-fy26-pdf-verification.json)",
+      "crossChecked": [
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY24.pdf (sha256:93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff)",
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY25.pdf (sha256:a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44)",
+        "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY26.pdf (sha256:602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f)",
+        "main:evidence/real-issuer/S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/periods.csv (sha256:87728ec81892ec08cc707a651a9d00861ef7a0993f65f0db7346da9c55f2b8dd)",
+        "main:evidence/real-issuer/S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/periods.csv (sha256:97d7cf7ca366a049832756b59c6c5396f5166b10ed6ba5f54e88fe2f5260fc83)"
+      ]
+    },
+    "ingest-input/infosys/operating-metrics.csv": {
+      "sha256": "56cacd652a3676c77debab52979e8f0c8c5cd13700179414e66f8061953f08de",
+      "source": "main:evidence/real-issuer/A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/operating-metrics.csv"
+    },
+    "ingest-input/infosys/corporate-actions.json": {
+      "sha256": "9364d39df722bbd68996b87dae6b7deef3e2a57903cbe2bd9a6b7b3ec13e79d6",
+      "source": "main:evidence/real-issuer/L031-INFOSYS-WINDOW-COVERAGE-2026-11-20/ingest-input/infosys/corporate-actions.json",
+      "supersetOf": "main:evidence/real-issuer/S4-R8-INFOSYS-BONUS-2018-2026-11-20/ingest-input/infosys/corporate-actions.json (sha256:1351c192a6f22f1527b3f9bcc1058943cfe99ae3fa191b8785ad9f82361981e0)"
+    },
+    "ingest-input/infosys/prices.json": {
+      "sha256": "3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829",
+      "entries": 10
+    },
+    "ingest-input/marico/roster.json": {
+      "sha256": "259c2f093b611af8e1541a78ea5e151cc2ab41cf93ef32bbfaa54fcb18c2cadb",
+      "source": "main:evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/ingest-input/marico/roster.json"
+    },
+    "ingest-input/marico/periods.csv": {
+      "sha256": "59464d497418c2a989e7ed9e64446b103bf9fe5a3d214800871e0dda1cb014e6",
+      "source": "main:evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/ingest-input/marico/periods.csv"
+    },
+    "ingest-input/marico/prices.json": {
+      "sha256": "010d8371fe29f4dfd2fcd96047c564d19d69cdf3408d60307f07d9f81ff269da",
+      "entries": 9
+    },
+    "ingest-input/kec/roster.json": {
+      "sha256": "d36b27705ef67fccacb3a3a71812556144a52d447a46cef87e3961b39335c0c6",
+      "source": "main:evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/kec/roster.json"
+    },
+    "ingest-input/kec/periods.csv": {
+      "sha256": "ff6e62fde3ec80143a759d2200cdd0f8fae64fc7113b9cb1da691b2baa37e46b",
+      "source": "main:evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/kec/periods.csv"
+    },
+    "ingest-input/kec/prices.json": {
+      "sha256": "7ca876caff1bfed1d4b247c2678ce6e5e2b86f77894c467200d9ccd1a11320c5",
+      "entries": 9
+    }
+  },
+  "priceSources": {
+    "evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30": {
+      "cm31MAR2023bhav.csv": "sha256:00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f",
+      "cm29SEP2023bhav.csv": "sha256:4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a",
+      "cm28MAR2024bhav.csv": "sha256:70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0",
+      "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv": "sha256:5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607",
+      "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv": "sha256:817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e",
+      "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv": "sha256:4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632",
+      "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv": "sha256:82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626"
+    },
+    "evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771": {
+      "TECH-PRICE-20240328.zip": "git_blob:5794b463895cf5b9755dc7a94e3c99823f812b2d (identical to cm28MAR2024bhav.csv.zip)",
+      "TECH-PRICE-20250328.zip": "git_blob:b1521871886f8039c18823313131e86175cfca4e (identical to BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip)",
+      "TECH-PRICE-20260330.zip": "git_blob:cb288b5cf041ad1d57374b7801d6d311fd123590 (identical to BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip)"
+    },
+    "fallbackBundles": {
+      "WI2-PRICE-OBSERVATION-2026-11-06/ingest-input/prices.json": "sha256:d00655bc3f292cb727d2b0e0c8c8a3a7a12be410c0260a2c5987543785f2a11c",
+      "A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/prices.json": "sha256:47e1647958668dd73c077e17bfea27164731508b5d2fdb6cc53c3fb99151a274"
+    },
+    "evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507": {
+      "BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv": "sha256:da70ff81ab4047ff8738c2c18195d3e91b8da476bbb85a1889634e4798efc237",
+      "BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv": "sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a",
+      "BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv.zip": "sha256:3be12fc8a4dfd2d93ea516b9eacde321d5faf8ba93a4a7663e02e63a22027278",
+      "BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip": "sha256:cb5b55f2e820c7fe443af3c3f79848646e390c0313200d2c43e648cb04d8ee52"
+    }
+  },
+  "custodyNotes": {
+    "materials": {
+      "branch": "evidence/materials-intake-raw@bbb402215db2e1934435adc257ce3146b59075a2",
+      "rawPath": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-TATASTEEL-FY26.pdf",
+      "bytes": 34574951,
+      "gitBlob": "dbce1eaf76e7918f81c66f92c1a492155d3f4d46",
+      "mainManifest": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/materials-operator-manifest.json",
+      "mainManifestEncoding": "utf-8-sig (UTF-8 BOM present)",
+      "mainManifestSha256": "ebcbcf140843ab9f51d2f3cccef67b600c0ec6ac27781d42dbbce47a25c4d610",
+      "mainManifestEntry": "MAT-TATASTEEL-FY26.html"
+    },
+    "capitalMarkets": {
+      "branch": "evidence/capital-markets-ev3-raw@771f14e85c7832497de8f3bb43e6424c8a0648d6",
+      "duplicateCheck": "DISTINCT_DOCUMENTS_NOT_DUPLICATES",
+      "files": {
+        "KOTAKAMC_FY 2025-26.pdf": {
+          "bytes": 992866,
+          "sha256": "c4fb1fc6ae6750a3fddb12dd9fd5a3d331e2dcb58083a2ac1a2b75c204b9f4a2",
+          "gitBlob": "8eeed3e56a4e3dcd74dbbd36a6d0fd52ecd8b355",
+          "pdfHeader": "PDF-1.7",
+          "approxPages": 105
+        },
+        "KOTAKAMC_FY26.pdf": {
+          "bytes": 11729303,
+          "sha256": "b2255be191359546b9ce993c74b807813e6baab26e2e8bc19a7706cd3fcd4d24",
+          "gitBlob": "1fc72c8e2905a85599b75a024152c2751b15e04c",
+          "pdfHeader": "PDF-1.6",
+          "approxPages": 274
+        }
+      }
+    },
+    "energy": {
+      "branch": "main",
+      "manifestPath": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/energy_intake_manifest.json",
+      "manifestSha256": "153975dc53166f60535dc017c0a47c9174996a7dffcb67e059c5b820bb73c19f",
+      "files": {
+        "67184500312.pdf": {
+          "state": "GIT_LFS_POINTER_STUB",
+          "bytes": 133,
+          "sha256": "c1115b6a1c4aee2bc7f09f34da683d12954e921b94d268b678dc5410a6ba39e4"
+        },
+        "NRG-L1-ONG-FY21.pdf": {
+          "state": "GIT_LFS_POINTER_STUB",
+          "bytes": 134,
+          "sha256": "ff0db4f35b3de4a4f7e91db9adde690f80640e01c55d47c50fb931ca8f4671a9"
+        },
+        "NRG-L1-ONG-FY23.pdf": {
+          "state": "REPAIRED_REAL_PDF_MANIFEST_UNUPDATED",
+          "bytes": 17123164,
+          "sha256": "fa0649cda5c52e48bb164e84d3f794613b88fe992c4669bd6d786e257917c424"
+        }
+      }
+    }
+  },
+  "previousP2CandidateDatasetVersions": [
+    "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+    "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05"
+  ],
+  "pdfVerification": {
+    "path": "runs/infosys-fy24-fy26-pdf-verification.json",
+    "sha256": "e468c7ecc596dd78c4bcb3cfcc124fd14c2e3105f172ccc36107c59eacddabb0"
+  },
+  "inputDigests": {
+    "infosys": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+    "marico": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+    "kec": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65"
+  }
+}

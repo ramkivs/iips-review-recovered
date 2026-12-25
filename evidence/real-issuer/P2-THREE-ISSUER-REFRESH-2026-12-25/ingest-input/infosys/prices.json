@@ -1,0 +1,104 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1427.95,
+      "currency": "INR",
+      "asOf": "2023-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv:sha256:00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f:2023-03-31:INFY:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1435.45,
+      "currency": "INR",
+      "asOf": "2023-09-29",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv:sha256:4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a:2023-09-29:INFY:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1498.05,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv:sha256:70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0:2024-03-28:INFY:EQ:CLOSE (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20240328.zip)",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1875.6,
+      "currency": "INR",
+      "asOf": "2024-09-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv:sha256:5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607:2024-09-30:INFY:EQ:ClsPric",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1570.65,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:sha256:817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e:2025-03-28:INFY:EQ:ClsPric (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20250328.zip)",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1441.8,
+      "currency": "INR",
+      "asOf": "2025-09-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv:sha256:4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632:2025-09-30:INFY:EQ:ClsPric",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1250.6,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30:evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:sha256:82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626:2026-03-30:INFY:EQ:ClsPric (zip-identical to evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20260330.zip)",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1180.65,
+      "currency": "INR",
+      "asOf": "2026-11-06",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "main:evidence/real-issuer/WI2-PRICE-OBSERVATION-2026-11-06/ingest-input/prices.json:sha256:d00655bc3f292cb727d2b0e0c8c8a3a7a12be410c0260a2c5987543785f2a11c|BSE:BhavCopy_BSE_CM_0_0_0_20261106_F_0000.CSV:2026-11-06:500209:INE009A01021:ClsPric",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1115.0,
+      "currency": "INR",
+      "asOf": "2026-12-21",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv:sha256:da70ff81ab4047ff8738c2c18195d3e91b8da476bbb85a1889634e4798efc237:2026-12-21:INFY:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "value": 1083.5,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a:2026-12-24:INFY:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}

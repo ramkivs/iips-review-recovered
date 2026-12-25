@@ -18,11 +18,15 @@
  * @vitest-environment node
  */
 import { afterEach, describe, expect, it } from 'vitest';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { handleInvestmentCoverageRequest } from './coverage-transport';
 import type { InvestmentCoverageReport } from '../../../iips-platform/src/investment/coverage/investmentCoverage';
+import { writeDataset } from '../../../iips-platform/src/investment/ingestion/writer';
 
 const ASOF = '2026-11-10';
 
@@ -169,6 +173,49 @@ describe('IID — the investment coverage route answers with the identity source
     const body = (await response.json()) as { error: string; detail: string };
     expect(body.error).toBe('investment-coverage-unavailable');
     expect(body.detail).not.toMatch(/eligible roster|listing map|corporate-action/i);
+  });
+
+  it('maps a real corrupt dataset on disk (FundamentalsBoundaryError / DatasetIntegrityError) to 503 INVESTMENT_DATASET_UNREADABLE', async () => {
+    const dataRoot = mkdtempSync(join(tmpdir(), 'iid-transport-corrupt-'));
+    try {
+      const datasetDir = join(dataRoot, 'investment', 'dataset');
+      mkdirSync(datasetDir, { recursive: true });
+      writeDataset({
+        dir: datasetDir,
+        content: {
+          issuers: [],
+          securities: [],
+          listings: [],
+          periods: [],
+          prices: [],
+          corporateActions: [],
+          operatingMetrics: [],
+          issues: [],
+        },
+        provider: 'synthetic-test-fixture',
+        licence: 'synthetic-test-fixture',
+        sourceRights: { state: 'SYNTHETIC', basis: '', note: 'corrupt-dataset transport test' },
+        importRunId: 'run-transport-corrupt',
+        now: '2026-12-25T00:00:00.000Z',
+      });
+      writeFileSync(join(datasetDir, 'issuers.json'), '{not-valid-json', 'utf8');
+
+      // No readInvestmentCoverage override: exercises the real runtime loader -> HTTP handler path.
+      const { url } = await startServer({ ...baseProviders, dataRoot });
+      const response = await fetch(`${url}/api/investment/coverage/investment?asOf=2026-12-25`);
+      expect(response.status).toBe(503);
+      const body = (await response.json()) as {
+        error: string;
+        asOf: string;
+        issues: { code: string; subject: string; detail: string }[];
+      };
+      expect(body.error).toBe('investment-coverage-unavailable');
+      expect(body.asOf).toBe('2026-12-25');
+      expect(body.issues[0]?.code).toBe('INVESTMENT_DATASET_UNREADABLE');
+      expect(body.issues[0]?.detail).toMatch(/could not be read|DatasetIntegrityError|digest|JSON/i);
+    } finally {
+      rmSync(dataRoot, { recursive: true, force: true });
+    }
   });
 });
 

@@ -41,14 +41,18 @@ import { classifyDataset, datasetClassStatement } from '../fundamentals/datasetC
 import { authorizationReferenceStatement } from '../fundamentals/authorizationRecords';
 import { XBRL_TAG_MAP } from '../ingestion/xbrl';
 import {
+  annualCompletenessDetail,
   sourceRightsOf,
   type DatasetManifest,
   type SourceRightsDeclaration,
+  type StatementCompletenessDetail,
 } from '../fundamentals/manifest';
 import type {
+  CorporateActionRecord,
   IngestionIssue,
   IssuerRecord,
   IssuerSector,
+  ListingRecord,
   NormalizedPeriod,
   PriceRecord,
   SecurityRecord,
@@ -200,6 +204,12 @@ export interface InvestmentCoverageReport {
     readonly importRunId: string;
     readonly quality: 'good' | 'stale' | 'partial' | 'unavailable';
     readonly completenessPct: number;
+    /**
+     * Schema-aware annual statement density breakdown (`PRESENT` line items within
+     * `itemsPermittedBy(datasetSchema)`). `null` when no manifest is installed.
+     * Exposes the real numerator/denominator alongside the legacy manifest `completenessPct`.
+     */
+    readonly statementCompleteness?: StatementCompletenessDetail | null;
     readonly datasetClass: 'SYNTHETIC_FIXTURE' | 'OPERATOR_SUPPLIED' | 'UNKNOWN' | 'NONE';
     readonly sourceRights?: SourceRightsDeclaration | null;
     readonly issuers: number;
@@ -265,8 +275,10 @@ export interface InvestmentCoverageInput {
   readonly manifest: DatasetManifest | null;
   readonly issuers: readonly IssuerRecord[];
   readonly securities: readonly SecurityRecord[];
+  readonly listings?: readonly ListingRecord[];
   readonly periods: readonly NormalizedPeriod[];
   readonly prices: readonly PriceRecord[];
+  readonly corporateActions?: readonly CorporateActionRecord[];
   readonly operatingMetrics: readonly OperatingMetricRecord[];
   readonly issues: readonly IngestionIssue[];
   /** Whether the identity sources were loadable. Disclosed, never enforced here. */
@@ -462,8 +474,10 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
     manifest,
     issuers,
     securities,
+    listings = [],
     periods,
     prices,
+    corporateActions = [],
     operatingMetrics,
     issues,
     identitySourcesAvailable,
@@ -479,10 +493,10 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
   const content: DatasetContent = {
     issuers: [...issuers],
     securities: [...securities],
-    listings: [],
+    listings: [...listings],
     periods: [...periods],
     prices: [...prices],
-    corporateActions: [],
+    corporateActions: [...corporateActions],
     operatingMetrics: [...operatingMetrics],
     issues: [...issues],
   };
@@ -591,7 +605,9 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
           identityDependency === 'UNRESOLVED'
             ? 'This issuer has no resolved identity binding, so an identity-scoped assessment cannot be opened for it. The investment-coverage position above is the dataset\'s own and is unaffected.'
             : identityDependency === null
-              ? 'The identity sources could not be loaded, so no identity binding could be evaluated for this issuer.'
+              ? identitySourcesAvailable
+                ? 'Identity sources were available, but no per-issuer identity binding was evaluated by this caller.'
+                : 'The identity sources could not be loaded, so no identity binding could be evaluated for this issuer.'
               : null,
       };
     });
@@ -703,16 +719,18 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
       importRunId: manifestRef?.importRunId ?? '',
       quality: manifestRef?.quality ?? 'unavailable',
       completenessPct: manifestRef?.completenessPct ?? 0,
+      statementCompleteness:
+        manifestRef === null ? null : annualCompletenessDetail(content, manifestRef.datasetSchema),
       datasetClass,
       sourceRights,
       issuers: coverage?.issuers ?? issuers.length,
       securities: coverage?.securities ?? securities.length,
-      listings: coverage?.listings ?? 0,
+      listings: coverage?.listings ?? listings.length,
       annualPeriods: coverage?.annualPeriods ?? 0,
       quarterlyPeriods: coverage?.quarterlyPeriods ?? 0,
       prices: coverage?.prices ?? prices.length,
       operatingMetricRecords: coverage?.operatingMetricRecords ?? operatingMetrics.length,
-      corporateActions: coverage?.corporateActions ?? 0,
+      corporateActions: coverage?.corporateActions ?? corporateActions.length,
       earliestPeriodEnd: coverage?.earliestPeriodEnd ?? null,
       latestPeriodEnd: coverage?.latestPeriodEnd ?? null,
     },

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "tool": "verify-installed-dataset",
+  "generatedAt": "2026-12-25T08:52:34.865Z",
+  "dataRoot": "/tmp/p2-candidate-build-r3",
+  "datasetDir": "/tmp/p2-candidate-build-r3/investment/dataset",
+  "asOf": "2026-12-25",
+  "expectations": {
+    "datasetVersion": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+    "datasetClass": "OPERATOR_SUPPLIED",
+    "issuers": 3,
+    "issuerIds": [],
+    "sectors": null,
+    "sectorNames": [
+      "Consumer",
+      "Industrials",
+      "Technology"
+    ],
+    "annualPeriods": 13,
+    "quarterlyPeriods": 5,
+    "inputs": 3,
+    "inputDirNames": []
+  },
+  "checks": [
+    {
+      "id": "dataset-present",
+      "ok": true,
+      "detail": "/tmp/p2-candidate-build-r3/investment/dataset"
+    },
+    {
+      "id": "no-publication-markers",
+      "ok": true,
+      "detail": "staging absent, previous absent — reported, never resolved here"
+    },
+    {
+      "id": "reader-verifies",
+      "ok": true,
+      "detail": "readDataset verified every file digest and recomputed the content digest"
+    },
+    {
+      "id": "manifest-identity",
+      "ok": true,
+      "detail": "datasetVersion sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6"
+    },
+    {
+      "id": "expected-version",
+      "ok": true,
+      "detail": "matches the expected digest sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6"
+    },
+    {
+      "id": "file-digests-recomputed",
+      "ok": true,
+      "detail": "8/8 declared file digest(s) re-hash to the recorded value"
+    },
+    {
+      "id": "dataset-files-exact",
+      "ok": true,
+      "detail": "10 file(s) on disk, 8 declared content file(s), 2 derived/manifest"
+    },
+    {
+      "id": "issuer-count",
+      "ok": true,
+      "detail": "3 issuer(s); expected 3"
+    },
+    {
+      "id": "sector-names",
+      "ok": true,
+      "detail": "found Consumer, Industrials, Technology"
+    },
+    {
+      "id": "issuer-sector-assignment",
+      "ok": true,
+      "detail": "Infosys Limited → Technology; Marico Limited → Consumer; KEC International Limited → Industrials"
+    },
+    {
+      "id": "annual-periods",
+      "ok": true,
+      "detail": "13 annual period(s); expected 13"
+    },
+    {
+      "id": "quarterly-periods",
+      "ok": true,
+      "detail": "5 quarterly period(s); expected 5"
+    },
+    {
+      "id": "ingestion-issues",
+      "ok": true,
+      "detail": "0 issue(s) recorded in the dataset"
+    },
+    {
+      "id": "source-rights-recorded",
+      "ok": true,
+      "detail": "OPERATOR_ASSERTED; operator attestation over the operator’s own input files; not an independent verification of any third party’s terms"
+    },
+    {
+      "id": "provenance-entries",
+      "ok": true,
+      "detail": "manifest.inputs holds 3 entr(y/ies); expected 3"
+    },
+    {
+      "id": "provenance-input-digests",
+      "ok": true,
+      "detail": "3/3 recorded input digest(s) recompute exactly"
+    },
+    {
+      "id": "provenance-bundle-bytes",
+      "ok": true,
+      "detail": "3 bundle(s) re-hashed from the bytes on disk, 0 mismatch(es)"
+    },
+    {
+      "id": "coverage-api-reads",
+      "ok": true,
+      "detail": "investmentCoverageFromLocalDataset answered for asOf 2026-12-25: 3 of 3 issuer(s) covered; 0 without financials, 0 in an unmeasured sector, 0 carrying an ingestion issue. 3 of 13 sector(s) measured."
+    },
+    {
+      "id": "coverage-version-agrees",
+      "ok": true,
+      "detail": "coverage report sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6 vs manifest sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6"
+    },
+    {
+      "id": "coverage-dataset-class",
+      "ok": true,
+      "detail": "served datasetClass OPERATOR_SUPPLIED; expected OPERATOR_SUPPLIED"
+    },
+    {
+      "id": "coverage-class-not-none",
+      "ok": true,
+      "detail": "financialCoverage.datasetClass OPERATOR_SUPPLIED"
+    },
+    {
+      "id": "coverage-usable-methods",
+      "ok": true,
+      "detail": "Consumer G1_ENABLED usable 3; Industrials G2_PARTIAL usable 2; Technology G2_PARTIAL usable 2"
+    },
+    {
+      "id": "coverage-outstanding-listed",
+      "ok": true,
+      "detail": "10 unmeasured sector(s) listed explicitly of 10 expected"
+    },
+    {
+      "id": "coverage-row-state",
+      "ok": true,
+      "detail": "3/3 row(s) COVERED"
+    },
+    {
+      "id": "coverage-issues",
+      "ok": true,
+      "detail": "0 ingestion issue(s) reported by the coverage read"
+    },
+    {
+      "id": "coverage-identity-disclosure",
+      "ok": true,
+      "detail": "identitySourcesAvailable false — disclosure, not a gate: eligible-roster.json: IDENTITY_SOURCE_MISSING; listing-map.json: IDENTITY_SOURCE_MISSING; corporate-actions.json: IDENTITY_SOURCE_MISSING"
+    },
+    {
+      "id": "read-only-attestation",
+      "ok": true,
+      "detail": "nothing created, removed or modified under /tmp/p2-candidate-build-r3/investment between the first read and the last"
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "result": "PASS",
+  "exitCode": 0
+}

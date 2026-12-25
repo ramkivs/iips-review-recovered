@@ -51,10 +51,17 @@ const BUNDLES = join(REPO, 'evidence', 'real-issuer');
 
 const ORIGINAL = AUTHORIZATION_RECORDS[0]!;
 const READMISSION = AUTHORIZATION_RECORDS[1]!;
+const P2_REFRESH = AUTHORIZATION_RECORDS[2]!;
 const PA_01 = 'docs/integration/IID-PA-01-PERSONAL-USE-OPERATING-AUTHORITY-2026-11-15.md';
 /** A digest the 2026-11-14 record QUOTES and does not admit. */
 const HISTORICAL_HOST_PIN = 'sha256:3ad82918f1ca22317ef7e34e4b48b9356268b4a18028a0750f94d37676de2d83';
 const CANDIDATE = READMISSION.admittedDatasets[0]!;
+const P2_CANDIDATE = P2_REFRESH.admittedDatasets[0]!;
+const P2_ADMITTED_DIRS = [
+  'P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys',
+  'P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico',
+  'P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec',
+] as const;
 const NOTE = 'operator attestation over the operator’s own input files; not an independent verification of any third party’s terms';
 
 const bytesOf = (relative: string): Buffer => readFileSync(join(REPO, relative));
@@ -173,15 +180,17 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('two records are listed, both decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 2);
+  test('three records are listed, all decision O3, in the order they were decided', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 3);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
+      ['O3', '2026-12-25'],
     ]);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => record.record), [
       'docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md',
       'docs/integration/IID-O3-S4-R3-READMISSION-PA-DECISION-2026-11-14.md',
+      'docs/integration/IID-O3-P2-THREE-ISSUER-REFRESH-PA-DECISION-2026-12-25.md',
     ]);
   });
 
@@ -314,7 +323,30 @@ describe('W05 — the record list transcribes the committed records, and nothing
     assert.deepEqual([...first.matchAll(/^\| \*\*([^*|]+)\*\* \| /gm)].map((match) => match[1]!), [...ORIGINAL.restrictions]);
     const second = section(textOf(READMISSION.record), '## 5. Preserved restrictions', '## 6. Mandatory limitations preserved');
     assert.deepEqual([...second.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((match) => match[1]!), [...READMISSION.restrictions]);
+    const third = section(textOf(P2_REFRESH.record), '## 5. Preserved restrictions', '## 6. Mandatory limitations preserved');
+    assert.deepEqual([...third.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((match) => match[1]!), [...P2_REFRESH.restrictions]);
     for (const record of AUTHORIZATION_RECORDS) assert.ok(record.restrictions.includes('No redistribution'), record.record);
+  });
+
+  test('the 2026-12-25 P2 record: pins prior O3 records, exact input/dataset digests, and reproduces the V5 candidate', () => {
+    const text = textOf(P2_REFRESH.record);
+    assert.ok(text.includes(ORIGINAL.recordSha256));
+    assert.ok(text.includes(READMISSION.recordSha256));
+    assert.ok(text.includes(`> ## **${P2_REFRESH.operativeText}**`));
+    const stated = section(text, '### 3.2 Constituent input bundles consumed by the candidate', '### 3.3');
+    for (const input of P2_REFRESH.admittedInputs) {
+      assert.equal(input.establishedBy, 'STATED');
+      assert.ok(stated.includes(`| ${input.label} | \``), input.label);
+      assert.ok(stated.includes(`\`${input.inputDigest}\``), input.label);
+    }
+    const merged = mergeInputBundles(P2_ADMITTED_DIRS.map((dir) => loadInputBundle(join(BUNDLES, dir))));
+    assert.deepEqual(merged.provenance.map((entry) => entry.inputDigest), inputDigestsOf(P2_REFRESH));
+    assert.equal(computeContentDigest(buildDatasetContent({ ...merged.inputs, datasetSchema: 'IIPS_INVESTMENT_FUNDAMENTALS_V5' })), P2_CANDIDATE.datasetVersion);
+    const refs = citeAuthorizationRecords([recordFile(P2_REFRESH)], inputDigestsOf(P2_REFRESH).map(inputNotBuilt));
+    assert.equal(refs.length, 1);
+    assert.equal(refs[0]!.recordSha256, P2_REFRESH.recordSha256);
+    assert.deepEqual(refs[0]!.inputDigests, inputDigestsOf(P2_REFRESH));
+    assert.doesNotThrow(() => assertAuthorizationReferences(refs));
   });
 
   test('both records refuse redistribution and disclaim verification, which is why those two members are fixed', () => {
@@ -561,7 +593,7 @@ describe('W05 — citing a record: every bundle must be one the record admits, b
     const forward = citeAuthorizationRecords([recordFile(ORIGINAL), recordFile(READMISSION)], candidateInputs());
     const reverse = citeAuthorizationRecords([recordFile(READMISSION), recordFile(ORIGINAL)], candidateInputs());
     assert.deepEqual(reverse, forward);
-    assert.deepEqual(forward.map((reference) => reference.recordSha256), AUTHORIZATION_RECORDS.map((record) => record.recordSha256));
+    assert.deepEqual(forward.map((reference) => reference.recordSha256), [ORIGINAL.recordSha256, READMISSION.recordSha256]);
     // The order of the BUNDLES is the order supplied, under every record.
     const shuffled = citeAuthorizationRecords([recordFile(READMISSION)], [...inputDigestsOf(READMISSION)].reverse().map(inputNotBuilt));
     assert.deepEqual(shuffled[0]!.inputDigests, [...inputDigestsOf(READMISSION)].reverse());

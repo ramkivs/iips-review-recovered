@@ -1,0 +1,89 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (NSE CM Bhavcopy 2026-12-21 & 2026-12-24; custody-only branch, no merge into main)",
+  "recordedAt": "2026-12-25",
+  "branch": "evidence/prices-bhavcopy-2026-12-25-raw",
+  "commits": {
+    "push": "d7ad255c73ee8d8ee4cc00a756cc40e912834507"
+  },
+  "baseBranch": "main",
+  "pushedBy": "Operator running scripts/push-bhavcopy-prices-intake.ps1 with manifest-pinned byte, SHA-256, header, and LFS-exclusion checks.",
+  "verifiedBy": "Independent agent re-hash directly from origin git blob objects (raw blob stream + git blob SHA-1 + commit tree entry + ZIP-to-CSV byte equality + UDiFF EQ price parse): 7/7 exact matches, 2/2 ZIP-to-CSV byte-identical, 6/6 EQ closes verified.",
+  "files": [
+    {
+      "slotId": "BHAV-20261221-CSV",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv",
+      "bytes": 646531,
+      "sha256": "da70ff81ab4047ff8738c2c18195d3e91b8da476bbb85a1889634e4798efc237",
+      "gitBlob": "22deef8dbd8d815fc259a0b0f6fdf755bdfaa6a6",
+      "tradeDate": "2026-12-21",
+      "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv.zip",
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "BHAV-20261224-CSV",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv",
+      "bytes": 643788,
+      "sha256": "abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a",
+      "gitBlob": "bff6226629555525f1975caa50086bcc55ef2292",
+      "tradeDate": "2026-12-24",
+      "sourceUrl": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip",
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "BHAV-20261221-ZIP",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv.zip",
+      "bytes": 209647,
+      "sha256": "3be12fc8a4dfd2d93ea516b9eacde321d5faf8ba93a4a7663e02e63a22027278",
+      "gitBlob": "32fd10cdea49088785c505317dd105e9005c8dee",
+      "zipInnerMatchesCsv": true,
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "BHAV-20261224-ZIP",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip",
+      "bytes": 208338,
+      "sha256": "cb5b55f2e820c7fe443af3c3f79848646e390c0313200d2c43e648cb04d8ee52",
+      "gitBlob": "ce5139f98642508665dd4040eb13a783be17e9fd",
+      "zipInnerMatchesCsv": true,
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "META-MANIFEST.CSV",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/manifest.csv",
+      "bytes": 805,
+      "sha256": "161cc11b89fe7210827e3f88859ed916311558895404887ef096743b4088ef92",
+      "gitBlob": "783d712db53d3a4167c9869323525b8e4bb0df1e",
+      "encoding": "utf-8-sig (UTF-8 BOM present)",
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "META-PRICES.CSV",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/prices.csv",
+      "bytes": 1060,
+      "sha256": "ef0cbfd7a27d612e56e80285fc750c902360c0a106181048097e5e447a981172",
+      "gitBlob": "d7c561357f777ef16cc4d691aa1beb68b89b5dab",
+      "encoding": "utf-8-sig (UTF-8 BOM present)",
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    },
+    {
+      "slotId": "META-DIGESTS.JSON",
+      "evidenceBranchPath": "evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/digests.json",
+      "bytes": 631,
+      "sha256": "cb9f2608cebdca3831855358fe08ac0947e11e1e81e5bf02688e224cca208835",
+      "gitBlob": "f0867d6eee84b9569e6654dd7a2cf71536628e29",
+      "isLfsPointer": false,
+      "verifiedOnEvidenceBranch": true
+    }
+  ],
+  "parsedClosesEQ": {
+    "2026-12-21": { "INFY": 1115.0, "KEC": 304.6, "MARICO": 950.0 },
+    "2026-12-24": { "INFY": 1083.5, "KEC": 309.85, "MARICO": 950.0 }
+  },
+  "boundariesHeld": "Custody-only branch; no PR, no merge into main; independentSourceRightsVerification: NOT_CLAIMED; redistribution: NOT_AUTHORISED."
+}

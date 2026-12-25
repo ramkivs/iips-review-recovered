@@ -1,0 +1,60 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (append-only; outside the sealed HDFC AMC freeze manifest fingerprinted at bfa80c02...)",
+  "recordedAt": "2026-12-25",
+  "issuerId": "HDFCAMC",
+  "engineId": "sector.capital-markets",
+  "branch": "evidence/capital-markets-amc-raw",
+  "commits": {
+    "push": "c30f7475e3e129a16f67f4b09af9875a75417ed5"
+  },
+  "baseBranch": "main",
+  "pushedBy": "Operator running scripts/push-operator-custody-intake.ps1 -Target HDFCAMC from G:\\W05_Filings\\AMC\\HDFCAMC; manifest-pinned file list with pre/post-copy size + SHA-256 + %PDF + LFS-exclusion verification.",
+  "verifiedBy": "Independent agent re-hash directly from origin git blob objects (raw blob stream + git blob SHA-1 + commit tree entry check): 3/3 objects exact match on bytes, SHA-256, gitBlob, and header. Zero Git LFS pointer stubs. Zero merges into main.",
+  "sealedManifestRef": {
+    "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/hdfcamc-freeze-manifest.json",
+    "fingerprintSha256": "bfa80c02935e418a851125b88a57533eec30c871c44a0822b05d5c314068c16e",
+    "modified": false
+  },
+  "files": [
+    {
+      "slotId": "CM-AMC-HDFCAMC-FY25",
+      "file": "HDFCAMC_AR_2024_2025.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2024_2025.pdf",
+      "bytes": 6541417,
+      "sha256": "a2842968c9fe4f00d5e9b330ce3591581c848f089facc4e66ddd7c0338314d5f",
+      "gitBlob": "4d34325962282e0c530acc9fb06bb1c059d08452",
+      "pdfHeader": "PDF-1.6",
+      "isLfsPointer": false,
+      "required": false,
+      "verifiedOnEvidenceBranch": true,
+      "note": "Present locally and pushed intact (324pp); matches hdfcamc-freeze-manifest.json and hdfcamc-intake-request.json."
+    },
+    {
+      "slotId": "CM-AMC-HDFCAMC-FY26",
+      "file": "HDFCAMC_AR_2025_2026.pdf",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2025_2026.pdf",
+      "bytes": 31712136,
+      "sha256": "96be0cd9d14364954a340766aee4bc919a2db8e3374165fedec742fa250e9148",
+      "gitBlob": "25c8ffece3d2c38f3b18e2a71432359362278569",
+      "pdfHeader": "PDF-1.7",
+      "isLfsPointer": false,
+      "required": true,
+      "verifiedOnEvidenceBranch": true,
+      "source_url": "https://files.hdfcfund.com/s3fs-public/2026-06/Annual%20Report%20for%20the%20Financial%20Year%202025-26_0.pdf"
+    },
+    {
+      "slotId": "LOCAL-MANIFEST",
+      "file": "manifest.json",
+      "evidenceBranchPath": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/manifest.json",
+      "bytes": 980,
+      "sha256": "3b559c9f3a110c86e99e04810ea23546358d2d556bc27b61f728cdb0098315f3",
+      "gitBlob": "e035266065b1e9966308b865db6fe289ff6adbab",
+      "encoding": "utf-8-sig (UTF-8 BOM present; 3-byte BOM + CRLF preserved)",
+      "isLfsPointer": false,
+      "required": false,
+      "verifiedOnEvidenceBranch": true
+    }
+  ],
+  "skippedOptional": [],
+  "boundariesHeld": "PA-W11-VER-01 untouched; hdfcamc-freeze-manifest.json (fp bfa80c02...) and freeze-signoff-act.json byte-untouched; custody-only branch, no PR, no merge into main; independentSourceRightsVerification: NOT_CLAIMED; redistribution: NOT_AUTHORISED."
+}
