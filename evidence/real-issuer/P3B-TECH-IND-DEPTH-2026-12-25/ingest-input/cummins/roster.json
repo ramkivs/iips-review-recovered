@@ -1,33 +1,16 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "FAIL-CLOSED: CIN absent (PENDING_ISSUER_KEY:CUMMINSIND). ISIN CONFLICT between industrials-intake-worksheet.json (INE049A01027) and extraction-read1.json (INE298A01020) \u2014 verify against filing cover/Bhavcopy before ingestion.",
-  "_custodyFlag": "FY24-FY26 annual PDFs only (FY23 cataloged out-of-scope); aftermarket % / GOV-WAIVER-03 check pending; no V5 build.",
-  "_pinnedAnnualReportPdfsFY24FY26": [
-    {
-      "file": "IND-CUMMINS-FY24.pdf",
-      "bytes": 18700493,
-      "sha256": "sha256:4fa137edb259956f2a869558e7a2f038c264fcb9ea473f326e1ced0f72ece768",
-      "gitBlobSha": "3c4ac6430d496f0a48f1a3760cefe2425a063097"
-    },
-    {
-      "file": "IND-CUMMINS-FY25.pdf",
-      "bytes": 11672337,
-      "sha256": "sha256:0a484782a1ea145dd9a7c8a9cbe5c9fb6275384d1eb78c1521f27291e42628a7",
-      "gitBlobSha": "3fe943fd591b52fcbb568393190116d31f00e2d8"
-    },
-    {
-      "file": "IND-CUMMINS-FY26.pdf",
-      "bytes": 14503202,
-      "sha256": "sha256:5524525f662b112874b8f251a5254753e0dd036a1afa010241a21303527c93f5",
-      "gitBlobSha": "181f59813bf8077d46a5dd714430845607f6745a"
-    }
-  ],
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "IND-CUMMINS-FY{25,26}.pdf (FY25: 2 hits, FY26: 1 hit)",
+    "isinEvidence": "RESOLVED CONFLICT: 5/5 NSE Bhavcopy files + extraction-read1.json confirm INE298A01020 (superseding typo INE049A01027 in industrials-intake-worksheet.json)."
+  },
+  "_notes": "aftermarket % / GOV-WAIVER-03 check still open.",
   "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:CUMMINSIND",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
       "legalName": "Cummins India Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Industrials",
       "subSegment": "capital-goods",
       "reportingCurrency": "INR",
@@ -36,23 +19,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:CUMMINSIND",
-      "issuerId": "PENDING_ISSUER_KEY:CUMMINSIND",
+      "securityId": "IN:ISIN:INE298A01020",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "FY24-FY26 annual PDFs only (FY23 cataloged out-of-scope); aftermarket % / GOV-WAIVER-03 check pending; no V5 build."
+      "status": "ASSESSABLE",
+      "statusReason": "aftermarket % / GOV-WAIVER-03 check still open."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:CUMMINSIND:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:CUMMINSIND",
-      "issuerId": "PENDING_ISSUER_KEY:CUMMINSIND",
+      "securityId": "IN:ISIN:INE298A01020",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
       "exchange": "NSE",
       "symbol": "CUMMINSIND",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]
