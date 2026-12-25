@@ -1,12 +1,15 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN absent from custody manifests \u2014 verify canonical issuerId & securityId before ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "NL-30 standalone return absent from all ARs and not pushed (EV-2 interim-rests on AR FORM B-RA + analytical annexures); NIACL BACKUP_INACTIVE_SS16580 (0 slots); STARHEALTH/GICRE QUARANTINED_PENDING_PA_DECISION (0 slots); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf (2 exact regex hits in decompressed FlateDecode streams)",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24)"
+  },
+  "_notes": "Entity (standalone regulatory IRDAI FORM B-RA/analytical annexure) basis; NL-30 standalone return absent from ARs and not pushed; IM_COMBINED_RATIO uses headline 1/n basis from FY25 (n-basis frozen as sensitivity); IM_EXPENSE_RATIO_PCT uses vintage printed EoM/GDPI (FY24 30.0%, comparative 29.8% NOT promoted); IM_APE/IM_VNB/IM_PERSISTENCY/IM_EMBEDDED_VALUE omitted fail-closed.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
-      "legalName": "ICICI Lombard General Insurance Company Ltd",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
+      "legalName": "ICICI Lombard General Insurance Company Limited",
+      "issuerKeyBasis": "CIN",
       "sector": "Insurance",
       "subSegment": "general",
       "reportingCurrency": "INR",
@@ -15,23 +18,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:ICICIGI",
-      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
+      "securityId": "IN:ISIN:INE765G01017",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "SKELETON_ONLY_NO_V5_BUILD; NL-30 standalone return absent; CIN/ISIN & PA-W11-VER-01 pending verification."
+      "status": "ASSESSABLE",
+      "statusReason": "Staged from sealed intake insnl-extraction.json; awaiting PA freeze & NL-30 / scope rulings."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:ICICIGI:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:ICICIGI",
-      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
+      "securityId": "IN:ISIN:INE765G01017",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
       "exchange": "NSE",
       "symbol": "ICICIGI",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]

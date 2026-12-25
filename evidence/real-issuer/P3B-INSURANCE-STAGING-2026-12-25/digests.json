@@ -1,35 +1,27 @@
 {
-  "schema": "P3B-INSURANCE-STAGING-DIGESTS/1",
+  "schema": "P3B-INSURANCE-STAGING-DIGESTS/2",
   "recordedAt": "2026-12-25",
-  "sector": "Insurance",
-  "baseCommit": "7316d54450109351ac1099619b4a9b9f8ec3b83e",
-  "stagingMode": "ADDITIVE_SKELETON_NO_V5_BUILD",
-  "remoteCustodyBranches": {
-    "evidence/insurance-life-intake-raw": "9b577559285125db523c09e03fd8ffccaf02b934",
-    "evidence/insurance-nonlife-intake-raw": "99b26c2c8abbd2c5ae489be210e1a693c34eb33d"
+  "baseMainCommit": "b0fb71fa2af50e723f879afdc58aacb5dc089b52",
+  "stagingMode": "IDENTITY_VERIFIED_DATA_STAGED_NO_V5_BUILD",
+  "counts": {
+    "issuers": 2,
+    "annualPeriods": 6,
+    "v5OperatingMetrics": 21,
+    "v6DeferredOperatingMetrics": 6,
+    "priceObservations": 8
   },
-  "manifestCheckResults": {
-    "lifeObjectsVerified": 4,
-    "lifeAllHashesExactMatch": true,
-    "nonLifeObjectsVerified": 3,
-    "nonLifeAllHashesExactMatch": true,
-    "lfsPointerStubsFound": 0
-  },
-  "operatingMetricRowCounts": {
-    "lici": 18,
-    "icicigi": 9,
-    "total": 27
-  },
+  "fileCount": 12,
   "files": {
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/README.md": "sha256:c54967336f5e9c88cc91fa152bfb5b7f10ade01b02476d891f3616af0e35bc2c",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/README.md": "sha256:3815059abb255332392ae0701e39970d2080431e30fb34717bc9cfb37b6aa158",
     "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/custody-provenance.json": "sha256:8bd6c9bdbd6d37e31d6b408427b658f753000e9812ab30fae804984427164d02",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/operating-metrics.csv": "sha256:be20ea1c34c84a0d47f655ad4102f44ad9b5f81cdafa318fe14baf6477d7628d",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/prices.json": "sha256:e6eec4304d2a4de8a8176cd438c93ab73ebeb5b8f716aa4f25b16ad6e1b32584",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/roster.json": "sha256:4dca49c07429dad4a2275ff7ec9095e4277c404af1a1699c701174c5506bb0e4",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/operating-metrics.csv": "sha256:57478d542074556cdf32afa28a0e7e2d9224c407963421fd789d0d7c4c6982f1",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/periods.csv": "sha256:45923f9f685da536bfb8179798afd96db8cfeb5fa35c3d5feffb5ede1710711d",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/prices.json": "sha256:e6eec4304d2a4de8a8176cd438c93ab73ebeb5b8f716aa4f25b16ad6e1b32584",
-    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/roster.json": "sha256:3d0079819a3857922347053472e577af6f81c4f33ab7a677844f655cdeceec1c"
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/operating-metrics.csv": "sha256:d26a6c8fe475a888c68546ec764939a3e20c45631d6520abda4390677cc8aac3",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/periods.csv": "sha256:696ef268ffafac5c13f8e34266f5c19c858984653f00077ae45e89d5b7ac1e96",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/prices.json": "sha256:5f8af4b0f2b597fa1513856ad90a796ccebfb1602c299b1bf3c8578cb74dcd5e",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/roster.json": "sha256:f7feb5ac923b52506bd560823fb05cc77adda5c77c4a689d22e1330690ae36ba",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/operating-metrics.csv": "sha256:15c0e5b2cdbbd8d8520e036c4e66400897537413cc06c5a855c11db71c5deae7",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/periods.csv": "sha256:b3789a663789e0ac754a4c958b341294b1e443e43e84b21218096f44ababd074",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/prices.json": "sha256:42bd26b1df51782565e329dc769ab51c1fd7d03c4806a2fe66c15555fdfe89fd",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/roster.json": "sha256:b8bf047a57044a81a4cd470b7b9947bfdf42ca685ab03d390722611a170924d6",
+    "evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/v6-deferred-metrics.json": "sha256:08fbcbaaf815774e46a144dd9694285fa9d1a367efcb9f6df11cf72a21ae8e21"
   }
 }
