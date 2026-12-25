@@ -521,7 +521,24 @@ export default function InvestmentCoveragePage(): JSX.Element {
                 &middot;
               </span>
               <span>
-                Completeness: <strong className="ic-mono">{readyReport.dataset.completenessPct}%</strong>
+                Completeness:{' '}
+                <strong className="ic-mono">
+                  {readyReport.dataset.completenessPct}%
+                </strong>
+                {readyReport.dataset.statementCompleteness != null && (
+                  <span className="muted" style={{ marginLeft: '6px', fontSize: '0.78em' }}>
+                    (schema density:{' '}
+                    <span className="ic-mono">
+                      {readyReport.dataset.statementCompleteness.completenessPct}%
+                    </span>{' '}
+                    &middot;{' '}
+                    <span className="ic-mono">
+                      {readyReport.dataset.statementCompleteness.populatedAnnualCells}/
+                      {readyReport.dataset.statementCompleteness.expectedAnnualCells}
+                    </span>{' '}
+                    annual cells; excludes prices/metrics)
+                  </span>
+                )}
               </span>
             </p>
           </div>
@@ -892,6 +909,90 @@ export default function InvestmentCoveragePage(): JSX.Element {
             Outstanding: {readyReport.outstandingSectors.join(', ')}.
           </div>
         )}
+
+        {readyReport.offVocabularyIssuers && readyReport.offVocabularyIssuers.length > 0 && (
+          <div className="ic-callout ic-callout--warn" data-testid="off-vocabulary-issuers" style={{ margin: '12px' }}>
+            <p>
+              <strong>
+                {readyReport.offVocabularyIssuers.length} off-vocabulary issuer(s) excluded from sector measurement
+              </strong>
+            </p>
+            <p className="muted">
+              These issuers carry non-canonical sector strings and are not counted in{' '}
+              <code className="ic-mono">measuredSectors</code>. Names are never silently normalised.
+            </p>
+            <ul>
+              {readyReport.offVocabularyIssuers.map((entry) => (
+                <li key={entry.issuerId}>
+                  <strong>{entry.legalName}</strong> (<code className="ic-mono">{entry.issuerId}</code>):{' '}
+                  written as <code className="ic-mono">{entry.sectorAsWritten}</code> —{' '}
+                  <code className="ic-mono">{entry.reason}</code>
+                  {entry.canonicalSector !== null && (
+                    <>
+                      {' '}
+                      (canonical suggestion: <code className="ic-mono">{entry.canonicalSector}</code>)
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {visibleSectors.some((s) => s.methods !== undefined && s.methods.length > 0) && (
+          <div className="ic-card__body" data-testid="sector-methods-breakdown" style={{ borderTop: '1px solid var(--ic-border)' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: '0.84rem', fontWeight: 650 }}>
+              Sector method readiness &amp; withheld reasons
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {visibleSectors
+                .filter((s) => s.methods !== undefined && s.methods.length > 0)
+                .map((sector) => (
+                  <div key={`${sector.sector}-methods`}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
+                      <strong style={{ fontSize: '0.8rem' }}>{sector.sector}</strong>
+                      {sector.usableMethods !== undefined && (
+                        <span className="ic-badge ic-badge--mono ic-badge--pos">
+                          {sector.usableMethods.length} usable
+                        </span>
+                      )}
+                      {sector.withheldMethods !== undefined && (
+                        <span className="ic-badge ic-badge--mono ic-badge--warn">
+                          {sector.withheldMethods.length} withheld
+                        </span>
+                      )}
+                    </div>
+                    <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.78rem', lineHeight: 1.5 }}>
+                      {(sector.methods ?? []).map((method) => (
+                        <li key={`${sector.sector}-${method.methodId}`}>
+                          <code className="ic-mono">{method.methodId}</code>{' '}
+                          <span
+                            className={`ic-badge ic-badge--mono ${
+                              method.state === 'AVAILABLE' ? 'ic-badge--pos' : 'ic-badge--warn'
+                            }`}
+                          >
+                            {method.state}
+                          </span>
+                          {method.reason !== null && (
+                            <>
+                              {' '}
+                              &middot; <code className="ic-mono">{method.reason}</code>
+                            </>
+                          )}
+                          {method.missing.length > 0 && (
+                            <>
+                              {' '}
+                              — missing: <code className="ic-mono">{method.missing.join(', ')}</code>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ====================================================================
@@ -1060,6 +1161,35 @@ export default function InvestmentCoveragePage(): JSX.Element {
                               {row.latestPeriodEnd !== null && (
                                 <div className="ic-periods__sub">latest {row.latestPeriodEnd}</div>
                               )}
+                              {row.freshness !== undefined && (
+                                <div
+                                  className="ic-periods__sub"
+                                  data-testid={`issuer-freshness-${row.issuerId}`}
+                                  style={{ marginTop: '3px', display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}
+                                >
+                                  <span
+                                    className={`ic-badge ic-badge--mono ${
+                                      row.freshness.status === 'FRESH'
+                                        ? 'ic-badge--pos'
+                                        : row.freshness.status === 'STALE'
+                                          ? 'ic-badge--warn'
+                                          : 'ic-badge--outline'
+                                    }`}
+                                  >
+                                    {row.freshness.status}
+                                  </span>
+                                  {row.freshness.valuationBasis !== null && (
+                                    <span className="ic-mono muted">
+                                      {row.freshness.valuationBasis.daysSincePeriodEnd}d
+                                    </span>
+                                  )}
+                                  {row.freshness.sequenceGapCount > 0 && (
+                                    <span className="ic-mono warn">
+                                      {row.freshness.sequenceGapCount} gap(s)
+                                    </span>
+                                  )}
+                                </div>
+                              )}
                             </td>
                             <td>
                               <TripleCount
@@ -1103,7 +1233,26 @@ export default function InvestmentCoveragePage(): JSX.Element {
                                       {row.freshness && (
                                         <>
                                           <dt>Freshness</dt>
-                                          <dd className="ic-mono">{row.freshness.status}</dd>
+                                          <dd className="ic-mono">
+                                            {row.freshness.status}
+                                            {row.freshness.reasons.length > 0
+                                              ? ` (${row.freshness.reasons.join(', ')})`
+                                              : ''}
+                                          </dd>
+                                          <dt>Valuation basis</dt>
+                                          <dd className="ic-mono">
+                                            {row.freshness.valuationBasis === null
+                                              ? 'none'
+                                              : `${row.freshness.valuationBasis.periodEnd} (${row.freshness.valuationBasis.periodType}, ${row.freshness.valuationBasis.daysSincePeriodEnd}d, filed ${row.freshness.valuationBasis.filedAt})`}
+                                          </dd>
+                                          <dt>Latest reported</dt>
+                                          <dd className="ic-mono">
+                                            {row.freshness.latestReported === null
+                                              ? 'none'
+                                              : `${row.freshness.latestReported.periodEnd} (${row.freshness.latestReported.periodType}, ${row.freshness.latestReported.daysSincePeriodEnd}d, filed ${row.freshness.latestReported.filedAt})`}
+                                          </dd>
+                                          <dt>Sequence gaps</dt>
+                                          <dd className="ic-mono">{row.freshness.sequenceGapCount}</dd>
                                         </>
                                       )}
                                     </dl>
@@ -1288,6 +1437,20 @@ export default function InvestmentCoveragePage(): JSX.Element {
               <span className="ic-meta-value ic-mono">
                 {readyReport.dataset.quality} / {readyReport.dataset.completenessPct}%
               </span>
+              {readyReport.dataset.statementCompleteness != null && (
+                <div className="muted" style={{ marginTop: '3px', fontSize: '0.72rem' }}>
+                  Schema density ({readyReport.dataset.statementCompleteness.schema}):{' '}
+                  <span className="ic-mono">
+                    {readyReport.dataset.statementCompleteness.completenessPct}%
+                  </span>{' '}
+                  ({readyReport.dataset.statementCompleteness.populatedAnnualCells}/
+                  {readyReport.dataset.statementCompleteness.expectedAnnualCells} PRESENT cells
+                  {readyReport.dataset.statementCompleteness.imputedAnnualCells > 0
+                    ? `, ${readyReport.dataset.statementCompleteness.imputedAnnualCells} IMPUTED`
+                    : ''}
+                  ; excludes prices/metrics/corporate actions)
+                </div>
+              )}
             </div>
 
             <div className="ic-meta-item ic-meta-item--span2">

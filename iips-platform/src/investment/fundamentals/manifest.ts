@@ -6,7 +6,7 @@
  */
 import type { IssuerRecord } from './types';
 import { canonicalize, digestOf, sha256Hex } from './canonical';
-import type { DatasetSchema } from '../contracts/lineItems';
+import { itemsPermittedBy, type DatasetSchema } from '../contracts/lineItems';
 import type { SectorName } from '../contracts/operatingMetrics';
 import {
   AuthorizationReferenceError,
@@ -353,8 +353,87 @@ export function buildManifest(
   };
 }
 
-/** Share of the closed line-item set populated across annual periods, 1 dp. */
-export function completenessOf(content: DigestableContent): number {
+/**
+ * Schema-aware annual statement density breakdown.
+ *
+ * Counts only line items permitted by `schema`, distinguishes `PRESENT` observations from
+ * `IMPUTED` observations, and states explicitly that prices, operating metrics, and corporate
+ * actions are excluded from this denominator. Unlike the legacy manifest-level `completenessOf`
+ * (which divides all keys by a hardcoded `20` and clamps at `100` to keep committed evidence
+ * manifests byte-identical), this helper exposes the exact numerator, denominator, and schema.
+ */
+export interface StatementCompletenessDetail {
+  readonly schema: DatasetSchema;
+  readonly annualPeriods: number;
+  readonly schemaItemCount: number;
+  readonly populatedAnnualCells: number;
+  readonly imputedAnnualCells: number;
+  readonly expectedAnnualCells: number;
+  readonly completenessPct: number;
+  readonly denominator: 'SCHEMA_PERMITTED_LINE_ITEMS';
+  readonly excludesPricesAndMetrics: true;
+}
+
+export function annualCompletenessDetail(
+  content: DigestableContent,
+  schema: DatasetSchema = DATASET_SCHEMA,
+): StatementCompletenessDetail {
+  const permitted = new Set<string>(itemsPermittedBy(schema));
+  const periods = content.periods as readonly { period: { periodType: string }; values: Record<string, unknown> }[];
+  const annual = periods.filter((p) => p.period.periodType === 'ANNUAL');
+  const schemaItemCount = permitted.size;
+  const expectedAnnualCells = annual.length * schemaItemCount;
+  if (annual.length === 0 || schemaItemCount === 0) {
+    return {
+      schema,
+      annualPeriods: annual.length,
+      schemaItemCount,
+      populatedAnnualCells: 0,
+      imputedAnnualCells: 0,
+      expectedAnnualCells: 0,
+      completenessPct: 0,
+      denominator: 'SCHEMA_PERMITTED_LINE_ITEMS',
+      excludesPricesAndMetrics: true,
+    };
+  }
+  let populatedAnnualCells = 0;
+  let imputedAnnualCells = 0;
+  for (const period of annual) {
+    if (period.values === null || period.values === undefined || typeof period.values !== 'object') continue;
+    for (const [key, value] of Object.entries(period.values)) {
+      if (!permitted.has(key)) continue;
+      const observation = value as { presence?: string; value?: unknown };
+      if (observation === null || observation === undefined || typeof observation !== 'object') continue;
+      if (observation.value === null || observation.value === undefined) continue;
+      if (observation.presence === 'PRESENT') populatedAnnualCells += 1;
+      else if (observation.presence === 'IMPUTED') imputedAnnualCells += 1;
+    }
+  }
+  return {
+    schema,
+    annualPeriods: annual.length,
+    schemaItemCount,
+    populatedAnnualCells,
+    imputedAnnualCells,
+    expectedAnnualCells,
+    completenessPct: Math.round((populatedAnnualCells / expectedAnnualCells) * 1000) / 10,
+    denominator: 'SCHEMA_PERMITTED_LINE_ITEMS',
+    excludesPricesAndMetrics: true,
+  };
+}
+
+/**
+ * Share of the closed line-item set populated across annual periods, 1 dp.
+ *
+ * When `schema` is supplied, delegates to `annualCompletenessDetail` (counts only `PRESENT`
+ * values within `itemsPermittedBy(schema)`, unclamped). When omitted, retains the legacy
+ * denominator (`annual.length * 20`, capped at `100`) so `buildManifest()` stays byte-identical
+ * to SHA-256-pinned committed evidence manifests (e.g. S4-R3 `candidate-manifest.json`).
+ */
+export function completenessOf(content: DigestableContent, schema?: DatasetSchema): number {
+  if (schema !== undefined) {
+    return annualCompletenessDetail(content, schema).completenessPct;
+  }
   const periods = content.periods as readonly { values: Record<string, unknown> }[];
   const annual = periods.filter((p) => (p as unknown as { period: { periodType: string } }).period.periodType === 'ANNUAL');
   if (annual.length === 0) return 0;
