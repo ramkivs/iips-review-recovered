@@ -1,6 +1,8 @@
 """Offline synthetic tests for the personal-use IHCL card."""
 import csv
 import hashlib
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,6 +42,55 @@ class PersonalCardTests(unittest.TestCase):
         for label in ('Occupancy', 'Average daily rate (ADR)', 'Revenue per available room (RevPAR)', 'BVPS / period row', 'Item 4'):
             self.assertIn(label + '</div><div class="value">N/A', result)
         self.assertIn('N/A does not mean absent from the filings', result)
+
+    def test_real_boundary_snapshot_provenance_identity_and_caveats(self):
+        here = Path(__file__).resolve().parent
+        boundary = json.loads((here / 'ihcl-personal-boundary-result.json').read_text())
+        card = json.loads((here / 'ihcl_sidecar_card.json').read_text(encoding='utf-8-sig'))
+        root = here.parents[2]
+        result = display.render(card, '', root, boundary)
+        provenance = result.split('<h2>Shared wrapper · document provenance</h2>', 1)[1].split('<h2>Alongside (Unverified)</h2>', 1)[0]
+        self.assertIn('Wrapper status: <strong>WITHHELD</strong>', provenance)
+        self.assertIn('Formal identity join: <strong>WITHHELD</strong>', provenance)
+        for value in ('IHCL-IAR-FY2026', 'IHCL-IAR-FY2025', '2026-05-11', '2026-12-04', '2025-06-12', '2026-12-07'):
+            self.assertIn(value, provenance)
+        self.assertEqual(provenance.count('>retrieved_later</span>'), 6)
+        self.assertIn('not passed through its document checks', provenance)
+        self.assertIn('MATCH is not verification', result)
+        self.assertIn('not a verified listing map', result)
+        self.assertIn('leiSourceUrl: MISMATCH', result)
+        self.assertIn('IDENTITY_CLAIM_UNVERIFIED', result)
+        self.assertIn('2026-03-31', result); self.assertIn('2026-12-25', result)
+        self.assertIn('A prior-day row is reference only', result)
+        self.assertIn('EQUITY_L.csv', result)
+        self.assertIn('BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV', result)
+        for label in ('Occupancy', 'Average daily rate (ADR)', 'Revenue per available room (RevPAR)', 'BVPS / period row', 'Item 4'):
+            self.assertIn(label + '</div><div class="value">N/A', result)
+
+    def test_boundary_missing_or_malformed_is_visible_not_verified(self):
+        for boundary in (None, [], {}, {'identity_and_document_join': []}):
+            result = display.render(self.card, '', self.root, boundary)
+            self.assertIn('Boundary snapshot unavailable', result)
+            self.assertIn('no verification is implied', result)
+            self.assertNotIn('Alongside (Unverified)', result)
+            self.assertIn('Readiness unchanged · WITHHELD', result)
+
+    def test_boundary_claims_are_escaped_and_absent_wrapper_not_invented(self):
+        boundary = {'status': 'WITHHELD', 'identity_and_document_join': {
+            'identity_claim_comparisons': {'<script>': {'intake_claim': '<img>', 'result': 'MISMATCH'}},
+            'adapter_report': {'documents': [{'intake_id': 'id', 'archive_path': '<x>'}]}}}
+        result = display.render(self.card, '', self.root, boundary)
+        self.assertIn('&lt;script&gt;', result); self.assertNotIn('<script>', result)
+        self.assertIn('&lt;img&gt;', result); self.assertIn('&lt;x&gt;', result)
+        self.assertIn('Not confirmed in snapshot', result)
+        self.assertIn('Wrapper status: <strong>Not recorded</strong>', result)
+
+    def test_cli_missing_boundary_renders_warning(self):
+        here = Path(__file__).resolve().parent
+        output = self.root / 'card.html'
+        subprocess.run([sys.executable, str(here / 'ihcl_soft_warning_display.py'), '--repo-root', str(self.root),
+                        '--boundary', str(self.root / 'missing.json'), '--output', str(output)], check=True, capture_output=True)
+        self.assertIn('Boundary snapshot unavailable', output.read_text())
 
     def test_missing_and_tampered_files_are_not_success(self):
         self.files[0].unlink(); self.files[1].write_bytes(b'tampered')
