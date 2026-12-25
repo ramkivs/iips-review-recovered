@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "tool": "verify-installed-dataset",
+  "generatedAt": "2026-12-25T16:05:44.493Z",
+  "dataRoot": "/tmp/p3b-combined-42-target",
+  "datasetDir": "/tmp/p3b-combined-42-target/investment/dataset",
+  "asOf": "2026-12-25",
+  "expectations": {
+    "datasetVersion": "sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0",
+    "datasetClass": null,
+    "issuers": 42,
+    "issuerIds": [],
+    "sectors": 10,
+    "sectorNames": [],
+    "annualPeriods": null,
+    "quarterlyPeriods": null,
+    "inputs": 42,
+    "inputDirNames": []
+  },
+  "checks": [
+    {
+      "id": "dataset-present",
+      "ok": true,
+      "detail": "/tmp/p3b-combined-42-target/investment/dataset"
+    },
+    {
+      "id": "no-publication-markers",
+      "ok": true,
+      "detail": "staging absent, previous absent — reported, never resolved here"
+    },
+    {
+      "id": "reader-verifies",
+      "ok": true,
+      "detail": "readDataset verified every file digest and recomputed the content digest"
+    },
+    {
+      "id": "manifest-identity",
+      "ok": true,
+      "detail": "datasetVersion sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0"
+    },
+    {
+      "id": "expected-version",
+      "ok": true,
+      "detail": "matches the expected digest sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0"
+    },
+    {
+      "id": "file-digests-recomputed",
+      "ok": true,
+      "detail": "8/8 declared file digest(s) re-hash to the recorded value"
+    },
+    {
+      "id": "dataset-files-exact",
+      "ok": true,
+      "detail": "10 file(s) on disk, 8 declared content file(s), 2 derived/manifest"
+    },
+    {
+      "id": "issuer-count",
+      "ok": true,
+      "detail": "42 issuer(s); expected 42"
+    },
+    {
+      "id": "distinct-sectors",
+      "ok": true,
+      "detail": "10 distinct sector(s): Auto, Capital Markets, Consumer, Healthcare, Hospitality, Industrials, Insurance, Materials, Technology, Utilities; expected 10"
+    },
+    {
+      "id": "issuer-sector-assignment",
+      "ok": true,
+      "detail": "Infosys Limited → Technology; Marico Limited → Consumer; KEC International Limited → Industrials; Chalet Hotels Limited → Hospitality; EIH Limited → Hospitality; Hyundai Motor India Limited → Auto; The Indian Hotels Company Limited → Hospitality; Lemon Tree Hotels Limited → Hospitality; Maruti Suzuki India Limited → Auto; Royal Orchid Hotels Limited → Hospitality; Sinclairs Hotels Limited → Hospitality; Apollo Hospitals Enterprise Limited → Healthcare; Cipla Limited → Healthcare; Dr. Reddy's Laboratories Limited → Healthcare; Dr. Lal PathLabs Limited → Healthcare; Max Healthcare Institute Limited → Healthcare; HCL Technologies Limited → Technology; Persistent Systems Limited → Technology; Tech Mahindra Limited → Technology; Cummins India Limited → Industrials; Siemens Limited → Industrials; Transport Corporation of India Limited → Industrials; Life Insurance Corporation of India → Insurance; ICICI Lombard General Insurance Company Limited → Insurance; CESC Limited → Utilities; JSW Energy Limited → Utilities; Torrent Power Limited → Utilities; National Aluminium Company Limited → Materials; Steel Authority of India Limited → Materials; Shree Cement Limited → Materials; Tata Steel Limited → Materials; UltraTech Cement Limited → Materials; Vedanta Limited → Materials; HDFC Asset Management Company Limited → Capital Markets; Angel One Limited → Capital Markets; Motilal Oswal Financial Services Limited → Capital Markets; Nuvama Wealth Management Limited → Capital Markets; Axis Asset Management Company Limited → Capital Markets; Baroda BNP Paribas Asset Management India Private Limited → Capital Markets; Kotak Mahindra Asset Management Company Limited → Capital Markets; Sundaram Asset Management Company Limited → Capital Markets; Tata Asset Management Private Limited → Capital Markets"
+    },
+    {
+      "id": "ingestion-issues",
+      "ok": false,
+      "detail": "WARNING METRIC_PERIOD_NOT_IN_DATASET IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK; WARNING METRIC_PERIOD_NOT_IN_DATASET IN:CIN:L28920MH1957PLC010839/IN_ORDER_BOOK; WARNING METRIC_PERIOD_NOT_IN_DATASET IN:CIN:U65991MH2003PTC142972/CM_AUM; WARNING METRIC_PERIOD_NOT_IN_DATASET IN:CIN:U65991MH2009PLC189558/CM_AUM; WARNING SIGN_RULE_VIOLATION IN:CIN:L27109DL1973GOI006454#3; WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#2; WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#3"
+    },
+    {
+      "id": "source-rights-recorded",
+      "ok": true,
+      "detail": "OPERATOR_ASSERTED; operator attestation over the operator’s own input files; not an independent verification of any third party’s terms"
+    },
+    {
+      "id": "provenance-entries",
+      "ok": true,
+      "detail": "manifest.inputs holds 42 entr(y/ies); expected 42"
+    },
+    {
+      "id": "provenance-input-digests",
+      "ok": true,
+      "detail": "42/42 recorded input digest(s) recompute exactly"
+    },
+    {
+      "id": "provenance-bundle-bytes",
+      "ok": true,
+      "detail": "42 bundle(s) re-hashed from the bytes on disk, 0 mismatch(es)"
+    },
+    {
+      "id": "coverage-api-reads",
+      "ok": true,
+      "detail": "investmentCoverageFromLocalDataset answered for asOf 2026-12-25: 37 of 42 issuer(s) covered; 0 without financials, 5 in an unmeasured sector, 0 carrying an ingestion issue. 10 of 13 sector(s) measured."
+    },
+    {
+      "id": "coverage-version-agrees",
+      "ok": true,
+      "detail": "coverage report sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0 vs manifest sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0"
+    },
+    {
+      "id": "coverage-class-not-none",
+      "ok": true,
+      "detail": "financialCoverage.datasetClass OPERATOR_SUPPLIED"
+    },
+    {
+      "id": "coverage-measured-sectors",
+      "ok": true,
+      "detail": "measuredSectors 10 of 13; expected 10"
+    },
+    {
+      "id": "coverage-usable-methods",
+      "ok": false,
+      "detail": "Auto G1_ENABLED usable 3; Capital Markets G2_PARTIAL usable 1; Consumer G1_ENABLED usable 3; Healthcare G1_ENABLED usable 3; Hospitality G1_ENABLED usable 3; Industrials G2_PARTIAL usable 2; Insurance G3_WITHHELD usable 0; Materials G2_PARTIAL usable 1; Technology G2_PARTIAL usable 3; Utilities G3_WITHHELD usable 0"
+    },
+    {
+      "id": "coverage-outstanding-listed",
+      "ok": true,
+      "detail": "3 unmeasured sector(s) listed explicitly of 3 expected"
+    },
+    {
+      "id": "coverage-row-state",
+      "ok": false,
+      "detail": "37/42 row(s) COVERED; not covered: IN:CIN:L31200GJ2004PLC044068 SECTOR_NOT_MEASURED, IN:CIN:L31901WB1978PLC031411 SECTOR_NOT_MEASURED, IN:CIN:L67200MH2000PLC129408 SECTOR_NOT_MEASURED, IN:CIN:L74999MH1994PLC077041 SECTOR_NOT_MEASURED, IN:EQISIN:INE0J1Y01017 SECTOR_NOT_MEASURED"
+    },
+    {
+      "id": "coverage-issues",
+      "ok": false,
+      "detail": "7 ingestion issue(s) reported by the coverage read"
+    },
+    {
+      "id": "coverage-identity-disclosure",
+      "ok": true,
+      "detail": "identitySourcesAvailable false — disclosure, not a gate: eligible-roster.json: IDENTITY_SOURCE_MISSING; listing-map.json: IDENTITY_SOURCE_MISSING; corporate-actions.json: IDENTITY_SOURCE_MISSING"
+    },
+    {
+      "id": "read-only-attestation",
+      "ok": true,
+      "detail": "nothing created, removed or modified under /tmp/p3b-combined-42-target/investment between the first read and the last"
+    }
+  ],
+  "passed": 21,
+  "failed": 4,
+  "result": "FAIL",
+  "exitCode": 1
+}
