@@ -107,6 +107,32 @@ const P3A_CIPLA_INPUT = 'sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528e
 const P3A_DRREDDY_INPUT = 'sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0';
 const P3A_LALPATHLAB_INPUT = 'sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651';
 const P3A_MAXHEALTH_INPUT = 'sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b';
+const P3B_HCLTECH_INPUT = 'sha256:34b80686efb8eff21b0ce95d3367ae1686486029164b0acbc642881ccf863055';
+const P3B_PERSISTENT_INPUT = 'sha256:9756d7b083950794a0ab22020ba5ec472a3b2e03b083cc172e6beaa94b2774c6';
+const P3B_TECHM_INPUT = 'sha256:65128fcdb8ad2fa05c45871c3f56c79f3724c1a85ea4ed3cc776df363fd2562b';
+const P3B_CUMMINS_INPUT = 'sha256:55a88bb33fea4603ec90eb5c1d2df6d6148f139f14d22e1c2770f8881c71adf7';
+const P3B_SIEMENS_INPUT = 'sha256:8b64e5f2f99a241423cee901d71e4b82820c638377133c320a92e480981727f6';
+const P3B_TCI_INPUT = 'sha256:cb8469dccf42bba4e5327dc8180137d943e08e326e078acdd7430e43250ab221';
+const P3B_LICI_INPUT = 'sha256:a8d02612c7d02b8f6087cee17fb1be08db951bba5c81801b21b44cf6b332b312';
+const P3B_ICICIGI_INPUT = 'sha256:95b486ebfa9825fe8010ed9bee7fd1deb9dadbaa91fd628148d47581719ef683';
+const P3B_CESC_INPUT = 'sha256:ccdf8351c8795fc8bf40a1b4d2108b2b9e08c17a757ff98e67c2725e4d19a6fb';
+const P3B_JSWENERGY_INPUT = 'sha256:399fe2724586ec1e6f2dde3041075ff3aca725c085f0b9f7ab9516ed7c1969cf';
+const P3B_TORNTPOWER_INPUT = 'sha256:598e9ed32559bc4e835040139d16079a90060a3bb53bf4dcf47bbd547a5b832d';
+const P3B_NATIONALUM_INPUT = 'sha256:0c2ef99fb240518fe21ebd10f445590ae76914b52d710ebe474765276b92fdd4';
+const P3B_SAIL_INPUT = 'sha256:64d6436941591d9c98512a3e65e1a27a06add69a74fbc664bc60dc669103f1c9';
+const P3B_SHREECEM_INPUT = 'sha256:cba04da65de15bfb3d2b91c189828662622d9d0f0204abe27c2bcf8b04f57efd';
+const P3B_TATASTEEL_INPUT = 'sha256:47eb0dc7549bbb24a42b0d8a0fec3b5fadcd0f0b66b204ad4981592b916de9d8';
+const P3B_ULTRACEMCO_INPUT = 'sha256:6a95c6db75ae957b7ba547f95cf3e743a40ffec2859f2c65f5fb9fe10e7dc8c0';
+const P3B_VEDL_INPUT = 'sha256:4b0759b4311a41020973c0938fb45f5f38f3038a6454b92def2dad3f7aedb1ea';
+const P3B_HDFCAMC_INPUT = 'sha256:6e00fb8ec5698bd47267f179da81eb6e47c353db88ce2fafcd76c716d37e23db';
+const P3B_ANGELONE_INPUT = 'sha256:09cc2af5009b335b71c9c07e2bf2e3bfd84c0529d3445f46c86778e4847ab862';
+const P3B_MOTILALOFS_INPUT = 'sha256:dcaa9f44544b9eb8c45570600d12971f5e2f88a5b840981ac8292ac0b36eefbc';
+const P3B_NUVAMA_INPUT = 'sha256:34cc50bad5f5e86a3aa36e6ce471d1eb5a384294ceecdcfbeb30d0db39da25ef';
+const P3B_AXISAMC_INPUT = 'sha256:94ba5c471116d3af9b72fefa506b2b1126f8c2bcb271b4ba8d135869567ff1fe';
+const P3B_BARODABNP_INPUT = 'sha256:78a1f127182c8b3cf46e14743504c85e33ee8f13a65c7448d4cecc4e3cec0079';
+const P3B_KOTAKAMC_INPUT = 'sha256:e1b0de00efe38fa740408f2d216260748fb39c43d986cba713ab8fb10d8345d9';
+const P3B_SUNDARAMAMC_INPUT = 'sha256:20928c329e5e3ef7f0ffd9ef39410f02425239008a1bc60ec6bbb8d02969972a';
+const P3B_TATAAMC_INPUT = 'sha256:0717ae1655e89e594e176b1a6ebd009094cc0bddef15598730e1455e2d2577ba';
 
 /**
  * The decision records this build knows. Order is the order of decision.
@@ -293,6 +319,115 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
           P3A_MAXHEALTH_INPUT,
         ]),
         datasetVersion: 'sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9',
+      }),
+    ]),
+    restrictions: Object.freeze([
+      'Local personal use only',
+      'Single user; local host only.',
+      'No commercial or production deployment.',
+      'No SaaS, multi-user, hosted or service-bureau use.',
+      'No redistribution',
+      'No re-licensing or transfer',
+    ]),
+  }),
+  Object.freeze({
+    decision: 'O3',
+    decisionDate: '2026-12-25',
+    record: 'docs/integration/IID-O3-P3B-COMBINED-42-PA-DECISION-2026-12-25.md',
+    recordSha256: '47fde334facee75dea2b651da915decb043ca6553422caa2245ee6c3298e4bdc',
+    operativeText: 'O3 — ADMITTED for local personal investment analysis.',
+    admittedInputs: Object.freeze([
+      Object.freeze({ label: 'ingest-input infosys', inputDigest: P2_INFOSYS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input marico', inputDigest: P2_MARICO_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input kec', inputDigest: P2_KEC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input chalet', inputDigest: P3A_CHALET_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input eihotel', inputDigest: P3A_EIHOTEL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input hyundai', inputDigest: P3A_HYUNDAI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input indhotel', inputDigest: P3A_INDHOTEL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input lemontree', inputDigest: P3A_LEMONTREE_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input maruti', inputDigest: P3A_MARUTI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input rohltd', inputDigest: P3A_ROHLTD_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input sinclair', inputDigest: P3A_SINCLAIR_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input apollohosp', inputDigest: P3A_APOLLOHOSP_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input cipla', inputDigest: P3A_CIPLA_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input drreddy', inputDigest: P3A_DRREDDY_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input lalpathlab', inputDigest: P3A_LALPATHLAB_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input maxhealth', inputDigest: P3A_MAXHEALTH_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input hcltech', inputDigest: P3B_HCLTECH_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input persistent', inputDigest: P3B_PERSISTENT_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input techm', inputDigest: P3B_TECHM_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input cummins', inputDigest: P3B_CUMMINS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input siemens', inputDigest: P3B_SIEMENS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input tci', inputDigest: P3B_TCI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input lici', inputDigest: P3B_LICI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input icicigi', inputDigest: P3B_ICICIGI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input cesc', inputDigest: P3B_CESC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input jswenergy', inputDigest: P3B_JSWENERGY_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input torntpower', inputDigest: P3B_TORNTPOWER_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input nationalum', inputDigest: P3B_NATIONALUM_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input sail', inputDigest: P3B_SAIL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input shreecem', inputDigest: P3B_SHREECEM_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input tatasteel', inputDigest: P3B_TATASTEEL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input ultracemco', inputDigest: P3B_ULTRACEMCO_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input vedl', inputDigest: P3B_VEDL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input hdfcamc', inputDigest: P3B_HDFCAMC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input angelone', inputDigest: P3B_ANGELONE_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input motilalofs', inputDigest: P3B_MOTILALOFS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input nuvama', inputDigest: P3B_NUVAMA_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input axisamc', inputDigest: P3B_AXISAMC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input barodabnp', inputDigest: P3B_BARODABNP_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input kotakamc', inputDigest: P3B_KOTAKAMC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input sundaramamc', inputDigest: P3B_SUNDARAMAMC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'ingest-input tataamc', inputDigest: P3B_TATAAMC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+    ]),
+    admittedDatasets: Object.freeze([
+      Object.freeze({
+        label: 'P3B combined 42-issuer V5 candidate dataset',
+        inputDigests: Object.freeze([
+          P2_INFOSYS_INPUT,
+          P2_MARICO_INPUT,
+          P2_KEC_INPUT,
+          P3A_CHALET_INPUT,
+          P3A_EIHOTEL_INPUT,
+          P3A_HYUNDAI_INPUT,
+          P3A_INDHOTEL_INPUT,
+          P3A_LEMONTREE_INPUT,
+          P3A_MARUTI_INPUT,
+          P3A_ROHLTD_INPUT,
+          P3A_SINCLAIR_INPUT,
+          P3A_APOLLOHOSP_INPUT,
+          P3A_CIPLA_INPUT,
+          P3A_DRREDDY_INPUT,
+          P3A_LALPATHLAB_INPUT,
+          P3A_MAXHEALTH_INPUT,
+          P3B_HCLTECH_INPUT,
+          P3B_PERSISTENT_INPUT,
+          P3B_TECHM_INPUT,
+          P3B_CUMMINS_INPUT,
+          P3B_SIEMENS_INPUT,
+          P3B_TCI_INPUT,
+          P3B_LICI_INPUT,
+          P3B_ICICIGI_INPUT,
+          P3B_CESC_INPUT,
+          P3B_JSWENERGY_INPUT,
+          P3B_TORNTPOWER_INPUT,
+          P3B_NATIONALUM_INPUT,
+          P3B_SAIL_INPUT,
+          P3B_SHREECEM_INPUT,
+          P3B_TATASTEEL_INPUT,
+          P3B_ULTRACEMCO_INPUT,
+          P3B_VEDL_INPUT,
+          P3B_HDFCAMC_INPUT,
+          P3B_ANGELONE_INPUT,
+          P3B_MOTILALOFS_INPUT,
+          P3B_NUVAMA_INPUT,
+          P3B_AXISAMC_INPUT,
+          P3B_BARODABNP_INPUT,
+          P3B_KOTAKAMC_INPUT,
+          P3B_SUNDARAMAMC_INPUT,
+          P3B_TATAAMC_INPUT,
+        ]),
+        datasetVersion: 'sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0',
       }),
     ]),
     restrictions: Object.freeze([
