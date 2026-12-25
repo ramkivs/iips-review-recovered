@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24-FY26; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (HDFCAMC_AR_2024_2025.pdf TJ-joined FlateDecode stream scan 2 hits). Listed NSE CM EQ ISIN INE127D01025 verified across Bhavcopy files.",
+  "_custodyFlag": "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24 financials sourced from FY25 AR comparative (HDFCAMC_AR_2024_2025.pdf). | CORPORATE ACTION NOTE: Verify FY26 bonus/split adjustment between 2025-03-28 close (4013.90) and 2026-03-30 close (2216.40) under same ISIN INE127D01025 before computing historical total-return / YoY price ratios. | CM_NET_FLOWS declared unused (null FY24-FY26). | PA-W11-VER-01 untouched (PENDING_VERIFICATION).",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
       "legalName": "HDFC Asset Management Company Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "asset-management",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:HDFCAMC",
-      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "securityId": "IN:ISIN:INE127D01025",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24-FY26; PA-W11-VER-01 PENDING_VERIFICATION."
+      "statusReason": "Wave 3B Capital Markets data-staged; no V5 build executed yet. AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24 financials sourced from FY25 AR comparative (HDFCAMC_AR_2024_2025.pdf)."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:HDFCAMC:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:HDFCAMC",
-      "issuerId": "PENDING_ISSUER_KEY:HDFCAMC",
+      "securityId": "IN:ISIN:INE127D01025",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
       "exchange": "NSE",
       "symbol": "HDFCAMC",
       "series": "EQ",

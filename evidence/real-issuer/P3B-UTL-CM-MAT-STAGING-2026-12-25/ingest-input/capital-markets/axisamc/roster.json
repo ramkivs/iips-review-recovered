@@ -1,26 +1,18 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (AXISAMC_FY24.pdf (20 hits) + AXISAMC_FY25.pdf (20 hits) ToUnicode CMap stream scan). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | CM_AUM basis varies by vintage: FY24 Q4 category-sum QAAUM (275,166 Cr), FY25 closing table (306,990 Cr), FY26 closing (323,683.72 Cr; AAUM 359,741.54 Cr context). | FY26 CM-004/CM-005/P&L NOT_DISCLOSED in ev3-topup-extraction.json. | PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:AXISAMC",
+      "issuerId": "IN:CIN:U65991MH2009PLC189558",
       "legalName": "Axis Asset Management Company Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "asset-management",
       "reportingCurrency": "INR",
       "fiscalYearEnd": "03-31"
     }
   ],
-  "securities": [
-    {
-      "securityId": "UNLISTED_SUBSIDIARY:AXISAMC",
-      "issuerId": "PENDING_ISSUER_KEY:AXISAMC",
-      "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION."
-    }
-  ],
+  "securities": [],
   "listings": []
 }

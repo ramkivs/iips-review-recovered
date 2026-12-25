@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "CM-001/002 NOT_APPLICABLE (CM-006); E-06 frozen SS16.590; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (MOTILALOFS_FY26.pdf FlateDecode stream scan 4 hits). Listed NSE CM EQ ISIN INE338I01027 verified across Bhavcopy files.",
+  "_custodyFlag": "CORPORATE ACTION NOTE: Verify FY25 bonus adjustment between 2024-03-28 close (1666.75) and 2025-03-28 close (615.35) under same ISIN INE338I01027 before computing historical total-return / YoY price ratios. | CM-001/CM-002 NOT_APPLICABLE. CM-006 disclosed FY25 only (8.1%; FY26 +40bps delta NOT derived into canonical). CM-005 FY26 printed 60.0% annuity share. | FY26 RevOps includes gross Sale of Commodities (140,809 L); FV gains treasury sensitivity tagged in cm-e06-extraction.json. | E-06 frozen SS16.590; PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:MOTILALOFS",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
       "legalName": "Motilal Oswal Financial Services Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "brokerage",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:MOTILALOFS",
-      "issuerId": "PENDING_ISSUER_KEY:MOTILALOFS",
+      "securityId": "IN:ISIN:INE338I01027",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "CM-001/002 NOT_APPLICABLE (CM-006); E-06 frozen SS16.590; PA-W11-VER-01 PENDING_VERIFICATION."
+      "statusReason": "Wave 3B Capital Markets data-staged; no V5 build executed yet. CORPORATE ACTION NOTE: Verify FY25 bonus adjustment between 2024-03-28 close (1666.75) and 2025-03-28 close (615.35) under same ISIN INE338I01027 before computing historical total-return / YoY price ratios."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:MOTILALOFS:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:MOTILALOFS",
-      "issuerId": "PENDING_ISSUER_KEY:MOTILALOFS",
+      "securityId": "IN:ISIN:INE338I01027",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
       "exchange": "NSE",
       "symbol": "MOTILALOFS",
       "series": "EQ",

@@ -1,4 +1,25 @@
 {
-  "_stagingStatus": "PENDING_BHAVCOPY_EOD_BINDING",
-  "prices": []
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE732I01021",
+      "value": 227.53,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json:2026-03-30:ANGELONE:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE732I01021",
+      "value": 375.65,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a:2026-12-24:ANGELONE:EQ:CLOSE",
+      "adjustment": null
+    }
+  ],
+  "_corporateActionWarning": "ISIN changed to INE732I01021 prior to 2026-03-30 (stock split). Pre-split closes ({'2024-03-28': {'isin': 'INE732I01013', 'close': 3045.0}, '2025-03-28': {'isin': 'INE732I01013', 'close': 2313.2}}) excluded from prices.json and preserved in capital-markets-data-staging.json."
 }

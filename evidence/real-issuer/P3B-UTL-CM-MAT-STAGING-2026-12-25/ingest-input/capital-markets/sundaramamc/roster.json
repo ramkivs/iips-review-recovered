@@ -1,26 +1,18 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (SUNDARAMAMC_FY26.pdf FlateDecode stream scan 6 hits). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | CM_AUM uses closing AUM (FY24: 55,654.65 Cr; FY25: 63,217.14 Cr; FY26: 66,135.06 Cr; AAUMFY contexts preserved in ev3-extraction.json). | PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:SUNDARAMAMC",
+      "issuerId": "IN:CIN:U93090TN1996PLC034615",
       "legalName": "Sundaram Asset Management Company Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "asset-management",
       "reportingCurrency": "INR",
       "fiscalYearEnd": "03-31"
     }
   ],
-  "securities": [
-    {
-      "securityId": "UNLISTED_SUBSIDIARY:SUNDARAMAMC",
-      "issuerId": "PENDING_ISSUER_KEY:SUNDARAMAMC",
-      "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION."
-    }
-  ],
+  "securities": [],
   "listings": []
 }
