@@ -1,0 +1,60 @@
+{
+  "packId": "P3B-ENERGY-STAGING-2026-12-25",
+  "standaloneV5DatasetVersion": "sha256:a257f0ba1c71ee33f12cfd6c9c3cd934e33acfc2ec66123e78b27e2d2c6b6636",
+  "combined48PreviewDatasetVersion": "sha256:5172ae99ba0fee48a0aefd0adb8744a55eff3d30f05d140ce3b8da08c2ef4b1b",
+  "fileCount": 13,
+  "files": {
+    "ingest-input/ioc/operating-metrics.csv": {
+      "bytes": 95,
+      "sha256": "sha256:4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+    },
+    "ingest-input/ioc/periods.csv": {
+      "bytes": 3048,
+      "sha256": "sha256:87b197992bc57dae3434cb07ce97cbf07299b1583fe1bbe47092d7b2a300cf6a"
+    },
+    "ingest-input/ioc/prices.json": {
+      "bytes": 1549,
+      "sha256": "sha256:e8b3552f23fce99f847aa0c4defc331773edd1ff5f6e780149c9939e529ba8e3"
+    },
+    "ingest-input/ioc/roster.json": {
+      "bytes": 1524,
+      "sha256": "sha256:07b83eb10ba7935732a176e159c6424071e96e41901a1cc26d48c286344a2ff2"
+    },
+    "ingest-input/oil/operating-metrics.csv": {
+      "bytes": 747,
+      "sha256": "sha256:35fb6ec489e36e1b202c6206b7dc148c699367dc8c1199f3bde258a262c0fdb7"
+    },
+    "ingest-input/oil/periods.csv": {
+      "bytes": 2962,
+      "sha256": "sha256:faf42c3f0ed7180345e01da7052d66bdcb0fd36c647805b6f4eff3addfdcb846"
+    },
+    "ingest-input/oil/prices.json": {
+      "bytes": 1550,
+      "sha256": "sha256:028e73fb81f36ea04f02ffd4b8978bde13c12461772b0c02fb704f14f82dbe96"
+    },
+    "ingest-input/oil/roster.json": {
+      "bytes": 1453,
+      "sha256": "sha256:5059d4e79a9005b3fb205f559413666dc05cd35558d1e201bd1782a8ae12b6b2"
+    },
+    "ingest-input/ongc/operating-metrics.csv": {
+      "bytes": 1067,
+      "sha256": "sha256:a240cccf3d56edf78ab2464b7825b22dc8b94c998c9e479a3c00e7aaf707dfb6"
+    },
+    "ingest-input/ongc/periods.csv": {
+      "bytes": 3100,
+      "sha256": "sha256:5e5efdeef1350a05025cf6f2f8d06a0258a3474b00b5cadb78ae5cda793051ec"
+    },
+    "ingest-input/ongc/prices.json": {
+      "bytes": 1557,
+      "sha256": "sha256:c4ef6bd357d11e10126efa04d942a152ad7a4c202efd736ae120a8bb869527fc"
+    },
+    "ingest-input/ongc/roster.json": {
+      "bytes": 1474,
+      "sha256": "sha256:a8d2f6a789505da90fe5115ee86a9f41f435898703568d8daf5805352bae1efa"
+    },
+    "README.md": {
+      "bytes": 3733,
+      "sha256": "sha256:ebdb77f276fccc05b24828a73ff05fc7e6fde4dbb56aabec78183a42d8f3f320"
+    }
+  }
+}

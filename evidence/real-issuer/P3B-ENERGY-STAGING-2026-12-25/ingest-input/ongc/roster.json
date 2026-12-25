@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L74899DL1993GOI054155); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24).",
+  "_custodyFlag": "PA D01 standalone-primary (SS16.575); INR million converted /10 to INR crore. All 12/12 Energy PDFs verified on origin/evidence/energy-intake-raw@21ef05dd (9 core raw/ + 3 sidecar/). NRG-BRSR-ONG-FY26 UNATTACHED_FAIL_CLOSED (optional ESG sidecar). EM_LIFTING_COST_USD_BOE omitted (MISSING, unprinted).",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "legalName": "Oil and Natural Gas Corporation Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "upstream",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE213A01029",
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Energy staging pack; COALINDIA refused fail-closed, RELIANCE & GAIL pending PA decision."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:ONGC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE213A01029",
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "exchange": "NSE",
+      "symbol": "ONGC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}
