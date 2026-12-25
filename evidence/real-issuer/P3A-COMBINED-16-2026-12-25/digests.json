@@ -1,0 +1,190 @@
+{
+  "schema": "P3A-COMBINED-16-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "P3A-COMBINED (Option A)",
+  "status": "STAGED_CANDIDATE_NOT_ADMITTED",
+  "baseCommit": "3b3ebc20608d0ca0805d6429b7f21458f5f8d1b6",
+  "baseMainMergeCommit": "591311da086abcec09ef9a2083146d39268923b6",
+  "sourceComponentCandidates": {
+    "P2-THREE-ISSUER-REFRESH-2026-12-25": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+    "P3A-HOSPITALITY-AUTO-2026-12-25": "sha256:9370685c712cd3f1eb9cf9c68692cd578a764c82391d129348595f90f201be49",
+    "P3A-HEALTHCARE-2026-12-25": "sha256:56702abdce723d134befa1a87b2e2a54991213ec501bcea3dba4597f48391ead"
+  },
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "crossBundleCollisions": {
+    "issuerId": 0,
+    "securityId": 0,
+    "listingId": 0,
+    "symbol": 0,
+    "distinctIssuers": 16,
+    "distinctSecurities": 16,
+    "distinctListings": 18
+  },
+  "stagedCandidate": {
+    "buildDir": "/tmp/p3a-combined-v5/investment/dataset",
+    "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+    "datasetVersion": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+    "contentDigest": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+    "dataAsOf": "2026-09-30",
+    "knownAsOf": "2026-12-25T10:00:00Z",
+    "coverage": {
+      "annualPeriods": 39,
+      "corporateActions": 2,
+      "earliestPeriodEnd": "2022-03-31",
+      "issuers": 16,
+      "latestPeriodEnd": "2026-09-30",
+      "listings": 18,
+      "operatingMetricRecords": 40,
+      "prices": 41,
+      "quarterlyPeriods": 5,
+      "securities": 16
+    },
+    "presenceCounts": {
+      "PRESENT": 1275,
+      "MISSING": 437,
+      "NIL_BY_DISCLOSURE": 12,
+      "IMPUTED": 0
+    },
+    "basisCounts": {
+      "AS_FILED": 1287,
+      "DERIVED_PRESENT": 207,
+      "DERIVED_MISSING": 0,
+      "IMPUTED": 0
+    },
+    "measuredSectors": {
+      "Auto": {
+        "stage": "G1_ENABLED",
+        "usableMethods": [
+          "PE_RELATIVE",
+          "EV_EBITDA",
+          "EV_REVENUE"
+        ],
+        "withheldMethods": [],
+        "statementCoveragePct": 95,
+        "operatingMetricCoveragePct": 100,
+        "issuersConsidered": 2,
+        "annualPeriodsConsidered": 5
+      },
+      "Consumer": {
+        "stage": "G1_ENABLED",
+        "usableMethods": [
+          "DCF_FCFF",
+          "PE_RELATIVE",
+          "EV_EBITDA"
+        ],
+        "withheldMethods": [],
+        "statementCoveragePct": 92.5,
+        "operatingMetricCoveragePct": 100,
+        "issuersConsidered": 1,
+        "annualPeriodsConsidered": 5
+      },
+      "Healthcare": {
+        "stage": "G1_ENABLED",
+        "usableMethods": [
+          "DCF_FCFF",
+          "EV_EBITDA",
+          "PE_RELATIVE"
+        ],
+        "withheldMethods": [],
+        "statementCoveragePct": 85.7,
+        "operatingMetricCoveragePct": 21.4,
+        "issuersConsidered": 5,
+        "annualPeriodsConsidered": 7
+      },
+      "Hospitality": {
+        "stage": "G1_ENABLED",
+        "usableMethods": [
+          "DCF_FCFF",
+          "EV_EBITDA",
+          "PE_RELATIVE"
+        ],
+        "withheldMethods": [],
+        "statementCoveragePct": 90.2,
+        "operatingMetricCoveragePct": 57.1,
+        "issuersConsidered": 6,
+        "annualPeriodsConsidered": 14
+      },
+      "Industrials": {
+        "stage": "G2_PARTIAL",
+        "usableMethods": [
+          "DCF_FCFF",
+          "EV_EBITDA"
+        ],
+        "withheldMethods": [
+          "EV_REVENUE"
+        ],
+        "statementCoveragePct": 100,
+        "operatingMetricCoveragePct": 0,
+        "issuersConsidered": 1,
+        "annualPeriodsConsidered": 3
+      },
+      "Technology": {
+        "stage": "G2_PARTIAL",
+        "usableMethods": [
+          "DCF_FCFF",
+          "PE_RELATIVE"
+        ],
+        "withheldMethods": [
+          "EV_EBITDA",
+          "EV_REVENUE"
+        ],
+        "statementCoveragePct": 82.5,
+        "operatingMetricCoveragePct": 0,
+        "issuersConsidered": 1,
+        "annualPeriodsConsidered": 5
+      }
+    },
+    "outstandingSectors": [
+      "Banking",
+      "Capital Markets",
+      "Energy",
+      "Insurance",
+      "Materials",
+      "Telecom",
+      "Utilities"
+    ],
+    "manifestFiles": {
+      "corporateActions.json": "sha256:f118919b04d2d4217df8b02193916850d52020920d6fedae28ae414343142320",
+      "issuers.json": "sha256:0572a5b45ac9689c18837b7b2d794f1277452bc9e76bc57e24a06294f1f8acfa",
+      "issues.json": "sha256:49ead262b0e284ce2ef08e540702e728ee7170f1bb408435303ab97e122e6633",
+      "listings.json": "sha256:2320f1c846459de1491a5c68c00b8eb87a428792e29b1680a4355e729f9ad940",
+      "operatingMetrics.json": "sha256:6d42c426e1fbdd3fa1c1bf67a4fafc3d10d539269bb8158efc9e25d4d93bf56f",
+      "periods.json": "sha256:06e949bab7907c9ded2af8d8f159a57e79157bb871e2e0cfda6e74344ed4d305",
+      "prices.json": "sha256:a74db07ecbeb9eca112bcb1265bb503e7c0fdb25d65a75a8284044d3ef9fd03e",
+      "securities.json": "sha256:9a286abfa9154b8cde0464b99af07de8ebc9c00a3a12d18fec4633d2b5155552"
+    },
+    "ingestionIssuesVerbatim": [
+      {
+        "code": "SIGN_RULE_VIOLATION",
+        "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -6.37",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L55101MH1986PLC038538#2"
+      },
+      {
+        "code": "SIGN_RULE_VIOLATION",
+        "detail": "\"NON_CONTROLLING_INTEREST\" declared POSITIVE_MAGNITUDE but is -5.45",
+        "severity": "WARNING",
+        "subject": "IN:CIN:L55101MH1986PLC038538#3"
+      }
+    ]
+  },
+  "bundleInputDigests": [],
+  "forbiddenContentTokens": {
+    "\"IMPUTED\"": 0,
+    "HC_RECURRING_REVENUE_PCT": 0,
+    "HC-003": 0,
+    "HC-006": 0,
+    "HC-008": 0,
+    "HC-009": 0,
+    "HC-010": 0,
+    "HC-011": 0,
+    "clinicalQuality": 0
+  },
+  "verification": {
+    "verifyManifest": "PASS (ok=true, digestOk=true, mismatches=[])",
+    "verifyInstalledDatasetIsolated": "19/21 PASS, 2 FAILED (solely CHALET negative NCI warnings: -6.37, -5.45)",
+    "lintRosters": "42/42 PASS, 0 failed",
+    "typecheck": "PASS (0 errors)",
+    "targetedTests": "117/117 PASS, 0 failed"
+  }
+}
