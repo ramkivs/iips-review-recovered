@@ -1,0 +1,23 @@
+﻿{
+    "wave":  "Wave-3",
+    "sector":  "Capital Markets",
+    "issuerId":  "HDFCAMC",
+    "generatedAtUtc":  "2026-12-21T07:16:11.6471398Z",
+    "baseDir":  "G:\\W05_Filings\\AMC\\HDFCAMC",
+    "sourceUrlFy26":  "https://files.hdfcfund.com/s3fs-public/2026-06/Annual%20Report%20for%20the%20Financial%20Year%202025-26_0.pdf",
+    "pdfCount":  1,
+    "missingYearTags":  [
+                            "2023",
+                            "2024"
+                        ],
+    "artifacts":  [
+                      {
+                          "file":  "HDFCAMC_AR_2025_2026.pdf",
+                          "bytes":  31712136,
+                          "isValidPdf":  true,
+                          "sha256":  "96BE0CD9D14364954A340766AEE4BC919A2DB8E3374165FEDEC742FA250E9148",
+                          "sha256Prefix":  "96BE0CD9D143",
+                          "lastWriteUtc":  "2026-12-21T07:16:11.0934142Z"
+                      }
+                  ]
+}
