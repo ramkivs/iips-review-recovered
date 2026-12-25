@@ -1,0 +1,47 @@
+{
+  "FY24": [
+    {
+      "path": "G:\\W05_Filings\\LICI\\raw\\LICI_FY24_NSE.pdf",
+      "url": "https://nsearchives.nseindia.com/annual_reports/AR_26329_LICI_2023_2024_1810202412230.pdf",
+      "status": 200,
+      "bytes": 10640975,
+      "is_pdf_header": true,
+      "sha256": "a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd"
+    }
+  ],
+  "FY25": [
+    {
+      "source_page": "https://licindia.in/2024-25-annual",
+      "discovered_links": [
+        {
+          "url": "https://licindia.in/web/guest/annual-general-meeting1",
+          "text": "Annual General Meeting1"
+        }
+      ]
+    }
+  ],
+  "FY26": [
+    {
+      "path": "G:\\W05_Filings\\LICI\\raw\\FY26_dhan_lodr_candidate.pdf",
+      "url": "https://lodr-files.dhan.co/lodr-inputs/Company/INE0J1Y01017/f8daeaf3-487f-4147-9fc3-076efb2b783d.pdf",
+      "status": 200,
+      "bytes": 11549718,
+      "is_pdf_header": true,
+      "sha256": "73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058"
+    },
+    {
+      "source_page": "https://licindia.in/2025-26-annual",
+      "discovered_links": []
+    },
+    {
+      "source_page": "https://licindia.in/2025-26-annual-general-meeting",
+      "discovered_links": [
+        {
+          "url": "https://licindia.in/web/guest/annual-general-meeting1",
+          "text": "Annual General Meeting1"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
