@@ -1,1 +1,2 @@
 issuer_id,metric_id,value,unit,period_end,statement_scope,source_class,source_ref,observed_at
+IN:CIN:L31200GJ2004PLC044068,UM_ALLOWED_ROE,14,PERCENT,2024-03-31,STANDALONE,OPERATOR_ENTERED,utl-extraction.json:TOR-FY24 GERC distribution cost-plus post-tax RoE p.181|evidence/utilities-intake-raw@24e2d4504421:UTL-L1-TOR-FY24.pdf:sha256:06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d,2026-12-21

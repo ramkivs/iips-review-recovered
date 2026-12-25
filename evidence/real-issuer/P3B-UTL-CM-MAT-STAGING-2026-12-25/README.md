@@ -1,4 +1,9 @@
-# PR-3B — Wave 3B `Utilities`, `Capital Markets`, and `Materials` Cleanup & Skeleton Staging (`2026-12-25`)
+# PR-3B — Wave 3B `Utilities`, `Capital Markets`, and `Materials` Data Staging (`2026-12-25`)
+
+> **ALL `18/18` BUNDLES DATA-STAGED & V5-CLEAN (`0` ERRORS; NO V5 BUILD EXECUTED):**
+> - **`Utilities` (`3` issuers):** `9` annual periods FY24–FY26, `1` V5 `UM_ALLOWED_ROE` row, `12` NSE CM `EQ` closes — V5 **`3/3` `0` errors, `0` warnings**. See `utilities-data-staging.json` (`UTL-BRSR-TOR-FY25.pdf` excluded, `CESC` regulatory income inside PBT, `JSWENERGY` pre-exceptional FY26 PBT / acquisition-driven growth, `TORNTPOWER` FY24 GERC `14%` only, `UM_SAIDI`/`RAB`/`UM_OM_EFFICIENCY_PCT` omitted fail-closed).
+> - **`Materials` (`6` issuers):** `17` annual periods FY24–FY26 (`VEDL` FY26 excluded due to `2026-05-01` demerger), `32` V5 op-metrics (`17` `MM_COMMODITY_PRICE_INDEX` + `15` production kt), `24` NSE CM `EQ` closes — V5 **`6/6` `0` errors**, `1` genuine source warning (`SAIL` FY25 `NON_CONTROLLING_INTEREST = -0.01 Cr`). See `materials-data-staging.json` (`VEDL` post-demerger `2026-12-24` close warning, `MM_RESERVE_LIFE` omitted fail-closed, post-exceptional PBT disclosures, `v3.0.0` vs `v1.0.0` runtime drift).
+> - **`Capital Markets` (`9` issuers: `4` listed + `5` unlisted boundary AMCs):** `23` annual periods FY24–FY26, `60` V5 op-metrics (`CM_AUM`, `CM_COST_TO_INCOME`, `CM_RECURRING_REVENUE_PCT`, `CM_MARKET_SHARE`), `12` post-split-consistent NSE CM `EQ` closes — V5 **`9/9` `0` errors**, `2` expected `METRIC_PERIOD_NOT_IN_DATASET` warnings (`AXISAMC` FY26, `BARODABNP` FY24 — `CM_AUM` present without P&L components in `ev3-topup-extraction.json`). See `capital-markets-data-staging.json` (`ANGELONE` & `NUVAMA` pre-split ISIN closes excluded from `prices.json`, `HDFCAMC`/`MOTILALOFS` bonus flags, `KOTAKAMC_FY26.pdf` superseded, `360ONE`/`GROWW` excluded, `PA-W11-VER-01` untouched).
 
 Additive, SHA-256-pinned cleanup and no-V5-build skeleton staging for **`Utilities`**, **`Capital Markets`**, and **`Materials`**, stacked on PR #930 (`arena/1ade3677-iips-review-recovered`, base `56220d22b15ea685d0890a560ec21d53af2cc84c`).
 

@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "FY26 manifest-vs-PDF reconciled (MAT-TATASTEEL-FY26.pdf); MM-006 MISSING; v3.0.0 vs v1.0.0 drift.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (materials-extraction.json identity.cin=L27100MH1907PLC000260 (FY24/FY25/FY26; image/split-text PDF stream scan 0 hits)); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24).",
+  "_custodyFlag": "MAT-TATASTEEL-FY26.pdf reconciled: operator manifest HTML/MANUAL_PDF_NEEDED superseded by remote PDF (34,574,951 B, sha256:6cc3e65a\u2026). | MM_RESERVE_LIFE (MM-006) omitted fail-closed (MISSING across FY24-FY26). | FY24/FY25/FY26 profitBeforeTax is post-exceptional (-7814.08 / -854.64 / -1032.46 Cr; pre-exceptional preserved in materials-data-staging.json). | Engine drift noted: registry sector.materials v3.0.0 VERIFIED vs app runtime v1.0.0.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
       "legalName": "Tata Steel Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Materials",
       "subSegment": "steel",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:TATASTEEL",
-      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "securityId": "IN:ISIN:INE081A01020",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "FY26 manifest-vs-PDF reconciled (MAT-TATASTEEL-FY26.pdf); MM-006 MISSING; v3.0.0 vs v1.0.0 drift."
+      "statusReason": "Wave 3B Materials data-staged; no V5 build executed yet. MAT-TATASTEEL-FY26.pdf reconciled: operator manifest HTML/MANUAL_PDF_NEEDED superseded by remote PDF (34,574,951 B, sha256:6cc3e65a\u2026)."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:TATASTEEL:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:TATASTEEL",
-      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "securityId": "IN:ISIN:INE081A01020",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
       "exchange": "NSE",
       "symbol": "TATASTEEL",
       "series": "EQ",

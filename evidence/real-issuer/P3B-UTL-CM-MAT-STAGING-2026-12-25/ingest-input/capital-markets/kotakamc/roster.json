@@ -1,26 +1,18 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "Authoritative FY26=KOTAKAMC_FY 2025-26.pdf (992,866 B, AMC_ENTITY_AR); KOTAKAMC_FY26.pdf retained as alternate (do not double-count); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (KOTAKAMC_FY25.pdf (1 hit) + KOTAKAMC_FY 2025-26.pdf (1 hit) TJ-joined FlateDecode scan). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | Authoritative FY26 PDF = KOTAKAMC_FY 2025-26.pdf (992,866 B; supersedes KOTAKAMC_FY26.pdf abridged alternate). | CM_AUM basis: FY24 AAUM (346,000 Cr), FY25 QAAUM-labelled (487,000 Cr), FY26 AAUM (570,000 Cr lakh-rounded, crosses 500,000 Cr threshold). | PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:KOTAKAMC",
+      "issuerId": "IN:CIN:U65991MH1994PLC080009",
       "legalName": "Kotak Mahindra Asset Management Company Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "asset-management",
       "reportingCurrency": "INR",
       "fiscalYearEnd": "03-31"
     }
   ],
-  "securities": [
-    {
-      "securityId": "UNLISTED_SUBSIDIARY:KOTAKAMC",
-      "issuerId": "PENDING_ISSUER_KEY:KOTAKAMC",
-      "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "Authoritative FY26=KOTAKAMC_FY 2025-26.pdf (992,866 B, AMC_ENTITY_AR); KOTAKAMC_FY26.pdf retained as alternate (do not double-count); PA-W11-VER-01 PENDING_VERIFICATION."
-    }
-  ],
+  "securities": [],
   "listings": []
 }

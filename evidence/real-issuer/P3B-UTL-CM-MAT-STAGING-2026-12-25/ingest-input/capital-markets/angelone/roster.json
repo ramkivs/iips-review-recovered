@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "CM-001/002 NOT_APPLICABLE (CM-006); E-06 frozen SS16.590; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (ANGELONE_FY26.pdf ToUnicode CMap stream scan 106 hits). Listed NSE CM EQ ISIN INE732I01021 verified across Bhavcopy files.",
+  "_custodyFlag": "CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE732I01013 (2024-03-28: 3045.00, 2025-03-28: 2313.20) vs post-split ISIN INE732I01021 (2026-03-30: 227.53, 2026-12-24: 375.65). Only post-split INE732I01021 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json. | CM-001/CM-002 NOT_APPLICABLE (brokerage archetype renormalises to CM-006). CM-005 NOT_DISCLOSED (transactional fees share sensitivity preserved in cm-e06-extraction.json). | SEBI F&O regime shift (Oct/Nov 2024) sensitivity carried across CM-004. | E-06 frozen SS16.590; PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:ANGELONE",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
       "legalName": "Angel One Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "brokerage",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:ANGELONE",
-      "issuerId": "PENDING_ISSUER_KEY:ANGELONE",
+      "securityId": "IN:ISIN:INE732I01021",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "CM-001/002 NOT_APPLICABLE (CM-006); E-06 frozen SS16.590; PA-W11-VER-01 PENDING_VERIFICATION."
+      "statusReason": "Wave 3B Capital Markets data-staged; no V5 build executed yet. CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE732I01013 (2024-03-28: 3045.00, 2025-03-28: 2313.20) vs post-split ISIN INE732I01021 (2026-03-30: 227.53, 2026-12-24: 375.65). Only post-split INE732I01021 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:ANGELONE:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:ANGELONE",
-      "issuerId": "PENDING_ISSUER_KEY:ANGELONE",
+      "securityId": "IN:ISIN:INE732I01021",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
       "exchange": "NSE",
       "symbol": "ANGELONE",
       "series": "EQ",

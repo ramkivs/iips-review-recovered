@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "MM-006 MISSING; v3.0.0 vs v1.0.0 drift.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (MAT-SAIL-FY25.pdf FlateDecode stream scan 4 hits + materials-extraction.json identity.cin=L27109DL1973GOI006454); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24).",
+  "_custodyFlag": "MM_RESERVE_LIFE (MM-006) omitted fail-closed (MISSING across FY24-FY26). | FY24/FY25/FY26 profitBeforeTax is post-exceptional (-840.84 / -312.64 / -668.22 Cr; pre-exceptional preserved in materials-data-staging.json). | currentInvestments explicitly NIL_BY_DISCLOSURE across FY24-FY26. | Engine drift noted: registry sector.materials v3.0.0 VERIFIED vs app runtime v1.0.0.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
       "legalName": "Steel Authority of India Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Materials",
       "subSegment": "steel",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:SAIL",
-      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "securityId": "IN:ISIN:INE114A01011",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "MM-006 MISSING; v3.0.0 vs v1.0.0 drift."
+      "statusReason": "Wave 3B Materials data-staged; no V5 build executed yet. MM_RESERVE_LIFE (MM-006) omitted fail-closed (MISSING across FY24-FY26)."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:SAIL:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:SAIL",
-      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "securityId": "IN:ISIN:INE114A01011",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
       "exchange": "NSE",
       "symbol": "SAIL",
       "series": "EQ",

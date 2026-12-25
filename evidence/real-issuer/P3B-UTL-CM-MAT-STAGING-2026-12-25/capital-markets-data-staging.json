@@ -1,0 +1,230 @@
+{
+  "schema": "P3B-CAPITAL-MARKETS-DATA-STAGING/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Capital Markets",
+  "engineId": "sector.capital-markets",
+  "ies": "IES-008",
+  "status": "DATA_STAGED_NO_V5_BUILD",
+  "verificationStatus": "PENDING_VERIFICATION (PA-W11-VER-01 untouched)",
+  "quarantinedExcluded": [
+    {
+      "ticker": "360ONE",
+      "disposition": "QUARANTINED_PENDING_OVERLAP_AUDIT",
+      "slotsCreated": 0
+    },
+    {
+      "ticker": "GROWW",
+      "disposition": "INACTIVE_BACKUP",
+      "slotsCreated": 0
+    }
+  ],
+  "supersededFiles": [
+    {
+      "file": "KOTAKAMC_FY26.pdf",
+      "supersededBy": "KOTAKAMC_FY 2025-26.pdf"
+    }
+  ],
+  "issuers": {
+    "hdfcamc": {
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
+      "legalName": "HDFC Asset Management Company Limited",
+      "subSegment": "asset-management",
+      "listed": true,
+      "securityId": "IN:ISIN:INE127D01025",
+      "cinEvidence": "HDFCAMC_AR_2024_2025.pdf TJ-joined FlateDecode stream scan 2 hits",
+      "periodsCount": 3,
+      "operatingMetricsCount": 11,
+      "pricesCount": 4,
+      "preSplitCloses": null,
+      "close20261221": 2729.4,
+      "flags": [
+        "AMC-3 signed off \u00a716.565 (fp bfa80c02...); FY24 financials sourced from FY25 AR comparative (HDFCAMC_AR_2024_2025.pdf).",
+        "CORPORATE ACTION NOTE: Verify FY26 bonus/split adjustment between 2025-03-28 close (4013.90) and 2026-03-30 close (2216.40) under same ISIN INE127D01025 before computing historical total-return / YoY price ratios.",
+        "CM_NET_FLOWS declared unused (null FY24-FY26).",
+        "PA-W11-VER-01 untouched (PENDING_VERIFICATION)."
+      ]
+    },
+    "angelone": {
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
+      "legalName": "Angel One Limited",
+      "subSegment": "brokerage",
+      "listed": true,
+      "securityId": "IN:ISIN:INE732I01021",
+      "cinEvidence": "ANGELONE_FY26.pdf ToUnicode CMap stream scan 106 hits",
+      "periodsCount": 3,
+      "operatingMetricsCount": 6,
+      "pricesCount": 2,
+      "preSplitCloses": {
+        "2024-03-28": {
+          "isin": "INE732I01013",
+          "close": 3045.0
+        },
+        "2025-03-28": {
+          "isin": "INE732I01013",
+          "close": 2313.2
+        }
+      },
+      "close20261221": 397.4,
+      "flags": [
+        "CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE732I01013 (2024-03-28: 3045.00, 2025-03-28: 2313.20) vs post-split ISIN INE732I01021 (2026-03-30: 227.53, 2026-12-24: 375.65). Only post-split INE732I01021 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json.",
+        "CM-001/CM-002 NOT_APPLICABLE (brokerage archetype renormalises to CM-006). CM-005 NOT_DISCLOSED (transactional fees share sensitivity preserved in cm-e06-extraction.json).",
+        "SEBI F&O regime shift (Oct/Nov 2024) sensitivity carried across CM-004.",
+        "E-06 frozen SS16.590; PA-W11-VER-01 untouched."
+      ]
+    },
+    "motilalofs": {
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
+      "legalName": "Motilal Oswal Financial Services Limited",
+      "subSegment": "brokerage",
+      "listed": true,
+      "securityId": "IN:ISIN:INE338I01027",
+      "cinEvidence": "MOTILALOFS_FY26.pdf FlateDecode stream scan 4 hits",
+      "periodsCount": 3,
+      "operatingMetricsCount": 5,
+      "pricesCount": 4,
+      "preSplitCloses": null,
+      "close20261221": 1309.0,
+      "flags": [
+        "CORPORATE ACTION NOTE: Verify FY25 bonus adjustment between 2024-03-28 close (1666.75) and 2025-03-28 close (615.35) under same ISIN INE338I01027 before computing historical total-return / YoY price ratios.",
+        "CM-001/CM-002 NOT_APPLICABLE. CM-006 disclosed FY25 only (8.1%; FY26 +40bps delta NOT derived into canonical). CM-005 FY26 printed 60.0% annuity share.",
+        "FY26 RevOps includes gross Sale of Commodities (140,809 L); FV gains treasury sensitivity tagged in cm-e06-extraction.json.",
+        "E-06 frozen SS16.590; PA-W11-VER-01 untouched."
+      ]
+    },
+    "nuvama": {
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
+      "legalName": "Nuvama Wealth Management Limited",
+      "subSegment": "wealth-management",
+      "listed": true,
+      "securityId": "IN:ISIN:INE531F01023",
+      "cinEvidence": "Nuvama-Annual-Report-FY-24-25-1.pdf (1 hit) + SEAnnualReport.pdf FY26 (4 hits) TJ-joined FlateDecode scan",
+      "periodsCount": 3,
+      "operatingMetricsCount": 3,
+      "pricesCount": 2,
+      "preSplitCloses": {
+        "2024-03-28": {
+          "isin": "INE531F01015",
+          "close": 4671.7
+        },
+        "2025-03-28": {
+          "isin": "INE531F01015",
+          "close": 6075.7
+        }
+      },
+      "close20261221": 1766.7,
+      "flags": [
+        "CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE531F01015 (2024-03-28: 4671.70, 2025-03-28: 6075.70) vs post-split ISIN INE531F01023 (2026-03-30: 1161.10, 2026-12-24: 1748.60). Only post-split INE531F01023 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json.",
+        "Unnormalized custody filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf.",
+        "CM-004 uses printed issuer C/I ratio (Total Cost / Net Revenue: 62%/55%/56%; computed gross-basis sensitivity differs).",
+        "CM-001/CM-002 NOT_APPLICABLE; CM-005/CM-006 NOT_DISCLOSED entity-wide.",
+        "E-06 frozen SS16.590; PA-W11-VER-01 untouched."
+      ]
+    },
+    "axisamc": {
+      "issuerId": "IN:CIN:U65991MH2009PLC189558",
+      "legalName": "Axis Asset Management Company Limited",
+      "subSegment": "asset-management",
+      "listed": false,
+      "securityId": null,
+      "cinEvidence": "AXISAMC_FY24.pdf (20 hits) + AXISAMC_FY25.pdf (20 hits) ToUnicode CMap stream scan",
+      "periodsCount": 2,
+      "operatingMetricsCount": 7,
+      "pricesCount": 0,
+      "preSplitCloses": null,
+      "close20261221": null,
+      "flags": [
+        "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices.",
+        "CM_AUM basis varies by vintage: FY24 Q4 category-sum QAAUM (275,166 Cr), FY25 closing table (306,990 Cr), FY26 closing (323,683.72 Cr; AAUM 359,741.54 Cr context).",
+        "FY26 CM-004/CM-005/P&L NOT_DISCLOSED in ev3-topup-extraction.json.",
+        "PA-W11-VER-01 untouched."
+      ]
+    },
+    "barodabnp": {
+      "issuerId": "IN:CIN:U65991MH2003PTC142972",
+      "legalName": "Baroda BNP Paribas Asset Management India Private Limited",
+      "subSegment": "asset-management",
+      "listed": false,
+      "securityId": null,
+      "cinEvidence": "BARODABNP_FY25.pdf raw FlateDecode scan 12 hits (15 joined)",
+      "periodsCount": 2,
+      "operatingMetricsCount": 7,
+      "pricesCount": 0,
+      "preSplitCloses": null,
+      "close20261221": null,
+      "flags": [
+        "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices.",
+        "CM_AUM is Jan-Mar QAAUM (FY24: 35,646 Cr; FY25: 45,541 Cr; FY26: 54,608 Cr crosses 50,000 Cr threshold).",
+        "FY24 CM-004/CM-005/P&L NOT_DISCLOSED in ev3-topup-extraction.json.",
+        "PA-W11-VER-01 untouched."
+      ]
+    },
+    "kotakamc": {
+      "issuerId": "IN:CIN:U65991MH1994PLC080009",
+      "legalName": "Kotak Mahindra Asset Management Company Limited",
+      "subSegment": "asset-management",
+      "listed": false,
+      "securityId": null,
+      "cinEvidence": "KOTAKAMC_FY25.pdf (1 hit) + KOTAKAMC_FY 2025-26.pdf (1 hit) TJ-joined FlateDecode scan",
+      "periodsCount": 3,
+      "operatingMetricsCount": 9,
+      "pricesCount": 0,
+      "preSplitCloses": null,
+      "close20261221": null,
+      "flags": [
+        "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices.",
+        "Authoritative FY26 PDF = KOTAKAMC_FY 2025-26.pdf (992,866 B; supersedes KOTAKAMC_FY26.pdf abridged alternate).",
+        "CM_AUM basis: FY24 AAUM (346,000 Cr), FY25 QAAUM-labelled (487,000 Cr), FY26 AAUM (570,000 Cr lakh-rounded, crosses 500,000 Cr threshold).",
+        "PA-W11-VER-01 untouched."
+      ]
+    },
+    "sundaramamc": {
+      "issuerId": "IN:CIN:U93090TN1996PLC034615",
+      "legalName": "Sundaram Asset Management Company Limited",
+      "subSegment": "asset-management",
+      "listed": false,
+      "securityId": null,
+      "cinEvidence": "SUNDARAMAMC_FY26.pdf FlateDecode stream scan 6 hits",
+      "periodsCount": 3,
+      "operatingMetricsCount": 9,
+      "pricesCount": 0,
+      "preSplitCloses": null,
+      "close20261221": null,
+      "flags": [
+        "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices.",
+        "CM_AUM uses closing AUM (FY24: 55,654.65 Cr; FY25: 63,217.14 Cr; FY26: 66,135.06 Cr; AAUMFY contexts preserved in ev3-extraction.json).",
+        "PA-W11-VER-01 untouched."
+      ]
+    },
+    "tataamc": {
+      "issuerId": "IN:CIN:U65990MH1994PTC077090",
+      "legalName": "Tata Asset Management Private Limited",
+      "subSegment": "asset-management",
+      "listed": false,
+      "securityId": null,
+      "cinEvidence": "TATAAMC_FY26.pdf FlateDecode stream scan 4 hits",
+      "periodsCount": 1,
+      "operatingMetricsCount": 3,
+      "pricesCount": 0,
+      "preSplitCloses": null,
+      "close20261221": null,
+      "flags": [
+        "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices.",
+        "FY24 and FY25 are FS-only bundles (no AUM / no CM-004/CM-005 prints own-vintage; FY26-book comparative AAUM 177,082.19 Cr recorded as sensitivity only).",
+        "FY26 AAUM 217,692.18 Cr (crosses 200,000 Cr threshold); explicit Fee & Commission Expense line (Note 3.24).",
+        "PA-W11-VER-01 untouched."
+      ]
+    }
+  },
+  "totals": {
+    "issuers": 9,
+    "listedIssuers": 4,
+    "unlistedBoundaryAmcs": 5,
+    "annualPeriods": 23,
+    "v5OperatingMetrics": 60,
+    "prices": 12
+  },
+  "expectedV5Warnings": [
+    "METRIC_PERIOD_NOT_IN_DATASET: axisamc CM_AUM 2026-03-31 (STANDALONE) \u2014 FY26 P&L components absent in ev3-topup-extraction.json.",
+    "METRIC_PERIOD_NOT_IN_DATASET: barodabnp CM_AUM 2024-03-31 (STANDALONE) \u2014 FY24 P&L components absent in ev3-topup-extraction.json."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "P3B-INSURANCE-V6-DEFERRED-METRICS/1",
+  "recordedAt": "2026-12-25",
+  "reason": "METRIC_REQUIRES_DATASET_SCHEMA_V6 \u2014 IM_EXPENSE_RATIO_PCT is introduced by dataset schema V6 and refused by IIPS_INVESTMENT_FUNDAMENTALS_V5.",
+  "rows": [
+    {
+      "issuer_id": "IN:EQISIN:INE0J1Y01017",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "15.57",
+      "unit": "PERCENT",
+      "period_end": "2024-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "lici-extraction.json:LICI-FY24 p.459|evidence/insurance-life-intake-raw@9b5775592851:LICI_FY24_NSE.pdf:sha256:a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+      "observed_at": "2026-12-21"
+    },
+    {
+      "issuer_id": "IN:EQISIN:INE0J1Y01017",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "12.42",
+      "unit": "PERCENT",
+      "period_end": "2025-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "lici-extraction.json:LICI-FY25 p.471|evidence/insurance-life-intake-raw@9b5775592851:Annual Report of the Corporation for FY 2024-25.pdf:sha256:445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+      "observed_at": "2026-12-21"
+    },
+    {
+      "issuer_id": "IN:EQISIN:INE0J1Y01017",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "11.91",
+      "unit": "PERCENT",
+      "period_end": "2026-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "lici-extraction.json:LICI-FY26 p.593|evidence/insurance-life-intake-raw@9b5775592851:FY26_dhan_lodr_candidate.pdf:sha256:73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+      "observed_at": "2026-12-21"
+    },
+    {
+      "issuer_id": "IN:CIN:L67200MH2000PLC129408",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "30.0",
+      "unit": "PERCENT",
+      "period_end": "2024-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "insnl-extraction.json:ICICIGI-FY24 p.330 EoM/GDPI|evidence/insurance-nonlife-intake-raw@99b26c2c8abb:AR_24071_ICICIGI_2023_2024_0106202423499.pdf:sha256:cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+      "observed_at": "2026-12-21"
+    },
+    {
+      "issuer_id": "IN:CIN:L67200MH2000PLC129408",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "30.8",
+      "unit": "PERCENT",
+      "period_end": "2025-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "insnl-extraction.json:ICICIGI-FY25 p.339 EoM/GDPI|evidence/insurance-nonlife-intake-raw@99b26c2c8abb:annual-report-fy2025.pdf:sha256:1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+      "observed_at": "2026-12-21"
+    },
+    {
+      "issuer_id": "IN:CIN:L67200MH2000PLC129408",
+      "metric_id": "IM_EXPENSE_RATIO_PCT",
+      "value": "32.0",
+      "unit": "PERCENT",
+      "period_end": "2026-03-31",
+      "statement_scope": "STANDALONE",
+      "source_class": "OPERATOR_ENTERED",
+      "source_ref": "insnl-extraction.json:ICICIGI-FY26 p.348 EoM/GDPI|evidence/insurance-nonlife-intake-raw@99b26c2c8abb:ICICIGI_27052026025216_Annual_Report_FY2026.pdf:sha256:17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+      "observed_at": "2026-12-21"
+    }
+  ]
+}

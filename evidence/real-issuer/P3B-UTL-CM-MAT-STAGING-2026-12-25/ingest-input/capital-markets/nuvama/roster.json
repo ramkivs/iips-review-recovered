@@ -1,12 +1,12 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "Unnormalized filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf; CM-001/002 N/A; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (Nuvama-Annual-Report-FY-24-25-1.pdf (1 hit) + SEAnnualReport.pdf FY26 (4 hits) TJ-joined FlateDecode scan). Listed NSE CM EQ ISIN INE531F01023 verified across Bhavcopy files.",
+  "_custodyFlag": "CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE531F01015 (2024-03-28: 4671.70, 2025-03-28: 6075.70) vs post-split ISIN INE531F01023 (2026-03-30: 1161.10, 2026-12-24: 1748.60). Only post-split INE531F01023 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json. | Unnormalized custody filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf. | CM-004 uses printed issuer C/I ratio (Total Cost / Net Revenue: 62%/55%/56%; computed gross-basis sensitivity differs). | CM-001/CM-002 NOT_APPLICABLE; CM-005/CM-006 NOT_DISCLOSED entity-wide. | E-06 frozen SS16.590; PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
       "legalName": "Nuvama Wealth Management Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "wealth-management",
       "reportingCurrency": "INR",
@@ -15,18 +15,18 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:NUVAMA",
-      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "securityId": "IN:ISIN:INE531F01023",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
       "instrumentType": "EQUITY",
       "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "Unnormalized filenames: FY25=Nuvama-Annual-Report-FY-24-25-1.pdf, FY26=SEAnnualReport.pdf; CM-001/002 N/A; PA-W11-VER-01 PENDING_VERIFICATION."
+      "statusReason": "Wave 3B Capital Markets data-staged; no V5 build executed yet. CRITICAL CORPORATE ACTION / ISIN CHANGE: Pre-split ISIN INE531F01015 (2024-03-28: 4671.70, 2025-03-28: 6075.70) vs post-split ISIN INE531F01023 (2026-03-30: 1161.10, 2026-12-24: 1748.60). Only post-split INE531F01023 closes emitted in prices.json; pre-split closes preserved in capital-markets-data-staging.json."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:NUVAMA:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:NUVAMA",
-      "issuerId": "PENDING_ISSUER_KEY:NUVAMA",
+      "securityId": "IN:ISIN:INE531F01023",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
       "exchange": "NSE",
       "symbol": "NUVAMA",
       "series": "EQ",

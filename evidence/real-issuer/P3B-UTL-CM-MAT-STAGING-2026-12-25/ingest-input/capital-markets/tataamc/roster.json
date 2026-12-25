@@ -1,26 +1,18 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (TATAAMC_FY26.pdf FlateDecode stream scan 4 hits). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | FY24 and FY25 are FS-only bundles (no AUM / no CM-004/CM-005 prints own-vintage; FY26-book comparative AAUM 177,082.19 Cr recorded as sensitivity only). | FY26 AAUM 217,692.18 Cr (crosses 200,000 Cr threshold); explicit Fee & Commission Expense line (Note 3.24). | PA-W11-VER-01 untouched.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:TATAAMC",
+      "issuerId": "IN:CIN:U65990MH1994PTC077090",
       "legalName": "Tata Asset Management Private Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Capital Markets",
       "subSegment": "asset-management",
       "reportingCurrency": "INR",
       "fiscalYearEnd": "03-31"
     }
   ],
-  "securities": [
-    {
-      "securityId": "UNLISTED_SUBSIDIARY:TATAAMC",
-      "issuerId": "PENDING_ISSUER_KEY:TATAAMC",
-      "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "Boundary unlisted AMC (EV-3 SS16.598); PA-W11-VER-01 PENDING_VERIFICATION."
-    }
-  ],
+  "securities": [],
   "listings": []
 }

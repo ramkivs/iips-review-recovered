@@ -1,12 +1,15 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "Statutory corporation (LIC Act, 1956); no Companies Act CIN in custody manifests. Verify canonical issuerId before ingestion. ISIN INE0J1Y01017 taken verbatim from raw-push-addendum.json source URL.",
-  "_custodyFlag": "FY26_dhan_lodr_candidate.pdf candidate filename retained; sealed manifest literal SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION (freeze-signoff-act.json \u00a716.569 recorded 2026-12-21, fp 042493c8...); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "statutoryBasis": "Life Insurance Corporation Act, 1956 (no Companies Act MCA CIN; 0 hits across 3/3 AR PDFs)",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24) + raw-push-addendum.json"
+  },
+  "_notes": "FY26_dhan_lodr_candidate.pdf filename retained; IM_PERSISTENCY held back (both premium & policy bases retained pending PA ruling); IM_COMBINED_RATIO unpublished for life insurer (never fabricated); FY26 investment discount amortisation policy change disclosed (Note 35/36).",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
       "legalName": "Life Insurance Corporation of India",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "EQUITY_ISIN",
       "sector": "Insurance",
       "subSegment": "life",
       "reportingCurrency": "INR",
@@ -16,22 +19,22 @@
   "securities": [
     {
       "securityId": "IN:ISIN:INE0J1Y01017",
-      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "SKELETON_ONLY_NO_V5_BUILD; FY26_dhan_lodr_candidate.pdf & PA-W11-VER-01 pending verification."
+      "status": "ASSESSABLE",
+      "statusReason": "Staged from sealed intake lici-extraction.json; awaiting PA freeze & IM-001/IM-005 calibration rulings."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:LICI:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0J1Y01017",
-      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
       "exchange": "NSE",
       "symbol": "LICI",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]

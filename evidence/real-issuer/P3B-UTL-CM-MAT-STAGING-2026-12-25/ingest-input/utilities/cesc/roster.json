@@ -1,12 +1,15 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "EBITDA includes regulatory income in PBT (ex-reg variants carried). UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "utl_ces_fy24_extracts.txt:1877 & utl_ces_fy26_extracts.txt:3134 (M/s. CESC Limited)",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24)"
+  },
+  "_notes": "STANDALONE licensed-entity basis; PBT includes regulatory income (FY24: 1,496.36 Cr, FY25: 1,134.80 Cr, FY26: 534.51 Cr); UM_SAIDI, RAB, UM_ALLOWED_ROE, UM_OM_EFFICIENCY_PCT omitted fail-closed (WBERC orders absent).",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:CESC",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
       "legalName": "CESC Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Utilities",
       "subSegment": "regulated-discom",
       "reportingCurrency": "INR",
@@ -15,23 +18,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:CESC",
-      "issuerId": "PENDING_ISSUER_KEY:CESC",
+      "securityId": "IN:ISIN:INE486A01021",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "EBITDA includes regulatory income in PBT (ex-reg variants carried). UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION."
+      "status": "ASSESSABLE",
+      "statusReason": "STANDALONE licensed-entity basis; PBT includes regulatory income (FY24: 1,496.36 Cr, FY25: 1,134.80 Cr, FY26: 534.51 Cr); UM_SAIDI, RAB, UM_ALLOWED_ROE, UM_OM_EFFICIENCY_PCT omitted fail-closed (WBERC orders absent)."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:CESC:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:CESC",
-      "issuerId": "PENDING_ISSUER_KEY:CESC",
+      "securityId": "IN:ISIN:INE486A01021",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
       "exchange": "NSE",
       "symbol": "CESC",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]
