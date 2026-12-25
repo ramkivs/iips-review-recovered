@@ -1,0 +1,50 @@
+{
+  "compiler_version": "banking-local-sidecar/0.1.0",
+  "datasets": {
+    "bvps": {
+      "capture_date": null,
+      "kind": "bvps",
+      "locator": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf physical page 10",
+      "path": "bvps-partial.json",
+      "provider": "Partial local adapter of AU presentation; issuer source not independently authenticated",
+      "sha256": "316fac8eb94fca3798bd02922415fd66a50b463b06f5ebe31850ae9881bf7183",
+      "status": "LOADED",
+      "version": "local-partial-adapter-1"
+    },
+    "calendar": {
+      "capture_date": null,
+      "kind": "calendar",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "corporate_actions": {
+      "capture_date": null,
+      "kind": "corporate_actions",
+      "locator": null,
+      "path": null,
+      "provider": null,
+      "sha256": null,
+      "status": "MISSING",
+      "version": null
+    },
+    "security_master": {
+      "capture_date": null,
+      "kind": "security_master",
+      "locator": "handoff/consumer-e06-2026-12-13/reviews/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV",
+      "path": "security-master-partial.json",
+      "provider": "Partial local adapter of BSE CSV; not a verified master",
+      "sha256": "d7b396c94c54e10ab70c41508594103535188fe5ce758cf56f16b6327f9ec483",
+      "status": "LOADED",
+      "version": "local-partial-adapter-1"
+    }
+  },
+  "input_sha256": "5d879baca1ba44a6fcaa384533522c62d22b06860ce830441ea425d4af660573",
+  "market_feeds": [],
+  "ready_count": 0,
+  "request_count": 1,
+  "withheld_count": 1
+}

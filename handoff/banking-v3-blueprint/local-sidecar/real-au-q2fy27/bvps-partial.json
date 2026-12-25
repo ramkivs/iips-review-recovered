@@ -1,0 +1,19 @@
+[
+  {
+    "basis": null,
+    "currency": "INR",
+    "issuer": "AU_SFB",
+    "join_key": "AU_SFB:Q2FY27:STANDALONE",
+    "locator": "physical page 10, BVPS / EPS; page 1 cover date",
+    "note": "Reported BVPS; ordinary-share denominator and equity composition not established. Publication date is a cover-date claim; security association is historical and unverified for period.",
+    "observation_date": null,
+    "period_end": "2026-09-30",
+    "publication_date": "2026-10-24",
+    "scope": "STANDALONE",
+    "security_id": "INE949L01017",
+    "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188",
+    "share_class": null,
+    "source_ref": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
+    "value": "290"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "counts": {
+    "AS_OF_MISSING_OR_INVALID": 1,
+    "BVPS_DATASET_UNAVAILABLE": 1,
+    "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED": 1,
+    "CALENDAR_UNAVAILABLE": 1,
+    "CORPORATE_ACTIONS_UNAVAILABLE": 1,
+    "CURRENCY_MISSING_OR_NOT_INR": 1,
+    "EOD_CLOSE_MISSING_OR_NOT_UNIQUE": 1,
+    "EXCHANGE_OR_SEGMENT_MISSING": 1,
+    "FEED_CAPTURE_DATE_MISSING_OR_INVALID": 1,
+    "FEED_ID_MISSING": 1,
+    "FEED_PROVENANCE_MISSING": 1,
+    "MARKET_DATE_MISSING_OR_INVALID": 1,
+    "MARKET_FEED_UNAVAILABLE": 1,
+    "PRICE_BASIS_UNKNOWN_OR_NOT_RAW": 1,
+    "PUBLICATION_DATE_MISSING_OR_INVALID": 1,
+    "SECURITY_MASTER_JOIN_UNRESOLVED": 1,
+    "SECURITY_MASTER_UNAVAILABLE": 1,
+    "SOURCE_KIND_INVALID": 1
+  },
+  "exceptions": [
+    {
+      "code": "AS_OF_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_DATASET_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CALENDAR_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "CURRENCY_MISSING_OR_NOT_INR",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "EXCHANGE_OR_SEGMENT_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_ID_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "FEED_PROVENANCE_MISSING",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "MARKET_FEED_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_JOIN_UNRESOLVED",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SECURITY_MASTER_UNAVAILABLE",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    },
+    {
+      "code": "SOURCE_KIND_INVALID",
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "exchange": "BSE",
+    "instrument_id": "540611",
+    "issuer": "AU_SFB",
+    "listing_id": "540611",
+    "note": "Historical identification lead only; period-end validity and ordinary share class not established.",
+    "security_id": "INE949L01017",
+    "share_class": null,
+    "source_record_date": "2025-05-30",
+    "source_ref": "handoff/consumer-e06-2026-12-13/reviews/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV",
+    "source_sha256": "137805182c93cab13501b12fe27156daa733744c794c2179eb1cefa4684b9f99",
+    "ticker": "AUBANK"
+  }
+]

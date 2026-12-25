@@ -1,0 +1,241 @@
+{
+  "description": "AU Q2 FY27 partial local-evidence adapter and compiler run; no P/B calculated. See real-au-q2fy27/REPORT.md for source caveats. Close, calendar and action coverage were not located; historical BSE row is only an identity lead. Capture dates were not invented.",
+  "input_bundle": {
+    "request": {
+      "as_of": null,
+      "bvps_join_key": "AU_SFB:Q2FY27:STANDALONE",
+      "feed_id": null,
+      "issuer": "AU_SFB",
+      "listing_id": "540611",
+      "market_date": null,
+      "period_end": "2026-09-30",
+      "quarter": "Q2FY27",
+      "scope": "STANDALONE",
+      "security_id": "INE949L01017"
+    },
+    "listing": {
+      "ticker": null,
+      "instrument_id": null
+    },
+    "feed": {
+      "path": null,
+      "feed_id": null,
+      "provider": null,
+      "locator": null,
+      "capture_date": null,
+      "publication_date": null,
+      "currency": null,
+      "exchange": null,
+      "segment": null,
+      "basis": null,
+      "record_kind": null
+    },
+    "calendar": {
+      "path": null,
+      "version": null,
+      "provider": null,
+      "locator": null,
+      "capture_date": null
+    },
+    "corporate_actions": {
+      "path": null,
+      "version": null,
+      "provider": null,
+      "locator": null,
+      "capture_date": null
+    },
+    "security_master": {
+      "capture_date": null,
+      "locator": "handoff/consumer-e06-2026-12-13/reviews/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV",
+      "path": "security-master-partial.json",
+      "provider": "Partial local adapter of BSE CSV; not a verified master",
+      "version": "local-partial-adapter-1"
+    },
+    "bvps": {
+      "capture_date": null,
+      "locator": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf physical page 10",
+      "path": "bvps-partial.json",
+      "provider": "Partial local adapter of AU presentation; issuer source not independently authenticated",
+      "version": "local-partial-adapter-1"
+    }
+  },
+  "partial_source_directory": "real-au-q2fy27",
+  "adapter_report": {
+    "adapter_version": "banking-source-adapter/0.1.0",
+    "exceptions": [
+      "CALENDAR_UNAVAILABLE",
+      "CORPORATE_ACTIONS_UNAVAILABLE",
+      "MARKET_FEED_UNAVAILABLE"
+    ],
+    "feed_header": null,
+    "input_sha256": "d381d3bcf8768dd35cf1a1ec1c69d73355bd19d5f838abdfa3ee4ec8aeafee6f",
+    "observations": [],
+    "sources": {
+      "bvps": {
+        "path": "bvps-partial.json",
+        "sha256": "316fac8eb94fca3798bd02922415fd66a50b463b06f5ebe31850ae9881bf7183"
+      },
+      "security_master": {
+        "path": "security-master-partial.json",
+        "sha256": "d7b396c94c54e10ab70c41508594103535188fe5ce758cf56f16b6327f9ec483"
+      }
+    },
+    "status": "WITHHELD"
+  },
+  "compiler_observations": [
+    {
+      "as_of": null,
+      "basis": null,
+      "bvps_join_key": "AU_SFB:Q2FY27:STANDALONE",
+      "currency": null,
+      "document_date": null,
+      "exception_codes": [
+        "AS_OF_MISSING_OR_INVALID",
+        "BVPS_DATASET_UNAVAILABLE",
+        "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED",
+        "CALENDAR_UNAVAILABLE",
+        "CORPORATE_ACTIONS_UNAVAILABLE",
+        "CURRENCY_MISSING_OR_NOT_INR",
+        "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+        "EXCHANGE_OR_SEGMENT_MISSING",
+        "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+        "FEED_ID_MISSING",
+        "FEED_PROVENANCE_MISSING",
+        "MARKET_DATE_MISSING_OR_INVALID",
+        "MARKET_FEED_UNAVAILABLE",
+        "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+        "PUBLICATION_DATE_MISSING_OR_INVALID",
+        "SECURITY_MASTER_JOIN_UNRESOLVED",
+        "SECURITY_MASTER_UNAVAILABLE",
+        "SOURCE_KIND_INVALID"
+      ],
+      "feed_id": null,
+      "issuer": "AU_SFB",
+      "listing_id": "540611",
+      "market_date": null,
+      "observation_date": null,
+      "period_end": "2026-09-30",
+      "publication_date": null,
+      "quarter": "Q2FY27",
+      "reported_close": null,
+      "scope": "STANDALONE",
+      "security_id": "INE949L01017",
+      "source_record_locator": null,
+      "status": "WITHHELD"
+    }
+  ],
+  "compiler_exceptions": {
+    "counts": {
+      "AS_OF_MISSING_OR_INVALID": 1,
+      "BVPS_DATASET_UNAVAILABLE": 1,
+      "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED": 1,
+      "CALENDAR_UNAVAILABLE": 1,
+      "CORPORATE_ACTIONS_UNAVAILABLE": 1,
+      "CURRENCY_MISSING_OR_NOT_INR": 1,
+      "EOD_CLOSE_MISSING_OR_NOT_UNIQUE": 1,
+      "EXCHANGE_OR_SEGMENT_MISSING": 1,
+      "FEED_CAPTURE_DATE_MISSING_OR_INVALID": 1,
+      "FEED_ID_MISSING": 1,
+      "FEED_PROVENANCE_MISSING": 1,
+      "MARKET_DATE_MISSING_OR_INVALID": 1,
+      "MARKET_FEED_UNAVAILABLE": 1,
+      "PRICE_BASIS_UNKNOWN_OR_NOT_RAW": 1,
+      "PUBLICATION_DATE_MISSING_OR_INVALID": 1,
+      "SECURITY_MASTER_JOIN_UNRESOLVED": 1,
+      "SECURITY_MASTER_UNAVAILABLE": 1,
+      "SOURCE_KIND_INVALID": 1
+    },
+    "exceptions": [
+      {
+        "code": "AS_OF_MISSING_OR_INVALID",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "BVPS_DATASET_UNAVAILABLE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "CALENDAR_UNAVAILABLE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "CORPORATE_ACTIONS_UNAVAILABLE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "CURRENCY_MISSING_OR_NOT_INR",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "EXCHANGE_OR_SEGMENT_MISSING",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "FEED_ID_MISSING",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "FEED_PROVENANCE_MISSING",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "MARKET_DATE_MISSING_OR_INVALID",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "MARKET_FEED_UNAVAILABLE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "PUBLICATION_DATE_MISSING_OR_INVALID",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "SECURITY_MASTER_JOIN_UNRESOLVED",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "SECURITY_MASTER_UNAVAILABLE",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      },
+      {
+        "code": "SOURCE_KIND_INVALID",
+        "issuer": "AU_SFB",
+        "quarter": "Q2FY27"
+      }
+    ]
+  }
+}

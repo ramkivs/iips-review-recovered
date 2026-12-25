@@ -1,0 +1,42 @@
+[
+  {
+    "as_of": null,
+    "basis": null,
+    "bvps_join_key": "AU_SFB:Q2FY27:STANDALONE",
+    "currency": null,
+    "document_date": null,
+    "exception_codes": [
+      "AS_OF_MISSING_OR_INVALID",
+      "BVPS_DATASET_UNAVAILABLE",
+      "BVPS_JOIN_OR_PROVENANCE_UNRESOLVED",
+      "CALENDAR_UNAVAILABLE",
+      "CORPORATE_ACTIONS_UNAVAILABLE",
+      "CURRENCY_MISSING_OR_NOT_INR",
+      "EOD_CLOSE_MISSING_OR_NOT_UNIQUE",
+      "EXCHANGE_OR_SEGMENT_MISSING",
+      "FEED_CAPTURE_DATE_MISSING_OR_INVALID",
+      "FEED_ID_MISSING",
+      "FEED_PROVENANCE_MISSING",
+      "MARKET_DATE_MISSING_OR_INVALID",
+      "MARKET_FEED_UNAVAILABLE",
+      "PRICE_BASIS_UNKNOWN_OR_NOT_RAW",
+      "PUBLICATION_DATE_MISSING_OR_INVALID",
+      "SECURITY_MASTER_JOIN_UNRESOLVED",
+      "SECURITY_MASTER_UNAVAILABLE",
+      "SOURCE_KIND_INVALID"
+    ],
+    "feed_id": null,
+    "issuer": "AU_SFB",
+    "listing_id": "540611",
+    "market_date": null,
+    "observation_date": null,
+    "period_end": "2026-09-30",
+    "publication_date": null,
+    "quarter": "Q2FY27",
+    "reported_close": null,
+    "scope": "STANDALONE",
+    "security_id": "INE949L01017",
+    "source_record_locator": null,
+    "status": "WITHHELD"
+  }
+]
