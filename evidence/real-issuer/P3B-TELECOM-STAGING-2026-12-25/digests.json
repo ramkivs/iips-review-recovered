@@ -1,0 +1,64 @@
+{
+  "packId": "P3B-TELECOM-STAGING-2026-12-25",
+  "standaloneV5DatasetVersion": "sha256:db27ae21047430decf60eadbe3fbc4d827ec82856dbc73f9538a318162d6482d",
+  "combined45PreviewDatasetVersion": "sha256:c9fb180eebcf9fbccabd34c2076a4ecc1b691d33f73fb2dcfa79e0ec711affbe",
+  "fileCount": 14,
+  "files": {
+    "ingest-input/bhartiartl/operating-metrics.csv": {
+      "bytes": 2829,
+      "sha256": "sha256:a762afa3bb4cfef3d4d769ab7a27f6786e8bb62683ca55df64b913c4e97317d9"
+    },
+    "ingest-input/bhartiartl/periods.csv": {
+      "bytes": 4452,
+      "sha256": "sha256:81c9f1c409669811385e074520b0cd70166de9ac2a18d01968748b8620df4bdc"
+    },
+    "ingest-input/bhartiartl/prices.json": {
+      "bytes": 2122,
+      "sha256": "sha256:b540c86c7efcfe060b4d8ef0dae64b342492d56fe957c8bfa08fe87926131e29"
+    },
+    "ingest-input/bhartiartl/roster.json": {
+      "bytes": 1353,
+      "sha256": "sha256:4e6eee8b1f2b5e390cda715ff47aa065b7c7f5bc3eefb5025f52fd0e1e00fd53"
+    },
+    "ingest-input/idea/operating-metrics.csv": {
+      "bytes": 1450,
+      "sha256": "sha256:13deaf043ca0ab485ef550ba18832fd0c71046f68454f9afe48e6316ed4050b2"
+    },
+    "ingest-input/idea/periods.csv": {
+      "bytes": 3644,
+      "sha256": "sha256:e45e0eead002b6211e09a76a4146bba60d6e28293426a5e806f939888d64ba8e"
+    },
+    "ingest-input/idea/prices.json": {
+      "bytes": 2075,
+      "sha256": "sha256:c74e69a1ae08490868c14c4c7418ca9bf3d625fbb85f7a8d87ddf3771ede87b9"
+    },
+    "ingest-input/idea/roster.json": {
+      "bytes": 1448,
+      "sha256": "sha256:95ea61008184505be0eef03f2704ca7ad47c673d5854db3428149087245afd30"
+    },
+    "ingest-input/tatacomm/operating-metrics.csv": {
+      "bytes": 95,
+      "sha256": "sha256:4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+    },
+    "ingest-input/tatacomm/periods.csv": {
+      "bytes": 3704,
+      "sha256": "sha256:eee23118c9a1998c614d7196e2d7649963bdbe5a1fb5ba212663d69bafb3e0e3"
+    },
+    "ingest-input/tatacomm/prices.json": {
+      "bytes": 2111,
+      "sha256": "sha256:30c862756cd2309b8e650cbbc68c4423fad5cdf3dcf97ccd4502831a4926e483"
+    },
+    "ingest-input/tatacomm/roster.json": {
+      "bytes": 1469,
+      "sha256": "sha256:01c6eb526aedeb210452653b184222f76d6363c2d814ec8e96279a1065472427"
+    },
+    "v6-deferred-metrics.json": {
+      "bytes": 6489,
+      "sha256": "sha256:cd43d92e17c3f1a30386ad83cbf213492abc976aa7cdce08775246c01e1d963e"
+    },
+    "README.md": {
+      "bytes": 3372,
+      "sha256": "sha256:2198f20d576bc9c40cdddf4133b2f9cbbae8250f66d67122548192a26f268c66"
+    }
+  }
+}

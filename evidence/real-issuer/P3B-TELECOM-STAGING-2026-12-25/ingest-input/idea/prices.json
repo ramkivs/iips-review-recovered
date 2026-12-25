@@ -1,0 +1,64 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 9.65,
+      "currency": "INR",
+      "asOf": "2022-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20220331.zip:cm31MAR2022bhav.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 5.8,
+      "currency": "INR",
+      "asOf": "2023-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20230331.zip:cm31MAR2023bhav.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 13.25,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20240328.zip:cm28MAR2024bhav.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 6.8,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20250328.zip:BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 8.53,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20260330.zip:BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "value": 10.83,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee:BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:IDEA:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}

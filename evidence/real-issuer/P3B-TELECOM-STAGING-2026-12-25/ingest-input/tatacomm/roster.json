@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L64200MH1986PLC039266); NSE CM EQ ISIN verified across 6 Bhavcopy files (2022-03-31 to 2026-12-24).",
+  "_custodyFlag": "All 4 annual periods (FY23-FY26) verified directly in INR crore (correcting sealed telecom-extraction.json 10x mislabel). TL_ARPU & TL_SUBSCRIBERS omitted fail-closed (MISSING; B2B enterprise carrier). Consolidated EBITDA not separately printed in face P&L (kept unfabricated). LEASE_PRINCIPAL_PAID deferred to V6.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "legalName": "Tata Communications Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Telecom",
+      "subSegment": "enterprise_telecom",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE151A01013",
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Telecom hard-gated remediation staging; not yet admitted by O3."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:TATACOMM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE151A01013",
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "exchange": "NSE",
+      "symbol": "TATACOMM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

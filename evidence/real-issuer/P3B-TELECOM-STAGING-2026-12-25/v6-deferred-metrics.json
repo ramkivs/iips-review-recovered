@@ -1,0 +1,138 @@
+{
+  "schema": "IIPS_V6_DEFERRED_LINE_ITEMS_V1",
+  "generatedAt": "2026-12-25",
+  "note": "V6-only LEASE_PRINCIPAL_PAID line items preserved in INR crore for PA-PH-A-04 Telecom FCF yield upon V6 schema cutover.",
+  "count": 13,
+  "items": [
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "symbol": "BHARTIARTL",
+      "slotId": "TL-BHARTIARTL-FY22",
+      "periodEnd": "2022-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 7642.7,
+      "sourceRef": "TL-BHARTIARTL-FY22|evidence/telecom-intake-raw@fb5afa5a066b:TL-BHARTIARTL-FY22.pdf:sha256:4104629f20a7d009c442132f3337a0417618bd35f39a7bf3293b11b64e81acb1",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "symbol": "BHARTIARTL",
+      "slotId": "TL-BHARTIARTL-FY23",
+      "periodEnd": "2023-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 7598.6,
+      "sourceRef": "TL-BHARTIARTL-FY23|evidence/telecom-intake-raw@fb5afa5a066b:TL-BHARTIARTL-FY23.pdf:sha256:489fd6f7b8d3d027a241a33641081ef5113560a1934ef7202b21ad9cfe844262",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "symbol": "BHARTIARTL",
+      "slotId": "TL-BHARTIARTL-FY24",
+      "periodEnd": "2024-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 7855.2,
+      "sourceRef": "TL-BHARTIARTL-FY24|evidence/telecom-intake-raw@fb5afa5a066b:TL-BHARTIARTL-FY24.pdf:sha256:7b35fbd367b874cabdcc92c297d19bbf9ed071ab5991a2fee606e82b8cb681e2",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "symbol": "BHARTIARTL",
+      "slotId": "TL-BHARTIARTL-FY25",
+      "periodEnd": "2025-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 7153.8,
+      "sourceRef": "TL-BHARTIARTL-FY25|evidence/telecom-intake-raw@fb5afa5a066b:TL-BHARTIARTL-FY25.pdf:sha256:64fb4bc1b52315f95f6547c1654e6ca165ae4e71ec2365fdaf5e446f452a144d",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "symbol": "BHARTIARTL",
+      "slotId": "TL-BHARTIARTL-FY26",
+      "periodEnd": "2026-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 6719.7,
+      "sourceRef": "TL-BHARTIARTL-FY26|evidence/telecom-intake-raw@fb5afa5a066b:TL-BHARTIARTL-FY26.pdf:sha256:b24a90e9e4aad5fd4b325f4643a221e814ece66ca43f77aade475609c16602a2",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "symbol": "IDEA",
+      "slotId": "TL-IDEA-FY23",
+      "periodEnd": "2023-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 7903.9,
+      "sourceRef": "TL-IDEA-FY23|evidence/telecom-intake-raw@fb5afa5a066b:TL-IDEA-FY23.pdf:sha256:36943786db3864c41ebb02ba70d2b6dff9e5d17e9f7b2199ec305c74d87f75d4",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "symbol": "IDEA",
+      "slotId": "TL-IDEA-FY24",
+      "periodEnd": "2024-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 8713.8,
+      "sourceRef": "TL-IDEA-FY24|evidence/telecom-intake-raw@fb5afa5a066b:TL-IDEA-FY24.pdf:sha256:4452b819cb1f8a9a00039605c59ec8eec74e4e055b2b73e3fd33e6ffdab4bb89",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "symbol": "IDEA",
+      "slotId": "TL-IDEA-FY25",
+      "periodEnd": "2025-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 13288.9,
+      "sourceRef": "TL-IDEA-FY25|evidence/telecom-intake-raw@fb5afa5a066b:TL-IDEA-FY25.pdf:sha256:f33568faa6eb977d47c501c8ceb37d628107d4767db27b1da616b158e63b1d53",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "symbol": "IDEA",
+      "slotId": "TL-IDEA-FY26",
+      "periodEnd": "2026-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 10223.0,
+      "sourceRef": "TL-IDEA-FY26|evidence/telecom-intake-raw@fb5afa5a066b:TL-IDEA-FY26.pdf:sha256:fa137e78f38b1bf381bf7628f40a4e99abe41fcd6eb3f348fbe975280d9ca15f",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "symbol": "TATACOMM",
+      "slotId": "TL-TATACOMM-FY23",
+      "periodEnd": "2023-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 352.67,
+      "sourceRef": "TL-TATACOMM-FY23|evidence/telecom-intake-raw@fb5afa5a066b:TL-TATACOMM-FY23.pdf:sha256:111797bf58a0f518d59718bb27062aa0f59cafdfdcaf001e2558f7238e6314c7",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "symbol": "TATACOMM",
+      "slotId": "TL-TATACOMM-FY24",
+      "periodEnd": "2024-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 377.74,
+      "sourceRef": "TL-TATACOMM-FY24|evidence/telecom-intake-raw@fb5afa5a066b:TL-TATACOMM-FY24.pdf:sha256:667cbdbd2c24a448f5b1d8425893efcb46a2ed580867ee0022a9c55835ac6e87",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "symbol": "TATACOMM",
+      "slotId": "TL-TATACOMM-FY25",
+      "periodEnd": "2025-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 398.95,
+      "sourceRef": "TL-TATACOMM-FY25|evidence/telecom-intake-raw@fb5afa5a066b:TL-TATACOMM-FY25.pdf:sha256:1aa0605a0351227401abb749a2d7c63fa9612e6a1bbdf9e46cc5aacc6471ec3b",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "symbol": "TATACOMM",
+      "slotId": "TL-TATACOMM-FY26",
+      "periodEnd": "2026-03-31",
+      "lineItem": "LEASE_PRINCIPAL_PAID",
+      "valueInrCrore": 571.68,
+      "sourceRef": "TL-TATACOMM-FY26|evidence/telecom-intake-raw@fb5afa5a066b:TL-TATACOMM-FY26.pdf:sha256:70597a7883a390a7ce52e4770b6a0c834ee63d93d427d72eda8c9d9f7973c6df",
+      "reason": "V6-only line item (PA-PH-A-04); deferred from V5 dataset."
+    }
+  ]
+}
