@@ -1,0 +1,1675 @@
+{
+  "schema": "IIPS_TELECOM_REMEDIATION_SHADOW_STAGING_V1",
+  "generatedAt": "2026-12-25",
+  "sourceSealedExtraction": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/telecom-extraction.json",
+  "sourceRawBranch": "origin/evidence/telecom-intake-raw@fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+  "note": "Additive shadow staging file only. Sealed W11-EV-TELECOM-INTAKE/telecom-extraction.json is NOT modified. Monetary values corrected from mislabelled INR lakhs (x100 Cr) to INR million / INR crore on TL-IDEA-FY26 and TL-TATACOMM-FY23..26.",
+  "notApplicableDeclarations": 0,
+  "unitMislabelSlots": [
+    "TL-IDEA-FY26",
+    "TL-TATACOMM-FY23",
+    "TL-TATACOMM-FY24",
+    "TL-TATACOMM-FY25",
+    "TL-TATACOMM-FY26"
+  ],
+  "bhavcopyHistorical": {
+    "TL-PRICE-20220331.zip": {
+      "csv": "cm31MAR2022bhav.csv",
+      "rows": {
+        "BHARTIARTL": {
+          "tradeDate": "31-MAR-2022",
+          "close": 754.95,
+          "isin": "INE397D01024"
+        },
+        "IDEA": {
+          "tradeDate": "31-MAR-2022",
+          "close": 9.65,
+          "isin": "INE669E01016"
+        },
+        "TATACOMM": {
+          "tradeDate": "31-MAR-2022",
+          "close": 1228.6,
+          "isin": "INE151A01013"
+        }
+      }
+    },
+    "TL-PRICE-20230331.zip": {
+      "csv": "cm31MAR2023bhav.csv",
+      "rows": {
+        "BHARTIARTL": {
+          "tradeDate": "31-MAR-2023",
+          "close": 749.0,
+          "isin": "INE397D01024"
+        },
+        "IDEA": {
+          "tradeDate": "31-MAR-2023",
+          "close": 5.8,
+          "isin": "INE669E01016"
+        },
+        "TATACOMM": {
+          "tradeDate": "31-MAR-2023",
+          "close": 1245.5,
+          "isin": "INE151A01013"
+        }
+      }
+    },
+    "TL-PRICE-20240328.zip": {
+      "csv": "cm28MAR2024bhav.csv",
+      "rows": {
+        "BHARTIARTL": {
+          "tradeDate": "28-MAR-2024",
+          "close": 1228.6,
+          "isin": "INE397D01024"
+        },
+        "IDEA": {
+          "tradeDate": "28-MAR-2024",
+          "close": 13.25,
+          "isin": "INE669E01016"
+        },
+        "TATACOMM": {
+          "tradeDate": "28-MAR-2024",
+          "close": 2010.4,
+          "isin": "INE151A01013"
+        }
+      }
+    },
+    "TL-PRICE-20250328.zip": {
+      "csv": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+      "rows": {
+        "BHARTIARTL": {
+          "tradeDate": "2025-03-28",
+          "close": 1733.4,
+          "isin": "INE397D01024"
+        },
+        "TATACOMM": {
+          "tradeDate": "2025-03-28",
+          "close": 1578.2,
+          "isin": "INE151A01013"
+        },
+        "IDEA": {
+          "tradeDate": "2025-03-28",
+          "close": 6.8,
+          "isin": "INE669E01016"
+        }
+      }
+    },
+    "TL-PRICE-20260330.zip": {
+      "csv": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+      "rows": {
+        "BHARTIARTL": {
+          "tradeDate": "2026-03-30",
+          "close": 1782.4,
+          "isin": "INE397D01024"
+        },
+        "TATACOMM": {
+          "tradeDate": "2026-03-30",
+          "close": 1347.9,
+          "isin": "INE151A01013"
+        },
+        "IDEA": {
+          "tradeDate": "2026-03-30",
+          "close": 8.53,
+          "isin": "INE669E01016"
+        }
+      }
+    }
+  },
+  "bhavcopy20261224": {
+    "BHARTIARTL": {
+      "tradeDate": "2026-12-24",
+      "close": 1940.0,
+      "isin": "INE397D01024"
+    },
+    "IDEA": {
+      "tradeDate": "2026-12-24",
+      "close": 10.83,
+      "isin": "INE669E01016"
+    },
+    "TATACOMM": {
+      "tradeDate": "2026-12-24",
+      "close": 1715.2,
+      "isin": "INE151A01013"
+    }
+  },
+  "records": [
+    {
+      "slotId": "TL-BHARTIARTL-FY22",
+      "cin": "L74899HR1995PLC095967",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1165469,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1165469.0,
+          "valueInrCrore": 116546.9,
+          "page": 160
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1006158,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1006158.0,
+          "valueInrCrore": 100615.8,
+          "page": 160
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 581103,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 581103.0,
+          "valueInrCrore": 58110.3,
+          "page": 65
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 193795,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 193795.0,
+          "valueInrCrore": 19379.5,
+          "page": 160
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1135350,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1135350.0,
+          "valueInrCrore": 113535.0,
+          "page": 160
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 77072,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 77072.0,
+          "valueInrCrore": 7707.2,
+          "page": 160
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 290562,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 290562.0,
+          "valueInrCrore": 29056.2,
+          "page": 160
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 550166,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 550166.0,
+          "valueInrCrore": 55016.6,
+          "page": 162
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 265406,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 265406.0,
+          "valueInrCrore": 26540.6,
+          "page": 162
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 76427,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 76427.0,
+          "valueInrCrore": 7642.7,
+          "page": 162
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 178,
+          "unit": "INR per month",
+          "page": 11,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 326,
+          "unit": "million",
+          "page": 49,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 5884315,
+          "unit": "thousands of shares",
+          "page": 161,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-BHARTIARTL-FY23",
+      "cin": "L74899HR1995PLC095967",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1391448,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1391448.0,
+          "valueInrCrore": 139144.8,
+          "page": 168
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1165469,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1165469.0,
+          "valueInrCrore": 116546.9,
+          "page": 168
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 717330,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 717330.0,
+          "valueInrCrore": 71733.0,
+          "page": 66
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 139762,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 139762.0,
+          "valueInrCrore": 13976.2,
+          "page": 168
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1515686,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1515686.0,
+          "valueInrCrore": 151568.6,
+          "page": 168
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 96460,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 96460.0,
+          "valueInrCrore": 9646.0,
+          "page": 168
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 508295,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 508295.0,
+          "valueInrCrore": 50829.5,
+          "page": 168
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 653246,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 653246.0,
+          "valueInrCrore": 65324.6,
+          "page": 170
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 260566,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 260566.0,
+          "valueInrCrore": 26056.6,
+          "page": 170
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 75986,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 75986.0,
+          "valueInrCrore": 7598.6,
+          "page": 170
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 193,
+          "unit": "INR per month",
+          "page": 9,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 335,
+          "unit": "million",
+          "page": 67,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 5967422,
+          "unit": "thousands of shares",
+          "page": 169,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-BHARTIARTL-FY24",
+      "cin": "L74899HR1995PLC095967",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1499824,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1499824.0,
+          "valueInrCrore": 149982.4,
+          "page": 183
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1391448,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1391448.0,
+          "valueInrCrore": 139144.8,
+          "page": 183
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 790458,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 790458.0,
+          "valueInrCrore": 79045.8,
+          "page": 79
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 209539,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 209539.0,
+          "valueInrCrore": 20953.9,
+          "page": 183
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1309626,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1309626.0,
+          "valueInrCrore": 130962.6,
+          "page": 183
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 97487,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 97487.0,
+          "valueInrCrore": 9748.7,
+          "page": 183
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 539271,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 539271.0,
+          "valueInrCrore": 53927.1,
+          "page": 183
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 788982,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 788982.0,
+          "valueInrCrore": 78898.2,
+          "page": 185
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 381915,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 381915.0,
+          "valueInrCrore": 38191.5,
+          "page": 185
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 78552,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 78552.0,
+          "valueInrCrore": 7855.2,
+          "page": 185
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 209,
+          "unit": "INR per month",
+          "page": 45,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 352.3,
+          "unit": "million",
+          "page": 79,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 6047375,
+          "unit": "thousands of shares",
+          "page": 184,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-BHARTIARTL-FY25",
+      "cin": "L74899HR1995PLC095967",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1729852,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1729852.0,
+          "valueInrCrore": 172985.2,
+          "page": 201
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1499824,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1499824.0,
+          "valueInrCrore": 149982.4,
+          "page": 201
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 942489,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 942489.0,
+          "valueInrCrore": 94248.9,
+          "page": 116
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 434485,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 434485.0,
+          "valueInrCrore": 43448.5,
+          "page": 201
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1048638,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1048638.0,
+          "valueInrCrore": 104863.8,
+          "page": 201
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 96597,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 96597.0,
+          "valueInrCrore": 9659.7,
+          "page": 201
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 556701,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 556701.0,
+          "valueInrCrore": 55670.1,
+          "page": 201
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 983322,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 983322.0,
+          "valueInrCrore": 98332.2,
+          "page": 203
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 379077,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 379077.0,
+          "valueInrCrore": 37907.7,
+          "page": 203
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 71538,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 71538.0,
+          "valueInrCrore": 7153.8,
+          "page": 203
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 245,
+          "unit": "INR per month",
+          "page": 92,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 361.6,
+          "unit": "million",
+          "page": 92,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 6094393,
+          "unit": "thousands of shares",
+          "page": 202,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-BHARTIARTL-FY26",
+      "cin": "L74899HR1995PLC095967",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2109728,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 2109728.0,
+          "valueInrCrore": 210972.8,
+          "page": 214
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1729852,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1729852.0,
+          "valueInrCrore": 172985.2,
+          "page": 214
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 1079460,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1079460.0,
+          "valueInrCrore": 107946.0,
+          "page": 90
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 215865,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 215865.0,
+          "valueInrCrore": 21586.5,
+          "page": 214
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1000849,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1000849.0,
+          "valueInrCrore": 100084.9,
+          "page": 214
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 92407,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 92407.0,
+          "valueInrCrore": 9240.7,
+          "page": 214
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 644996,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 644996.0,
+          "valueInrCrore": 64499.6,
+          "page": 214
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 1222296,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1222296.0,
+          "valueInrCrore": 122229.6,
+          "page": 216
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 451756,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 451756.0,
+          "valueInrCrore": 45175.6,
+          "page": 216
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 67197,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 67197.0,
+          "valueInrCrore": 6719.7,
+          "page": 216
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 257,
+          "unit": "INR per month",
+          "page": 90,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 373.2,
+          "unit": "million",
+          "page": 92,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 6094393,
+          "unit": "thousands of shares",
+          "page": 215,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-IDEA-FY25",
+      "cin": "L32100GJ1996PLC030976",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 435713,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 435713.0,
+          "valueInrCrore": 43571.3,
+          "page": 282
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 426517,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 426517.0,
+          "valueInrCrore": 42651.7,
+          "page": 282
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 191472,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 191472.0,
+          "valueInrCrore": 19147.2,
+          "page": 47
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 135282,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 135282.0,
+          "valueInrCrore": 13528.2,
+          "page": 281
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1827680,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1827680.0,
+          "valueInrCrore": 182768.0,
+          "page": 281
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 77159,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 77159.0,
+          "valueInrCrore": 7715.9,
+          "page": 281
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 292166,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 292166.0,
+          "valueInrCrore": 29216.6,
+          "page": 281
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 92906,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 92906.0,
+          "valueInrCrore": 9290.6,
+          "page": 286
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 100050,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 100050.0,
+          "valueInrCrore": 10005.0,
+          "page": 286
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 132889,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 132889.0,
+          "valueInrCrore": 13288.9,
+          "page": 333
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 198.2,
+          "unit": "million",
+          "page": 38,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 71393035001,
+          "unit": "shares",
+          "page": 313,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-TATACOMM-FY25",
+      "cin": "L64200MH1986PLC039266",
+      "unitMislabelDefect": true,
+      "defectEvidence": "TL-TATACOMM-FY26.pdf FY25 comparatives print Revenue 23,108.59, current borrowings 3,883.34, non-current borrowings 6,996.71, OCF 2,910.81 in INR crore \u2014 extracted values are x100 crore (INR lakh) mislabelled as INR million.",
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2310859,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 231085.9,
+          "valueInrCrore": 23108.59,
+          "page": 139
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2078468,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 207846.8,
+          "valueInrCrore": 20784.68,
+          "page": 139
+        },
+        "ebitda": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints only standalone EBITDA (MD&A financial performance table); no consolidated EBITDA is given and the spec forbids reconstructing it."
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 388334,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 38833.4,
+          "valueInrCrore": 3883.34,
+          "page": 139
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 699671,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 69967.1,
+          "valueInrCrore": 6996.71,
+          "page": 139
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 31467,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3146.7,
+          "valueInrCrore": 314.67,
+          "page": 139
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 116260,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 11626.0,
+          "valueInrCrore": 1162.6,
+          "page": 139
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 291081,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 29108.1,
+          "valueInrCrore": 2910.81,
+          "page": 141
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 220559,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 22055.9,
+          "valueInrCrore": 2205.59,
+          "page": 141
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 39895,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3989.5,
+          "valueInrCrore": 398.95,
+          "page": 182
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no subscriber base figure (enterprise/service-provider issuer)."
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 285000000,
+          "unit": "shares",
+          "page": 140,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-IDEA-FY26",
+      "cin": "L32100GJ1996PLC030976",
+      "unitMislabelDefect": true,
+      "defectEvidence": "TL-IDEA-FY26.pdf prints Revenue 44,873 (FY25: 43,572), EBITDA 19,544 (FY25: 19,146), OCF 19,411 (FY25: 9,290) in INR crore \u2014 extracted values are x100 crore (INR lakh) mislabelled as INR million.",
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 4487300,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 448730.0,
+          "valueInrCrore": 44873.0,
+          "page": 263
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 4357200,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 435720.0,
+          "valueInrCrore": 43572.0,
+          "page": 263
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 1954400,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 195440.0,
+          "valueInrCrore": 19544.0,
+          "page": 31
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 370700,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 37070.0,
+          "valueInrCrore": 3707.0,
+          "page": 262
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 14574800,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 1457480.0,
+          "valueInrCrore": 145748.0,
+          "page": 262
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 685200,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 68520.0,
+          "valueInrCrore": 6852.0,
+          "page": 262
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 3622100,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 362210.0,
+          "valueInrCrore": 36221.0,
+          "page": 262
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 1941100,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 194110.0,
+          "valueInrCrore": 19411.0,
+          "page": 267
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 1097900,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 109790.0,
+          "valueInrCrore": 10979.0,
+          "page": 267
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 1022300,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 102230.0,
+          "valueInrCrore": 10223.0,
+          "page": 269
+        },
+        "arpuMonthly": {
+          "presence": "PRESENT",
+          "value": 190,
+          "unit": "INR per month",
+          "page": 6,
+          "reason": null
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 192.8,
+          "unit": "million",
+          "page": 6,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 108343035001,
+          "unit": "shares",
+          "page": 204,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-TATACOMM-FY26",
+      "cin": "L64200MH1986PLC039266",
+      "unitMislabelDefect": true,
+      "defectEvidence": "TL-TATACOMM-FY26.pdf prints Revenue 24,802.72, current borrowings 4,412.04, non-current borrowings 6,169.64, OCF 4,479.10 in INR crore \u2014 extracted values are x100 crore (INR lakh) mislabelled as INR million.",
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2480272,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 248027.2,
+          "valueInrCrore": 24802.72,
+          "page": 129
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2310859,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 231085.9,
+          "valueInrCrore": 23108.59,
+          "page": 129
+        },
+        "ebitda": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints only standalone EBITDA (MD&A financial performance table); no consolidated EBITDA is given and the spec forbids reconstructing it."
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 441204,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 44120.4,
+          "valueInrCrore": 4412.04,
+          "page": 129
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 616964,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 61696.4,
+          "valueInrCrore": 6169.64,
+          "page": 129
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 39755,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3975.5,
+          "valueInrCrore": 397.55,
+          "page": 129
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 126967,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 12696.7,
+          "valueInrCrore": 1269.67,
+          "page": 129
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 447910,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 44791.0,
+          "valueInrCrore": 4479.1,
+          "page": 131
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 243318,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 24331.8,
+          "valueInrCrore": 2433.18,
+          "page": 131
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 57168,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 5716.8,
+          "valueInrCrore": 571.68,
+          "page": 177
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no subscriber base figure (enterprise/service-provider issuer)."
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 285000000,
+          "unit": "shares",
+          "page": 130,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-IDEA-FY23",
+      "cin": "L32100GJ1996PLC030976",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 421772,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 421772.0,
+          "valueInrCrore": 42177.2,
+          "page": 258
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 385155,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 385155.0,
+          "valueInrCrore": 38515.5,
+          "page": 258
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 171283,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 171283.0,
+          "valueInrCrore": 17128.3,
+          "page": 15
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 122959,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 122959.0,
+          "valueInrCrore": 12295.9,
+          "page": 257
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 1892901,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 1892901.0,
+          "valueInrCrore": 189290.1,
+          "page": 257
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 111188,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 111188.0,
+          "valueInrCrore": 11118.8,
+          "page": 257
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 250612,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 250612.0,
+          "valueInrCrore": 25061.2,
+          "page": 257
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 188687,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 188687.0,
+          "valueInrCrore": 18868.7,
+          "page": 262
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 39422,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 39422.0,
+          "valueInrCrore": 3942.2,
+          "page": 262
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 79039,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 79039.0,
+          "valueInrCrore": 7903.9,
+          "page": 308
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 225.9,
+          "unit": "million",
+          "page": 68,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 48679689205,
+          "unit": "shares",
+          "page": 289,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-TATACOMM-FY23",
+      "cin": "L64200MH1986PLC039266",
+      "unitMislabelDefect": true,
+      "defectEvidence": "TL-TATACOMM-FY23.pdf prints consolidated Revenue 17,838.26 in INR crore \u2014 extracted 1,783,826 is x100 crore (INR lakh) mislabelled as INR million.",
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1783826,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 178382.6,
+          "valueInrCrore": 17838.26,
+          "page": 155
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1672473,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 167247.3,
+          "valueInrCrore": 16724.73,
+          "page": 155
+        },
+        "ebitda": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints only standalone EBITDA (MD&A financial performance table); no consolidated EBITDA is given and the spec forbids reconstructing it."
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 252490,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 25249.0,
+          "valueInrCrore": 2524.9,
+          "page": 155
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 500858,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 50085.8,
+          "valueInrCrore": 5008.58,
+          "page": 155
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 27158,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 2715.8,
+          "valueInrCrore": 271.58,
+          "page": 155
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 77158,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 7715.8,
+          "valueInrCrore": 771.58,
+          "page": 155
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 438435,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 43843.5,
+          "valueInrCrore": 4384.35,
+          "page": 156
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 149314,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 14931.4,
+          "valueInrCrore": 1493.14,
+          "page": 156
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 35267,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3526.7,
+          "valueInrCrore": 352.67,
+          "page": 191
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no subscriber base figure (enterprise/service-provider issuer)."
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 285000000,
+          "unit": "shares",
+          "page": 157,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-IDEA-FY24",
+      "cin": "L32100GJ1996PLC030976",
+      "unitMislabelDefect": false,
+      "defectEvidence": null,
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 426517,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 426517.0,
+          "valueInrCrore": 42651.7,
+          "page": 286
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 421772,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 421772.0,
+          "valueInrCrore": 42177.2,
+          "page": 286
+        },
+        "ebitda": {
+          "presence": "PRESENT",
+          "rawValue": 172392,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 172392.0,
+          "valueInrCrore": 17239.2,
+          "page": 51
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 47336,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 47336.0,
+          "valueInrCrore": 4733.6,
+          "page": 285
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 2028962,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 2028962.0,
+          "valueInrCrore": 202896.2,
+          "page": 285
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 118542,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 118542.0,
+          "valueInrCrore": 11854.2,
+          "page": 285
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 243250,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 243250.0,
+          "valueInrCrore": 24325.0,
+          "page": 285
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 208261,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 208261.0,
+          "valueInrCrore": 20826.1,
+          "page": 290
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 16139,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 16139.0,
+          "valueInrCrore": 1613.9,
+          "page": 290
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 87138,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 1.0,
+          "valueInrMillion": 87138.0,
+          "valueInrCrore": 8713.8,
+          "page": 336
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "PRESENT",
+          "value": 212.6,
+          "unit": "million",
+          "page": 44,
+          "reason": null
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 50119820375,
+          "unit": "shares",
+          "page": 225,
+          "reason": null
+        }
+      }
+    },
+    {
+      "slotId": "TL-TATACOMM-FY24",
+      "cin": "L64200MH1986PLC039266",
+      "unitMislabelDefect": true,
+      "defectEvidence": "TL-TATACOMM-FY24.pdf prints consolidated Revenue 20,968.82 in INR crore \u2014 extracted 2,096,882 is x100 crore (INR lakh) mislabelled as INR million.",
+      "values": {
+        "revenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 2096882,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 209688.2,
+          "valueInrCrore": 20968.82,
+          "page": 133
+        },
+        "priorYearRevenueFromOperations": {
+          "presence": "PRESENT",
+          "rawValue": 1783826,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 178382.6,
+          "valueInrCrore": 17838.26,
+          "page": 133
+        },
+        "ebitda": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints only standalone EBITDA (MD&A financial performance table); no consolidated EBITDA is given and the spec forbids reconstructing it."
+        },
+        "borrowingsCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 537203,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 53720.3,
+          "valueInrCrore": 5372.03,
+          "page": 133
+        },
+        "borrowingsNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 474573,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 47457.3,
+          "valueInrCrore": 4745.73,
+          "page": 133
+        },
+        "leaseLiabilitiesCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 32303,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3230.3,
+          "valueInrCrore": 323.03,
+          "page": 133
+        },
+        "leaseLiabilitiesNonCurrent": {
+          "presence": "PRESENT",
+          "rawValue": 82238,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 8223.8,
+          "valueInrCrore": 822.38,
+          "page": 133
+        },
+        "operatingCashFlow": {
+          "presence": "PRESENT",
+          "rawValue": 318200,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 31820.0,
+          "valueInrCrore": 3182.0,
+          "page": 134
+        },
+        "capitalExpenditure": {
+          "presence": "PRESENT",
+          "rawValue": 208234,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 20823.4,
+          "valueInrCrore": 2082.34,
+          "page": 134
+        },
+        "leasePrincipalPaid": {
+          "presence": "PRESENT",
+          "rawValue": 37774,
+          "rawUnit": "INR million",
+          "unitCorrectedFactorToInrMn": 0.1,
+          "valueInrMillion": 3777.4,
+          "valueInrCrore": 377.74,
+          "page": 173
+        },
+        "arpuMonthly": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no numeric blended monthly ARPU figure (ARPU mentioned only qualitatively)."
+        },
+        "subscriberBaseMillions": {
+          "presence": "MISSING",
+          "value": null,
+          "unit": null,
+          "page": null,
+          "reason": "Filing prints no subscriber base figure (enterprise/service-provider issuer)."
+        },
+        "sharesOutstanding": {
+          "presence": "PRESENT",
+          "value": 285000000,
+          "unit": "shares",
+          "page": 135,
+          "reason": null
+        }
+      }
+    }
+  ]
+}

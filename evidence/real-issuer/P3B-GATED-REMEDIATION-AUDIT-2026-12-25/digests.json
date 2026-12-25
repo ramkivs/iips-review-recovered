@@ -1,0 +1,17 @@
+{
+  "packId": "P3B-GATED-REMEDIATION-AUDIT-2026-12-25",
+  "files": {
+    "README.md": {
+      "bytes": 7378,
+      "sha256": "sha256:d574b03ae4f716b2f806b21cf3c09ce3104cee53bb7e3ed57693dbea938e1504"
+    },
+    "audit.json": {
+      "bytes": 23878,
+      "sha256": "sha256:f55a33bfb0e248e9a1a54666ca3d81a329e42c939ceeb6f6b79e29dfd10b6106"
+    },
+    "telecom-unit-corrected-staging.json": {
+      "bytes": 51918,
+      "sha256": "sha256:5f12b9e5ad85fd4a2dfa33a504229ffe58a61f62141dec4d45bb8bdb55f29a42"
+    }
+  }
+}

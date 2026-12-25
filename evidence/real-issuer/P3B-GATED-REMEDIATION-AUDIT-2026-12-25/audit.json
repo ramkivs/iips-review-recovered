@@ -1,0 +1,619 @@
+{
+  "auditId": "P3B-GATED-REMEDIATION-AUDIT-2026-12-25",
+  "generatedAt": "2026-12-25",
+  "baselineMainCommit": "ef3313c8f042f7dec3a076859265ff17630054f2",
+  "admittedV5DatasetVersion": "sha256:8972d9e8c74b549debe68bab65c05587ee05a74e93c51aaaace09fc75bc5baa0",
+  "guardrails": {
+    "sealedIntakeModified": false,
+    "priorO3RecordsModified": false,
+    "liveDbTouched": false,
+    "paW11Ver01Modified": false,
+    "rawPdfsCommittedToMain": false
+  },
+  "sectors": {
+    "telecom": {
+      "gate": "GATED_FAIL_CLOSED_UNIT_DEFECT_FOUND_AND_SHADOW_CORRECTED",
+      "rawCustodyBranch": "origin/evidence/telecom-intake-raw",
+      "rawCustodyCommit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+      "rawFilesVerified": 18,
+      "rawFilesExpected": 18,
+      "rawMismatches": 0,
+      "dualReadDiffs": 0,
+      "notApplicableCount": 0,
+      "unitMislabelDefectCount": 5,
+      "unitMislabelSlots": [
+        "TL-IDEA-FY26",
+        "TL-TATACOMM-FY23",
+        "TL-TATACOMM-FY24",
+        "TL-TATACOMM-FY25",
+        "TL-TATACOMM-FY26"
+      ],
+      "tl005Summary": [
+        {
+          "slotId": "TL-BHARTIARTL-FY22",
+          "cin": "L74899HR1995PLC095967",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 116546.9,
+          "ebitdaInrCrore": 58110.3,
+          "grossDebtInrCrore": 169677.9,
+          "tl005DebtToEbitda": 2.92,
+          "tl005Side51A": "BELOW_5_5",
+          "fcfInrCrore": 20833.3,
+          "sharesExact": 5884315000
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY23",
+          "cin": "L74899HR1995PLC095967",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 139144.8,
+          "ebitdaInrCrore": 71733.0,
+          "grossDebtInrCrore": 226020.3,
+          "tl005DebtToEbitda": 3.15,
+          "tl005Side51A": "BELOW_5_5",
+          "fcfInrCrore": 31669.4,
+          "sharesExact": 5967422000
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY24",
+          "cin": "L74899HR1995PLC095967",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 149982.4,
+          "ebitdaInrCrore": 79045.8,
+          "grossDebtInrCrore": 215592.3,
+          "tl005DebtToEbitda": 2.73,
+          "tl005Side51A": "BELOW_5_5",
+          "fcfInrCrore": 32851.5,
+          "sharesExact": 6047375000
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY25",
+          "cin": "L74899HR1995PLC095967",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 172985.2,
+          "ebitdaInrCrore": 94248.9,
+          "grossDebtInrCrore": 213642.1,
+          "tl005DebtToEbitda": 2.27,
+          "tl005Side51A": "BELOW_5_5",
+          "fcfInrCrore": 53270.7,
+          "sharesExact": 6094393000
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY26",
+          "cin": "L74899HR1995PLC095967",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 210972.8,
+          "ebitdaInrCrore": 107946.0,
+          "grossDebtInrCrore": 195411.7,
+          "tl005DebtToEbitda": 1.81,
+          "tl005Side51A": "BELOW_5_5",
+          "fcfInrCrore": 70334.3,
+          "sharesExact": 6094393000
+        },
+        {
+          "slotId": "TL-IDEA-FY25",
+          "cin": "L32100GJ1996PLC030976",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 43571.3,
+          "ebitdaInrCrore": 19147.2,
+          "grossDebtInrCrore": 233228.7,
+          "tl005DebtToEbitda": 12.18,
+          "tl005Side51A": "ABOVE_OR_EQ_5_5",
+          "fcfInrCrore": -14003.3,
+          "sharesExact": 71393035001
+        },
+        {
+          "slotId": "TL-TATACOMM-FY25",
+          "cin": "L64200MH1986PLC039266",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": true,
+          "revenueInrCrore": 23108.59,
+          "ebitdaInrCrore": null,
+          "grossDebtInrCrore": null,
+          "tl005DebtToEbitda": null,
+          "tl005Side51A": "MISSING_CONSOLIDATED_EBITDA",
+          "fcfInrCrore": 306.27,
+          "sharesExact": 285000000
+        },
+        {
+          "slotId": "TL-IDEA-FY26",
+          "cin": "L32100GJ1996PLC030976",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": true,
+          "revenueInrCrore": 44873.0,
+          "ebitdaInrCrore": 19544.0,
+          "grossDebtInrCrore": 192528.0,
+          "tl005DebtToEbitda": 9.85,
+          "tl005Side51A": "ABOVE_OR_EQ_5_5",
+          "fcfInrCrore": -1791.0,
+          "sharesExact": 108343035001
+        },
+        {
+          "slotId": "TL-TATACOMM-FY26",
+          "cin": "L64200MH1986PLC039266",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": true,
+          "revenueInrCrore": 24802.72,
+          "ebitdaInrCrore": null,
+          "grossDebtInrCrore": null,
+          "tl005DebtToEbitda": null,
+          "tl005Side51A": "MISSING_CONSOLIDATED_EBITDA",
+          "fcfInrCrore": 1474.24,
+          "sharesExact": 285000000
+        },
+        {
+          "slotId": "TL-IDEA-FY23",
+          "cin": "L32100GJ1996PLC030976",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 42177.2,
+          "ebitdaInrCrore": 17128.3,
+          "grossDebtInrCrore": 237766.0,
+          "tl005DebtToEbitda": 13.88,
+          "tl005Side51A": "ABOVE_OR_EQ_5_5",
+          "fcfInrCrore": 7022.6,
+          "sharesExact": 48679689205
+        },
+        {
+          "slotId": "TL-TATACOMM-FY23",
+          "cin": "L64200MH1986PLC039266",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": true,
+          "revenueInrCrore": 17838.26,
+          "ebitdaInrCrore": null,
+          "grossDebtInrCrore": null,
+          "tl005DebtToEbitda": null,
+          "tl005Side51A": "MISSING_CONSOLIDATED_EBITDA",
+          "fcfInrCrore": 2538.54,
+          "sharesExact": 285000000
+        },
+        {
+          "slotId": "TL-IDEA-FY24",
+          "cin": "L32100GJ1996PLC030976",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": false,
+          "revenueInrCrore": 42651.7,
+          "ebitdaInrCrore": 17239.2,
+          "grossDebtInrCrore": 243809.0,
+          "tl005DebtToEbitda": 14.14,
+          "tl005Side51A": "ABOVE_OR_EQ_5_5",
+          "fcfInrCrore": 10498.4,
+          "sharesExact": 50119820375
+        },
+        {
+          "slotId": "TL-TATACOMM-FY24",
+          "cin": "L64200MH1986PLC039266",
+          "dualReadDiffCount": 0,
+          "unitMislabelDefect": true,
+          "revenueInrCrore": 20968.82,
+          "ebitdaInrCrore": null,
+          "grossDebtInrCrore": null,
+          "tl005DebtToEbitda": null,
+          "tl005Side51A": "MISSING_CONSOLIDATED_EBITDA",
+          "fcfInrCrore": 721.92,
+          "sharesExact": 285000000
+        }
+      ],
+      "bhavcopy20261224": {
+        "BHARTIARTL": {
+          "tradeDate": "2026-12-24",
+          "close": 1940.0,
+          "isin": "INE397D01024"
+        },
+        "IDEA": {
+          "tradeDate": "2026-12-24",
+          "close": 10.83,
+          "isin": "INE669E01016"
+        },
+        "TATACOMM": {
+          "tradeDate": "2026-12-24",
+          "close": 1715.2,
+          "isin": "INE151A01013"
+        }
+      },
+      "rawFiles": [
+        {
+          "slotId": "TL-BHARTIARTL-FY22",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-BHARTIARTL-FY22.pdf",
+          "bytes": 15086290,
+          "sha256": "4104629f20a7d009c442132f3337a0417618bd35f39a7bf3293b11b64e81acb1",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY23",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-BHARTIARTL-FY23.pdf",
+          "bytes": 11975535,
+          "sha256": "489fd6f7b8d3d027a241a33641081ef5113560a1934ef7202b21ad9cfe844262",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY24",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-BHARTIARTL-FY24.pdf",
+          "bytes": 23315442,
+          "sha256": "7b35fbd367b874cabdcc92c297d19bbf9ed071ab5991a2fee606e82b8cb681e2",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY25",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-BHARTIARTL-FY25.pdf",
+          "bytes": 20458186,
+          "sha256": "64fb4bc1b52315f95f6547c1654e6ca165ae4e71ec2365fdaf5e446f452a144d",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-BHARTIARTL-FY26",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-BHARTIARTL-FY26.pdf",
+          "bytes": 20123126,
+          "sha256": "b24a90e9e4aad5fd4b325f4643a221e814ece66ca43f77aade475609c16602a2",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-IDEA-FY23",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-IDEA-FY23.pdf",
+          "bytes": 6584081,
+          "sha256": "36943786db3864c41ebb02ba70d2b6dff9e5d17e9f7b2199ec305c74d87f75d4",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-IDEA-FY24",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-IDEA-FY24.pdf",
+          "bytes": 5860221,
+          "sha256": "4452b819cb1f8a9a00039605c59ec8eec74e4e055b2b73e3fd33e6ffdab4bb89",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-IDEA-FY25",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-IDEA-FY25.pdf",
+          "bytes": 4694545,
+          "sha256": "f33568faa6eb977d47c501c8ceb37d628107d4767db27b1da616b158e63b1d53",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-IDEA-FY26",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-IDEA-FY26.pdf",
+          "bytes": 6690752,
+          "sha256": "fa137e78f38b1bf381bf7628f40a4e99abe41fcd6eb3f348fbe975280d9ca15f",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-TATACOMM-FY23",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-TATACOMM-FY23.pdf",
+          "bytes": 10548724,
+          "sha256": "111797bf58a0f518d59718bb27062aa0f59cafdfdcaf001e2558f7238e6314c7",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-TATACOMM-FY24",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-TATACOMM-FY24.pdf",
+          "bytes": 15794441,
+          "sha256": "667cbdbd2c24a448f5b1d8425893efcb46a2ed580867ee0022a9c55835ac6e87",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-TATACOMM-FY25",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-TATACOMM-FY25.pdf",
+          "bytes": 8501227,
+          "sha256": "1aa0605a0351227401abb749a2d7c63fa9612e6a1bbdf9e46cc5aacc6471ec3b",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-TATACOMM-FY26",
+          "kind": "ANNUAL_REPORT",
+          "fileName": "TL-TATACOMM-FY26.pdf",
+          "bytes": 15529093,
+          "sha256": "70597a7883a390a7ce52e4770b6a0c834ee63d93d427d72eda8c9d9f7973c6df",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-PRICE-20220331",
+          "kind": "PRICE_FILE",
+          "fileName": "TL-PRICE-20220331.zip",
+          "bytes": 82161,
+          "sha256": "68cf87ac7f8b8823893a474b38844cf72922c2e5daacf8568dfdff177fab2c4e",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-PRICE-20230331",
+          "kind": "PRICE_FILE",
+          "fileName": "TL-PRICE-20230331.zip",
+          "bytes": 89736,
+          "sha256": "adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-PRICE-20240328",
+          "kind": "PRICE_FILE",
+          "fileName": "TL-PRICE-20240328.zip",
+          "bytes": 102751,
+          "sha256": "dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-PRICE-20250328",
+          "kind": "PRICE_FILE",
+          "fileName": "TL-PRICE-20250328.zip",
+          "bytes": 170152,
+          "sha256": "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        },
+        {
+          "slotId": "TL-PRICE-20260330",
+          "kind": "PRICE_FILE",
+          "fileName": "TL-PRICE-20260330.zip",
+          "bytes": 192223,
+          "sha256": "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+          "branch": "origin/evidence/telecom-intake-raw",
+          "commit": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+          "verified": true
+        }
+      ],
+      "remainingExitCriteria": [
+        "PA sign-off on additive 10x unit-correction addendum for TL-IDEA-FY26 and TL-TATACOMM-FY23..26 (leaving sealed telecom-extraction.json immutable).",
+        "Extract full audited consolidated BS/IS/CF lines (totalEquity, pat, cash, totalAssets, depreciation) from verified raw PDFs to populate V5 periods.csv.",
+        "Pin versioned TL-005 (51-A) opt-in v2.0.0/v3.0.0 config (v1.0.0 remains CONFLICT).",
+        "Resolve TATACOMM consolidated EBITDA absence (standalone-only printed; keep MISSING or document derivation policy)."
+      ]
+    },
+    "energy": {
+      "gate": "GATED_FAIL_CLOSED_PENDING_CUSTODY_AND_PA_RULINGS",
+      "rawCustodyBranch": "origin/evidence/energy-intake-raw",
+      "rawCustodyCommit": "21ef05ddbbe5463297cbf25b007664a0ca47838e",
+      "coreCorpusScript": "iips-platform/scripts/w11-ev-energy-corpus.ts",
+      "coreCorpusDigest": "2d002fc27a1c011b5770e63d12e25e9a6e0b0d645d7b8ae962f06f08b83080a9",
+      "coreCorpusObservations": 13,
+      "coreCorpusVerdict": "READY_FOR_REV9_FREEZE_PENDING_PA_RATIFICATION",
+      "documentBindingVerifiedCount": 9,
+      "documentBindingTotal": 12,
+      "documentBinding": [
+        {
+          "slotId": "NRG-L1-ONG-FY24",
+          "file": "NRG-L1-ONG-FY24.pdf",
+          "bytes": 20060120,
+          "pages": 712,
+          "sha256": "921e5db609ceee07b510abfa40b6d467460d6623eb6c85e68cb7e7db68ad9069",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L1-ONG-FY25",
+          "file": "NRG-L1-ONG-FY25.pdf",
+          "bytes": 6499254,
+          "pages": 684,
+          "sha256": "a7cc5827a0a57d3c4de7e8019ba9567fa2dab88c5d8546e311b3bcddecbf3979",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L1-ONG-FY26",
+          "file": "NRG-L1-ONG-FY26.pdf",
+          "bytes": 16249022,
+          "pages": 684,
+          "sha256": "2b90df7c3c6f459487561666acff9042b84ffb7c0345eec4bb510fb135c30776",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L1B-OIL-FY24",
+          "file": "NRG-L1B-OIL-FY24.pdf",
+          "bytes": 11541783,
+          "pages": 474,
+          "sha256": "89fa0a4e3e246e497c87f219f28a78fa8b66d794a3702db7e5bfae4cb976e2b6",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L1B-OIL-FY25",
+          "file": "NRG-L1B-OIL-FY25.pdf",
+          "bytes": 6535251,
+          "pages": 472,
+          "sha256": "8442e0ea311140d91fce445113bfb519497451f7d10e0488cef223b1f5e5650e",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L1B-OIL-FY26",
+          "file": "NRG-L1B-OIL-FY26.pdf",
+          "bytes": 19897572,
+          "pages": 572,
+          "sha256": "cacdc7d8d8573f47dfa09a498305d166c00aa455efe555df1159aa9914ea5651",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L2A-IOC-FY24",
+          "file": "NRG-L2A-IOC-FY24.pdf",
+          "bytes": 24107110,
+          "pages": 454,
+          "sha256": "3fd606a176f12e068deb104b09337636349e4e5d3ae461abb50dd69326eadd1f",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L2A-IOC-FY25",
+          "file": "NRG-L2A-IOC-FY25.pdf",
+          "bytes": 45935321,
+          "pages": 473,
+          "sha256": "5a69420e99962e99fc950ba16935e3113d0388789cf2870c59263487a614cfc9",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-L2A-IOC-FY26",
+          "file": "NRG-L2A-IOC-FY26.pdf",
+          "bytes": 26278579,
+          "pages": 448,
+          "sha256": "56f42a972957eade2d3c6ef240e38a0bedc9470f62c9c5ab7ddab40d99447221",
+          "matchesManifest": true,
+          "status": "VERIFIED_IN_REMOTE_CUSTODY"
+        },
+        {
+          "slotId": "NRG-BRSR-ONG-FY25",
+          "file": "NRG-BRSR-ONG-FY25.pdf",
+          "expectedBytes": 1185952,
+          "expectedSha256": "23b22b87a3195d54464e960921a0e5ed95c599ae9ec307f3d8dac55096a03519",
+          "status": "MISSING_REMOTE_ON_ENERGY_INTAKE_RAW"
+        },
+        {
+          "slotId": "NRG-AGM-ONG-FY25",
+          "file": "NRG-AGM-ONG-FY25.pdf",
+          "expectedBytes": 287622,
+          "expectedSha256": "966862acf428ce2dbb78a019f46f3197404e16a929b77f6bcf416c623c6fb6a5",
+          "status": "MISSING_REMOTE_ON_ENERGY_INTAKE_RAW"
+        },
+        {
+          "slotId": "NRG-AGM-ONG-FY26",
+          "file": "NRG-AGM-ONG-FY26.pdf",
+          "expectedBytes": 259880,
+          "expectedSha256": "1868c435b35c29a79b8e67c52d1883b7ce6edad956255bdcb0d75257abee7b89",
+          "status": "MISSING_REMOTE_ON_ENERGY_INTAKE_RAW"
+        }
+      ],
+      "lfsPointerStubs": [
+        {
+          "file": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/67184500312.pdf",
+          "pointerBytes": 133,
+          "pointerText": "version https://git-lfs.github.com/spec/v1\noid sha256:483b0fc9dfcde40ebec57ff38c6f8e61828618f8a21e2a81a0119a371135cd17\nsize 17337753"
+        },
+        {
+          "file": "evidence/real-issuer/W11-EV-ENERGY-INTAKE/raw/NRG-L1-ONG-FY21.pdf",
+          "pointerBytes": 134,
+          "pointerText": "version https://git-lfs.github.com/spec/v1\noid sha256:de63e1d302cafe9b4b8e2523e4a612f2376570a97c3774629fad26dea5e0d92d\nsize 256637068"
+        }
+      ],
+      "zeroByteOcrFiles": [
+        "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/OIL-FY21/pages/p376.txt",
+        "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/OIL-FY21/pages/p377.txt",
+        "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/ONG-FY21_probe/p029.txt",
+        "evidence/real-issuer/W11-EV-ENERGY-INTAKE/ocr_blobs/ONG-FY21_probe/p038.txt"
+      ],
+      "quarantinedExcludedSlots": [
+        {
+          "issuer": "Coal India",
+          "ticker": "COALINDIA",
+          "segment": null,
+          "disposition": "REFUSED_FAIL_CLOSED",
+          "reason": "No mining segment in governed enum; PA ruling SS16.575 (no enum change).",
+          "slotsCreated": 0
+        },
+        {
+          "issuer": "Reliance Industries",
+          "ticker": "RELIANCE",
+          "segment": "integrated (hypothesised)",
+          "disposition": "PENDING_PA_DECISION",
+          "reason": "Conglomerate segment governance undecided; no downloads (SS16.575).",
+          "slotsCreated": 0
+        },
+        {
+          "issuer": "GAIL (India)",
+          "ticker": "GAIL",
+          "segment": "midstream (hypothesised)",
+          "disposition": "PENDING_PA_DECISION",
+          "reason": "Slate-expansion decision pending; would activate PNGRB regulatory sidecars. No downloads (SS16.575).",
+          "slotsCreated": 0
+        }
+      ],
+      "bhavcopy20261224": {
+        "ONGC": {
+          "tradeDate": "2026-12-24",
+          "close": 216.54,
+          "isin": "INE213A01029"
+        },
+        "OIL": {
+          "tradeDate": "2026-12-24",
+          "close": 416.3,
+          "isin": "INE274J01014"
+        },
+        "IOC": {
+          "tradeDate": "2026-12-24",
+          "close": 146.69,
+          "isin": "INE242A01010"
+        }
+      },
+      "remainingExitCriteria": [
+        "Hydrate or formally retire the 2 LFS pointer stubs (raw/67184500312.pdf 17.3 MB, raw/NRG-L1-ONG-FY21.pdf 256.6 MB) off-main.",
+        "Attach the 3 missing remote sidecar PDFs (NRG-BRSR-ONG-FY25.pdf, NRG-AGM-ONG-FY25.pdf, NRG-AGM-ONG-FY26.pdf) or formally retire sidecar PDF requirement.",
+        "PA rulings on VOGL/HOEC demerger (2026-05-01), COALINDIA (REFUSED_FAIL_CLOSED), RELIANCE & GAIL (PENDING_PA_DECISION).",
+        "PA rulings on D01 standalone vs PA 037 consolidated ROCE scope, OIL-FY25 RRR (0.94 comparative), and productionGrowth promotion.",
+        "Exclude the 4 zero-byte OCR .txt files (e3b0c442...) and retain liftingCost MISSING x6 without imputation."
+      ]
+    },
+    "banking": {
+      "gate": "BLOCKED_PENDING_AUDITED_FY24_FY26_ANNUAL_REPORTS",
+      "referencePreflight": "evidence/real-issuer/P3A-BANKING-PREFLIGHT-2026-12-25/README.md",
+      "quarterlyPdfsOnMain": 43,
+      "annualReportsInCustody": 0,
+      "requiredAnnualReports": [
+        "HDFCBANK-FY24.pdf",
+        "HDFCBANK-FY25.pdf",
+        "HDFCBANK-FY26.pdf",
+        "ICICIBANK-FY24.pdf",
+        "ICICIBANK-FY25.pdf",
+        "ICICIBANK-FY26.pdf",
+        "SBIN-FY24.pdf",
+        "SBIN-FY25.pdf",
+        "SBIN-FY26.pdf",
+        "AUBANK-FY24.pdf",
+        "AUBANK-FY25.pdf",
+        "AUBANK-FY26.pdf"
+      ],
+      "knownCarryForwardBlockers": [
+        "43/43 blank ContentChecked attestation in intake-manifest.csv",
+        "HDFCBANK Q2FY27 CIN typo L66920MH1994PLC080618 (held at canonical L65920MH1994PLC080618)",
+        "SBIN statutory bank (no MCA CIN; held at IN:EQISIN:INE062A01020)",
+        "evidenceDiagnostics.ts caps exceeded (43 > 32, SBI_Q1FY27 10.26 MiB > 10 MiB, AUBANK 43.43 MiB > 32 MiB)",
+        "5 missing optional PressRelease slots (SBIN x4, HDFCBANK Q1FY27)"
+      ]
+    }
+  }
+}
