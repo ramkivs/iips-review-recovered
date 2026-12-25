@@ -1,0 +1,222 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Materials",
+  "recordedAt": "2026-12-25",
+  "onMainFolder": {
+    "folder": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE",
+    "fileCount": 9,
+    "totalBytes": 163895,
+    "extensions": {
+      ".json": 8,
+      ".md": 1
+    },
+    "lfsPointers": [],
+    "htmlStubs": [],
+    "invalidPdfs": [],
+    "duplicateGroupsCount": 0,
+    "duplicateGroupsSample": {},
+    "smallFileDigests": {
+      "README.md": {
+        "bytes": 14399,
+        "sha256": "sha256:bab0e11f57635816bfb0b89475e92d9b43c7ec84af518f684d342dbe447bd4b7"
+      },
+      "materials-exceptional-items.json": {
+        "bytes": 5064,
+        "sha256": "sha256:e44797ee5eb20bb6f7f012201a82562d37dd0956db8f33293e78dd64d641fdac"
+      },
+      "materials-extraction.json": {
+        "bytes": 79242,
+        "sha256": "sha256:aa8286b967c118dea67115491b1d10990accc988edc80a7e0f50dfa59f735199"
+      },
+      "materials-intake-spec.json": {
+        "bytes": 19467,
+        "sha256": "sha256:b0627e3da3be27941954463123ea92e1bd77c0bb8278422e3627fffadaac0232"
+      },
+      "materials-intake-worksheet.json": {
+        "bytes": 14783,
+        "sha256": "sha256:116fef4bab6fef514804baf4331a5dcbd82e7b325545de10cfe624d23efd524c"
+      },
+      "materials-mm001.json": {
+        "bytes": 9101,
+        "sha256": "sha256:7b002d5e6595959000499417328758f32a759e83a9bad8aa554d97cfa836ccfc"
+      },
+      "materials-operator-manifest.json": {
+        "bytes": 4858,
+        "sha256": "sha256:ebcbcf140843ab9f51d2f3cccef67b600c0ec6ac27781d42dbbce47a25c4d610"
+      },
+      "materials-price-reads.json": {
+        "bytes": 6671,
+        "sha256": "sha256:90fc017897eed5dc7808f4d085f9afd6f90349c66aae5dcef3a892ed51299013"
+      },
+      "materials-series-reads.json": {
+        "bytes": 10310,
+        "sha256": "sha256:e6eb8b0b1455b9b626c45d4c097e5e7b71d52565e1a09882b41188ecae3729c9"
+      }
+    }
+  },
+  "remoteCustodyBranch": {
+    "branch": "evidence/materials-intake-raw",
+    "tipSha": "bbb402215db2e1934435adc257ce3146b59075a2",
+    "scopedPrefix": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/",
+    "scopedBlobCount": 23,
+    "scopedTotalBytes": 323409138,
+    "scopedPdfCount": 17,
+    "scopedHtmlCount": 0,
+    "scopedZipCount": 3,
+    "scopedBlobs": [
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-NATIONALUM-FY24.pdf",
+        "size": 35579333,
+        "gitBlobSha": "c80f60328445d8671108e953ccfcf1c92c7a1ca3"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-NATIONALUM-FY25.pdf",
+        "size": 36073278,
+        "gitBlobSha": "4ed8aa4d74d9ad8eee49ced51d08b42da66acf85"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-NATIONALUM-FY26.pdf",
+        "size": 19731355,
+        "gitBlobSha": "8e24725a28f028161e9a33d5f88a8203844cf9ee"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20240328.zip",
+        "size": 102751,
+        "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20250328.zip",
+        "size": 170152,
+        "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20260330.zip",
+        "size": 192223,
+        "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SAIL-FY24.pdf",
+        "size": 9614945,
+        "gitBlobSha": "9713c757117bcd2b20f5ff6ca93ec55c309b029d"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SAIL-FY25.pdf",
+        "size": 9271779,
+        "gitBlobSha": "efd4884d5621adcde9e3217a1f34b5524dc88b22"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SAIL-FY26.pdf",
+        "size": 11080872,
+        "gitBlobSha": "77f4208d82c86df2453e6613edd8269a91ae205a"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-PINKSHEET.xlsx",
+        "size": 588632,
+        "gitBlobSha": "7230bb7e885df3c326b74ceea8cbdf1ad30b6937"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-WPI.xls",
+        "size": 1339904,
+        "gitBlobSha": "c38c7759a3fb04293bbaa5546ad75c7070ee4b59"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SERIES-WPI.xlsx",
+        "size": 22072,
+        "gitBlobSha": "6f5aaede6b635472fc515ac4ce74dfa7fb627698"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SHREECEM-FY24.pdf",
+        "size": 9472968,
+        "gitBlobSha": "ef92424b97469ef0e1e448050c851c42a210e4af"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SHREECEM-FY25.pdf",
+        "size": 16617915,
+        "gitBlobSha": "528f3caf5f2432f9a307ecd86230d6868a2cf7bf"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-SHREECEM-FY26.pdf",
+        "size": 15627016,
+        "gitBlobSha": "4f2bd1e9f3f60634c32c533f2a73e785644d5d8e"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-TATASTEEL-FY24.pdf",
+        "size": 25690663,
+        "gitBlobSha": "60694061d8cb5b694ee08d2163830985c2df9866"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-TATASTEEL-FY25.pdf",
+        "size": 9137576,
+        "gitBlobSha": "0da05a5d6c9aa14e21f9f4a2bbcbc3cb599bbbd8"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-TATASTEEL-FY26.pdf",
+        "size": 34574951,
+        "gitBlobSha": "dbce1eaf76e7918f81c66f92c1a492155d3f4d46"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-ULTRACEMCO-FY24.pdf",
+        "size": 29791394,
+        "gitBlobSha": "211ae54ecded22849c06c49337bfec1785d3c9eb"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-ULTRACEMCO-FY25.pdf",
+        "size": 18870678,
+        "gitBlobSha": "7bb5fb7c9b73a07d43ee011263d1a5bd7c120045"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-ULTRACEMCO-FY26.pdf",
+        "size": 20670730,
+        "gitBlobSha": "5b0b04533ea53f079ac16ecb99fb0ab517523dee"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-VEDL-FY24.pdf",
+        "size": 2026993,
+        "gitBlobSha": "f5baf6a75080057e1fb28307e839f47ba7da1a91"
+      },
+      {
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-VEDL-FY25.pdf",
+        "size": 17160958,
+        "gitBlobSha": "c526d219b56358ff8af87875af55fad5f3258878"
+      }
+    ]
+  },
+  "operatorManifestAudit": {
+    "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/materials-operator-manifest.json",
+    "sha256": "sha256:ebcbcf140843ab9f51d2f3cccef67b600c0ec6ac27781d42dbbce47a25c4d610",
+    "encodingNote": "UTF-8 with BOM (requires utf-8-sig parsing).",
+    "entryCount": 17,
+    "remoteRawFileCount": 23,
+    "manifestVsRemoteDiscrepancies": [
+      {
+        "file": "MAT-TATASTEEL-FY26.html",
+        "manifestStatus": "MANUAL_PDF_NEEDED",
+        "manifestBytes": 196129,
+        "issue": "ABSENT_FROM_REMOTE_BRANCH_SUPERSEDED_BY_PDF"
+      },
+      {
+        "file": "MAT-NATIONALUM-FY26.pdf",
+        "manifestStatus": "FAILED",
+        "manifestBytes": 0,
+        "remoteBytes": 19731355,
+        "issue": "BYTE_SIZE_MISMATCH"
+      }
+    ],
+    "remoteOnlyUnlistedInOperatorManifest": [
+      "MAT-PRICE-20240328.zip",
+      "MAT-PRICE-20250328.zip",
+      "MAT-PRICE-20260330.zip",
+      "MAT-SERIES-PINKSHEET.xlsx",
+      "MAT-SERIES-WPI.xls",
+      "MAT-SERIES-WPI.xlsx",
+      "MAT-TATASTEEL-FY26.pdf"
+    ]
+  },
+  "findingsAndBlockers": [
+    "MANIFEST-VS-PDF MISMATCHES: materials-operator-manifest.json (UTF-8 BOM, 17 entries) still records MAT-TATASTEEL-FY26.html (Status=MANUAL_PDF_NEEDED, 196,129 B) and MAT-NATIONALUM-FY26.pdf (Status=FAILED, 0 B), whereas evidence/materials-intake-raw (bbb402215db2) holds patched MAT-TATASTEEL-FY26.pdf (34,574,951 B) and MAT-NATIONALUM-FY26.pdf (19,731,355 B).",
+    "UNLISTED REMOTE FILES (8): MAT-TATASTEEL-FY26.pdf, MAT-NATIONALUM-FY26.pdf, MAT-PRICE-{20240328,20250328,20260330}.zip, MAT-SERIES-PINKSHEET.xlsx, MAT-SERIES-WPI.xls (1.34 MiB legacy XLS), and MAT-SERIES-WPI.xlsx (22 KB duplicate-format series).",
+    "VEDL FY26 excluded (four-way demerger effective 2026-05-01). VEDL FY24 is statements-only (2.03 MiB); share count printed rounded in crore (372).",
+    "MM-006 (reserve life) MISSING across all 17 company-years (no exact year count printed).",
+    "Engine drift: registry marks sector.materials v3.0.0 VERIFIED, while app still scores materials with v1.0.0."
+  ]
+}

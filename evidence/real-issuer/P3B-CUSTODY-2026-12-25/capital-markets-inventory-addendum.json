@@ -1,0 +1,503 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Capital Markets",
+  "recordedAt": "2026-12-25",
+  "onMainFolders": {
+    "amc": {
+      "folder": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE",
+      "fileCount": 14,
+      "totalBytes": 180159,
+      "extensions": {
+        ".json": 9,
+        ".txt": 5
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "capital-markets-intake-spec.json": {
+          "bytes": 8662,
+          "sha256": "sha256:5f1c6590cd8ef90ecf6c1b110b14785085dcef3680253d54a13a4c3954baf503"
+        },
+        "freeze-signoff-act.json": {
+          "bytes": 2465,
+          "sha256": "sha256:879bd77cdafb7ee1a629d59783f99402b8b710e62ee5236af24b8601d5355a42"
+        },
+        "hdfcamc-extraction.json": {
+          "bytes": 19896,
+          "sha256": "sha256:80610d787e0e96caf7ae96e7336b07b096695f22c8c883fcc4bd8b835adccab8"
+        },
+        "hdfcamc-freeze-manifest.json": {
+          "bytes": 11746,
+          "sha256": "sha256:af071ca52795c2f860e1a23a6468f8eec9ccdf8ddb689bbe2c4e6a3613d5b673"
+        },
+        "hdfcamc-intake-request.json": {
+          "bytes": 2740,
+          "sha256": "sha256:13c75b24865165e9d24134e42e039f51a0fe4baf73492cf935fdc734d9c29748"
+        },
+        "hdfcamc_fy25ar_extracts.txt": {
+          "bytes": 11944,
+          "sha256": "sha256:7b4fdcec7f0afae315b8c8f4b8908e198883a8c71482a9e3f3591e92d79c0466"
+        },
+        "hdfcamc_fy26_cm_scan.txt": {
+          "bytes": 3402,
+          "sha256": "sha256:38c1f42f15c139a1597fd64bbfc0f6492b57d65970d8869262f908d8c484b21e"
+        },
+        "hdfcamc_fy26_flows_and_fy24_audit.json": {
+          "bytes": 8031,
+          "sha256": "sha256:c7edfba4d6609b47e9c2f94c5a670886d82527ded5d382306e70505cb20c2678"
+        },
+        "hdfcamc_fy26_full_tables.txt": {
+          "bytes": 37859,
+          "sha256": "sha256:b423f5d050e0ec1c3aa88fda500b2b9ac6c0aa552e00aa164f428dd7a0d6a5b2"
+        },
+        "hdfcamc_fy26_mda_62_75.txt": {
+          "bytes": 66834,
+          "sha256": "sha256:68202d13b4e1dc3dba49881541e5bd9c226a1917329900915acb004877e9fab0"
+        },
+        "hdfcamc_fy26_mda_62_75_hits.txt": {
+          "bytes": 84,
+          "sha256": "sha256:a2b77fc6bfe95e428c838efd5376c75697511fc410a9e937d595b429a7aa292c"
+        },
+        "hdfcamc_fy26_remaining_sweep.json": {
+          "bytes": 2359,
+          "sha256": "sha256:e946e488e96d43ca0628ca9d8dc859c9de7f38665dc8ff3f0c941d3fd592a920"
+        },
+        "manifest.json": {
+          "bytes": 954,
+          "sha256": "sha256:79f2fc5ceb29f161d252ecc0bedbeb437ae74a3c5bd34f445b613eeef4a7dc8c"
+        },
+        "raw-push-addendum.json": {
+          "bytes": 3183,
+          "sha256": "sha256:6b9cb7c0ed1a0de4c89364b4a0ef84cb83e9a1f5c2b048d9618fe5715b78b46e"
+        }
+      }
+    },
+    "brokerage": {
+      "folder": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE",
+      "fileCount": 18,
+      "totalBytes": 238936,
+      "extensions": {
+        ".json": 9,
+        ".txt": 9
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "cm-e06-corpus-manifest.json": {
+          "bytes": 21959,
+          "sha256": "sha256:971ee3f935af0db9150d173a61913e6f44f6d91f1210d3a2107e7de2668334c4"
+        },
+        "cm-e06-extraction.json": {
+          "bytes": 20740,
+          "sha256": "sha256:2b71b6115dd2b3d9e94d7250c4cb8979521468c94a850fdefd6988a36ca1788f"
+        },
+        "cm-e06-intake-spec.json": {
+          "bytes": 7197,
+          "sha256": "sha256:5815b3b5673e422d4b357cbb0dd5d51778cf9e814db34357b59f7db7f47614bb"
+        },
+        "cm-e06-intake-worksheet.json": {
+          "bytes": 9017,
+          "sha256": "sha256:f6411e82a1dfb39e0186f99a02e2ab5456bb59f6fc50e2e4c88f6b0408dc4597"
+        },
+        "cm-e06-operator-manifest.json": {
+          "bytes": 3773,
+          "sha256": "sha256:239c004e53aa60d8b210f7e8ff8c9f249b6234e4c3f64ee9f4f6eed11bf86f72"
+        },
+        "cm006-promotion-act.json": {
+          "bytes": 2751,
+          "sha256": "sha256:eced34e23e412822da3d020aad6ce971f8ff3b03be7bb44d6343cf91eaa7a553"
+        },
+        "cme06_angel_fy24_extracts.txt": {
+          "bytes": 11926,
+          "sha256": "sha256:52dc2149583669a80b47cc8c9d1cf5b9b2911066714e4e7a78e6f8b1ed5fcefe"
+        },
+        "cme06_angel_fy25_extracts.txt": {
+          "bytes": 18490,
+          "sha256": "sha256:f2dc42293f0b86783d057791ae879d76e00006158890cad397076232bfba4f03"
+        },
+        "cme06_angel_fy26_extracts.txt": {
+          "bytes": 21233,
+          "sha256": "sha256:43457f76563ed6ab7e78a3f9c3b58ce34f1d49fdb167e6af0d96f583ed0c7ede"
+        },
+        "cme06_motilal_fy24_extracts.txt": {
+          "bytes": 14620,
+          "sha256": "sha256:37b4a08923d4ad35f5e7039f1cc8bf999c7441e1793e0f4fb22b3724d8918bcc"
+        },
+        "cme06_motilal_fy25_extracts.txt": {
+          "bytes": 15269,
+          "sha256": "sha256:af70ca4c90c98912faa81343003a53a02f7116404e7d411317136cda2f99d58f"
+        },
+        "cme06_motilal_fy26_extracts.txt": {
+          "bytes": 20085,
+          "sha256": "sha256:0cdac6e00fe19e5dc95fe130213ffaf830f99b5a69f99c675a72cc396d61fe28"
+        },
+        "cme06_nuvama_25_extracts.txt": {
+          "bytes": 20476,
+          "sha256": "sha256:0c8690a5d286d4aeaefddec151c90bc847009d79563c463da6e1bd159de491f3"
+        },
+        "cme06_nuvama_26_extracts.txt": {
+          "bytes": 18718,
+          "sha256": "sha256:ac2eb357b1b6c13cae1849c5032ab877396fd38acfb0314163fbe8f12a364cd8"
+        },
+        "cme06_nuvama_fy24_extracts.txt": {
+          "bytes": 18592,
+          "sha256": "sha256:671daed9c2fab6561715bf2472f9a7dd9fb228e89ece608fd980be3a2388e1f7"
+        },
+        "freeze-signoff-act.json": {
+          "bytes": 4394,
+          "sha256": "sha256:b35240c305108bdf2de7cd63632203330ca053a1f15e440deed6bb123e1dd129"
+        },
+        "raw-push-addendum-nuvama-completion.json": {
+          "bytes": 1850,
+          "sha256": "sha256:e6c9d503bb1777af3d747b414be337ed058ee3899265070ab78b724ad68dcb01"
+        },
+        "raw-push-addendum.json": {
+          "bytes": 7846,
+          "sha256": "sha256:508e4dfe7124a512aea231dc1895bd040825cb0eab3beaddfb31affed4c0b4db"
+        }
+      }
+    },
+    "cm006Screen": {
+      "folder": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-CM006-SCREEN-INTAKE",
+      "fileCount": 5,
+      "totalBytes": 39144,
+      "extensions": {
+        ".json": 4,
+        ".md": 1
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "cm002-basis-extension-act.json": {
+          "bytes": 2379,
+          "sha256": "sha256:e2d85851fd288330b1ff90c229c88bd4aac0a737360bb527bafd93bc8ac11763"
+        },
+        "cm006-basis-ruling-act.json": {
+          "bytes": 2097,
+          "sha256": "sha256:9971b584716440eb61a4ff5942dcfd07a9557271a6d0ff6d13fb24239edc2662"
+        },
+        "cm006-screen-extraction.json": {
+          "bytes": 21153,
+          "sha256": "sha256:bc939ed4030c1042e984671d47977d70e9b252b5b4e318a608d10503660f03fc"
+        },
+        "cm006-screen-intake-spec.json": {
+          "bytes": 8634,
+          "sha256": "sha256:9e3d497f804fbe798e83cba9128c9707a456c1740e3dfad3bccba0b0ac57982d"
+        },
+        "cm006-screen-worksheet.md": {
+          "bytes": 4881,
+          "sha256": "sha256:b4607020c2a2a11a1183636d5aad80c5cc15d01dd63d9dba891e3fa0b42435e4"
+        }
+      }
+    },
+    "ev3": {
+      "folder": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE",
+      "fileCount": 25,
+      "totalBytes": 149114,
+      "extensions": {
+        ".json": 10,
+        ".txt": 15
+      },
+      "lfsPointers": [],
+      "htmlStubs": [],
+      "invalidPdfs": [],
+      "duplicateGroupsCount": 0,
+      "duplicateGroupsSample": {},
+      "smallFileDigests": {
+        "ev3-corpus-manifest.json": {
+          "bytes": 21033,
+          "sha256": "sha256:efec8d05892a9c9fa60553db7ef0e81a6031a41d27321110dcf7e11e25a25244"
+        },
+        "ev3-extraction.json": {
+          "bytes": 14507,
+          "sha256": "sha256:8a960af078ac66211b77505ecf2600089c5e77861c8d32234127378fa2fee450"
+        },
+        "ev3-intake-spec.json": {
+          "bytes": 5258,
+          "sha256": "sha256:85050369beb70067cea8a82fec71a3cb72767cbf56105036a3ce8b2f0c303cd4"
+        },
+        "ev3-intake-worksheet.json": {
+          "bytes": 22281,
+          "sha256": "sha256:99d5fcaf10c2aeec82d0238a3305160d32e3a7bba501f5dd207f5c31cff3948e"
+        },
+        "ev3-operator-manifest.json": {
+          "bytes": 4430,
+          "sha256": "sha256:636bd4a07492d97e8b37eaac1a3dd884e267d54baec79bf9cc80961c7cfc568f"
+        },
+        "ev3-topup-extraction.json": {
+          "bytes": 39354,
+          "sha256": "sha256:3fd1b2b92fed1b02d2b35fc5b73216baca1011eece705dac996281b96a5706ee"
+        },
+        "ev3-topup-mandate.json": {
+          "bytes": 3711,
+          "sha256": "sha256:5b22588f50f357a675db7ee850e4421f0d3025b0f20154141f0ffbc90f662878"
+        },
+        "ev3_axisamc_fy24_extracts.txt": {
+          "bytes": 1791,
+          "sha256": "sha256:49f1cafb68c5e5993b9ff57a64ccaee9d66bbeb09703cdb6e23b171718bf255f"
+        },
+        "ev3_axisamc_fy25_extracts.txt": {
+          "bytes": 2241,
+          "sha256": "sha256:5b6381f85962fb571941ec1e803065dff9ab70f2a31a24c24590772483e3802b"
+        },
+        "ev3_axisamc_fy26_extracts.txt": {
+          "bytes": 1000,
+          "sha256": "sha256:761808b08d4c37df81690579ec971260c8261b7f8002496cab9b95738edc7a19"
+        },
+        "ev3_barodabnp_fy24_extracts.txt": {
+          "bytes": 381,
+          "sha256": "sha256:12a4811127ac78a22d46592aeca09f6cb4b4cfd81fce534a588a060213a23cc4"
+        },
+        "ev3_barodabnp_fy25_extracts.txt": {
+          "bytes": 1861,
+          "sha256": "sha256:d3c91db31c39f85f14507f80d1e58d8ce808396f2ef848548ee6a20b82ad59cf"
+        },
+        "ev3_barodabnp_fy26_extracts.txt": {
+          "bytes": 1872,
+          "sha256": "sha256:354507d1117088e8ef736b0219ec83d5143a1b0e8ccb75b1b3ef6f36aa361364"
+        },
+        "ev3_kotakamc_fy24_extracts.txt": {
+          "bytes": 1017,
+          "sha256": "sha256:8c0ea6f18095168d1e14e796ecc33f93052e66efd91c8bda9e549e5c172789ad"
+        },
+        "ev3_kotakamc_fy25_extracts.txt": {
+          "bytes": 2526,
+          "sha256": "sha256:946c9a0b1dcd7f38995fd063bbef0e282267666c9d444aad51cd78c449a176b8"
+        },
+        "ev3_kotakamc_fy26_extracts.txt": {
+          "bytes": 2219,
+          "sha256": "sha256:0b99b22f91222c082b4f3355bee109c4d3f63719a9e7123dc99bb69bcb14ef2b"
+        },
+        "ev3_sundaramamc_fy24_extracts.txt": {
+          "bytes": 1884,
+          "sha256": "sha256:5b16c7fcb4517d7ae94cb230c95819a19a6d7c18493ef9544fa7c9cab41cf9b3"
+        },
+        "ev3_sundaramamc_fy25_extracts.txt": {
+          "bytes": 1920,
+          "sha256": "sha256:00f3d35d7db8aa80f2802a535757bd15fa520415fa5f0803a5118e568a09266e"
+        },
+        "ev3_sundaramamc_fy26_extracts.txt": {
+          "bytes": 1916,
+          "sha256": "sha256:1cbd58a17b2233d9a0e09fb1d264a89e9c90fd060eaf9fbf3a29b1e2b612b421"
+        },
+        "ev3_tataamc_fy24_extracts.txt": {
+          "bytes": 344,
+          "sha256": "sha256:bbd1dc05da23095bace22bc931d93ec1e4917dd67080c8e744ca98a3bfce8700"
+        },
+        "ev3_tataamc_fy25_extracts.txt": {
+          "bytes": 247,
+          "sha256": "sha256:e6a2388a06b1007df536d9acfaaee51bba05af0f4c122e363ede0edbb366fec7"
+        },
+        "ev3_tataamc_fy26_extracts.txt": {
+          "bytes": 2275,
+          "sha256": "sha256:5317e8a3bb617eb24998d71012fbd92ff608a47d47afd6eea3ff04b1da4a0a76"
+        },
+        "freeze-signoff-act.json": {
+          "bytes": 4906,
+          "sha256": "sha256:a7df6874e327d838126aacbcda7d4afa55c9957e6418ae851f91677725df5d86"
+        },
+        "raw-push-addendum-completion.json": {
+          "bytes": 1919,
+          "sha256": "sha256:bc62ddff591fb2af82219c0df4e273d1b8c388e0f8c0a8d66a446889ce0c0a06"
+        },
+        "raw-push-addendum.json": {
+          "bytes": 8221,
+          "sha256": "sha256:6757e071c73d34a2a7b54f8d3640a39c909b9e8d5f646f168947641b4e968d31"
+        }
+      }
+    }
+  },
+  "remoteCustodyBranches": {
+    "amc": {
+      "branch": "evidence/capital-markets-amc-raw",
+      "tipSha": "c30f7475e3e129a16f67f4b09af9875a75417ed5",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/",
+      "scopedBlobCount": 3,
+      "scopedTotalBytes": 38254533,
+      "scopedPdfCount": 2,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 0,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2024_2025.pdf",
+          "size": 6541417,
+          "gitBlobSha": "4d34325962282e0c530acc9fb06bb1c059d08452"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/HDFCAMC_AR_2025_2026.pdf",
+          "size": 31712136,
+          "gitBlobSha": "25c8ffece3d2c38f3b18e2a71432359362278569"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-INTAKE/raw/manifest.json",
+          "size": 980,
+          "gitBlobSha": "e035266065b1e9966308b865db6fe289ff6adbab"
+        }
+      ]
+    },
+    "brokerage": {
+      "branch": "evidence/capital-markets-e06-raw",
+      "tipSha": "f9448fac5b3e808021775341c6fb96ba353ce56d",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/",
+      "scopedBlobCount": 9,
+      "scopedTotalBytes": 117473917,
+      "scopedPdfCount": 9,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 0,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY24.pdf",
+          "size": 9279535,
+          "gitBlobSha": "37fd3f72c7188e54d069acf0975d4a7f857cb3b6"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY25.pdf",
+          "size": 21507927,
+          "gitBlobSha": "e2b50145e8d757ea77316b5a098b0acc017cbb0b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/ANGELONE_FY26.pdf",
+          "size": 9386010,
+          "gitBlobSha": "7cdf72e77107915883ddeb8da157bd007bb5be4e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY24.pdf",
+          "size": 17504678,
+          "gitBlobSha": "d09fdac711cd45551df4b219386e1abeedbfe946"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY25.pdf",
+          "size": 19266091,
+          "gitBlobSha": "4c921c91bdba091be9e00fc7559df5b2a0139278"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/MOTILALOFS_FY26.pdf",
+          "size": 8195250,
+          "gitBlobSha": "acf43178a777e11fdf58a37cff6efd8ffa429602"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/NUVAMA_FY24.pdf",
+          "size": 14121215,
+          "gitBlobSha": "bf2e3dc6e1584c41b89dceccbbd21fb93453cc5f"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/Nuvama-Annual-Report-FY-24-25-1.pdf",
+          "size": 7989852,
+          "gitBlobSha": "3cccb64aad9231b2542f8e1655f7e573ab49738c"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-BROKERAGE-INTAKE/raw/SEAnnualReport.pdf",
+          "size": 10223359,
+          "gitBlobSha": "685afe2e7278f6d4394b61be0086eda4c131d383"
+        }
+      ]
+    },
+    "ev3": {
+      "branch": "evidence/capital-markets-ev3-raw",
+      "tipSha": "771f14e85c7832497de8f3bb43e6424c8a0648d6",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/",
+      "scopedBlobCount": 16,
+      "scopedTotalBytes": 151731827,
+      "scopedPdfCount": 16,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 0,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY24.pdf",
+          "size": 2145467,
+          "gitBlobSha": "f1509157c91569a831cafa3ae234a3ba3dea8c01"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY25.pdf",
+          "size": 5538498,
+          "gitBlobSha": "bb63b9cfd883229481b77cf4160def7c1bd19829"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/AXISAMC_FY26.pdf",
+          "size": 18149793,
+          "gitBlobSha": "55ee6fc1b22eab607c9d5fe041d48a7b33354869"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY24.pdf",
+          "size": 4310917,
+          "gitBlobSha": "38e010b30e5eb78fc2c475c31da3d8a45079ad12"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY25.pdf",
+          "size": 19872522,
+          "gitBlobSha": "87c738cf33865a8b231c76171f4caf59b763322b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/BARODABNP_FY26.pdf",
+          "size": 22315850,
+          "gitBlobSha": "efea2256ddb87e6ad659b85a069da5da32d09d8b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY 2025-26.pdf",
+          "size": 992866,
+          "gitBlobSha": "8eeed3e56a4e3dcd74dbbd36a6d0fd52ecd8b355"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY24.pdf",
+          "size": 713298,
+          "gitBlobSha": "3e187375e3499590ee016d2b3eff482deae79b1d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY25.pdf",
+          "size": 740862,
+          "gitBlobSha": "c05d75ed51b99d6e4938ce3c1655bf70c83bc3a6"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/KOTAKAMC_FY26.pdf",
+          "size": 11729303,
+          "gitBlobSha": "1fc72c8e2905a85599b75a024152c2751b15e04c"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY24.pdf",
+          "size": 776899,
+          "gitBlobSha": "e41c78708aae7b1d56a42c04eaea74770d2028ea"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY25.pdf",
+          "size": 776025,
+          "gitBlobSha": "7d457d4b7f32dcf1ace0bd5c37cb2e5667f67505"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/SUNDARAMAMC_FY26.pdf",
+          "size": 944460,
+          "gitBlobSha": "d0ab50ba49d987643dcfbc965f111ac7e6a04bdf"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY24.pdf",
+          "size": 5142361,
+          "gitBlobSha": "8ae851ca185df783d7f54a4ca3053844fc8c2e3e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY25.pdf",
+          "size": 4694812,
+          "gitBlobSha": "47facf2258b5fb4e405b37b02d6c3297d7164f29"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-CAPITAL-MARKETS-EV3-INTAKE/raw/TATAAMC_FY26.pdf",
+          "size": 52887894,
+          "gitBlobSha": "7a9d07b120b056d24c01bb615f3aa8e1fb9716f3"
+        }
+      ]
+    }
+  },
+  "findingsAndBlockers": [
+    "AMC: HDFCAMC freeze manifest status = ASSEMBLED_AWAITING_PA_FINAL_SIGN_OFF (2 PDFs, 36.48 MiB on remote branch).",
+    "Brokerage (E06): 9/9 PDFs (ANGELONE, MOTILALOFS, NUVAMA FY24-FY26; 112.03 MiB); unnormalized filenames Nuvama-Annual-Report-FY-24-25-1.pdf and SEAnnualReport.pdf (Nuvama FY26). CM-001/CM-002 NOT_APPLICABLE x9 (renormalised to CM-006). GROWW inactive backup; 360ONE quarantined pending governance.",
+    "EV3 (5 AMCs): 16 PDFs (144.70 MiB) for 15 issuer-years \u2014 contains BOTH KOTAKAMC_FY 2025-26.pdf (992,866 B) AND KOTAKAMC_FY26.pdf (11,729,303 B) \u2014 verify which file is authoritative and avoid double-counting.",
+    "Freeze status: brokerage and EV3 sealed awaiting PA freeze decision; no raw PDFs on main."
+  ]
+}

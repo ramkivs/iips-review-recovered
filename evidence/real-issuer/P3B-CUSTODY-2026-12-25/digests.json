@@ -1,0 +1,125 @@
+{
+  "schema": "P3B-CUSTODY-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "Option C \u2014 Wave 3B Read-Only Custody Audit",
+  "baseCommit": "21f6933e78355cee8ba4509fdfbba31ceeae03a0",
+  "remoteBranchTips": {
+    "evidence/capital-markets-amc-raw": "c30f7475e3e129a16f67f4b09af9875a75417ed5",
+    "evidence/capital-markets-e06-raw": "f9448fac5b3e808021775341c6fb96ba353ce56d",
+    "evidence/capital-markets-ev3-raw": "771f14e85c7832497de8f3bb43e6424c8a0648d6",
+    "evidence/energy-intake-raw": "21ef05ddbbe5463297cbf25b007664a0ca47838e",
+    "evidence/industrials-intake-raw": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
+    "evidence/insurance-life-intake-raw": "9b577559285125db523c09e03fd8ffccaf02b934",
+    "evidence/insurance-nonlife-intake-raw": "99b26c2c8abbd2c5ae489be210e1a693c34eb33d",
+    "evidence/materials-intake-raw": "bbb402215db2e1934435adc257ce3146b59075a2",
+    "evidence/technology-intake-raw": "d4a6f5d386fbc58193c33be4f696265964860771",
+    "evidence/telecom-ev1-intake": "65e1b973ad5e09b53322bee860380d3c9d32c9af",
+    "evidence/telecom-intake-raw": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+    "evidence/utilities-intake-raw": "24e2d4504421d2a161d98dcb5e43ef049ad1de85"
+  },
+  "sharedDuplicateBhavcopyZips": {
+    "5794b463895cf5b9755dc7a94e3c99823f812b2d": [
+      {
+        "branch": "evidence/materials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20240328.zip",
+        "bytes": 102751
+      },
+      {
+        "branch": "evidence/telecom-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20240328.zip",
+        "bytes": 102751
+      },
+      {
+        "branch": "evidence/technology-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20240328.zip",
+        "bytes": 102751
+      },
+      {
+        "branch": "evidence/industrials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv.zip",
+        "bytes": 102751
+      }
+    ],
+    "b1521871886f8039c18823313131e86175cfca4e": [
+      {
+        "branch": "evidence/materials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20250328.zip",
+        "bytes": 170152
+      },
+      {
+        "branch": "evidence/telecom-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20250328.zip",
+        "bytes": 170152
+      },
+      {
+        "branch": "evidence/technology-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20250328.zip",
+        "bytes": 170152
+      },
+      {
+        "branch": "evidence/industrials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+        "bytes": 170152
+      }
+    ],
+    "cb288b5cf041ad1d57374b7801d6d311fd123590": [
+      {
+        "branch": "evidence/materials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20260330.zip",
+        "bytes": 192223
+      },
+      {
+        "branch": "evidence/telecom-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20260330.zip",
+        "bytes": 192223
+      },
+      {
+        "branch": "evidence/technology-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20260330.zip",
+        "bytes": 192223
+      },
+      {
+        "branch": "evidence/industrials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+        "bytes": 192223
+      }
+    ],
+    "199cd202c6817faf10bbc79f55703e9ffd4c11dc": [
+      {
+        "branch": "evidence/telecom-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20230331.zip",
+        "bytes": 89736
+      },
+      {
+        "branch": "evidence/industrials-intake-raw",
+        "path": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv.zip",
+        "bytes": 89736
+      }
+    ]
+  },
+  "keyBlockersSummary": {
+    "energyLfsPointerStubsOnMain": [
+      "raw/67184500312.pdf (133B)",
+      "raw/NRG-L1-ONG-FY21.pdf (134B)"
+    ],
+    "energyVoglCustodyHold": "NRG-L1C-VOGL-FY26 FAIL_CUSTODY_HOLD",
+    "energyOcrDuplicateEmptyTxtCount": 4,
+    "materialsManifestVsRemoteMismatches": 2,
+    "materialsManifestBomEncoded": true,
+    "capitalMarketsEv3ExtraKotakFy26Pdf": true,
+    "telecomTl005OptInV2Only": true,
+    "telecomAcceptanceSuiteMissing": true,
+    "utilitiesBrsrNonFinancialFile": "UTL-BRSR-TOR-FY25.pdf",
+    "technologyHtmlPressReleasesCount": 3
+  },
+  "addendaFiles": {
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/capital-markets-inventory-addendum.json": "sha256:afa8a7d7284a891f05e6ef5fd2b8b915592918c7e448ee28a8261d320fa5efdc",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/energy-inventory-addendum.json": "sha256:bf2a9ec561721e20dccee558b0f9406b5a8fb224c0316827fac0a223e987f685",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/insurance-inventory-addendum.json": "sha256:aa57a32cd7aadd211fe095b19e81ecbdd616fead98868795ccfbabbc548ffd4b",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/materials-inventory-addendum.json": "sha256:bc2bfa21baf252d3d72455b708551be526c55f159c143c72b3cf05969e915774",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json": "sha256:5c52560d36c9853383085cb5ed32b2fe92f674ccd7f33d246c10418d4f2ae096",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/utilities-inventory-addendum.json": "sha256:a1e46e89910a6c4c7b5515233503ae041ed2f63be8f66347b8d6a301c00a9147",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/deeper-holdings-addendum.json": "sha256:8e2e1e956c1a85514136298748d6c4e9b0fe5b367fe5b8ff838983c026fbcf63",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/README.md": "sha256:5da86b2318e74ada5666e4e10989f9275c0588bfe3043093a200267b0cfaa204"
+  }
+}

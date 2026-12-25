@@ -1,0 +1,154 @@
+{
+  "schema": "P3B-SECTOR-INVENTORY-ADDENDUM/1",
+  "sector": "Telecom",
+  "recordedAt": "2026-12-25",
+  "onMainFolder": {
+    "folder": "evidence/real-issuer/W11-EV-TELECOM-INTAKE",
+    "fileCount": 4,
+    "totalBytes": 104251,
+    "extensions": {
+      ".json": 3,
+      ".md": 1
+    },
+    "lfsPointers": [],
+    "htmlStubs": [],
+    "invalidPdfs": [],
+    "duplicateGroupsCount": 0,
+    "duplicateGroupsSample": {},
+    "smallFileDigests": {
+      "README.md": {
+        "bytes": 6547,
+        "sha256": "sha256:c63133d760dc07f60b7f69fb626859f3134a8fdd6830a05be46e4e5727128ba0"
+      },
+      "telecom-extraction.json": {
+        "bytes": 79911,
+        "sha256": "sha256:ce0f8b9815a082fc3c682c37b100961d2ed3b6863e0b4364632516c7e6c39466"
+      },
+      "telecom-intake-spec.json": {
+        "bytes": 9590,
+        "sha256": "sha256:ddb9b14587220d29626f0f2684cea0d8d8d3e2f94e45f3f5360d25ae1520d635"
+      },
+      "telecom-intake-worksheet.json": {
+        "bytes": 8203,
+        "sha256": "sha256:29fe339f72dedcd89df6efae2c4f707d7241a75ffd3913992b92e78316089963"
+      }
+    }
+  },
+  "remoteCustodyBranches": {
+    "intakeRaw": {
+      "branch": "evidence/telecom-intake-raw",
+      "tipSha": "fb5afa5a066bd4c88d89fbe332da46a6c9cc7503",
+      "scopedPrefix": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/",
+      "scopedBlobCount": 18,
+      "scopedTotalBytes": 165798686,
+      "scopedPdfCount": 13,
+      "scopedHtmlCount": 0,
+      "scopedZipCount": 5,
+      "scopedBlobs": [
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-BHARTIARTL-FY22.pdf",
+          "size": 15086290,
+          "gitBlobSha": "9d809b5d411f157048c3c116153bec8308260c31"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-BHARTIARTL-FY23.pdf",
+          "size": 11975535,
+          "gitBlobSha": "2022721cac5c60bf61df6c5d0fdd5b0ba388200b"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-BHARTIARTL-FY24.pdf",
+          "size": 23315442,
+          "gitBlobSha": "b5738811dcf1b0cb173c7f138449d36acd1bf66d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-BHARTIARTL-FY25.pdf",
+          "size": 20458186,
+          "gitBlobSha": "b7cd8bce7f34d5d68e6cb145252d8343c7e529eb"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-BHARTIARTL-FY26.pdf",
+          "size": 20123126,
+          "gitBlobSha": "7f3fe1b2b8bfec3e915b5774d67e9d045305c355"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-IDEA-FY23.pdf",
+          "size": 6584081,
+          "gitBlobSha": "8ce999303895b00418b3adc3a76346109ee160f8"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-IDEA-FY24.pdf",
+          "size": 5860221,
+          "gitBlobSha": "f15f0bc39f93da4eaab85819b27fa23b1b76b58a"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-IDEA-FY25.pdf",
+          "size": 4694545,
+          "gitBlobSha": "04bf4322f1d2fde7e10f5bcc95084c7651197e47"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-IDEA-FY26.pdf",
+          "size": 6690752,
+          "gitBlobSha": "0ed8263a5779486fe306d3837ede384bac130afa"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20220331.zip",
+          "size": 82161,
+          "gitBlobSha": "d56697e1b96c244b250104e043c4feb8a036ffdd"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20230331.zip",
+          "size": 89736,
+          "gitBlobSha": "199cd202c6817faf10bbc79f55703e9ffd4c11dc"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20240328.zip",
+          "size": 102751,
+          "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20250328.zip",
+          "size": 170152,
+          "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20260330.zip",
+          "size": 192223,
+          "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-TATACOMM-FY23.pdf",
+          "size": 10548724,
+          "gitBlobSha": "4754a1e5ee79bec34eca5c983821cc6b33e3b609"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-TATACOMM-FY24.pdf",
+          "size": 15794441,
+          "gitBlobSha": "b6ec97f287d72b6544be94c02e350a9680399820"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-TATACOMM-FY25.pdf",
+          "size": 8501227,
+          "gitBlobSha": "4f5ef4f673d72ecaf3f3af7eea36065e2fdb96a6"
+        },
+        {
+          "path": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-TATACOMM-FY26.pdf",
+          "size": 15529093,
+          "gitBlobSha": "189874e3efe6240ae3580e87ee9b1d9ed1cf7660"
+        }
+      ]
+    },
+    "ev1IntakeNote": {
+      "branch": "evidence/telecom-ev1-intake",
+      "tipSha": "65e1b973ad5e09b53322bee860380d3c9d32c9af",
+      "note": "Contains W10/W11 telecom docs and artifacts (130 matching paths), zero raw PDFs under W11-EV-TELECOM-EV1*."
+    }
+  },
+  "findingsAndBlockers": [
+    "RAW CORPUS ON REMOTE BRANCH: 18 files (13 PDFs + 5 bhavcopy ZIPs, 158.12 MiB) for BHARTIARTL (FY22-FY26), IDEA (FY23-FY26), TATACOMM (FY23-FY26).",
+    "SCHEMA / POLICY GATE (TL-005 Debt/EBITDA): PA-B4-CAL-051 Candidate 51-A (uniform >=5.5x leverage alert) is opt-in v2.0.0 ONLY; v1.0.0 retains TL-005=CONFLICT. IDEA is load-bearing for the >=5.5x branch and requires all four W07 gross-debt components.",
+    "MISSING ACCEPTANCE SUITE: sector.telecom has NO tests/regression/telecom-acceptance.test.ts (W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md); state is 0 GREEN / 5 AMBER / 3 RED (TL-002, TL-005, TL-007; TL-007 removed from v3.0.0 scored path).",
+    "ZERO-NA GUARD: v3.0.0 refuses NOT_APPLICABLE (unauthorized-na-field); absent fields must remain MISSING.",
+    "ON-MAIN README STALE: W11-EV-TELECOM-INTAKE/README.md still reads \"proposed, 2026-12-23 \u2014 nothing is downloaded\", even though evidence/telecom-intake-raw (fb5afa5a066b) already carries 18 raw files.",
+    "V5/V6 NOTE: verify V5 dataset grammar support for Telecom operating metrics before admitting any Telecom V5 candidate."
+  ]
+}
