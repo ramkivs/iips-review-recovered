@@ -1,0 +1,131 @@
+{
+  "schema_version": "issuer-disclosure-map.v1",
+  "purpose": "Offline research leads only; not candidate admission, calibration, scoring or routing.",
+  "entries": [
+    {
+      "issuer": "SBI",
+      "field": "casa",
+      "quarter": "Q3FY26",
+      "period_end": "2025-12-31",
+      "reported_value": "39.13",
+      "unit": "PERCENT",
+      "denominator_basis": "domestic_deposits",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q3FY26_2025-12-31/SBI_Q3FY26_Presentation.pdf",
+        "sha256": "7d1ecfaff77a7b3fde25dc62bd5665973add62e494779ca7b84dfabcc8b4f4e1",
+        "physical_page": 13,
+        "supporting_physical_pages": []
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "Share of domestic deposits; excludes foreign-office deposits from the disclosed denominator. Not interchangeable with total deposits."
+    },
+    {
+      "issuer": "SBI",
+      "field": "casa",
+      "quarter": "Q4FY26",
+      "period_end": "2026-03-31",
+      "reported_value": "39.46",
+      "unit": "PERCENT",
+      "denominator_basis": "domestic_deposits",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q4FY26_2026-03-31/SBI_Q4FY26_Presentation.pdf",
+        "sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "physical_page": 14,
+        "supporting_physical_pages": []
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "Share of domestic deposits; excludes foreign-office deposits from the disclosed denominator. Not interchangeable with total deposits."
+    },
+    {
+      "issuer": "SBI",
+      "field": "casa",
+      "quarter": "Q1FY27",
+      "period_end": "2026-06-30",
+      "reported_value": "39.24",
+      "unit": "PERCENT",
+      "denominator_basis": "domestic_deposits",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q1FY27_2026-06-30/SBI_Q1FY27_Presentation.pdf",
+        "sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "physical_page": 14,
+        "supporting_physical_pages": []
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "Share of domestic deposits; excludes foreign-office deposits from the disclosed denominator. Not interchangeable with total deposits."
+    },
+    {
+      "issuer": "SBI",
+      "field": "casa",
+      "quarter": "Q2FY27",
+      "period_end": "2026-09-30",
+      "reported_value": "38.32",
+      "unit": "PERCENT",
+      "denominator_basis": "domestic_deposits",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
+        "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "physical_page": 14,
+        "supporting_physical_pages": []
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "Share of domestic deposits; excludes foreign-office deposits from the disclosed denominator. Not interchangeable with total deposits."
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "field": "casa",
+      "quarter": "Q1FY27",
+      "period_end": "2026-06-30",
+      "reported_value": "32",
+      "unit": "PERCENT",
+      "denominator_basis": "unconfirmed",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Presentation.pdf",
+        "sha256": "5bece3e8d330c0f75ee4ab36d82a5af90b456d389fa881c30a6573d4fbc91e5e",
+        "physical_page": 9,
+        "supporting_physical_pages": [
+          14
+        ]
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "CASA percentage shown for June; denominator not explicitly established at the cited page. The nearby retail/wholesale chart is an average, not a CASA ratio."
+    },
+    {
+      "issuer": "AU_SFB",
+      "field": "casa",
+      "quarter": "Q3FY26",
+      "period_end": "2025-12-31",
+      "reported_value": "28.9",
+      "unit": "PERCENT",
+      "denominator_basis": "total_deposits_candidate",
+      "scope": "unconfirmed",
+      "inventory_status": "AMBIGUOUS",
+      "promotion_eligible": false,
+      "source": {
+        "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_Presentation.pdf",
+        "sha256": "3541c4ba08a9a4f187e35f0911a1f77d26d8a0921f4f1b2905b7d2b46f02316e",
+        "physical_page": 34,
+        "supporting_physical_pages": [
+          5,
+          12
+        ]
+      },
+      "provenance_status": "UNVERIFIED_SOURCE_AUTHENTICITY_AND_PUBLICATION",
+      "basis_note": "Deposit book snapshot reports CASA share alongside total deposits; pp5 and 12 say approximately 29%. Denominator, scope and provenance require confirmation."
+    }
+  ]
+}
