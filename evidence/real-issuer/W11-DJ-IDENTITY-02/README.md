@@ -42,3 +42,28 @@ this bundle was reconstructed from memory of what those pages are believed to co
 A person or process with egress to `lei.bloomberg.com`, `api.gleif.org` or the IHCL investor site must download
 the record and place it under `sources/` with its URL, retrieval date and SHA-256. The manifest field
 `issuer.leiVerifiedBy` names whoever performs that act. It was not performed here, and it is not back-filled.
+
+## Owner-approved provenance distinction (subsequent documentation)
+
+The statements above preserve the original `2026-12-04` review snapshot, including its unreachable-source and
+`NOT VERIFIED` language; they must not be read as denying the later archive. The intake manifest's issuer block
+retains its historical Bloomberg URL, `2026-12-04` date and operator-supplied, not-independently-retrieved
+attribution. The identity record's `governedIdentity.issuer` instead describes the later `2026-12-07` GLEIF
+Golden Copy archive and `W11-DJ-IDENTITY-04` attribution. Both refer to LEI `33580076CH5SBY5HWA22`; these are
+separately recorded provenance claims, not a silent update to the historical manifest.
+
+The archived record is `sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json` (3,094 bytes;
+SHA-256 `a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914`). Its registry fields identify
+managing LOU `335800FVH4MOKZS9VH40` and registered/validated CIN `L74999MH1902PLC000183`. The record publishes
+the LOU's validation assertion; it is not independent MCA verification or independent corroboration of Bloomberg.
+`sources/gleif/custody.json` describes operator acquisition and records that the initial operator-reported digest
+had **65 characters** and was not a valid SHA-256; the digest above was re-derived from archived bytes. Matching
+local hashes do not independently authenticate the original download.
+
+The evidence-owner-approved distinction is recorded here as requested; see
+`handoff/banking-v3-blueprint/local-sidecar/IHCL-LEI-RECONCILIATION.md` for the prior review note and claim
+locators. Its earlier "no owner sign-off recorded" wording describes the note before this approval, not a separate
+claim about the owner's identity or date. Neither source record has been rewritten. The intake issuer block does
+not contain an ISIN, so the sidecar join's ISIN comparison remains **UNVERIFIED**; the identity record's own filing
+claims are not changed. The join and wrapper remain **WITHHELD**: this documentation does not establish listing
+identity, action coverage, financial periods, market data, qualification or readiness.
