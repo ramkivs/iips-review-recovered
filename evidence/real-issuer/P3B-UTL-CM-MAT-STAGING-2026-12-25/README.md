@@ -1,5 +1,7 @@
 # PR-3B — Wave 3B `Utilities`, `Capital Markets`, and `Materials` Cleanup & Skeleton Staging (`2026-12-25`)
 
+> **Utilities Data-Staging Update (`2026-12-25`):** All `3` `Utilities` bundles (`cesc`, `jswenergy`, `torntpower`) are now **identity-verified and data-staged** (`9` annual periods FY24–FY26, `1` V5 `UM_ALLOWED_ROE` row, `12` official NSE CM `EQ` closes; in-memory V5 `buildDatasetContent` **`0` errors, `0` warnings**). See `utilities-data-staging.json` for full flags (`UTL-BRSR-TOR-FY25.pdf` excluded, `CESC` regulatory income inside PBT, `JSWENERGY` pre-exceptional FY26 PBT / acquisition-driven growth, `TORNTPOWER` FY24 GERC `14%` only — CERC `15.50%` NOT substituted, `UM_SAIDI`/`RAB`/`UM_OM_EFFICIENCY_PCT` omitted fail-closed). `Capital Markets` (`9`) and `Materials` (`6`) remain skeleton placeholders awaiting their extraction passes.
+
 Additive, SHA-256-pinned cleanup and no-V5-build skeleton staging for **`Utilities`**, **`Capital Markets`**, and **`Materials`**, stacked on PR #930 (`arena/1ade3677-iips-review-recovered`, base `56220d22b15ea685d0890a560ec21d53af2cc84c`).
 
 - **Mode:** **SKELETON STAGING ONLY — NO V5 BUILD**, no synthetic backfills, no fabricated CINs/ISINs, no raw PDFs/CSVs/ZIPs/XLS/XLSX added to `main` or this branch.

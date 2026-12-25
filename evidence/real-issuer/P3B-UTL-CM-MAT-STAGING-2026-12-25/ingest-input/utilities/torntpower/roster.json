@@ -1,12 +1,15 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "UTL-BRSR-TOR-FY25.pdf excluded from financial statement slots. UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "UTL-L1-TOR-FY{24,25,26}.pdf (3/3 decompressed PDF streams) + utl_tor_fy24_extracts.txt:3537",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24)"
+  },
+  "_notes": "STANDALONE licensed-entity basis; UTL-BRSR-TOR-FY25.pdf excluded (BRSR ESG sidecar, no financials); UM_ALLOWED_ROE=14% in FY24 only (GERC distribution; FY25/FY26 CERC transmission 15.50% NOT substituted); UM_SAIDI/RAB/UM_OM_EFFICIENCY_PCT omitted fail-closed (GERC 404).",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
       "legalName": "Torrent Power Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Utilities",
       "subSegment": "regulated-discom",
       "reportingCurrency": "INR",
@@ -15,23 +18,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:TORNTPOWER",
-      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "securityId": "IN:ISIN:INE813H01021",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "UTL-BRSR-TOR-FY25.pdf excluded from financial statement slots. UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION."
+      "status": "ASSESSABLE",
+      "statusReason": "STANDALONE licensed-entity basis; UTL-BRSR-TOR-FY25.pdf excluded (BRSR ESG sidecar, no financials); UM_ALLOWED_ROE=14% in FY24 only (GERC distribution; FY25/FY26 CERC transmission 15.50% NOT substituted); UM_SAIDI/RAB/UM_OM_EFFICIENCY_PCT omitted fail-closed (GERC 404)."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:TORNTPOWER:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:TORNTPOWER",
-      "issuerId": "PENDING_ISSUER_KEY:TORNTPOWER",
+      "securityId": "IN:ISIN:INE813H01021",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
       "exchange": "NSE",
       "symbol": "TORNTPOWER",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]

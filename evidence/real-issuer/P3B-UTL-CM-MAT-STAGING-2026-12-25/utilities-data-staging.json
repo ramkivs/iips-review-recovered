@@ -1,0 +1,83 @@
+{
+  "schema": "P3B-UTILITIES-DATA-STAGING/1",
+  "recordedAt": "2026-12-25",
+  "baseMainCommit": "b0fb71fa2af50e723f879afdc58aacb5dc089b52",
+  "counts": {
+    "issuers": 3,
+    "annualPeriods": 9,
+    "v5OperatingMetrics": 1,
+    "priceObservations": 12
+  },
+  "criticalFlags": [
+    "UTL-BRSR-TOR-FY25.pdf excluded (BRSR ESG sidecar, zero financials).",
+    "CESC PBT includes regulatory income (FY24: 1,496.36 Cr, FY25: 1,134.80 Cr, FY26: 534.51 Cr); ex-regulatory EBITDA/debt sensitivities preserved in utl-extraction.json.",
+    "JSWENERGY FY26 PBT is pre-exceptional (exceptional -65.19 Cr) and +60.9% YoY revenue is acquisition-driven (Note 43).",
+    "TORNTPOWER UM_ALLOWED_ROE=14% FY24 only (GERC distribution); FY25/FY26 CERC transmission 15.50% NOT substituted.",
+    "UM_SAIDI, RAB, and UM_OM_EFFICIENCY_PCT remain omitted fail-closed (GERC/WBERC tariff orders absent / 404_NOT_FOUND)."
+  ],
+  "grossDebtAndFfoContextINRcr": {
+    "TOR-FY24": {
+      "opBeforeWC": 3763.21,
+      "taxPaid": 438.03,
+      "financeCostsPaid": 798.86,
+      "ffo": 2526.32,
+      "grossDebt": 9744.4
+    },
+    "CES-FY24": {
+      "opBeforeWC": 2328.37,
+      "taxPaid": 358.06,
+      "financeCostsPaid": 768.81,
+      "ffo": 1201.5,
+      "grossDebt": 9612.95
+    },
+    "CES-FY26": {
+      "opBeforeWC": 2544.51,
+      "taxPaid": 317.02,
+      "financeCostsPaid": 885.53,
+      "ffo": 1341.9600000000003,
+      "grossDebt": 11172.53
+    },
+    "TOR-FY25": {
+      "opBeforeWC": 4378.61,
+      "taxPaid": 159.24,
+      "financeCostsPaid": 884.85,
+      "ffo": 3334.52,
+      "grossDebt": 6387.629999999999
+    },
+    "TOR-FY26": {
+      "opBeforeWC": 4446.39,
+      "taxPaid": 563.52,
+      "financeCostsPaid": 709.76,
+      "ffo": 3173.1100000000006,
+      "grossDebt": 8310.6
+    },
+    "CES-FY25": {
+      "opBeforeWC": 2529.0,
+      "taxPaid": 286.22,
+      "financeCostsPaid": 871.0,
+      "ffo": 1371.7799999999997,
+      "grossDebt": 11712.56
+    },
+    "JSW-FY24": {
+      "opBeforeWC": 5610.83,
+      "taxPaid": 385.71,
+      "financeCostsPaid": 2308.18,
+      "ffo": 2916.94,
+      "grossDebt": 31572.97
+    },
+    "JSW-FY25": {
+      "opBeforeWC": 5755.38,
+      "taxPaid": 329.06,
+      "financeCostsPaid": 2720.69,
+      "ffo": 2705.6299999999997,
+      "grossDebt": 50185.18
+    },
+    "JSW-FY26": {
+      "opBeforeWC": 10472.9,
+      "taxPaid": 285.91,
+      "financeCostsPaid": 5955.71,
+      "ffo": 4231.28,
+      "grossDebt": 76945.78
+    }
+  }
+}

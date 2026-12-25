@@ -1,12 +1,15 @@
 {
-  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
-  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
-  "_custodyFlag": "UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION.",
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "utl_jsw_fy26_extracts.txt:5270 (Registered Office JSW Centre, jswel.investor@jsw.in)",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24)"
+  },
+  "_notes": "CONSOLIDATED group statements (MERCHANT_IPP, 92% long-term PPA); FY26 PBT is pre-exceptional (exceptional -65.19 Cr noted) and +60.9% YoY revenue is acquisition-driven (Note 43); UM_SAIDI/RAB/UM_ALLOWED_ROE/UM_OM_EFFICIENCY_PCT inapplicable/omitted.",
   "issuers": [
     {
-      "issuerId": "PENDING_ISSUER_KEY:JSWENERGY",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
       "legalName": "JSW Energy Limited",
-      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "issuerKeyBasis": "CIN",
       "sector": "Utilities",
       "subSegment": "merchant-ipp",
       "reportingCurrency": "INR",
@@ -15,23 +18,23 @@
   ],
   "securities": [
     {
-      "securityId": "PENDING_ISIN:JSWENERGY",
-      "issuerId": "PENDING_ISSUER_KEY:JSWENERGY",
+      "securityId": "IN:ISIN:INE121E01018",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
       "instrumentType": "EQUITY",
-      "status": "STAGED_NOT_ADMITTED",
-      "statusReason": "UT-001 SAIDI absent (GERC 404_NOT_FOUND); UT-003 RAB absent; PA-W11-VER-01 PENDING_VERIFICATION."
+      "status": "ASSESSABLE",
+      "statusReason": "CONSOLIDATED group statements (MERCHANT_IPP, 92% long-term PPA); FY26 PBT is pre-exceptional (exceptional -65.19 Cr noted) and +60.9% YoY revenue is acquisition-driven (Note 43); UM_SAIDI/RAB/UM_ALLOWED_ROE/UM_OM_EFFICIENCY_PCT inapplicable/omitted."
     }
   ],
   "listings": [
     {
       "listingId": "IN:NSE:JSWENERGY:EQ:EQUITY",
-      "securityId": "PENDING_ISIN:JSWENERGY",
-      "issuerId": "PENDING_ISSUER_KEY:JSWENERGY",
+      "securityId": "IN:ISIN:INE121E01018",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
       "exchange": "NSE",
       "symbol": "JSWENERGY",
       "series": "EQ",
       "instrumentType": "EQUITY",
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-12-24",
       "effectiveTo": null
     }
   ]
