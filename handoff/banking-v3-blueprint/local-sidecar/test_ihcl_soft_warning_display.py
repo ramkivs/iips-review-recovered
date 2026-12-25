@@ -34,6 +34,13 @@ class PersonalCardTests(unittest.TestCase):
         self.assertIn('N/A', result); self.assertIn('WITHHELD', result)
         self.assertIn('2 / 2 match', result); self.assertIn('# Source', result)
 
+    def test_hospitality_fields_are_explicitly_unextracted(self):
+        result = display.render(self.card, '', self.root)
+        self.assertIn('Hospitality-specific fields', result)
+        for label in ('Occupancy', 'Average daily rate (ADR)', 'Revenue per available room (RevPAR)', 'BVPS / period row', 'Item 4'):
+            self.assertIn(label + '</div><div class="value">N/A', result)
+        self.assertIn('N/A does not mean absent from the filings', result)
+
     def test_missing_and_tampered_files_are_not_success(self):
         self.files[0].unlink(); self.files[1].write_bytes(b'tampered')
         result = display.render(self.card, '', self.root)

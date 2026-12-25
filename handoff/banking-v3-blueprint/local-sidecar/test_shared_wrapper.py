@@ -136,6 +136,17 @@ class SharedWrapperTests(unittest.TestCase):
         self.assertEqual(out['statement_row'], self.row); self.assertIsNone(out['bvps_candidate'])
         self.assertIn('BVPS_DATASET_UNAVAILABLE', out['exceptions'])
 
+    def test_hospitality_metric_strings_pass_through_without_bvps(self):
+        metrics = {'OCCUPANCY': '75%', 'ADR': '1,234.50', 'REVPAR': '987.60'}
+        self.row.update(metrics); self.write_csv_row(); self.refresh_digests()
+        self.config.pop('bvps')
+        out = wrapper.normalize(self.config, self.root)
+        self.assertEqual(out['statement_row'], self.row)
+        self.assertEqual(out['unsupported_non_bvps_metrics'], metrics)
+        self.assertIsNone(out['bvps_candidate'])
+        self.assertNotIn('compiler_input', out)
+        self.assertEqual(out['status'], 'WITHHELD')
+
     def test_listing_equity_is_not_ordinary_and_instrument_not_invented(self):
         self.listing['entries'][0].pop('shareClass'); self.listing['entries'][0].pop('instrumentId')
         self.listing['entries'][0]['instrumentType'] = 'EQUITY'
