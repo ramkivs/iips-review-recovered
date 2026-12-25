@@ -1,0 +1,173 @@
+{
+  "addendum": "RAW-PUSH CUSTODY ADDENDUM (independently re-hashed from origin branch objects; no raw PDFs merged into main)",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-1",
+  "branch": "evidence/auto-intake-raw",
+  "commit": "4fcd5e27578272eee65a8f19b2c6a64f861d2421",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "verifiedBy": "Independent re-hash directly from origin git objects via git ls-tree + git cat-file -p.",
+  "objectCount": 15,
+  "lfsPointerCount": 0,
+  "skippedOptional": [],
+  "files": [
+    {
+      "file": "AUTO-ATUL-FY18.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-ATUL-FY18.pdf",
+      "bytes": 5111437,
+      "sha256": "aff500010876756ae8ef70e4c45fce4672c24f9ef419bbe5c15999fe36c6694e",
+      "gitBlob": "a2ad93421ab50c38acd3a5f78a0ee14800c7cb4e",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-ATUL-FY19.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-ATUL-FY19.pdf",
+      "bytes": 10003022,
+      "sha256": "92b10ec5bf786804cd2c98a960a2dfd23004ce52fe712716050905ec64395c51",
+      "gitBlob": "8e89b58513e7196699069e645645bd6c25ca79d5",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-ATUL-FY20.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-ATUL-FY20.pdf",
+      "bytes": 12676671,
+      "sha256": "b2bff255f3c6ff079dd20e63b4e15c208838eb47076b73639f9e0763071254f7",
+      "gitBlob": "9c571fa074889878ee16e7ed5334a3033068742e",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-HYUNDAI-FY24.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-HYUNDAI-FY24.pdf",
+      "bytes": 2309842,
+      "sha256": "1a13d415f94f853908dd9947aaeaac552244cb5bcaf88ed2e705a6112452a3bc",
+      "gitBlob": "b6c7ec48950dbb487325b1d006e03d7ce8589bbe",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-HYUNDAI-FY25.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-HYUNDAI-FY25.pdf",
+      "bytes": 16820874,
+      "sha256": "09af1b12b10900a1bf74f673d3af5e8d6a10a7705392011aed60929c5ffab2b8",
+      "gitBlob": "1a54701246562333dcda511cb330b1c41ab2256d",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.3"
+    },
+    {
+      "file": "AUTO-HYUNDAI-FY26.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-HYUNDAI-FY26.pdf",
+      "bytes": 15929098,
+      "sha256": "9634573771f7539c6bda9c86750faf227eadd335f7c37ad8b95029cb29ca86c4",
+      "gitBlob": "1b93147dd989977c2dbe1d7a2c45b0e881ad2efe",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-HYUNDAI-RHP-2024.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-HYUNDAI-RHP-2024.pdf",
+      "bytes": 10634769,
+      "sha256": "4403ba7da8373c0196175c885857132629b1e00583e21f53d656d62f38f988a2",
+      "gitBlob": "a36407eedbf5aeb5d0d08a39cfe0ed1b6518c486",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-MARUTI-FY24.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-MARUTI-FY24.pdf",
+      "bytes": 23866549,
+      "sha256": "14e4f2389010712f34e2a58e1d0b6e11d13c57ba77bab6f194703223fa6e8fee",
+      "gitBlob": "fd3e943d1b5999ed2be7aee78800907f337459f9",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-MARUTI-FY25.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-MARUTI-FY25.pdf",
+      "bytes": 27401270,
+      "sha256": "441376e2bc74f9ab239b3d40f4070796096f2d5f3a35a7ff3068634cdcc4988a",
+      "gitBlob": "0bdadf2feaa00fd212de187aa029218eacf13002",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.5"
+    },
+    {
+      "file": "AUTO-MARUTI-FY26.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-MARUTI-FY26.pdf",
+      "bytes": 24811827,
+      "sha256": "b4319a11bf00c1649ad26e40f6d19374a014f29ef6c464eeb747087140299ced",
+      "gitBlob": "1d35780e649ae11dafb380615fbdbfa2d2b367aa",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-SML-FY25.pdf",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-SML-FY25.pdf",
+      "bytes": 3722674,
+      "sha256": "107defcc4f41616d43976573deaa77a98b27b8a31552acc9b6a7f3b2057f64e5",
+      "gitBlob": "1a52335dae1495a7a8ec762e89c5cbdf7b9f7bf9",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "%PDF-1.7"
+    },
+    {
+      "file": "AUTO-TATAMOTORS-FY20.htm",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY20.htm",
+      "bytes": 5283122,
+      "sha256": "b282a39bc74264d19ebcc6d8b0171211469829c2807db042fa708a3d14bd217b",
+      "gitBlob": "4d8e58da253f82dcb22f505c073a24c1440ee1d0",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "<DOCUMEN"
+    },
+    {
+      "file": "AUTO-TATAMOTORS-FY21.htm",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY21.htm",
+      "bytes": 5802011,
+      "sha256": "ae951ed3e3b63d5220c1ec2d4ce674e6b8e88c84d8bebc5a857cbfab12e578af",
+      "gitBlob": "880870baf6e463a093a5b23b1730d085757aef4c",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "<DOCUMEN"
+    },
+    {
+      "file": "AUTO-TATAMOTORS-FY22.htm",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY22.htm",
+      "bytes": 14833553,
+      "sha256": "5f8f7e579f1c1f8625d644264267521f51ce9d9eab96a7140b03162a1895c4f4",
+      "gitBlob": "b14cd8a8eb3781bf9fc5b0b93b7d8556d76c9caf",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "<?xml ve"
+    },
+    {
+      "file": "AUTO-TATAMOTORS-FY23.htm",
+      "path": "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY23.htm",
+      "bytes": 13189831,
+      "sha256": "4e1b4d310b42713cfef468bb16d23e578e4337e02df6f3e5834bcf752b552236",
+      "gitBlob": "87510dea0735e7938c55ee31fd780a9fefb2395a",
+      "isLfsPointer": false,
+      "mode": "100644",
+      "header": "<?xml ve"
+    }
+  ],
+  "caveats": [
+    "Single-read only per PA decision (FIRST-READ-2026-12-23.md); no second read planned.",
+    "HYUNDAI CIN drift: docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json carries pre-IPO U29309TN1996PLC035377, whereas AUTO-HYUNDAI-FY26.pdf (pp. 96, 98, 124-126, 153, 158-160, 187) prints post-IPO listed CIN L29309TN1996PLC035377.",
+    "TATAMOTORS absent from 2026-12-24 NSE CM UDiFF Bhavcopy (demerged into TMPV INE155A01022 and TMCV INE1TAE01010); excluded pending demerger policy.",
+    "SMLISUZU absent from 2026-12-24 NSE CM UDiFF Bhavcopy (renamed SMLMAH INE294B01019); excluded pending FY25 production/capacity/domestic-unit disclosures.",
+    "ATULAUTO filings cover FY18-FY20 only (stale as of 2026-12-25); excluded from Wave 3A active candidate scope.",
+    "FIRST-READ-2026-12-23.md cites 16 files including metadata; W11-EV-AUTO-INTAKE/raw/ holds 15 raw filing objects (11 PDFs + 4 SEC Form 20-F HTM files)."
+  ],
+  "boundariesHeld": "No raw PDFs merged into main; no historical bundles or prior O3 records modified; IIPS_G3_DATABASE_PATH untouched; Wave 3B not started."
+}

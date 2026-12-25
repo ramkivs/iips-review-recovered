@@ -1,0 +1,249 @@
+{
+  "schema": "P3A-HEALTHCARE-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-3",
+  "baseCommit": "4c8c2e7bf6aef4ded9e937180025050766825bee",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "pr3a2StagedCandidateUnchanged": "sha256:9370685c712cd3f1eb9cf9c68692cd578a764c82391d129348595f90f201be49",
+  "stagedCandidate": {
+    "buildDir": "/tmp/p3a-healthcare-v5/investment/dataset",
+    "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+    "datasetVersion": "sha256:56702abdce723d134befa1a87b2e2a54991213ec501bcea3dba4597f48391ead",
+    "contentDigest": "sha256:56702abdce723d134befa1a87b2e2a54991213ec501bcea3dba4597f48391ead",
+    "dataAsOf": "2026-03-31",
+    "knownAsOf": "2026-12-25T10:00:00Z",
+    "priceAsOf": "2026-12-24",
+    "coverage": {
+      "annualPeriods": 7,
+      "corporateActions": 0,
+      "earliestPeriodEnd": "2025-03-31",
+      "issuers": 5,
+      "latestPeriodEnd": "2026-03-31",
+      "listings": 5,
+      "operatingMetricRecords": 3,
+      "prices": 5,
+      "quarterlyPeriods": 0,
+      "securities": 5
+    },
+    "presenceCounts": {
+      "PRESENT": 213,
+      "MISSING": 67,
+      "NIL_BY_DISCLOSURE": 0,
+      "IMPUTED": 0
+    },
+    "basisCounts": {
+      "AS_FILED": 213,
+      "DERIVED_PRESENT": 34,
+      "DERIVED_MISSING": 0,
+      "IMPUTED": 0
+    },
+    "sectorSummary": {
+      "Healthcare": {
+        "stage": "G1_ENABLED",
+        "usableMethods": [
+          "DCF_FCFF",
+          "EV_EBITDA",
+          "PE_RELATIVE"
+        ],
+        "withheldMethods": [],
+        "statementCoveragePct": 85.7,
+        "operatingMetricCoveragePct": 21.4,
+        "methods": [
+          {
+            "issuersAvailable": [
+              "IN:CIN:L24239MH1935PLC002380",
+              "IN:CIN:L72200MH2001PLC322854",
+              "IN:CIN:L74899DL1995PLC065388",
+              "IN:CIN:L85195TG1984PLC004507"
+            ],
+            "issuersConsidered": 5,
+            "methodId": "DCF_FCFF",
+            "missing": [],
+            "reason": null,
+            "role": "PRIMARY",
+            "state": "AVAILABLE"
+          },
+          {
+            "issuersAvailable": [
+              "IN:CIN:L72200MH2001PLC322854"
+            ],
+            "issuersConsidered": 5,
+            "methodId": "EV_EBITDA",
+            "missing": [],
+            "reason": null,
+            "role": "SECONDARY",
+            "state": "AVAILABLE"
+          },
+          {
+            "issuersAvailable": [
+              "IN:CIN:L24239MH1935PLC002380",
+              "IN:CIN:L72200MH2001PLC322854",
+              "IN:CIN:L74899DL1995PLC065388",
+              "IN:CIN:L85195TG1984PLC004507"
+            ],
+            "issuersConsidered": 5,
+            "methodId": "PE_RELATIVE",
+            "missing": [],
+            "reason": null,
+            "role": "CROSS_CHECK",
+            "state": "AVAILABLE"
+          }
+        ]
+      }
+    },
+    "manifestFiles": {
+      "corporateActions.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "issuers.json": "sha256:171cfc56354ca410e38883f830de04b6b46fe87bec2cbd0340f3811ffeaf7d91",
+      "issues.json": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "listings.json": "sha256:a399d56f6126a5c1ed05abb4922e9dbd5c47a4ff338f90c3e2891b12a285f787",
+      "operatingMetrics.json": "sha256:ca7f06ee4be6337253524a02fda116ac70103d70eab2b6f4223836841849445d",
+      "periods.json": "sha256:af0aa46569873d56c1f3b73d58eb5695247ab65436c0c5e202ef401adeeb485e",
+      "prices.json": "sha256:3657ee37e2805d25696cc98e949e979adb597f18fd4f71f3cf9b653235d482b3",
+      "securities.json": "sha256:e803b7c04ca495097c52fdc3751e797e5a5ff34bf055908b043c9609efcd3c55"
+    },
+    "ingestionIssues": 0
+  },
+  "priceAnchor": {
+    "source": "evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv",
+    "sha256": "sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a",
+    "tradeDate": "2026-12-24",
+    "closesINR": {
+      "APOLLOHOSP": 9457.5,
+      "MAXHEALTH": 1095.2,
+      "DRREDDY": 1329.5,
+      "CIPLA": 1536.6,
+      "LALPATHLAB": 1941.2
+    }
+  },
+  "custodyAnnualReportPdfs": {
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf": {
+      "bytes": 3801088,
+      "sha256": "sha256:d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202425_ar_v2.pdf": {
+      "bytes": 13660877,
+      "sha256": "sha256:b77c5d28ed285ea6f40aca2d6490fb6f17a6550f1a8f29851a1451d5937a987a"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/cipla_fy202526_ar.pdf": {
+      "bytes": 20106651,
+      "sha256": "sha256:f6f1f80d8af8a98814baa88eef1fa4d1d9acae3b5793003d6c9bb3f3fd060983"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202425_ar.pdf": {
+      "bytes": 13612474,
+      "sha256": "sha256:950e0f3b2059505025777440137e28d958e6eaafbdca52fb7b965faa37e63d89"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_lal_pathlabs_fy202526_ar.pdf": {
+      "bytes": 828492,
+      "sha256": "sha256:63dda5a34721faa0191acc14e6293bdb9add33ea5a968a98a25a8788e7e061f1"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202425_20f.pdf": {
+      "bytes": 6384701,
+      "sha256": "sha256:3d7f420225442a6c14917a9fe3aef3afa0b3090e185346368e663f263074942c"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/dr_reddy_s_laboratories_fy202526_ar_v2.pdf": {
+      "bytes": 25681937,
+      "sha256": "sha256:edc4c3edaf8683f14d6de9003b81c37024e202a93bd73f6148732ce1f753d7b9"
+    },
+    "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/max_healthcare_institute_fy202526_ar_v2.pdf": {
+      "bytes": 14660266,
+      "sha256": "sha256:4899fa0c4c5c87a52ecfc4cbc0d701bcb89081ab01baf29c1b81cbf5e87ffd1c"
+    }
+  },
+  "deduplicatedSupportingFilings": {
+    "dr_reddy_s_laboratories_fy202526_extra1_and_extra2": {
+      "files": [
+        "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_extra1.pdf",
+        "evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/supporting_filings/dr_reddy_s_laboratories_fy202526_extra2.pdf"
+      ],
+      "sha256": "sha256:eea9e760426e71e0a9ae6f0fb0e893d22337aeddff434d4113f4e0040d2f00af",
+      "note": "Byte-identical duplicate; noted once and not double-counted."
+    }
+  },
+  "failClosedOmissions": [
+    "MAXHEALTH FY25 unpopulated (max_healthcare_institute_fy202425_ar download failed).",
+    "APOLLOHOSP FY25 unpopulated (apollo_hospitals_enterprise_fy202425_ar.html is an HTML landing page).",
+    "APOLLOHOSP FY26 unprinted Schedule III fields left blank (apollo_hospitals_enterprise_fy202526_ar.pdf is an Integrated Annual Summary without statutory BS/PL/CF; pdf-lib fails at object ref 591 0 R, parsed via raw zlib). HC_ARPOB omitted (only ARPP Rs 178,434 disclosed, not ARPOB).",
+    "LALPATHLAB FY26 unpopulated (dr_lal_pathlabs_fy202526_ar.pdf is a 48-page BRSR report with no financial statements; dr_lal_pathlabs_fy202526_sup.pdf is a 3-page non-financial filing).",
+    "CIPLA HTML landing page and unpatched cipla_fy202425_extra1 failure ignored; FY25 staged from cipla_fy202425_ar_v2.pdf.",
+    "DRREDDY Ind AS vs FY25 Form 20-F IFRS reconciliation gaps left NOT_REPORTED (staged strictly Ind AS Consolidated FY25/FY26 from dr_reddy_s_laboratories_fy202526_ar_v2.pdf to avoid mixed-GAAP rows).",
+    "HC_RECURRING_REVENUE_PCT omitted (V6-only; candidate stays on IIPS_INVESTMENT_FUNDAMENTALS_V5).",
+    "Unmapped Healthcare fields HC-003, HC-006, HC-008, HC-009, HC-010, HC-011 strictly absent.",
+    "clinicalQuality strictly absent (no governed USFDA/CDSCO regulatory standing record in intake).",
+    "SHARES_OUTSTANDING left blank across all 5 issuers where not printed directly on statement faces (no estimation from share capital/face value where treasury shares or ESOP adjustments apply).",
+    "HC_OCCUPANCY / HC_ARPOB omitted for pharma (CIPLA, DRREDDY) and diagnostics (LALPATHLAB)."
+  ],
+  "drReddyFy25IfrsVsIndAsDeltasINRMillion": {
+    "revenue": {
+      "ifrs20F": 325535,
+      "indAsAr": 326439,
+      "delta": 904,
+      "note": "Other operating income reclassified in Ind AS"
+    },
+    "totalAssets": {
+      "ifrs20F": 492989,
+      "indAsAr": 494266,
+      "delta": 1277
+    },
+    "totalEquity": {
+      "ifrs20F": 337166,
+      "indAsAr": 339274,
+      "delta": 2108
+    },
+    "profitBeforeTax": {
+      "ifrs20F": 76784,
+      "indAsAr": 76795,
+      "delta": 11
+    },
+    "netProfit": {
+      "ifrs20F": 57245,
+      "indAsAr": 57252,
+      "delta": 7
+    },
+    "epsBasic": {
+      "ifrs20F": 67.88,
+      "indAsAr": 67.89,
+      "delta": 0.01
+    }
+  },
+  "verification": {
+    "verifyManifest": "PASS (ok=true, digestOk=true, mismatches=[])",
+    "verifyInstalledDatasetIsolated": "21/21 PASS, 0 FAILED",
+    "lintRosters": "42/42 PASS, 0 FAILED",
+    "typecheck": "PASS (0 errors)",
+    "targetedTests": "117/117 PASS, 0 FAILED",
+    "forbiddenContentTokens": {
+      "IMPUTED": 0,
+      "HC_RECURRING_REVENUE_PCT": 0,
+      "HC-003": 0,
+      "HC-006": 0,
+      "HC-008": 0,
+      "HC-009": 0,
+      "HC-010": 0,
+      "HC-011": 0,
+      "clinicalQuality": 0
+    }
+  },
+  "inputFiles": {
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp/operating-metrics.csv": "sha256:0629560d7b4def91d9c9a5d826a9a141b4be48e5511f90da934d70cf832fc246",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp/periods.csv": "sha256:94b5ca9a82475cedfcd6364668469890cec84a5a79dcc68c44bf6854e2507455",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp/prices.json": "sha256:5ffcc802076ca9eaaa23c09d262118881679498523f68560f70901778619eda7",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp/roster.json": "sha256:363570c181ab07d9046aabac4cf79c7a18d2dcdb2f5cd9667a9c7dccbfc200c9",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla/operating-metrics.csv": "sha256:4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla/periods.csv": "sha256:f4339b601f22d5b58a42b01f3c55ee87bcf2e07358f8f1c08e36fcb07d71df07",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla/prices.json": "sha256:c0df3f5f097eba1d31551db999dbd8c628c63673d249665ad5eaa0ff107a7d77",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla/roster.json": "sha256:257b467ddf8bb4bbf6c1364adaff4b0b99293df62ae004f5e7e1c10ed990a7a4",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy/operating-metrics.csv": "sha256:4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy/periods.csv": "sha256:bba3f471d0f510cfffa35ca1b0b99072a29647da0dc3e991d41e7571ec5a4327",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy/prices.json": "sha256:d2402d9261a18485aa3d7ffe88d3519a2d7f402de8a6d93181054ecce417a039",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy/roster.json": "sha256:e04792680b7384c688863d49397e299bad66620fa98fbd52c9d597e2cb2c1ef3",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab/operating-metrics.csv": "sha256:4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab/periods.csv": "sha256:75d5640ff776123726a6d4112a2686aa23d8415b96bc5a3b541a659411fe989e",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab/prices.json": "sha256:ac10b3f25d077228b82fecb81dc384a47015697f2e461fa5e1248705a3c5f39e",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab/roster.json": "sha256:b9faf645a68823e2c8e5f4c4b747f2102184da5a3d1d61468df0f5310a4abfba",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth/operating-metrics.csv": "sha256:843df23cffc6ac4a8c5fafda1dff9239ff25045077555c6b54e7f1cda8fd8f27",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth/periods.csv": "sha256:301bcef0b7ffdb279c879a40cf910be04a0e271d8f569aefd8ad1b72c224e07e",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth/prices.json": "sha256:b9dd74efb21b82199716979048675504279b1732a6d628298c073bd7a65d6465",
+    "evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth/roster.json": "sha256:e460fe9388f9f9bdcdc496093f5efdf7b288d7978644404895952830d09d22c0"
+  }
+}

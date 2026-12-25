@@ -1,0 +1,233 @@
+{
+  "schema": "P3A-MAIN-INVENTORY-ADDENDUM/1",
+  "sector": "Hospitality",
+  "recordedAt": "2026-12-25",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "custodyLocation": "main:evidence/real-issuer/{IHCL-FY2025,IHCL-FY2026,W11-DH-HOSPITALITY-INTAKE-2026-12-04,W11-DJ-IHCL-INTAKE-2026-12-04,W11-EV-CHALET-INTAKE,W11-EV-EIH-INTAKE,W11-EV-LEMON-TREE-INTAKE,W11-EV-LEMON_TREE-INTAKE,W11-EV-ROYAL_ORCHID-INTAKE,W11-EV-SINCLAIRS-INTAKE,W11-HOSP-GLEIF-LEI}/",
+  "dedicatedCustodyBranch": null,
+  "fileCount": 26,
+  "lfsPointerCount": 0,
+  "lemonTreePinnedFolders": [
+    "evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE",
+    "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE"
+  ],
+  "gleifLeiCoverage": {
+    "CHALET": {
+      "lei": "335800Q9XDG5J8BS1M67",
+      "file": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json"
+    },
+    "EIHOTEL": {
+      "lei": "3358004YVEN5OJGKKS69",
+      "file": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/EIH-3358004YVEN5OJGKKS69.json"
+    },
+    "INDHOTEL": {
+      "lei": "33580076CH5SBY5HWA22",
+      "note": "Cited in W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json (not duplicated in W11-HOSP-GLEIF-LEI/)."
+    },
+    "LEMONTREE": {
+      "lei": "335800QFBWIUBBCRJN72",
+      "file": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+      "note": "CIN shifted from historical Delhi L74899DL1992PLC049022 to Haryana L74899HR1992PLC140546 (matches GLEIF registeredAs)."
+    },
+    "ROHLTD": {
+      "lei": "9845007AOB4D99CUB667",
+      "file": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json"
+    },
+    "SINCLAIR": {
+      "lei": null,
+      "status": "MISSING_GLEIF_LEI_JSON",
+      "note": "0 GLEIF matches recorded in verification-record-hospitality-2026-12-17-v4.json; admitted under OBSERVATION_RULES[0] via CIN L55101WB1971PLC028152 + BSE 523023 / NSE SINCLAIR / CSE 029074."
+    }
+  },
+  "flags": [
+    "LEMON_TREE_SPLIT_FOLDERS: Both W11-EV-LEMON-TREE-INTAKE (FY26 PDF) and W11-EV-LEMON_TREE-INTAKE (FY21, FY24, FY25 PDFs) are pinned in place without moving or renaming.",
+    "SINCLAIR_MISSING_GLEIF_LEI: No GLEIF JSON present in W11-HOSP-GLEIF-LEI/.",
+    "W11-DH-HOSPITALITY-INTAKE-2026-12-04/intake-manifest.json is deliberately empty (historical W11-DH placeholder).",
+    "IHCL FY25 (43,663,104 B) and FY26 (29,439,451 B) PDFs appear identically under both IHCL-FY2025/IHCL-FY2026 and W11-DJ-IHCL-INTAKE-2026-12-04/documents/ (left untouched).",
+    "demandQualityMix and debtEbitda remain UNMAPPED in HOSPITALITY_FIELDS; HM-008 gopMargin waived under PA-W11-VER-01 Rev 2/5."
+  ],
+  "files": [
+    {
+      "path": "evidence/real-issuer/IHCL-FY2025/IHCL_FY2025_extracted.txt",
+      "bytes": 1146300,
+      "sha256": "c9e37dcd8a962a7275e98d36acf13fcb81a5d732b0ad6259f8206495df2acfec",
+      "gitBlob": "56326cd3f3b07dce7a07e81f3ebc6b5e58741523",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/IHCL-FY2025/IHCL_FY2025_extracted.zip",
+      "bytes": 342315,
+      "sha256": "c76dde9ab444e8594f9572d9d58757e629360828f321ddfe8e8edf0d5a62c8de",
+      "gitBlob": "79077800bcd249d7b2b9f8a18bab0d6dca09f9cb",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/IHCL-FY2025/IHCL_Integrated_Annual_Report_FY-2024-25.pdf",
+      "bytes": 43663104,
+      "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "gitBlob": "c9e3e13685e5d897833dbd665a8318b9206574b9",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/IHCL-FY2026/IHCL-Annual-Report-2025-26.pdf",
+      "bytes": 29439451,
+      "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "gitBlob": "3f6195084b4a75608a176b0bd26bc3383bd07f7d",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/README.md",
+      "bytes": 2442,
+      "sha256": "baa3e37652d18a0a3f17eedc4220178ea4b8a628c788ad146282c7707bfcba0d",
+      "gitBlob": "99f4fc6de682c359e7a46ecf2055209c0e6c0dd8",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/documents/README.md",
+      "bytes": 762,
+      "sha256": "cac810fc9bd9205921c5624879ac6eab44fa47fc0d6d406438a5b96df61094b1",
+      "gitBlob": "dc2ef74502a730fa095ecf288d0cfd19ab930edb",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/intake-manifest.json",
+      "bytes": 497,
+      "sha256": "dad464ff83c6e1ec1c4454f85a54ff4a15d4be11bb0c3a4c76a682714b85f056",
+      "gitBlob": "340ac94c829f3fb38d5237d7929f9af6b10f9897",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+      "bytes": 43663104,
+      "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "gitBlob": "c9e3e13685e5d897833dbd665a8318b9206574b9",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+      "bytes": 29439451,
+      "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "gitBlob": "3f6195084b4a75608a176b0bd26bc3383bd07f7d",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json",
+      "bytes": 3780,
+      "sha256": "8bba3df9e5b9cf4f2d35eba1e50ca72f35c7d52be31bcb07b1c23c6efa163c29",
+      "gitBlob": "97e499c6797eea760b7c74ffc5f7a38f303abf15",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CHALET-INTAKE/Chalet-Hotels-Annual-Report-FY2024-25.pdf",
+      "bytes": 23850867,
+      "sha256": "6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d",
+      "gitBlob": "e096954b275c29ff6d69cf90d81f52dd92996fcd",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-CHALET-INTAKE/ChaletHotelsLimitedAnnualReportFY2026.pdf",
+      "bytes": 9882998,
+      "sha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+      "gitBlob": "fee844434112877a7dccecf056894cb26ef09bb9",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2023-24_ANNUAL_REPORT.pdf",
+      "bytes": 17935384,
+      "sha256": "eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34",
+      "gitBlob": "3bc7abbaea5dd84b3829657b8041a9fc239ea4b4",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2024-25_ANNUAL_REPORT.pdf",
+      "bytes": 11703391,
+      "sha256": "70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff",
+      "gitBlob": "511c0221c23f280062c0f1f1bd5c3baa9ee1111f",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2025-26_ANNUAL_REPORT.pdf",
+      "bytes": 12445675,
+      "sha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+      "gitBlob": "e0285d8d13d591dd7b45ed5ab01ad4aa309b42af",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE/LTHL-Integrated-Report-2025-26.pdf",
+      "bytes": 44084933,
+      "sha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+      "gitBlob": "502c54c977942ae43020e2dc0c6c3f16d737b8a6",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LEMONTREE_03092025192920_Notice_Annual_Report.pdf",
+      "bytes": 14010413,
+      "sha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+      "gitBlob": "c1d710c9d83265365e0a0300ea0951001ad57327",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LTHL_Annual_Report_2020_21.pdf",
+      "bytes": 3876423,
+      "sha256": "906698bed8020eb87a653def762a14129539db9ba30770966a124fae439ba2d7",
+      "gitBlob": "afc9d86429c7125654ecacf1fe41b6715fcd8eda",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LTHL_Integrated_Annual_Report-2023-24.pdf",
+      "bytes": 20063440,
+      "sha256": "377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711",
+      "gitBlob": "fff70b3343222b753ff1ccb59f8e040651710062",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2024-25_ANNUAL_REPORT.pdf",
+      "bytes": 18826904,
+      "sha256": "62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0",
+      "gitBlob": "3cae5fb484f3463b20e29c2318194d295f0436c8",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf",
+      "bytes": 11272994,
+      "sha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+      "gitBlob": "27d4bc80490796ae7b21936074a41828b4f117a5",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-SINCLAIRS-INTAKE/Sinclairs_Annual_Report_2025-26.pdf",
+      "bytes": 5054075,
+      "sha256": "69e703f4fb0154cef48dd2131eee7dbf7bd7831ac19888e4975a8b361ca189c5",
+      "gitBlob": "849877a257e92ff619a8e3667c27ded22c783a9f",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+      "bytes": 3124,
+      "sha256": "d91a6df0d4b95fd39397e0ae810590340cc616e088c9de725dcc307351258462",
+      "gitBlob": "e3df55f14850adb44045151c22f413518fb634d6",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/EIH-3358004YVEN5OJGKKS69.json",
+      "bytes": 3522,
+      "sha256": "992d885dafe1ec8d34b44b691c8061f7917fb231083c16f3ee7b16c375c9de7f",
+      "gitBlob": "d0b29d8e379a5e0c72b856b622fd328b9b656253",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+      "bytes": 3533,
+      "sha256": "3fbd41d85ee2fa9ae69a4b9ebc8e54658d283e20cae660ced770f2582a80cb08",
+      "gitBlob": "79b281c7f64ece34c20f21330fe13cac62edf22b",
+      "isLfsPointer": false
+    },
+    {
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json",
+      "bytes": 3084,
+      "sha256": "02120c94798368dd14868c3ad49faefc76631964244fa630a3922381b4c91e48",
+      "gitBlob": "f61e20a907b9f8136a0c1acaa39b71d3536f92ff",
+      "isLfsPointer": false
+    }
+  ]
+}

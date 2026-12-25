@@ -1,0 +1,400 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PR-3A-1 Wave 3A staged identity roster (13 ELIGIBLE annual scope: Auto 2, Hospitality 6, Healthcare 5; 7 EXCLUDED: Banking 4 quarterly-only preflight, Auto 3 excluded)",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "legalName": "Hyundai Motor India Limited",
+      "cin": "L29309TN1996PLC035377",
+      "equityIsin": "INE0V6F01027",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Auto in scope. Note: auto-e06-frozen-dataset.json carries pre-IPO U29309TN1996PLC035377; post-IPO L29309TN1996PLC035377 verified in AUTO-HYUNDAI-FY26.pdf pp.96,98,124-126,153,158-160,187.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "legalName": "Maruti Suzuki India Limited",
+      "cin": "L34103DL1981PLC011375",
+      "equityIsin": "INE585B01010",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Auto in scope. FY25-FY26 AU_MARKET_SHARE remains fail-closed (NOT_DISCLOSED full domestic units).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L28920MH1945PLC004520",
+      "legalName": "Tata Motors Limited (pre-demerger)",
+      "cin": "L28920MH1945PLC004520",
+      "equityIsin": null,
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED pending demerger policy: TATAMOTORS absent on 2026-12-24 NSE CM Bhavcopy (split into TMPV INE155A01022 and TMCV INE1TAE01010).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L54100GJ1986PLC016999",
+      "legalName": "Atul Auto Limited",
+      "cin": "L54100GJ1986PLC016999",
+      "equityIsin": "INE951D01028",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED: custody filings cover FY18-FY20 only (stale as of 2026-12-25; FY24-FY26 ARs absent).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE294B01019",
+      "legalName": "SML Mahindra Limited",
+      "cin": null,
+      "equityIsin": "INE294B01019",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED: renamed from SMLISUZU (absent on 2026-12-24 Bhavcopy); FY25 filing lacks production, capacity, and domestic units; MCA CIN not yet verified in custody transcript.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "legalName": "The Indian Hotels Company Limited",
+      "cin": "L74999MH1902PLC000183",
+      "equityIsin": "INE053A01029",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. FY25-FY26 PDFs in custody; LEI 33580076CH5SBY5HWA22 recorded in W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "legalName": "Chalet Hotels Limited",
+      "cin": "L55101MH1986PLC038538",
+      "equityIsin": "INE427F01016",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. FY25-FY26 PDFs in custody; GLEIF LEI 335800Q9XDG5J8BS1M67.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "legalName": "EIH Limited",
+      "cin": "L55101WB1949PLC017981",
+      "equityIsin": "INE230A01023",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. FY24-FY26 PDFs in custody; GLEIF LEI 3358004YVEN5OJGKKS69.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "legalName": "Lemon Tree Hotels Limited",
+      "cin": "L74899HR1992PLC140546",
+      "equityIsin": "INE970X01018",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. PDFs split across W11-EV-LEMON-TREE-INTAKE and W11-EV-LEMON_TREE-INTAKE (both pinned). CIN shifted from historical Delhi L74899DL1992PLC049022 to Haryana L74899HR1992PLC140546 (GLEIF LEI 335800QFBWIUBBCRJN72).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "legalName": "Royal Orchid Hotels Limited",
+      "cin": "L55101KA1986PLC007392",
+      "equityIsin": "INE283H01019",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "managed-franchised",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. FY25-FY26 PDFs in custody; GLEIF LEI 9845007AOB4D99CUB667.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "legalName": "Sinclairs Hotels Limited",
+      "cin": "L55101WB1971PLC028152",
+      "equityIsin": "INE985A01022",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Hospitality in scope. FY26 PDF only; MISSING GLEIF LEI JSON in W11-HOSP-GLEIF-LEI/ (admitted in VR v4 via verified CIN + BSE 523023 / NSE SINCLAIR / CSE 029074).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "legalName": "Apollo Hospitals Enterprise Limited",
+      "cin": "L85110TN1979PLC008035",
+      "equityIsin": "INE437A01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Healthcare in scope. Flag: FY24-25 annual_report is an HTML landing page (no FY24-25 AR PDF); FY25-26 AR PDF present.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "legalName": "Max Healthcare Institute Limited",
+      "cin": "L72200MH2001PLC322854",
+      "equityIsin": "INE027H01010",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Healthcare in scope. Flag: FY24-25 AR failed download is UNPATCHED (keep FY25 NOT_REPORTED); FY25-26 patched via max_healthcare_institute_fy202526_ar_v2.pdf.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "legalName": "Dr. Reddy's Laboratories Limited",
+      "cin": "L85195TG1984PLC004507",
+      "equityIsin": "INE089A01031",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Healthcare in scope. FY24-25 uses Form 20-F patch PDF; FY25-26 HTML landing page patched by dr_reddy_s_laboratories_fy202526_ar_v2.pdf.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "legalName": "Cipla Limited",
+      "cin": "L24239MH1935PLC002380",
+      "equityIsin": "INE059A01026",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Healthcare in scope. Flag: cipla_fy202425_extra1 failed download is UNPATCHED; FY24-25 AR patched via cipla_fy202425_ar_v2.pdf.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "legalName": "Dr. Lal PathLabs Limited",
+      "cin": "L74899DL1995PLC065388",
+      "equityIsin": "INE600L01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "diagnostics",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Healthcare in scope. FY24-25 and FY25-26 AR PDFs present.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "legalName": "HDFC Bank Limited",
+      "cin": "L65920MH1994PLC080618",
+      "equityIsin": "INE040A01034",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank. Flag: Q2FY27_Results.pdf p.1 extracts as L66920MH1994PLC080618 vs Q4FY26_Results.pdf p.1 L65920MH1994PLC080618.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "legalName": "ICICI Bank Limited",
+      "cin": "L65190GJ1994PLC021012",
+      "equityIsin": "INE090A01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "legalName": "State Bank of India",
+      "cin": null,
+      "equityIsin": "INE062A01020",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Banking",
+      "subSegment": "psu-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports or press releases in custody; ContentChecked blank. Statutory banking corporation (SBI Act, 1955) with no MCA CIN.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "legalName": "AU Small Finance Bank Limited",
+      "cin": "L36911RJ1996PLC011381",
+      "equityIsin": "INE949L01017",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "sfb",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank.",
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "isin": "INE0V6F01027",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "isin": "INE585B01010",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE951D01028",
+      "issuerId": "IN:CIN:L54100GJ1986PLC016999",
+      "isin": "INE951D01028",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Stale FY18-FY20 filings only."
+    },
+    {
+      "securityId": "IN:ISIN:INE294B01019",
+      "issuerId": "IN:EQISIN:INE294B01019",
+      "isin": "INE294B01019",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Incomplete FY25 operational disclosures; CIN pending verification."
+    },
+    {
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "isin": "INE053A01029",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "isin": "INE427F01016",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE230A01023",
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "isin": "INE230A01023",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "isin": "INE970X01018",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "isin": "INE283H01019",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "isin": "INE985A01022",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "isin": "INE437A01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "isin": "INE027H01010",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "isin": "INE089A01031",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "isin": "INE059A01026",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "isin": "INE600L01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    },
+    {
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "isin": "INE040A01034",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "isin": "INE090A01021",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "isin": "INE062A01020",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "isin": "INE949L01017",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    }
+  ]
+}

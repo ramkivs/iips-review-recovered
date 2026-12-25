@@ -1,0 +1,49 @@
+{
+  "schema": "P3A-CUSTODY-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-1",
+  "baseMainCommit": "5c1872fbae4ff385e1691327f9af247a95bffe08",
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "custodySources": {
+    "auto": "evidence/auto-intake-raw@4fcd5e27578272eee65a8f19b2c6a64f861d2421 (15/15 objects re-hashed, 0 LFS stubs)",
+    "bhavcopy20261224": "evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507 (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a)",
+    "banking": "main:evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ (43/43 PDFs re-hashed, 0 mismatches, 43/43 ContentChecked blank)",
+    "healthcare": "main:evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/ (30/30 transferred files re-hashed, 0 mismatches, 4 failed downloads flagged)",
+    "hospitality": "main:evidence/real-issuer/{IHCL-FY2025,IHCL-FY2026,W11-DH-*,W11-DJ-*,W11-EV-*,W11-HOSP-GLEIF-LEI}/ (26/26 files re-hashed, 0 LFS stubs)"
+  },
+  "artifacts": {
+    "evidence/real-issuer/W11-EV-AUTO-INTAKE/raw-push-addendum.json": {
+      "bytes": 7428,
+      "sha256": "2f2ad6e0c8f54705f73b75632889c386672234fd1004985a728bee9ed6fff2d1"
+    },
+    "evidence/real-issuer/P3A-CUSTODY-2026-12-25/banking-inventory-addendum.json": {
+      "bytes": 29018,
+      "sha256": "62fe7be4c535fbbc42d5e97f702f29666bd0543477d390cf1d9af16b4d61ad78"
+    },
+    "evidence/real-issuer/P3A-CUSTODY-2026-12-25/healthcare-inventory-addendum.json": {
+      "bytes": 21684,
+      "sha256": "a9731b9eab97f5a8322165c33cac60f2f3428b04bddb894b9f7aaebb26d95569"
+    },
+    "evidence/real-issuer/P3A-CUSTODY-2026-12-25/hospitality-inventory-addendum.json": {
+      "bytes": 10549,
+      "sha256": "d485deb08c3e63e2e3d76bdec083259bbad4684e2858fd9394c40b9319a21908"
+    },
+    "evidence/real-issuer/P3A-CUSTODY-2026-12-25/eligible-roster.json": {
+      "bytes": 14971,
+      "sha256": "e45ddd9e54f50e4a155ad940906e5aa61efdcade6726b04735dcc8931b598434"
+    },
+    "evidence/real-issuer/P3A-CUSTODY-2026-12-25/listing-map.json": {
+      "bytes": 15261,
+      "sha256": "4851f6d58de9b61b4174386a5f0260c0da500361212155a41fc1c7e77ac2fd64"
+    }
+  },
+  "counts": {
+    "eligibleRosterIssuers": 20,
+    "eligible": 13,
+    "excluded": 7,
+    "securities": 19,
+    "assessableSecurities": 13,
+    "outOfScopeSecurities": 6,
+    "nseListingsStaged": 19
+  }
+}

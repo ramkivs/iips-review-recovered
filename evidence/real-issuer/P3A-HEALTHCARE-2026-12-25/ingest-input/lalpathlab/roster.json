@@ -1,0 +1,35 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "legalName": "Dr. Lal PathLabs Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "diagnostics",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:LALPATHLAB:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "exchange": "NSE",
+      "symbol": "LALPATHLAB",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "legalName": "Maruti Suzuki India Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "archetype": "cyclical-oem",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:MARUTI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "exchange": "NSE",
+      "symbol": "MARUTI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+issuer_id,metric_id,value,unit,period_end,statement_scope,source_class,source_ref,observed_at
+IN:CIN:L85110TN1979PLC008035,HC_OCCUPANCY,67,PERCENT,2026-03-31,CONSOLIDATED,OPERATOR_ENTERED,healthcare-e06 APOLLO-01-HC001 p.11 (Financial Dashboard PDF p.17)|evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE/annual_reports_pdf/apollo_hospitals_enterprise_fy202526_ar.pdf:sha256:d90bc4abe435b8931d170e4b65c9fd7a4437d7274f4df0a778515e3db1f9e70f,2026-12-15

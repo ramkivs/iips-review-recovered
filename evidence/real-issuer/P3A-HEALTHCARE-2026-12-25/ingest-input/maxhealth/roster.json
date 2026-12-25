@@ -1,0 +1,35 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "legalName": "Max Healthcare Institute Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:MAXHEALTH:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "exchange": "NSE",
+      "symbol": "MAXHEALTH",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
