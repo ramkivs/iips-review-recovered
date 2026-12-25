@@ -182,9 +182,12 @@ try {
     & git diff --cached --quiet --exit-code
     if ($LASTEXITCODE -ne 0) { throw 'Git index is not clean; nothing staged or pushed.' }
     foreach ($rel in $paths) {
-        & git ls-files --error-unmatch -- $rel 2>$null | Out-Null
-        if ($LASTEXITCODE -eq 0) { throw "Already tracked path is protected from changes: $rel" }
-        if ($LASTEXITCODE -ne 1) { throw "Cannot check tracking state for: $rel" }
+        # An untracked path normally produces no output and exit 0. Avoid
+        # --error-unmatch: Windows PowerShell 5.1 can turn its expected stderr
+        # into a terminating NativeCommandError under ErrorActionPreference Stop.
+        $tracked = @(& git ls-files --full-name -- $rel)
+        if ($LASTEXITCODE -ne 0) { throw "Cannot check tracking state for: $rel" }
+        if ($tracked.Count -ne 0) { throw "Already tracked path is protected from changes: $rel" }
     }
     Write-Host "Verified six local file hashes and sizes on $branch. Evidence remains unverified and WITHHELD."
     Write-Warning '20260330 bhavcopy carries MarketDate 2026-12-24; the derived listing file does not assert coverage bounds. Validate sources, dates and action coverage separately.'
