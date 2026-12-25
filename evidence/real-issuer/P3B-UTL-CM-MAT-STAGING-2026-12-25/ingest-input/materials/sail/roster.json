@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "MM-006 MISSING; v3.0.0 vs v1.0.0 drift.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "legalName": "Steel Authority of India Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Materials",
+      "subSegment": "steel",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:SAIL",
+      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "MM-006 MISSING; v3.0.0 vs v1.0.0 drift."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SAIL:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:SAIL",
+      "issuerId": "PENDING_ISSUER_KEY:SAIL",
+      "exchange": "NSE",
+      "symbol": "SAIL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "FY26 manifest-vs-PDF reconciled (MAT-TATASTEEL-FY26.pdf); MM-006 MISSING; v3.0.0 vs v1.0.0 drift.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "legalName": "Tata Steel Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Materials",
+      "subSegment": "steel",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:TATASTEEL",
+      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY26 manifest-vs-PDF reconciled (MAT-TATASTEEL-FY26.pdf); MM-006 MISSING; v3.0.0 vs v1.0.0 drift."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:TATASTEEL:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:TATASTEEL",
+      "issuerId": "PENDING_ISSUER_KEY:TATASTEEL",
+      "exchange": "NSE",
+      "symbol": "TATASTEEL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

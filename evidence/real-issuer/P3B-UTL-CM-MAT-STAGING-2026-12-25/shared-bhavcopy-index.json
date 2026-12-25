@@ -1,0 +1,102 @@
+{
+  "schema": "P3B-SHARED-BHAVCOPY-DEDUP-INDEX/1",
+  "recordedAt": "2026-12-25",
+  "note": "Cross-branch byte-identical NSE Bhavcopy ZIPs pinned ONCE here (not duplicated inside per-sector manifests). Re-hashed directly from origin git blob objects.",
+  "archives": [
+    {
+      "tradeDate": "2023-03-31",
+      "bytes": 89736,
+      "sha256": "sha256:adfaa4e4804d205e786f71fb6871f85d8031053778b639722418d08209b125d9",
+      "gitBlobSha": "199cd202c6817faf10bbc79f55703e9ffd4c11dc",
+      "canonicalSourceRef": "evidence/telecom-intake-raw:evidence/real-issuer/W11-EV-TELECOM-INTAKE/raw/TL-PRICE-20230331.zip",
+      "duplicateBranchesAndNames": [
+        {
+          "branch": "evidence/telecom-intake-raw",
+          "file": "TL-PRICE-20230331.zip"
+        },
+        {
+          "branch": "evidence/industrials-intake-raw",
+          "file": "cm31MAR2023bhav.csv.zip"
+        }
+      ]
+    },
+    {
+      "tradeDate": "2024-03-28",
+      "bytes": 102751,
+      "sha256": "sha256:dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+      "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d",
+      "canonicalSourceRef": "evidence/materials-intake-raw:evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20240328.zip",
+      "duplicateBranchesAndNames": [
+        {
+          "branch": "evidence/materials-intake-raw",
+          "file": "MAT-PRICE-20240328.zip"
+        },
+        {
+          "branch": "evidence/telecom-intake-raw",
+          "file": "TL-PRICE-20240328.zip"
+        },
+        {
+          "branch": "evidence/technology-intake-raw",
+          "file": "TECH-PRICE-20240328.zip"
+        },
+        {
+          "branch": "evidence/industrials-intake-raw",
+          "file": "cm28MAR2024bhav.csv.zip"
+        }
+      ],
+      "crossBranchSha256Match": true
+    },
+    {
+      "tradeDate": "2025-03-28",
+      "bytes": 170152,
+      "sha256": "sha256:410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+      "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e",
+      "canonicalSourceRef": "evidence/materials-intake-raw:evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20250328.zip",
+      "duplicateBranchesAndNames": [
+        {
+          "branch": "evidence/materials-intake-raw",
+          "file": "MAT-PRICE-20250328.zip"
+        },
+        {
+          "branch": "evidence/telecom-intake-raw",
+          "file": "TL-PRICE-20250328.zip"
+        },
+        {
+          "branch": "evidence/technology-intake-raw",
+          "file": "TECH-PRICE-20250328.zip"
+        },
+        {
+          "branch": "evidence/industrials-intake-raw",
+          "file": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip"
+        }
+      ],
+      "crossBranchSha256Match": true
+    },
+    {
+      "tradeDate": "2026-03-30",
+      "bytes": 192223,
+      "sha256": "sha256:8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+      "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590",
+      "canonicalSourceRef": "evidence/materials-intake-raw:evidence/real-issuer/W11-EV-MATERIALS-INTAKE/raw/MAT-PRICE-20260330.zip",
+      "duplicateBranchesAndNames": [
+        {
+          "branch": "evidence/materials-intake-raw",
+          "file": "MAT-PRICE-20260330.zip"
+        },
+        {
+          "branch": "evidence/telecom-intake-raw",
+          "file": "TL-PRICE-20260330.zip"
+        },
+        {
+          "branch": "evidence/technology-intake-raw",
+          "file": "TECH-PRICE-20260330.zip"
+        },
+        {
+          "branch": "evidence/industrials-intake-raw",
+          "file": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip"
+        }
+      ],
+      "crossBranchSha256Match": true
+    }
+  ]
+}

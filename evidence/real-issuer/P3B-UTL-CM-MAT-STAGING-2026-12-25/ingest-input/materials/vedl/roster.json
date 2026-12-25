@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN not carried in Wave 3B custody manifests \u2014 verify canonical issuerId & securityId before V5 ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "FY24-FY25 only (VEDL FY26 excluded \u2014 2026-05-01 demerger); VEDL FY24 statements-only; MM-002 N/A; MM-006 MISSING; v3.0.0 vs v1.0.0 drift.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:VEDL",
+      "legalName": "Vedanta Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Materials",
+      "subSegment": "diversified",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:VEDL",
+      "issuerId": "PENDING_ISSUER_KEY:VEDL",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY24-FY25 only (VEDL FY26 excluded \u2014 2026-05-01 demerger); VEDL FY24 statements-only; MM-002 N/A; MM-006 MISSING; v3.0.0 vs v1.0.0 drift."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:VEDL:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:VEDL",
+      "issuerId": "PENDING_ISSUER_KEY:VEDL",
+      "exchange": "NSE",
+      "symbol": "VEDL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

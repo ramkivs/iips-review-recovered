@@ -1,0 +1,196 @@
+{
+  "schema": "P3B-UTILITIES-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Utilities",
+  "engineId": "sector.utilities",
+  "remoteBranch": "evidence/utilities-intake-raw",
+  "remoteTipSha": "24e2d4504421d2a161d98dcb5e43ef049ad1de85",
+  "sealedManifestStatusLiteral": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+  "freezeSignoffActRef": "\u00a716.573 (re-seal \u00a716.572; partial seal \u00a716.570; custody \u00a716.571)",
+  "freezeSignoffApprovedFingerprint": "c073fadb8b63a00a61f74c207a19b2c0dff98f5704fcaa2ccc2ae9aaa6e421ea",
+  "verificationStatus": "PENDING_VERIFICATION (PA-W11-VER-01 untouched)",
+  "counts": {
+    "totalRemoteObjects": 10,
+    "financialAnnualPdfs": 9,
+    "excludedBrsrPdfs": 1,
+    "lfsPointers": 0
+  },
+  "refusedExcludedSlots": [
+    {
+      "slotId": "UTL-L2B-TAT-FY24",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY24",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 24428280,
+      "pages": 597,
+      "sha256": "8c7291c8e9274cb5a48d93dce97702d745cc5f5b49497a15b7d6c763e4e53945",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d4326bc2-fc66-48b5-9f08-901e60dc60b6.pdf"
+    },
+    {
+      "slotId": "UTL-L2B-TAT-FY25",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY25",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 11215107,
+      "pages": 618,
+      "sha256": "873560a3f2115c27935358f8a6341872b35fe86eb68e559ad138e9dc457c5cf0",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0e1e3b92-6418-498e-9213-e8813818d464.pdf"
+    },
+    {
+      "slotId": "UTL-L2B-TAT-FY26",
+      "issuer": "Tata Power",
+      "ticker": "TATAPOWER",
+      "archetype": "MULTI_UTILITY",
+      "vintage": "FY26",
+      "legPriority": "Leg 2B (Proof)",
+      "saidiRule": "REFUSED_FAIL_CLOSED",
+      "status": "REFUSED_FAIL_CLOSED",
+      "bytes": 16197784,
+      "pages": 361,
+      "sha256": "914b8d387517063c2f2193f5ad66596ac386ef5ababcd7b6359feae9a0d7d7c2",
+      "dedupOfSlot": null,
+      "httpStatus": 200,
+      "caveats": [
+        "FAIL_CLOSED_REFUSED_EXCLUDE_FROM_CORE_FREEZE"
+      ],
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a5491ca0-092d-4f99-a329-c62579cc6ef2.pdf"
+    }
+  ],
+  "caveatsCarried": [
+    "UT-001 SAIDI numeric values NOT printed in any attached PDF; both GERC regulator tariff filing slots returned 404_NOT_FOUND.",
+    "UT-003 RAB levels NOT printed in any vintage (no capital-employed substitution).",
+    "UTL-BRSR-TOR-FY25.pdf excluded from financial statement slots (BRSR sustainability report only).",
+    "CESC canonical EBITDA includes regulatory income in PBT (FY24 +1,496.36 cr; FY25 +1,134.80 cr; FY26 +534.51 cr).",
+    "TATAPOWER (UTL-L2B-TAT-*) REFUSED_FAIL_CLOSED and excluded from core freeze."
+  ],
+  "verifiedRemoteObjects": [
+    {
+      "file": "UTL-BRSR-TOR-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-BRSR-TOR-FY25.pdf",
+      "gitBlobSha": "8303125b4925a1cf6b10f2cb94e2c30dee3accdf",
+      "bytes": 1109293,
+      "sha256": "sha256:425f45c3d6108d0f362309e44b54c41080a399ee416ae4cfebd2752fbaeb0f38",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "EXCLUDED_BRSR_NON_FINANCIAL",
+      "note": "BRSR sustainability report \u2014 excluded from financial statement slots."
+    },
+    {
+      "file": "UTL-L1-TOR-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY24.pdf",
+      "gitBlobSha": "a94141d57f5e6e19a2c64544a7db2f0afc8f8145",
+      "bytes": 6856714,
+      "sha256": "sha256:06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L1-TOR-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY25.pdf",
+      "gitBlobSha": "de6efaa8f31ace0c56fe84909732003b0dff28bb",
+      "bytes": 18133296,
+      "sha256": "sha256:1325fb7027b744ca7262326ed2ef61f86d1b9d8a03f151da01220ee6d36ca08b",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L1-TOR-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1-TOR-FY26.pdf",
+      "gitBlobSha": "e3456257715c6c2f9f501f7ec6aea6053e7f50e9",
+      "bytes": 16917908,
+      "sha256": "sha256:b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L1B-CES-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY24.pdf",
+      "gitBlobSha": "fc2d2e8fbe3162fc180d7379c35e9e0dc5f3cf90",
+      "bytes": 7972249,
+      "sha256": "sha256:f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L1B-CES-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY25.pdf",
+      "gitBlobSha": "7071b3903fc79a463175f3cce5bd633c6fc73a28",
+      "bytes": 19393444,
+      "sha256": "sha256:9f8f4345ee952eebc3d5bf2b882ce2b4c5b723ee0cbd4ff2eefd30591b4d195c",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L1B-CES-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L1B-CES-FY26.pdf",
+      "gitBlobSha": "8614ba54c06a10e6ddf3d88106100f78cfa989e8",
+      "bytes": 5329039,
+      "sha256": "sha256:4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L2A-IPP-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY24.pdf",
+      "gitBlobSha": "2be43704e88da21b9da438a1d59e4ee96a842ce6",
+      "bytes": 15826508,
+      "sha256": "sha256:5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L2A-IPP-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY25.pdf",
+      "gitBlobSha": "a266612ac9f59612594761b7f68d00b55d802eba",
+      "bytes": 16989558,
+      "sha256": "sha256:92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    },
+    {
+      "file": "UTL-L2A-IPP-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-UTILITIES-INTAKE/raw/UTL-L2A-IPP-FY26.pdf",
+      "gitBlobSha": "fa014fb8a5ebaefb496cd018187d4e013b31f314",
+      "bytes": 16735826,
+      "sha256": "sha256:9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "FINANCIAL_ANNUAL_REPORT",
+      "note": null
+    }
+  ]
+}
