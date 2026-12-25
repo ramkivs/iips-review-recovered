@@ -34,6 +34,8 @@ Cells are the number of ambiguous financial fields. The separate `PHASE-2-UNSCOR
 | CAPITAL_PROFIT_TREATMENT_OR_RWA_UNVERIFIED | 8 | Reported HDFC capital figures; RWA and profit treatment remain unverified. |
 | BVPS_PER_SHARE_OR_SHARE_CLASS_UNPROVEN | 4 | ICICI book-value labels are not established as per ordinary share; do not presume a mismatch or a valid BVPS. |
 
+**HDFC Q4 FY26 dividend evidence:** `evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Results.pdf`, physical page 7, note 8, states that the proposed final dividend's effect was reckoned in determining capital funds for the capital adequacy ratio. This answers that specific dividend-treatment question, but does not independently establish the full profit-inclusion or CET1 numerator basis. Both Q4 capital rows remain AMBIGUOUS; no inventory state changes.
+
 ## Basis and comparability limitations
 
 - HDFC reported NIM on **total assets** is a known mismatch with the Phase 1 IEA candidate basis; do not use inventory AVAILABLE as permission to substitute. ICICI NIM denominator remains unestablished. AU IEA includes off-book assets, and SBI whole-bank NIM is not its domestic NIM. These are not automatically cross-bank comparable.
