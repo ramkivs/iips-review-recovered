@@ -1,0 +1,59 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN absent from custody manifests (PENDING_ISSUER_KEY:TECHM). ISIN INE669C01036 verified across worksheet, extraction, and NSE Bhavcopy.",
+  "_custodyFlag": "FY24-FY26 annual PDFs only; 3 HTML press releases (TechM_Q4_FY{24,25,26}_Press_Release.html) explicitly skipped; subSegment it-services PROPOSED; no V5 build.",
+  "_pinnedAnnualReportPdfsFY24FY26": [
+    {
+      "file": "TECH-TECHM-FY24.pdf",
+      "bytes": 14912817,
+      "sha256": "sha256:5a3e42c5dd875ade9b3cbe18e5cfaf27202adfd43a1c00a6b7276bc8e9ca0757",
+      "gitBlobSha": "dec5c846bdee4f594a5b1c154e88982af3f9ceff"
+    },
+    {
+      "file": "TECH-TECHM-FY25.pdf",
+      "bytes": 15215790,
+      "sha256": "sha256:4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8",
+      "gitBlobSha": "63d766a41ed2712ef4568e5dcd3e0690df942c66"
+    },
+    {
+      "file": "TECH-TECHM-FY26.pdf",
+      "bytes": 14652613,
+      "sha256": "sha256:a71fea4f438b5b91c688f47276dae6a9a9a685fa80e6fa39805f1fa473fbf722",
+      "gitBlobSha": "4c5d27c4ca23f32fd3bfd5d9afca051cd128efb0"
+    }
+  ],
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:TECHM",
+      "legalName": "Tech Mahindra Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE669C01036",
+      "issuerId": "PENDING_ISSUER_KEY:TECHM",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY24-FY26 annual PDFs only; 3 HTML press releases (TechM_Q4_FY{24,25,26}_Press_Release.html) explicitly skipped; subSegment it-services PROPOSED; no V5 build."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:TECHM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE669C01036",
+      "issuerId": "PENDING_ISSUER_KEY:TECHM",
+      "exchange": "NSE",
+      "symbol": "TECHM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

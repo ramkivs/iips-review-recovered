@@ -1,0 +1,372 @@
+{
+  "schema": "P3B-IND-DEPTH-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Industrials",
+  "remoteBranch": "evidence/industrials-intake-raw",
+  "remoteTipSha": "81eb71d7c897a9d9e8c27993555347e2dca0da30",
+  "sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "counts": {
+    "totalRemoteObjects": 26,
+    "depthAnnualPdfsFY24FY26": 9,
+    "outOfScopeFy23Pdfs": 3,
+    "deduplicatedCsvZipPairs": 7,
+    "sharedBhavcopyZipsReferenced": 4,
+    "industrialsSpecificSepEndZipsPinned": 3,
+    "lfsPointers": 0
+  },
+  "csvZipDeduplicationPairs": [
+    {
+      "zipFile": "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+      "csvFile": "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+      "zipBytes": 170547,
+      "csvBytes": 503617,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "INDUSTRIALS_SPECIFIC_SEP_END_PINNED_ZIP_ONLY",
+      "sharedIndexRef": null,
+      "sharedIndexTradeDate": null,
+      "zipSha256": "sha256:15f46efae1d939cdac21ea5597f0df1b5b9efff439ba0148ed91c7127e29f607",
+      "zipGitBlobSha": "32161ff0fb7d30c7f0051e604ac03789dc5e3d76",
+      "droppedDuplicateCsv": "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv"
+    },
+    {
+      "zipFile": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+      "csvFile": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+      "zipBytes": 170152,
+      "csvBytes": 518722,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "REFERENCE_SHARED_BHAVCOPY_INDEX",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2025-03-28",
+      "zipSha256": null,
+      "zipGitBlobSha": null,
+      "droppedDuplicateCsv": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv"
+    },
+    {
+      "zipFile": "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+      "csvFile": "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+      "zipBytes": 175937,
+      "csvBytes": 539800,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "INDUSTRIALS_SPECIFIC_SEP_END_PINNED_ZIP_ONLY",
+      "sharedIndexRef": null,
+      "sharedIndexTradeDate": null,
+      "zipSha256": "sha256:74106e2890f573b3f98e8b775f803ca0223e0878536386a30c4fedb35b2c64f9",
+      "zipGitBlobSha": "3e938675c2f09f90ccf820cb4d383b844ab2abd3",
+      "droppedDuplicateCsv": "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv"
+    },
+    {
+      "zipFile": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+      "csvFile": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+      "zipBytes": 192223,
+      "csvBytes": 589844,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "REFERENCE_SHARED_BHAVCOPY_INDEX",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2026-03-30",
+      "zipSha256": null,
+      "zipGitBlobSha": null,
+      "droppedDuplicateCsv": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv"
+    },
+    {
+      "zipFile": "cm28MAR2024bhav.csv.zip",
+      "csvFile": "cm28MAR2024bhav.csv",
+      "zipBytes": 102751,
+      "csvBytes": 254012,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "REFERENCE_SHARED_BHAVCOPY_INDEX",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2024-03-28",
+      "zipSha256": null,
+      "zipGitBlobSha": null,
+      "droppedDuplicateCsv": "cm28MAR2024bhav.csv"
+    },
+    {
+      "zipFile": "cm29SEP2023bhav.csv.zip",
+      "csvFile": "cm29SEP2023bhav.csv",
+      "zipBytes": 94151,
+      "csvBytes": 234630,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "INDUSTRIALS_SPECIFIC_SEP_END_PINNED_ZIP_ONLY",
+      "sharedIndexRef": null,
+      "sharedIndexTradeDate": null,
+      "zipSha256": "sha256:93a73164dd27a671b30e1080b36d05982a78193497c92a4cf867f14ed14fad81",
+      "zipGitBlobSha": "25b4fd78a77b8557ce1ca689ea216ffa7e93b653",
+      "droppedDuplicateCsv": "cm29SEP2023bhav.csv"
+    },
+    {
+      "zipFile": "cm31MAR2023bhav.csv.zip",
+      "csvFile": "cm31MAR2023bhav.csv",
+      "zipBytes": 89736,
+      "csvBytes": 222817,
+      "innerCsvSha256MatchesStandaloneCsv": true,
+      "dedupDisposition": "REFERENCE_SHARED_BHAVCOPY_INDEX",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2023-03-31",
+      "zipSha256": null,
+      "zipGitBlobSha": null,
+      "droppedDuplicateCsv": "cm31MAR2023bhav.csv"
+    }
+  ],
+  "verifiedRemoteObjects": [
+    {
+      "file": "IND-CUMMINS-FY23.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY23.pdf",
+      "gitBlobSha": "d1f3d589bb1eb815a4778ec984113a9687ad21ee",
+      "bytes": 5804176,
+      "sha256": "sha256:2cd35387709a8d5c8d9ae6209105a4877e755e3418c629954d7446b90496b5a4",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "OUT_OF_SCOPE_FY23_ANNUAL_PDF_CATALOGED"
+    },
+    {
+      "file": "IND-CUMMINS-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY24.pdf",
+      "gitBlobSha": "3c4ac6430d496f0a48f1a3760cefe2425a063097",
+      "bytes": 18700493,
+      "sha256": "sha256:4fa137edb259956f2a869558e7a2f038c264fcb9ea473f326e1ced0f72ece768",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-CUMMINS-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY25.pdf",
+      "gitBlobSha": "3fe943fd591b52fcbb568393190116d31f00e2d8",
+      "bytes": 11672337,
+      "sha256": "sha256:0a484782a1ea145dd9a7c8a9cbe5c9fb6275384d1eb78c1521f27291e42628a7",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-CUMMINS-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-CUMMINS-FY26.pdf",
+      "gitBlobSha": "181f59813bf8077d46a5dd714430845607f6745a",
+      "bytes": 14503202,
+      "sha256": "sha256:5524525f662b112874b8f251a5254753e0dd036a1afa010241a21303527c93f5",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-SIEMENS-FY23.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY23.pdf",
+      "gitBlobSha": "8b47d39ac08d6139d2446513386b8ce0e372d267",
+      "bytes": 16583933,
+      "sha256": "sha256:fec87281719ab7152b0d0fd909baaf97f36b4854186cb25ecac6b3942082f6ce",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "OUT_OF_SCOPE_FY23_ANNUAL_PDF_CATALOGED"
+    },
+    {
+      "file": "IND-SIEMENS-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY24.pdf",
+      "gitBlobSha": "7d406406a4050c7efa900c1a8db5a59e26977904",
+      "bytes": 11104293,
+      "sha256": "sha256:b71466b171c1c40dd66f91643bf47592e3c01eb73c366a691a10a6595561a61c",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-SIEMENS-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY25.pdf",
+      "gitBlobSha": "5ed2c0e6f5e02c5b0530efec75007ff5c1dcef07",
+      "bytes": 6821647,
+      "sha256": "sha256:5e89ac711678147518a4bb2133cda50279ba1c82451dc4eb17f919f787d969a1",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-SIEMENS-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-SIEMENS-FY26.pdf",
+      "gitBlobSha": "5ca6175863f06a74b33501742e14004a7f287366",
+      "bytes": 20723969,
+      "sha256": "sha256:abb626c41f94d7226e5b670cd506ddf16a3ce13e6e34d662ebddc1326a998ac6",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-TCI-FY23.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY23.pdf",
+      "gitBlobSha": "73b607ad4f0f9897b0c57fa94711e8582207ce91",
+      "bytes": 10012989,
+      "sha256": "sha256:8719ed5ec2a458f1b822a87769a915bbd5d18d1188405ba5d9a2792139d27362",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "OUT_OF_SCOPE_FY23_ANNUAL_PDF_CATALOGED"
+    },
+    {
+      "file": "IND-TCI-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY24.pdf",
+      "gitBlobSha": "76900cfa354907ae806cf24a2d405bf69918f949",
+      "bytes": 6889364,
+      "sha256": "sha256:29aa6da2d6cd46b94f1f950bf80092938590faadda7f6918cf06bf4ff09f6ab4",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-TCI-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY25.pdf",
+      "gitBlobSha": "9e8d5eb5c610e1475681c767f5b059930187ed50",
+      "bytes": 23887328,
+      "sha256": "sha256:ece36d845f0b4a2077d93e08b62d14a3525dde449fa71a60b575336cfeb64728",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "IND-TCI-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/IND-TCI-FY26.pdf",
+      "gitBlobSha": "d6020712da1891cab482cc4641d73612bf4be8a0",
+      "bytes": 9742506,
+      "sha256": "sha256:5e4906b56a2502324b4ffa9cef5874e177db27b87b8fe0aecdeb9817940b5c66",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv",
+      "gitBlobSha": "b241ba3d50b1d83c98754b1d39dc0d440d048d10",
+      "bytes": 503617,
+      "sha256": "sha256:5f5cd5fdc3a0b8a74a3794b030fe77d439be61d403d5e76694a52f79c09c7607",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20240930_F_0000.csv.zip",
+      "gitBlobSha": "32161ff0fb7d30c7f0051e604ac03789dc5e3d76",
+      "bytes": 170547,
+      "sha256": "sha256:15f46efae1d939cdac21ea5597f0df1b5b9efff439ba0148ed91c7127e29f607",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "INDUSTRIALS_SPECIFIC_SEP_END_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv",
+      "gitBlobSha": "9a753a95f3736977f13c815bcbe83e62be9479f5",
+      "bytes": 518722,
+      "sha256": "sha256:817d71d008983a7dcc356bf6a6b52f93315a50101d0fb36ea14ca9086e28ef4e",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip",
+      "bytes": 170152,
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2025-03-28"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv",
+      "gitBlobSha": "24e6d7a7c79379ff15d6dee35e042d706bf82eda",
+      "bytes": 539800,
+      "sha256": "sha256:4d583ed2e4a4dadc21387800b45104d1a5bf44877fa544da64db3285c8066632",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20250930_F_0000.csv.zip",
+      "gitBlobSha": "3e938675c2f09f90ccf820cb4d383b844ab2abd3",
+      "bytes": 175937,
+      "sha256": "sha256:74106e2890f573b3f98e8b775f803ca0223e0878536386a30c4fedb35b2c64f9",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "INDUSTRIALS_SPECIFIC_SEP_END_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv",
+      "gitBlobSha": "8de0f3ca99490f5eb57d83a446993ad0a68c8c5b",
+      "bytes": 589844,
+      "sha256": "sha256:82ccade7ddebdf41af7896a8e4af080f96c7d00191e31874634e7e181af93626",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip",
+      "bytes": 192223,
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2026-03-30"
+    },
+    {
+      "file": "cm28MAR2024bhav.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv",
+      "gitBlobSha": "4e77be80b69f63ea4fca4ad36562cf41c6b06d3b",
+      "bytes": 254012,
+      "sha256": "sha256:70d5216352124ff93925b0fd71d297783e2d5227961b01e73270228617f8bbf0",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "cm28MAR2024bhav.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm28MAR2024bhav.csv.zip",
+      "bytes": 102751,
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2024-03-28"
+    },
+    {
+      "file": "cm29SEP2023bhav.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv",
+      "gitBlobSha": "2201adbec785a5f3ecad06eb9c59f24d8213e7b8",
+      "bytes": 234630,
+      "sha256": "sha256:4fe4036b4505c24903ab758a5dab2f513b17d05a37ac8e523f117b99aa1b2e4a",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "cm29SEP2023bhav.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm29SEP2023bhav.csv.zip",
+      "gitBlobSha": "25b4fd78a77b8557ce1ca689ea216ffa7e93b653",
+      "bytes": 94151,
+      "sha256": "sha256:93a73164dd27a671b30e1080b36d05982a78193497c92a4cf867f14ed14fad81",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "INDUSTRIALS_SPECIFIC_SEP_END_ZIP"
+    },
+    {
+      "file": "cm31MAR2023bhav.csv",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv",
+      "gitBlobSha": "9e49086c3335c19dda68303ec515d2967f6cd05d",
+      "bytes": 222817,
+      "sha256": "sha256:00b821099c0d19e0d223af90b6b4e370061ac478876a1c2d08bd19b175c20e9f",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "DEDUPLICATED_STANDALONE_CSV_SUPERSEDED_BY_ZIP"
+    },
+    {
+      "file": "cm31MAR2023bhav.csv.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-INDUSTRIALS-INTAKE/raw/bhavcopy/cm31MAR2023bhav.csv.zip",
+      "bytes": 89736,
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+      "sharedIndexTradeDate": "2023-03-31"
+    }
+  ]
+}

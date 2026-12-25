@@ -1,0 +1,59 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN absent from custody manifests (PENDING_ISSUER_KEY:HCLTECH). ISIN INE860A01027 verified across worksheet, extraction, and NSE Bhavcopy.",
+  "_custodyFlag": "FY24-FY26 annual PDFs only; subSegment it-services PROPOSED (confirm software-products split from segment note); no V5 build.",
+  "_pinnedAnnualReportPdfsFY24FY26": [
+    {
+      "file": "TECH-HCLTECH-FY24.pdf",
+      "bytes": 32416421,
+      "sha256": "sha256:eb3b87179fa84ece0c52feacc896dcaa03f6525f12e32b0d5609a996e06041c2",
+      "gitBlobSha": "f6a5dc08c2cec97ad4b4b7fbf7bd38e241f2650f"
+    },
+    {
+      "file": "TECH-HCLTECH-FY25.pdf",
+      "bytes": 18399935,
+      "sha256": "sha256:9b92318dceffd61054f3d190bcfd9aa5311db94e38ae7eb72186821188295343",
+      "gitBlobSha": "351275b19372b2ce46af3ce3355b063970395eba"
+    },
+    {
+      "file": "TECH-HCLTECH-FY26.pdf",
+      "bytes": 16001821,
+      "sha256": "sha256:6cb198ff3e8196c82447afc16f0c7a4691716db429756ccf6cc7e53ce78182d0",
+      "gitBlobSha": "6c516ef9359b939f2d085775bfcbc070f4ced11e"
+    }
+  ],
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:HCLTECH",
+      "legalName": "HCL Technologies Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE860A01027",
+      "issuerId": "PENDING_ISSUER_KEY:HCLTECH",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY24-FY26 annual PDFs only; subSegment it-services PROPOSED (confirm software-products split from segment note); no V5 build."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:HCLTECH:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE860A01027",
+      "issuerId": "PENDING_ISSUER_KEY:HCLTECH",
+      "exchange": "NSE",
+      "symbol": "HCLTECH",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

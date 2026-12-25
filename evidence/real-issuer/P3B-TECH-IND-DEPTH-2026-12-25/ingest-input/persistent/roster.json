@@ -1,0 +1,59 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN absent from custody manifests (PENDING_ISSUER_KEY:PERSISTENT). ISIN INE262H01021 verified across worksheet, extraction, and NSE Bhavcopy.",
+  "_custodyFlag": "FY24-FY26 annual PDFs only; subSegment it-services PROPOSED; FY24 share count post-split (154.05M, INR 5 FV); no V5 build.",
+  "_pinnedAnnualReportPdfsFY24FY26": [
+    {
+      "file": "TECH-PERSISTENT-FY24.pdf",
+      "bytes": 13301426,
+      "sha256": "sha256:384c0187ca7b9569a8ba176cf5895b5a51e29538b7dad471f08c240a9a7b63ba",
+      "gitBlobSha": "6090bf926f84a3ec18aed14a6de1acf7ebd7da33"
+    },
+    {
+      "file": "TECH-PERSISTENT-FY25.pdf",
+      "bytes": 18635196,
+      "sha256": "sha256:48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a",
+      "gitBlobSha": "61a56b3ed9cfd284e961ef8cd108b5d0fb2613d0"
+    },
+    {
+      "file": "TECH-PERSISTENT-FY26.pdf",
+      "bytes": 12735002,
+      "sha256": "sha256:a5da08e7acf848482dfaba14533a756369426137fdd5738bf34245917e8578eb",
+      "gitBlobSha": "b1d8e61bf0fea9436e1a1e772594cd97f8adbfdd"
+    }
+  ],
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:PERSISTENT",
+      "legalName": "Persistent Systems Limited",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE262H01021",
+      "issuerId": "PENDING_ISSUER_KEY:PERSISTENT",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "FY24-FY26 annual PDFs only; subSegment it-services PROPOSED; FY24 share count post-split (154.05M, INR 5 FV); no V5 build."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:PERSISTENT:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE262H01021",
+      "issuerId": "PENDING_ISSUER_KEY:PERSISTENT",
+      "exchange": "NSE",
+      "symbol": "PERSISTENT",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

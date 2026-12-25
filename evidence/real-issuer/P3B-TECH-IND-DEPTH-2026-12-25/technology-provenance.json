@@ -1,0 +1,382 @@
+{
+  "schema": "P3B-TECH-DEPTH-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Technology",
+  "remoteBranch": "evidence/technology-intake-raw",
+  "remoteTipSha": "d4a6f5d386fbc58193c33be4f696265964860771",
+  "sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "counts": {
+    "totalRemoteObjects": 32,
+    "depthAnnualPdfsFY24FY26": 9,
+    "supportingPdfs": 14,
+    "existingInfyPdfs": 3,
+    "skippedHtmlPressReleases": 3,
+    "sharedBhavcopyZipsReferenced": 3,
+    "lfsPointers": 0
+  },
+  "skippedHtmlPressReleases": [
+    {
+      "file": "TechM_Q4_FY24_Press_Release.html",
+      "bytes": 164974,
+      "sha256": "sha256:ea7d515dabec0cbeedeb58a5e37d798ca915ab8f2da571fc7dfa16bdc7a2f84b",
+      "gitBlobSha": "925d0399c17e15d4897e5f9c03b29260c8896384",
+      "reason": "Non-PDF HTML press release \u2014 explicitly skipped per FY24-FY26 PDF-only rule."
+    },
+    {
+      "file": "TechM_Q4_FY25_Press_Release.html",
+      "bytes": 174101,
+      "sha256": "sha256:759dddae26267f9e55ff437da31532898b42f61e7472314602aed853ecbd7213",
+      "gitBlobSha": "eb44707fcb895e0c89ba0f344d8bcc04d7a6e1d4",
+      "reason": "Non-PDF HTML press release \u2014 explicitly skipped per FY24-FY26 PDF-only rule."
+    },
+    {
+      "file": "TechM_Q4_FY26_Press_Release.html",
+      "bytes": 167051,
+      "sha256": "sha256:46547c01627e3bbd0a57a13d4875435fc26f6848752efbe3353470f95d162fa7",
+      "gitBlobSha": "85c8946b581b5de610a7b5c9ff1390adb700789b",
+      "reason": "Non-PDF HTML press release \u2014 explicitly skipped per FY24-FY26 PDF-only rule."
+    }
+  ],
+  "sharedBhavcopyZipReferences": [
+    {
+      "file": "TECH-PRICE-20240328.zip",
+      "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d",
+      "sharedIndexTradeDate": "2024-03-28",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json"
+    },
+    {
+      "file": "TECH-PRICE-20250328.zip",
+      "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e",
+      "sharedIndexTradeDate": "2025-03-28",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json"
+    },
+    {
+      "file": "TECH-PRICE-20260330.zip",
+      "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590",
+      "sharedIndexTradeDate": "2026-03-30",
+      "sharedIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json"
+    }
+  ],
+  "verifiedRemoteObjects": [
+    {
+      "file": "HCLTech_Q4_FY24_Investor_Release.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY24_Investor_Release.pdf",
+      "gitBlobSha": "cc37840ee35d85464ec15a1ff1e75ae3301b8f7d",
+      "bytes": 1273217,
+      "sha256": "sha256:0da55e3ec55bf3e0c409708fa82b428e799339e1513b6b861871b115d5d0c37b",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "HCLTech_Q4_FY25_Investor_Release.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY25_Investor_Release.pdf",
+      "gitBlobSha": "781d661a84717c43f08658c285173b7d5b709170",
+      "bytes": 1503111,
+      "sha256": "sha256:8545c8c2d2615fc943b19be927503a27f4c626460f3a9a345263603fc5b2940f",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "HCLTech_Q4_FY26_Investor_Release.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/HCLTech_Q4_FY26_Investor_Release.pdf",
+      "gitBlobSha": "4f30f6feed049f7468ae0ea1dcebf67e15f0629f",
+      "bytes": 1708774,
+      "sha256": "sha256:527d7791d17f09a473307fac1e4d99d3ff63e4e5f3e770d32bdb1a84ce9645c4",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY24_Full_Year_Fact_Sheet.pdf",
+      "gitBlobSha": "8809230547639e193643785a60a06a0b66273985",
+      "bytes": 3259372,
+      "sha256": "sha256:424ba0c8de198d3500876a8d5b3480300003594d177bb2db9a38839ffdf0186d",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY25_Full_Year_Fact_Sheet.pdf",
+      "gitBlobSha": "8abe8b33db30ae590a412019453bda68f3293ee6",
+      "bytes": 4474254,
+      "sha256": "sha256:75bc25fdbd31c6442e9db0c9b31c7bd97ba5fd9182b1f1a86a91a73fdf8ae781",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/Persistent_FY26_Full_Year_Fact_Sheet.pdf",
+      "gitBlobSha": "d7616513943b89e7f000a59316cb8e66cae0a141",
+      "bytes": 3557946,
+      "sha256": "sha256:255ffbf8519dd896488435a2c2c7b6b6a296b6381f892718b2267f6d3e5556c9",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TECH-HCLTECH-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY24.pdf",
+      "gitBlobSha": "f6a5dc08c2cec97ad4b4b7fbf7bd38e241f2650f",
+      "bytes": 32416421,
+      "sha256": "sha256:eb3b87179fa84ece0c52feacc896dcaa03f6525f12e32b0d5609a996e06041c2",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-HCLTECH-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY25.pdf",
+      "gitBlobSha": "351275b19372b2ce46af3ce3355b063970395eba",
+      "bytes": 18399935,
+      "sha256": "sha256:9b92318dceffd61054f3d190bcfd9aa5311db94e38ae7eb72186821188295343",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-HCLTECH-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-HCLTECH-FY26.pdf",
+      "gitBlobSha": "6c516ef9359b939f2d085775bfcbc070f4ced11e",
+      "bytes": 16001821,
+      "sha256": "sha256:6cb198ff3e8196c82447afc16f0c7a4691716db429756ccf6cc7e53ce78182d0",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-INFY-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY24.pdf",
+      "gitBlobSha": "59bccc9d1cc83f38b5d2855f8144e2bb022e096d",
+      "bytes": 11304000,
+      "sha256": "sha256:93fcc9d4e549ec623178f36ce3d420ade3b301a1e48ed90e063f167c516746ff",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "EXISTING_BASELINE_INFY_PDF_NOT_RESTAGED"
+    },
+    {
+      "file": "TECH-INFY-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY25.pdf",
+      "gitBlobSha": "0f175e5f74303173246e331fa3ab490efcd97702",
+      "bytes": 7010611,
+      "sha256": "sha256:a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "EXISTING_BASELINE_INFY_PDF_NOT_RESTAGED"
+    },
+    {
+      "file": "TECH-INFY-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-INFY-FY26.pdf",
+      "gitBlobSha": "f8f09e125d3fe7a1656f188095ae92b9d851e2dd",
+      "bytes": 8933457,
+      "sha256": "sha256:602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "EXISTING_BASELINE_INFY_PDF_NOT_RESTAGED"
+    },
+    {
+      "file": "TECH-PERSISTENT-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY24.pdf",
+      "gitBlobSha": "6090bf926f84a3ec18aed14a6de1acf7ebd7da33",
+      "bytes": 13301426,
+      "sha256": "sha256:384c0187ca7b9569a8ba176cf5895b5a51e29538b7dad471f08c240a9a7b63ba",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-PERSISTENT-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY25.pdf",
+      "gitBlobSha": "61a56b3ed9cfd284e961ef8cd108b5d0fb2613d0",
+      "bytes": 18635196,
+      "sha256": "sha256:48a21ccac756b2ec1cc13db4f442e0e3fb1be46d90ef0e5fad9f7833dc8d276a",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-PERSISTENT-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PERSISTENT-FY26.pdf",
+      "gitBlobSha": "b1d8e61bf0fea9436e1a1e772594cd97f8adbfdd",
+      "bytes": 12735002,
+      "sha256": "sha256:a5da08e7acf848482dfaba14533a756369426137fdd5738bf34245917e8578eb",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-PRICE-20240328.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20240328.zip",
+      "gitBlobSha": "5794b463895cf5b9755dc7a94e3c99823f812b2d",
+      "bytes": 102751,
+      "sha256": "sha256:dbe875a7a1667b448f3f4a4b6a7a16be18f25c776daad387246fe890f2451cd5",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY"
+    },
+    {
+      "file": "TECH-PRICE-20250328.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20250328.zip",
+      "gitBlobSha": "b1521871886f8039c18823313131e86175cfca4e",
+      "bytes": 170152,
+      "sha256": "sha256:410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY"
+    },
+    {
+      "file": "TECH-PRICE-20260330.zip",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-PRICE-20260330.zip",
+      "gitBlobSha": "cb288b5cf041ad1d57374b7801d6d311fd123590",
+      "bytes": 192223,
+      "sha256": "sha256:8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SHARED_BHAVCOPY_ZIP_REF_ONLY"
+    },
+    {
+      "file": "TECH-TECHM-FY24.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY24.pdf",
+      "gitBlobSha": "dec5c846bdee4f594a5b1c154e88982af3f9ceff",
+      "bytes": 14912817,
+      "sha256": "sha256:5a3e42c5dd875ade9b3cbe18e5cfaf27202adfd43a1c00a6b7276bc8e9ca0757",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-TECHM-FY25.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY25.pdf",
+      "gitBlobSha": "63d766a41ed2712ef4568e5dcd3e0690df942c66",
+      "bytes": 15215790,
+      "sha256": "sha256:4cea7e471f74ded4c1c8aaa57573377148e854ac571ae762be40c85e064981b8",
+      "pdfHeader": "%PDF-1.6",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TECH-TECHM-FY26.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TECH-TECHM-FY26.pdf",
+      "gitBlobSha": "4c5d27c4ca23f32fd3bfd5d9afca051cd128efb0",
+      "bytes": 14652613,
+      "sha256": "sha256:a71fea4f438b5b91c688f47276dae6a9a9a685fa80e6fa39805f1fa473fbf722",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "DEPTH_FY24_FY26_ANNUAL_PDF"
+    },
+    {
+      "file": "TechM_Q1_FY25_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q1_FY25_Fact_Sheet.pdf",
+      "gitBlobSha": "53976fd6d4e8a4c45a936d0e7b3a9794b3841dbd",
+      "bytes": 127240,
+      "sha256": "sha256:d23002492c3ad7daca179069d48863ea6b3d21c2e528e43f8feb6dcaa655e8ee",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q1_FY26_Earnings_Presentation.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q1_FY26_Earnings_Presentation.pdf",
+      "gitBlobSha": "35eb6fdda8b955be3617a47994dd1751b0908ebc",
+      "bytes": 1202131,
+      "sha256": "sha256:76348a224f04c4ae3f8bbee37b7ca32d61a670711e5ec2a480fc4860fadfc41a",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q2_FY25_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q2_FY25_Fact_Sheet.pdf",
+      "gitBlobSha": "bf973a17c9b5895b89841980f6e425810bafd098",
+      "bytes": 127308,
+      "sha256": "sha256:bfaaac7b343a1544fed4feaa22e16420ca5af6e68622d1ccf26ce0d5efd0fa49",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q2_FY26_Earnings_Presentation.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q2_FY26_Earnings_Presentation.pdf",
+      "gitBlobSha": "7ebb0d15e5e586e0b3cc55de1255e50fd3f73d7e",
+      "bytes": 1184348,
+      "sha256": "sha256:37f2cd3e97176c1752e9863c70751cb2241a056139365e17f3dded1eeca49d24",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q3_FY25_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q3_FY25_Fact_Sheet.pdf",
+      "gitBlobSha": "f48ea6a8b0ece91b71357663d6cb6072ff5d45df",
+      "bytes": 132470,
+      "sha256": "sha256:15c2dd3b9dfd6edc8a4b02b8f53a2b72283ff9344d215077f28804c7405077d2",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q3_FY26_Earnings_Presentation.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q3_FY26_Earnings_Presentation.pdf",
+      "gitBlobSha": "f84328587896248cdcce525b57c7f8079d8f7636",
+      "bytes": 3629883,
+      "sha256": "sha256:959c9ddbac3752cebc0e3e9096c62e095012c6043242361a516e37f35eba12b0",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q4_FY24_Press_Release.html",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY24_Press_Release.html",
+      "gitBlobSha": "925d0399c17e15d4897e5f9c03b29260c8896384",
+      "bytes": 164974,
+      "sha256": "sha256:ea7d515dabec0cbeedeb58a5e37d798ca915ab8f2da571fc7dfa16bdc7a2f84b",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SKIPPED_HTML_PRESS_RELEASE"
+    },
+    {
+      "file": "TechM_Q4_FY25_Fact_Sheet.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY25_Fact_Sheet.pdf",
+      "gitBlobSha": "6bc80bd090dcf63a5a5f48a4cc62d891be010762",
+      "bytes": 141630,
+      "sha256": "sha256:c456c020126296f827b39593388ce2fab8e2dae0c1927c4c7598f008be13561a",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q4_FY25_Press_Release.html",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY25_Press_Release.html",
+      "gitBlobSha": "eb44707fcb895e0c89ba0f344d8bcc04d7a6e1d4",
+      "bytes": 174101,
+      "sha256": "sha256:759dddae26267f9e55ff437da31532898b42f61e7472314602aed853ecbd7213",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SKIPPED_HTML_PRESS_RELEASE"
+    },
+    {
+      "file": "TechM_Q4_FY26_Earnings_Presentation.pdf",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY26_Earnings_Presentation.pdf",
+      "gitBlobSha": "96fb0e940234802d9143ebaaa52150888c5f7d5e",
+      "bytes": 3684195,
+      "sha256": "sha256:a3e4d811719899298abe0483c5dac86c8f2f7a312f20ee57bec73ee9db2f8bd9",
+      "pdfHeader": "%PDF-1.7",
+      "isLfsPointer": false,
+      "slotRole": "SUPPORTING_QUARTERLY_OR_FACT_SHEET_PDF"
+    },
+    {
+      "file": "TechM_Q4_FY26_Press_Release.html",
+      "remotePath": "evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/TechM_Q4_FY26_Press_Release.html",
+      "gitBlobSha": "85c8946b581b5de610a7b5c9ff1390adb700789b",
+      "bytes": 167051,
+      "sha256": "sha256:46547c01627e3bbd0a57a13d4875435fc26f6848752efbe3353470f95d162fa7",
+      "pdfHeader": null,
+      "isLfsPointer": false,
+      "slotRole": "SKIPPED_HTML_PRESS_RELEASE"
+    }
+  ]
+}
