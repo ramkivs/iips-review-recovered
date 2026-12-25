@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "Statutory corporation (LIC Act, 1956); no Companies Act CIN in custody manifests. Verify canonical issuerId before ingestion. ISIN INE0J1Y01017 taken verbatim from raw-push-addendum.json source URL.",
+  "_custodyFlag": "FY26_dhan_lodr_candidate.pdf candidate filename retained; sealed manifest literal SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION (freeze-signoff-act.json \u00a716.569 recorded 2026-12-21, fp 042493c8...); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "legalName": "Life Insurance Corporation of India",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Insurance",
+      "subSegment": "life",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "SKELETON_ONLY_NO_V5_BUILD; FY26_dhan_lodr_candidate.pdf & PA-W11-VER-01 pending verification."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:LICI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "PENDING_ISSUER_KEY:LICI",
+      "exchange": "NSE",
+      "symbol": "LICI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

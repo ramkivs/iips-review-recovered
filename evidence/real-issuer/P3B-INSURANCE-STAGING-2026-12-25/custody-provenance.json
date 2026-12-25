@@ -1,0 +1,221 @@
+{
+  "schema": "P3B-INSURANCE-CUSTODY-PROVENANCE/1",
+  "recordedAt": "2026-12-25",
+  "sector": "Insurance",
+  "engineId": "sector.insurance",
+  "ies": "IES-007",
+  "baseCommit": "7316d54450109351ac1099619b4a9b9f8ec3b83e",
+  "stagingMode": "ADDITIVE_SKELETON_NO_V5_BUILD",
+  "rawFilesMergedToMain": false,
+  "verificationStatus": "PENDING_VERIFICATION (PA-W11-VER-01 untouched; liveQualificationAllowed: false)",
+  "legs": {
+    "life": {
+      "issuerTicker": "LICI",
+      "legalName": "Life Insurance Corporation of India",
+      "verifiedIsinFromSourceUrl": "INE0J1Y01017",
+      "cinStatus": "NOT_IN_CUSTODY_MANIFESTS (statutory corporation under LIC Act, 1956 \u2014 verify issuer key before ingestion)",
+      "remoteBranch": "evidence/insurance-life-intake-raw",
+      "remoteTipSha": "9b577559285125db523c09e03fd8ffccaf02b934",
+      "sealedManifestPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/lici-corpus-manifest.json",
+      "sealedManifestSha256": "sha256:973aace3a2f02b23fbbb096718b439571ba6afd86970f878bccb62b0b7cf9700",
+      "sealedManifestStatusLiteral": "SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION",
+      "freezeSignoffActPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/freeze-signoff-act.json",
+      "freezeSignoffActSha256": "sha256:3eee01076e340696e60a528ca5ce6223161b1e3832dc9cd0aed1aec5282c7fa5",
+      "freezeSignoffApprovedFingerprint": "042493c80f775ce789c87df1385c2adb65502a121367ac0b4667b92f4d2d366a",
+      "rawPushAddendumSha256": "sha256:eba29b7f93f5b5a66f7b3df79946a5ba843469b0d106fb482e8dd31c0503634b",
+      "flags": [
+        "FY26_dhan_lodr_candidate.pdf: candidate filename retained; sealed manifest literal reads SEALED_INTAKE_AWAITING_PA_FREEZE_DECISION (freeze-signoff-act.json \u00a716.569 recorded 2026-12-21 at fp 042493c8..., PA-W11-VER-01 still PENDING_VERIFICATION). LODR wrapper: AR body starts PDF p.39, pp.971-974 excluded.",
+        "FY25 Annual Report reconciles gap vs download_manifest.json (which only listed AGM discovery links for FY25).",
+        "IM-001 locked NOT_DISCLOSED / N_A_LIFE_INSURER (no combined-ratio proxy).",
+        "IM-005 canonical locked premium-basis 13th month (FY24 77.66%, FY25 74.84%, FY26 74.64%); policy-basis non-canonical sensitivity.",
+        "FY26 Note 35/36 discount amortisation accounting policy bridge (Rev Acct 10,958.97 cr, P&L 51.84 cr, FY26 only) \u2014 no blended FY24-FY26 series.",
+        "FY25/FY26 ASM-accretion transfer amounts unlocated in-bundle (FY24 29,518.75 cr net of tax)."
+      ],
+      "verifiedRemoteObjects": [
+        {
+          "file": "Annual Report of the Corporation for FY 2024-25.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/Annual Report of the Corporation for FY 2024-25.pdf",
+          "gitBlobSha": "c32e76c76ffba0f10040bdab41e14b1b615aa6f4",
+          "bytes": 8835857,
+          "sha256": "sha256:445e21f81223a3060db781df09fe0435abb1fd082a1e852ab24c18df01800e8f",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "pagesFromManifest": 804,
+          "slotId": "INSL-L1-LICI-FY25",
+          "worksheetSlotId": null,
+          "sourceUrl": null,
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": [
+            "RECONCILES_DOWNLOAD_MANIFEST_FY25_DISCOVERY_ONLY_GAP"
+          ]
+        },
+        {
+          "file": "FY26_dhan_lodr_candidate.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/FY26_dhan_lodr_candidate.pdf",
+          "gitBlobSha": "f17aa494ab9516a249ecd201133cfc6751b48697",
+          "bytes": 11549718,
+          "sha256": "sha256:73502dca6af887cf9d97beda68381c230177f959462090e8f2de2e6daec2e058",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "pagesFromManifest": 974,
+          "slotId": "INSL-L1-LICI-FY26",
+          "worksheetSlotId": null,
+          "sourceUrl": "https://lodr-files.dhan.co/lodr-inputs/Company/INE0J1Y01017/f8daeaf3-487f-4147-9fc3-076efb2b783d.pdf",
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": [
+            "CANDIDATE_FILENAME_AWAITING_PA_FREEZE_CLARITY",
+            "LODR_WRAPPER_AR_STARTS_PDF_P39_TAIL_PP971_974_EXCLUDED",
+            "SEALED_MANIFEST_LITERAL_AWAITING_PA_FREEZE_DECISION"
+          ]
+        },
+        {
+          "file": "LICI_FY24_NSE.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/LICI_FY24_NSE.pdf",
+          "gitBlobSha": "e74686d0370524e39522e387e2fa17aab0b721dc",
+          "bytes": 10640975,
+          "sha256": "sha256:a5f8cfa836723cf1c89b1c0b19af9f9ef1324dc5a877d3aa30cde77c5de9b5fd",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "pagesFromManifest": 792,
+          "slotId": "INSL-L1-LICI-FY24",
+          "worksheetSlotId": null,
+          "sourceUrl": "https://nsearchives.nseindia.com/annual_reports/AR_26329_LICI_2023_2024_1810202412230.pdf",
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": []
+        },
+        {
+          "file": "download_manifest.json",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-INTAKE/raw/download_manifest.json",
+          "gitBlobSha": "73c3c4ebff391f3bbef3c9376d67bee7726d3141",
+          "bytes": 1423,
+          "sha256": "sha256:42342e45156bc97ad7e808787da54effc559e4eaf313edbde246e5a747a8a4ca",
+          "kind": "JSON",
+          "pdfHeader": null,
+          "isLfsPointer": false,
+          "pagesFromManifest": null,
+          "slotId": "LOCAL-MANIFEST",
+          "worksheetSlotId": null,
+          "sourceUrl": null,
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": []
+        }
+      ]
+    },
+    "nonLife": {
+      "issuerTicker": "ICICIGI",
+      "legalName": "ICICI Lombard General Insurance Company Ltd",
+      "isinStatus": "PENDING_VERIFICATION_BEFORE_INGESTION (not present in custody manifests)",
+      "cinStatus": "PENDING_VERIFICATION_BEFORE_INGESTION (not present in custody manifests)",
+      "remoteBranch": "evidence/insurance-nonlife-intake-raw",
+      "remoteTipSha": "99b26c2c8abbd2c5ae489be210e1a693c34eb33d",
+      "sealedManifestPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/insnl-corpus-manifest.json",
+      "sealedManifestSha256": "sha256:6b607b33e3118259af9519e3faef3f41c835d1533dc7d0c6a0632759664321a1",
+      "sealedManifestStatusLiteral": "SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION",
+      "freezeSignoffActPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/freeze-signoff-act.json",
+      "freezeSignoffActSha256": "sha256:92cf7d930d2b1b04b2b267e3824bcc9573b6eb64daee71786e0da760fe60d7b9",
+      "freezeSignoffApprovedFingerprint": "3c4d4f10d21e4a3305845e5e53619d67ce80fef63beeab55817285b46e62a75e",
+      "rawPushAddendumSha256": "sha256:adb0f1bf496a20b4ffeee149eea2f323f6dfa0867b2fb42af08d3461ee215c37",
+      "operatorManifestSha256": "sha256:90e6449350974ac6f4bcca678c12c8f56793224a211fba6014516c72564725ec",
+      "quarantinedExcludedSlots": [
+        {
+          "issuer": "The New India Assurance Company Ltd",
+          "ticker": "NIACL",
+          "disposition": "BACKUP_INACTIVE_SS16580",
+          "slotsCreated": 0,
+          "reason": "Activate only if primary prints fail -- they did not (complete attachment achieved on primary)."
+        },
+        {
+          "issuer": "Star Health and Allied Insurance Company Ltd",
+          "ticker": "STARHEALTH",
+          "subsector": "health",
+          "disposition": "QUARANTINED_PENDING_PA_DECISION",
+          "slotsCreated": 0
+        },
+        {
+          "issuer": "General Insurance Corporation of India (GIC Re)",
+          "ticker": "GICRE",
+          "subsector": "reinsurance",
+          "disposition": "QUARANTINED_PENDING_PA_DECISION",
+          "slotsCreated": 0
+        }
+      ],
+      "flags": [
+        "NL-30 standalone return ABSENT from all ARs and NOT pushed (zero literal hits): EV-2 interim-rests on AR FORM B-RA + analytical-ratio annexures; fail-closed gap carried.",
+        "NIACL (The New India Assurance Company Ltd): BACKUP_INACTIVE_SS16580 (0 slots created, not pushed).",
+        "STARHEALTH (health) and GICRE (reinsurance): QUARANTINED_PENDING_PA_DECISION (0 slots created).",
+        "IM-003 (APE) / IM-004 (VNB): NOT_APPLICABLE archetype lock (PA 001/002) \u2014 zero fabricated values.",
+        "IM-005 (persistency) / IM-006 (embedded value): NOT_DISCLOSED (zero-hit sweeps).",
+        "IM-001 combined ratio basis change: FY25/FY26 headline on 1/n IRDAI basis eff. 2024-10-01; no blended series.",
+        "IM-007 printed EoM/GDPI (30.0/30.8/32.0%) direct-commission definition; net-basis derived non-canonical; FY24 29.8% comparative not promoted.",
+        "FY24 OpEx regroup delta Rs 8.12 cr (own-vintage governs); E-06 consolidated-vs-entity regulatory scope flag carried.",
+        "insnl-corpus-manifest.json literal reads SEALED_COMPLETE_ATTACHMENT_AWAITING_PA_FREEZE_DECISION (freeze-signoff-act.json SS16.584 recorded 2026-12-21 at fp 3c4d4f10..., PA-W11-VER-01 still PENDING_VERIFICATION)."
+      ],
+      "verifiedRemoteObjects": [
+        {
+          "file": "AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "gitBlobSha": "322f82562ff0ff7041c0fcb181633cf96c4fa492",
+          "bytes": 12384288,
+          "sha256": "sha256:cbbe69000e84150ab17b1c6e6f9e81141c9aeafc18bc3b51b2a270460aca5866",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "pagesFromManifest": 351,
+          "slotId": "INSNL-L1-ICICI-FY24",
+          "worksheetSlotId": "INSNL-L1-ICICIGI-FY24",
+          "sourceUrl": "https://nsearchives.nseindia.com/annual_reports/AR_24071_ICICIGI_2023_2024_0106202423499.pdf",
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": [
+            "NL30_STANDALONE_RETURN_ABSENT_INTERIM_FORM_B_RA"
+          ]
+        },
+        {
+          "file": "ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+          "gitBlobSha": "754bf329e51678c14b53e3b6a040a5bb9fd1a024",
+          "bytes": 27611504,
+          "sha256": "sha256:17696b4cc398ea210cbf2c11dcb3d20cff3faae5b9b5bcdbf3e10a55f0657255",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.7",
+          "isLfsPointer": false,
+          "pagesFromManifest": 366,
+          "slotId": "INSNL-L1-ICICI-FY26",
+          "worksheetSlotId": "INSNL-L1-ICICIGI-FY26",
+          "sourceUrl": "https://nsearchives.nseindia.com/corporate/ICICIGI_27052026025216_Annual_Report_FY2026.pdf",
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": [
+            "NL30_STANDALONE_RETURN_ABSENT_INTERIM_FORM_B_RA"
+          ]
+        },
+        {
+          "file": "annual-report-fy2025.pdf",
+          "remoteBranchPath": "evidence/real-issuer/W11-EV-INSURANCE-NONLIFE-INTAKE/raw/annual-report-fy2025.pdf",
+          "gitBlobSha": "5eea2403e5b6eb1b375629fe86ea7e0a70d0fe81",
+          "bytes": 12030687,
+          "sha256": "sha256:1717da0ca60e4eecc6f3946ec7cfac815718e31e79bc03f27da2ff9672568757",
+          "kind": "PDF",
+          "pdfHeader": "%PDF-1.6",
+          "isLfsPointer": false,
+          "pagesFromManifest": 360,
+          "slotId": "INSNL-L1-ICICI-FY25",
+          "worksheetSlotId": "INSNL-L1-ICICIGI-FY25",
+          "sourceUrl": "https://www.icicilombard.com/docs/default-source/financial-information/annual-report-fy2025.pdf",
+          "manifestSha256Match": true,
+          "manifestBytesMatch": true,
+          "custodyFlags": [
+            "NL30_STANDALONE_RETURN_ABSENT_INTERIM_FORM_B_RA"
+          ]
+        }
+      ]
+    }
+  }
+}

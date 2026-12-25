@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "SKELETON_ONLY_NO_V5_BUILD",
+  "_identityNotes": "CIN and ISIN absent from custody manifests \u2014 verify canonical issuerId & securityId before ingestion. Never fabricate identifiers.",
+  "_custodyFlag": "NL-30 standalone return absent from all ARs and not pushed (EV-2 interim-rests on AR FORM B-RA + analytical annexures); NIACL BACKUP_INACTIVE_SS16580 (0 slots); STARHEALTH/GICRE QUARANTINED_PENDING_PA_DECISION (0 slots); PA-W11-VER-01 PENDING_VERIFICATION.",
+  "issuers": [
+    {
+      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
+      "legalName": "ICICI Lombard General Insurance Company Ltd",
+      "issuerKeyBasis": "PENDING_VERIFICATION",
+      "sector": "Insurance",
+      "subSegment": "general",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "PENDING_ISIN:ICICIGI",
+      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "SKELETON_ONLY_NO_V5_BUILD; NL-30 standalone return absent; CIN/ISIN & PA-W11-VER-01 pending verification."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:ICICIGI:EQ:EQUITY",
+      "securityId": "PENDING_ISIN:ICICIGI",
+      "issuerId": "PENDING_ISSUER_KEY:ICICIGI",
+      "exchange": "NSE",
+      "symbol": "ICICIGI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}
