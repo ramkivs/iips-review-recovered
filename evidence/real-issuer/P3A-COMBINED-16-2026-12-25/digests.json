@@ -2,7 +2,7 @@
   "schema": "P3A-COMBINED-16-DIGESTS/1",
   "recordedAt": "2026-12-25",
   "workItem": "P3A-COMBINED (Option A)",
-  "status": "STAGED_CANDIDATE_NOT_ADMITTED",
+  "status": "O3_ADMITTED_CANDIDATE_PR_OPEN",
   "baseCommit": "3b3ebc20608d0ca0805d6429b7f21458f5f8d1b6",
   "baseMainMergeCommit": "591311da086abcec09ef9a2083146d39268923b6",
   "sourceComponentCandidates": {
@@ -168,7 +168,72 @@
       }
     ]
   },
-  "bundleInputDigests": [],
+  "bundleInputDigests": [
+    {
+      "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+      "fileCount": 5
+    },
+    {
+      "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+      "fileCount": 3
+    },
+    {
+      "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+      "fileCount": 3
+    },
+    {
+      "inputDigest": "sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:dcc198c02adeea1e429003e38eb41c5c02a80f53da5b59bd78771facc57eec08",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651",
+      "fileCount": 4
+    },
+    {
+      "inputDigest": "sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b",
+      "fileCount": 4
+    }
+  ],
   "forbiddenContentTokens": {
     "\"IMPUTED\"": 0,
     "HC_RECURRING_REVENUE_PCT": 0,
@@ -182,9 +247,24 @@
   },
   "verification": {
     "verifyManifest": "PASS (ok=true, digestOk=true, mismatches=[])",
-    "verifyInstalledDatasetIsolated": "19/21 PASS, 2 FAILED (solely CHALET negative NCI warnings: -6.37, -5.45)",
+    "verifyInstalledDatasetIsolated": "24/26 PASS, 2 FAILED (solely CHALET negative NCI warnings: -6.37, -5.45)",
     "lintRosters": "42/42 PASS, 0 failed",
     "typecheck": "PASS (0 errors)",
-    "targetedTests": "117/117 PASS, 0 failed"
+    "targetedTests": "117/117 PASS, 0 failed",
+    "authorizationRecordsTest": "60/60 PASS, 0 failed",
+    "ingestWithAuthorizationRecord": "PASS (datasetVersion sha256:56c7b714... exact match, 16/16 inputs cited)"
+  },
+  "authorizationRecord": {
+    "record": "docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md",
+    "recordSha256": "sha256:7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6",
+    "decision": "O3",
+    "decisionDate": "2026-12-25",
+    "operativeText": "O3 \u2014 ADMITTED for local personal investment analysis.",
+    "authorizedBy": "Ramki (Option A, 2026-12-25)"
+  },
+  "runs": {
+    "evidence/real-issuer/P3A-COMBINED-16-2026-12-25/runs/candidate-coverage.json": "sha256:eb70d7d3ecfa4f5723f32615289f4621df438d606fc897f6dcd31fc6319ebd8c",
+    "evidence/real-issuer/P3A-COMBINED-16-2026-12-25/runs/candidate-manifest.json": "sha256:ba5d2d145625b0fca8b4fa0ddfe8cdc26e07166823c23d06cb6d4e95969c889c",
+    "evidence/real-issuer/P3A-COMBINED-16-2026-12-25/runs/verify-installed-dataset.json": "sha256:e1e9d260c727494df8e1d65fa8e85b6c0df19cf2d826c7b2eb8b4cd4bf105d5c"
   }
 }

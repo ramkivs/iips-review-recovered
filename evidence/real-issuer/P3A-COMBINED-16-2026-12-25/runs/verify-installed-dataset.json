@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "tool": "verify-installed-dataset",
+  "generatedAt": "2026-12-25T13:44:29.732Z",
+  "dataRoot": "/tmp/p3a-combined-o3-target",
+  "datasetDir": "/tmp/p3a-combined-o3-target/investment/dataset",
+  "asOf": "2026-12-25",
+  "expectations": {
+    "datasetVersion": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+    "datasetClass": null,
+    "issuers": 16,
+    "issuerIds": [],
+    "sectors": 6,
+    "sectorNames": [],
+    "annualPeriods": null,
+    "quarterlyPeriods": null,
+    "inputs": 16,
+    "inputDirNames": []
+  },
+  "checks": [
+    {
+      "id": "dataset-present",
+      "ok": true,
+      "detail": "/tmp/p3a-combined-o3-target/investment/dataset"
+    },
+    {
+      "id": "no-publication-markers",
+      "ok": true,
+      "detail": "staging absent, previous absent — reported, never resolved here"
+    },
+    {
+      "id": "reader-verifies",
+      "ok": true,
+      "detail": "readDataset verified every file digest and recomputed the content digest"
+    },
+    {
+      "id": "manifest-identity",
+      "ok": true,
+      "detail": "datasetVersion sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9"
+    },
+    {
+      "id": "expected-version",
+      "ok": true,
+      "detail": "matches the expected digest sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9"
+    },
+    {
+      "id": "file-digests-recomputed",
+      "ok": true,
+      "detail": "8/8 declared file digest(s) re-hash to the recorded value"
+    },
+    {
+      "id": "dataset-files-exact",
+      "ok": true,
+      "detail": "10 file(s) on disk, 8 declared content file(s), 2 derived/manifest"
+    },
+    {
+      "id": "issuer-count",
+      "ok": true,
+      "detail": "16 issuer(s); expected 16"
+    },
+    {
+      "id": "distinct-sectors",
+      "ok": true,
+      "detail": "6 distinct sector(s): Auto, Consumer, Healthcare, Hospitality, Industrials, Technology; expected 6"
+    },
+    {
+      "id": "issuer-sector-assignment",
+      "ok": true,
+      "detail": "Infosys Limited → Technology; Marico Limited → Consumer; KEC International Limited → Industrials; Chalet Hotels Limited → Hospitality; EIH Limited → Hospitality; Hyundai Motor India Limited → Auto; The Indian Hotels Company Limited → Hospitality; Lemon Tree Hotels Limited → Hospitality; Maruti Suzuki India Limited → Auto; Royal Orchid Hotels Limited → Hospitality; Sinclairs Hotels Limited → Hospitality; Apollo Hospitals Enterprise Limited → Healthcare; Cipla Limited → Healthcare; Dr. Reddy's Laboratories Limited → Healthcare; Dr. Lal PathLabs Limited → Healthcare; Max Healthcare Institute Limited → Healthcare"
+    },
+    {
+      "id": "ingestion-issues",
+      "ok": false,
+      "detail": "WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#2; WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#3"
+    },
+    {
+      "id": "source-rights-recorded",
+      "ok": true,
+      "detail": "OPERATOR_ASSERTED; operator attestation over the operator’s own input files; not an independent verification of any third party’s terms"
+    },
+    {
+      "id": "authorization-references",
+      "ok": true,
+      "detail": "O3 2026-12-25 docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md (sha256 7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6) admits 16 input bundle(s) of this dataset by digest; the operator’s own declaration, not an independent verification; redistribution not authorised"
+    },
+    {
+      "id": "provenance-entries",
+      "ok": true,
+      "detail": "manifest.inputs holds 16 entr(y/ies); expected 16"
+    },
+    {
+      "id": "provenance-input-digests",
+      "ok": true,
+      "detail": "16/16 recorded input digest(s) recompute exactly"
+    },
+    {
+      "id": "provenance-bundle-bytes",
+      "ok": true,
+      "detail": "16 bundle(s) re-hashed from the bytes on disk, 0 mismatch(es)"
+    },
+    {
+      "id": "coverage-api-reads",
+      "ok": true,
+      "detail": "investmentCoverageFromLocalDataset answered for asOf 2026-12-25: 16 of 16 issuer(s) covered; 0 without financials, 0 in an unmeasured sector, 0 carrying an ingestion issue. 6 of 13 sector(s) measured."
+    },
+    {
+      "id": "coverage-version-agrees",
+      "ok": true,
+      "detail": "coverage report sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9 vs manifest sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9"
+    },
+    {
+      "id": "coverage-class-not-none",
+      "ok": true,
+      "detail": "financialCoverage.datasetClass OPERATOR_SUPPLIED"
+    },
+    {
+      "id": "coverage-measured-sectors",
+      "ok": true,
+      "detail": "measuredSectors 6 of 13; expected 6"
+    },
+    {
+      "id": "coverage-usable-methods",
+      "ok": true,
+      "detail": "Auto G1_ENABLED usable 3; Consumer G1_ENABLED usable 3; Healthcare G1_ENABLED usable 3; Hospitality G1_ENABLED usable 3; Industrials G2_PARTIAL usable 2; Technology G2_PARTIAL usable 2"
+    },
+    {
+      "id": "coverage-outstanding-listed",
+      "ok": true,
+      "detail": "7 unmeasured sector(s) listed explicitly of 7 expected"
+    },
+    {
+      "id": "coverage-row-state",
+      "ok": true,
+      "detail": "16/16 row(s) COVERED"
+    },
+    {
+      "id": "coverage-issues",
+      "ok": false,
+      "detail": "2 ingestion issue(s) reported by the coverage read"
+    },
+    {
+      "id": "coverage-identity-disclosure",
+      "ok": true,
+      "detail": "identitySourcesAvailable false — disclosure, not a gate: eligible-roster.json: IDENTITY_SOURCE_MISSING; listing-map.json: IDENTITY_SOURCE_MISSING; corporate-actions.json: IDENTITY_SOURCE_MISSING"
+    },
+    {
+      "id": "read-only-attestation",
+      "ok": true,
+      "detail": "nothing created, removed or modified under /tmp/p3a-combined-o3-target/investment between the first read and the last"
+    }
+  ],
+  "passed": 24,
+  "failed": 2,
+  "result": "FAIL",
+  "exitCode": 1
+}

@@ -6,7 +6,10 @@ Staged, **un-admitted** unified `IIPS_INVESTMENT_FUNDAMENTALS_V5` candidate merg
 - `P3A-HOSPITALITY-AUTO-2026-12-25` (`8` issuers; standalone staged V5: `sha256:9370685c712cd3f1eb9cf9c68692cd578a764c82391d129348595f90f201be49`)
 - `P3A-HEALTHCARE-2026-12-25` (`5` issuers; standalone staged V5: `sha256:56702abdce723d134befa1a87b2e2a54991213ec501bcea3dba4597f48391ead`)
 
-**Status:** **STAGED CANDIDATE — NOT ADMITTED.** Draft O3 PA decision packet is at `docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-DRAFT-2026-12-25.md`. Neither `authorizationRecords.ts`, prior O3 records, `main`, nor `IIPS_G3_DATABASE_PATH` were modified.
+**Status:** **O3 ADMITTED (Option A, `2026-12-25`) — additive record registered in `authorizationRecords.ts`; promotion PR OPEN (no live-store install yet).**
+- **Additive O3 decision record:** `docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md` (`sha256:7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6`)
+- **Authorization-cited run evidence:** `runs/candidate-manifest.json` (`sha256:ba5d2d145625b0fca8b4fa0ddfe8cdc26e07166823c23d06cb6d4e95969c889c`), `runs/candidate-coverage.json`, `runs/verify-installed-dataset.json` (**`24/26 PASS, 2 FAILED`** — solely the `2` acknowledged `CHALET` negative-NCI warnings; `authorizationReferences: 1` citing all `16/16` input digests).
+- **Superseded non-binding draft (preserved unmodified):** `docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-DRAFT-2026-12-25.md`. Prior O3 records (`2026-11-13`, `2026-11-14`, `2026-12-25` P2) and `IIPS_G3_DATABASE_PATH` remain untouched.
 
 ## Combined Candidate Summary
 

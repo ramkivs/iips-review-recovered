@@ -1,0 +1,544 @@
+{
+  "completenessPct": 100,
+  "contentDigest": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+  "coverage": {
+    "annualPeriods": 39,
+    "corporateActions": 2,
+    "earliestPeriodEnd": "2022-03-31",
+    "issuers": 16,
+    "latestPeriodEnd": "2026-09-30",
+    "listings": 18,
+    "operatingMetricRecords": 40,
+    "prices": 41,
+    "quarterlyPeriods": 5,
+    "securities": 16
+  },
+  "dataAsOf": "2026-09-30",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9",
+  "digestScope": {
+    "excluded": [
+      "lastImportAt",
+      "importRunId",
+      "inputFileNames",
+      "fileOrder",
+      "fileMtimes",
+      "elapsedMillis"
+    ],
+    "included": [
+      "issuers",
+      "securities",
+      "listings",
+      "periods",
+      "prices",
+      "corporateActions",
+      "operatingMetrics",
+      "issues"
+    ]
+  },
+  "files": {
+    "corporateActions.json": "f118919b04d2d4217df8b02193916850d52020920d6fedae28ae414343142320",
+    "issuers.json": "fa2806de7e5b0b9fac87b8b9809e6df65e991ac5ad7f878219580678fe295fcf",
+    "issues.json": "49ead262b0e284ce2ef08e540702e728ee7170f1bb408435303ab97e122e6633",
+    "listings.json": "603c582fc40bc277643a35f2486574f002fdcfa3868ba9de8ba09bd28ead0408",
+    "operatingMetrics.json": "6d42c426e1fbdd3fa1c1bf67a4fafc3d10d539269bb8158efc9e25d4d93bf56f",
+    "periods.json": "06e949bab7907c9ded2af8d8f159a57e79157bb871e2e0cfda6e74344ed4d305",
+    "prices.json": "3816cb2ccd57459e7f6ac55d1dee5091c790c9c5942bf98d95bbc35dffe6b13c",
+    "securities.json": "86379bdd2e00c641eea4ad446e935d9df40602d8e11c4bf66231e9144e8f3122"
+  },
+  "importRunId": "run-2026-12-25T10:00:00Z",
+  "inputs": [
+    {
+      "files": [
+        {
+          "name": "corporate-actions.json",
+          "sha256": "9364d39df722bbd68996b87dae6b7deef3e2a57903cbe2bd9a6b7b3ec13e79d6"
+        },
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "56cacd652a3676c77debab52979e8f0c8c5cd13700179414e66f8061953f08de"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c"
+        }
+      ],
+      "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
+      "issuerIds": [
+        "IN:CIN:L85110KA1981PLC013115"
+      ],
+      "sectors": [
+        "Technology"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "periods.csv",
+          "sha256": "59464d497418c2a989e7ed9e64446b103bf9fe5a3d214800871e0dda1cb014e6"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "010d8371fe29f4dfd2fcd96047c564d19d69cdf3408d60307f07d9f81ff269da"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "259c2f093b611af8e1541a78ea5e151cc2ab41cf93ef32bbfaa54fcb18c2cadb"
+        }
+      ],
+      "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico",
+      "issuerIds": [
+        "IN:CIN:L15140MH1988PLC049208"
+      ],
+      "sectors": [
+        "Consumer"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "periods.csv",
+          "sha256": "ff6e62fde3ec80143a759d2200cdd0f8fae64fc7113b9cb1da691b2baa37e46b"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "7ca876caff1bfed1d4b247c2678ce6e5e2b86f77894c467200d9ccd1a11320c5"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "d36b27705ef67fccacb3a3a71812556144a52d447a46cef87e3961b39335c0c6"
+        }
+      ],
+      "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec",
+      "issuerIds": [
+        "IN:CIN:L45200MH2005PLC152061"
+      ],
+      "sectors": [
+        "Industrials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2048c73ad1fe07f54dd346a830a2b7b8ed246bf21506805c50056a5acac8ab91"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "09fa0668596e182af3d95d30254f213d5a56c478ae9b31d395504a3b6f27139a"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "1ab6af9a9ea29c23d7a4c576d91a64704382e1cf1f6dca2b18a7156780e84870"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "43b7d4652dda5269279b24ccbe4be2c1ebc3b25c8baaa50a59c1b4df5be51464"
+        }
+      ],
+      "inputDigest": "sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet",
+      "issuerIds": [
+        "IN:CIN:L55101MH1986PLC038538"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2ecd78559956ef4cd8112981ceaf141a74235295007f439355496070c92bf8d0"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "330567eed638bbf5ee854b6ec70fef2987db032f88e03c3a2f6831b1df169c4c"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "fd2a6684da119d167ff86c38eaa60cf93e99300aac0f60690cca89a4f0c158ca"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "6859c9578c1c121c39f45b3cc4aa40622abee3d6b6569cb303058a6787eb11b5"
+        }
+      ],
+      "inputDigest": "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel",
+      "issuerIds": [
+        "IN:CIN:L55101WB1949PLC017981"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "89f9968bded3f7ab42b59582cb74293166cd5cfe50fa68ed789ba82c639e57fd"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "86fcb9d2d966ae1dff77ef164d77ef2cc5742c173a6173e68efce5c7a6d20d41"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "f9c5dac3b5f51f71602e4c1fd60abf64aa19ed05c46ab393bc15bf743c388194"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f5b58c57c12044d4b443d2b0150efb12dc7cedf3429ad2dc1c83dcacb0ebe248"
+        }
+      ],
+      "inputDigest": "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai",
+      "issuerIds": [
+        "IN:CIN:L29309TN1996PLC035377"
+      ],
+      "sectors": [
+        "Auto"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "becf9950a12105edef48b0aa8fb0706f0c9de11a7b64a3c656b2af92ecb93540"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "f1fb501abcf335151c1bd95dbf2de46e9eff7b6cc2a426f0719581dd6759b685"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "1aa03420ca79854d1f155ceeeeec704bd5590efbd0d48c5b5a632bdca8fa2b2d"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "ffa7063789942855c6502646486e5e2115632b01f2013b27e3752df297bec88a"
+        }
+      ],
+      "inputDigest": "sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel",
+      "issuerIds": [
+        "IN:CIN:L74999MH1902PLC000183"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4df25f7a8e79978f5df264efe66427215e79006b9208da2df93673eeb469796c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "60dbc6a38cbceddcacdd637dc1d8fd90924da50f17ba7ce8c7efb43e36feacb9"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b1dc8e2629a44754e748da145ed059fd41741f4c2ac2a3b30e4c74b84f596246"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "cc7dbc79be6a0635a0876f3c69187172abe77e1c654bc9bacd9ceb4f18be5aa9"
+        }
+      ],
+      "inputDigest": "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree",
+      "issuerIds": [
+        "IN:CIN:L74899HR1992PLC140546"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2ae5266199a2027243116879a4e1aab6875b34565a84f428dedf9e5b55ba70e6"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "546fbf165d02c85bf0bba055a2a1b78308ad5b904d244d176b93a04f6658c8cb"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "0104a9fea501df1c20bb6081cd03807823ce6fe43ed1a724b198d55c85b7d454"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f3869522f2f34013b99f298df301fc5896904d8bb2e33eb6e2855b23197cd85b"
+        }
+      ],
+      "inputDigest": "sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti",
+      "issuerIds": [
+        "IN:CIN:L34103DL1981PLC011375"
+      ],
+      "sectors": [
+        "Auto"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "1224a37367309b6b74ee5859966931a20ce89180fd5dfcc03480c3527447c070"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "cc22942daa44999b0ff9d0fb67f05e36d41a0f1ac476eeb8465805aaefdec5e1"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "cc2b29c267c659e13451bec3ebbc214773fc8599727f5227b398179938e47b28"
+        }
+      ],
+      "inputDigest": "sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd",
+      "issuerIds": [
+        "IN:CIN:L55101KA1986PLC007392"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "7f82d7bc589d83ec33961cf2bc4fbb6ba8f39fd211d34d5833d3bd2326f99029"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "4600bc8ed022b4d7b9d9e5273283df82e7a09df5823056ed290dc9ffb4f654e2"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f629d38125eaf636573e78f64a58cd4d1c040fa454b83e56f3f512b48f82c0c0"
+        }
+      ],
+      "inputDigest": "sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair",
+      "issuerIds": [
+        "IN:CIN:L55101WB1971PLC028152"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "0629560d7b4def91d9c9a5d826a9a141b4be48e5511f90da934d70cf832fc246"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "94b5ca9a82475cedfcd6364668469890cec84a5a79dcc68c44bf6854e2507455"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "5ffcc802076ca9eaaa23c09d262118881679498523f68560f70901778619eda7"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "363570c181ab07d9046aabac4cf79c7a18d2dcdb2f5cd9667a9c7dccbfc200c9"
+        }
+      ],
+      "inputDigest": "sha256:dcc198c02adeea1e429003e38eb41c5c02a80f53da5b59bd78771facc57eec08",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp",
+      "issuerIds": [
+        "IN:CIN:L85110TN1979PLC008035"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "f4339b601f22d5b58a42b01f3c55ee87bcf2e07358f8f1c08e36fcb07d71df07"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "c0df3f5f097eba1d31551db999dbd8c628c63673d249665ad5eaa0ff107a7d77"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "257b467ddf8bb4bbf6c1364adaff4b0b99293df62ae004f5e7e1c10ed990a7a4"
+        }
+      ],
+      "inputDigest": "sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla",
+      "issuerIds": [
+        "IN:CIN:L24239MH1935PLC002380"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "bba3f471d0f510cfffa35ca1b0b99072a29647da0dc3e991d41e7571ec5a4327"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "d2402d9261a18485aa3d7ffe88d3519a2d7f402de8a6d93181054ecce417a039"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "e04792680b7384c688863d49397e299bad66620fa98fbd52c9d597e2cb2c1ef3"
+        }
+      ],
+      "inputDigest": "sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy",
+      "issuerIds": [
+        "IN:CIN:L85195TG1984PLC004507"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "75d5640ff776123726a6d4112a2686aa23d8415b96bc5a3b541a659411fe989e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "ac10b3f25d077228b82fecb81dc384a47015697f2e461fa5e1248705a3c5f39e"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b9faf645a68823e2c8e5f4c4b747f2102184da5a3d1d61468df0f5310a4abfba"
+        }
+      ],
+      "inputDigest": "sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab",
+      "issuerIds": [
+        "IN:CIN:L74899DL1995PLC065388"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "843df23cffc6ac4a8c5fafda1dff9239ff25045077555c6b54e7f1cda8fd8f27"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "301bcef0b7ffdb279c879a40cf910be04a0e271d8f569aefd8ad1b72c224e07e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b9dd74efb21b82199716979048675504279b1732a6d628298c073bd7a65d6465"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "e460fe9388f9f9bdcdc496093f5efdf7b288d7978644404895952830d09d22c0"
+        }
+      ],
+      "inputDigest": "sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b",
+      "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth",
+      "issuerIds": [
+        "IN:CIN:L72200MH2001PLC322854"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    }
+  ],
+  "knownAsOf": "2026-12-25T10:00:00Z",
+  "lastImportAt": "2026-12-25T10:00:00Z",
+  "licence": "operator-supplied; not redistributable",
+  "provider": "operator-file-input",
+  "quality": "good",
+  "sourceRights": {
+    "authorizationReferences": [
+      {
+        "decision": "O3",
+        "decisionDate": "2026-12-25",
+        "independentSourceRightsVerification": "NOT_CLAIMED",
+        "inputDigests": [
+          "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+          "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+          "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+          "sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0",
+          "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+          "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+          "sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03",
+          "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+          "sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91",
+          "sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc",
+          "sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a",
+          "sha256:dcc198c02adeea1e429003e38eb41c5c02a80f53da5b59bd78771facc57eec08",
+          "sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2",
+          "sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0",
+          "sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651",
+          "sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b"
+        ],
+        "instrument": "OPERATOR_DECLARATION",
+        "operativeText": "O3 — ADMITTED for local personal investment analysis.",
+        "record": "docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md",
+        "recordSha256": "7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6",
+        "redistribution": "NOT_AUTHORISED",
+        "restrictions": [
+          "Local personal use only",
+          "Single user; local host only.",
+          "No commercial or production deployment.",
+          "No SaaS, multi-user, hosted or service-bureau use.",
+          "No redistribution",
+          "No re-licensing or transfer"
+        ]
+      }
+    ],
+    "basis": "operator’s declaration recorded as decision O3 of 2026-12-25 in docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md (sha256 7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6), which admits 16 input bundle(s) of this dataset by digest",
+    "note": "operator attestation over the operator’s own input files; not an independent verification of any third party’s terms",
+    "state": "OPERATOR_ASSERTED"
+  }
+}
