@@ -94,6 +94,19 @@ const S4_R3_KEC_INPUT = 'sha256:22ea501869731e52f734c765f933cce2637c7c6c00f2d9ad
 const P2_INFOSYS_INPUT = 'sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11';
 const P2_MARICO_INPUT = 'sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253';
 const P2_KEC_INPUT = 'sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65';
+const P3A_CHALET_INPUT = 'sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0';
+const P3A_EIHOTEL_INPUT = 'sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858';
+const P3A_HYUNDAI_INPUT = 'sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3';
+const P3A_INDHOTEL_INPUT = 'sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03';
+const P3A_LEMONTREE_INPUT = 'sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad';
+const P3A_MARUTI_INPUT = 'sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91';
+const P3A_ROHLTD_INPUT = 'sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc';
+const P3A_SINCLAIR_INPUT = 'sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a';
+const P3A_APOLLOHOSP_INPUT = 'sha256:dcc198c02adeea1e429003e38eb41c5c02a80f53da5b59bd78771facc57eec08';
+const P3A_CIPLA_INPUT = 'sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2';
+const P3A_DRREDDY_INPUT = 'sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0';
+const P3A_LALPATHLAB_INPUT = 'sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651';
+const P3A_MAXHEALTH_INPUT = 'sha256:6b46b8718df2fe071690fa1c4f0f5abfb87356f33b5586c6d52f5b858a1efc3b';
 
 /**
  * The decision records this build knows. Order is the order of decision.
@@ -223,6 +236,63 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
         label: 'P2 three-issuer V5 candidate dataset',
         inputDigests: Object.freeze([P2_INFOSYS_INPUT, P2_MARICO_INPUT, P2_KEC_INPUT]),
         datasetVersion: 'sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6',
+      }),
+    ]),
+    restrictions: Object.freeze([
+      'Local personal use only',
+      'Single user; local host only.',
+      'No commercial or production deployment.',
+      'No SaaS, multi-user, hosted or service-bureau use.',
+      'No redistribution',
+      'No re-licensing or transfer',
+    ]),
+  }),
+  Object.freeze({
+    decision: 'O3',
+    decisionDate: '2026-12-25',
+    record: 'docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md',
+    recordSha256: '7b7e9532dd5d98efcbaf6ab4b06c4457f598b00a83f7aefb4fae6304d79578f6',
+    operativeText: 'O3 — ADMITTED for local personal investment analysis.',
+    admittedInputs: Object.freeze([
+      Object.freeze({ label: 'P2 Infosys refresh', inputDigest: P2_INFOSYS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'P2 Marico refresh', inputDigest: P2_MARICO_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'P2 KEC refresh', inputDigest: P2_KEC_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Chalet Hotels', inputDigest: P3A_CHALET_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 EIH Limited', inputDigest: P3A_EIHOTEL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Hyundai Motor India', inputDigest: P3A_HYUNDAI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Indian Hotels', inputDigest: P3A_INDHOTEL_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Lemon Tree Hotels', inputDigest: P3A_LEMONTREE_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Maruti Suzuki', inputDigest: P3A_MARUTI_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Royal Orchid Hotels', inputDigest: P3A_ROHLTD_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-2 Sinclairs Hotels', inputDigest: P3A_SINCLAIR_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-3 Apollo Hospitals', inputDigest: P3A_APOLLOHOSP_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-3 Cipla', inputDigest: P3A_CIPLA_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-3 Dr Reddys Labs', inputDigest: P3A_DRREDDY_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-3 Dr Lal PathLabs', inputDigest: P3A_LALPATHLAB_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+      Object.freeze({ label: 'PR-3A-3 Max Healthcare', inputDigest: P3A_MAXHEALTH_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
+    ]),
+    admittedDatasets: Object.freeze([
+      Object.freeze({
+        label: 'P3A combined 16-issuer V5 candidate dataset',
+        inputDigests: Object.freeze([
+          P2_INFOSYS_INPUT,
+          P2_MARICO_INPUT,
+          P2_KEC_INPUT,
+          P3A_CHALET_INPUT,
+          P3A_EIHOTEL_INPUT,
+          P3A_HYUNDAI_INPUT,
+          P3A_INDHOTEL_INPUT,
+          P3A_LEMONTREE_INPUT,
+          P3A_MARUTI_INPUT,
+          P3A_ROHLTD_INPUT,
+          P3A_SINCLAIR_INPUT,
+          P3A_APOLLOHOSP_INPUT,
+          P3A_CIPLA_INPUT,
+          P3A_DRREDDY_INPUT,
+          P3A_LALPATHLAB_INPUT,
+          P3A_MAXHEALTH_INPUT,
+        ]),
+        datasetVersion: 'sha256:56c7b714f08177bb4bc9f2efe86c692170602dc1a85514bfa294907dafb1bcf9',
       }),
     ]),
     restrictions: Object.freeze([

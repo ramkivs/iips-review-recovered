@@ -180,17 +180,19 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('three records are listed, all decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 3);
+  test('four records are listed, all decision O3, in the order they were decided', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 4);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
+      ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
     ]);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => record.record), [
       'docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md',
       'docs/integration/IID-O3-S4-R3-READMISSION-PA-DECISION-2026-11-14.md',
       'docs/integration/IID-O3-P2-THREE-ISSUER-REFRESH-PA-DECISION-2026-12-25.md',
+      'docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md',
     ]);
   });
 
