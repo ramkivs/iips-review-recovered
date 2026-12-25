@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L74899HR1995PLC095967); NSE CM EQ ISIN verified across 6 Bhavcopy files (2022-03-31 to 2026-12-24).",
+  "_custodyFlag": "All 5 annual periods (FY22-FY26) consolidated, verified in INR million from audited AR PDFs and converted /10 to INR crore. LEASE_PRINCIPAL_PAID deferred to v6-deferred-metrics.json (V6-only line item).",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "legalName": "Bharti Airtel Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Telecom",
+      "subSegment": "telecom_operator",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Telecom hard-gated remediation staging; not yet admitted by O3."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:BHARTIARTL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE397D01024",
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "exchange": "NSE",
+      "symbol": "BHARTIARTL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}
