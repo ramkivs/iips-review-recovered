@@ -1,0 +1,31 @@
+{
+  "bvps": {
+    "capture_date": null,
+    "locator": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf physical page 10",
+    "path": "bvps-partial.json",
+    "provider": "Partial local adapter of AU presentation; issuer source not independently authenticated",
+    "version": "local-partial-adapter-1"
+  },
+  "feeds": [],
+  "requests": [
+    {
+      "as_of": null,
+      "bvps_join_key": "AU_SFB:Q2FY27:STANDALONE",
+      "feed_id": null,
+      "issuer": "AU_SFB",
+      "listing_id": "540611",
+      "market_date": null,
+      "period_end": "2026-09-30",
+      "quarter": "Q2FY27",
+      "scope": "STANDALONE",
+      "security_id": "INE949L01017"
+    }
+  ],
+  "security_master": {
+    "capture_date": null,
+    "locator": "handoff/consumer-e06-2026-12-13/reviews/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV",
+    "path": "security-master-partial.json",
+    "provider": "Partial local adapter of BSE CSV; not a verified master",
+    "version": "local-partial-adapter-1"
+  }
+}
