@@ -1,0 +1,2192 @@
+{
+  "schema": "P3A-BANKING-PREFLIGHT/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-4",
+  "baseMergeCommit": "591311da086abcec09ef9a2083146d39268923b6",
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "annualV5Admission": "BLOCKED_PENDING_AUDITED_FY24_FY26_ANNUAL_REPORTS",
+  "quarterlyExecutionBoundary": {
+    "state": "WITHHELD",
+    "code": "QUARTERLY_PATH_DISABLED",
+    "detail": "Quarterly Banking qualification and execution are not enabled."
+  },
+  "intakeManifestAudit": {
+    "manifestPath": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv",
+    "manifestSha256": "sha256:4a26e2b4cc91f80c121f8e5c084487eafd37b7226db8ae62967f63a51674e54a",
+    "rowCount": 43,
+    "pdfCountOnDisk": 43,
+    "shaMismatches": 0,
+    "totalBytes": 91679517,
+    "contentCheckedBlank": 43,
+    "requiredTrue": 32,
+    "requiredFalse": 11,
+    "missingOptionalPressReleases": [
+      {
+        "issuer": "HDFC_Bank",
+        "symbol": "HDFCBANK",
+        "period": "Q1FY27",
+        "required": false
+      },
+      {
+        "issuer": "SBI",
+        "symbol": "SBIN",
+        "period": "Q3FY26",
+        "required": false
+      },
+      {
+        "issuer": "SBI",
+        "symbol": "SBIN",
+        "period": "Q4FY26",
+        "required": false
+      },
+      {
+        "issuer": "SBI",
+        "symbol": "SBIN",
+        "period": "Q1FY27",
+        "required": false
+      },
+      {
+        "issuer": "SBI",
+        "symbol": "SBIN",
+        "period": "Q2FY27",
+        "required": false
+      }
+    ],
+    "filesExceeding10MiBSourceLimit": [
+      {
+        "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q1FY27_2026-06-30/SBI_Q1FY27_Results.pdf",
+        "byteLength": 10761160,
+        "sha256": "sha256:8273b62fa3a9dfd13e290e738a2863640737d0ac6a2ca85cbe4f28d2ac5a9920"
+      }
+    ],
+    "statusCounts": {
+      "ALREADY_PRESENT": 43
+    }
+  },
+  "identityFindings": {
+    "HDFCBANK": {
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "equityIsin": "INE040A01034",
+      "cinByQuarterResultsPdf": {
+        "Q3FY26": "L65920MH1994PLC080618",
+        "Q4FY26": "L65920MH1994PLC080618",
+        "Q1FY27": "L65920MH1994PLC080618",
+        "Q2FY27": "L66920MH1994PLC080618"
+      },
+      "discrepancy": "Single-digit typo on HDFC_Bank_Q2FY27_Results.pdf (L66920MH1994PLC080618 vs L65920MH1994PLC080618 in Q3FY26/Q4FY26/Q1FY27); held at canonical CIN L65920MH1994PLC080618 in staged eligible-roster.json."
+    },
+    "ICICIBANK": {
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "equityIsin": "INE090A01021",
+      "cinVerifiedQ4FY26ResultsPdf": "L65190GJ1994PLC021012"
+    },
+    "SBIN": {
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "equityIsin": "INE062A01020",
+      "statutoryBankStatus": "Statutory bank constituted under the State Bank of India Act, 1955; no MCA CIN. Uses IN:EQISIN:INE062A01020."
+    },
+    "AUBANK": {
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "equityIsin": "INE949L01017",
+      "cinVerifiedQ4FY26ResultsPdf": "L36911RJ1996PLC011381"
+    }
+  },
+  "wholeCorpusGuardrailCheck": {
+    "fileCount": 43,
+    "totalBytes": 91679517,
+    "state": "WITHHELD",
+    "issues": [
+      "CAR:MISSING_FIELD",
+      "CASA:MISSING_FIELD",
+      "CET1:MISSING_FIELD",
+      "GNPA:MISSING_FIELD",
+      "IDENTITY_CLAIM_MISSING",
+      "IDENTITY_UNVERIFIED",
+      "METHODOLOGY_AND_POLICY_UNAPPROVED",
+      "NIM:MISSING_FIELD",
+      "NNPA:MISSING_FIELD",
+      "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+      "PORTFOLIO_POSITION_INVALID",
+      "QUARTERLY_PATH_DISABLED",
+      "QUARTER_DATES_INVALID",
+      "ROA:MISSING_FIELD",
+      "ROE:MISSING_FIELD",
+      "SCHEMA_MISMATCH",
+      "SNAPSHOT_DATE_INVALID",
+      "SNAPSHOT_SHA_INVALID",
+      "SNAPSHOT_VERSION_MISSING",
+      "SOURCE_AUTHENTICITY_UNVERIFIED",
+      "SOURCE_COUNT_LIMIT",
+      "SOURCE_HISTORY_UNVERIFIED",
+      "SOURCE_RIGHTS_UNVERIFIED"
+    ],
+    "manifestCount": 0
+  },
+  "perIssuerGuardrailChecks": {
+    "HDFCBANK": {
+      "fileCount": 11,
+      "totalBytes": 8428541,
+      "state": "WITHHELD",
+      "issues": [
+        "CAR:MISSING_FIELD",
+        "CASA:MISSING_FIELD",
+        "CET1:MISSING_FIELD",
+        "GNPA:MISSING_FIELD",
+        "IDENTITY_CLAIM_MISSING",
+        "IDENTITY_UNVERIFIED",
+        "METHODOLOGY_AND_POLICY_UNAPPROVED",
+        "NIM:MISSING_FIELD",
+        "NNPA:MISSING_FIELD",
+        "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+        "PORTFOLIO_POSITION_INVALID",
+        "QUARTERLY_PATH_DISABLED",
+        "QUARTER_DATES_INVALID",
+        "ROA:MISSING_FIELD",
+        "ROE:MISSING_FIELD",
+        "SCHEMA_MISMATCH",
+        "SNAPSHOT:SOURCE_BYTES_SHA_MISMATCH",
+        "SNAPSHOT:SOURCE_DATE_CLAIM_MISMATCH",
+        "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+        "SNAPSHOT_DATE_INVALID",
+        "SNAPSHOT_SHA_INVALID",
+        "SNAPSHOT_VERSION_MISSING",
+        "SOURCE_AUTHENTICITY_UNVERIFIED",
+        "SOURCE_HISTORY_UNVERIFIED",
+        "SOURCE_RIGHTS_UNVERIFIED",
+        "UNREFERENCED_SOURCE"
+      ],
+      "manifestCount": 11
+    },
+    "ICICIBANK": {
+      "fileCount": 12,
+      "totalBytes": 6658238,
+      "state": "WITHHELD",
+      "issues": [
+        "CAR:MISSING_FIELD",
+        "CASA:MISSING_FIELD",
+        "CET1:MISSING_FIELD",
+        "GNPA:MISSING_FIELD",
+        "IDENTITY_CLAIM_MISSING",
+        "IDENTITY_UNVERIFIED",
+        "METHODOLOGY_AND_POLICY_UNAPPROVED",
+        "NIM:MISSING_FIELD",
+        "NNPA:MISSING_FIELD",
+        "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+        "PORTFOLIO_POSITION_INVALID",
+        "QUARTERLY_PATH_DISABLED",
+        "QUARTER_DATES_INVALID",
+        "ROA:MISSING_FIELD",
+        "ROE:MISSING_FIELD",
+        "SCHEMA_MISMATCH",
+        "SNAPSHOT:SOURCE_BYTES_SHA_MISMATCH",
+        "SNAPSHOT:SOURCE_DATE_CLAIM_MISMATCH",
+        "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+        "SNAPSHOT_DATE_INVALID",
+        "SNAPSHOT_SHA_INVALID",
+        "SNAPSHOT_VERSION_MISSING",
+        "SOURCE_AUTHENTICITY_UNVERIFIED",
+        "SOURCE_HISTORY_UNVERIFIED",
+        "SOURCE_RIGHTS_UNVERIFIED",
+        "UNREFERENCED_SOURCE"
+      ],
+      "manifestCount": 12
+    },
+    "SBIN": {
+      "fileCount": 8,
+      "totalBytes": 31054175,
+      "state": "WITHHELD",
+      "issues": [
+        "CAR:MISSING_FIELD",
+        "CASA:MISSING_FIELD",
+        "CET1:MISSING_FIELD",
+        "GNPA:MISSING_FIELD",
+        "IDENTITY_CLAIM_MISSING",
+        "IDENTITY_UNVERIFIED",
+        "METHODOLOGY_AND_POLICY_UNAPPROVED",
+        "NIM:MISSING_FIELD",
+        "NNPA:MISSING_FIELD",
+        "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+        "PORTFOLIO_POSITION_INVALID",
+        "QUARTERLY_PATH_DISABLED",
+        "QUARTER_DATES_INVALID",
+        "ROA:MISSING_FIELD",
+        "ROE:MISSING_FIELD",
+        "SCHEMA_MISMATCH",
+        "SNAPSHOT:SOURCE_BYTES_SHA_MISMATCH",
+        "SNAPSHOT:SOURCE_DATE_CLAIM_MISMATCH",
+        "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+        "SNAPSHOT_DATE_INVALID",
+        "SNAPSHOT_SHA_INVALID",
+        "SNAPSHOT_VERSION_MISSING",
+        "SOURCE_AUTHENTICITY_UNVERIFIED",
+        "SOURCE_HISTORY_UNVERIFIED",
+        "SOURCE_RIGHTS_UNVERIFIED",
+        "SOURCE_SIZE_LIMIT",
+        "UNREFERENCED_SOURCE"
+      ],
+      "manifestCount": 7
+    },
+    "AUBANK": {
+      "fileCount": 12,
+      "totalBytes": 45538563,
+      "state": "WITHHELD",
+      "issues": [
+        "CAR:MISSING_FIELD",
+        "CASA:MISSING_FIELD",
+        "CET1:MISSING_FIELD",
+        "GNPA:MISSING_FIELD",
+        "IDENTITY_CLAIM_MISSING",
+        "IDENTITY_UNVERIFIED",
+        "METHODOLOGY_AND_POLICY_UNAPPROVED",
+        "NIM:MISSING_FIELD",
+        "NNPA:MISSING_FIELD",
+        "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+        "PORTFOLIO_POSITION_INVALID",
+        "QUARTERLY_PATH_DISABLED",
+        "QUARTER_DATES_INVALID",
+        "ROA:MISSING_FIELD",
+        "ROE:MISSING_FIELD",
+        "SCHEMA_MISMATCH",
+        "SNAPSHOT_DATE_INVALID",
+        "SNAPSHOT_SHA_INVALID",
+        "SNAPSHOT_VERSION_MISSING",
+        "SOURCE_AUTHENTICITY_UNVERIFIED",
+        "SOURCE_HISTORY_UNVERIFIED",
+        "SOURCE_RIGHTS_UNVERIFIED",
+        "SOURCE_TOTAL_SIZE_LIMIT"
+      ],
+      "manifestCount": 7
+    }
+  },
+  "quarterPreflightResults": [
+    {
+      "issuer": "HDFC_Bank",
+      "symbol": "HDFCBANK",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "period": "Q3FY26",
+      "quarterEnd": "2025-12-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 2140732,
+      "basisToReview": "Limited review. Take the 3-month column, not 9M.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q3FY26_2025-12-31/HDFC_Bank_Q3FY26_Presentation.pdf",
+            "sha256": "0c833d1e9f221f522e9219f8e032f7cced7bfc163983e22d314d47267dbd2012",
+            "byteLength": 813034
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q3FY26_2025-12-31/HDFC_Bank_Q3FY26_PressRelease.pdf",
+            "sha256": "409e0e7eca6cb5c5637cbdba60c9e730685459a0fab0625b952221a5a8675679",
+            "byteLength": 243772
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q3FY26_2025-12-31/HDFC_Bank_Q3FY26_Results.pdf",
+            "sha256": "9470fbb066c471317f6d6da622f6a728f10c13e50383d16250b2dc86f68b789f",
+            "byteLength": 1083926
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "symbol": "HDFCBANK",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "period": "Q4FY26",
+      "quarterEnd": "2026-03-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 2712052,
+      "basisToReview": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Presentation.pdf",
+            "sha256": "d5d998e80f1210a082f717f0a7b3e128c60089cb94fe106d32d98300054905a6",
+            "byteLength": 815196
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_PressRelease.pdf",
+            "sha256": "a410875269daf0ce6f9a385dd8fad988c2e131c9375d4724f9c9fbab5dafed3e",
+            "byteLength": 702743
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Results.pdf",
+            "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8",
+            "byteLength": 1194113
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "symbol": "HDFCBANK",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "period": "Q1FY27",
+      "quarterEnd": "2026-06-30",
+      "fileCount": 2,
+      "docTypesPresent": [
+        "Presentation",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": true,
+      "contentCheckedBlankCount": 2,
+      "totalBytes": 1630511,
+      "basisToReview": "Limited review. 3 months = year to date.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 2,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Presentation.pdf",
+            "sha256": "5bece3e8d330c0f75ee4ab36d82a5af90b456d389fa881c30a6573d4fbc91e5e",
+            "byteLength": 766354
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Results.pdf",
+            "sha256": "37e6f967dbddf87d0ea4f7b57ee1616b6516c910c44376c6fcf50aaf716da8c4",
+            "byteLength": 864157
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "symbol": "HDFCBANK",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "period": "Q2FY27",
+      "quarterEnd": "2026-09-30",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 1945246,
+      "basisToReview": "Limited review. Take the 3-month column, not H1.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
+            "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21",
+            "byteLength": 939244
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_PressRelease.pdf",
+            "sha256": "f98c9279d2f5d991005b76546c0494b0421cf7d4c22328f3ed55afaf3abe0539",
+            "byteLength": 284989
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Results.pdf",
+            "sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+            "byteLength": 721013
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "symbol": "ICICIBANK",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "period": "Q3FY26",
+      "quarterEnd": "2025-12-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 1575939,
+      "basisToReview": "Limited review. Take the 3-month column, not 9M.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q3FY26_2025-12-31/ICICI_Bank_Q3FY26_Presentation.pdf",
+            "sha256": "f361607a948175b108661e31e245ea7fd18aed32b78e65a890ebf38122ea792e",
+            "byteLength": 916234
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q3FY26_2025-12-31/ICICI_Bank_Q3FY26_PressRelease.pdf",
+            "sha256": "1d208520ebbf97effffec8e796530b0cb84e6f82e1f7c1741053e86be3ef9f40",
+            "byteLength": 298067
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q3FY26_2025-12-31/ICICI_Bank_Q3FY26_Results.pdf",
+            "sha256": "08f4bf6efba66a0d402ce6fe4f53d7f03ecb6052cc990328fe05707ea0b0abcd",
+            "byteLength": 361638
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "symbol": "ICICIBANK",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "period": "Q4FY26",
+      "quarterEnd": "2026-03-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 1647957,
+      "basisToReview": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q4FY26_2026-03-31/ICICI_Bank_Q4FY26_Presentation.pdf",
+            "sha256": "0837ccc948a1b6ee40c47f5845a0ae4d510210e726224c9563796993777798aa",
+            "byteLength": 988073
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q4FY26_2026-03-31/ICICI_Bank_Q4FY26_PressRelease.pdf",
+            "sha256": "6b507e6748fca41f0c15f74fe66a315ec3bf371bd94befb07440adacce274e75",
+            "byteLength": 250229
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q4FY26_2026-03-31/ICICI_Bank_Q4FY26_Results.pdf",
+            "sha256": "731df7dda7663bdc832c0deb49db0aaf5bbc1c0cce7aca70dc60adfcd14ad368",
+            "byteLength": 409655
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "symbol": "ICICIBANK",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "period": "Q1FY27",
+      "quarterEnd": "2026-06-30",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 1561827,
+      "basisToReview": "Limited review. 3 months = year to date.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+            "sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+            "byteLength": 989175
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_PressRelease.pdf",
+            "sha256": "6d525167ec4fb11d0ea39486f9e75c59d4feb891d491be7a220276676305f12f",
+            "byteLength": 227785
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Results.pdf",
+            "sha256": "b95bef731a963323ad256416cf2cc473c3c2554f6c09e4a83744ee1a6a094e2a",
+            "byteLength": 344867
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "symbol": "ICICIBANK",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "period": "Q2FY27",
+      "quarterEnd": "2026-09-30",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 1872515,
+      "basisToReview": "Limited review. Take the 3-month column, not H1.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+            "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+            "byteLength": 1227173
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_PressRelease.pdf",
+            "sha256": "418e6450ce05cea1344c998df7d4f4e84f687d1e66ea367a9d51f73c9056ffb1",
+            "byteLength": 227910
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Results.pdf",
+            "sha256": "c48d0ba657986097242f02d7d185d4255ebfe4e6864c7a96ce611a1a24573c02",
+            "byteLength": 417432
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "SBI",
+      "symbol": "SBIN",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "period": "Q3FY26",
+      "quarterEnd": "2025-12-31",
+      "fileCount": 2,
+      "docTypesPresent": [
+        "Presentation",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": true,
+      "contentCheckedBlankCount": 2,
+      "totalBytes": 4135382,
+      "basisToReview": "Limited review. Take the 3-month column, not 9M.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 2,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q3FY26_2025-12-31/SBI_Q3FY26_Presentation.pdf",
+            "sha256": "7d1ecfaff77a7b3fde25dc62bd5665973add62e494779ca7b84dfabcc8b4f4e1",
+            "byteLength": 2151655
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q3FY26_2025-12-31/SBI_Q3FY26_Results.pdf",
+            "sha256": "0dabe35300f89ddc702ec85935a49b3b7bbe5c95c497523c97a13758e2f1f95e",
+            "byteLength": 1983727
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "SBI",
+      "symbol": "SBIN",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "period": "Q4FY26",
+      "quarterEnd": "2026-03-31",
+      "fileCount": 2,
+      "docTypesPresent": [
+        "Presentation",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": true,
+      "contentCheckedBlankCount": 2,
+      "totalBytes": 7062241,
+      "basisToReview": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 2,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q4FY26_2026-03-31/SBI_Q4FY26_Presentation.pdf",
+            "sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+            "byteLength": 2151900
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q4FY26_2026-03-31/SBI_Q4FY26_Results.pdf",
+            "sha256": "7c29c7c5be633b14b0ebbf829a718d3091e65fded6ef16b854da6b480b0fb1bf",
+            "byteLength": 4910341
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "SBI",
+      "symbol": "SBIN",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "period": "Q1FY27",
+      "quarterEnd": "2026-06-30",
+      "fileCount": 2,
+      "docTypesPresent": [
+        "Presentation",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": true,
+      "contentCheckedBlankCount": 2,
+      "totalBytes": 12743760,
+      "basisToReview": "Limited review. 3 months = year to date.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_BYTES_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "SOURCE_SIZE_LIMIT",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 1,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q1FY27_2026-06-30/SBI_Q1FY27_Presentation.pdf",
+            "sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+            "byteLength": 1982600
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_BYTES_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "SOURCE_SIZE_LIMIT",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "SBI",
+      "symbol": "SBIN",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "period": "Q2FY27",
+      "quarterEnd": "2026-09-30",
+      "fileCount": 2,
+      "docTypesPresent": [
+        "Presentation",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": true,
+      "contentCheckedBlankCount": 2,
+      "totalBytes": 7112792,
+      "basisToReview": "Limited review. Take the 3-month column, not H1.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 2,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
+            "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+            "byteLength": 1933396
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Results.pdf",
+            "sha256": "1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e",
+            "byteLength": 5179396
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "symbol": "AUBANK",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "period": "Q3FY26",
+      "quarterEnd": "2025-12-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 10971261,
+      "basisToReview": "Limited review. Take the 3-month column, not 9M.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_Presentation.pdf",
+            "sha256": "3541c4ba08a9a4f187e35f0911a1f77d26d8a0921f4f1b2905b7d2b46f02316e",
+            "byteLength": 3570211
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_PressRelease.pdf",
+            "sha256": "806b596ca8c4215ca1897713c206672f81db84a2b962c4f352ff0a67c948ddb9",
+            "byteLength": 1568432
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_Results.pdf",
+            "sha256": "c705812a21eb39d449b1da12adae4f11c37ba2fbdff4e31dc1803b2461ae9110",
+            "byteLength": 5832618
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "symbol": "AUBANK",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "period": "Q4FY26",
+      "quarterEnd": "2026-03-31",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 15737760,
+      "basisToReview": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q4FY26_2026-03-31/AU_SFB_Q4FY26_Presentation.pdf",
+            "sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+            "byteLength": 5204182
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q4FY26_2026-03-31/AU_SFB_Q4FY26_PressRelease.pdf",
+            "sha256": "b94301b51062baebb0c0cee3dc6bb942c08abfb741889cdb2b4a5289324d0c1c",
+            "byteLength": 3616826
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q4FY26_2026-03-31/AU_SFB_Q4FY26_Results.pdf",
+            "sha256": "9bb13c6d9701842dceb08828339bd2185256a1e965c144967e8c0fe7f66071e2",
+            "byteLength": 6916752
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "symbol": "AUBANK",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "period": "Q1FY27",
+      "quarterEnd": "2026-06-30",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 10715047,
+      "basisToReview": "Limited review. 3 months = year to date.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q1FY27_2026-06-30/AU_SFB_Q1FY27_Presentation.pdf",
+            "sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+            "byteLength": 4711259
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q1FY27_2026-06-30/AU_SFB_Q1FY27_PressRelease.pdf",
+            "sha256": "77ef1cf32584437809fcf026f576e863a2015b857b0827555d6c49ed3cf3b474",
+            "byteLength": 565414
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q1FY27_2026-06-30/AU_SFB_Q1FY27_Results.pdf",
+            "sha256": "a1b3f4778e1d92c633b47e0af3e14420b2dce167caba45ea95a4c7b72105fb8e",
+            "byteLength": 5438374
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "symbol": "AUBANK",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "period": "Q2FY27",
+      "quarterEnd": "2026-09-30",
+      "fileCount": 3,
+      "docTypesPresent": [
+        "Presentation",
+        "PressRelease",
+        "Results"
+      ],
+      "optionalPressReleaseMissing": false,
+      "contentCheckedBlankCount": 3,
+      "totalBytes": 8114495,
+      "basisToReview": "Limited review. Take the 3-month column, not H1.",
+      "diagnoseClaim": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED"
+        ]
+      },
+      "evidenceDiagnostics": {
+        "state": "WITHHELD",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_POSITION_INVALID",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ],
+        "manifestCount": 3,
+        "manifest": [
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
+            "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188",
+            "byteLength": 2500345
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_PressRelease.pdf",
+            "sha256": "82146ef83d2d920ad350fdc81c37d500091fcc4f42e19103dc28fc38e9456bb0",
+            "byteLength": 504156
+          },
+          {
+            "sourceRef": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Results.pdf",
+            "sha256": "894f3251bafa9d60781c06ddb2ced762ee61c320a0a640608af7f6a28ad67b4e",
+            "byteLength": 5109994
+          }
+        ]
+      },
+      "preflight": {
+        "state": "WITHHELD",
+        "code": "QUARTERLY_PATH_DISABLED",
+        "issues": [
+          "CAR:MISSING_FIELD",
+          "CASA:MISSING_FIELD",
+          "CET1:MISSING_FIELD",
+          "GNPA:MISSING_FIELD",
+          "IDENTITY_CLAIM_MISSING",
+          "IDENTITY_UNVERIFIED",
+          "METHODOLOGY_AND_POLICY_UNAPPROVED",
+          "NIM:MISSING_FIELD",
+          "NNPA:MISSING_FIELD",
+          "OWNER_BINDING_UNVERIFIED",
+          "PERIOD_TYPE_OR_SCOPE_MISMATCH",
+          "PORTFOLIO_OR_REQUEST_INVALID",
+          "PORTFOLIO_POSITION_INVALID",
+          "PORTFOLIO_READ_UNAUTHENTICATED",
+          "PREFLIGHT_NOT_ATOMIC_OR_AUTHENTICATED",
+          "QUARTERLY_PATH_DISABLED",
+          "QUARTER_DATES_INVALID",
+          "ROA:MISSING_FIELD",
+          "ROE:MISSING_FIELD",
+          "SCHEMA_MISMATCH",
+          "SNAPSHOT:SOURCE_EVIDENCE_CLAIM_MISSING",
+          "SNAPSHOT_DATE_INVALID",
+          "SNAPSHOT_VERSION_MISSING",
+          "SOURCE_AUTHENTICITY_UNVERIFIED",
+          "SOURCE_HISTORY_UNVERIFIED",
+          "SOURCE_RIGHTS_UNVERIFIED",
+          "UNREFERENCED_SOURCE"
+        ]
+      }
+    }
+  ],
+  "q4fy26DerivationBoundary": {
+    "rule": "Q4FY26 is NOT interchangeable with full-year audited FY26. Annual V5 ingestion requires full audited FY24-FY26 annual reports (statement of profit & loss, balance sheet, cash flows, Pillar 3/asset quality disclosures, audit report), not quarterly Regulation 33 results.",
+    "observedBasisNote": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+    "quarterlyResultsColumnGuidance": {
+      "Q3FY26": "Limited review. Take the 3-month column, not 9M.",
+      "Q4FY26": "FY26 audited. Check how the Q4 column is derived; do not use FY26 as Q4.",
+      "Q1FY27": "Limited review. 3 months = year to date.",
+      "Q2FY27": "Limited review. Take the 3-month column, not H1."
+    }
+  }
+}

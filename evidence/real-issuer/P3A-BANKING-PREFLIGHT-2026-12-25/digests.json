@@ -1,0 +1,30 @@
+{
+  "schema": "P3A-BANKING-PREFLIGHT-DIGESTS/1",
+  "recordedAt": "2026-12-25",
+  "workItem": "PR-3A-4",
+  "baseMainMergeCommit": "591311da086abcec09ef9a2083146d39268923b6",
+  "pr928MergedAt": "2026-12-25T11:03:49Z",
+  "activeV5CandidateUnchanged": "sha256:295ae099d9a541c84f392c2c24dfd7fe0215850795ad6e8521b452e8d0a72cf6",
+  "annualV5Admission": "BLOCKED_PENDING_AUDITED_FY24_FY26_ANNUAL_REPORTS",
+  "intakeManifest": {
+    "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv",
+    "sha256": "sha256:4a26e2b4cc91f80c121f8e5c084487eafd37b7226db8ae62967f63a51674e54a",
+    "rows": 43,
+    "pdfCountOnDisk": 43,
+    "shaMismatches": 0,
+    "contentCheckedBlank": 43,
+    "missingOptionalPressReleasesCount": 5
+  },
+  "verification": {
+    "typecheck": "PASS (0 errors)",
+    "lintRosters": "42/42 PASS, 0 failed",
+    "quarterlyBankingTests": "43/43 PASS, 0 failed",
+    "bankingAcceptanceTests": "4/4 PASS, 0 failed",
+    "coverageAndManifestTests": "12/12 PASS, 0 failed",
+    "combinedTargetedTests": "59/59 PASS, 0 failed"
+  },
+  "bundleFiles": {
+    "evidence/real-issuer/P3A-BANKING-PREFLIGHT-2026-12-25/preflight-diagnostics.json": "sha256:c675787882579e34ff771c488ee26bc035eccde32f570c75878efaedcf0bbdf3",
+    "evidence/real-issuer/P3A-BANKING-PREFLIGHT-2026-12-25/README.md": "sha256:2e6ed0b8c9b9e2d6029875842baaba893660f4f6802186e2cbafa3c5cb6a0b39"
+  }
+}
