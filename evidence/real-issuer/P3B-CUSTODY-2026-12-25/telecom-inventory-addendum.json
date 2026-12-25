@@ -146,9 +146,9 @@
   "findingsAndBlockers": [
     "RAW CORPUS ON REMOTE BRANCH: 18 files (13 PDFs + 5 bhavcopy ZIPs, 158.12 MiB) for BHARTIARTL (FY22-FY26), IDEA (FY23-FY26), TATACOMM (FY23-FY26).",
     "SCHEMA / POLICY GATE (TL-005 Debt/EBITDA): PA-B4-CAL-051 Candidate 51-A (uniform >=5.5x leverage alert) is opt-in v2.0.0 ONLY; v1.0.0 retains TL-005=CONFLICT. IDEA is load-bearing for the >=5.5x branch and requires all four W07 gross-debt components.",
-    "MISSING ACCEPTANCE SUITE: sector.telecom has NO tests/regression/telecom-acceptance.test.ts (W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md); state is 0 GREEN / 5 AMBER / 3 RED (TL-002, TL-005, TL-007; TL-007 removed from v3.0.0 scored path).",
+    "ACCEPTANCE SUITE STATUS (RECONCILED 2026-12-25): iips-platform/tests/regression/telecom-acceptance.test.ts EXISTS on main (landed 2026-12-24) and passes 26/26 tests (7 describe suites + 1 top-level test, 0 failed); stale 0G/5A/3R missing-suite wording in W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md has been closed with a top-level status banner.",
     "ZERO-NA GUARD: v3.0.0 refuses NOT_APPLICABLE (unauthorized-na-field); absent fields must remain MISSING.",
-    "ON-MAIN README STALE: W11-EV-TELECOM-INTAKE/README.md still reads \"proposed, 2026-12-23 \u2014 nothing is downloaded\", even though evidence/telecom-intake-raw (fb5afa5a066b) already carries 18 raw files.",
+    "ON-MAIN README ADDENDUM ADDED (2026-12-25): evidence/real-issuer/W11-EV-TELECOM-INTAKE/README.md now carries a Custody & Test-Suite Addendum linking evidence/telecom-intake-raw (fb5afa5a066b, 18 raw files) and clarifying telecom-ev1-intake is docs-only.",
     "V5/V6 NOTE: verify V5 dataset grammar support for Telecom operating metrics before admitting any Telecom V5 candidate."
   ]
 }

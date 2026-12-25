@@ -108,18 +108,19 @@
     "materialsManifestBomEncoded": true,
     "capitalMarketsEv3ExtraKotakFy26Pdf": true,
     "telecomTl005OptInV2Only": true,
-    "telecomAcceptanceSuiteMissing": true,
+    "telecomAcceptanceSuiteMissing": false,
     "utilitiesBrsrNonFinancialFile": "UTL-BRSR-TOR-FY25.pdf",
-    "technologyHtmlPressReleasesCount": 3
+    "technologyHtmlPressReleasesCount": 3,
+    "telecomDocHygieneReconciledAt": "2026-12-25"
   },
   "addendaFiles": {
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/capital-markets-inventory-addendum.json": "sha256:afa8a7d7284a891f05e6ef5fd2b8b915592918c7e448ee28a8261d320fa5efdc",
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/energy-inventory-addendum.json": "sha256:bf2a9ec561721e20dccee558b0f9406b5a8fb224c0316827fac0a223e987f685",
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/insurance-inventory-addendum.json": "sha256:aa57a32cd7aadd211fe095b19e81ecbdd616fead98868795ccfbabbc548ffd4b",
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/materials-inventory-addendum.json": "sha256:bc2bfa21baf252d3d72455b708551be526c55f159c143c72b3cf05969e915774",
-    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json": "sha256:5c52560d36c9853383085cb5ed32b2fe92f674ccd7f33d246c10418d4f2ae096",
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json": "sha256:2cd5b101394d748c00795cca4de70e064d78faf26c72f773e597ceb24acd4501",
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/utilities-inventory-addendum.json": "sha256:a1e46e89910a6c4c7b5515233503ae041ed2f63be8f66347b8d6a301c00a9147",
     "evidence/real-issuer/P3B-CUSTODY-2026-12-25/deeper-holdings-addendum.json": "sha256:8e2e1e956c1a85514136298748d6c4e9b0fe5b367fe5b8ff838983c026fbcf63",
-    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/README.md": "sha256:5da86b2318e74ada5666e4e10989f9275c0588bfe3043093a200267b0cfaa204"
+    "evidence/real-issuer/P3B-CUSTODY-2026-12-25/README.md": "sha256:816ca55998f33012f4403ad68f35fcd3a7f53cb655f22a5856cdb1803512d5fe"
   }
 }

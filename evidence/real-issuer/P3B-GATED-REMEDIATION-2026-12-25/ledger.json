@@ -41,9 +41,9 @@
         {
           "id": "TEL-BLK-01",
           "topic": "telecom-acceptance.test.ts status reconciliation (stale 0G/5A/3R gap note)",
-          "status": "DISCREPANCY_REQUIRES_DOC_RECONCILIATION",
-          "observedFact": "iips-platform/tests/regression/telecom-acceptance.test.ts EXISTS on main (landed 2026-12-24) and passes 26/26 tests (7 suites, 0 failed) \u2014 pinning the 5 gap-note AMBER rows GREEN, EV-1 TL-002 admission, PA-B4-QUAL-01 TL-005 51-A promotion, and Batch-6 TL-007 DECLARED_UNUSED removal. Earlier W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md and P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json still carry the stale 0G/5A/3R / missing-suite text.",
-          "requiredClearanceEvidence": "Update/supersede stale gap-note status wording and cross-reference passing telecom-acceptance.test.ts (26/26 PASS) in documentation; retain suite as regression gate on all future W11 edits."
+          "status": "CLEARED_DOC_HYGIENE_2026-12-25",
+          "observedFact": "iips-platform/tests/regression/telecom-acceptance.test.ts EXISTS on main (landed 2026-12-24) and passes 26/26 tests (7 describe suites + 1 top-level test, 0 failed) \u2014 pinning the 5 gap-note AMBER rows GREEN, EV-1 TL-002 admission, PA-B4-QUAL-01 TL-005 51-A promotion, and Batch-6 TL-007 DECLARED_UNUSED removal. Reconciled 2026-12-25 in W10-TELECOM-ACCEPTANCE-SUITE-GAP-NOTE-2026-12-24.md (top-level CLOSED banner + exact suite count) and P3B-CUSTODY-2026-12-25/{README.md,telecom-inventory-addendum.json}.",
+          "requiredClearanceEvidence": "CLEARED 2026-12-25; retain telecom-acceptance.test.ts (26/26 PASS) as regression gate on all future W11 edits."
         },
         {
           "id": "TEL-BLK-02",
@@ -69,9 +69,9 @@
         {
           "id": "TEL-BLK-05",
           "topic": "Stale on-main README",
-          "status": "OPEN_DOC_HYGIENE",
-          "observedFact": "evidence/real-issuer/W11-EV-TELECOM-INTAKE/README.md still states \"Status: proposed, 2026-12-23. Nothing is downloaded, scored or frozen\", even though origin/evidence/telecom-intake-raw (fb5afa5a066b) carries 18 raw blobs.",
-          "requiredClearanceEvidence": "Additive addendum or README update linking fb5afa5a066b with re-hashed object manifest (without rewriting sealed specs)."
+          "status": "CLEARED_DOC_HYGIENE_2026-12-25",
+          "observedFact": "Additive Custody & Test-Suite Addendum added 2026-12-25 to evidence/real-issuer/W11-EV-TELECOM-INTAKE/README.md linking origin/evidence/telecom-intake-raw (fb5afa5a066bd4c88d89fbe332da46a6c9cc7503, 18 raw blobs), P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json, the docs-only boundary of telecom-ev1-intake (65e1b973ad5e), and telecom-acceptance.test.ts (26/26 PASS), without altering the sealed spec text.",
+          "requiredClearanceEvidence": "CLEARED 2026-12-25 (sealed spec body preserved unchanged)."
         },
         {
           "id": "TEL-BLK-06",

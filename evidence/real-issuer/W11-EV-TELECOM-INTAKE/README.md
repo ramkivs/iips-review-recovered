@@ -4,6 +4,12 @@
 user (Indian listed only). `telecom-intake-spec.json` holds the rules; the gate stays `NOT ENTERED`
 (blocked by `E-06` alone) until a corpus is frozen.
 
+> **Custody & Test-Suite Addendum (2026-12-25 — additive note; sealed spec text below unchanged):**
+> - **Raw `E-06` filings ARE in remote custody** on `origin/evidence/telecom-intake-raw` at tip **`fb5afa5a066bd4c88d89fbe332da46a6c9cc7503`**: **`18` raw blobs** (`13` annual-report PDFs + `5` NSE Bhavcopy ZIPs, `158.12 MiB`) for `BHARTIARTL` (`FY22–FY26`), `IDEA` (`FY23–FY26`), and `TATACOMM` (`FY23–FY26`). File-level inventory and git blob SHAs are pinned in `evidence/real-issuer/P3B-CUSTODY-2026-12-25/telecom-inventory-addendum.json`.
+> - **Custody boundary:** `origin/evidence/telecom-ev1-intake` (`65e1b973ad5e09b53322bee860380d3c9d32c9af`) is **docs/artifacts only** (`0` raw PDFs). Extraction provenance must point exclusively to `evidence/telecom-intake-raw` (`fb5afa5a066b`).
+> - **Acceptance suite:** `iips-platform/tests/regression/telecom-acceptance.test.ts` exists on `main` and passes **`26/26` (`7` suites + `1` top-level test, `0` failed)**.
+> - **Admission remains fail-closed** pending `TL-005` (`51-A`) version selection (`v2.0.0`/`v3.0.0` only), `IDEA` FY23–FY26 four-component W07 gross-debt extraction, zero-`NOT_APPLICABLE` validation, and V5 dataset grammar confirmation (see `evidence/real-issuer/P3B-GATED-REMEDIATION-2026-12-25/ledger.json`).
+
 ## What this gives
 
 13 company-years from 13 files, against a floor of 12, across five fiscal years (FY22 to FY26).
