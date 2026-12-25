@@ -2,7 +2,7 @@
   "schema": "P2-THREE-ISSUER-REFRESH-DIGESTS/1",
   "recordedAt": "2026-12-25",
   "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
-  "candidateDatasetVersion": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+  "candidateDatasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
   "supersedesCandidateDatasetVersion": "sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b",
   "crossCheckedAgainst": {
     "s4r3InfosysCandidate": "sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003"
@@ -30,8 +30,8 @@
       "supersetOf": "main:evidence/real-issuer/S4-R8-INFOSYS-BONUS-2018-2026-11-20/ingest-input/infosys/corporate-actions.json (sha256:1351c192a6f22f1527b3f9bcc1058943cfe99ae3fa191b8785ad9f82361981e0)"
     },
     "ingest-input/infosys/prices.json": {
-      "sha256": "62a106b8b36a434a5a5b3887b1e0b92394519544a4685fd1a42f249410710087",
-      "entries": 9
+      "sha256": "3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829",
+      "entries": 10
     },
     "ingest-input/marico/roster.json": {
       "sha256": "259c2f093b611af8e1541a78ea5e151cc2ab41cf93ef32bbfaa54fcb18c2cadb",
@@ -42,8 +42,8 @@
       "source": "main:evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/ingest-input/marico/periods.csv"
     },
     "ingest-input/marico/prices.json": {
-      "sha256": "9be38fcc4bafbfda1e673334611207091ede1b29cae18f24b591faa8f3ac1e9c",
-      "entries": 7
+      "sha256": "010d8371fe29f4dfd2fcd96047c564d19d69cdf3408d60307f07d9f81ff269da",
+      "entries": 9
     },
     "ingest-input/kec/roster.json": {
       "sha256": "d36b27705ef67fccacb3a3a71812556144a52d447a46cef87e3961b39335c0c6",
@@ -54,8 +54,8 @@
       "source": "main:evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/kec/periods.csv"
     },
     "ingest-input/kec/prices.json": {
-      "sha256": "d6c8ab90e7490c1377b7a01f128af564ee26e8f405b7c4e1ea6ba467c12f18d5",
-      "entries": 7
+      "sha256": "7ca876caff1bfed1d4b247c2678ce6e5e2b86f77894c467200d9ccd1a11320c5",
+      "entries": 9
     }
   },
   "priceSources": {
@@ -76,6 +76,12 @@
     "fallbackBundles": {
       "WI2-PRICE-OBSERVATION-2026-11-06/ingest-input/prices.json": "sha256:d00655bc3f292cb727d2b0e0c8c8a3a7a12be410c0260a2c5987543785f2a11c",
       "A1-INFOSYS-SUBSEGMENT-2026-12-22/ingest-input-refresh-2026-12-22/prices.json": "sha256:47e1647958668dd73c077e17bfea27164731508b5d2fdb6cc53c3fb99151a274"
+    },
+    "evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507": {
+      "BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv": "sha256:da70ff81ab4047ff8738c2c18195d3e91b8da476bbb85a1889634e4798efc237",
+      "BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv": "sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a",
+      "BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv.zip": "sha256:3be12fc8a4dfd2d93ea516b9eacde321d5faf8ba93a4a7663e02e63a22027278",
+      "BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv.zip": "sha256:cb5b55f2e820c7fe443af3c3f79848646e390c0313200d2c43e648cb04d8ee52"
     }
   },
   "custodyNotes": {
@@ -131,5 +137,11 @@
         }
       }
     }
+  },
+  "previousP2CandidateDatasetVersion": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+  "inputDigests": {
+    "infosys": "sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb",
+    "marico": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+    "kec": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65"
   }
 }

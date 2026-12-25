@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "tool": "verify-installed-dataset",
-  "generatedAt": "2026-12-25T06:39:53.761Z",
-  "dataRoot": "/tmp/p2-candidate-build",
-  "datasetDir": "/tmp/p2-candidate-build/investment/dataset",
+  "generatedAt": "2026-12-25T08:21:21.340Z",
+  "dataRoot": "/tmp/p2-candidate-build-r2",
+  "datasetDir": "/tmp/p2-candidate-build-r2/investment/dataset",
   "asOf": "2026-12-25",
   "expectations": {
-    "datasetVersion": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+    "datasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
     "datasetClass": "OPERATOR_SUPPLIED",
     "issuers": 3,
     "issuerIds": [],
@@ -25,7 +25,7 @@
     {
       "id": "dataset-present",
       "ok": true,
-      "detail": "/tmp/p2-candidate-build/investment/dataset"
+      "detail": "/tmp/p2-candidate-build-r2/investment/dataset"
     },
     {
       "id": "no-publication-markers",
@@ -40,12 +40,12 @@
     {
       "id": "manifest-identity",
       "ok": true,
-      "detail": "datasetVersion sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6"
+      "detail": "datasetVersion sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05"
     },
     {
       "id": "expected-version",
       "ok": true,
-      "detail": "matches the expected digest sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6"
+      "detail": "matches the expected digest sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05"
     },
     {
       "id": "file-digests-recomputed",
@@ -115,7 +115,7 @@
     {
       "id": "coverage-version-agrees",
       "ok": true,
-      "detail": "coverage report sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6 vs manifest sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6"
+      "detail": "coverage report sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05 vs manifest sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05"
     },
     {
       "id": "coverage-dataset-class",
@@ -155,7 +155,7 @@
     {
       "id": "read-only-attestation",
       "ok": true,
-      "detail": "nothing created, removed or modified under /tmp/p2-candidate-build/investment between the first read and the last"
+      "detail": "nothing created, removed or modified under /tmp/p2-candidate-build-r2/investment between the first read and the last"
     }
   ],
   "passed": 27,

@@ -1,6 +1,6 @@
 {
   "completenessPct": 100,
-  "contentDigest": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+  "contentDigest": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
   "coverage": {
     "annualPeriods": 13,
     "corporateActions": 2,
@@ -9,13 +9,13 @@
     "latestPeriodEnd": "2026-09-30",
     "listings": 5,
     "operatingMetricRecords": 4,
-    "prices": 23,
+    "prices": 28,
     "quarterlyPeriods": 5,
     "securities": 3
   },
   "dataAsOf": "2026-09-30",
   "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
-  "datasetVersion": "sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6",
+  "datasetVersion": "sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05",
   "digestScope": {
     "excluded": [
       "lastImportAt",
@@ -43,7 +43,7 @@
     "listings.json": "77f8d13490332c05589d3ebbdb59bda98ef7cebc853371d652698824ab992130",
     "operatingMetrics.json": "2905e82ab05a6e59bff796e64d3825cbb176a5f0c65f291c7d3109741905ca39",
     "periods.json": "936abc12589e96dc53c13d5ccdc0f6c83364533378ff6e7813dcbbc9dbbef0ab",
-    "prices.json": "e8582e9bc7a092d06bac51810d1d66aeaf769841dffb09e2bd5e5d0d5bf7aa32",
+    "prices.json": "1ac3be1a1446de195885b291bf49b22ec1fc3110db7dffbfacd673b71b4e6681",
     "securities.json": "d25abfdede4a4bb89f44babcf8a3690f294e5c2bd93651109ddebe6590abc5ab"
   },
   "importRunId": "run-2026-12-25T00:00:00.000Z",
@@ -64,14 +64,14 @@
         },
         {
           "name": "prices.json",
-          "sha256": "62a106b8b36a434a5a5b3887b1e0b92394519544a4685fd1a42f249410710087"
+          "sha256": "3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829"
         },
         {
           "name": "roster.json",
           "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c"
         }
       ],
-      "inputDigest": "sha256:4678dfd5015a2f7b07ca33af5ca737ebe231283be4f6c410944b3b2737cd4357",
+      "inputDigest": "sha256:66b4cf7b77e50f3f16023c999f09d300b2b5649f6028d950143798815c5555eb",
       "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
       "issuerIds": [
         "IN:CIN:L85110KA1981PLC013115"
@@ -88,14 +88,14 @@
         },
         {
           "name": "prices.json",
-          "sha256": "9be38fcc4bafbfda1e673334611207091ede1b29cae18f24b591faa8f3ac1e9c"
+          "sha256": "010d8371fe29f4dfd2fcd96047c564d19d69cdf3408d60307f07d9f81ff269da"
         },
         {
           "name": "roster.json",
           "sha256": "259c2f093b611af8e1541a78ea5e151cc2ab41cf93ef32bbfaa54fcb18c2cadb"
         }
       ],
-      "inputDigest": "sha256:32deae7fd89f70e6a36ccb3d5bb0a91d9a5bc23ab8aaee553ac135c593452f9f",
+      "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
       "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico",
       "issuerIds": [
         "IN:CIN:L15140MH1988PLC049208"
@@ -112,14 +112,14 @@
         },
         {
           "name": "prices.json",
-          "sha256": "d6c8ab90e7490c1377b7a01f128af564ee26e8f405b7c4e1ea6ba467c12f18d5"
+          "sha256": "7ca876caff1bfed1d4b247c2678ce6e5e2b86f77894c467200d9ccd1a11320c5"
         },
         {
           "name": "roster.json",
           "sha256": "d36b27705ef67fccacb3a3a71812556144a52d447a46cef87e3961b39335c0c6"
         }
       ],
-      "inputDigest": "sha256:3dba7572e22db65c00230865598f8af131dba0f98c2adc13a3dd591dcf2439c7",
+      "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
       "inputDir": "/home/user/iips-review-recovered/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec",
       "issuerIds": [
         "IN:CIN:L45200MH2005PLC152061"

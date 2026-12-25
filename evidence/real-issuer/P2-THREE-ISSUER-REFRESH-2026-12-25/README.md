@@ -5,10 +5,10 @@ Append-only Phase 2 successor candidate bundle for the 3 currently structured re
 ## Candidate Summary
 
 - **Schema:** `IIPS_INVESTMENT_FUNDAMENTALS_V5` (supports bound `NIL_BY_DISCLOSURE`, `SHARES_OUTSTANDING`, `RD_EXPENSE_RECOGNISED`)
-- **Dataset version (`contentDigest`):** `sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6`
+- **Dataset version (`contentDigest`):** `sha256:a832d5b728aba936a3b0d770739c2da97fef06f90c8099ba9234f665c7ac4d05` (refreshed with verified `2026-12-21` & `2026-12-24` NSE CM Bhavcopy closes; supersedes initial un-authorized P2 candidate `sha256:d322cdb0a97ecd212fbc316d576aa498b15081126fb0704241c7fc2e4da30af6`)
 - **Supersedes:** `sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b` (V1, 3 issuers, 11A + 2Q, 0 prices, 0 metrics, 0 corporate actions)
 - **Cross-checked:** `S4-R3-INFOSYS-REFRESH-2026-11-19` (`sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003`)
-- **Population:** 3 issuers, 3 securities, 5 listings, **13 annual periods**, **5 quarterly periods**, **23 closing prices**, **4 operating metric records**, **2 corporate actions**, **0 ingestion issues**
+- **Population:** 3 issuers, 3 securities, 5 listings, **13 annual periods**, **5 quarterly periods**, **28 closing prices**, **4 operating metric records**, **2 corporate actions**, **0 ingestion issues**
 - **Completeness honesty:** Legacy manifest reports `quality: good` / `completenessPct: 100` (legacy cap). Phase 1 `statementCompleteness` reports **`55.2%`** (`409 / 741` `PRESENT` cells across `57` permitted V5 line items, `0 IMPUTED`, excluding prices/metrics/corporate actions).
 
 ## Provenance & Fail-Closed Decisions
@@ -23,9 +23,10 @@ Append-only Phase 2 successor candidate bundle for the 3 currently structured re
 3. **KEC (`Industrials`):**
    - `roster.json` and `periods.csv` (`FY24–FY26` + `Q1–Q2 FY27`) copied verbatim from `S4-R3-FILING-REFRESH-2026-11-14/ingest-input/kec/`.
    - `IN_BOOK_TO_BILL` remains strictly **absent**.
-4. **Prices (`23` total, no branch merge):**
+4. **Prices (`28` total, no branch merge):**
    - 7 NSE Bhavcopy EQ closing dates (`2023-03-31`, `2023-09-29`, `2024-03-28`, `2024-09-30`, `2025-03-28`, `2025-09-30`, `2026-03-30`) × 3 issuers extracted from `evidence/industrials-intake-raw@81eb71d7c897a9d9e8c27993555347e2dca0da30` (3 zips byte-identical to `evidence/technology-intake-raw@d4a6f5d386fbc58193c33be4f696265964860771`).
-   - Infosys adds `2026-11-06` BSE close `1180.65` (`WI2-PRICE-OBSERVATION-2026-11-06`) and `2026-12-21` NSE verified close `1115.0` (`A1-INFOSYS-SUBSEGMENT-2026-12-22`).
+   - 2 current-window NSE UDiFF Bhavcopy EQ closing dates (`2026-12-21` and `2026-12-24`, **1 day before `2026-12-25`**) × 3 issuers verified from `evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507`: `2026-12-21` (`INFY=1115.0`, `MARICO=950.0`, `KEC=304.6`) and `2026-12-24` (`INFY=1083.5`, `MARICO=950.0`, `KEC=309.85`).
+   - Infosys also retains `2026-11-06` BSE close `1180.65` (`WI2-PRICE-OBSERVATION-2026-11-06`), giving **10** Infosys, **9** Marico, and **9** KEC closes.
    - Every entry pins `branch@commitSHA:path` + `sha256` in `sourceRef`.
 
 ## Verification (`runs/`)
