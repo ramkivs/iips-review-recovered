@@ -1,0 +1,315 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T10:50:45Z",
+    "sector":  "Technology",
+    "branch":  "evidence/technology-supplemental-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "c3dd122080e64d9e9cb1c68ab3eadc6048527120",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Technology\\Supplemental",
+    "manifestFile":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/Supplemental_Technology_All_manifest.csv",
+    "objectCount":  26,
+    "totalBytes":  69457088,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "HCLTECH_FY24_HCLTECH_30042024111802_Audio_Transcript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/HCLTECH_FY24_HCLTECH_30042024111802_Audio_Transcript.pdf",
+                      "bytes":  1330044,
+                      "sha256":  "9279f3c918da1c4385ff0854d01ed4ee52542a10d122d81085ced0d665eb1777",
+                      "gitBlob":  "4332ae3b8e96699b078cc85650c41e84a4fa095d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "HCLTECH_FY25_HCLTECH_25042025221345_TranscriptEarningsCall.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/HCLTECH_FY25_HCLTECH_25042025221345_TranscriptEarningsCall.pdf",
+                      "bytes":  333047,
+                      "sha256":  "7e10a43d0ea859bd1d172819ea24732598ab2eb7065577b6402c122bfb0250e1",
+                      "gitBlob":  "90461cebce80f309c67c0df6bb6db290de182873",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "HCLTECH_FY26_HCLTECH_24042026174011_TranscriptEarningsCall.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/HCLTECH_FY26_HCLTECH_24042026174011_TranscriptEarningsCall.pdf",
+                      "bytes":  510384,
+                      "sha256":  "5f2f4b6c0c96c8d50247644c10ba6edea0c890e6de3fc121ca248894ae60e76e",
+                      "gitBlob":  "e00e7fd669e246357517ea9ec1872222d6cfffb6",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "INFY_FY24_INFY_23042024204924_SEfiling_Earningscalltranscrip.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/INFY_FY24_INFY_23042024204924_SEfiling_Earningscalltranscrip.pdf",
+                      "bytes":  497203,
+                      "sha256":  "3fff704a64ede509515b5dec21e2f1df82393d54b2fd2f3a97f7c6a39537356e",
+                      "gitBlob":  "ea59cb9fe438ddb81d6757894de03aebd1550978",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "INFY_FY25_Infosys_22042025213147_SEfiling_Earningscalltranscript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/INFY_FY25_Infosys_22042025213147_SEfiling_Earningscalltranscript.pdf",
+                      "bytes":  660300,
+                      "sha256":  "d283ccfcecd166568bf16edc93ce5018209f42d25d6999d8647152ae82b32681",
+                      "gitBlob":  "4c60e30c31091006767bcb026c00a31efecd356c",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "INFY_FY26_Infosys_27042026203405_Transcript_April232026_Q4.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/INFY_FY26_Infosys_27042026203405_Transcript_April232026_Q4.pdf",
+                      "bytes":  3375063,
+                      "sha256":  "4ac29aca97bbdc1fb2f6d4ac56358054f1d507046eef039c2178dfa969b0b42b",
+                      "gitBlob":  "8647c722a200f6ae3d209ada5fa26c8cd71942a4",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "INFY_FY26_Infosys_30062026163341_SE_Infosys_45th_AGM_transcript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/INFY_FY26_Infosys_30062026163341_SE_Infosys_45th_AGM_transcript.pdf",
+                      "bytes":  1741466,
+                      "sha256":  "ba01316cacceaf7e522b1cf6eee16c56d8013e2ab6402f01ad5e626c060a77bf",
+                      "gitBlob":  "6ffc47b40834aa29ccc7f3c84dedcf0e2ff6a64b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_03052024182658_35PSLOutcomeMay32024signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_03052024182658_35PSLOutcomeMay32024signed.pdf",
+                      "bytes":  159230,
+                      "sha256":  "e6287600a11a8864af513ba15f17e81dcd99f6d4814a102f3f75a22c9f01ca9f",
+                      "gitBlob":  "a97b944fc0df8f07a06502914dd899560eb74b4f",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_21042024194843_14PSLFactSheetApr212024sd.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_21042024194843_14PSLFactSheetApr212024sd.pdf",
+                      "bytes":  3167515,
+                      "sha256":  "99e9483ed08ef9e6f2c92ed163e1568cceaa167c986920dca945ab8216e80fd9",
+                      "gitBlob":  "470b2ebf8464cabde8d527410a944bbf0ec1b309",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_24042024124612_PSL_NDRS_OutcomeApril242024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_24042024124612_PSL_NDRS_OutcomeApril242024.pdf",
+                      "bytes":  107620,
+                      "sha256":  "2152941ede75953e5160e4d9be4160e274ad46fe11564909d45494f8d9013df1",
+                      "gitBlob":  "c6059080a47b7d64f7cf44a2bfb1dd7ff7f0e858",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_25042024205434_21PSLOutcomeApril252024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_25042024205434_21PSLOutcomeApril252024.pdf",
+                      "bytes":  107632,
+                      "sha256":  "0c7c285a1e8aae8a9bdd5c676ff5098d1e896d608796d43d694c190b8c5d2f92",
+                      "gitBlob":  "c7fc0bf789efcdfb2a7a7dee381d4970cd403ce0",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_25042024211107_PSLTranscriptofInvestorscallon220424_Signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_25042024211107_PSLTranscriptofInvestorscallon220424_Signed.pdf",
+                      "bytes":  488249,
+                      "sha256":  "2ea80409cf6d076006f4d495bdb4cee4f385d940df65d7a6d51468dc652f3f4e",
+                      "gitBlob":  "47526652df886b3ef2f086ab8382e443ea52b516",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_27042024194512_PSLOutcomeApril272024signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_27042024194512_PSLOutcomeApril272024signed.pdf",
+                      "bytes":  107367,
+                      "sha256":  "eeb658f71ef9e5124ba653c0931624bcf083377002743c7f38081d003c14d077",
+                      "gitBlob":  "baa7c12bdd83c84b6605956d85e56d87ea453fe2",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_30042024152059_30PSLOutcomeApril272024signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_30042024152059_30PSLOutcomeApril272024signed.pdf",
+                      "bytes":  159122,
+                      "sha256":  "d4254f7e01ff0a66b58582bc50d083aa67375797c6a5eb96a1d331d00cd6fe6c",
+                      "gitBlob":  "4417f646a46b9fe4974afa671c7bc015284b41ea",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY24_PERSISTENT_30042024184427_PSLOutcomeApril302024signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY24_PERSISTENT_30042024184427_PSLOutcomeApril302024signed.pdf",
+                      "bytes":  152342,
+                      "sha256":  "cb2b4c9fcdfab541a134dbfd741f226d718b056e102f735d7b7a68380a5a4d00",
+                      "gitBlob":  "ce68b012f178993a70e747d4999af45b547cccfb",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY25_PERSISTENTUSER1_24042025051955_PSLFactSheetQ4FY2526016signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY25_PERSISTENTUSER1_24042025051955_PSLFactSheetQ4FY2526016signed.pdf",
+                      "bytes":  4056925,
+                      "sha256":  "4c44e3310fa34743a78b35f19ea254d52b0491649818197779a1f9808dcf4c82",
+                      "gitBlob":  "26f2142ef799461fa0329865076859d0a9f7ce1e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY25_PERSISTENTUSER1_30042025165933_Persistent_Systems_-_Transcript_of_analyst_call_Q4_FY25-signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY25_PERSISTENTUSER1_30042025165933_Persistent_Systems_-_Transcript_of_analyst_call_Q4_FY25-signed.pdf",
+                      "bytes":  2356391,
+                      "sha256":  "118360ae82d91482553d1e742cf86f38fc5d351b256fd5d51423a84b88ad1d43",
+                      "gitBlob":  "72843d0e8c18fe2309ae5563f308f8ee5a91d59b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY26_PERSISTENTUSER1_21042026155105_PSLFactSheetQ4FY26008sdnew.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY26_PERSISTENTUSER1_21042026155105_PSLFactSheetQ4FY26008sdnew.pdf",
+                      "bytes":  3723005,
+                      "sha256":  "5681492b059baf5196bda59da00df46e1db4066397c36e6f0ddc289bbe8ec048",
+                      "gitBlob":  "f8537b7d0931c4dd378006b07ca8da8460318706",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "PERSISTENT_FY26_PERSISTENTUSER1_28042026165400_PSLTranscriptSubmissionApril282026Sd.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/PERSISTENT_FY26_PERSISTENTUSER1_28042026165400_PSLTranscriptSubmissionApril282026Sd.pdf",
+                      "bytes":  186806,
+                      "sha256":  "bc46dade4f47b0a274eb126724ed1870cb0eb75964a9bf17dfd115ae17c425e8",
+                      "gitBlob":  "bd822d5cd0d4011e799a4b675d5eb2481abed781",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY24_TECHM_02052024195114_Intimationforearningcalltranscript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY24_TECHM_02052024195114_Intimationforearningcalltranscript.pdf",
+                      "bytes":  1670116,
+                      "sha256":  "1ae30a2274a353de347f4b4318ef6ed74f5501e0c078482c1ac5669c7ecaebf4",
+                      "gitBlob":  "2e923b5891faa87dc75e99dc38de4f96c75da0a8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY24_TECHM_25042024185943_TMLinvestorpresentation_final.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY24_TECHM_25042024185943_TMLinvestorpresentation_final.pdf",
+                      "bytes":  6748410,
+                      "sha256":  "447d27330dfede5d22c9ce605ef68ba9de3908c935d17a85525699ac8eb0cbae",
+                      "gitBlob":  "f0a3c879a8554266d02e8b16db76f42ffdda6bd3",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY25_Ruchie_khanna_30042025200150_IntimationforTransacriptofearningsmeetQ4_Signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY25_Ruchie_khanna_30042025200150_IntimationforTransacriptofearningsmeetQ4_Signed.pdf",
+                      "bytes":  2676387,
+                      "sha256":  "56ac0f4c381c1d0b585e5c8f82d24e1b78beb99fc4b58535478d074b862ef675",
+                      "gitBlob":  "984da2f45faa9be3158f496eef8f79d11971e325",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY25_TECHM_24042025181443_SEintimationinvestorPresentation_signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY25_TECHM_24042025181443_SEintimationinvestorPresentation_signed.pdf",
+                      "bytes":  16642446,
+                      "sha256":  "1f06d8c4a149f5bbe5b3c386b9f63438015e7072f7d66605fb356178ad1dbb4f",
+                      "gitBlob":  "9e6daac604f5192f6a23ee5ad7566fc8a78bc9e9",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY26_Apekshakhemka_22042026170513_Investorpresentation_S.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY26_Apekshakhemka_22042026170513_Investorpresentation_S.pdf",
+                      "bytes":  7632670,
+                      "sha256":  "1de08b0319bf2725d7ec20ff8351c7ba1da5d79685189725d905cbfa633679bb",
+                      "gitBlob":  "a53b5b757f7fccc7a1c3777ea690de14ecd5d9dc",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY26_Apekshakhemka_28042026190700_SEintimationtranscriptQ4_S.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY26_Apekshakhemka_28042026190700_SEintimationtranscriptQ4_S.pdf",
+                      "bytes":  565571,
+                      "sha256":  "8248031f11643b01bdf5d8d1f66554c5ba92e64bd6bf75e1f5bbc887b18d0fbe",
+                      "gitBlob":  "0bb413f464b2993ba4e4a7f9765bc5a6eb014d30",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TECHM_FY26_TECHM_22042026140619_SEOutcomeF_S.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/TECHM_FY26_TECHM_22042026140619_SEOutcomeF_S.pdf",
+                      "bytes":  10301777,
+                      "sha256":  "4c441ff4253f1b0f970790bd32030c62b914e6c4a0692ea6577be565c7576c3e",
+                      "gitBlob":  "d786f72c5d2a41341e91f4d3a3181752f3ab7e95",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
