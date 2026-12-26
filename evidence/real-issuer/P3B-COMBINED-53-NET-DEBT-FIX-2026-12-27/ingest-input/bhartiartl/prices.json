@@ -1,0 +1,64 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 754.95,
+      "currency": "INR",
+      "asOf": "2022-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20220331.zip:cm31MAR2022bhav.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 749.0,
+      "currency": "INR",
+      "asOf": "2023-03-31",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20230331.zip:cm31MAR2023bhav.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 1228.6,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20240328.zip:cm28MAR2024bhav.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 1733.4,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20250328.zip:BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 1782.4,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/telecom-intake-raw@fb5afa5a066b:TL-PRICE-20260330.zip:BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "value": 1940.0,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee:BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:BHARTIARTL:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}
