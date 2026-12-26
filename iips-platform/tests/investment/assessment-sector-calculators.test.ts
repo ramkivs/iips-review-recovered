@@ -3,7 +3,10 @@
  *   • Utilities: `REGULATED_ASSET_BASE` (`UM_RAB` × justified EV/RAB multiple → equity bridge → per share)
  *   • Capital Markets (AMCs): `P_AUM` (`CM_AUM` × `P_AUM_PCT` → per share)
  *   • Materials: `NAV_RESERVES` (finite-life post-tax EBITDA annuity × cost-curve quartile → equity bridge → per share)
- *   • Energy: `NAV_RESERVES` stays explicitly `METHOD_NOT_IMPLEMENTED_IN_ENGINE_V1`
+ *   • Energy: `NAV_RESERVES` (15-year post-tax EBITDA annuity × clamped RRR → equity bridge → per share)
+ *   • Insurance (Life): `P_EMBEDDED_VALUE` (VNB-margin-adjusted EV multiple gated on solvency floor → per share)
+ *   • Energy (Upstream): `EV_EBITDAX` (lifting-cost-adjusted EBITDA proxy multiple → equity bridge → per share)
+ *   • Telecom: `EV_SUBSCRIBER` (subscribers × annualised ARPU × multiple → equity bridge → per share)
  */
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
@@ -156,10 +159,84 @@ describe('sector-specific valuation calculators', () => {
     assert.equal(res.assumptions.costCurveMultiplier, 1.1);
   });
 
-  test('Energy NAV_RESERVES remains explicitly unimplemented in Engine v1', () => {
-    const res = evaluateMethods(makeContext('Energy', [])).find((m) => m.methodId === 'NAV_RESERVES')!;
-    assert.equal(res.applicable, false);
-    assert.equal(res.output, null);
-    assert.ok(res.notApplicableReason?.startsWith('METHOD_NOT_IMPLEMENTED_IN_ENGINE_V1'));
+  test('Energy NAV_RESERVES values 15-year post-tax EBITDA annuity scaled by reserve replacement ratio', () => {
+    const ctx = makeContext(
+      'Energy',
+      [metric('IN:CIN:L74899DL1993GOI054155', 'EM_RESERVE_REPLACEMENT', 1.17, 'RATIO', '2026-03-31')],
+      10_000_000_000,
+      20_000_000_000,
+    );
+    const res = evaluateMethods(ctx).find((m) => m.methodId === 'NAV_RESERVES')!;
+    assert.equal(res.applicable, true);
+    assert.ok(res.output !== null);
+    const wacc = VALUATION_POLICY.discountRate.value;
+    const tax = VALUATION_POLICY.discountRate.taxRate;
+    const annuity = (1 - (1 + wacc) ** -15) / wacc;
+    const expectedEv = 20_000_000_000 * (1 - tax) * annuity * 1.17;
+    const expectedMid = (expectedEv - 10_000_000_000) / 100_000_000;
+    assert.ok(Math.abs((res.output.perShareMid.value as number) - expectedMid) < 1e-2);
+    assert.equal(res.assumptions.rrrFactor, 1.17);
+    assert.equal(res.assumptions.multipleBasis, 'POLICY_DEFAULT');
+  });
+
+  test('Insurance P_EMBEDDED_VALUE scales embedded value by VNB-margin-adjusted multiple and enforces solvency floor', () => {
+    const okCtx = makeContext('Insurance', [
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_EMBEDDED_VALUE', 789185, 'INR_CRORE', '2026-03-31'),
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_VNB_MARGIN', 21.2, 'PERCENT', '2026-03-31'),
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_SOLVENCY', 2.35, 'RATIO', '2026-03-31'),
+    ]);
+    const okRes = evaluateMethods(okCtx).find((m) => m.methodId === 'P_EMBEDDED_VALUE')!;
+    assert.equal(okRes.applicable, true);
+    assert.ok(okRes.output !== null);
+    const vnbAdj = 1 + ((21.2 - 18.0) / 100) * 5;
+    const mult = 1.5 * vnbAdj;
+    const expectedMid = (789185 * 1e7 * mult) / 100_000_000;
+    assert.ok(Math.abs((okRes.output.perShareMid.value as number) - expectedMid) < 1e-1);
+    assert.equal(okRes.assumptions.multipleBasis, 'POLICY_DEFAULT');
+
+    const lowSolvCtx = makeContext('Insurance', [
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_EMBEDDED_VALUE', 789185, 'INR_CRORE', '2026-03-31'),
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_VNB_MARGIN', 21.2, 'PERCENT', '2026-03-31'),
+      metric('IN:EQISIN:INE0J1Y01017', 'IM_SOLVENCY', 1.2, 'RATIO', '2026-03-31'),
+    ]);
+    const lowRes = evaluateMethods(lowSolvCtx).find((m) => m.methodId === 'P_EMBEDDED_VALUE')!;
+    assert.equal(lowRes.output, null);
+    assert.ok(lowRes.notApplicableReason?.startsWith('SOLVENCY_BELOW_REGULATORY_FLOOR'));
+  });
+
+  test('Energy EV_EBITDAX modulates multiple by lifting cost and discloses EBITDA proxy', () => {
+    const ctx = makeContext(
+      'Energy',
+      [metric('IN:CIN:L11101AS1959GOI001148', 'EM_LIFTING_COST_USD_BOE', 40, 'USD_PER_BOE', '2024-03-31')],
+      5_000_000_000,
+      20_000_000_000,
+    );
+    const res = evaluateMethods(ctx).find((m) => m.methodId === 'EV_EBITDAX')!;
+    assert.equal(res.applicable, true);
+    assert.ok(res.output !== null);
+    const costAdj = 1 - (40 - 25) / 100;
+    const mult = 6.0 * costAdj;
+    const expectedMid = (20_000_000_000 * mult - 5_000_000_000) / 100_000_000;
+    assert.ok(Math.abs((res.output.perShareMid.value as number) - expectedMid) < 1e-2);
+    assert.equal(res.assumptions.ebitdaxProxy, 'EBITDA_AS_FILED_NO_EXPLORATION_ADD_BACK');
+  });
+
+  test('Telecom EV_SUBSCRIBER values subscribers by annualised ARPU multiple through equity bridge', () => {
+    const ctx = makeContext(
+      'Telecom',
+      [
+        metric('IN:CIN:L74899HR1995PLC095967', 'TL_SUBSCRIBERS', 373_200_000, 'COUNT', '2026-03-31'),
+        metric('IN:CIN:L74899HR1995PLC095967', 'TL_ARPU', 257, 'INR', '2026-03-31'),
+      ],
+      100_000_000_000,
+      20_000_000_000,
+    );
+    const res = evaluateMethods(ctx).find((m) => m.methodId === 'EV_SUBSCRIBER')!;
+    assert.equal(res.applicable, true);
+    assert.ok(res.output !== null);
+    const ev = 373_200_000 * 257 * 12 * 5.0;
+    const expectedMid = (ev - 100_000_000_000) / 100_000_000;
+    assert.ok(Math.abs((res.output.perShareMid.value as number) - expectedMid) < 1e-1);
+    assert.equal(res.assumptions.multipleBasis, 'POLICY_DEFAULT');
   });
 });

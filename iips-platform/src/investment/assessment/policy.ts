@@ -216,6 +216,23 @@ export const VALUATION_POLICY = Object.freeze({
     NAV_COST_QUARTILE_MULT: Object.freeze([1.1, 1.0, 0.9, 0.8] as const),
     NAV_RESERVE_LIFE_MIN_YEARS: 1,
     NAV_RESERVE_LIFE_MAX_YEARS: 50,
+    /** Energy: base reserve-life horizon (years) and RRR clamp bounds for upstream reserve NAV. */
+    ENERGY_NAV_BASE_RESERVE_LIFE_YEARS: 15,
+    ENERGY_NAV_RRR_MIN: 0.5,
+    ENERGY_NAV_RRR_MAX: 1.5,
+    /** Insurance (Life): default Price-to-Embedded-Value appraisal multiple adjusted by VNB margin vs ref. */
+    P_EV_MULTIPLE: 1.5,
+    P_EV_VNB_MARGIN_REF_PCT: 18.0,
+    P_EV_MIN: 0.8,
+    P_EV_MAX: 3.5,
+    P_EV_MIN_SOLVENCY_RATIO: 1.5,
+    /** Energy (Upstream): default EV/EBITDAX multiple adjusted by USD/boe lifting cost vs ref. */
+    EV_EBITDAX_MULT: 6.0,
+    EV_EBITDAX_LIFTING_REF_USD_BOE: 25.0,
+    EV_EBITDAX_MIN: 3.0,
+    EV_EBITDAX_MAX: 10.0,
+    /** Telecom: default EV/subscriber factor expressed in years of annualised ARPU. */
+    EV_SUB_ANNUAL_ARPU_MULT: 5.0,
   }),
 
   /** R-6.2: per-statement staleness thresholds, in days past period end. */
