@@ -86,7 +86,7 @@ export const SECTOR_METHODS: Readonly<Record<SectorName, readonly MethodRequirem
   ],
   Energy: [
     m('DCF_FCFF', 'PRIMARY', STATEMENT_CORE, [], 'Free cash flow to firm'),
-    m('EV_EBITDAX', 'SECONDARY', ['EBITDA', 'NET_DEBT'], ['EM_LIFTING_COST'], 'EBITDAX qualified by lifting cost'),
+    m('EV_EBITDAX', 'SECONDARY', ['EBITDA', 'NET_DEBT'], ['EM_LIFTING_COST_USD_BOE'], 'EBITDAX qualified by lifting cost (USD/boe, PA-aligned 2026-12-26; no unverified FX conversion)'),
     m('NAV_RESERVES', 'CROSS_CHECK', ['TOTAL_ASSETS'], ['EM_RESERVE_REPLACEMENT'], 'Reserve NAV'),
   ],
   Healthcare: [

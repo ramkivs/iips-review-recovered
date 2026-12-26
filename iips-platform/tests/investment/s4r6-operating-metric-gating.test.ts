@@ -161,7 +161,7 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
         'CM_NET_FLOWS',
         'CM_PRICE_CONTRIBUTION_PCT',
         'CM_RECURRING_REVENUE_PCT',
-        'EM_LIFTING_COST_USD_BOE',
+        'EM_LIFTING_COST',
         'EM_PRODUCTION_GROWTH_PCT',
         'EM_TRANSITION_MIX_PCT',
         'FCF_YIELD_MCAP_PCT',

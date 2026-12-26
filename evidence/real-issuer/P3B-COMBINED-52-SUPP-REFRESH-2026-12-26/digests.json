@@ -1,0 +1,40 @@
+{
+  "packId": "P3B-COMBINED-52-SUPP-REFRESH-2026-12-26",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:7d560595535872fd905ac76b40dad7a6d891462523a0d7d5d7d56a44ca8c66ad",
+  "supersedesCandidate": "sha256:56a80a6e4fd4ea1947e09cf502931990c562922f9fb54fbfce7c3b564d3237c8",
+  "issuers": 52,
+  "annualPeriods": 150,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 280,
+  "g1Enabled": 10,
+  "g2Partial": 3,
+  "g3Withheld": 0,
+  "usableMethods": 35,
+  "declaredMethods": 38,
+  "errors": 0,
+  "warnings": 19,
+  "verifyInstalledDataset": "25/27 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 2164,
+      "sha256": "sha256:f91e5b96767872efaf951b2ea95f5fbe450588b2e482b8cb6f5b0e2bf9979885"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 22750,
+      "sha256": "sha256:8704060d96afdcbec08de8748e33ebf14d5999478dffb0402f18c97cb3c6a011"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 3811,
+      "sha256": "sha256:017acd1e4cddf946019d751e7423a981f0db0ce6fe7502eae19d29eaebd8f2c2"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 55689,
+      "sha256": "sha256:b68601fa241f9bfd7b3ae2dfd318a3eae543fa57236ebcc8d150ced080a9b8d9"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8807,
+      "sha256": "sha256:8aac0cb9c6d207ff3672d92eb7c041fbfd080b8d8f686a7ef2656fe0f3c60f3c"
+    }
+  }
+}
