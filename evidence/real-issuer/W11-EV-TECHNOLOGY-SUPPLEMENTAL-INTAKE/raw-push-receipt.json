@@ -1,0 +1,120 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T14:53:02Z",
+    "sector":  "Technology",
+    "branch":  "evidence/technology-rategain-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "507416e0e25dac79cde865a9484bc8caf7d141f8",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Technology\\Supplemental",
+    "manifestFile":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/Supplemental_Technology_All_manifest.csv",
+    "objectCount":  6,
+    "totalBytes":  66178180,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+                                      "HCLTECH_FY24_HCLTECH_30042024111802_Audio_Transcript.pdf",
+                                      "HCLTECH_FY25_HCLTECH_25042025221345_TranscriptEarningsCall.pdf",
+                                      "HCLTECH_FY26_HCLTECH_24042026174011_TranscriptEarningsCall.pdf",
+                                      "INFY_FY24_INFY_23042024204924_SEfiling_Earningscalltranscrip.pdf",
+                                      "INFY_FY25_Infosys_22042025213147_SEfiling_Earningscalltranscript.pdf",
+                                      "INFY_FY26_Infosys_27042026203405_Transcript_April232026_Q4.pdf",
+                                      "INFY_FY26_Infosys_30062026163341_SE_Infosys_45th_AGM_transcript.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_03052024182658_35PSLOutcomeMay32024signed.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_21042024194843_14PSLFactSheetApr212024sd.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_24042024124612_PSL_NDRS_OutcomeApril242024.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_25042024205434_21PSLOutcomeApril252024.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_25042024211107_PSLTranscriptofInvestorscallon220424_Signed.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_27042024194512_PSLOutcomeApril272024signed.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_30042024152059_30PSLOutcomeApril272024signed.pdf",
+                                      "PERSISTENT_FY24_PERSISTENT_30042024184427_PSLOutcomeApril302024signed.pdf",
+                                      "PERSISTENT_FY25_PERSISTENTUSER1_24042025051955_PSLFactSheetQ4FY2526016signed.pdf",
+                                      "PERSISTENT_FY25_PERSISTENTUSER1_30042025165933_Persistent_Systems_-_Transcript_of_analyst_call_Q4_FY25-signed.pdf",
+                                      "PERSISTENT_FY26_PERSISTENTUSER1_21042026155105_PSLFactSheetQ4FY26008sdnew.pdf",
+                                      "PERSISTENT_FY26_PERSISTENTUSER1_28042026165400_PSLTranscriptSubmissionApril282026Sd.pdf",
+                                      "TECHM_FY24_TECHM_02052024195114_Intimationforearningcalltranscript.pdf",
+                                      "TECHM_FY24_TECHM_25042024185943_TMLinvestorpresentation_final.pdf",
+                                      "TECHM_FY25_Ruchie_khanna_30042025200150_IntimationforTransacriptofearningsmeetQ4_Signed.pdf",
+                                      "TECHM_FY25_TECHM_24042025181443_SEintimationinvestorPresentation_signed.pdf",
+                                      "TECHM_FY26_Apekshakhemka_22042026170513_Investorpresentation_S.pdf",
+                                      "TECHM_FY26_Apekshakhemka_28042026190700_SEintimationtranscriptQ4_S.pdf",
+                                      "TECHM_FY26_TECHM_22042026140619_SEOutcomeF_S.pdf"
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "RATEGAIN_FY24_AR.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY24_AR.pdf",
+                      "bytes":  5992577,
+                      "sha256":  "7dfa8c66cfeca020a600ee1daabf5cbeebf7c158b2dd8758ac36909fb680027b",
+                      "gitBlob":  "215fc5fe93166565bee35bd642344e5722b61d6e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "RATEGAIN_FY24_Q4_Deck.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY24_Q4_Deck.pdf",
+                      "bytes":  8087306,
+                      "sha256":  "8160deb3fce36efb4f17f179ca90d85601dfbf427d8438bd7b713eeb5984e91f",
+                      "gitBlob":  "838e76aea2f91908357b2d3c435c1fff5e872214",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "RATEGAIN_FY25_AR.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY25_AR.pdf",
+                      "bytes":  18625132,
+                      "sha256":  "926b2aff65adfeca0d3f358fc295cb86155757027afc1d262f86060b4625d2f0",
+                      "gitBlob":  "c44ac37e9ca860d25402ac1ace3f1f80cae8e726",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "RATEGAIN_FY25_Q4_Deck.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY25_Q4_Deck.pdf",
+                      "bytes":  8799002,
+                      "sha256":  "a159b60f4ef30a20d33b0ae2ed24a2a50de9c12726e8c58dd877827452eba9e3",
+                      "gitBlob":  "e75c2829f448f2825e1f9ddb34730401f204039d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "RATEGAIN_FY26_AR.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY26_AR.pdf",
+                      "bytes":  13732502,
+                      "sha256":  "f449f061857bb79fc69e4b89ddbe8fef960e6f5596e03544df9a0fb97718f9a5",
+                      "gitBlob":  "1087a501d5d7fd954b959237f672f7eb30ad52b3",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "RATEGAIN_FY26_Q4_Deck.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-TECHNOLOGY-SUPPLEMENTAL-INTAKE/raw/RATEGAIN_FY26_Q4_Deck.pdf",
+                      "bytes":  10941661,
+                      "sha256":  "4cc499b6dd9da908241515bc6082ec4e45626e44e534a63d4a82c490726d9862",
+                      "gitBlob":  "c9037251a5c53bde226eaf1c1c6ffe66ce632edd",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "UNLISTED"
+                  }
+              ]
+}
