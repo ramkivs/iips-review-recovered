@@ -1,0 +1,44 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE795G01014",
+      "value": 633.35,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/BhavCopy_NSE_CM_0_0_0_20240328_F_0000.csv.zip:sha256:d4c35cb719653aa03d14b45a51bee3bc92a447e63db2e8af93a12de35f1a0189:2024-03-28:HDFCLIFE:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE795G01014",
+      "value": 685.7,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv.zip:sha256:410d265f4a8deaf4315dce73a4812afc7a4358b2561af0098bfb506edd8dbd9:2025-03-28:HDFCLIFE:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE795G01014",
+      "value": 590.6,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv.zip:sha256:8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca:2026-03-30:HDFCLIFE:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE795G01014",
+      "value": 583.15,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a:2026-12-24:HDFCLIFE:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}
