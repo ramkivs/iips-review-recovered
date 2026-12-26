@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "legalName": "The Indian Hotels Company Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "archetype": "asset-owner-operator",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:INDHOTEL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "exchange": "NSE",
+      "symbol": "INDHOTEL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

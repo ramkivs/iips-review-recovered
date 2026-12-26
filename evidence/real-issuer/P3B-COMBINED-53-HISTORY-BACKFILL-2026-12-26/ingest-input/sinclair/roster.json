@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "legalName": "Sinclairs Hotels Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "archetype": "asset-owner",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SINCLAIR:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "exchange": "NSE",
+      "symbol": "SINCLAIR",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "legalName": "Royal Orchid Hotels Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "managed-franchised",
+      "archetype": "asset-light",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:ROHLTD:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "exchange": "NSE",
+      "symbol": "ROHLTD",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
