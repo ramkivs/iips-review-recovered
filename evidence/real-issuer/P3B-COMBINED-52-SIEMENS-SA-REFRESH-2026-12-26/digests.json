@@ -1,0 +1,40 @@
+{
+  "packId": "P3B-COMBINED-52-SIEMENS-SA-REFRESH-2026-12-26",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c",
+  "supersedesCandidate": "sha256:7d560595535872fd905ac76b40dad7a6d891462523a0d7d5d7d56a44ca8c66ad",
+  "issuers": 52,
+  "annualPeriods": 152,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 280,
+  "g1Enabled": 10,
+  "g2Partial": 3,
+  "g3Withheld": 0,
+  "usableMethods": 35,
+  "declaredMethods": 38,
+  "errors": 0,
+  "warnings": 15,
+  "verifyInstalledDataset": "25/27 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 1628,
+      "sha256": "sha256:dfaff3aa72f0719b1dbb86401de238ecad1afba05a83bf35819fbe9d264b3f8b"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 22750,
+      "sha256": "sha256:f69073b003828c4f984f593204d52efbe76357abf541d6942d8043228c73e4be"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 3027,
+      "sha256": "sha256:b4c4f700855f237432765c494235512c9549315743a9e276919186541ccef6fc"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 55689,
+      "sha256": "sha256:b0fbc9766a34db1cb5a0f8f70f79220348049f4c6fadf06c9a0f7f1db0c31c62"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8483,
+      "sha256": "sha256:f2174d290e105595a5fe2a39f4075e961056dd41a202c9c6a26d5c0f32596226"
+    }
+  }
+}
