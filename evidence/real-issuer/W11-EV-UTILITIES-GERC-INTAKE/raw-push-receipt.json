@@ -1,0 +1,95 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T16:07:20Z",
+    "sector":  "Utilities",
+    "branch":  "evidence/utilities-gerc-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "67f3be2266feba77e0809672dcf9212139cf582b",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Utilities\\GERC",
+    "manifestFile":  null,
+    "objectCount":  6,
+    "totalBytes":  13315623,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "TPL-D(Dahej) MYT Order in Case No. 2428-2024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPL-D(Dahej) MYT Order in Case No. 2428-2024.pdf",
+                      "bytes":  1814007,
+                      "sha256":  "cf07a64e40640125c4fa5843977ffa25d932dba66d78e5e62fc289e482f92125",
+                      "gitBlob":  "423e85a35d11dc9e3671f56b78c95e4d581b1203",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.3",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "TPL-D(Surat) MYT Order in Case No. 2427-2024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPL-D(Surat) MYT Order in Case No. 2427-2024.pdf",
+                      "bytes":  2424349,
+                      "sha256":  "31dc791822440526aeb28e95696f01764a289d95c6b9f0cde399253e0ab35499",
+                      "gitBlob":  "92ad7dd6aa5b409263684fe5f59d226aeb3d0b2e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.3",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "TPL-D_Ahmedabad__MYT_Order_in_Case_No._2426-2024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPL-D_Ahmedabad__MYT_Order_in_Case_No._2426-2024.pdf",
+                      "bytes":  2389620,
+                      "sha256":  "3f8a841d5b9deee90482db0b56ee73beee0de2b27c20a433f74861363a2ab553",
+                      "gitBlob":  "c8d0d264c18e6154012db54354f729ea14b48f46",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.3",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "TPLDAhmedabadTariffOrderforFY202425inCaseNo23232024_20240606204750.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPLDAhmedabadTariffOrderforFY202425inCaseNo23232024_20240606204750.pdf",
+                      "bytes":  2484103,
+                      "sha256":  "f1a9a21f02a67b8082fe5bab505db91737bc0ed262d92da724204cfaea40e349",
+                      "gitBlob":  "e4ab8605c8e49c4dde7de65a188fd9e11ad1b065",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.5",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "TPLDDahejTariffOrderforFY202425inCaseNo23252024_20240606204925.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPLDDahejTariffOrderforFY202425inCaseNo23252024_20240606204925.pdf",
+                      "bytes":  2228259,
+                      "sha256":  "4e6e7326d76fb3e199c2d31ea423d3e3cc2922d9319e534cf0582e511932d291",
+                      "gitBlob":  "fe3a515d7c77ff3c7ffd22d1acab300798e7e9db",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.5",
+                      "manifestMatch":  "UNLISTED"
+                  },
+                  {
+                      "file":  "TPLDSuratTariffOrderforFY202425inCaseNo23242024_20240606204856.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-GERC-INTAKE/raw/TPLDSuratTariffOrderforFY202425inCaseNo23242024_20240606204856.pdf",
+                      "bytes":  1975285,
+                      "sha256":  "f8584fcca6b8504e66e23cae4aee1aea23c85e4a196902ace0b2f646aaecdcab",
+                      "gitBlob":  "9d21500090a78dd3cc3341610445f3d5a2863ab4",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.3",
+                      "manifestMatch":  "UNLISTED"
+                  }
+              ]
+}
