@@ -44,7 +44,7 @@ import { dirname, resolve } from 'node:path';
 
 import { companyScopeToken } from '../../../../iips-platform/src/investment/artifacts/scopeToken.js';
 import { parseIssuerId } from '../../../../iips-platform/src/investment/contracts/ids.js';
-import { NP04_DATABASE_PATH_ENV, loadAuthoritativeNp04Persistence } from '../../reports/persistence-port.js';
+import { NP04_DATABASE_PATH_ENV, loadAuthoritativeNp04Persistence, releaseAllNp04Databases } from '../../reports/persistence-port.js';
 import { REPORTS_OWNER_PATH_ENV, resolveReportsOwnerContext } from '../../reports-owner-resolver.js';
 import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition.js';
 import { createInvestmentArtifactService } from '../investmentArtifacts.js';
@@ -275,8 +275,19 @@ export async function runReconcileBoundaries(
 
 const invokedDirectly = process.argv[1] !== undefined && /reconcile-boundaries\.(ts|js)$/.test(process.argv[1]);
 if (invokedDirectly) {
-  void runReconcileBoundaries(process.argv.slice(2)).then(({ exitCode, output }) => {
-    process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
-    process.exitCode = exitCode;
-  });
+  void runReconcileBoundaries(process.argv.slice(2))
+    .then(({ exitCode, output }) => {
+      process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
+      process.exitCode = exitCode;
+    })
+    .catch((cause: unknown) => {
+      process.stderr.write(`FAIL ${cause instanceof Error ? cause.message : String(cause)}\n`);
+      process.exitCode = 1;
+    })
+    .finally(() => {
+      // This command MUTATES the governed store, so it opens the authoritative handle itself and must
+      // release it before the process exits: an unreleased long-lived handle keeps the database file
+      // open for the life of the process, which on Windows makes it undeletable.
+      releaseAllNp04Databases();
+    });
 }
