@@ -1,7 +1,8 @@
 # IID-O3 — P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26 (PA Decision Record)
 
-**Decision:** `P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26`  
-**Date:** `2026-12-26`  
+**Decision identifier:** `O3`  
+**Decision date:** 2026-12-26  
+**Pack:** `P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26`  
 **Instrument:** `OPERATOR_DECLARATION`  
 **Independent source rights verification:** `NOT_CLAIMED`  
 **Redistribution:** `NOT_AUTHORISED`

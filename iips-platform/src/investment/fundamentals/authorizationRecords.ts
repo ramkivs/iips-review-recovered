@@ -1664,11 +1664,11 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
     ]),
   }),
   Object.freeze({
-    decision: 'P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26',
+    decision: 'O3',
     decisionDate: '2026-12-26',
     record: 'docs/integration/IID-O3-P3B-COMBINED-53-HISTORY-BACKFILL-PA-DECISION-2026-12-26.md',
-    recordSha256: 'a11a3ba22589d02a99c4e7ceac8cb24a71b468ed6b914db0902ebee672e5152e',
-    operativeText: 'Personal-use declaration admitting the 10 backfilled annual-history bundles together with the 43 unchanged bundles from P3B-COMBINED-53-SIGNED-CLEAN-2026-12-26 (168 annual periods, 301 operating metrics, 0 errors, 0 warnings).',
+    recordSha256: 'f4f30353cce32034449cf508cd68101d78191c1a4513198198ebe1ab9be4de00',
+    operativeText: 'Personal-use operator declaration admitting the 10 backfilled annual-history bundles under `evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/` together with the 43 unchanged bundles previously admitted under `P3B-COMBINED-53-SIGNED-CLEAN-2026-12-26`',
     admittedInputs: Object.freeze([
       Object.freeze({ label: 'ingest-input infosys', inputDigest: P2_INFOSYS_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
       Object.freeze({ label: 'ingest-input marico', inputDigest: P2_MARICO_INPUT, establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([]) }),
