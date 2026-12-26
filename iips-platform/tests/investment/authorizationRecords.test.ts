@@ -180,11 +180,12 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('six records are listed, all decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 6);
+  test('seven records are listed, all decision O3, in the order they were decided', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 7);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
+      ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
@@ -197,6 +198,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       'docs/integration/IID-O3-P3A-COMBINED-16-PA-DECISION-2026-12-25.md',
       'docs/integration/IID-O3-P3B-COMBINED-42-PA-DECISION-2026-12-25.md',
       'docs/integration/IID-O3-P3B-COMBINED-48-PA-DECISION-2026-12-25.md',
+      'docs/integration/IID-O3-P3B-COMBINED-52-PA-DECISION-2026-12-25.md',
     ]);
   });
 
@@ -416,6 +418,42 @@ describe('W05 — the record list transcribes the committed records, and nothing
       authorizationReferenceFindings(refs, {
         datasetVersion: dataset.datasetVersion,
         inputs: inputDigestsOf(P3B_48).map((inputDigest) => ({ inputDigest })),
+      }),
+      [],
+    );
+  });
+
+  test('the 2026-12-25 P3B-COMBINED-52 record: pins prior O3 records, all 52 input/dataset digests, and cites cleanly', () => {
+    const P3A_16 = AUTHORIZATION_RECORDS[3]!;
+    const P3B_42 = AUTHORIZATION_RECORDS[4]!;
+    const P3B_48 = AUTHORIZATION_RECORDS[5]!;
+    const P3B_52 = AUTHORIZATION_RECORDS[6]!;
+    const text = textOf(P3B_52.record);
+    assert.ok(text.includes(ORIGINAL.recordSha256));
+    assert.ok(text.includes(READMISSION.recordSha256));
+    assert.ok(text.includes(P2_REFRESH.recordSha256));
+    assert.ok(text.includes(P3A_16.recordSha256));
+    assert.ok(text.includes(P3B_42.recordSha256));
+    assert.ok(text.includes(P3B_48.recordSha256));
+    assert.ok(text.includes(`> ## **${P3B_52.operativeText}**`));
+    const stated = section(text, '### 3.2 Constituent input bundles consumed by the candidate (`52/52`)', '### 3.3');
+    assert.equal(P3B_52.admittedInputs.length, 52);
+    for (const input of P3B_52.admittedInputs) {
+      assert.equal(input.establishedBy, 'STATED');
+      assert.ok(stated.includes(`\`${input.inputDigest}\``), input.label);
+    }
+    const dataset = P3B_52.admittedDatasets[0]!;
+    assert.equal(dataset.datasetVersion, 'sha256:6e2e845246173355e769a07adc17422edb672e56ad64445276cd6b185133843e');
+    assert.deepEqual([...dataset.inputDigests], inputDigestsOf(P3B_52));
+    const refs = citeAuthorizationRecords([recordFile(P3B_52)], inputDigestsOf(P3B_52).map(inputNotBuilt));
+    assert.equal(refs.length, 1);
+    assert.equal(refs[0]!.recordSha256, P3B_52.recordSha256);
+    assert.deepEqual(refs[0]!.inputDigests, inputDigestsOf(P3B_52));
+    assert.doesNotThrow(() => assertAuthorizationReferences(refs));
+    assert.deepEqual(
+      authorizationReferenceFindings(refs, {
+        datasetVersion: dataset.datasetVersion,
+        inputs: inputDigestsOf(P3B_52).map((inputDigest) => ({ inputDigest })),
       }),
       [],
     );
