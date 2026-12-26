@@ -1,0 +1,40 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T14:53:47Z",
+    "sector":  "CapitalMarkets",
+    "branch":  "evidence/capital-markets-supplemental-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "507416e0e25dac79cde865a9484bc8caf7d141f8",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\CapitalMarkets\\Supplemental",
+    "manifestFile":  null,
+    "objectCount":  1,
+    "totalBytes":  2136193,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "AXISAMC_FY26_AR.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-CAPITALMARKETS-SUPPLEMENTAL-INTAKE/raw/AXISAMC_FY26_AR.pdf",
+                      "bytes":  2136193,
+                      "sha256":  "b456a150d72db20d7b93937fd410f1e1f982dac84c9f7deb0b21efad163849bd",
+                      "gitBlob":  "ac25e441498dcc3d39aae68c87402df1e3278252",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "UNLISTED"
+                  }
+              ]
+}
