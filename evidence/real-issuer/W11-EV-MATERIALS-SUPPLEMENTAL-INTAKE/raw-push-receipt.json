@@ -1,0 +1,383 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T10:50:19Z",
+    "sector":  "Materials",
+    "branch":  "evidence/materials-supplemental-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "c3dd122080e64d9e9cb1c68ab3eadc6048527120",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Materials\\Supplemental",
+    "manifestFile":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/Supplemental_Materials_All_manifest.csv",
+    "objectCount":  31,
+    "totalBytes":  95805369,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  2,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+                                   {
+                                       "status":  "FAILED",
+                                       "issuer":  "VEDL",
+                                       "period":  "FY25",
+                                       "file":  "VEDL_IntegratedReport_FY25.pdf",
+                                       "note":  "The request was aborted: Could not create SSL/TLS secure channel."
+                                   },
+                                   {
+                                       "status":  "NOT_FOUND",
+                                       "issuer":  "NATIONALUM",
+                                       "period":  "FY24",
+                                       "file":  "",
+                                       "note":  ""
+                                   }
+                               ],
+    "files":  [
+                  {
+                      "file":  "HINDZINC_AnnualDeck_FY25.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/HINDZINC_AnnualDeck_FY25.pdf",
+                      "bytes":  13609457,
+                      "sha256":  "f77b9854e9ca0ed7f038c5d47312d0cd533a7a94b14416b90c134b5ab276fe0c",
+                      "gitBlob":  "6027ee249283909707f1d6bbeb8e9b51f082c236",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "NATIONALUM_FY25_bharatsahu_18062025185952_LetterInvestorMeetTranscript12062025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/NATIONALUM_FY25_bharatsahu_18062025185952_LetterInvestorMeetTranscript12062025.pdf",
+                      "bytes":  443351,
+                      "sha256":  "47d19f127416f4274985b09bb0442adb45aa379c78ecb978efbd6744ce55b920",
+                      "gitBlob":  "7b42ea7dcaa691e2a4aa1b459af8501473bbe988",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "NATIONALUM_FY25_bharatsahu_22052025095713_LetterPPTInvestorMeet.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/NATIONALUM_FY25_bharatsahu_22052025095713_LetterPPTInvestorMeet.pdf",
+                      "bytes":  1891848,
+                      "sha256":  "f518319beca6c80f943f8e2831b869594475de4e48ba638f64a4a4aa1bf41fea",
+                      "gitBlob":  "65bf92e488d8fdd24a770196484136149ccf2f5f",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "NATIONALUM_FY25_bharatsahu_29052025175014_LetterInvestorMeetTranscript22052025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/NATIONALUM_FY25_bharatsahu_29052025175014_LetterInvestorMeetTranscript22052025.pdf",
+                      "bytes":  456480,
+                      "sha256":  "5c5161b4df265a01457735f2997bb008a5a29c60ebf4c2ac2b25b469506f5074",
+                      "gitBlob":  "02bf77250b71fe24fa1a812c753dfe49b5a0ccba",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "NATIONALUM_FY26_bharatsahu_04052026183634_SEletterTranscript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/NATIONALUM_FY26_bharatsahu_04052026183634_SEletterTranscript.pdf",
+                      "bytes":  1013700,
+                      "sha256":  "927d312564f56179fb5be38df08f6f24537bbae60e5d9dd5f46dd8c40b96e867",
+                      "gitBlob":  "ddba3930607eab37a359c9c119f64b3c387111aa",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SAIL_FY24_SAIL_29052024185214_SAIL_Q4FY24_concall_transcript_SE.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SAIL_FY24_SAIL_29052024185214_SAIL_Q4FY24_concall_transcript_SE.pdf",
+                      "bytes":  722281,
+                      "sha256":  "a7564b150c4f6d82759369d13a1809ac1a222723228308b018a15bb952efcddb",
+                      "gitBlob":  "d8ec80cc7e0ea5cbc06fe04d8b70e457a44dd58d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SAIL_FY25_SAIL_05062025101748_transcript_sailmarch2025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SAIL_FY25_SAIL_05062025101748_transcript_sailmarch2025.pdf",
+                      "bytes":  340154,
+                      "sha256":  "f3b415845d18fffbef96fb5da8e053c85febd3c033ca124a4b2535fa1afd1be2",
+                      "gitBlob":  "63f499e2389e7da582c53e94bea3f1dd8e20190f",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SAIL_FY26_SAIL_15052026200327_PERF_PRESENTATION.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SAIL_FY26_SAIL_15052026200327_PERF_PRESENTATION.pdf",
+                      "bytes":  2591536,
+                      "sha256":  "92bd36f7ca0231ec176ca5bd45f8cd2271479d998d71f15dfa3fb703047a1e3d",
+                      "gitBlob":  "2648167a90a0dd70deff50695a8e5560958a23d2",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.5",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SAIL_FY26_SAIL_20052026160350_TRANSCRIPT.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SAIL_FY26_SAIL_20052026160350_TRANSCRIPT.pdf",
+                      "bytes":  368107,
+                      "sha256":  "19e8b8aff709f522eb758595c5d23aa86164b926706c54300349c6ad7827d112",
+                      "gitBlob":  "f1446dc007e3c510d52f9b51a2051acbac8eda10",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.4",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SHREECEM_FY24_SHREECEM_21052024153405_Institutional_concall_Transcript_Outcome_21_05_2024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SHREECEM_FY24_SHREECEM_21052024153405_Institutional_concall_Transcript_Outcome_21_05_2024.pdf",
+                      "bytes":  628752,
+                      "sha256":  "a403258c7838677051611fe99393d644a6b56f6d1d239c753b4feab26e29d4ab",
+                      "gitBlob":  "5a0584b8976310397cba971f501c6f1e1019368c",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SHREECEM_FY25_SHREECEM_19052025185724_NSE_BSE_Transcript_of_Concall_190525.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SHREECEM_FY25_SHREECEM_19052025185724_NSE_BSE_Transcript_of_Concall_190525.pdf",
+                      "bytes":  1143527,
+                      "sha256":  "80eedcc96a0f2d3afa6e0b196149b494624a2e313bca705b922867a5c5534d55",
+                      "gitBlob":  "36241737c77dbb20d348aeda44c63a36d466a67d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "SHREECEM_FY26_SHREECEM_11052026174550_NSE_BSE_Transcript_110526.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/SHREECEM_FY26_SHREECEM_11052026174550_NSE_BSE_Transcript_110526.pdf",
+                      "bytes":  768108,
+                      "sha256":  "80fee613fae9915722f596b8a5e91bf670b2a87f45bcd2ffbf5fd4312bc04b11",
+                      "gitBlob":  "c126758433c80d7dd7c170cd7d1b56eda49f5041",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY24_TATASTEEL_06062024121343_BSENSE.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY24_TATASTEEL_06062024121343_BSENSE.pdf",
+                      "bytes":  292524,
+                      "sha256":  "ac58302470ee2a43ec496e7cc32c2182bc3669fa4bdd9a4c626ad9ee7ef78c74",
+                      "gitBlob":  "142a65e2264ae921508a2e4f5effb06426f29cb8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY24_TATASTEEL_12062024123526_NSEBSE.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY24_TATASTEEL_12062024123526_NSEBSE.pdf",
+                      "bytes":  2829677,
+                      "sha256":  "321b39bb223a8d0cd85fdaa3d7c51643393356797871a87738e4f786a3835a70",
+                      "gitBlob":  "bac2a88ed440527ca712e0c6879b03b9c344e006",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY24_TATASTEEL_29052024192224_BSENSECombined.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY24_TATASTEEL_29052024192224_BSENSECombined.pdf",
+                      "bytes":  5485459,
+                      "sha256":  "44e1754a3fe7eacf7a0b8759e4f250d3122062359dfdf45833e2e30ad3f82087",
+                      "gitBlob":  "40a8ced3cf2ca64012d2d0854036b1647f172538",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY25_MELISAALVA_12052025192921_IPR.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY25_MELISAALVA_12052025192921_IPR.pdf",
+                      "bytes":  5033596,
+                      "sha256":  "ba6d5bc33b20d5fc8af8d0e7aa157d1e25d19211a34b2defb4c49d145fa4b5b0",
+                      "gitBlob":  "34b55f633e3b3ae4275673ea0b4462f5d7bc2b3b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY25_MELISAALVA_18052025120512_BSENSE_Q4Transcript_signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY25_MELISAALVA_18052025120512_BSENSE_Q4Transcript_signed.pdf",
+                      "bytes":  797288,
+                      "sha256":  "c75d8f9e8a2e486af9d65877fbbf098bc20398903579c2c16eb78d074bd7b9e4",
+                      "gitBlob":  "dd64859e5eb04617ddfc64070e0763292f7dac2e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY26_NIDHIFADNAVIS_15052026175019_BSENSEPRIPRSIGNED.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY26_NIDHIFADNAVIS_15052026175019_BSENSEPRIPRSIGNED.pdf",
+                      "bytes":  6626560,
+                      "sha256":  "64110cc0838fbf20cf0094c3e90056126a796ee209fff8d75d561b63aca7589b",
+                      "gitBlob":  "36bb1ff543b20ec8c167eaf9843a01b3c05e612b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TATASTEEL_FY26_NIDHIFADNAVIS_20052026212711_BSENSE_EarningsTranscript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/TATASTEEL_FY26_NIDHIFADNAVIS_20052026212711_BSENSE_EarningsTranscript.pdf",
+                      "bytes":  609472,
+                      "sha256":  "57270b3d59e34c9541d5894d73856554acbdf760343681863189c92f8621b716",
+                      "gitBlob":  "9794154d75d4c0b6da5fa8b2748d3fbfa4e0a0e4",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY24_ULTRACEMCO_06052024174426_BMTranscriptQ424.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY24_ULTRACEMCO_06052024174426_BMTranscriptQ424.pdf",
+                      "bytes":  394625,
+                      "sha256":  "7855984124ed53ab78b86500072079a27a160a8f40d1776399c7f8ec1c549746",
+                      "gitBlob":  "38bb4618d3300bb3a476cf322aa71d399df80299",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY24_ULTRACEMCO_29042024150016_SEinvestorpresentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY24_ULTRACEMCO_29042024150016_SEinvestorpresentation.pdf",
+                      "bytes":  4666287,
+                      "sha256":  "a1a716a39eacf3415b617b6a16f5483a025903c56abacc192e31f8b7cf0a64b2",
+                      "gitBlob":  "2a8437ca6912923d50042de7ad03ab27b7887af6",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY25_ULTRACEMCO_02052025163206_BMTranscriptQ4FY25.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY25_ULTRACEMCO_02052025163206_BMTranscriptQ4FY25.pdf",
+                      "bytes":  2923263,
+                      "sha256":  "6b25ec9b69d0a5cb6a1de29fb5f071982e615005ab16a766f0dd4a961e9bea23",
+                      "gitBlob":  "eec21a9d2dbefc2c78630dc50fc4983414357a73",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY25_ULTRACEMCO_28042025150303_SEinvestorpresentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY25_ULTRACEMCO_28042025150303_SEinvestorpresentation.pdf",
+                      "bytes":  4873474,
+                      "sha256":  "5e2e385388916469972a47e3eaa365059f35ee9c56d659ffbc972636d01daf41",
+                      "gitBlob":  "9985788b1efd2653c3bb3810b37d7c43a5ed7ebd",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY26_ULTRACEMCO1_01052026161104_SE_Letter_-_Transcript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY26_ULTRACEMCO1_01052026161104_SE_Letter_-_Transcript.pdf",
+                      "bytes":  570285,
+                      "sha256":  "6af0409649c6cddba62ea583be6ac343b7b69922cab1e6a5cc2e40a3a932bd2d",
+                      "gitBlob":  "a7b7bee1be7af427e0e7b7864f3e5710a2c8f68d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ULTRACEMCO_FY26_ULTRACEMCO1_27042026144340_SEinvestorpresentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/ULTRACEMCO_FY26_ULTRACEMCO1_27042026144340_SEinvestorpresentation.pdf",
+                      "bytes":  21845304,
+                      "sha256":  "54b51528de2571010363ed0eb5f69f17475281aeb7fbd150b994837a7d8410d4",
+                      "gitBlob":  "a624c93b99d2a43e3d09f305ff186714be6ab64d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY24_VEDL_01052024113354_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY24_VEDL_01052024113354_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "bytes":  336394,
+                      "sha256":  "be9e0be2fd0dbf8b0b5ee3c59bf3c98afd6c0b0bafd7269f5fa21bd8d2f1844d",
+                      "gitBlob":  "8de5ea4ace8d62e176c52183fb8d789dc202e7ef",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY24_VEDL_25042024152601_SEIntimationOutcomeofBM25April2024PressReleaseAndIRPPTSigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY24_VEDL_25042024152601_SEIntimationOutcomeofBM25April2024PressReleaseAndIRPPTSigned.pdf",
+                      "bytes":  3556557,
+                      "sha256":  "577e6647b9cc12f06b23da8e44193289265db009f52e7d4aa53d7dcc4fa45a4f",
+                      "gitBlob":  "612c1c180a51822fae32ea971cdb3a0005117394",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY25_VEDL_05052025125309_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY25_VEDL_05052025125309_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "bytes":  421860,
+                      "sha256":  "07d8a90dd3a2f66f0240ba3dedf74e954fad6dddafb031a4c82c13c393027ee1",
+                      "gitBlob":  "119a92db6c97c32c695d9f3aea311573aa4e089b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY25_VEDL_30042025143511_2VEDLSEIntimationOutcomeofBM30Apr2025PressReleaseandIRPPTSigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY25_VEDL_30042025143511_2VEDLSEIntimationOutcomeofBM30Apr2025PressReleaseandIRPPTSigned.pdf",
+                      "bytes":  5366090,
+                      "sha256":  "e31fcda8d3eab85d397342bcaaf0e4b92af6ea32b25dbe76d4fcfb190b577c1e",
+                      "gitBlob":  "da4eadbc1f5e8d739043b664b7da9b1cc46fbbc0",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY26_VEDL_05052026103652_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY26_VEDL_05052026103652_VEDLSEIntimationTranscriptofConferenceCallsigned.pdf",
+                      "bytes":  477467,
+                      "sha256":  "0ac3a6341531b34d38da98cc79da1ed10b587201f9a850e0740bfc02e29dd0bc",
+                      "gitBlob":  "54c04a4f1867fa638bb3a3923056e1905d0c5f2d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "VEDL_FY26_VEDL_29042026144627_2VEDLSEIntimationOutcomeofBM29April2026PressReleaseandIRPPTsigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-MATERIALS-SUPPLEMENTAL-INTAKE/raw/VEDL_FY26_VEDL_29042026144627_2VEDLSEIntimationOutcomeofBM29April2026PressReleaseandIRPPTsigned.pdf",
+                      "bytes":  4721886,
+                      "sha256":  "d538466cd89021860e367d1bc38ee5a29aae2a809a9a0e4c99b0dfa16342dd04",
+                      "gitBlob":  "1422e09971313d9c5d4bf150a4fb4244eaa493ff",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
