@@ -1,0 +1,40 @@
+{
+  "packId": "P3B-COMBINED-52-OIL-FY25-REFRESH-2026-12-26",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:2929135ecb47113467c9df693820db461ce2f765e4ef6db079216936da2d0de8",
+  "supersedesCandidate": "sha256:f19c340da2a643457670d8f82764f619df411377877350f34a66a40adea21921",
+  "issuers": 52,
+  "annualPeriods": 149,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 278,
+  "g1Enabled": 9,
+  "g2Partial": 4,
+  "g3Withheld": 0,
+  "usableMethods": 34,
+  "declaredMethods": 38,
+  "errors": 0,
+  "warnings": 21,
+  "verifyInstalledDataset": "21/23 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 1361,
+      "sha256": "sha256:effafe87d9c4d532a3b24a4e9ce2d7254b9a977df2b33d1ae5d93e444cfec733"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 22762,
+      "sha256": "sha256:75737d631c17bf9df729f215677ccdc98671d52fff485bbed1bd2a045a356850"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 2993,
+      "sha256": "sha256:fc820de32b4e33763889f954457a507449c8720124e79dacad5b1c46184d53fd"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 55585,
+      "sha256": "sha256:594bf28e4b38cfb764ea34d817015336dddc97e894869b2943475d014f21fd00"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8352,
+      "sha256": "sha256:45c9496c33bfbd8a88d7c461a5ba5cf679b017632d868859c93b157eb7aeeb18"
+    }
+  }
+}

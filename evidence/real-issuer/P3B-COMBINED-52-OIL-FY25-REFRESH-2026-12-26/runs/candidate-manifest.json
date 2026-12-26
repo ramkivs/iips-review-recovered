@@ -1,0 +1,1514 @@
+{
+  "completenessPct": 100,
+  "contentDigest": "sha256:2929135ecb47113467c9df693820db461ce2f765e4ef6db079216936da2d0de8",
+  "coverage": {
+    "annualPeriods": 149,
+    "corporateActions": 2,
+    "earliestPeriodEnd": "2022-03-31",
+    "issuers": 52,
+    "latestPeriodEnd": "2026-09-30",
+    "listings": 49,
+    "operatingMetricRecords": 278,
+    "prices": 174,
+    "quarterlyPeriods": 5,
+    "securities": 47
+  },
+  "dataAsOf": "2026-09-30",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:2929135ecb47113467c9df693820db461ce2f765e4ef6db079216936da2d0de8",
+  "digestScope": {
+    "excluded": [
+      "lastImportAt",
+      "importRunId",
+      "inputFileNames",
+      "fileOrder",
+      "fileMtimes",
+      "elapsedMillis"
+    ],
+    "included": [
+      "issuers",
+      "securities",
+      "listings",
+      "periods",
+      "prices",
+      "corporateActions",
+      "operatingMetrics",
+      "issues"
+    ]
+  },
+  "files": {
+    "corporateActions.json": "f118919b04d2d4217df8b02193916850d52020920d6fedae28ae414343142320",
+    "issuers.json": "60f758cd1d83076c37738c29aa5090464bd6cbeab85c39dc5eb9d677cd74cb75",
+    "issues.json": "54f5f487e1ba88d5773ef269b1a0c56dc958aa18993753bf865101b7d3c87b51",
+    "listings.json": "5f37d6dee21b0d578802d33ed21e6c6bcbc37e4525fa0506fc23de225d5b4297",
+    "operatingMetrics.json": "e19c3dd1fc9f6157aa7a0ebdfb2cda6ab1f315fc59d55481713404edc37a1d97",
+    "periods.json": "d610503a707aeea25d62ffdead64476abe1656ac3f19dc487f0d6dafe350dc7b",
+    "prices.json": "4a580c423b12444efcf7114627d86f9b43f6f1e7a619688357f8926926972a6a",
+    "securities.json": "8c84eba0390e8dd2a2bf098732f9606fb1573f469e85c9236404cd3e0ed44936"
+  },
+  "importRunId": "run-2026-12-26T10:00:05.783Z",
+  "inputs": [
+    {
+      "files": [
+        {
+          "name": "corporate-actions.json",
+          "sha256": "9364d39df722bbd68996b87dae6b7deef3e2a57903cbe2bd9a6b7b3ec13e79d6"
+        },
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "56cacd652a3676c77debab52979e8f0c8c5cd13700179414e66f8061953f08de"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "37d874be3aa7cc3e1d7e9f436c35e406855d3625b164b6859f6469b850dcea5e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "3307c47700fe0435ac0b45c80614aa30a6c478cb1a6c1cc28eb68c881d614829"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "81f8d35b6af6b574b3df36a3b8182aa876cf0d96859d9596377419d8c488599c"
+        }
+      ],
+      "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
+      "issuerIds": [
+        "IN:CIN:L85110KA1981PLC013115"
+      ],
+      "sectors": [
+        "Technology"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "periods.csv",
+          "sha256": "59464d497418c2a989e7ed9e64446b103bf9fe5a3d214800871e0dda1cb014e6"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "010d8371fe29f4dfd2fcd96047c564d19d69cdf3408d60307f07d9f81ff269da"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "259c2f093b611af8e1541a78ea5e151cc2ab41cf93ef32bbfaa54fcb18c2cadb"
+        }
+      ],
+      "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico",
+      "issuerIds": [
+        "IN:CIN:L15140MH1988PLC049208"
+      ],
+      "sectors": [
+        "Consumer"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "periods.csv",
+          "sha256": "ff6e62fde3ec80143a759d2200cdd0f8fae64fc7113b9cb1da691b2baa37e46b"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "7ca876caff1bfed1d4b247c2678ce6e5e2b86f77894c467200d9ccd1a11320c5"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "d36b27705ef67fccacb3a3a71812556144a52d447a46cef87e3961b39335c0c6"
+        }
+      ],
+      "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec",
+      "issuerIds": [
+        "IN:CIN:L45200MH2005PLC152061"
+      ],
+      "sectors": [
+        "Industrials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2048c73ad1fe07f54dd346a830a2b7b8ed246bf21506805c50056a5acac8ab91"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "09fa0668596e182af3d95d30254f213d5a56c478ae9b31d395504a3b6f27139a"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "1ab6af9a9ea29c23d7a4c576d91a64704382e1cf1f6dca2b18a7156780e84870"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "43b7d4652dda5269279b24ccbe4be2c1ebc3b25c8baaa50a59c1b4df5be51464"
+        }
+      ],
+      "inputDigest": "sha256:522524cfe09a804436336ea691769deed537715cb080445179b36da1246786a0",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet",
+      "issuerIds": [
+        "IN:CIN:L55101MH1986PLC038538"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2ecd78559956ef4cd8112981ceaf141a74235295007f439355496070c92bf8d0"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "330567eed638bbf5ee854b6ec70fef2987db032f88e03c3a2f6831b1df169c4c"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "fd2a6684da119d167ff86c38eaa60cf93e99300aac0f60690cca89a4f0c158ca"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "6859c9578c1c121c39f45b3cc4aa40622abee3d6b6569cb303058a6787eb11b5"
+        }
+      ],
+      "inputDigest": "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel",
+      "issuerIds": [
+        "IN:CIN:L55101WB1949PLC017981"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "89f9968bded3f7ab42b59582cb74293166cd5cfe50fa68ed789ba82c639e57fd"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "86fcb9d2d966ae1dff77ef164d77ef2cc5742c173a6173e68efce5c7a6d20d41"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "f9c5dac3b5f51f71602e4c1fd60abf64aa19ed05c46ab393bc15bf743c388194"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f5b58c57c12044d4b443d2b0150efb12dc7cedf3429ad2dc1c83dcacb0ebe248"
+        }
+      ],
+      "inputDigest": "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai",
+      "issuerIds": [
+        "IN:CIN:L29309TN1996PLC035377"
+      ],
+      "sectors": [
+        "Auto"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "becf9950a12105edef48b0aa8fb0706f0c9de11a7b64a3c656b2af92ecb93540"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "f1fb501abcf335151c1bd95dbf2de46e9eff7b6cc2a426f0719581dd6759b685"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "1aa03420ca79854d1f155ceeeeec704bd5590efbd0d48c5b5a632bdca8fa2b2d"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "ffa7063789942855c6502646486e5e2115632b01f2013b27e3752df297bec88a"
+        }
+      ],
+      "inputDigest": "sha256:00a21975e4e01fce09c1e62eca481325dd30b94e3abc8cefb708f2fa1d409e03",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel",
+      "issuerIds": [
+        "IN:CIN:L74999MH1902PLC000183"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4df25f7a8e79978f5df264efe66427215e79006b9208da2df93673eeb469796c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "60dbc6a38cbceddcacdd637dc1d8fd90924da50f17ba7ce8c7efb43e36feacb9"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b1dc8e2629a44754e748da145ed059fd41741f4c2ac2a3b30e4c74b84f596246"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "cc7dbc79be6a0635a0876f3c69187172abe77e1c654bc9bacd9ceb4f18be5aa9"
+        }
+      ],
+      "inputDigest": "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree",
+      "issuerIds": [
+        "IN:CIN:L74899HR1992PLC140546"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2ae5266199a2027243116879a4e1aab6875b34565a84f428dedf9e5b55ba70e6"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "546fbf165d02c85bf0bba055a2a1b78308ad5b904d244d176b93a04f6658c8cb"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "0104a9fea501df1c20bb6081cd03807823ce6fe43ed1a724b198d55c85b7d454"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f3869522f2f34013b99f298df301fc5896904d8bb2e33eb6e2855b23197cd85b"
+        }
+      ],
+      "inputDigest": "sha256:cf14422e045c934e2802201ee5a45146c85839977c77028d1c331581ca5e7d91",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti",
+      "issuerIds": [
+        "IN:CIN:L34103DL1981PLC011375"
+      ],
+      "sectors": [
+        "Auto"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "1224a37367309b6b74ee5859966931a20ce89180fd5dfcc03480c3527447c070"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "cc22942daa44999b0ff9d0fb67f05e36d41a0f1ac476eeb8465805aaefdec5e1"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "cc2b29c267c659e13451bec3ebbc214773fc8599727f5227b398179938e47b28"
+        }
+      ],
+      "inputDigest": "sha256:98bc22392b863ccdafef7dc27caf71d45664ac3cbbb149af21939a9ee3a0eadc",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd",
+      "issuerIds": [
+        "IN:CIN:L55101KA1986PLC007392"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "7f82d7bc589d83ec33961cf2bc4fbb6ba8f39fd211d34d5833d3bd2326f99029"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "4600bc8ed022b4d7b9d9e5273283df82e7a09df5823056ed290dc9ffb4f654e2"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f629d38125eaf636573e78f64a58cd4d1c040fa454b83e56f3f512b48f82c0c0"
+        }
+      ],
+      "inputDigest": "sha256:c6913fadedc0ac6b7967a273908ab6a1fecc5a97be0e9bf61e8ce6d305eb975a",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair",
+      "issuerIds": [
+        "IN:CIN:L55101WB1971PLC028152"
+      ],
+      "sectors": [
+        "Hospitality"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "070c81edda449939db2be0e61890275286923baf82f032c8f5b1d65a4cc54be7"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "db29d19898b833bbcc9d7062089dba22686b19b479f3a98b77a5604c33387cd5"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "5ffcc802076ca9eaaa23c09d262118881679498523f68560f70901778619eda7"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "363570c181ab07d9046aabac4cf79c7a18d2dcdb2f5cd9667a9c7dccbfc200c9"
+        }
+      ],
+      "inputDigest": "sha256:d5c368af7ef311371a9afcb1c2d6d9b367442535f3040310a8e798d973fb0b6a",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp",
+      "issuerIds": [
+        "IN:CIN:L85110TN1979PLC008035"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "f4339b601f22d5b58a42b01f3c55ee87bcf2e07358f8f1c08e36fcb07d71df07"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "c0df3f5f097eba1d31551db999dbd8c628c63673d249665ad5eaa0ff107a7d77"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "257b467ddf8bb4bbf6c1364adaff4b0b99293df62ae004f5e7e1c10ed990a7a4"
+        }
+      ],
+      "inputDigest": "sha256:cf4b8686579911719bf82bd5b9014cd396fb59c7b412528ebd8c9040457a52a2",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla",
+      "issuerIds": [
+        "IN:CIN:L24239MH1935PLC002380"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "bba3f471d0f510cfffa35ca1b0b99072a29647da0dc3e991d41e7571ec5a4327"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "d2402d9261a18485aa3d7ffe88d3519a2d7f402de8a6d93181054ecce417a039"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "e04792680b7384c688863d49397e299bad66620fa98fbd52c9d597e2cb2c1ef3"
+        }
+      ],
+      "inputDigest": "sha256:8980feaccae5762d77d3417ff3452361552cf4497cbd0a41ded8f974d8ab5ca0",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy",
+      "issuerIds": [
+        "IN:CIN:L85195TG1984PLC004507"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "75d5640ff776123726a6d4112a2686aa23d8415b96bc5a3b541a659411fe989e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "ac10b3f25d077228b82fecb81dc384a47015697f2e461fa5e1248705a3c5f39e"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b9faf645a68823e2c8e5f4c4b747f2102184da5a3d1d61468df0f5310a4abfba"
+        }
+      ],
+      "inputDigest": "sha256:405cebcfb074e981c32b0a1a67f88fd312e4ef1fc67b6a1489fc26a6e65e4651",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab",
+      "issuerIds": [
+        "IN:CIN:L74899DL1995PLC065388"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "21b37f8cdc860a5f5d8172e355ce253a9f8ddd3ad7d14a1aa03e5cb7485dec49"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "bc5a1564abb0b9af921a41b7634d9c5e7a3c57bfaea615a7b26616ac7098ba4f"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b9dd74efb21b82199716979048675504279b1732a6d628298c073bd7a65d6465"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "e460fe9388f9f9bdcdc496093f5efdf7b288d7978644404895952830d09d22c0"
+        }
+      ],
+      "inputDigest": "sha256:c24ac828453f107def983377a29ce83ac5de4997b11e6d8232b154e068d9f493",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth",
+      "issuerIds": [
+        "IN:CIN:L72200MH2001PLC322854"
+      ],
+      "sectors": [
+        "Healthcare"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "1436f20348a3f5769a886d38d2e9bf4b2d666d17408c9740e4854fe1717a8e54"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "ebdc13a2b7e65448fc08d6f77ba97a9823e4c186cae4170ba9f525c499991532"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "db6c471a1d7e7d3bb76365805c498b2c8ba35320d62429b6a1d5af3db67a9940"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "051add397271150c9824bd610de9eb0589847634568063b6856cd9d36d5aeea3"
+        }
+      ],
+      "inputDigest": "sha256:c83be212e93251627de3756336f33f7e91158c3122876fc22286954f263f2b77",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech",
+      "issuerIds": [
+        "IN:CIN:L74140DL1991PLC046369"
+      ],
+      "sectors": [
+        "Technology"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "d549345f2b4492657b0000b32e6d42ae2466bfd40b16fde743f95704d4502c81"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "3089a5a7a4678a24511264bb33d162bfa3b33ee421de5a7646c9cf71a3af0c72"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "e9e77d35e17439be2d97a480c23f7192cdd3f42a833049f371b65066e717f7a8"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "99396f1e69f9fb8569bcfd19a0274f7486e80a5ebd9ca76bf4a512682ed39144"
+        }
+      ],
+      "inputDigest": "sha256:d11e48707d3ab4095333694c41f451c7d34f27e61487efa9b4ebee7fc749c9b8",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent",
+      "issuerIds": [
+        "IN:CIN:L72300PN1990PLC056696"
+      ],
+      "sectors": [
+        "Technology"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "8a2decff76ebdb39707de8b6c1ab04e705c6432fc0349de007f8d1ac5cb9a56c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "093860518da6f01d0f2ec67b4d7b34782ffb19dbd61f2f87d8d563f6672b3669"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b79bb2d64f0f1469db8cfaab4cd0201fe239e88b387edc88add163d42e9831f4"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f4a9e3bbbdf69230e985b7d355e1cc366c0f356d327312850c2827e8b1d3c3b6"
+        }
+      ],
+      "inputDigest": "sha256:38f8e5e5ee520cc2258f4fcf3df8c5b9a466a0ab2b418cb5ee7f908bdb03fbd2",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm",
+      "issuerIds": [
+        "IN:CIN:L64200MH1986PLC041370"
+      ],
+      "sectors": [
+        "Technology"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "60eefb76e9400300c145c34eb0231194cf77a10430d6891b70198d4d6c68769c"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "e578922668ecb3824d689b002cd37bbcd054bd471beae54e7a1d9ed58bb561cd"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "9ca6c1817aa09e5b23b2f393c65b7174005c5c1ee0ea8b121948d73bc666cc62"
+        }
+      ],
+      "inputDigest": "sha256:a5711885d604a7a33e7bf769cd7a4042824a4aade45489b289bfcabb4344e175",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins",
+      "issuerIds": [
+        "IN:CIN:L29112PN1962PLC012276"
+      ],
+      "sectors": [
+        "Industrials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "5cd7a3a4f474d632655b20fa43b15fdb9ecc6a0709daf6ebb2089f8ab7fdb70a"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "690c6466eff175339473c08e265204da5bd739dc011d0dfc2e68a80a2247317a"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "0b4628e941cdd5658ca8e3f8dcd8300fbd5481201ae64f087dc10d23083c100b"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "84b3858e0957ab823229889bdf5d70b3a9654091a9c7670e1e0e3de3f386e3d6"
+        }
+      ],
+      "inputDigest": "sha256:1f0b8d37b861d118472f0c19516eb78b1f4c93117df4bf91cc3f187aff21fa12",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens",
+      "issuerIds": [
+        "IN:CIN:L28920MH1957PLC010839"
+      ],
+      "sectors": [
+        "Industrials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "d07f7e01bac7b8ad744df2cea41089e62640b129a40f5d5ed51131eab13b5dd5"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "dbb315c7df5ea27c2eeb17b5a07545c6f1edeb7595bfb520178c878739c955b0"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "0132357dd6d4f77cac891f83c10d7d62fd8b943c2e6ec28e329cddb847b0df8f"
+        }
+      ],
+      "inputDigest": "sha256:ee189c50e39f169f34426ad8c6dd0c413ca2658defc33e058a6bdd2fa4d04456",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci",
+      "issuerIds": [
+        "IN:CIN:L70109TG1995PLC019116"
+      ],
+      "sectors": [
+        "Industrials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "15c0e5b2cdbbd8d8520e036c4e66400897537413cc06c5a855c11db71c5deae7"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "eec6be35812177fdedc2a2290628fea3bfad99a890ccf37b46c4099f107c731e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "42bd26b1df51782565e329dc769ab51c1fd7d03c4806a2fe66c15555fdfe89fd"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b8bf047a57044a81a4cd470b7b9947bfdf42ca685ab03d390722611a170924d6"
+        }
+      ],
+      "inputDigest": "sha256:3f306bedf58869bff4f8c8898ef5177a58a6657c33cfd918f2bc2e7f841acd38",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici",
+      "issuerIds": [
+        "IN:EQISIN:INE0J1Y01017"
+      ],
+      "sectors": [
+        "Insurance"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "d26a6c8fe475a888c68546ec764939a3e20c45631d6520abda4390677cc8aac3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "08dc3c1a96f9f8f54ba888d6578f95d61f58dff18714a3e3450df196a41d39a2"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "5f8af4b0f2b597fa1513856ad90a796ccebfb1602c299b1bf3c8578cb74dcd5e"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f7feb5ac923b52506bd560823fb05cc77adda5c77c4a689d22e1330690ae36ba"
+        }
+      ],
+      "inputDigest": "sha256:0c2b7b288ce8068db685e9f4c7c530fa12c2c2610fa5d3a7a9a13db63acc7013",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi",
+      "issuerIds": [
+        "IN:CIN:L67200MH2000PLC129408"
+      ],
+      "sectors": [
+        "Insurance"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "71a6565439295d9c26dfa52806eedf09f148ed595dce832a9addc9ef948db9e5"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "72809f1865c72a41c45fae80241eb56f32b87d042cf50c87d8f5be1c29f7a70a"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "daeab82069f8381724d1e234ead8bca7a730a81b253de8cdd93a3c2c5daf1156"
+        }
+      ],
+      "inputDigest": "sha256:03b1ba381abd70d0b780a40c3231949a4bd2e6718eefda87613434b341e03bf1",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/cesc",
+      "issuerIds": [
+        "IN:CIN:L31901WB1978PLC031411"
+      ],
+      "sectors": [
+        "Utilities"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "990b83598275e77971b1f3c303bef5284456760333632d6c8a4898e51bd52e0c"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "2b66a397ada05a048a67b211df53b64bed5e9163d137863ec37e84f7a47ce655"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "27105e8db39f16c78cae8b6176b526dc8ecfc5b161d336255904f85cfc6ac99a"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "2ef1fc79ce83b9d96dca21ed19fa5eb97cfda8bbca92c04464a28c7d63a5aae0"
+        }
+      ],
+      "inputDigest": "sha256:f9ce4ec24124a851ff8c5cb749151e26f5819dc025d4ceac177d28c7398cbe52",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/jswenergy",
+      "issuerIds": [
+        "IN:CIN:L74999MH1994PLC077041"
+      ],
+      "sectors": [
+        "Utilities"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "a7b02c85325c5c9ad0d84f8990a27284fd0548fdf00c1d7d0b18f0d22c421d1a"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "d05e82a7a4fd54a0624ddcabaf78cbe10c7159f3babb86fdf70b1208ee11b99d"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "5279b23dbf4809ec90ada2b097b4b49a772d4193be28df61f9c9318becb64086"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "6dd16e3296bdb207abf99c983a35690362847b33a24997b4e8ddd2228fb13770"
+        }
+      ],
+      "inputDigest": "sha256:ef0f7fc31d86d5d664e72f9399151d5dd983fa1a603c1dbdff1c8b218d252f1b",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/torntpower",
+      "issuerIds": [
+        "IN:CIN:L31200GJ2004PLC044068"
+      ],
+      "sectors": [
+        "Utilities"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "e1e179b66b7570dcbc4ee54395f1c3124f3224d0f30faf556afd9e029904205b"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "cf16e4d51a7f2dadfdad184d96a76b2779f2381d4d79b9a6f358aa7e4fddbf08"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "acaa9894532b1598cd432c75718011ae8d56593429833700da6a7338598ad18b"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "a70d746873f193cd022f1f235819efbeb25e2f3e081676306f7bb4a0b89665ad"
+        }
+      ],
+      "inputDigest": "sha256:f7a7a1655a241c11066532ce5d387f5433073a5b1e0c1d571d447fd9fd7395fa",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/nationalum",
+      "issuerIds": [
+        "IN:CIN:L27203OR1981GOI000920"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "6a32a12a15d69bf7c9089ebd397188a28e68bd280f0bb98a97802522c61d7e9b"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "037cfb54b30577231848ff0714904efb6d1eae12e959541b39126c5fccf8b341"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "2e69e24128b39bba316c6a2a146c3f802f1b335497862ad85e0a44171a0ae95a"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "9c24662fc958f816febd9bd5e89a96c4f61150b22b0a0310696e5d6acb7231a2"
+        }
+      ],
+      "inputDigest": "sha256:46eadae6c4ebe32e314313bed32cd78ccbcc47e6f149452df0ac33662cda7f7f",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/sail",
+      "issuerIds": [
+        "IN:CIN:L27109DL1973GOI006454"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "f609163e598f60fb765176d335fe65027a895ddeb435eaa5097c00eb47e2faa8"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "ab64260c15087c698805fe8a9f64d7edb93526861ae02ff9af0ab14962eec028"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "d43cfcd8eb09739a8c9fbb4ed9f08e5bd16a91e56a7bca6ee1ea1670790128b8"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "5f9b166b840cbfe74d0b3fbc28207a31cc569673dc0c2db28859781f9f93dd78"
+        }
+      ],
+      "inputDigest": "sha256:5db61c417ff0817e6db5248adc47e25d344618c17381a6276b0cf54798427f6a",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/shreecem",
+      "issuerIds": [
+        "IN:CIN:L26943RJ1979PLC001935"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4ee544aee657fc52ecfc70385fa5dbf2ff29b354c3019682d36490db7a244b6e"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "c83ceb4196e2527df953521c5f7719e59a321d427f438ba22497ce2993873345"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "13969633dc365455e5398b6ca128d726b0ccd9dfade1019d2470b98f59b27c39"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "a529c05eed6d1fb459f5abf805fe30862dd4b40f2b74f3e8033b1795cfbd87a6"
+        }
+      ],
+      "inputDigest": "sha256:5541f372bea037a5efaadab2bf8895d204cc5192cb04ea045d1d193879aa6cc1",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/tatasteel",
+      "issuerIds": [
+        "IN:CIN:L27100MH1907PLC000260"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "6284d4976907f087b31fb69af5c583e3780727d9a4838e178d2ca402fad308e5"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "97eeb65a6d20b9c0a1be3a29dbef1c545267884b58c060a0690ab7f75f041007"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "f2ca4716df84565b19d71a30bbc56ed5e53cf47657131e004edbf259d3b9c096"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "2b9b071e36a401d37f455b00795887f9428f5bd5c75fcabb709d66eee2c9175e"
+        }
+      ],
+      "inputDigest": "sha256:22794586263091fd9caa6677cc11fa9878a4b3039805971ceadd987573d534bb",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/ultracemco",
+      "issuerIds": [
+        "IN:CIN:L26940MH2000PLC128420"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "1a71ebff142bf3c6f2d3f22657cc87e4b392c956344459484a88e5c24ba78a6e"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "d73ad346f7725f19eae290c326769cb21003dcf8c2b062c92b19977bd5002d05"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "2953b789b26e140e6571e4d314e84a6bc9f87858133fa0b146864a29c808e32a"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "abef6aa36e54a7514cc24f86322e4f01b7837b08ac65d541d7760ba1d1b755ea"
+        }
+      ],
+      "inputDigest": "sha256:a0ed379ab7aa6c9ff9dca6feb8e3d9cae531133a1f7aea5cecbb450a7b42cb6c",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/vedl",
+      "issuerIds": [
+        "IN:CIN:L13209MH1965PLC291394"
+      ],
+      "sectors": [
+        "Materials"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "d49ff27309988b89766fa3c432fe1dbb689e43fc3be9b1a14405ada65b455b60"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "9429752a00eb714ee9ace9af59a08d9e43f274a99b1eefd424a1bcfeafd4e3fa"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "0d91f4a322084c7f07647a8e7133efb233380a2dfcf2d22044fb3079396f5fe0"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "beb318bcee5fc1e2bf4b0ff2dae99704d1cea35831d7edddf1d27fe401b5bc20"
+        }
+      ],
+      "inputDigest": "sha256:a0eada8e038b5ba0fb2140a5b2e851a787120c8cb8cadffb11425db4bc38e00b",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/hdfcamc",
+      "issuerIds": [
+        "IN:CIN:L65991MH1999PLC123027"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4c2cb46c9c806d63e63805f1c4213e077e9968530e92c598c92890e78c7fb6e5"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "e05ec082df129dcd388c65679df4f911af7cd0bf0c954270fb8918d64f425fd3"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "570aa5c2f1ae078d25d53d023d5c6ba063c7c4ae013934844f08b61142104c88"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "4bcdf0a1cf0c8e8cd99093730a27a82a7999884825e6cef8b4b80e836fa38b35"
+        }
+      ],
+      "inputDigest": "sha256:42c81f70f72ea8cb6ed87a5cb4e0929afdcf819fc2ca42c81da768a53a2fa2bb",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/angelone",
+      "issuerIds": [
+        "IN:CIN:L67120MH1996PLC101709"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "6181662b150a5249f7d10c9a59fcc32db66e70cabf75245a06e384cdc2a823c8"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "ced50f5f394a649628ce17907937cd1034c17c4194447d4ad7b37c5e1369a88b"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "ea5f25f516f8ff2e3fa06ba8d60c0240636def999c2171c685dfc003712af27f"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b988fa78c6dc6f0adf1a9f21c0ffe93f04fffc82a60081b05476b176bb2c26dc"
+        }
+      ],
+      "inputDigest": "sha256:0f0aa90626633e59b41972735b026c91764f1b8ad4ab967c2f59407e816ac379",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/motilalofs",
+      "issuerIds": [
+        "IN:CIN:L67190MH2005PLC153397"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "6ce8b750cc32d2c2b342fb973fd6b7330d9c9f132e02329f2d8f272205ca8bb8"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "3a9c0c10c11d8b6d8b3db032cdd317c6878e6dc7260942edbe5f3565662d2b22"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "c81b9c5a5928daaa504c6fafd98e4c7745a99e67ea794d4a852f1e34f17acd22"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "ffae1aa539523c105fa94c66fcf12eef8420bd2a380d063cd951c3d93cfe87f1"
+        }
+      ],
+      "inputDigest": "sha256:2e8ed88690725c358ec3c722e2d339f385666fb8bc3812a42b4b7ad584bc23f0",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/nuvama",
+      "issuerIds": [
+        "IN:CIN:L67110MH1993PLC344634"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "c45558df7b1eeb094a65939204d15de2eac46c627a7be3fd728aa7c4bcca4109"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "089a0c7cf37d05161612e12ab5b87d3e83e48d22df3a367db23b5dd9ffb404fd"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "caf5ec84e9390d694dec619d98114bdb65854372f8f27cc7cc72c8657d4be212"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "cbece4c972749e553fbda633231fb2f1546506f1a01b3a313e2a3190f6e34f35"
+        }
+      ],
+      "inputDigest": "sha256:94ba5c471116d3af9b72fefa506b2b1126f8c2bcb271b4ba8d135869567ff1fe",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/axisamc",
+      "issuerIds": [
+        "IN:CIN:U65991MH2009PLC189558"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "a80a319e540432eee6976789ce1155b709e25fefcb96a11eb59ecb21d6a069d6"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "2142a3c5eb232d825736f0fdc437dc8fa6fdef241979e43f06c017fd9a7deb2e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "caf5ec84e9390d694dec619d98114bdb65854372f8f27cc7cc72c8657d4be212"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "2a02fd49415e9e3ce9440eebe7d61e2089ca073cd630225fe65c8a4d6534a344"
+        }
+      ],
+      "inputDigest": "sha256:24411f39175faaf6eb1560cb47047572eb2b88abd10df292ecbcab6bed64757e",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/barodabnp",
+      "issuerIds": [
+        "IN:CIN:U65991MH2003PTC142972"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "0e8ff853573c348c078a879e485ce415eb9b05d2e059aa2ebb3a03bbc282a0fa"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "eff2ed4e495e564ccedf714ede82efa78a8ea7665082def61b8d3737e7c7a3c3"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "caf5ec84e9390d694dec619d98114bdb65854372f8f27cc7cc72c8657d4be212"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "10357348974cd6fa7910682368483a52d4c46b54faa67676b5e9b011010c9f18"
+        }
+      ],
+      "inputDigest": "sha256:19426555885fdebd12b59dde1e8fcb6f362906e709c8711d4ffae39ad5b5c40e",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/kotakamc",
+      "issuerIds": [
+        "IN:CIN:U65991MH1994PLC080009"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "2b027f3af3baa293744123afd6730dbab70da4d0c2190063b762376a7c017ec9"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "fadd39d076ab114febfdb80ee8564f17ab20d877a61f182495e7047d3703ea76"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "caf5ec84e9390d694dec619d98114bdb65854372f8f27cc7cc72c8657d4be212"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b836a323fbedd60483b3ea81aa7fa9b61765ec0619a4b8081a52aaa0886e61ad"
+        }
+      ],
+      "inputDigest": "sha256:0197505eb73977c9b2a500923fa5b39b43411edf985783c650d3228f28b99123",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/sundaramamc",
+      "issuerIds": [
+        "IN:CIN:U93090TN1996PLC034615"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "7d88c886d082564850c1900f896cd7c88f8b0b67be7f3e8f475de432ced69969"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "e41f49952b4926ef4902646f899d5498efeaa4e825a684c88c446879cca08b4c"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "caf5ec84e9390d694dec619d98114bdb65854372f8f27cc7cc72c8657d4be212"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "f0f51cbc55fe1364046a94efb40d8f001f03e22208ec21cc0421d3657d0abb13"
+        }
+      ],
+      "inputDigest": "sha256:0717ae1655e89e594e176b1a6ebd009094cc0bddef15598730e1455e2d2577ba",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/tataamc",
+      "issuerIds": [
+        "IN:CIN:U65990MH1994PTC077090"
+      ],
+      "sectors": [
+        "Capital Markets"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "a762afa3bb4cfef3d4d769ab7a27f6786e8bb62683ca55df64b913c4e97317d9"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "81c9f1c409669811385e074520b0cd70166de9ac2a18d01968748b8620df4bdc"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b540c86c7efcfe060b4d8ef0dae64b342492d56fe957c8bfa08fe87926131e29"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "4e6eee8b1f2b5e390cda715ff47aa065b7c7f5bc3eefb5025f52fd0e1e00fd53"
+        }
+      ],
+      "inputDigest": "sha256:8bd22833067702456847c185c20d526c19137fa1d7dd74844f2eebcae4f199e7",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/bhartiartl",
+      "issuerIds": [
+        "IN:CIN:L74899HR1995PLC095967"
+      ],
+      "sectors": [
+        "Telecom"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "13deaf043ca0ab485ef550ba18832fd0c71046f68454f9afe48e6316ed4050b2"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "e45e0eead002b6211e09a76a4146bba60d6e28293426a5e806f939888d64ba8e"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "c74e69a1ae08490868c14c4c7418ca9bf3d625fbb85f7a8d87ddf3771ede87b9"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "95ea61008184505be0eef03f2704ca7ad47c673d5854db3428149087245afd30"
+        }
+      ],
+      "inputDigest": "sha256:a1a0d80c5e03fdf2d5bf76fa57a1d1a2eaf096c57518e8764a3e25fdf4588c56",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/idea",
+      "issuerIds": [
+        "IN:CIN:L32100GJ1996PLC030976"
+      ],
+      "sectors": [
+        "Telecom"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "a5983445cf72aed0c40f62e994569e048437ad91309018f68b87f8f775751b76"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "30c862756cd2309b8e650cbbc68c4423fad5cdf3dcf97ccd4502831a4926e483"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "01c6eb526aedeb210452653b184222f76d6363c2d814ec8e96279a1065472427"
+        }
+      ],
+      "inputDigest": "sha256:8f82a32690296cfa1f0e5f3cf9531e663fd106a0b03a2d325b65ede9251600ec",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/tatacomm",
+      "issuerIds": [
+        "IN:CIN:L64200MH1986PLC039266"
+      ],
+      "sectors": [
+        "Telecom"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "a240cccf3d56edf78ab2464b7825b22dc8b94c998c9e479a3c00e7aaf707dfb6"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "5e5efdeef1350a05025cf6f2f8d06a0258a3474b00b5cadb78ae5cda793051ec"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "c4ef6bd357d11e10126efa04d942a152ad7a4c202efd736ae120a8bb869527fc"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "a8d2f6a789505da90fe5115ee86a9f41f435898703568d8daf5805352bae1efa"
+        }
+      ],
+      "inputDigest": "sha256:4b8597cf5afe48669f5db09516d4c813e5797f3ab5a476c3e8a08107979a17d1",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ongc",
+      "issuerIds": [
+        "IN:CIN:L74899DL1993GOI054155"
+      ],
+      "sectors": [
+        "Energy"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "30b6e01c49ed76780e36234cca7c9d3a53feb6eca0e9e4fc31184c3bee9ca60a"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "76ad5752811bbc2b075fb684250ffae36dbacc297e4407f09d31e32f2b17d280"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "028e73fb81f36ea04f02ffd4b8978bde13c12461772b0c02fb704f14f82dbe96"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "5059d4e79a9005b3fb205f559413666dc05cd35558d1e201bd1782a8ae12b6b2"
+        }
+      ],
+      "inputDigest": "sha256:55ab7be87ee18296e7763a5ef2e32d2e7cadea28ef002b888e155cc299eabf69",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/oil",
+      "issuerIds": [
+        "IN:CIN:L11101AS1959GOI001148"
+      ],
+      "sectors": [
+        "Energy"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "4eed45fa33837d1a048cab8270c36815b8fa1cc249deb14a8489b486a6362cb3"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "87b197992bc57dae3434cb07ce97cbf07299b1583fe1bbe47092d7b2a300cf6a"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "e8b3552f23fce99f847aa0c4defc331773edd1ff5f6e780149c9939e529ba8e3"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "07b83eb10ba7935732a176e159c6424071e96e41901a1cc26d48c286344a2ff2"
+        }
+      ],
+      "inputDigest": "sha256:df50a6efd93b38540bb02568c6b0ce1318115902c58c8f72118a53a7e6cee798",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ioc",
+      "issuerIds": [
+        "IN:CIN:L23201MH1959GOI011388"
+      ],
+      "sectors": [
+        "Energy"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "09cdf1478956ec079f09fb8205b30fd54342a7d92668f373ef4d539b25aeeab6"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "e80e6c4a61b7080ff2916a3622cf15f64673d3d928e817775c946e73aad59d23"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "09656fe2d383e3f279e3ef96ea89cfa00be2eec70813fb7ac339f351557ca28a"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "b3ce40df07d26a76a2dccaf1b87a4793085659fb2ffb2c952c49e5992f081c01"
+        }
+      ],
+      "inputDigest": "sha256:47f2efbf9dcb9838f1a88a02a756b2110ec580df56cbb1dca8b688f43934e4b2",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/hdfcbank",
+      "issuerIds": [
+        "IN:CIN:L65920MH1994PLC080618"
+      ],
+      "sectors": [
+        "Banking"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "d82e9c298040129ef15758ab495500a5add6452701b82f5a1e00f8c869ebb317"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "3bcc0ca2b8b8aa44fa9e7a34324574885e63d8ff424bf4182e8ae331d5c61122"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "b9e8b11bb944a57df214d9cd6a41bdb663d88777517d819c8182d07e05168f80"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "178e0777d986cd2ec3d260d5946f7b0f6efb197f2841c9bcd397883e060af319"
+        }
+      ],
+      "inputDigest": "sha256:862c3359057f97a3d8d924b287aa75751cad271a91d42001bd6e63ef92fa47db",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/icicibank",
+      "issuerIds": [
+        "IN:CIN:L65190GJ1994PLC021012"
+      ],
+      "sectors": [
+        "Banking"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "9bd989b4ab775307c8cb0eebbe681dc8265b42a5781749f80f418c20c92d7f5e"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "536149d75deb658effb5c490e03d8422f596ff0bfe2e300f95377fb61925236d"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "7f836e2497623a7c441ad239352803d25f20becf538bfdf32961838a61d38184"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "67ed9a645819ac054b78da28c7d113eac75821502e128d8160e1c7e0347c6eee"
+        }
+      ],
+      "inputDigest": "sha256:666d29e34021d0bc7e7dd4928c18045c95ce6c628a1d880a80b99fd7787d7f87",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/sbin",
+      "issuerIds": [
+        "IN:EQISIN:INE062A01020"
+      ],
+      "sectors": [
+        "Banking"
+      ]
+    },
+    {
+      "files": [
+        {
+          "name": "operating-metrics.csv",
+          "sha256": "501909cf9d6089dcae217cfecd2fca99ccdc2d35b186db3a9f5728ea3f8275fa"
+        },
+        {
+          "name": "periods.csv",
+          "sha256": "05c747a1ec1f499d3252f14fdfd0eba9b396b3de103cb71f14a2395c8ea18f1a"
+        },
+        {
+          "name": "prices.json",
+          "sha256": "ed917c1de436ad4a48e687ce7bef51770b20a06555708a32699480e411f7d466"
+        },
+        {
+          "name": "roster.json",
+          "sha256": "7532e72a621f2baa23a0bff84df64798c48af2d72b2d7bae27e8085c8dea38b6"
+        }
+      ],
+      "inputDigest": "sha256:83e3ad3cc88c902b870d361e155542cf77e138cc859bdf76e85a5758c228e2e1",
+      "inputDir": "/tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/aubank",
+      "issuerIds": [
+        "IN:CIN:L36911RJ1996PLC011381"
+      ],
+      "sectors": [
+        "Banking"
+      ]
+    }
+  ],
+  "knownAsOf": "2026-12-26T10:00:05.783Z",
+  "lastImportAt": "2026-12-26T10:00:05.783Z",
+  "licence": "operator-supplied; not redistributable",
+  "provider": "operator-file-input",
+  "quality": "good",
+  "sourceRights": {
+    "basis": "operator-supplied input files read from /tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys, /tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico, /tmp/oil-src/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/maruti, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd, /tmp/oil-src/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair, /tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp, /tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/cipla, /tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy, /tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab, /tmp/oil-src/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens, /tmp/oil-src/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci, /tmp/oil-src/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici, /tmp/oil-src/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/cesc, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/jswenergy, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/torntpower, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/nationalum, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/sail, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/shreecem, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/tatasteel, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/ultracemco, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/vedl, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/hdfcamc, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/angelone, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/motilalofs, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/nuvama, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/axisamc, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/barodabnp, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/kotakamc, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/sundaramamc, /tmp/oil-src/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/tataamc, /tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/bhartiartl, /tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/idea, /tmp/oil-src/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/tatacomm, /tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ongc, /tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/oil, /tmp/oil-src/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ioc, /tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/hdfcbank, /tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/icicibank, /tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/sbin, /tmp/oil-src/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/aubank",
+    "note": "operator attestation over the operator’s own input files; not an independent verification of any third party’s terms",
+    "state": "OPERATOR_ASSERTED"
+  }
+}
