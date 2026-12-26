@@ -1,0 +1,44 @@
+{
+  "packId": "P3B-COMBINED-52-2026-12-25",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:6e2e845246173355e769a07adc17422edb672e56ad64445276cd6b185133843e",
+  "baseAdmittedVersion": "sha256:5172ae99ba0fee48a0aefd0adb8744a55eff3d30f05d140ce3b8da08c2ef4b1b",
+  "bankingStandaloneVersion": "sha256:6dc06e921483648522567aa11313f76a24b144966003d26ca6bb0f3183ea7c83",
+  "issuers": 52,
+  "securities": 47,
+  "listings": 49,
+  "annualPeriods": 145,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 264,
+  "prices": 174,
+  "corporateActions": 2,
+  "measuredSectors": 13,
+  "totalSectors": 13,
+  "usableMethods": 26,
+  "coveredIssuers": 47,
+  "errors": 0,
+  "warnings": 16,
+  "verifyInstalledDataset": "22/26 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 3011,
+      "sha256": "sha256:69a01baa28b83e50c16559acc13007b38cd3034d60e6b6d7c7bdc73fe0f9c4e3"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 21550,
+      "sha256": "sha256:4df33dd13accab9adc164467ea8f4ac016dcbb7f4c7fe0796889280304fe03e4"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 3215,
+      "sha256": "sha256:d5df1377cf2aa9d4dfa40a75c22ba915e7e415fdcec0e1ae4ec44791c30f4d8a"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 57666,
+      "sha256": "sha256:42e8bf082c062c91f3a8ef9e98b6799bf79415c59cc67cfef7a4e18c441dd6d0"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8822,
+      "sha256": "sha256:6869896e79f3ae4334fbb31e8ed1fa2ed291bea456d1744c0f9ce00e8273a497"
+    }
+  }
+}

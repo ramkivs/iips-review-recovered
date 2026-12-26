@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L36911RJ1996PLC011381). NSE CM EQ ISIN INE949L01017 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). Fincare SFB amalgamation effective 2024-04-01 (73,525,352 shares allotted in FY25; pooling-of-interest AS-14), so FY25/FY26 include eFincare SFB whereas FY24 is pre-amalgamation standalone.",
+  "_custodyFlag": "All 12/12 Banking FY24-FY26 audited AR PDFs cryptographically verified on origin/evidence/banking-ar-intake-raw@df7e2bc5 (BR Act Form A/B/CF, standalone, INR '000 / 10000 -> INR Crore). Sealed quarterly W11-EV-BANKING-INTAKE untouched.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "legalName": "AU Small Finance Bank Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "sfb",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Banking FY24-FY26 annual staging pack (pending O3 admission)."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:AUBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "exchange": "NSE",
+      "symbol": "AUBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

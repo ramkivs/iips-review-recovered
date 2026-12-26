@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "MCA CIN verified (IN:CIN:L65920MH1994PLC080618; note prior Q2FY27 quarterly PDF typo L66920MH1994PLC080618 documented in P3A-BANKING-PREFLIGHT). NSE CM EQ ISIN INE040A01034 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). FY26 1:1 bonus issue allotted 2025-08-28 (7,677,039,761 bonus shares, Note 18(1) p.377); FY26 EPS/shares reflect post-bonus basis; FY25/FY24 as-filed EPS/shares reflect pre-bonus basis matching FY-end Bhavcopy closes (FY26 AR retrospectively restates FY25 EPS to 44.15/43.95).",
+  "_custodyFlag": "All 12/12 Banking FY24-FY26 audited AR PDFs cryptographically verified on origin/evidence/banking-ar-intake-raw@df7e2bc5 (BR Act Form A/B/CF, standalone, INR '000 / 10000 -> INR Crore). Sealed quarterly W11-EV-BANKING-INTAKE untouched.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "legalName": "HDFC Bank Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Banking FY24-FY26 annual staging pack (pending O3 admission)."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:HDFCBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "exchange": "NSE",
+      "symbol": "HDFCBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}
