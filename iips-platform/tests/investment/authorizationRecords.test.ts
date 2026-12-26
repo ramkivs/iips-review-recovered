@@ -180,8 +180,8 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('fifteen records are listed, all decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 15);
+  test('sixteen records are listed, all decision O3, in the order they were decided', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 16);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
@@ -198,6 +198,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       ['O3', '2026-12-26'],
       ['O3', '2026-12-26'],
       ['O3', '2026-12-26'],
+      ['O3', '2026-12-27'],
     ]);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => record.record), [
       'docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md',
@@ -215,6 +216,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       'docs/integration/IID-O3-P3B-COMBINED-53-ALL-G1-PA-DECISION-2026-12-26.md',
       'docs/integration/IID-O3-P3B-COMBINED-53-SIGNED-CLEAN-PA-DECISION-2026-12-26.md',
       'docs/integration/IID-O3-P3B-COMBINED-53-HISTORY-BACKFILL-PA-DECISION-2026-12-26.md',
+      'docs/integration/IID-O3-P3B-COMBINED-53-COMPLETE-HISTORY-PA-DECISION-2026-12-27.md',
     ]);
   });
 

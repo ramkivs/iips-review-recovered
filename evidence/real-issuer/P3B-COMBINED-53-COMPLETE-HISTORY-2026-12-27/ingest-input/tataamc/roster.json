@@ -1,0 +1,18 @@
+{
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (TATAAMC_FY26.pdf FlateDecode stream scan 4 hits). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | FY24 extracted visually from scanned MRC standalone FS (TATAAMC_FY24.pdf pp.12-15, Note 3.11 p.37, Note 3.16 p.38, Note 5 & 8 p.44; B S R & Co. LLP signed 2024-04-22); note p.14 prints principal lease repayment line as positive +22.21 while CFF totals -35.05 exactly; FY24 has no own-vintage AUM. | FY25-FY26 extracted from TATAAMC_FY26.pdf pp.32-35 (AAUM FY25 177,082.19 Cr, FY26 217,692.18 Cr). | PA-W11-VER-01 untouched.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:U65990MH1994PTC077090",
+      "legalName": "Tata Asset Management Private Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "asset-management",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [],
+  "listings": []
+}
