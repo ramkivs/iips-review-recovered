@@ -182,6 +182,12 @@ describe('line items', () => {
     assert.equal(LINE_ITEMS.EBITDA.reported, false);
     assert.equal(violatesSignRule('REVENUE_FROM_OPERATIONS', -1), true);
     assert.equal(violatesSignRule('EPS_BASIC', -3.5), false);
+    // Ind AS permits negative tax (deferred/net tax credit), negative equity (accumulated losses),
+    // and negative non-controlling interest; audited signs must be stored verbatim without warnings.
+    assert.equal(violatesSignRule('TAX_EXPENSE', -776.59), false);
+    assert.equal(violatesSignRule('TOTAL_EQUITY', -104166.8), false);
+    assert.equal(violatesSignRule('EQUITY_ATTRIBUTABLE_TO_OWNERS', -104166.8), false);
+    assert.equal(violatesSignRule('NON_CONTROLLING_INTEREST', -6.37), false);
   });
 });
 
