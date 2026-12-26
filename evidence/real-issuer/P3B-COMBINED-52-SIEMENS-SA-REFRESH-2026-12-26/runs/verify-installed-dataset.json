@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "tool": "verify-installed-dataset",
+  "generatedAt": "2026-12-26T12:30:34.937Z",
+  "dataRoot": "/tmp/step2-verify-root",
+  "datasetDir": "/tmp/step2-verify-root/investment/dataset",
+  "asOf": "2026-12-26",
+  "expectations": {
+    "datasetVersion": "sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c",
+    "datasetClass": null,
+    "issuers": 52,
+    "issuerIds": [],
+    "sectors": 13,
+    "sectorNames": [],
+    "annualPeriods": 152,
+    "quarterlyPeriods": 5,
+    "inputs": 52,
+    "inputDirNames": []
+  },
+  "checks": [
+    {
+      "id": "dataset-present",
+      "ok": true,
+      "detail": "/tmp/step2-verify-root/investment/dataset"
+    },
+    {
+      "id": "no-publication-markers",
+      "ok": true,
+      "detail": "staging absent, previous absent — reported, never resolved here"
+    },
+    {
+      "id": "reader-verifies",
+      "ok": true,
+      "detail": "readDataset verified every file digest and recomputed the content digest"
+    },
+    {
+      "id": "manifest-identity",
+      "ok": true,
+      "detail": "datasetVersion sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c"
+    },
+    {
+      "id": "expected-version",
+      "ok": true,
+      "detail": "matches the expected digest sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c"
+    },
+    {
+      "id": "file-digests-recomputed",
+      "ok": true,
+      "detail": "8/8 declared file digest(s) re-hash to the recorded value"
+    },
+    {
+      "id": "dataset-files-exact",
+      "ok": true,
+      "detail": "10 file(s) on disk, 8 declared content file(s), 2 derived/manifest"
+    },
+    {
+      "id": "issuer-count",
+      "ok": true,
+      "detail": "52 issuer(s); expected 52"
+    },
+    {
+      "id": "distinct-sectors",
+      "ok": true,
+      "detail": "13 distinct sector(s): Auto, Banking, Capital Markets, Consumer, Energy, Healthcare, Hospitality, Industrials, Insurance, Materials, Technology, Telecom, Utilities; expected 13"
+    },
+    {
+      "id": "issuer-sector-assignment",
+      "ok": true,
+      "detail": "Infosys Limited → Technology; Marico Limited → Consumer; KEC International Limited → Industrials; Chalet Hotels Limited → Hospitality; EIH Limited → Hospitality; Hyundai Motor India Limited → Auto; The Indian Hotels Company Limited → Hospitality; Lemon Tree Hotels Limited → Hospitality; Maruti Suzuki India Limited → Auto; Royal Orchid Hotels Limited → Hospitality; Sinclairs Hotels Limited → Hospitality; Apollo Hospitals Enterprise Limited → Healthcare; Cipla Limited → Healthcare; Dr. Reddy's Laboratories Limited → Healthcare; Dr. Lal PathLabs Limited → Healthcare; Max Healthcare Institute Limited → Healthcare; HCL Technologies Limited → Technology; Persistent Systems Limited → Technology; Tech Mahindra Limited → Technology; Cummins India Limited → Industrials; Siemens Limited → Industrials; Transport Corporation of India Limited → Industrials; Life Insurance Corporation of India → Insurance; ICICI Lombard General Insurance Company Limited → Insurance; CESC Limited → Utilities; JSW Energy Limited → Utilities; Torrent Power Limited → Utilities; National Aluminium Company Limited → Materials; Steel Authority of India Limited → Materials; Shree Cement Limited → Materials; Tata Steel Limited → Materials; UltraTech Cement Limited → Materials; Vedanta Limited → Materials; HDFC Asset Management Company Limited → Capital Markets; Angel One Limited → Capital Markets; Motilal Oswal Financial Services Limited → Capital Markets; Nuvama Wealth Management Limited → Capital Markets; Axis Asset Management Company Limited → Capital Markets; Baroda BNP Paribas Asset Management India Private Limited → Capital Markets; Kotak Mahindra Asset Management Company Limited → Capital Markets; Sundaram Asset Management Company Limited → Capital Markets; Tata Asset Management Private Limited → Capital Markets; Bharti Airtel Limited → Telecom; Vodafone Idea Limited → Telecom; Tata Communications Limited → Telecom; Oil and Natural Gas Corporation Limited → Energy; Oil India Limited → Energy; Indian Oil Corporation Limited → Energy; HDFC Bank Limited → Banking; ICICI Bank Limited → Banking; State Bank of India → Banking; AU Small Finance Bank Limited → Banking"
+    },
+    {
+      "id": "annual-periods",
+      "ok": true,
+      "detail": "152 annual period(s); expected 152"
+    },
+    {
+      "id": "quarterly-periods",
+      "ok": true,
+      "detail": "5 quarterly period(s); expected 5"
+    },
+    {
+      "id": "ingestion-issues",
+      "ok": false,
+      "detail": "WARNING METRIC_PERIOD_NOT_IN_DATASET IN:CIN:U65991MH2009PLC189558/CM_AUM; WARNING SIGN_RULE_VIOLATION IN:CIN:L27109DL1973GOI006454#3; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#2; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#2; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#3; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#3; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#4; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#4; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#5; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#5; WARNING SIGN_RULE_VIOLATION IN:CIN:L32100GJ1996PLC030976#5; WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#2; WARNING SIGN_RULE_VIOLATION IN:CIN:L55101MH1986PLC038538#3; WARNING SIGN_RULE_VIOLATION IN:CIN:L74999MH1994PLC077041#4; WARNING SIGN_RULE_VIOLATION IN:CIN:U65991MH2003PTC142972#2"
+    },
+    {
+      "id": "source-rights-recorded",
+      "ok": true,
+      "detail": "OPERATOR_ASSERTED; operator attestation over the operator’s own input files; not an independent verification of any third party’s terms"
+    },
+    {
+      "id": "provenance-entries",
+      "ok": true,
+      "detail": "manifest.inputs holds 52 entr(y/ies); expected 52"
+    },
+    {
+      "id": "provenance-input-digests",
+      "ok": true,
+      "detail": "52/52 recorded input digest(s) recompute exactly"
+    },
+    {
+      "id": "provenance-bundle-bytes",
+      "ok": true,
+      "detail": "52 bundle(s) re-hashed from the bytes on disk, 0 mismatch(es)"
+    },
+    {
+      "id": "coverage-api-reads",
+      "ok": true,
+      "detail": "investmentCoverageFromLocalDataset answered for asOf 2026-12-26: 52 of 52 issuer(s) covered; 0 without financials, 0 in an unmeasured sector, 0 carrying an ingestion issue. 13 of 13 sector(s) measured."
+    },
+    {
+      "id": "coverage-version-agrees",
+      "ok": true,
+      "detail": "coverage report sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c vs manifest sha256:e44fac49d37e74144c389c5b87e68e4ede9007fe174bb9440178aa8a48a8c24c"
+    },
+    {
+      "id": "coverage-class-not-none",
+      "ok": true,
+      "detail": "financialCoverage.datasetClass OPERATOR_SUPPLIED"
+    },
+    {
+      "id": "coverage-measured-sectors",
+      "ok": true,
+      "detail": "measuredSectors 13 of 13; expected 13"
+    },
+    {
+      "id": "coverage-usable-methods",
+      "ok": true,
+      "detail": "Auto G1_ENABLED usable 3; Banking G1_ENABLED usable 3; Capital Markets G1_ENABLED usable 3; Consumer G1_ENABLED usable 3; Energy G1_ENABLED usable 3; Healthcare G1_ENABLED usable 3; Hospitality G1_ENABLED usable 3; Industrials G1_ENABLED usable 3; Insurance G1_ENABLED usable 2; Materials G2_PARTIAL usable 2; Technology G2_PARTIAL usable 3; Telecom G1_ENABLED usable 2; Utilities G2_PARTIAL usable 2"
+    },
+    {
+      "id": "coverage-outstanding-listed",
+      "ok": true,
+      "detail": "0 unmeasured sector(s) listed explicitly of 0 expected"
+    },
+    {
+      "id": "coverage-row-state",
+      "ok": true,
+      "detail": "52/52 row(s) COVERED"
+    },
+    {
+      "id": "coverage-issues",
+      "ok": false,
+      "detail": "15 ingestion issue(s) reported by the coverage read"
+    },
+    {
+      "id": "coverage-identity-disclosure",
+      "ok": true,
+      "detail": "identitySourcesAvailable false — disclosure, not a gate: eligible-roster.json: IDENTITY_SOURCE_MISSING; listing-map.json: IDENTITY_SOURCE_MISSING; corporate-actions.json: IDENTITY_SOURCE_MISSING"
+    },
+    {
+      "id": "read-only-attestation",
+      "ok": true,
+      "detail": "nothing created, removed or modified under /tmp/step2-verify-root/investment between the first read and the last"
+    }
+  ],
+  "passed": 25,
+  "failed": 2,
+  "result": "FAIL",
+  "exitCode": 1
+}
