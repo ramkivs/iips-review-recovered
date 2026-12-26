@@ -80,6 +80,18 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+trap {
+    Write-Host ""
+    Write-Host "ERROR: $($_.Exception.Message)" -ForegroundColor Red
+    if ($_.InvocationInfo -and $_.InvocationInfo.PositionMessage) {
+        Write-Host $_.InvocationInfo.PositionMessage -ForegroundColor DarkYellow
+    }
+    if ($_.ScriptStackTrace) {
+        Write-Host $_.ScriptStackTrace -ForegroundColor DarkGray
+    }
+    exit 1
+}
+
 # Disable Git LFS smudge/clean filters inside this process so raw files stay raw blobs.
 $env:GIT_LFS_SKIP_SMUDGE = '1'
 
@@ -332,7 +344,7 @@ function Push-OneSector {
             $noteCol = if ($row.PSObject.Properties['Note']) { [string]$row.Note } else { '' }
 
             if ([string]::IsNullOrWhiteSpace($fileCol) -or $status -in @('NOT_FOUND', 'MANUAL', 'SKIPPED')) {
-                $skippedManifestEntries.Add([ordered]@{
+                $skippedManifestEntries.Add([pscustomobject]@{
                     status = $status
                     issuer = $issuerCol
                     period = $periodCol
@@ -420,7 +432,7 @@ function Push-OneSector {
         }
 
         if (-not $IncludeDuplicates -and $seenHashes.ContainsKey($hash)) {
-            $skippedDuplicates.Add([ordered]@{
+            $skippedDuplicates.Add([pscustomobject]@{
                 file        = $rel
                 duplicateOf = $seenHashes[$hash]
                 sha256      = $hash
@@ -559,7 +571,7 @@ function Push-OneSector {
             if ($v.Sha256 -ne $item.Sha256 -or $v.Bytes -ne $item.Bytes) {
                 throw "Blob integrity check failed for '$($item.RepoPath)': disk=$($item.Sha256)/$($item.Bytes) blob=$($v.Sha256)/$($v.Bytes)"
             }
-            $receiptFiles.Add([ordered]@{
+            $receiptFiles.Add([pscustomobject]@{
                 file          = $item.RelPath
                 path          = $item.RepoPath
                 bytes         = $item.Bytes
