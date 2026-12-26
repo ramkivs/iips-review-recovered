@@ -1,0 +1,200 @@
+/**
+ * IID — operator CLI tests for `generate-candidate-disposition.ts`.
+ *
+ * The command is the producer the IID-02 candidate path was missing: a candidate has no position, so it does
+ * not need the IPD IPC channel that a HELD position needs. These tests assert the properties an operator
+ * depends on:
+ *
+ *   1 a candidate is decided from the STORED assessment and the GOVERNED roster, never from operator input;
+ *   2 the recorded subject carries NO position facts — no quantity, no weight, no portfolio;
+ *   3 a re-run writes NOTHING (idempotent), and `--dry-run` writes nothing at all;
+ *   4 a security that is not in the governed roster is REFUSED, not guessed.
+ *
+ * @vitest-environment node
+ */
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, it } from 'vitest';
+import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
+
+import { adaptNp04Store } from '../../reports/np04-adapter';
+import { createInvestmentArtifactService } from '../investmentArtifacts';
+import { createDispositionRecordsService } from '../dispositionService';
+import { M1_NOW, assembleAssessment, prepareM1Environment } from '../demo/m1Pipeline';
+import { M1_ISSUER_ID, M1_SECURITY_ID } from '../demo/m1Data';
+import { runGenerateCandidateDisposition } from './generate-candidate-disposition';
+import { loadIdentitySourcesFromDir } from '../../../../iips-platform/src/investment/identity/sources';
+
+const OWNER = { tenantId: 'irr-reports-personal', userId: 'owner-irr-reports-personal' } as const;
+
+const env = prepareM1Environment();
+afterAll(() => env.cleanup());
+
+const v1 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: M1_NOW });
+
+type Harness = { readonly port: unknown };
+
+/** A store holding one real assessment, which is the candidate decision's only input. */
+async function withAssessmentStore<T>(run: (harness: Harness) => T | Promise<T>): Promise<T> {
+  const dbPath = join(env.root, `candidate-${Math.random().toString(36).slice(2)}.db`);
+  const database = openDatabase({ path: dbPath, createDirectory: true, migrate: true });
+  try {
+    const port = adaptNp04Store(new GovernedArtifactStore(database));
+    const artifacts = createInvestmentArtifactService({ port, owner: OWNER });
+    artifacts.recordAssessment(v1.composed);
+    return await run({ port });
+  } finally {
+    (database as { close?: () => void }).close?.();
+  }
+}
+
+const ownerResolver = (): { tenantId: string; ownerUserId: string } | null => ({
+  tenantId: OWNER.tenantId,
+  ownerUserId: OWNER.userId,
+});
+
+/** The governed identity sources the M1 environment wrote, loaded from its own directory. */
+const loadSources = (): ReturnType<typeof loadIdentitySourcesFromDir> =>
+  loadIdentitySourcesFromDir(env.identityDir);
+
+const baseArgs = ['--issuer', M1_ISSUER_ID, '--security', M1_SECURITY_ID, '--data-root', env.root];
+
+describe('generate-candidate-disposition — the producer the candidate path was missing', () => {
+  it('decides a candidate from the stored assessment and the governed roster', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      const { exitCode, output } = await runGenerateCandidateDisposition(baseArgs, {
+        loadPort: async () => port,
+        resolveOwner: ownerResolver,
+        loadSources,
+      });
+
+      expect(output.status).toBe('OK');
+      expect(exitCode).toBe(0);
+      expect(output.issuerId).toBe(M1_ISSUER_ID);
+      expect(output.securityId).toBe(M1_SECURITY_ID);
+      // The identity facts are the server's, resolved through the governed roster.
+      expect(output.identity?.state).toBe('RESOLVED');
+      expect(output.identity?.resolutionBasis).toBe('ISIN');
+      expect(output.identity?.symbol).toBeTruthy();
+      expect(output.identity?.securityClass).toBe('EQUITY');
+      // A candidate lives on its own `hc:` chain, never on a portfolio's `hd:` chain.
+      expect(output.scopeToken).toBe(`hc:none/${M1_SECURITY_ID}`);
+      expect(output.verb).not.toBeNull();
+      expect(output.outcome).toBe('CREATED');
+      expect(output.wrote).toBe(true);
+    });
+  });
+
+  it('records a subject with NO position facts', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      await runGenerateCandidateDisposition(baseArgs, {
+        loadPort: async () => port,
+        resolveOwner: ownerResolver,
+        loadSources,
+      });
+
+      const dispositions = createDispositionRecordsService({ port, owner: OWNER });
+      const read = dispositions.readCandidate(null, M1_SECURITY_ID);
+      expect(read.chain.versionCount).toBe(1);
+
+      const subject = read.payload.subject as unknown as Record<string, unknown>;
+      expect(subject.kind).toBe('CANDIDATE');
+      // The literal, not a zero: a candidate with a number would be a holding.
+      expect(subject.quantities).toBe('NOT_APPLICABLE');
+      expect(subject.contextPortfolioId).toBeNull();
+      expect(subject.positionKey).toBeUndefined();
+    });
+  });
+
+  it('writes NOTHING on a dry run', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      const { exitCode, output } = await runGenerateCandidateDisposition([...baseArgs, '--dry-run'], {
+        loadPort: async () => port,
+        resolveOwner: ownerResolver,
+        loadSources,
+      });
+
+      expect(output.status).toBe('OK');
+      expect(output.dryRun).toBe(true);
+      expect(output.wrote).toBe(false);
+      expect(output.outcome).toBe('DRY_RUN');
+      expect(output.verb).not.toBeNull();
+      expect(exitCode).toBe(0);
+
+      // Nothing was recorded.
+      const dispositions = createDispositionRecordsService({ port, owner: OWNER });
+      expect(dispositions.listPortfolio('pf-any').filter((entry) => entry.securityId === M1_SECURITY_ID)).toHaveLength(0);
+    });
+  });
+
+  it('writes NOTHING on a second run with unchanged inputs', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      const first = await runGenerateCandidateDisposition(baseArgs, {
+        loadPort: async () => port,
+        resolveOwner: ownerResolver,
+        loadSources,
+      });
+      expect(first.output.outcome).toBe('CREATED');
+
+      const second = await runGenerateCandidateDisposition(baseArgs, {
+        loadPort: async () => port,
+        resolveOwner: ownerResolver,
+        loadSources,
+      });
+      expect(second.output.outcome).toBe('UNCHANGED');
+      expect(second.output.wrote).toBe(false);
+      expect(second.output.versionCount).toBe(1);
+    });
+  });
+
+  it('REFUSES a security that is not in the governed roster', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      const { exitCode, output } = await runGenerateCandidateDisposition(
+        // A well-formed ISIN with a valid check digit that the governed roster does not carry.
+        ['--issuer', M1_ISSUER_ID, '--security', 'IN:ISIN:IN0000000300', '--data-root', env.root],
+        { loadPort: async () => port, resolveOwner: ownerResolver, loadSources },
+      );
+
+      expect(exitCode).toBe(1);
+      expect(output.status).toBe('FAILED');
+      expect(output.failure?.code).toBe('SECURITY_NOT_IN_ROSTER');
+      expect(output.wrote).toBe(false);
+    });
+  });
+
+  it('stops with a named reason when no owner context is established, and writes nothing', async () => {
+    await withAssessmentStore(async ({ port }) => {
+      const { exitCode, output } = await runGenerateCandidateDisposition(baseArgs, {
+        loadPort: async () => port,
+        resolveOwner: () => null,
+      });
+
+      expect(exitCode).toBe(1);
+      expect(output.failure?.code).toBe('OWNER_CONTEXT_UNAVAILABLE');
+      expect(output.wrote).toBe(false);
+    });
+  });
+
+  it('stops with a named reason when the governed store is unavailable', async () => {
+    const { exitCode, output } = await runGenerateCandidateDisposition(baseArgs, {
+      loadPort: async () => null,
+      resolveOwner: ownerResolver,
+    });
+
+    expect(exitCode).toBe(1);
+    expect(output.failure?.code).toBe('PERSISTENCE_UNAVAILABLE');
+  });
+
+  it('refuses an invalid invocation rather than guessing a subject', async () => {
+    const missing = await runGenerateCandidateDisposition(['--issuer', M1_ISSUER_ID], { resolveOwner: ownerResolver });
+    expect(missing.exitCode).toBe(2);
+    expect(missing.output.failure?.code).toBe('USAGE');
+
+    const badOrigin = await runGenerateCandidateDisposition(
+      ['--issuer', M1_ISSUER_ID, '--security', M1_SECURITY_ID, '--origin', 'GUESS'],
+      { resolveOwner: ownerResolver },
+    );
+    expect(badOrigin.exitCode).toBe(2);
+    expect(badOrigin.output.failure?.code).toBe('USAGE');
+  });
+});
