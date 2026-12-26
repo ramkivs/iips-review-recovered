@@ -497,9 +497,11 @@ function Push-OneSector {
     $localTempBranch = "tmp-invcov-$slug-$guid"
 
     try {
-        [void](Invoke-Git -WorkingDir $ResolvedRepo -GitArgs @('worktree', 'add', '--detach', $tmpWt, $BaseMainCommit))
+        # Use local HEAD with --no-checkout (fast & avoids invalid reference if origin/main is unfetched).
+        # BaseMainCommit (from origin/main) is still recorded in raw-push-receipt.json for provenance.
+        [void](Invoke-Git -WorkingDir $ResolvedRepo -GitArgs @('worktree', 'add', '--no-checkout', '--detach', $tmpWt, 'HEAD'))
         [void](Invoke-Git -WorkingDir $tmpWt -GitArgs @('checkout', '--orphan', $localTempBranch))
-        [void](Invoke-Git -WorkingDir $tmpWt -RawFlags -GitArgs @('rm', '-rf', '-q', '--ignore-unmatch', '.'))
+        [void](Invoke-Git -WorkingDir $tmpWt -GitArgs @('read-tree', '--empty'))
 
         # Clean any leftover untracked entries inside the temp worktree only.
         Get-ChildItem -LiteralPath $tmpWt -Force | Where-Object { $_.Name -ne '.git' } | ForEach-Object {
