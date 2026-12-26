@@ -1,0 +1,42 @@
+{
+  "_stagingStatus": "POPULATED_STAGED_V5",
+  "_identityResolution": {
+    "cinEvidence": "RATEGAIN_FY24/FY25_AR.pdf + Q4 FY24/25/26 Investor Decks (canonical MCA CIN L72900DL2012PLC244966; FY26 AR p.161 footer has minor typo L2900DL20212PLC244966)",
+    "isinEvidence": "4/4 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-24) + ARs (INE0CLI01024)"
+  },
+  "_notes": "SaaS / travel-tech product issuer added to unlock Technology EV_REVENUE using genuine disclosed TM_NRR and TM_RECURRING_REVENUE_PCT.",
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L72900DL2012PLC244966",
+      "legalName": "RateGain Travel Technologies Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Technology",
+      "subSegment": "saas-software",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0CLI01024",
+      "issuerId": "IN:CIN:L72900DL2012PLC244966",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "Listed SaaS issuer with audited FY24-FY26 consolidated financials and disclosed NRR / recurring revenue mix."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:RATEGAIN:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0CLI01024",
+      "issuerId": "IN:CIN:L72900DL2012PLC244966",
+      "exchange": "NSE",
+      "symbol": "RATEGAIN",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
