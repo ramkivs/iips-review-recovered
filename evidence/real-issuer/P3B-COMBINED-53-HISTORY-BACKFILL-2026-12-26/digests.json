@@ -15,8 +15,8 @@
     "securities": 48
   },
   "verifyResult": "PASS",
-  "verifyPassed": 0,
-  "verifyFailed": 27,
+  "verifyPassed": 27,
+  "verifyFailed": 0,
   "updatedBundles": {
     "chalet": "sha256:c4760aac4a1ea573dbcb746e2dc69bd234305f4af15bbafc65284879d880dc1b",
     "cipla": "sha256:fc1c035722a96bf76b41972f087fdaaba6d0fc9d0437f7ef89e22a970748ab34",

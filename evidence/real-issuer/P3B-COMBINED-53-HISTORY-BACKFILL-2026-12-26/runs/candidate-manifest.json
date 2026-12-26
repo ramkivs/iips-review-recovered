@@ -72,7 +72,7 @@
         }
       ],
       "inputDigest": "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
-      "inputDir": "/tmp/calc-smoke-in/00",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys",
       "issuerIds": [
         "IN:CIN:L85110KA1981PLC013115"
       ],
@@ -96,7 +96,7 @@
         }
       ],
       "inputDigest": "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
-      "inputDir": "/tmp/calc-smoke-in/01",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico",
       "issuerIds": [
         "IN:CIN:L15140MH1988PLC049208"
       ],
@@ -120,7 +120,7 @@
         }
       ],
       "inputDigest": "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
-      "inputDir": "/tmp/calc-smoke-in/02",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/kec",
       "issuerIds": [
         "IN:CIN:L45200MH2005PLC152061"
       ],
@@ -148,7 +148,7 @@
         }
       ],
       "inputDigest": "sha256:c4760aac4a1ea573dbcb746e2dc69bd234305f4af15bbafc65284879d880dc1b",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/chalet",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/chalet",
       "issuerIds": [
         "IN:CIN:L55101MH1986PLC038538"
       ],
@@ -176,7 +176,7 @@
         }
       ],
       "inputDigest": "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
-      "inputDir": "/tmp/calc-smoke-in/04",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel",
       "issuerIds": [
         "IN:CIN:L55101WB1949PLC017981"
       ],
@@ -204,7 +204,7 @@
         }
       ],
       "inputDigest": "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
-      "inputDir": "/tmp/calc-smoke-in/05",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/hyundai",
       "issuerIds": [
         "IN:CIN:L29309TN1996PLC035377"
       ],
@@ -232,7 +232,7 @@
         }
       ],
       "inputDigest": "sha256:9922f7072cd1d299cbbd4d4b92d2ba97aa2cd40ca691e731f4ac6f8c52e30920",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/indhotel",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/indhotel",
       "issuerIds": [
         "IN:CIN:L74999MH1902PLC000183"
       ],
@@ -260,7 +260,7 @@
         }
       ],
       "inputDigest": "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
-      "inputDir": "/tmp/calc-smoke-in/07",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree",
       "issuerIds": [
         "IN:CIN:L74899HR1992PLC140546"
       ],
@@ -288,7 +288,7 @@
         }
       ],
       "inputDigest": "sha256:b86476e82784d595b530b19912974397f73bb3beae0b290d5ea0ad657c21de4d",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/maruti",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/maruti",
       "issuerIds": [
         "IN:CIN:L34103DL1981PLC011375"
       ],
@@ -316,7 +316,7 @@
         }
       ],
       "inputDigest": "sha256:90ea41b4ac6d6791d23512d00751adb826628c96fa1dcaf66a28feb7e20cbdde",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/rohltd",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/rohltd",
       "issuerIds": [
         "IN:CIN:L55101KA1986PLC007392"
       ],
@@ -344,7 +344,7 @@
         }
       ],
       "inputDigest": "sha256:1f51f32724e5cd5ff3d81a5ee855a1ac8ed2d7d13477663ab6f2299a07f144d6",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/sinclair",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/sinclair",
       "issuerIds": [
         "IN:CIN:L55101WB1971PLC028152"
       ],
@@ -372,7 +372,7 @@
         }
       ],
       "inputDigest": "sha256:d5c368af7ef311371a9afcb1c2d6d9b367442535f3040310a8e798d973fb0b6a",
-      "inputDir": "/tmp/calc-smoke-in/11",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp",
       "issuerIds": [
         "IN:CIN:L85110TN1979PLC008035"
       ],
@@ -400,7 +400,7 @@
         }
       ],
       "inputDigest": "sha256:fc1c035722a96bf76b41972f087fdaaba6d0fc9d0437f7ef89e22a970748ab34",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/cipla",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/cipla",
       "issuerIds": [
         "IN:CIN:L24239MH1935PLC002380"
       ],
@@ -428,7 +428,7 @@
         }
       ],
       "inputDigest": "sha256:15ce4d8d4b9303e77ef3a5bf49689f81c97b6a6bae1ae115efcdcc59df87cf4a",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/drreddy",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/drreddy",
       "issuerIds": [
         "IN:CIN:L85195TG1984PLC004507"
       ],
@@ -456,7 +456,7 @@
         }
       ],
       "inputDigest": "sha256:44c4b9394f45c3f213cc0ca7ac4e1773e825a73baa3d9f5924fd3af6754494fa",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/lalpathlab",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/lalpathlab",
       "issuerIds": [
         "IN:CIN:L74899DL1995PLC065388"
       ],
@@ -484,7 +484,7 @@
         }
       ],
       "inputDigest": "sha256:256b66d95e95106aa158fca1c480cf8b4ee3e245d103cd146c40596fed491e58",
-      "inputDir": "/tmp/calc-smoke-in/15",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth",
       "issuerIds": [
         "IN:CIN:L72200MH2001PLC322854"
       ],
@@ -512,7 +512,7 @@
         }
       ],
       "inputDigest": "sha256:c83be212e93251627de3756336f33f7e91158c3122876fc22286954f263f2b77",
-      "inputDir": "/tmp/calc-smoke-in/16",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech",
       "issuerIds": [
         "IN:CIN:L74140DL1991PLC046369"
       ],
@@ -540,7 +540,7 @@
         }
       ],
       "inputDigest": "sha256:d11e48707d3ab4095333694c41f451c7d34f27e61487efa9b4ebee7fc749c9b8",
-      "inputDir": "/tmp/calc-smoke-in/17",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent",
       "issuerIds": [
         "IN:CIN:L72300PN1990PLC056696"
       ],
@@ -568,7 +568,7 @@
         }
       ],
       "inputDigest": "sha256:38f8e5e5ee520cc2258f4fcf3df8c5b9a466a0ab2b418cb5ee7f908bdb03fbd2",
-      "inputDir": "/tmp/calc-smoke-in/18",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm",
       "issuerIds": [
         "IN:CIN:L64200MH1986PLC041370"
       ],
@@ -596,7 +596,7 @@
         }
       ],
       "inputDigest": "sha256:a5711885d604a7a33e7bf769cd7a4042824a4aade45489b289bfcabb4344e175",
-      "inputDir": "/tmp/calc-smoke-in/19",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins",
       "issuerIds": [
         "IN:CIN:L29112PN1962PLC012276"
       ],
@@ -624,7 +624,7 @@
         }
       ],
       "inputDigest": "sha256:6bbf8ad018e56aaf76b2915d67d031e57240dd245562c87b8560a67472f62858",
-      "inputDir": "/tmp/calc-smoke-in/20",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens",
       "issuerIds": [
         "IN:CIN:L28920MH1957PLC010839"
       ],
@@ -652,7 +652,7 @@
         }
       ],
       "inputDigest": "sha256:ee189c50e39f169f34426ad8c6dd0c413ca2658defc33e058a6bdd2fa4d04456",
-      "inputDir": "/tmp/calc-smoke-in/21",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci",
       "issuerIds": [
         "IN:CIN:L70109TG1995PLC019116"
       ],
@@ -680,7 +680,7 @@
         }
       ],
       "inputDigest": "sha256:3f306bedf58869bff4f8c8898ef5177a58a6657c33cfd918f2bc2e7f841acd38",
-      "inputDir": "/tmp/calc-smoke-in/22",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici",
       "issuerIds": [
         "IN:EQISIN:INE0J1Y01017"
       ],
@@ -708,7 +708,7 @@
         }
       ],
       "inputDigest": "sha256:0c2b7b288ce8068db685e9f4c7c530fa12c2c2610fa5d3a7a9a13db63acc7013",
-      "inputDir": "/tmp/calc-smoke-in/23",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi",
       "issuerIds": [
         "IN:CIN:L67200MH2000PLC129408"
       ],
@@ -736,7 +736,7 @@
         }
       ],
       "inputDigest": "sha256:03b1ba381abd70d0b780a40c3231949a4bd2e6718eefda87613434b341e03bf1",
-      "inputDir": "/tmp/calc-smoke-in/24",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/cesc",
       "issuerIds": [
         "IN:CIN:L31901WB1978PLC031411"
       ],
@@ -764,7 +764,7 @@
         }
       ],
       "inputDigest": "sha256:f9ce4ec24124a851ff8c5cb749151e26f5819dc025d4ceac177d28c7398cbe52",
-      "inputDir": "/tmp/calc-smoke-in/25",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/jswenergy",
       "issuerIds": [
         "IN:CIN:L74999MH1994PLC077041"
       ],
@@ -792,7 +792,7 @@
         }
       ],
       "inputDigest": "sha256:d170d131fc6ea04d7d6a08d8e40b9c71541f31ac3f385b09fc5adb841058d762",
-      "inputDir": "/tmp/calc-smoke-in/26",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/torntpower",
       "issuerIds": [
         "IN:CIN:L31200GJ2004PLC044068"
       ],
@@ -820,7 +820,7 @@
         }
       ],
       "inputDigest": "sha256:f7a7a1655a241c11066532ce5d387f5433073a5b1e0c1d571d447fd9fd7395fa",
-      "inputDir": "/tmp/calc-smoke-in/27",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/nationalum",
       "issuerIds": [
         "IN:CIN:L27203OR1981GOI000920"
       ],
@@ -848,7 +848,7 @@
         }
       ],
       "inputDigest": "sha256:46eadae6c4ebe32e314313bed32cd78ccbcc47e6f149452df0ac33662cda7f7f",
-      "inputDir": "/tmp/calc-smoke-in/28",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/sail",
       "issuerIds": [
         "IN:CIN:L27109DL1973GOI006454"
       ],
@@ -876,7 +876,7 @@
         }
       ],
       "inputDigest": "sha256:5db61c417ff0817e6db5248adc47e25d344618c17381a6276b0cf54798427f6a",
-      "inputDir": "/tmp/calc-smoke-in/29",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/shreecem",
       "issuerIds": [
         "IN:CIN:L26943RJ1979PLC001935"
       ],
@@ -904,7 +904,7 @@
         }
       ],
       "inputDigest": "sha256:5541f372bea037a5efaadab2bf8895d204cc5192cb04ea045d1d193879aa6cc1",
-      "inputDir": "/tmp/calc-smoke-in/30",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/tatasteel",
       "issuerIds": [
         "IN:CIN:L27100MH1907PLC000260"
       ],
@@ -932,7 +932,7 @@
         }
       ],
       "inputDigest": "sha256:22794586263091fd9caa6677cc11fa9878a4b3039805971ceadd987573d534bb",
-      "inputDir": "/tmp/calc-smoke-in/31",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/ultracemco",
       "issuerIds": [
         "IN:CIN:L26940MH2000PLC128420"
       ],
@@ -960,7 +960,7 @@
         }
       ],
       "inputDigest": "sha256:276c124b8664ec99a3b201757be86a0bc71127285036e07c27d0cb4a386dca4d",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/vedl",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/vedl",
       "issuerIds": [
         "IN:CIN:L13209MH1965PLC291394"
       ],
@@ -988,7 +988,7 @@
         }
       ],
       "inputDigest": "sha256:a0eada8e038b5ba0fb2140a5b2e851a787120c8cb8cadffb11425db4bc38e00b",
-      "inputDir": "/tmp/calc-smoke-in/33",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/hdfcamc",
       "issuerIds": [
         "IN:CIN:L65991MH1999PLC123027"
       ],
@@ -1016,7 +1016,7 @@
         }
       ],
       "inputDigest": "sha256:42c81f70f72ea8cb6ed87a5cb4e0929afdcf819fc2ca42c81da768a53a2fa2bb",
-      "inputDir": "/tmp/calc-smoke-in/34",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/angelone",
       "issuerIds": [
         "IN:CIN:L67120MH1996PLC101709"
       ],
@@ -1044,7 +1044,7 @@
         }
       ],
       "inputDigest": "sha256:0f0aa90626633e59b41972735b026c91764f1b8ad4ab967c2f59407e816ac379",
-      "inputDir": "/tmp/calc-smoke-in/35",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/motilalofs",
       "issuerIds": [
         "IN:CIN:L67190MH2005PLC153397"
       ],
@@ -1072,7 +1072,7 @@
         }
       ],
       "inputDigest": "sha256:2e8ed88690725c358ec3c722e2d339f385666fb8bc3812a42b4b7ad584bc23f0",
-      "inputDir": "/tmp/calc-smoke-in/36",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/nuvama",
       "issuerIds": [
         "IN:CIN:L67110MH1993PLC344634"
       ],
@@ -1100,7 +1100,7 @@
         }
       ],
       "inputDigest": "sha256:4898d7edbbfd14032d59cc0a0fa03ce70d2a99629bfe2d031a05b6f960e0d870",
-      "inputDir": "/tmp/calc-smoke-in/37",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/axisamc",
       "issuerIds": [
         "IN:CIN:U65991MH2009PLC189558"
       ],
@@ -1128,7 +1128,7 @@
         }
       ],
       "inputDigest": "sha256:24411f39175faaf6eb1560cb47047572eb2b88abd10df292ecbcab6bed64757e",
-      "inputDir": "/tmp/calc-smoke-in/38",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/barodabnp",
       "issuerIds": [
         "IN:CIN:U65991MH2003PTC142972"
       ],
@@ -1156,7 +1156,7 @@
         }
       ],
       "inputDigest": "sha256:19426555885fdebd12b59dde1e8fcb6f362906e709c8711d4ffae39ad5b5c40e",
-      "inputDir": "/tmp/calc-smoke-in/39",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/kotakamc",
       "issuerIds": [
         "IN:CIN:U65991MH1994PLC080009"
       ],
@@ -1184,7 +1184,7 @@
         }
       ],
       "inputDigest": "sha256:0197505eb73977c9b2a500923fa5b39b43411edf985783c650d3228f28b99123",
-      "inputDir": "/tmp/calc-smoke-in/40",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/sundaramamc",
       "issuerIds": [
         "IN:CIN:U93090TN1996PLC034615"
       ],
@@ -1212,7 +1212,7 @@
         }
       ],
       "inputDigest": "sha256:1995dc47146aa288c2fdde5fbcbdb54f7ff89ae3c4906417fe4443e09b8360aa",
-      "inputDir": "/tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/tataamc",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/tataamc",
       "issuerIds": [
         "IN:CIN:U65990MH1994PTC077090"
       ],
@@ -1240,7 +1240,7 @@
         }
       ],
       "inputDigest": "sha256:8bd22833067702456847c185c20d526c19137fa1d7dd74844f2eebcae4f199e7",
-      "inputDir": "/tmp/calc-smoke-in/42",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/bhartiartl",
       "issuerIds": [
         "IN:CIN:L74899HR1995PLC095967"
       ],
@@ -1268,7 +1268,7 @@
         }
       ],
       "inputDigest": "sha256:a1a0d80c5e03fdf2d5bf76fa57a1d1a2eaf096c57518e8764a3e25fdf4588c56",
-      "inputDir": "/tmp/calc-smoke-in/43",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/idea",
       "issuerIds": [
         "IN:CIN:L32100GJ1996PLC030976"
       ],
@@ -1296,7 +1296,7 @@
         }
       ],
       "inputDigest": "sha256:8f82a32690296cfa1f0e5f3cf9531e663fd106a0b03a2d325b65ede9251600ec",
-      "inputDir": "/tmp/calc-smoke-in/44",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TELECOM-STAGING-2026-12-25/ingest-input/tatacomm",
       "issuerIds": [
         "IN:CIN:L64200MH1986PLC039266"
       ],
@@ -1324,7 +1324,7 @@
         }
       ],
       "inputDigest": "sha256:4b8597cf5afe48669f5db09516d4c813e5797f3ab5a476c3e8a08107979a17d1",
-      "inputDir": "/tmp/calc-smoke-in/45",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ongc",
       "issuerIds": [
         "IN:CIN:L74899DL1993GOI054155"
       ],
@@ -1352,7 +1352,7 @@
         }
       ],
       "inputDigest": "sha256:8017f9dacb20e556fabcb97d6bf1554991e53990571458bff15335e545ee0312",
-      "inputDir": "/tmp/calc-smoke-in/46",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/oil",
       "issuerIds": [
         "IN:CIN:L11101AS1959GOI001148"
       ],
@@ -1380,7 +1380,7 @@
         }
       ],
       "inputDigest": "sha256:df50a6efd93b38540bb02568c6b0ce1318115902c58c8f72118a53a7e6cee798",
-      "inputDir": "/tmp/calc-smoke-in/47",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-ENERGY-STAGING-2026-12-25/ingest-input/ioc",
       "issuerIds": [
         "IN:CIN:L23201MH1959GOI011388"
       ],
@@ -1408,7 +1408,7 @@
         }
       ],
       "inputDigest": "sha256:47f2efbf9dcb9838f1a88a02a756b2110ec580df56cbb1dca8b688f43934e4b2",
-      "inputDir": "/tmp/calc-smoke-in/48",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/hdfcbank",
       "issuerIds": [
         "IN:CIN:L65920MH1994PLC080618"
       ],
@@ -1436,7 +1436,7 @@
         }
       ],
       "inputDigest": "sha256:862c3359057f97a3d8d924b287aa75751cad271a91d42001bd6e63ef92fa47db",
-      "inputDir": "/tmp/calc-smoke-in/49",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/icicibank",
       "issuerIds": [
         "IN:CIN:L65190GJ1994PLC021012"
       ],
@@ -1464,7 +1464,7 @@
         }
       ],
       "inputDigest": "sha256:666d29e34021d0bc7e7dd4928c18045c95ce6c628a1d880a80b99fd7787d7f87",
-      "inputDir": "/tmp/calc-smoke-in/50",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/sbin",
       "issuerIds": [
         "IN:EQISIN:INE062A01020"
       ],
@@ -1492,7 +1492,7 @@
         }
       ],
       "inputDigest": "sha256:83e3ad3cc88c902b870d361e155542cf77e138cc859bdf76e85a5758c228e2e1",
-      "inputDir": "/tmp/calc-smoke-in/51",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-BANKING-STAGING-2026-12-25/ingest-input/aubank",
       "issuerIds": [
         "IN:CIN:L36911RJ1996PLC011381"
       ],
@@ -1520,7 +1520,7 @@
         }
       ],
       "inputDigest": "sha256:22cb30ff3ff8bf1ab7289dbdc673e8c052cede81db9521481fea99c599343278",
-      "inputDir": "/tmp/calc-smoke-in/52",
+      "inputDir": "/tmp/wt-fix/evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/rategain",
       "issuerIds": [
         "IN:CIN:L72900DL2012PLC244966"
       ],
@@ -1535,7 +1535,82 @@
   "provider": "operator-file-input",
   "quality": "good",
   "sourceRights": {
-    "basis": "operator-supplied input files read from /tmp/calc-smoke-in/00, /tmp/calc-smoke-in/01, /tmp/calc-smoke-in/02, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/chalet, /tmp/calc-smoke-in/04, /tmp/calc-smoke-in/05, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/indhotel, /tmp/calc-smoke-in/07, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/maruti, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/rohltd, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/sinclair, /tmp/calc-smoke-in/11, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/cipla, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/drreddy, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/lalpathlab, /tmp/calc-smoke-in/15, /tmp/calc-smoke-in/16, /tmp/calc-smoke-in/17, /tmp/calc-smoke-in/18, /tmp/calc-smoke-in/19, /tmp/calc-smoke-in/20, /tmp/calc-smoke-in/21, /tmp/calc-smoke-in/22, /tmp/calc-smoke-in/23, /tmp/calc-smoke-in/24, /tmp/calc-smoke-in/25, /tmp/calc-smoke-in/26, /tmp/calc-smoke-in/27, /tmp/calc-smoke-in/28, /tmp/calc-smoke-in/29, /tmp/calc-smoke-in/30, /tmp/calc-smoke-in/31, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/vedl, /tmp/calc-smoke-in/33, /tmp/calc-smoke-in/34, /tmp/calc-smoke-in/35, /tmp/calc-smoke-in/36, /tmp/calc-smoke-in/37, /tmp/calc-smoke-in/38, /tmp/calc-smoke-in/39, /tmp/calc-smoke-in/40, /tmp/wt-bf/evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/tataamc, /tmp/calc-smoke-in/42, /tmp/calc-smoke-in/43, /tmp/calc-smoke-in/44, /tmp/calc-smoke-in/45, /tmp/calc-smoke-in/46, /tmp/calc-smoke-in/47, /tmp/calc-smoke-in/48, /tmp/calc-smoke-in/49, /tmp/calc-smoke-in/50, /tmp/calc-smoke-in/51, /tmp/calc-smoke-in/52",
+    "authorizationReferences": [
+      {
+        "decision": "O3",
+        "decisionDate": "2026-12-26",
+        "independentSourceRightsVerification": "NOT_CLAIMED",
+        "inputDigests": [
+          "sha256:701e2d5c9c6b0794797a670378dacfa38ba9afd0b7d93e4f9f7c7f9a89856f11",
+          "sha256:ddb1794701d880689a534b93885a83acf351ea0fbfcb9d6bed27c2df7b5b7253",
+          "sha256:fed8663adb02513fad9e47a3c824db734069c4b92dda89429efde175ef179f65",
+          "sha256:c4760aac4a1ea573dbcb746e2dc69bd234305f4af15bbafc65284879d880dc1b",
+          "sha256:9bfde90559142d2e13db4bd73b936d98903eb9206e64bdbed70ba545b4e94858",
+          "sha256:460fb025d0f75fe761c345ce69a33d2425b67ebb3633c1dc89bd14626c1ce4c3",
+          "sha256:9922f7072cd1d299cbbd4d4b92d2ba97aa2cd40ca691e731f4ac6f8c52e30920",
+          "sha256:d44431244db81541ce694517af3900a3da007b23e1b280fcda8084fe652051ad",
+          "sha256:b86476e82784d595b530b19912974397f73bb3beae0b290d5ea0ad657c21de4d",
+          "sha256:90ea41b4ac6d6791d23512d00751adb826628c96fa1dcaf66a28feb7e20cbdde",
+          "sha256:1f51f32724e5cd5ff3d81a5ee855a1ac8ed2d7d13477663ab6f2299a07f144d6",
+          "sha256:d5c368af7ef311371a9afcb1c2d6d9b367442535f3040310a8e798d973fb0b6a",
+          "sha256:fc1c035722a96bf76b41972f087fdaaba6d0fc9d0437f7ef89e22a970748ab34",
+          "sha256:15ce4d8d4b9303e77ef3a5bf49689f81c97b6a6bae1ae115efcdcc59df87cf4a",
+          "sha256:44c4b9394f45c3f213cc0ca7ac4e1773e825a73baa3d9f5924fd3af6754494fa",
+          "sha256:256b66d95e95106aa158fca1c480cf8b4ee3e245d103cd146c40596fed491e58",
+          "sha256:c83be212e93251627de3756336f33f7e91158c3122876fc22286954f263f2b77",
+          "sha256:d11e48707d3ab4095333694c41f451c7d34f27e61487efa9b4ebee7fc749c9b8",
+          "sha256:38f8e5e5ee520cc2258f4fcf3df8c5b9a466a0ab2b418cb5ee7f908bdb03fbd2",
+          "sha256:a5711885d604a7a33e7bf769cd7a4042824a4aade45489b289bfcabb4344e175",
+          "sha256:6bbf8ad018e56aaf76b2915d67d031e57240dd245562c87b8560a67472f62858",
+          "sha256:ee189c50e39f169f34426ad8c6dd0c413ca2658defc33e058a6bdd2fa4d04456",
+          "sha256:3f306bedf58869bff4f8c8898ef5177a58a6657c33cfd918f2bc2e7f841acd38",
+          "sha256:0c2b7b288ce8068db685e9f4c7c530fa12c2c2610fa5d3a7a9a13db63acc7013",
+          "sha256:03b1ba381abd70d0b780a40c3231949a4bd2e6718eefda87613434b341e03bf1",
+          "sha256:f9ce4ec24124a851ff8c5cb749151e26f5819dc025d4ceac177d28c7398cbe52",
+          "sha256:d170d131fc6ea04d7d6a08d8e40b9c71541f31ac3f385b09fc5adb841058d762",
+          "sha256:f7a7a1655a241c11066532ce5d387f5433073a5b1e0c1d571d447fd9fd7395fa",
+          "sha256:46eadae6c4ebe32e314313bed32cd78ccbcc47e6f149452df0ac33662cda7f7f",
+          "sha256:5db61c417ff0817e6db5248adc47e25d344618c17381a6276b0cf54798427f6a",
+          "sha256:5541f372bea037a5efaadab2bf8895d204cc5192cb04ea045d1d193879aa6cc1",
+          "sha256:22794586263091fd9caa6677cc11fa9878a4b3039805971ceadd987573d534bb",
+          "sha256:276c124b8664ec99a3b201757be86a0bc71127285036e07c27d0cb4a386dca4d",
+          "sha256:a0eada8e038b5ba0fb2140a5b2e851a787120c8cb8cadffb11425db4bc38e00b",
+          "sha256:42c81f70f72ea8cb6ed87a5cb4e0929afdcf819fc2ca42c81da768a53a2fa2bb",
+          "sha256:0f0aa90626633e59b41972735b026c91764f1b8ad4ab967c2f59407e816ac379",
+          "sha256:2e8ed88690725c358ec3c722e2d339f385666fb8bc3812a42b4b7ad584bc23f0",
+          "sha256:4898d7edbbfd14032d59cc0a0fa03ce70d2a99629bfe2d031a05b6f960e0d870",
+          "sha256:24411f39175faaf6eb1560cb47047572eb2b88abd10df292ecbcab6bed64757e",
+          "sha256:19426555885fdebd12b59dde1e8fcb6f362906e709c8711d4ffae39ad5b5c40e",
+          "sha256:0197505eb73977c9b2a500923fa5b39b43411edf985783c650d3228f28b99123",
+          "sha256:1995dc47146aa288c2fdde5fbcbdb54f7ff89ae3c4906417fe4443e09b8360aa",
+          "sha256:8bd22833067702456847c185c20d526c19137fa1d7dd74844f2eebcae4f199e7",
+          "sha256:a1a0d80c5e03fdf2d5bf76fa57a1d1a2eaf096c57518e8764a3e25fdf4588c56",
+          "sha256:8f82a32690296cfa1f0e5f3cf9531e663fd106a0b03a2d325b65ede9251600ec",
+          "sha256:4b8597cf5afe48669f5db09516d4c813e5797f3ab5a476c3e8a08107979a17d1",
+          "sha256:8017f9dacb20e556fabcb97d6bf1554991e53990571458bff15335e545ee0312",
+          "sha256:df50a6efd93b38540bb02568c6b0ce1318115902c58c8f72118a53a7e6cee798",
+          "sha256:47f2efbf9dcb9838f1a88a02a756b2110ec580df56cbb1dca8b688f43934e4b2",
+          "sha256:862c3359057f97a3d8d924b287aa75751cad271a91d42001bd6e63ef92fa47db",
+          "sha256:666d29e34021d0bc7e7dd4928c18045c95ce6c628a1d880a80b99fd7787d7f87",
+          "sha256:83e3ad3cc88c902b870d361e155542cf77e138cc859bdf76e85a5758c228e2e1",
+          "sha256:22cb30ff3ff8bf1ab7289dbdc673e8c052cede81db9521481fea99c599343278"
+        ],
+        "instrument": "OPERATOR_DECLARATION",
+        "operativeText": "Personal-use operator declaration admitting the 10 backfilled annual-history bundles under `evidence/real-issuer/P3B-COMBINED-53-HISTORY-BACKFILL-2026-12-26/ingest-input/` together with the 43 unchanged bundles previously admitted under `P3B-COMBINED-53-SIGNED-CLEAN-2026-12-26`",
+        "record": "docs/integration/IID-O3-P3B-COMBINED-53-HISTORY-BACKFILL-PA-DECISION-2026-12-26.md",
+        "recordSha256": "f4f30353cce32034449cf508cd68101d78191c1a4513198198ebe1ab9be4de00",
+        "redistribution": "NOT_AUTHORISED",
+        "restrictions": [
+          "Local personal use only",
+          "Single user; local host only.",
+          "No commercial or production deployment.",
+          "No SaaS, multi-user, hosted or service-bureau use.",
+          "No redistribution",
+          "No re-licensing or transfer"
+        ]
+      }
+    ],
+    "basis": "operator’s declaration recorded as decision O3 of 2026-12-26 in docs/integration/IID-O3-P3B-COMBINED-53-HISTORY-BACKFILL-PA-DECISION-2026-12-26.md (sha256 f4f30353cce32034449cf508cd68101d78191c1a4513198198ebe1ab9be4de00), which admits 53 input bundle(s) of this dataset by digest",
     "note": "operator attestation over the operator’s own input files; not an independent verification of any third party’s terms",
     "state": "OPERATOR_ASSERTED"
   }
