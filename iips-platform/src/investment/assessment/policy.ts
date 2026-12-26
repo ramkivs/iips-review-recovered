@@ -207,6 +207,15 @@ export const VALUATION_POLICY = Object.freeze({
     EV_REVENUE: 4,
     PB_MIN: 0.6,
     PB_MAX: 6,
+    /** Capital Markets (AMCs): default Price-to-AUM fraction (4.5% of closing AUM). */
+    P_AUM_PCT: 0.045,
+    /** Utilities: bounds on justified EV / Regulated Asset Base multiple `(allowedRoE − g) / (CoE − g)`. */
+    RAB_MIN: 0.8,
+    RAB_MAX: 2.0,
+    /** Materials: cost-curve quartile multipliers for finite-life reserve NAV (1 = lowest cost, 4 = highest cost). */
+    NAV_COST_QUARTILE_MULT: Object.freeze([1.1, 1.0, 0.9, 0.8] as const),
+    NAV_RESERVE_LIFE_MIN_YEARS: 1,
+    NAV_RESERVE_LIFE_MAX_YEARS: 50,
   }),
 
   /** R-6.2: per-statement staleness thresholds, in days past period end. */
