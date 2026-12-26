@@ -1,0 +1,62 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T08:31:49Z",
+    "sector":  "Consumer",
+    "branch":  "evidence/consumer-invcov-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "a327f59f2a1538d99c03d9fb14a9ad61a2904bdf",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Consumer",
+    "manifestFile":  "evidence/real-issuer/W11-EV-CONSUMER-INVCOV-INTAKE/Consumer_manifest.csv",
+    "objectCount":  3,
+    "totalBytes":  517077,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "BhavCopy_NSE_CM_20240328.csv.zip",
+                      "path":  "evidence/real-issuer/W11-EV-CONSUMER-INVCOV-INTAKE/raw/BhavCopy_NSE_CM_20240328.csv.zip",
+                      "bytes":  154702,
+                      "sha256":  "d4c35cb719653aa03d14b45a51bee3bc92a447e63db2e8af93a12de35f1a0189",
+                      "gitBlob":  "52719bd55548c56689db8ef7311a102ec8b14815",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "ZIP(PK)",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "BhavCopy_NSE_CM_20250328.csv.zip",
+                      "path":  "evidence/real-issuer/W11-EV-CONSUMER-INVCOV-INTAKE/raw/BhavCopy_NSE_CM_20250328.csv.zip",
+                      "bytes":  170152,
+                      "sha256":  "410d265f4a8deaf43151dce73a4812afc7a4358b2561af0098bfb506edd8dbd9",
+                      "gitBlob":  "b1521871886f8039c18823313131e86175cfca4e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "ZIP(PK)",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "BhavCopy_NSE_CM_20260330.csv.zip",
+                      "path":  "evidence/real-issuer/W11-EV-CONSUMER-INVCOV-INTAKE/raw/BhavCopy_NSE_CM_20260330.csv.zip",
+                      "bytes":  192223,
+                      "sha256":  "8dc55f1ff96817c4d7d328abd83bdb08bcf8378f5582318e07b5bf43f2ffc0ca",
+                      "gitBlob":  "cb288b5cf041ad1d57374b7801d6d311fd123590",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "ZIP(PK)",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
