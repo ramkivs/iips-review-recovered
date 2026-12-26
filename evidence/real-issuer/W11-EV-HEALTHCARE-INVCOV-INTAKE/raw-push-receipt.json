@@ -1,0 +1,337 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T08:32:41Z",
+    "sector":  "Healthcare",
+    "branch":  "evidence/healthcare-invcov-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "a327f59f2a1538d99c03d9fb14a9ad61a2904bdf",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Healthcare",
+    "manifestFile":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/Healthcare_manifest.csv",
+    "objectCount":  27,
+    "totalBytes":  169261416,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  1,
+    "skippedManifestCount":  1,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+                              {
+                                  "file":  "APOLLOHOSP_FY25_PPT_APOLLOHOSP_30062025204818_Investor_presentation_30062025.pdf",
+                                  "duplicateOf":  "APOLLOHOSP_FY25_PPT_APOLLOHOSP_30062025204642_Investor_presentation_30062025.pdf",
+                                  "sha256":  "24d36febfddb5645f2045b6d847b56ad9fa994ff4d22621b012fac35ccfee03f",
+                                  "bytes":  3016355
+                              }
+                          ],
+    "skippedManifestEntries":  [
+                                   {
+                                       "status":  "NOT_FOUND",
+                                       "issuer":  "DRREDDY",
+                                       "period":  "FY24",
+                                       "file":  "",
+                                       "note":  "No matching NSE filing; check by hand"
+                                   }
+                               ],
+    "files":  [
+                  {
+                      "file":  "APOLLOHOSP_FY24_AR_AR_24870_APOLLOHOSP_2023_2024_08082024153312.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY24_AR_AR_24870_APOLLOHOSP_2023_2024_08082024153312.pdf",
+                      "bytes":  26399670,
+                      "sha256":  "aff4402619cdfdd90d1bff26b2834a39c0ad10b650e8c578392a266b6e02c474",
+                      "gitBlob":  "738e6f6e0b6a6fef9dff35dfc8c3eba0c87ba735",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY24_PPT_APOLLOHOSP_26042024181452_SE_Investor_Presentation_1.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY24_PPT_APOLLOHOSP_26042024181452_SE_Investor_Presentation_1.pdf",
+                      "bytes":  1716695,
+                      "sha256":  "92b0a18d992c5efd0d84cb3c98e7fb9c5d6e0368e8b23f8cd936861b539f8f54",
+                      "gitBlob":  "e2d3b43961977728d72ea3b5269ab47865c77d36",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY24_PPT_APOLLOHOSP_30052024193922_investor_presentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY24_PPT_APOLLOHOSP_30052024193922_investor_presentation.pdf",
+                      "bytes":  2557999,
+                      "sha256":  "42475411a4a350b2d6b45882c422e318e399f54aa1c9af57cc8c2235ac49d79e",
+                      "gitBlob":  "dd3b45e3fd88a7551edbe287111d6860307bd2e7",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY25_AR_AR_27311_APOLLOHOSP_2024_2025_A_06082025194352.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY25_AR_AR_27311_APOLLOHOSP_2024_2025_A_06082025194352.pdf",
+                      "bytes":  8981703,
+                      "sha256":  "bf36ab517116c65096189c323b871efe3cdffba47d4187257be94513eeb2efa5",
+                      "gitBlob":  "b3db156a5d20248f38a2f063d7ffe297f0c52590",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY25_PPT_APOLLOHOSP_30052025192041_SE_Investor_presentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY25_PPT_APOLLOHOSP_30052025192041_SE_Investor_presentation.pdf",
+                      "bytes":  3691746,
+                      "sha256":  "a980dcd6db9682a461b90b3e237b08f3e5b8e0755265aad074b4e3067c86e7c4",
+                      "gitBlob":  "c4d8bb25e0a17286db991e24550029122897923d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY25_PPT_APOLLOHOSP_30062025204642_Investor_presentation_30062025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY25_PPT_APOLLOHOSP_30062025204642_Investor_presentation_30062025.pdf",
+                      "bytes":  3016355,
+                      "sha256":  "24d36febfddb5645f2045b6d847b56ad9fa994ff4d22621b012fac35ccfee03f",
+                      "gitBlob":  "5bbb0672b722d73a7fee0b0bd135112ea8011f33",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.5",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY25_PPT_APOLLOHOSP_31052025162311_SE_let_investor_presentation_revised.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY25_PPT_APOLLOHOSP_31052025162311_SE_let_investor_presentation_revised.pdf",
+                      "bytes":  3704458,
+                      "sha256":  "c063a1c4d8b3d7aa925c577ee5c7022521acff202106915ba761133b1c443636",
+                      "gitBlob":  "571443579366f225ea6fd56491821c392deb9eb5",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY26_AR_AR_30122_APOLLOHOSP_2025_2026_A_16882027_01082026125310.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY26_AR_AR_30122_APOLLOHOSP_2025_2026_A_16882027_01082026125310.pdf",
+                      "bytes":  16882027,
+                      "sha256":  "3a0accbe0987bdb0ec001f6660cb583fe3404862971945a6ae03b673587e286f",
+                      "gitBlob":  "14793a81b3e4d2d447abf5348576bed4b0d16285",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY26_AR_AR_30779_APOLLOHOSP_2025_2026_U_16736806_28082026154612.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY26_AR_AR_30779_APOLLOHOSP_2025_2026_U_16736806_28082026154612.pdf",
+                      "bytes":  3833856,
+                      "sha256":  "4d4d7249c4e972747926449935cf3707ca781273a97639dcdfd196166710f2e6",
+                      "gitBlob":  "15c79363fd1db753243764f993e7974aaea192e9",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "APOLLOHOSP_FY26_PPT_APOLLOHOSP_20052026185414_SE_investors_presentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/APOLLOHOSP_FY26_PPT_APOLLOHOSP_20052026185414_SE_investors_presentation.pdf",
+                      "bytes":  3882527,
+                      "sha256":  "4baebbfa208879cdadd10384c0d300fa3c2c0a326b814399432a6ef83835113a",
+                      "gitBlob":  "4b6f2aef73719844911d73cc6bb53bb04e0e474b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "CIPLA_FY24_AR_AR_24682_CIPLA_2023_2024_2607202421292.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/CIPLA_FY24_AR_AR_24682_CIPLA_2023_2024_2607202421292.pdf",
+                      "bytes":  13910679,
+                      "sha256":  "4519ab15e6b23c4488c762f6eeddee917aabcacfeacc0cc919bffbdff87a44e1",
+                      "gitBlob":  "8c46d4d1d8e93f9d6b6d434d602c910ecc96518e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "CIPLA_FY24_PPT_CIPLA_10052024144339_InvestorPresentation10May2024signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/CIPLA_FY24_PPT_CIPLA_10052024144339_InvestorPresentation10May2024signed.pdf",
+                      "bytes":  1308345,
+                      "sha256":  "ee41d358f5600544d843866d3aa78145f61e447216de0934fd634847b7240b8a",
+                      "gitBlob":  "a2f058b843fc4a6992acb96dec5bc41820d45e95",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "DRREDDY_FY24_AR_AR_24273_DRREDDY_2023_2024_02072024194727.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/DRREDDY_FY24_AR_AR_24273_DRREDDY_2023_2024_02072024194727.pdf",
+                      "bytes":  17362010,
+                      "sha256":  "145796344ae7463ea48d570b1dc74d4208827a3342cde17de1939b7c2f871935",
+                      "gitBlob":  "b2109abf2e53050c56312a946c06a1fec82da598",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY24_AR_AR_24081_LALPATHLAB_2023_2024_04062024173855.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY24_AR_AR_24081_LALPATHLAB_2023_2024_04062024173855.pdf",
+                      "bytes":  12090960,
+                      "sha256":  "60e41eaca0bf680a180bab207d82b4aa2065eb10f3534670da277b8af9a26984",
+                      "gitBlob":  "9cd4939abfbace0efda135bb45d307a9d6bbd888",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY24_PPT_LALPATHLAB_10052024141358_FINALinvestorPre.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY24_PPT_LALPATHLAB_10052024141358_FINALinvestorPre.pdf",
+                      "bytes":  1715373,
+                      "sha256":  "0beb8600efda24d0c5cc751a86e098f1b6fa7b82dbf7682e544f92af147538d0",
+                      "gitBlob":  "55a6d20ac94de3f7594267d7ef30a88b63fb40fa",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY24_PPT_LALPATHLAB_10052024150310_RevisedInvPre.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY24_PPT_LALPATHLAB_10052024150310_RevisedInvPre.pdf",
+                      "bytes":  1508347,
+                      "sha256":  "65026cbb9320ceba7ac48f6c6d54a3a657e358964846b7668f5b3957c60fcd33",
+                      "gitBlob":  "39ba8dd9bef7cfad6b563e87ceda373d69fab37b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY24_PPT_LALPATHLAB_20052024132128_FinalCorpPresentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY24_PPT_LALPATHLAB_20052024132128_FinalCorpPresentation.pdf",
+                      "bytes":  1749577,
+                      "sha256":  "1b3390a3e1b9e037a5e49ff7ef53f28d557016ca01f1e41bdbce8347f10f6697",
+                      "gitBlob":  "c00eb0516f4e71a865eb337d2188df97fe8a3474",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY26_AR_AR_29512_LALPATHLAB_2025_2026_A_9747946_01072026131228.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY26_AR_AR_29512_LALPATHLAB_2025_2026_A_9747946_01072026131228.pdf",
+                      "bytes":  9747946,
+                      "sha256":  "4a85a8bccc9c147e84d7554b103a0f5020ab8ca77829b7faa9baa615f1720020",
+                      "gitBlob":  "da5be48cc341e38f3c2107525a72914022ac7dff",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "LALPATHLAB_FY26_PPT_LALPATHLAB_30042026160838_investorpresentation30042026.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/LALPATHLAB_FY26_PPT_LALPATHLAB_30042026160838_investorpresentation30042026.pdf",
+                      "bytes":  1945504,
+                      "sha256":  "a925ac26684f80057b7ee275229519966382ec65a1df7c83c90dfaf2f3880162",
+                      "gitBlob":  "f14366a9574cc9159203f78e4daea4cde0277c72",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY24_AR_AR_25159_MAXHEALTH_2023_2024_26082024234252.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY24_AR_AR_25159_MAXHEALTH_2023_2024_26082024234252.pdf",
+                      "bytes":  14787897,
+                      "sha256":  "747dd584dc13d6f6f891bca0b8f1ab4df1977b28f7639907ca9b0002734208a7",
+                      "gitBlob":  "41f868f327a50b007aa2ca975f4e9cce12a521ef",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY24_PPT_MAXHEALTH_22052024151400_SE_Intimation_Press_Release_Earnings_Update.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY24_PPT_MAXHEALTH_22052024151400_SE_Intimation_Press_Release_Earnings_Update.pdf",
+                      "bytes":  2606879,
+                      "sha256":  "f460d99d530a7bc96bc7c276b9ce62c066bea4ef623ef9630881347666141f1e",
+                      "gitBlob":  "b933a127fed006e66b8b0109e8b33ab1470903f8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY24_PPT_MAXHEALTH_28052024203552_SE_Schedule_of_Investor_Conference.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY24_PPT_MAXHEALTH_28052024203552_SE_Schedule_of_Investor_Conference.pdf",
+                      "bytes":  2328434,
+                      "sha256":  "ba98378a2d1aa28c74e4f90a74af024deaaf60d733a0c4d3a67337d03f2ef23c",
+                      "gitBlob":  "0ad80cee464b5ccceb3e256e10f797474c78be48",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY25_AR_AR_26742_MAXHEALTH_2024_2025_A_04072025211500.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY25_AR_AR_26742_MAXHEALTH_2024_2025_A_04072025211500.pdf",
+                      "bytes":  3407872,
+                      "sha256":  "47bd401b80ae8a597317f31f180877f27787467f8b361dddecff3c8dba34717c",
+                      "gitBlob":  "07607125b1d40b0eb9c86c0ea040188e37edc5fd",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY25_PPT_MAXHEALTH_20052025150023_SE_Intimation_Press_Release_and_Earnings_Update.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY25_PPT_MAXHEALTH_20052025150023_SE_Intimation_Press_Release_and_Earnings_Update.pdf",
+                      "bytes":  1642414,
+                      "sha256":  "ce9ff8e6d2a862c2b12ad6ea46a84d37b30fb1ab8f1d0ab235d0f1a561f996da",
+                      "gitBlob":  "71965db82fb8172372b5412c9d67202a3d9142f0",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY25_PPT_MAXHEALTH_31052025185823_SE_Intimation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY25_PPT_MAXHEALTH_31052025185823_SE_Intimation.pdf",
+                      "bytes":  3093861,
+                      "sha256":  "e95433b26de21ec261bd9809c85a3fef00daab1bdd5b62fcfc5a9d7df402412e",
+                      "gitBlob":  "4b1d38246199a280658144fb3c7aafa0813aecb6",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY26_PPT_MAXHEALTH_21052026163255_SE_Intimation_Final.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY26_PPT_MAXHEALTH_21052026163255_SE_Intimation_Final.pdf",
+                      "bytes":  2389495,
+                      "sha256":  "2be1e7e745aff36caf99596b0a5ea9023b49094ab463f9fd31ecba3e821ffc70",
+                      "gitBlob":  "a9be328eb236d4d093f9b33d80ac2fba84093db1",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "MAXHEALTH_FY26_PPT_MAXHEALTH_26052026230705_SE_Intimation_Investor_Presentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-HEALTHCARE-INVCOV-INTAKE/raw/MAXHEALTH_FY26_PPT_MAXHEALTH_26052026230705_SE_Intimation_Investor_Presentation.pdf",
+                      "bytes":  2998787,
+                      "sha256":  "7c9eb3bba89cddfc1848d4074a24ed5566a60bf5ddb41cc8b44f286581cf21d1",
+                      "gitBlob":  "518702a218c0255e3ba7b57c7894c7aea1dd281f",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
