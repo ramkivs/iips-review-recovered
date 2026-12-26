@@ -58,6 +58,8 @@ param(
 
     [string]$Remote = 'origin',
 
+    [string]$Subdir = '',
+
     [string]$BranchPrefix = 'evidence/',
 
     [string]$BranchSuffix = '-invcov-raw',
@@ -233,17 +235,37 @@ function Get-BlobVerification {
 function Find-SectorManifest {
     param(
         [string]$SectorDir,
+        [string]$SectorBaseDir,
         [string]$RootPath,
-        [string]$SectorName
+        [string]$SectorName,
+        [string]$SubdirName = ''
     )
-    $candidates = @(
-        (Join-Path $SectorDir "${SectorName}_manifest.csv"),
-        (Join-Path $SectorDir 'manifest.csv'),
-        (Join-Path $RootPath "${SectorName}_manifest.csv")
-    )
-    foreach ($c in $candidates) {
+    $candidates = New-Object System.Collections.Generic.List[string]
+    if (-not [string]::IsNullOrWhiteSpace($SubdirName)) {
+        $searchDirs = @($SectorDir, $SectorBaseDir, $RootPath) | Select-Object -Unique
+        foreach ($d in $searchDirs) {
+            $candidates.Add((Join-Path $d "${SubdirName}_${SectorName}_All_manifest.csv"))
+            $candidates.Add((Join-Path $d "${SubdirName}_${SectorName}_manifest.csv"))
+            $candidates.Add((Join-Path $d "${SectorName}_${SubdirName}_manifest.csv"))
+        }
+    }
+    $candidates.Add((Join-Path $SectorDir "${SectorName}_manifest.csv"))
+    $candidates.Add((Join-Path $SectorDir 'manifest.csv'))
+    $candidates.Add((Join-Path $RootPath "${SectorName}_manifest.csv"))
+    foreach ($c in $candidates.ToArray()) {
         if (Test-Path -LiteralPath $c -PathType Leaf) {
             return (Get-Item -LiteralPath $c).FullName
+        }
+    }
+    if (-not [string]::IsNullOrWhiteSpace($SubdirName)) {
+        foreach ($d in @($SectorDir, $SectorBaseDir, $RootPath)) {
+            $pat = Get-ChildItem -LiteralPath $d -File -Filter "*${SectorName}*manifest.csv" -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -like "*${SubdirName}*" } |
+                Sort-Object Name |
+                Select-Object -First 1
+            if ($null -ne $pat) {
+                return $pat.FullName
+            }
         }
     }
     $anyManifest = Get-ChildItem -LiteralPath $SectorDir -File -Filter '*_manifest.csv' -ErrorAction SilentlyContinue |
@@ -284,21 +306,32 @@ function Push-OneSector {
         [string]$BaseMainCommit
     )
 
-    $sectorDir = Join-Path $ResolvedRoot $SectorName
+    $sectorBaseDir = Join-Path $ResolvedRoot $SectorName
+    if (-not (Test-Path -LiteralPath $sectorBaseDir -PathType Container)) {
+        throw "Sector folder not found: $sectorBaseDir"
+    }
+    $sectorBaseDir = (Get-Item -LiteralPath $sectorBaseDir).FullName
+    $hasSubdir = -not [string]::IsNullOrWhiteSpace($Subdir)
+    $sectorDir = if ($hasSubdir) { Join-Path $sectorBaseDir $Subdir } else { $sectorBaseDir }
     if (-not (Test-Path -LiteralPath $sectorDir -PathType Container)) {
-        throw "Sector folder not found: $sectorDir"
+        throw "Folder not found: $sectorDir"
     }
     $sectorDir = (Get-Item -LiteralPath $sectorDir).FullName
 
     $slug = ConvertTo-Slug -Name $SectorName
     $upperTag = ($SectorName.ToUpperInvariant() -replace '[^A-Z0-9]+', '_').Trim('_')
+    $subSlug = if ($hasSubdir) { ConvertTo-Slug -Name $Subdir } else { '' }
+    $subUpper = if ($hasSubdir) { ($Subdir.ToUpperInvariant() -replace '[^A-Z0-9]+', '_').Trim('_') } else { '' }
+    $effectiveSuffix = if ($hasSubdir -and $BranchSuffix -eq '-invcov-raw') { "-${subSlug}-raw" } else { $BranchSuffix }
     $targetBranch = if (-not [string]::IsNullOrWhiteSpace($BranchName)) {
         $BranchName
     } else {
-        "${BranchPrefix}${slug}${BranchSuffix}"
+        "${BranchPrefix}${slug}${effectiveSuffix}"
     }
     $rawSubpath = if (-not [string]::IsNullOrWhiteSpace($TargetSubpath)) {
         ($TargetSubpath -replace '\\', '/').Trim('/')
+    } elseif ($hasSubdir) {
+        "evidence/real-issuer/W11-EV-${upperTag}-${subUpper}-INTAKE/raw"
     } else {
         "evidence/real-issuer/W11-EV-${upperTag}-INVCOV-INTAKE/raw"
     }
@@ -309,7 +342,7 @@ function Push-OneSector {
 
     Write-Host ""
     Write-Host "=================================================================" -ForegroundColor Cyan
-    Write-Host "Sector       : $SectorName"
+    Write-Host "Sector       : $(if ($hasSubdir) { "$SectorName\$Subdir" } else { $SectorName })"
     Write-Host "Folder       : $sectorDir"
     Write-Host "Branch       : $targetBranch  (orphan, remote: $Remote)"
     Write-Host "Target path  : $rawSubpath/"
@@ -327,7 +360,7 @@ function Push-OneSector {
     }
 
     # Load manifest CSV if available (handles BOM + CRLF seamlessly in PowerShell).
-    $manifestPath = Find-SectorManifest -SectorDir $sectorDir -RootPath $ResolvedRoot -SectorName $SectorName
+    $manifestPath = Find-SectorManifest -SectorDir $sectorDir -SectorBaseDir $sectorBaseDir -RootPath $ResolvedRoot -SectorName $SectorName -SubdirName $Subdir
     $manifestByFile = @{}
     $skippedManifestEntries = New-Object System.Collections.Generic.List[object]
     $manifestMissingDownloaded = New-Object System.Collections.Generic.List[string]
@@ -343,7 +376,7 @@ function Push-OneSector {
             $periodCol = if ($row.PSObject.Properties['Period']) { [string]$row.Period } else { '' }
             $noteCol = if ($row.PSObject.Properties['Note']) { [string]$row.Note } else { '' }
 
-            if ([string]::IsNullOrWhiteSpace($fileCol) -or $status -in @('NOT_FOUND', 'MANUAL', 'SKIPPED')) {
+            if ([string]::IsNullOrWhiteSpace($fileCol) -or $status -in @('NOT_FOUND', 'MANUAL', 'SKIPPED', 'FAILED')) {
                 $skippedManifestEntries.Add([pscustomobject]@{
                     status = $status
                     issuer = $issuerCol
@@ -473,7 +506,7 @@ function Push-OneSector {
 
     Write-Host ("Files staged : {0} unique ({1:N2} MB)" -f $selected.Count, ($totalBytes / 1MB))
     Write-Host ("Duplicates   : {0} skipped" -f $skippedDuplicates.Count)
-    Write-Host ("Manifest skip: {0} NOT_FOUND/MANUAL/blank" -f $skippedManifestEntries.Count)
+    Write-Host ("Manifest skip: {0} NOT_FOUND/MANUAL/FAILED/SKIPPED/blank" -f $skippedManifestEntries.Count)
     if ($manifestMissingDownloaded.Count -gt 0) {
         Write-Warning "Manifest lists $($manifestMissingDownloaded.Count) downloaded file(s) not found on disk:"
         foreach ($m in ($manifestMissingDownloaded | Select-Object -First 10)) {
