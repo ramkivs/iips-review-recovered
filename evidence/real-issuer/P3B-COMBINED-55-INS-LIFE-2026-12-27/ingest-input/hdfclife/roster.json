@@ -1,0 +1,40 @@
+{
+  "_identityResolution": {
+    "cinEvidence": "INS-HDFCLIFE-FY24/FY25/FY26.pdf cover/notices/financial statements: L65110MH2000PLC128245",
+    "isinEvidence": "4/4 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-24): INE795G01014"
+  },
+  "_notes": "FY24 Form A-BS/PL/RA/R&P reported in INR '000 (converted /1e4 -> CRORE); FY25-FY26 reported in INR Lakh (converted /1e2 -> CRORE). Schedule 7 Borrowings are unsecured IRDAI-compliant NCDs with Nil due within 12 months -> LONG_TERM_BORROWINGS. FY24 Receipts & Payments reports a net income tax refund inflow of INR 1,394.87 Cr (p.319); INCOME_TAX_PAID is left blank for FY24 because the V5 schema enforces POSITIVE_MAGNITUDE. IM_COMBINED_RATIO unpublished for life insurer. IM_PERSISTENCY held back pending PA basis ruling.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L65110MH2000PLC128245",
+      "legalName": "HDFC Life Insurance Company Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Insurance",
+      "subSegment": "life",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE795G01014",
+      "issuerId": "IN:CIN:L65110MH2000PLC128245",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "Admitted from verified custody AR PDFs (evidence/insurance-life-intake-raw@e4e21e7f) and NSE Bhavcopy closes."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:HDFCLIFE:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE795G01014",
+      "issuerId": "IN:CIN:L65110MH2000PLC128245",
+      "exchange": "NSE",
+      "symbol": "HDFCLIFE",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

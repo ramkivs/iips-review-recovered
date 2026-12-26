@@ -1,0 +1,26 @@
+{
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:4604a5f0c884b181b2850d4fc9ca0cf7eecbcdf2eb9610a0e03d2051822897cb",
+  "contentDigest": "sha256:4604a5f0c884b181b2850d4fc9ca0cf7eecbcdf2eb9610a0e03d2051822897cb",
+  "coverage": {
+    "annualPeriods": 175,
+    "corporateActions": 2,
+    "earliestPeriodEnd": "2022-03-31",
+    "issuers": 55,
+    "latestPeriodEnd": "2026-09-30",
+    "listings": 52,
+    "operatingMetricRecords": 331,
+    "prices": 186,
+    "quarterlyPeriods": 5,
+    "securities": 50
+  },
+  "issuersWithThreePlusAnnual": 55,
+  "totalIssuers": 55,
+  "verifyResult": "PASS",
+  "verifyPassed": 29,
+  "verifyFailed": 0,
+  "addedBundles": {
+    "hdfclife": "sha256:d624646790dbb12127fa744c2216526327f8c637947aa120edcfebd74bc331b1",
+    "sbilife": "sha256:e891f97d410cc0ce2e1f767ceac98606aa6db318ba07457893261e5155992173"
+  }
+}
