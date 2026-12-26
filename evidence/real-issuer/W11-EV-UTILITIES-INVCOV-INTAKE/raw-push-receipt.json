@@ -1,0 +1,239 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T08:36:57Z",
+    "sector":  "Utilities",
+    "branch":  "evidence/utilities-invcov-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "a327f59f2a1538d99c03d9fb14a9ad61a2904bdf",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Utilities",
+    "manifestFile":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/Utilities_manifest.csv",
+    "objectCount":  16,
+    "totalBytes":  138733635,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  5,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+                                   {
+                                       "status":  "NOT_FOUND",
+                                       "issuer":  "CESC",
+                                       "period":  "FY25",
+                                       "file":  "",
+                                       "note":  "No matching NSE filing; check by hand"
+                                   },
+                                   {
+                                       "status":  "NOT_FOUND",
+                                       "issuer":  "CESC",
+                                       "period":  "FY26",
+                                       "file":  "",
+                                       "note":  "No matching NSE filing; check by hand"
+                                   },
+                                   {
+                                       "status":  "MANUAL",
+                                       "issuer":  "CESC",
+                                       "period":  "FY24-FY26",
+                                       "file":  "",
+                                       "note":  "WBERC tariff order"
+                                   },
+                                   {
+                                       "status":  "MANUAL",
+                                       "issuer":  "TORNTPOWER",
+                                       "period":  "FY25-FY26",
+                                       "file":  "",
+                                       "note":  "GERC tariff order"
+                                   },
+                                   {
+                                       "status":  "MANUAL",
+                                       "issuer":  "CESC, TORNTPOWER",
+                                       "period":  "FY24-FY26",
+                                       "file":  "",
+                                       "note":  "WBERC / GERC reliability filing (SAIDI)"
+                                   }
+                               ],
+    "files":  [
+                  {
+                      "file":  "CESC_FY24_AR_AR_24692_CESC_2023_2024_27072024215323.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/CESC_FY24_AR_AR_24692_CESC_2023_2024_27072024215323.pdf",
+                      "bytes":  7972249,
+                      "sha256":  "f240b108f1ae4ba985e40877633c35da89f80c64a9756e3daab0a117c59ad7d9",
+                      "gitBlob":  "fc2d2e8fbe3162fc180d7379c35e9e0dc5f3cf90",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "CESC_FY24_PPT_CESC_24052024154219_1.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/CESC_FY24_PPT_CESC_24052024154219_1.pdf",
+                      "bytes":  2718040,
+                      "sha256":  "128b400af4ab249d4ac3c49e1c6143c4a970c91983c814673a442f6dc9cde190",
+                      "gitBlob":  "8585c5d632c56082df4fc8a390b87195e02fabd5",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "CESC_FY25_AR_AR_27448_CESC_2024_2025_A_14082025185050.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/CESC_FY25_AR_AR_27448_CESC_2024_2025_A_14082025185050.pdf",
+                      "bytes":  2883584,
+                      "sha256":  "7da1140521d48c072d74ced0bf1096521771e7b72ce3415372ed071c93a43514",
+                      "gitBlob":  "705c5fe3cef61329815e6681897524f778a268c8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "CESC_FY26_AR_AR_30366_CESC_2025_2026_A_5329039_15082026002214.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/CESC_FY26_AR_AR_30366_CESC_2025_2026_A_5329039_15082026002214.pdf",
+                      "bytes":  5329039,
+                      "sha256":  "4965c808ec9aaa591529bab8325035b9ffb07528fcb08d359a67989fe6803870",
+                      "gitBlob":  "8614ba54c06a10e6ddf3d88106100f78cfa989e8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY24_AR_AR_24123_JSWENERGY_2023_2024_12062024223642.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY24_AR_AR_24123_JSWENERGY_2023_2024_12062024223642.pdf",
+                      "bytes":  15826508,
+                      "sha256":  "5b4668e6946d732eb9c98ad04b12ec324d9c1c985f1ea2d2d684f7689b472461",
+                      "gitBlob":  "2be43704e88da21b9da438a1d59e4ee96a842ce6",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY24_PPT_JSWENERGY_07052024180613_InvestorPPTforfilingsigned.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY24_PPT_JSWENERGY_07052024180613_InvestorPPTforfilingsigned.pdf",
+                      "bytes":  19156904,
+                      "sha256":  "d1dd1c77e00b48d78693588f30d1a923669fe2334f8a8c685c129275a87f95c1",
+                      "gitBlob":  "a6974c9b3f76c9f3bc375c95a8cb8cd07bcd8112",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY25_AR_AR_26573_JSWENERGY_2024_2025_A_19062025000307.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY25_AR_AR_26573_JSWENERGY_2024_2025_A_19062025000307.pdf",
+                      "bytes":  16989558,
+                      "sha256":  "92fd2679c9efaed2c3f6d2257f06f80ceedc26060d230fbabccd8be850c5664c",
+                      "gitBlob":  "a266612ac9f59612594761b7f68d00b55d802eba",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY25_PPT_RITESHJSWEL_15052025183257_InvestorPPTforsignfinal.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY25_PPT_RITESHJSWEL_15052025183257_InvestorPPTforsignfinal.pdf",
+                      "bytes":  9084871,
+                      "sha256":  "21eba03978bbaff9bad524ef81b2f58f1f013d7b722bfa2fa3390732408647ba",
+                      "gitBlob":  "6507879838c85989a9295047864928d1147d0d5b",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY26_AR_AR_29400_JSWENERGY_2025_2026_A_16735826_16062026235243.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY26_AR_AR_29400_JSWENERGY_2025_2026_A_16735826_16062026235243.pdf",
+                      "bytes":  16735826,
+                      "sha256":  "9813c001c517186340ee8df981c1b51e7b08d2a9ebb8263706c8db3d8556a9ec",
+                      "gitBlob":  "fa014fb8a5ebaefb496cd018187d4e013b31f314",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY26_PPT_KRUTIKAJSWEL_11052026155241_JSWELInverstorpresentationcombine.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY26_PPT_KRUTIKAJSWEL_11052026155241_JSWELInverstorpresentationcombine.pdf",
+                      "bytes":  5098813,
+                      "sha256":  "bac922378e61103648889b32b215d92cf01a41c56073ceab3b0cda0404aa23ca",
+                      "gitBlob":  "2a86111105daca1de4c733e20924544544ce3fa8",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "JSWENERGY_FY26_PPT_KRUTIKAJSWEL_20052026102433_Lettertobsensecorporatepresentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/JSWENERGY_FY26_PPT_KRUTIKAJSWEL_20052026102433_Lettertobsensecorporatepresentation.pdf",
+                      "bytes":  5128379,
+                      "sha256":  "055426f156032d851a7b39b8a1b70331123bea5b85838dabb1c4eb5383b285b7",
+                      "gitBlob":  "648d26b3f3b0d0cf521b2b882801aa312699eb1d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TORNTPOWER_FY24_AR_AR_24323_TORNTPOWER_2023_2024_05072024162822.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/TORNTPOWER_FY24_AR_AR_24323_TORNTPOWER_2023_2024_05072024162822.pdf",
+                      "bytes":  6856714,
+                      "sha256":  "06321cd804dcdc8c0ceec07e9d68f8891ed99a188efa0277e777575ea38ee51d",
+                      "gitBlob":  "a94141d57f5e6e19a2c64544a7db2f0afc8f8145",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TORNTPOWER_FY25_AR_AR_26840_TORNTPOWER_2024_2025_A_10072025192346.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/TORNTPOWER_FY25_AR_AR_26840_TORNTPOWER_2024_2025_A_10072025192346.pdf",
+                      "bytes":  2326528,
+                      "sha256":  "a70860cc65f23c6bb884699be2e344bd6e6b59b36dcc2b0222b1e718eedb26b6",
+                      "gitBlob":  "98946ca6241c1e92e8d721da88c94d48e5ae546a",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TORNTPOWER_FY25_PPT_TORNTPOWER_14052025180122_IP.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/TORNTPOWER_FY25_PPT_TORNTPOWER_14052025180122_IP.pdf",
+                      "bytes":  2717914,
+                      "sha256":  "3d567b540b540eef8f38fddc96e82759f051e7460015f26b780fec551bd007db",
+                      "gitBlob":  "16cbace26dfe3f948d03ca264b4bb0c9bd0c534d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TORNTPOWER_FY26_AR_AR_29704_TORNTPOWER_2025_2026_A_16917908_10072026152542.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/TORNTPOWER_FY26_AR_AR_29704_TORNTPOWER_2025_2026_A_16917908_10072026152542.pdf",
+                      "bytes":  16917908,
+                      "sha256":  "b5535b98a4f251afa28d90d29cdb1bdd81cc2bf9ea2069a96c81c9ae3b27fed2",
+                      "gitBlob":  "e3456257715c6c2f9f501f7ec6aea6053e7f50e9",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.6",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "TORNTPOWER_FY26_PPT_TORNTPOWER_12052026181218_Investor_Presentation.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-UTILITIES-INVCOV-INTAKE/raw/TORNTPOWER_FY26_PPT_TORNTPOWER_12052026181218_Investor_Presentation.pdf",
+                      "bytes":  2990800,
+                      "sha256":  "de1ea37f97ebe4620d5753981baa55a743c12e2587dd978fbe815c300d02d1ba",
+                      "gitBlob":  "b7d8b159ffb2c54df44cd49da2cf09a6ebe59eb2",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
