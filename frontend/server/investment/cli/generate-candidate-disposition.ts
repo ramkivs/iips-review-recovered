@@ -48,7 +48,7 @@ import type {
   SecurityClassDisposition,
 } from '../../../../iips-platform/src/investment/disposition/types.js';
 import type { G2PortfolioView } from '../../user-portfolio/userPortfolioContract.js';
-import { NP04_DATABASE_PATH_ENV, loadAuthoritativeNp04Persistence } from '../../reports/persistence-port.js';
+import { NP04_DATABASE_PATH_ENV, loadAuthoritativeNp04Persistence, releaseAllNp04Databases } from '../../reports/persistence-port.js';
 import { REPORTS_OWNER_PATH_ENV, resolveReportsOwnerContext } from '../../reports-owner-resolver.js';
 import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition.js';
 import { createInvestmentArtifactService } from '../investmentArtifacts.js';
@@ -516,8 +516,19 @@ function writeOutput(output: CandidateDispositionOutput, out: string | null): vo
 const invokedDirectly =
   process.argv[1] !== undefined && /generate-candidate-disposition\.(ts|js)$/.test(process.argv[1]);
 if (invokedDirectly) {
-  void runGenerateCandidateDisposition(process.argv.slice(2)).then(({ exitCode, output }) => {
-    process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
-    process.exitCode = exitCode;
-  });
+  void runGenerateCandidateDisposition(process.argv.slice(2))
+    .then(({ exitCode, output }) => {
+      process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
+      process.exitCode = exitCode;
+    })
+    .catch((cause: unknown) => {
+      process.stderr.write(`FAIL ${cause instanceof Error ? cause.message : String(cause)}\n`);
+      process.exitCode = 1;
+    })
+    .finally(() => {
+      // This command MUTATES the governed store, so it opens the authoritative handle itself and must
+      // release it before the process exits: an unreleased long-lived handle keeps the database file
+      // open for the life of the process, which on Windows makes it undeletable.
+      releaseAllNp04Databases();
+    });
 }
