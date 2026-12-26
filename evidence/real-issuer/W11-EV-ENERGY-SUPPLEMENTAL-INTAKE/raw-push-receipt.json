@@ -1,0 +1,139 @@
+{
+    "addendum":  "RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)",
+    "recordedAt":  "2026-12-26T10:49:56Z",
+    "sector":  "Energy",
+    "branch":  "evidence/energy-supplemental-raw",
+    "remote":  "origin",
+    "baseMainCommit":  "c3dd122080e64d9e9cb1c68ab3eadc6048527120",
+    "sourceDir":  "G:\\W05_Filings\\Investmentcov\\Energy\\Supplemental",
+    "manifestFile":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/Supplemental_Energy_All_manifest.csv",
+    "objectCount":  10,
+    "totalBytes":  28635753,
+    "lfsPointerCount":  0,
+    "skippedDuplicateCount":  0,
+    "skippedManifestCount":  0,
+    "manifestMissingDownloaded":  [
+
+                                  ],
+    "manifestMismatches":  [
+
+                           ],
+    "skippedDuplicates":  [
+
+                          ],
+    "skippedManifestEntries":  [
+
+                               ],
+    "files":  [
+                  {
+                      "file":  "OIL_FY24_OIL_31052024170439_REG30TRANSCRIPANALYSTMEET31052024.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_FY24_OIL_31052024170439_REG30TRANSCRIPANALYSTMEET31052024.pdf",
+                      "bytes":  1331817,
+                      "sha256":  "64df67f93dd4a34deca98c66defa43fa6f152d0c044a916b73b207b01ba1a022",
+                      "gitBlob":  "9d3c129089729d773ee4061412db5abdd9588a92",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "OIL_FY25_OIL_03062025120259_REG30TRANSCRIPT03062025FILING.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_FY25_OIL_03062025120259_REG30TRANSCRIPT03062025FILING.pdf",
+                      "bytes":  698216,
+                      "sha256":  "dba228aec36be52a66a831d16467c4a59d468738f712667f4a634d6451bddef4",
+                      "gitBlob":  "b45434653b08855d901adb915f6c1ab8cc06e9fa",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "OIL_FY25_OIL_28052025130754_REG30INVESTORPRESENTATION28052025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_FY25_OIL_28052025130754_REG30INVESTORPRESENTATION28052025.pdf",
+                      "bytes":  5817570,
+                      "sha256":  "7173c9a9b06ba74440c8ea5f08f17530a68cb4caab35a5008dbc7a7255c58cd9",
+                      "gitBlob":  "fe315cd9e468e412ece1161a632d04079fa45735",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "OIL_FY26_OIL_25052026104840_Presentation25052026_signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_FY26_OIL_25052026104840_Presentation25052026_signed.pdf",
+                      "bytes":  6013258,
+                      "sha256":  "c30123571cedc515b03b418045b293d7a242b29111d755ab537507833be1b9c6",
+                      "gitBlob":  "ed0113d22ea2d47694736d3234f85ba542bfc5bc",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "OIL_FY26_OIL_29052026174614_Transcript_signed.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_FY26_OIL_29052026174614_Transcript_signed.pdf",
+                      "bytes":  1438796,
+                      "sha256":  "f3b732942afaff1062df62f72afa6c40c2c0db821ad11aac30206a515ab9bada",
+                      "gitBlob":  "2fa543a6e11ddf754ba68108dbf1806b478a8f80",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "OIL_InvestorPresentation_May2025.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/OIL_InvestorPresentation_May2025.pdf",
+                      "bytes":  5684597,
+                      "sha256":  "7956d67b28099ad6519e22f90b1bc1ae79a7235b7dd1cd46b19be0f8e7e58d03",
+                      "gitBlob":  "de6b2dd43066f3fa077cbe306d70df8c65abd639",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ONGC_FY24_ONGC_28052024190111_transcript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/ONGC_FY24_ONGC_28052024190111_transcript.pdf",
+                      "bytes":  1751356,
+                      "sha256":  "21f435cd73fb21a88e9adc9aff4a2868a116390acd0585e96fcb7aa4cbbee1de",
+                      "gitBlob":  "71d078c7315f75f7a0175686357512b38377f84e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ONGC_FY25_ONGC_28052025191151_transcript.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/ONGC_FY25_ONGC_28052025191151_transcript.pdf",
+                      "bytes":  605579,
+                      "sha256":  "a86da0f0781e445b9c9f16fe195390cba3b4085166251e9e7a169980499a2da7",
+                      "gitBlob":  "9851411ac85cb545baa0611c95e3f2331a45d86d",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ONGC_FY26_ONGC_04062026204751_FILING04062026.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/ONGC_FY26_ONGC_04062026204751_FILING04062026.pdf",
+                      "bytes":  612314,
+                      "sha256":  "18a94611f739d29bce21f618a2daee526db8958cf286178cc7c4758522d85876",
+                      "gitBlob":  "73be2fdfb55f6423e3480853466a5c80bef1403e",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  },
+                  {
+                      "file":  "ONGC_InvestorPresentation_Q3FY25.pdf",
+                      "path":  "evidence/real-issuer/W11-EV-ENERGY-SUPPLEMENTAL-INTAKE/raw/ONGC_InvestorPresentation_Q3FY25.pdf",
+                      "bytes":  4682250,
+                      "sha256":  "d3577e0e937e9a477d91b76873e822d43d1ded0fefab8795ac03e164d0b73a81",
+                      "gitBlob":  "7670fa70d86feda2716bfe220fc31cedab0ae4d9",
+                      "mode":  "100644",
+                      "isLfsPointer":  false,
+                      "header":  "%PDF-1.7",
+                      "manifestMatch":  "MATCH"
+                  }
+              ]
+}
