@@ -1,0 +1,77 @@
+{
+  "packId": "P3B-BANKING-STAGING-2026-12-25",
+  "custodyBranch": "origin/evidence/banking-ar-intake-raw@df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+  "standaloneV5DatasetVersion": "sha256:6dc06e921483648522567aa11313f76a24b144966003d26ca6bb0f3183ea7c83",
+  "combined52PreviewDatasetVersion": "sha256:6e2e845246173355e769a07adc17422edb672e56ad64445276cd6b185133843e",
+  "fileCount": 17,
+  "files": {
+    "ingest-input/aubank/operating-metrics.csv": {
+      "bytes": 6775,
+      "sha256": "sha256:501909cf9d6089dcae217cfecd2fca99ccdc2d35b186db3a9f5728ea3f8275fa"
+    },
+    "ingest-input/aubank/periods.csv": {
+      "bytes": 3468,
+      "sha256": "sha256:05c747a1ec1f499d3252f14fdfd0eba9b396b3de103cb71f14a2395c8ea18f1a"
+    },
+    "ingest-input/aubank/prices.json": {
+      "bytes": 1540,
+      "sha256": "sha256:ed917c1de436ad4a48e687ce7bef51770b20a06555708a32699480e411f7d466"
+    },
+    "ingest-input/aubank/roster.json": {
+      "bytes": 1574,
+      "sha256": "sha256:7532e72a621f2baa23a0bff84df64798c48af2d72b2d7bae27e8085c8dea38b6"
+    },
+    "ingest-input/hdfcbank/operating-metrics.csv": {
+      "bytes": 6954,
+      "sha256": "sha256:09cdf1478956ec079f09fb8205b30fd54342a7d92668f373ef4d539b25aeeab6"
+    },
+    "ingest-input/hdfcbank/periods.csv": {
+      "bytes": 3630,
+      "sha256": "sha256:e80e6c4a61b7080ff2916a3622cf15f64673d3d928e817775c946e73aad59d23"
+    },
+    "ingest-input/hdfcbank/prices.json": {
+      "bytes": 1554,
+      "sha256": "sha256:09656fe2d383e3f279e3ef96ea89cfa00be2eec70813fb7ac339f351557ca28a"
+    },
+    "ingest-input/hdfcbank/roster.json": {
+      "bytes": 1758,
+      "sha256": "sha256:b3ce40df07d26a76a2dccaf1b87a4793085659fb2ffb2c952c49e5992f081c01"
+    },
+    "ingest-input/icicibank/operating-metrics.csv": {
+      "bytes": 6931,
+      "sha256": "sha256:d82e9c298040129ef15758ab495500a5add6452701b82f5a1e00f8c869ebb317"
+    },
+    "ingest-input/icicibank/periods.csv": {
+      "bytes": 3690,
+      "sha256": "sha256:3bcc0ca2b8b8aa44fa9e7a34324574885e63d8ff424bf4182e8ae331d5c61122"
+    },
+    "ingest-input/icicibank/prices.json": {
+      "bytes": 1561,
+      "sha256": "sha256:b9e8b11bb944a57df214d9cd6a41bdb663d88777517d819c8182d07e05168f80"
+    },
+    "ingest-input/icicibank/roster.json": {
+      "bytes": 1483,
+      "sha256": "sha256:178e0777d986cd2ec3d260d5946f7b0f6efb197f2841c9bcd397883e060af319"
+    },
+    "ingest-input/sbin/operating-metrics.csv": {
+      "bytes": 6576,
+      "sha256": "sha256:9bd989b4ab775307c8cb0eebbe681dc8265b42a5781749f80f418c20c92d7f5e"
+    },
+    "ingest-input/sbin/periods.csv": {
+      "bytes": 3464,
+      "sha256": "sha256:54ee7cd2f3b0eb0c3f7a3b7dbfa127fe7e961499063c9239d26cc7117a1c9f7a"
+    },
+    "ingest-input/sbin/prices.json": {
+      "bytes": 1533,
+      "sha256": "sha256:7f836e2497623a7c441ad239352803d25f20becf538bfdf32961838a61d38184"
+    },
+    "ingest-input/sbin/roster.json": {
+      "bytes": 1541,
+      "sha256": "sha256:67ed9a645819ac054b78da28c7d113eac75821502e128d8160e1c7e0347c6eee"
+    },
+    "README.md": {
+      "bytes": 4158,
+      "sha256": "sha256:7eeecbf78cf78b14dc43aaafd6481702dd953c4b5846568d936149902109b648"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_stagingStatus": "DATA_STAGED_V5_CANDIDATE",
+  "_identityNotes": "Statutory banking corporation constituted under the State Bank of India Act, 1955 (no MCA CIN; canonical keyBasis EQUITY_ISIN IN:EQISIN:INE062A01020). NSE CM EQ ISIN INE062A01020 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). FY26 QIP allotted 305,997,552 equity shares on 2025-07-21 (Rs 25,000 Cr).",
+  "_custodyFlag": "All 12/12 Banking FY24-FY26 audited AR PDFs cryptographically verified on origin/evidence/banking-ar-intake-raw@df7e2bc5 (BR Act Form A/B/CF, standalone, INR '000 / 10000 -> INR Crore). Sealed quarterly W11-EV-BANKING-INTAKE untouched.",
+  "issuers": [
+    {
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "legalName": "State Bank of India",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Banking",
+      "subSegment": "psu-bank",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Banking FY24-FY26 annual staging pack (pending O3 admission)."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SBIN:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "exchange": "NSE",
+      "symbol": "SBIN",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ]
+}

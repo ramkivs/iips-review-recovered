@@ -1,0 +1,54 @@
+{
+  "prices": [
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "value": 565.0,
+      "currency": "INR",
+      "asOf": "2024-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20240328.zip:cm28MAR2024bhav.csv:AUBANK:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "value": 534.6,
+      "currency": "INR",
+      "asOf": "2025-03-28",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20250328.zip:BhavCopy_NSE_CM_0_0_0_20250328_F_0000.csv:AUBANK:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "value": 842.7,
+      "currency": "INR",
+      "asOf": "2026-03-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:TL-PRICE-20260330.zip:BhavCopy_NSE_CM_0_0_0_20260330_F_0000.csv:AUBANK:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "value": 953.9,
+      "currency": "INR",
+      "asOf": "2026-12-21",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:BhavCopy_NSE_CM_0_0_0_20261221_F_0000.csv:AUBANK:EQ:CLOSE",
+      "adjustment": null
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "value": 952.0,
+      "currency": "INR",
+      "asOf": "2026-12-24",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "NSE:BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv:AUBANK:EQ:CLOSE",
+      "adjustment": null
+    }
+  ]
+}
