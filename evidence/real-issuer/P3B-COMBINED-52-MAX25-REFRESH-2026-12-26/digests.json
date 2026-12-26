@@ -1,0 +1,40 @@
+{
+  "packId": "P3B-COMBINED-52-MAX25-REFRESH-2026-12-26",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:56a80a6e4fd4ea1947e09cf502931990c562922f9fb54fbfce7c3b564d3237c8",
+  "supersedesCandidate": "sha256:2929135ecb47113467c9df693820db461ce2f765e4ef6db079216936da2d0de8",
+  "issuers": 52,
+  "annualPeriods": 150,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 278,
+  "g1Enabled": 9,
+  "g2Partial": 4,
+  "g3Withheld": 0,
+  "usableMethods": 34,
+  "declaredMethods": 38,
+  "errors": 0,
+  "warnings": 19,
+  "verifyInstalledDataset": "21/23 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 1379,
+      "sha256": "sha256:befd5277d50afad0670ea0010d726b5500c945e1c1c467bb40cda81825ffa69e"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 22764,
+      "sha256": "sha256:3106ed96cd01b8934575c678b804a458e08c15ff3f7a9128f62a2d94b4e28a53"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 2735,
+      "sha256": "sha256:b3bc967a2f4081526a42113e7613f428f81026a73fdf4ff33a7cfe84f94807bd"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 55481,
+      "sha256": "sha256:e845943d23ad17e68b0ec915c2c62d0a297cde4bbc6e3450145de37e6f9c475d"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8192,
+      "sha256": "sha256:6c254ad18a922788ad9d8f697954d25b6fde72ce06d13b25eb1a42033e533238"
+    }
+  }
+}
