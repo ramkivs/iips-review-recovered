@@ -180,8 +180,8 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('eleven records are listed, all decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 11);
+  test('twelve records are listed, all decision O3, in the order they were decided', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 12);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
@@ -190,6 +190,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
       ['O3', '2026-12-25'],
+      ['O3', '2026-12-26'],
       ['O3', '2026-12-26'],
       ['O3', '2026-12-26'],
       ['O3', '2026-12-26'],
@@ -207,6 +208,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       'docs/integration/IID-O3-P3B-COMBINED-52-SIEMENS-SA-REFRESH-PA-DECISION-2026-12-26.md',
       'docs/integration/IID-O3-P3B-COMBINED-52-AXISAMC-FY26-REFRESH-PA-DECISION-2026-12-26.md',
       'docs/integration/IID-O3-P3B-COMBINED-53-RATEGAIN-REFRESH-PA-DECISION-2026-12-26.md',
+      'docs/integration/IID-O3-P3B-COMBINED-53-UTL-GERC-REFRESH-PA-DECISION-2026-12-26.md',
     ]);
   });
 
@@ -626,6 +628,52 @@ describe('W05 — the record list transcribes the committed records, and nothing
       authorizationReferenceFindings(refs, {
         datasetVersion: dataset.datasetVersion,
         inputs: inputDigestsOf(P3B_53_RG).map((inputDigest) => ({ inputDigest })),
+      }),
+      [],
+    );
+  });
+
+  test('the 2026-12-26 P3B-COMBINED-53-UTL-GERC-REFRESH record: pins prior O3 records, all 53 input/dataset digests, and cites cleanly', () => {
+    const P3A_16 = AUTHORIZATION_RECORDS[3]!;
+    const P3B_42 = AUTHORIZATION_RECORDS[4]!;
+    const P3B_48 = AUTHORIZATION_RECORDS[5]!;
+    const P3B_52 = AUTHORIZATION_RECORDS[6]!;
+    const P3B_52_SUPP = AUTHORIZATION_RECORDS[7]!;
+    const P3B_52_SSA = AUTHORIZATION_RECORDS[8]!;
+    const P3B_52_AXIS = AUTHORIZATION_RECORDS[9]!;
+    const P3B_53_RG = AUTHORIZATION_RECORDS[10]!;
+    const P3B_53_UTL = AUTHORIZATION_RECORDS[11]!;
+    const text = textOf(P3B_53_UTL.record);
+    assert.ok(text.includes(ORIGINAL.recordSha256));
+    assert.ok(text.includes(READMISSION.recordSha256));
+    assert.ok(text.includes(P2_REFRESH.recordSha256));
+    assert.ok(text.includes(P3A_16.recordSha256));
+    assert.ok(text.includes(P3B_42.recordSha256));
+    assert.ok(text.includes(P3B_48.recordSha256));
+    assert.ok(text.includes(P3B_52.recordSha256));
+    assert.ok(text.includes(P3B_52_SUPP.recordSha256));
+    assert.ok(text.includes(P3B_52_SSA.recordSha256));
+    assert.ok(text.includes(P3B_52_AXIS.recordSha256));
+    assert.ok(text.includes(P3B_53_RG.recordSha256));
+    assert.ok(text.includes(`> ## **${P3B_53_UTL.operativeText}**`));
+    const stated = section(text, '### 3.2 Constituent input bundles consumed by the candidate (`53/53`)', '## 4.');
+    assert.equal(P3B_53_UTL.admittedInputs.length, 53);
+    for (const input of P3B_53_UTL.admittedInputs) {
+      assert.equal(input.establishedBy, 'STATED');
+      assert.ok(stated.includes(`\`${input.inputDigest}\``), input.label);
+    }
+    const dataset = P3B_53_UTL.admittedDatasets[0]!;
+    assert.equal(dataset.datasetVersion, 'sha256:453eb3bf1f784eb2d860f7951f0d86a402107277e4c291f38d9c468ab1f13252');
+    assert.deepEqual([...dataset.inputDigests], inputDigestsOf(P3B_53_UTL));
+    const refs = citeAuthorizationRecords([recordFile(P3B_53_UTL)], inputDigestsOf(P3B_53_UTL).map(inputNotBuilt));
+    assert.equal(refs.length, 1);
+    assert.equal(refs[0]!.recordSha256, P3B_53_UTL.recordSha256);
+    assert.deepEqual(refs[0]!.inputDigests, inputDigestsOf(P3B_53_UTL));
+    assert.doesNotThrow(() => assertAuthorizationReferences(refs));
+    assert.deepEqual(
+      authorizationReferenceFindings(refs, {
+        datasetVersion: dataset.datasetVersion,
+        inputs: inputDigestsOf(P3B_53_UTL).map((inputDigest) => ({ inputDigest })),
       }),
       [],
     );
