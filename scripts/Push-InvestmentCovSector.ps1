@@ -585,8 +585,9 @@ function Push-OneSector {
         }
 
         # Write raw-push-receipt.json (UTF-8 no BOM, LF newlines).
+        # Use .ToArray() + [pscustomobject] (avoids PS 5.1 [ordered]@{} ArgumentException on empty generic Lists).
         $receiptRepoPath = "$intakeRootSubpath/raw-push-receipt.json"
-        $receiptObj = [ordered]@{
+        $receiptObj = [pscustomobject]@{
             addendum                  = 'RAW-PUSH CUSTODY RECEIPT (orphan branch; never merge raw binaries into main)'
             recordedAt                = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
             sector                    = $SectorName
@@ -600,11 +601,11 @@ function Push-OneSector {
             lfsPointerCount           = $verifiedLfsCount
             skippedDuplicateCount     = $skippedDuplicates.Count
             skippedManifestCount      = $skippedManifestEntries.Count
-            manifestMissingDownloaded = @($manifestMissingDownloaded)
-            manifestMismatches        = @($manifestMismatches)
-            skippedDuplicates         = @($skippedDuplicates)
-            skippedManifestEntries    = @($skippedManifestEntries)
-            files                     = @($receiptFiles)
+            manifestMissingDownloaded = $manifestMissingDownloaded.ToArray()
+            manifestMismatches        = $manifestMismatches.ToArray()
+            skippedDuplicates         = $skippedDuplicates.ToArray()
+            skippedManifestEntries    = $skippedManifestEntries.ToArray()
+            files                     = $receiptFiles.ToArray()
         }
         $receiptJson = ($receiptObj | ConvertTo-Json -Depth 6) -replace "`r`n", "`n"
         Write-Utf8NoBomFile -Path (Join-Path $tmpWt ($receiptRepoPath -replace '/', '\')) -Content ($receiptJson + "`n")
