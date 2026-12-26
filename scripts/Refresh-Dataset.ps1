@@ -96,7 +96,7 @@ Write-Host ">> Inputs:          $($InputDirs.Count) | Issuers: $($Cov.issuers) |
 Write-Host ">> Target LiveDir:  $LiveDir" -ForegroundColor Green
 
 if ($DryRun) {
-  Write-Host ">> DRY RUN complete — no files modified." -ForegroundColor Yellow
+  Write-Host ">> DRY RUN complete - no files modified." -ForegroundColor Yellow
   exit 0
 }
 
@@ -147,7 +147,7 @@ try {
     --as-of $AsOf
   if ($LASTEXITCODE -ne 0) { throw "verify-installed-dataset.ts failed ($LASTEXITCODE)" }
 
-  Write-Host ">> DONE — $ExpectedVersion installed and verified at $LiveDir" -ForegroundColor Green
+  Write-Host ">> DONE - $ExpectedVersion installed and verified at $LiveDir" -ForegroundColor Green
   Write-Host ">> Previous backup retained at: $BakDir" -ForegroundColor DarkGray
 } finally {
   Pop-Location
