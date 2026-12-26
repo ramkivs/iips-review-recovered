@@ -1,0 +1,46 @@
+{
+  "packId": "P3B-COMBINED-52-INVCOV-REFRESH-2026-12-26",
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:f19c340da2a643457670d8f82764f619df411377877350f34a66a40adea21921",
+  "supersedesCandidate": "sha256:56a73b63102d3aa0a940f74bbdde9ce942441a55886d73bfb15245566d33175a",
+  "issuers": 52,
+  "annualPeriods": 149,
+  "quarterlyPeriods": 5,
+  "operatingMetrics": 277,
+  "measuredSectors": 13,
+  "totalSectors": 13,
+  "g1Enabled": 9,
+  "g2Partial": 4,
+  "g3Withheld": 0,
+  "usableMethods": 34,
+  "declaredMethods": 38,
+  "errors": 0,
+  "warnings": 21,
+  "verifyInstalledDataset": "21/23 PASS",
+  "files": {
+    "README.md": {
+      "bytes": 2790,
+      "sha256": "sha256:3a3d963506f52ad8ca847615dc65f0434722916ccd2dfe44c9f068f7efdd967a"
+    },
+    "consumer-bhavcopy-fy24-fy26-closes.csv": {
+      "bytes": 2937,
+      "sha256": "sha256:ac6d4f3699ccc61cd42501b1efabd7eec0961a3862dcbbd161aaec66ee11f768"
+    },
+    "runs/candidate-coverage.json": {
+      "bytes": 22762,
+      "sha256": "sha256:6b381e449211d58c47bb6a3ac44c936e2116e38e9f5927ff831b2274fdf58f0b"
+    },
+    "runs/candidate-issues.json": {
+      "bytes": 2993,
+      "sha256": "sha256:fc820de32b4e33763889f954457a507449c8720124e79dacad5b1c46184d53fd"
+    },
+    "runs/candidate-manifest.json": {
+      "bytes": 56625,
+      "sha256": "sha256:4aa16709ad2223c3a12f4811690c4df010ae3de9dc75ac968bf681db8aeec70c"
+    },
+    "runs/verify-installed-dataset.json": {
+      "bytes": 8364,
+      "sha256": "sha256:4b4ee276b2ce0b5181ef088f2eb85409b368f6789168f45206266c722da11dbc"
+    }
+  }
+}
