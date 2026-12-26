@@ -46,11 +46,19 @@ $Manifest = @(
 )
 
 if (-not $RepoRoot) {
-    $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+    $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..') -WhatIf:$false).Path
 }
 
 function Get-Sha256Hex([string]$Path) {
-    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $fs = [System.IO.File]::OpenRead($Path)
+    try {
+        $bytes = $sha.ComputeHash($fs)
+        return ([System.BitConverter]::ToString($bytes) -replace '-', '').ToLowerInvariant()
+    } finally {
+        $fs.Dispose()
+        $sha.Dispose()
+    }
 }
 
 function Test-PdfHeader([string]$Path) {
@@ -70,11 +78,11 @@ $verified = @()
 $errors = @()
 foreach ($m in $Manifest) {
     $src = Join-Path $SourceDir $m.File
-    if (-not (Test-Path -LiteralPath $src -PathType Leaf)) {
+    if (-not [System.IO.File]::Exists($src)) {
         $errors += "$($m.SlotId): missing file $src"
         continue
     }
-    $len = (Get-Item -LiteralPath $src).Length
+    $len = (New-Object System.IO.FileInfo($src)).Length
     if ($len -ne $m.Bytes) {
         $errors += "$($m.SlotId): byte length $len != expected $($m.Bytes)"
         continue
