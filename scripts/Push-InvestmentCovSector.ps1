@@ -172,53 +172,49 @@ function Get-BlobVerification {
         [string]$WorkingDir,
         [string]$BlobSha
     )
-    # Binary-safe read via System.Diagnostics.Process (avoids PowerShell 5.1 text-piping corruption).
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = 'git'
-    $psi.Arguments = "-C `"$WorkingDir`" cat-file blob $BlobSha"
-    $psi.UseShellExecute = $false
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
-    $psi.CreateNoWindow = $true
-
-    $proc = New-Object System.Diagnostics.Process
-    $proc.StartInfo = $psi
-    [void]$proc.Start()
-
-    $sha = [System.Security.Cryptography.SHA256]::Create()
-    $headerBytes = New-Object System.Collections.Generic.List[byte]
-    $total = [long]0
-    $buf = New-Object byte[] 65536
+    # Write blob bytes directly to a temp file (avoids PS 5.1 text-piping corruption
+    # AND avoids HashAlgorithm.TransformBlock($null) ArgumentException under PS 5.1).
+    $tmpBlob = [System.IO.Path]::GetTempFileName()
     try {
-        $stream = $proc.StandardOutput.BaseStream
-        while (($n = $stream.Read($buf, 0, $buf.Length)) -gt 0) {
-            [void]$sha.TransformBlock($buf, 0, $n, $null, 0)
-            if ($headerBytes.Count -lt 64) {
-                $take = [Math]::Min($n, 64 - $headerBytes.Count)
-                for ($i = 0; $i -lt $take; $i++) {
-                    $headerBytes.Add($buf[$i])
-                }
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = 'git'
+        $psi.Arguments = "-C `"$WorkingDir`" cat-file blob $BlobSha"
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.CreateNoWindow = $true
+
+        $proc = New-Object System.Diagnostics.Process
+        $proc.StartInfo = $psi
+        try {
+            [void]$proc.Start()
+            $outFs = [System.IO.File]::OpenWrite($tmpBlob)
+            try {
+                $proc.StandardOutput.BaseStream.CopyTo($outFs)
+            } finally {
+                $outFs.Dispose()
             }
-            $total += $n
+            $stderr = $proc.StandardError.ReadToEnd()
+            $proc.WaitForExit()
+            if ($proc.ExitCode -ne 0) {
+                throw "git cat-file blob $BlobSha failed: $stderr"
+            }
+        } finally {
+            $proc.Dispose()
         }
-        [void]$sha.TransformFinalBlock($buf, 0, 0)
-        $stderr = $proc.StandardError.ReadToEnd()
-        $proc.WaitForExit()
-        if ($proc.ExitCode -ne 0) {
-            throw "git cat-file blob $BlobSha failed: $stderr"
-        }
-        $hex = ([System.BitConverter]::ToString($sha.Hash) -replace '-', '').ToLowerInvariant()
-        $hArr = $headerBytes.ToArray()
-        $hStr = if ($hArr.Length -gt 0) { [System.Text.Encoding]::ASCII.GetString($hArr) } else { '' }
-        $isLfs = $hStr.StartsWith('version https://git-lfs.github.com/spec/v1')
+
+        $len = (Get-Item -LiteralPath $tmpBlob).Length
+        $hex = (Get-FileHash -LiteralPath $tmpBlob -Algorithm SHA256).Hash.ToLowerInvariant()
+        $hdr = Get-FileHeaderPreview -Path $tmpBlob
         return [pscustomobject]@{
-            Bytes        = $total
+            Bytes        = $len
             Sha256       = $hex
-            IsLfsPointer = $isLfs
+            IsLfsPointer = ($hdr -eq 'LFS_POINTER')
         }
     } finally {
-        $sha.Dispose()
-        $proc.Dispose()
+        if (Test-Path -LiteralPath $tmpBlob) {
+            Remove-Item -LiteralPath $tmpBlob -Force -ErrorAction SilentlyContinue
+        }
     }
 }
 
@@ -535,7 +531,7 @@ function Push-OneSector {
         [void](Invoke-Git -WorkingDir $tmpWt -RawFlags -GitArgs @('add', '--all', '--', $intakeRootSubpath))
 
         # Verify every staged blob directly from git object store (byte-exact SHA-256 + non-LFS).
-        $lsFiles = Invoke-Git -WorkingDir $tmpWt -GitArgs @('ls-files', '--stage', '--', $rawSubpath)
+        $lsFiles = Invoke-Git -WorkingDir $tmpWt -GitArgs @('-c', 'core.quotepath=false', 'ls-files', '--stage', '--', $rawSubpath)
         $blobByPath = @{}
         foreach ($line in $lsFiles.Output) {
             if ([string]::IsNullOrWhiteSpace($line)) { continue }
