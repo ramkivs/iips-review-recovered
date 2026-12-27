@@ -10,6 +10,11 @@
  *   - the portfolio view        the SAME same-host IPC read channel every holdings read uses
  *                               (`IIPS_G2_IPC_ENDPOINT`, `IIPS_G3_IPC_BINDING_PROVISIONED=true`; IPD resolves the owner);
  *   - identity sources          `<data-root>/investment/identity/*` (`--data-root`, else `IIPS_DATA_DIR`, else `<cwd>/.iips-data`);
+ *   - the operator dataset      `<data-root>/investment/dataset` — read through the verified snapshot port for the
+ *                               ISSUER→SECTOR classification, which answers first (the dataset's sector is validated
+ *                               against the canonical vocabulary at ingestion; the identity roster's is an
+ *                               unconstrained string). Absent ⇒ the run classifies from the roster alone and says so;
+ *                               present but unreadable ⇒ exit 2, nothing written;
  *   - the limits policy         `<data-root>/investment/policies/limits-policy.json` through the S6-1 loader —
  *                               absent ⇒ labelled SYSTEM_DEFAULT; invalid ⇒ exit 2, nothing read further, nothing written;
  *   - the assessment            the latest persisted `investment.company-assessment` for the resolved issuer in the
@@ -24,10 +29,12 @@
  * Exit codes: 0 recorded / unchanged / dry run; 2 stopped on a named precondition (owner, store, policy, holding,
  * identity, assessment, inconsistency, persistence) with nothing written; 1 unexpected failure.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import { loadRuntimeIdentitySources, runtimeIdentityDir } from '../../../../iips-platform/src/investment/identity/runtime';
+import type { IssuerSector } from '../../../../iips-platform/src/investment/fundamentals/types';
+import { openLocalSnapshot, resolveDatasetDir } from '../../../../iips-platform/src/investment/port/localSnapshotStore';
 import { NP04_DATABASE_PATH_ENV, loadAuthoritativeNp04Persistence, releaseAllNp04Databases } from '../../reports/persistence-port.js';
 import { REPORTS_OWNER_PATH_ENV, resolveReportsOwnerContext } from '../../reports-owner-resolver.js';
 import {
@@ -130,6 +137,9 @@ export async function runCli(
     );
   }
 
+  // The dataset is read for the issuer→sector classification only. Its absence is disclosed, not fatal.
+  const datasetLoader = datasetSectorLoader(dataRoot);
+
   try {
     const report = await generateHoldingDisposition(
       {
@@ -142,6 +152,7 @@ export async function runCli(
       {
         loadPortfolioView: deps.loadPortfolioView ?? createPortfolioViewProvider({ env }),
         loadIdentitySources: () => loadRuntimeIdentitySources(dataRoot),
+        ...(datasetLoader === null ? {} : { loadDatasetSectors: datasetLoader }),
         ...(dataRoot === undefined ? {} : { dataRoot }),
         port,
         owner: { tenantId: owner.tenantId, userId: owner.ownerUserId },
@@ -153,11 +164,35 @@ export async function runCli(
       return stopped(generatedAt, cause.code, cause.message, {
         ...cause.detail,
         identityDir: runtimeIdentityDir(dataRoot),
+        datasetDir: resolveDatasetDir(dataRoot === undefined ? {} : { dataRoot }),
         limitsPolicyPath: resolveLimitsPolicyPath(dataRoot, env),
       });
     }
     throw cause;
   }
+}
+
+/**
+ * The operator dataset's issuer→sector map, read through the VERIFIED snapshot port (which reads the
+ * dataset with `readDataset` and checks every manifest digest).
+ *
+ * ABSENT vs UNREADABLE are different answers and they are kept apart:
+ *   · absent      the dataset directory is not there — the run continues with the identity roster alone
+ *                 and reports `sectorContext.datasetAvailable: false`. The sector context is weaker, and
+ *                 the report says so. Nothing is invented.
+ *   · unreadable  the dataset IS there but cannot be read or fails its digest check — the run STOPS
+ *                 (`DATASET_UNAVAILABLE`). A corrupt dataset is an integrity failure, and working around
+ *                 it silently would publish a sector context derived from an unverified source.
+ */
+function datasetSectorLoader(dataRoot: string | undefined): (() => ReadonlyMap<string, IssuerSector>) | null {
+  const dir = resolveDatasetDir(dataRoot === undefined ? {} : { dataRoot });
+  if (!existsSync(dir)) return null;
+  return () => {
+    const port = openLocalSnapshot(dataRoot === undefined ? {} : { dataRoot });
+    const index = new Map<string, IssuerSector>();
+    for (const issuer of port.listIssuers()) index.set(issuer.issuerId, issuer.sector);
+    return index;
+  };
 }
 
 /**
@@ -188,6 +223,7 @@ export function summaryLines(outcome: CliOutcome): readonly string[] {
     `${''.padEnd(9)} identity  ${r.identity.issuerId} / ${r.identity.securityId} [${r.identity.resolutionBasis ?? '-'}] securityState=${r.identity.securityState} roster=${r.identity.rosterDataClass}`,
     `${''.padEnd(9)} assessment ${r.assessment.reportId} v${r.assessment.artifactVersion} (${r.assessment.versionCount} version(s)) adequacy=${r.assessment.adequacy} dataset=${r.assessment.datasetClass}`,
     `${''.padEnd(9)} limits    basis=${r.limits.basis} policyVersion=${r.limits.policyVersion} source=${r.limits.source.kind} singleName=${r.limits.singleNameMaxPct}% sectorDefault=${r.limits.defaultSectorMaxPct}%`,
+    `${''.padEnd(9)} sector    subject=${r.sectorContext.subjectSector ?? 'none'} dataset=${r.sectorContext.datasetAvailable ? 'read' : 'absent'} known=${r.sectorContext.holdingsWithKnownSector}/${r.sectorContext.measuredHoldings} countDenominator=${r.sectorContext.countDenominator}`,
     `${''.padEnd(9)} disposition verb=${r.disposition.verb ?? 'WITHHELD'} caps=${r.disposition.capsApplied.length} previous=${r.previous?.verb ?? 'none'} hardTrigger=${r.hardTrigger.hardTrigger}`,
     r.persistence === null
       ? `${''.padEnd(9)} persistence not attempted (dry run)`

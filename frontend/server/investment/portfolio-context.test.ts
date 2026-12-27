@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { buildPortfolioContext, candidatePortfolioFacts } from './portfolioContext';
+import { buildPortfolioContext, candidatePortfolioFacts, type HoldingIdentity } from './portfolioContext';
 import { holdingOf, portfolioView } from './dispositionTestFixtures';
 
 const SUBJECT_SECURITY = 'IN:ISIN:IN0000000201';
@@ -20,7 +20,7 @@ const OTHER_SECURITY_SAME_ISSUER = 'IN:ISIN:IN0000000219';
 const OTHER_ISSUER_SECURITY = 'IN:ISIN:IN0000000300';
 const SUBJECT_ISSUER = 'IN:EQISIN:IN0000000201';
 
-const identity = (holding: { isin?: string }) => {
+const identity = (holding: { isin?: string }): HoldingIdentity => {
   if (holding.isin === OTHER_ISSUER_SECURITY) return { issuerId: 'IN:CIN:L65110KA1981PLC013116', sector: 'Banking' };
   if (holding.isin === OTHER_SECURITY_SAME_ISSUER) return { issuerId: SUBJECT_ISSUER, sector: 'Technology' };
   if (holding.isin === SUBJECT_SECURITY) return { issuerId: SUBJECT_ISSUER, sector: 'Technology' };
@@ -219,5 +219,176 @@ describe('candidate context', () => {
     expect(facts.companyExposurePct).toBe(0);
     expect(facts.sectorExposurePct).toBe(100);
     expect(facts.present).toBe(true);
+  });
+
+  it('the candidate’s own sector creates NO position: the portfolio stays empty and its weight is MISSING', () => {
+    // A candidate is not held. Its assessment carries a sector, and that sector must not be turned into a
+    // holding so that the candidate would carry a weight, an exposure or a company exposure it does not have.
+    const view = portfolioView([]);
+    const { block, facts } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: identity,
+    });
+    expect(block.holdingsMeasured).toBe(0);
+    expect(block.weightPct.presence).toBe('MISSING');
+    expect(block.weightPct.value).toBeNull();
+    expect(block.sectorExposurePct.value).toBe(0);
+    expect(facts.weightPct).toBeNull();
+    expect(facts.companyExposurePct).toBeNull();
+  });
+});
+
+/*
+ * THE GOVERNED RULES THIS BLOCK EXISTS FOR. The defect the owner saw was a governed ABSENCE published as a
+ * sector: `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector references covered
+ * `100.00%` of measured weight, while 59 of 65 measured holdings carried no sector at all.
+ */
+describe('a governed absence is never a sector', () => {
+  /**
+   * A resolver that answers with a RAW sector value, exactly as it can arrive across the injected boundary:
+   * the identity roster's `sector` is an unconstrained string, and its loader writes the literal
+   * `'UNCLASSIFIED'` for an issuer whose roster record carries no sector.
+   */
+  const rawIdentity = (holding: { isin?: string }, sector: string | null): HoldingIdentity =>
+    ({ issuerId: SUBJECT_ISSUER, sector }) as unknown as HoldingIdentity;
+
+  const withRawSector = (holding: { isin?: string }, raw: string | null) =>
+    holding.isin === OTHER_ISSUER_SECURITY ? rawIdentity(holding, raw) : identity(holding);
+
+  it('does not publish an UNCLASSIFIED bucket and excludes the holding from the sector exposure', () => {
+    const view = portfolioView([
+      holdingOf(SUBJECT_SECURITY, { weightPercentage: 40 }),
+      holdingOf(OTHER_ISSUER_SECURITY, { weightPercentage: 60 }),
+    ]);
+    const { block, facts } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: (holding) => withRawSector(holding, 'UNCLASSIFIED'),
+    });
+    expect(Object.keys(block.countBasedSectorExposure)).not.toContain('UNCLASSIFIED');
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 100 });
+    // The unclassified holding contributes no sector exposure and no sector coverage.
+    expect(block.sectorExposurePct.value).toBe(40);
+    expect(block.sectorMeasuredWeightPct.value).toBe(40);
+    expect(facts.sectorExposurePct).toBe(40);
+  });
+
+  it('treats a null sector the same way — an absence, not a sector', () => {
+    const view = portfolioView([
+      holdingOf(SUBJECT_SECURITY, { weightPercentage: 40 }),
+      holdingOf(OTHER_ISSUER_SECURITY, { weightPercentage: 60 }),
+    ]);
+    const { block } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: (holding) => withRawSector(holding, null),
+    });
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 100 });
+    expect(block.sectorMeasuredWeightPct.value).toBe(40);
+  });
+
+  it('refuses an off-vocabulary sector value — it is not a sector either', () => {
+    const view = portfolioView([
+      holdingOf(SUBJECT_SECURITY, { weightPercentage: 40 }),
+      holdingOf(OTHER_ISSUER_SECURITY, { weightPercentage: 60 }),
+    ]);
+    const { block } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: (holding) => withRawSector(holding, 'IT services'),
+    });
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 100 });
+    expect(block.sectorMeasuredWeightPct.value).toBe(40);
+  });
+
+  it('treats an off-vocabulary SUBJECT sector as no sector reference at all', () => {
+    const view = portfolioView([holdingOf(SUBJECT_SECURITY, { weightPercentage: 100 })]);
+    const { block, facts } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'TECHNOLOGY_SERVICES',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: identity,
+    });
+    expect(block.sectorExposurePct.presence).toBe('NOT_COMPUTABLE');
+    expect(block.sectorReferenceContext.sector).toBeNull();
+    expect(facts.sectorExposurePct).toBeNull();
+    expect(block.notes.join(' ')).toMatch(/not a canonical sector/);
+  });
+});
+
+describe('the count denominator is stated, not implied', () => {
+  it('divides by the KNOWN-SECTOR count and names that denominator in the notes', () => {
+    const view = portfolioView([
+      holdingOf(SUBJECT_SECURITY, { weightPercentage: 40 }),
+      holdingOf(OTHER_ISSUER_SECURITY, { weightPercentage: 60 }),
+    ]);
+    const { block } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: (holding) =>
+        holding.isin === OTHER_ISSUER_SECURITY
+          ? ({ issuerId: 'IN:CIN:L65110KA1981PLC013116', sector: 'UNCLASSIFIED' } as unknown as HoldingIdentity)
+          : identity(holding),
+    });
+    // One holding carries a sector, so the known-sector denominator is 1 — not the 2 measured holdings.
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 100 });
+    expect(block.countBasedConcentrationPct).toBe(100);
+    expect(block.notes.join(' ')).toMatch(/share of the 1 holding\(s\) whose sector is known, not of the 2 measured holdings/);
+    expect(block.notes.join(' ')).toMatch(/known-sector denominator \(1 holding\(s\)/);
+  });
+
+  it('keeps the count fields as labelled context — they drive no verb', () => {
+    const view = portfolioView([holdingOf(SUBJECT_SECURITY, { weightPercentage: 100 })]);
+    const { block } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: identity,
+    });
+    expect(block.notes.join(' ')).toMatch(/holding COUNTS, not weights/);
+    expect(block.notes.join(' ')).toMatch(/drive no verb/);
+  });
+});
+
+describe('the subject is inside the sector exposure it is measured against', () => {
+  it('includes the subject’s own weight in its sector exposure', () => {
+    // `disposition/limits.ts` projects a held subject as `measuredSector − measuredSingle + projectedSingle`,
+    // which is only meaningful when the measured sector exposure INCLUDES the holding being judged.
+    const view = portfolioView([
+      holdingOf(SUBJECT_SECURITY, { weightPercentage: 40 }),
+      holdingOf(OTHER_SECURITY_SAME_ISSUER, { weightPercentage: 25 }),
+      holdingOf(OTHER_ISSUER_SECURITY, { weightPercentage: 35 }),
+    ]);
+    const { block, facts } = buildPortfolioContext({
+      view,
+      subjectSecurityId: SUBJECT_SECURITY,
+      subjectIssuerId: SUBJECT_ISSUER,
+      subjectSector: 'Technology',
+      asOf: '2026-11-06T05:00:00.000Z',
+      resolveIdentity: identity,
+    });
+    expect(block.weightPct.value).toBe(40);
+    expect(block.sectorExposurePct.value).toBe(65);
+    expect(facts.sectorExposurePct).toBe(65);
   });
 });

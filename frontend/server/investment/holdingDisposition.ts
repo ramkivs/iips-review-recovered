@@ -44,6 +44,8 @@ import type {
 } from '../../../iips-platform/src/investment/disposition/types';
 import type { PreviousDisposition } from '../../../iips-platform/src/investment/disposition/verbs';
 import { DATASET_CLASSES, type DatasetClass } from '../../../iips-platform/src/investment/fundamentals/datasetClass';
+import type { IssuerSector } from '../../../iips-platform/src/investment/fundamentals/types';
+import type { SectorName } from '../../../iips-platform/src/investment/contracts/operatingMetrics';
 import type { SourceLoadResult } from '../../../iips-platform/src/investment/identity/sources';
 import type { IdentitySources } from '../../../iips-platform/src/investment/identity/types';
 import type { G2HoldingView, G2PortfolioView } from '../user-portfolio/userPortfolioContract.js';
@@ -59,6 +61,7 @@ import {
 } from './investmentArtifacts.js';
 import { loadOperatorLimitsPolicy, type LoadedLimitsPolicy } from './limitsPolicySource.js';
 import { buildPortfolioContext, type HoldingIdentityResolver } from './portfolioContext.js';
+import { createIssuerSectorResolver, canonicalSector, rosterSectorIndex, type SectorSources } from './sectorClassification.js';
 import { assessmentSubstantiveIdentity } from './substantiveIdentity.js';
 import { effectiveHoldingIsin } from './sources.js';
 
@@ -71,6 +74,7 @@ export type HoldingDispositionFailureCode =
   | 'HOLDING_AMBIGUOUS'
   | 'HOLDING_INACTIVE'
   | 'IDENTITY_SOURCES_UNAVAILABLE'
+  | 'DATASET_UNAVAILABLE'
   | 'IDENTITY_UNRESOLVED'
   | 'ASSESSMENT_UNAVAILABLE'
   | 'ASSESSMENT_INCONSISTENT'
@@ -198,10 +202,23 @@ export function securityStateFromListing(
   return { state: inForce ? 'ACTIVE' : 'UNKNOWN', exchange: entry.exchange, instrumentType: entry.instrumentType };
 }
 
-/** Sector of an issuer as the eligible roster records it; null when the roster does not carry it. */
-function rosterSector(sources: IdentitySources, issuerId: string | null): string | null {
-  if (issuerId === null) return null;
-  return sources.roster.issuers.find((issuer) => issuer.issuerId === issuerId)?.sector ?? null;
+/**
+ * The sector sources this run classifies with: the operator DATASET first, the identity ROSTER as the
+ * fallback, and nothing else. See `sectorClassification.ts` for the rule and why it is one rule.
+ *
+ * The roster alone is not enough — it is a DIFFERENT source with a DIFFERENT completeness profile:
+ * `identity/sources.ts` maps an absent roster sector to the literal `'UNCLASSIFIED'`, and
+ * `RosterIssuer.sector` is an unconstrained string. The dataset's sector is validated at ingestion against
+ * the frozen vocabulary. That is why the assessment mint already reads `datasetIssuer?.sector ?? rosterSector`.
+ */
+function sectorSourcesOf(
+  sources: IdentitySources,
+  datasetSectors: ReadonlyMap<string, IssuerSector> | undefined,
+): SectorSources {
+  return {
+    ...(datasetSectors === undefined ? {} : { dataset: datasetSectors }),
+    roster: rosterSectorIndex(sources),
+  };
 }
 
 function datasetClassOf(version: InvestmentVersionView): DatasetClass {
@@ -255,6 +272,21 @@ export interface GenerateHoldingDispositionDeps {
   readonly loadPortfolioView: (portfolioId: string) => Promise<G2PortfolioView>;
   /** The versioned identity sources (production: `loadRuntimeIdentitySources(dataRoot)`). */
   readonly loadIdentitySources: () => SourceLoadResult;
+  /**
+   * The operator dataset's issuer→sector map — the canonical classification, validated at ingestion.
+   *
+   * Production: `openLocalSnapshot({ dataRoot }).listIssuers()` (which reads and verifies the dataset
+   * through `readDataset`). The DATASET answers the sector question FIRST, in the same order the
+   * assessment mint uses (`datasetIssuer?.sector ?? rosterSector`), because it is the source whose sector
+   * field is validated against the frozen thirteen-sector vocabulary at ingestion, while the identity
+   * roster's `RosterIssuer.sector` is an unconstrained string.
+   *
+   * When this loader is not supplied the run classifies sectors from the identity roster alone and SAYS
+   * SO in the report (`sectorContext.datasetAvailable: false`). It never invents a sector. When it IS
+   * supplied and the dataset cannot be read, the run STOPS (`DATASET_UNAVAILABLE`) rather than quietly
+   * falling back: a corrupt dataset is an integrity failure, not a missing one.
+   */
+  readonly loadDatasetSectors?: () => ReadonlyMap<string, IssuerSector>;
   /** S6-1 loader. Defaults to `loadOperatorLimitsPolicy` over `dataRoot`. */
   readonly loadLimitsPolicy?: (asOf: string) => LoadedLimitsPolicy;
   /** Data-domain root for the default limits loader. Ignored when `loadLimitsPolicy` is supplied. */
@@ -262,6 +294,29 @@ export interface GenerateHoldingDispositionDeps {
   /** The authoritative NP-04 port and the owner it is scoped to. Validated by the artifact service. */
   readonly port: unknown;
   readonly owner: { readonly tenantId: string; readonly userId: string };
+}
+
+/**
+ * What the run could establish about the portfolio's sector references.
+ *
+ * Published because the sector context is where a governed absence used to be hidden: the owner saw
+ * `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector references covered 100 % of
+ * measured weight, when 59 of 65 active holdings carry no sector at all. These four numbers — and the
+ * denominator the counts used — make the gap visible in the run report itself, not only in prose.
+ */
+export interface HoldingDispositionSectorContext {
+  /** Whether the operator dataset was read for the sector classification. */
+  readonly datasetAvailable: boolean;
+  /** The subject's own sector (from its persisted assessment), or `null` when it has none. */
+  readonly subjectSector: SectorName | null;
+  /** Measured holdings whose sector is known. */
+  readonly holdingsWithKnownSector: number;
+  /** Measured holdings that carry no sector reference (a governed absence). */
+  readonly holdingsWithoutSector: number;
+  /** Measured holdings in total. */
+  readonly measuredHoldings: number;
+  /** The denominator the count-based sector fields used: the KNOWN-SECTOR holding count. */
+  readonly countDenominator: number;
 }
 
 export interface HoldingDispositionRunReport {
@@ -320,6 +375,8 @@ export interface HoldingDispositionRunReport {
     readonly notes: readonly string[];
   };
   readonly previous: { readonly reportId: string; readonly artifactVersion: number; readonly verb: string | null } | null;
+  /** What the run could establish about the portfolio's sector references, and the denominator it used. */
+  readonly sectorContext: HoldingDispositionSectorContext;
   readonly hardTrigger: { readonly hardTrigger: boolean; readonly reasons: readonly string[] };
   readonly disposition: {
     /** The chain this disposition is filed under (`hd:<portfolio>/<security>`). */
@@ -407,6 +464,23 @@ export async function generateHoldingDisposition(
     });
   }
   const sources = loadedSources.sources;
+
+  // ---- 2b the dataset's sector classification ------------------------------------------------------------
+  // The dataset answers the sector question FIRST. It is read here, before the portfolio, so a dataset that
+  // cannot be read stops the run with a named reason instead of silently degrading the sector context.
+  let datasetSectors: ReadonlyMap<string, IssuerSector> | undefined;
+  if (deps.loadDatasetSectors !== undefined) {
+    try {
+      datasetSectors = deps.loadDatasetSectors();
+    } catch (cause) {
+      throw new HoldingDispositionFailure(
+        'DATASET_UNAVAILABLE',
+        'the operator dataset could not be read for sector classification; the run stops rather than classify sectors from a source that cannot be verified',
+        { message: cause instanceof Error ? cause.message : String(cause) },
+        { cause },
+      );
+    }
+  }
 
   // ---- 3 the real portfolio view -------------------------------------------------------------------------
   let view: G2PortfolioView;
@@ -519,13 +593,41 @@ export async function generateHoldingDisposition(
   };
 
   // ---- 6 portfolio context over the REAL view; other holdings resolve through the same sources ------------
+  /*
+   * The sector of every holding, under ONE rule: the dataset answers first, the identity roster is the
+   * fallback, a positive sector must pass the canonical vocabulary, and a governed absence is never a
+   * sector (`sectorClassification.ts`).
+   *
+   * THE SUBJECT'S OWN SECTOR is the one its persisted assessment carries, not one inferred here. L-022 is
+   * explicit — "the subject's own sector is taken from its assessment payload, never inferred" — and it is
+   * also what makes the held-subject sector projection sound: `disposition/limits.ts` computes the projected
+   * sector exposure as `measuredSector − measuredSingle + projectedSingle`, which is only meaningful when
+   * the measured sector exposure INCLUDES the holding being judged. When the roster carried no sector for
+   * RateGain (the roster records `UNCLASSIFIED`), the subject fell out of its own sector bucket and the
+   * projection subtracted a weight that was never in it.
+   *
+   * The assessment's sector is used for every holding of the SUBJECT'S ISSUER, because a sector is an
+   * issuer-level fact: splitting one issuer's two securities across two sectors would be incoherent.
+   *
+   * This inheritance applies ONLY to an issuer that is actually held. It creates no position: the candidate
+   * path builds its context from an empty portfolio view and never receives a synthetic holding.
+   */
+  const resolveSector = createIssuerSectorResolver(sectorSourcesOf(sources, datasetSectors));
+  // The assessment payload is read back from a store, so its sector is re-validated against the canonical
+  // vocabulary: a payload carrying an off-vocabulary string contributes no sector, and the run says so.
+  const assessmentSector: SectorName | null = canonicalSector(assessment.subject.sector);
+  const sectorForIssuer = (rowIssuer: string | null): SectorName | null => {
+    if (rowIssuer === null) return null;
+    if (rowIssuer === issuerId && assessmentSector !== null) return assessmentSector;
+    return resolveSector(rowIssuer).sector;
+  };
   const resolveIdentity: HoldingIdentityResolver = (row) => {
     const rowIndex = view.holdings.indexOf(row);
     const resolved = rowIndex === -1 ? null : identities[rowIndex] ?? null;
     const rowIssuer = resolved !== null && resolved.state === 'RESOLVED' ? resolved.issuerId : null;
-    return { issuerId: rowIssuer, sector: rosterSector(sources, rowIssuer) };
+    return { issuerId: rowIssuer, sector: sectorForIssuer(rowIssuer) };
   };
-  const subjectSector = assessment.subject.sector ?? null;
+  const subjectSector = assessmentSector;
   const portfolio = buildPortfolioContext({
     view,
     subjectSecurityId: securityId,
@@ -625,6 +727,12 @@ export async function generateHoldingDisposition(
     }
   }
 
+  /*
+   * The number of measured holdings that carry a canonical sector — the denominator the count-based fields
+   * used. Read back from the published context so the report and the payload cannot disagree.
+   */
+  const knownSectorHoldingCount = portfolio.sectorCounts.countDenominator;
+
   const base = {
     schemaVersion: HOLDING_DISPOSITION_REPORT_SCHEMA,
     generatedAt,
@@ -687,6 +795,19 @@ export async function generateHoldingDisposition(
             artifactVersion: previousHead.version.artifactVersion,
             verb: previousHead.payload.disposition.verb,
           },
+    /*
+     * The sector position, taken from the block this run published — not recomputed — so the report and
+     * the payload cannot disagree. `countDenominator` is the KNOWN-SECTOR count: the denominator the
+     * count-based fields actually used, published so a share is never read as a share of the whole portfolio.
+     */
+    sectorContext: {
+      datasetAvailable: datasetSectors !== undefined,
+      subjectSector,
+      measuredHoldings: portfolio.sectorCounts.measuredHoldings,
+      holdingsWithKnownSector: portfolio.sectorCounts.holdingsWithKnownSector,
+      holdingsWithoutSector: portfolio.sectorCounts.holdingsWithoutSector,
+      countDenominator: knownSectorHoldingCount,
+    },
     hardTrigger,
     disposition: {
       scopeToken: holdingChainScope(view.portfolioId, securityId),
