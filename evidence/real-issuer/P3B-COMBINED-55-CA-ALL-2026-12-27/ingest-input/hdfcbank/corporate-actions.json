@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-HDFCBANK-BONUS-2025-08-28",
+      "type": "BONUS",
+      "effectiveDate": "2025-08-28",
+      "subjectIssuerId": "IN:CIN:L65920MH1994PLC080618",
+      "subjectSecurityId": "IN:ISIN:INE040A01034",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.5,
+      "factorBasis": "1:1 bonus issue: 1 new fully paid-up equity share (FV INR 1, unchanged) for every 1 existing share held on record date 2025-08-27 (ex-bonus 2025-08-26); allotted 2025-08-28 (7,677,039,761 bonus shares; paid-up total 15,354,079,522 shares). Explains 2025-03-28 close INR 1,828.20 vs 2026-03-30 close INR 731.55 / 2026-12-24 close INR 859.80 and FY25 vs FY26 EPS (87.90 vs 48.40)",
+      "successors": [],
+      "sourceRef": "BSE/NSE Reg 30 filing Ref. No. SE/2025-26/94 dated 2025-08-28 (BSE Notice DR-702/2025-2026; record date 2025-08-27; allotment 2025-08-28)"
+    }
+  ]
+}

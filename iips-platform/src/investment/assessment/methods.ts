@@ -45,6 +45,7 @@ export interface MethodContext {
   readonly series: SeriesSelection;
   readonly structure: CapitalStructure;
   readonly sector: SectorName;
+  readonly sectorSubsegment?: string | null;
   readonly policy: ValuationPolicy;
   readonly wacc: number;
   readonly growth: number;
@@ -961,6 +962,15 @@ function energyNavReserves(context: MethodContext, role: MethodRole): ValuationM
  * floor `IM_SOLVENCY >= P_EV_MIN_SOLVENCY_RATIO` (1.50).
  */
 function pEmbeddedValue(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  if (context.sectorSubsegment?.trim().toLowerCase() === 'general') {
+    const solvencyRecord = metricForCalculator(context, 'IM_SOLVENCY');
+    return notApplicable(
+      'P_EMBEDDED_VALUE',
+      role,
+      'NON_LIFE_INSURER_NOT_APPLICABLE: embedded value (EV/VNB) applies to life insurers only; general/non-life insurers are valued on P/B and P/E',
+      [inputOf('solvencyRatio', solvencyRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY')],
+    );
+  }
   const evRecord = metricForCalculator(context, 'IM_EMBEDDED_VALUE');
   const vnbMarginRecord = metricForCalculator(context, 'IM_VNB_MARGIN');
   const solvencyRecord = metricForCalculator(context, 'IM_SOLVENCY');

@@ -1,0 +1,25 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-SIEMENS-DEMERGER-2025-04-07",
+      "type": "DEMERGER",
+      "effectiveDate": "2025-04-07",
+      "subjectIssuerId": "IN:CIN:L28920MH1957PLC010839",
+      "subjectSecurityId": "IN:ISIN:INE003A01024",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.7618,
+      "factorBasis": "1:1 demerger of energy business into Siemens Energy India Limited (SEIL, listed 2025-06-19); record and ex-demerger date 2025-04-07. Official Section 49(2C) cost-of-acquisition apportionment (2025-04-14 filing): Siemens Limited 76.18%, SEIL 23.82%. Explains 2024-09-30 close INR 7,250.00 vs 2025-09-30 close INR 3,129.20 / 2026-12-24 close INR 3,725.00 [Statutory Section 49(2C) retained-entity cost-of-acquisition factor 0.7618; perShareComparable remains false so unadjusted comparisons are refused]",
+      "successors": [
+        {
+          "issuerId": "IN:CIN:L28920MH1957PLC010839",
+          "ratio": 0.7618
+        },
+        {
+          "issuerId": "IN:CIN:L28110MH2024PLC418770",
+          "ratio": 0.2382
+        }
+      ],
+      "sourceRef": "Siemens Limited BSE/NSE filing dated 2025-04-14 (cost-of-acquisition guidance; NCLT Mumbai order 2025-03-25); NSE Circular NSE/FAOP/67393 (Ref. No. 53/2025) dated 2025-04-02; SEIL Information Memorandum dated 2025-06-04 (CIN L28110MH2024PLC418770)"
+    }
+  ]
+}
