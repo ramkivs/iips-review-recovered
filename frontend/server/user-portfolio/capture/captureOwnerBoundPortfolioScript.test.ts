@@ -154,6 +154,20 @@ describe('the capture entry point runs the repository CLI and propagates its exi
     expect(CAPTURE_EXIT_CODES.CONFIGURATION_INVALID).toBe(2);
   });
 
+  it('prints a runnable command that names the parameter the outcome needs', () => {
+    // The "Run again with" block is the one command an operator is expected to copy, so it must
+    // carry the parameters this run used and the one the outcome needs. When several portfolios were
+    // listed and none was selected, the missing parameter is the portfolio id.
+    expect(CODE).toContain("$again += ' -OutputRoot \"' + $OutputRoot + '\"'");
+    expect(CODE).toContain("$again += ' -RepoRoot \"' + $repo + '\"'");
+    expect(CODE).toContain('$captureExitCode -eq 12');
+    expect(CODE).toContain("$again += ' -PortfolioId \"<id>\"'");
+    // The placeholder is a literal; no portfolio id VALUE is printed, and this script never opens
+    // the candidates file to read one out of it.
+    expect(CODE).not.toMatch(/Write-(Host|Info|Caution)[^\n]*\$PortfolioId/);
+    expect(CODE).not.toMatch(/portfolio-candidates\.json/);
+  });
+
   it('documents every exit code the CLI can return, with the same meaning', () => {
     for (const [outcome, code] of Object.entries(CAPTURE_EXIT_CODES)) {
       const documented = new RegExp(`^\\s*${code}\\s+${outcome}\\b`, 'm');
