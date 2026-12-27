@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-MOTILALOFS-BONUS-2024-06-10",
+      "type": "BONUS",
+      "effectiveDate": "2024-06-10",
+      "subjectIssuerId": "IN:CIN:L67190MH2005PLC153397",
+      "subjectSecurityId": "IN:ISIN:INE338I01027",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.25,
+      "factorBasis": "3:1 bonus issue: 3 new fully paid-up equity shares (FV INR 1, unchanged) for every 1 existing share held on record/ex-bonus date 2024-06-10 (4x share count: FY24 149.0M pre-bonus vs FY25 599.3M post-bonus). Explains 2024-03-28 close INR 1,666.75 vs 2025-03-28 close INR 615.35 / 2026-12-24 close INR 1,289.40",
+      "successors": [],
+      "sourceRef": "BSE Notice No. 20240604-37 (DR-649/2024-2025) dated 2024-06-04 (record and ex-bonus date 2024-06-10)"
+    }
+  ]
+}

@@ -256,6 +256,7 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
     growth: assumption.growth,
     metrics,
     dividendDeclarations: input.dividendDeclarations ?? [],
+    sectorSubsegment: input.sectorSubsegment ?? null,
     generatedAt: input.generatedAt,
   };
 

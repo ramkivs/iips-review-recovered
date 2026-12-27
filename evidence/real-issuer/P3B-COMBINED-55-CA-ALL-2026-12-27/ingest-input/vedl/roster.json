@@ -1,0 +1,39 @@
+{
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (MAT-VEDL-FY25.pdf FlateDecode stream scan 5 hits + materials-extraction.json identity.cin=L13209MH1965PLC291394); NSE CM EQ ISIN verified across 5 Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24).",
+  "_custodyFlag": "CRITICAL DEMERGER FLAG: VEDL FY26 excluded (four-way demerger effective 2026-05-01). | CRITICAL PRICE BASIS FLAG: 2026-12-24 close (222.00 INR) is POST-DEMERGER vs 2026-03-30 pre-demerger close (654.80 INR) \u2014 do NOT mix FY24/FY25 pre-demerger EPS/BVPS with post-demerger 2026-12-24 price without explicit corporate-action adjustment. | VEDL FY24 is statements-only (2,026,993 B); sharesOutstanding printed rounded in crore (372 Cr = 3,720,000,000). | FY24/FY25 profitBeforeTax is post-exceptional (+2803 / +1868 Cr net exceptional gains preserved in materials-data-staging.json). | Production kt NOT_APPLICABLE (diversified) and MM_RESERVE_LIFE MISSING \u2014 both omitted fail-closed. | Engine drift noted: registry sector.materials v3.0.0 VERIFIED vs app runtime v1.0.0.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "legalName": "Vedanta Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "diversified",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE205A01025",
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "instrumentType": "EQUITY",
+      "status": "STAGED_NOT_ADMITTED",
+      "statusReason": "Wave 3B Materials data-staged; no V5 build executed yet. CRITICAL DEMERGER FLAG: VEDL FY26 excluded (four-way demerger effective 2026-05-01)."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:VEDL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE205A01025",
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "exchange": "NSE",
+      "symbol": "VEDL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ],
+  "_notes": "FY24 Current Borrowings split from audited MAT-VEDL-FY24.pdf Note 19(A)/19(B)(a) (pp.31-32): SHORT_TERM_BORROWINGS=4264 + CURRENT_MATURITIES_OF_LONG_TERM_DEBT=16861 == 21125 Cr (total borrowings 71758 Cr). Note: VEDL turned ex-demerger on 2026-04-30 (record date 2026-05-01; spin-off of VAML, TSPL, MEL, VISL), resetting traded price from INR 773.60 to INR 289.50 SPOS open (2026-12-24 close INR 222.00); not represented as a scalar factor."
+}

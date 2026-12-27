@@ -1,0 +1,42 @@
+{
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "cinEvidence": "IND-SIEMENS-FY{25,26}.pdf (FY25: 2 hits, FY26: 1 hit)",
+    "isinEvidence": "5/5 NSE Bhavcopy files + 3 Sep-end Bhavcopy files + extraction-read1.json confirm INE003A01024 (worksheet had isin=null)."
+  },
+  "_notes": "CRITICAL: IND-SIEMENS-FY25.pdf is WRONG ENTITY (Siemens AG EUR parent group report, NOT Siemens Limited India) \u2014 FY25 row EXCLUDED from periods.csv! FY26 is 18-month transition period (2024-10-01 to 2026-03-31). 1:1 Energy business demerger ex-date/record date 2025-04-07 (NSE/FAOP/67393; spin-off of Siemens Energy India Limited, listed 2025-06-19). Recorded as DEMERGER with adjustmentFactor=null.",
+  "_sharedBhavcopyIndexRef": "evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/shared-bhavcopy-index.json",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "legalName": "Siemens Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Industrials",
+      "subSegment": "electrical-equipment",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE003A01024",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "CRITICAL: IND-SIEMENS-FY25.pdf is WRONG ENTITY (Siemens AG EUR parent group report, NOT Siemens Limited India) \u2014 FY25 row EXCLUDED from periods.csv! FY26 is 18-month transition period (2024-10-01 to 2026-03-31)."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SIEMENS:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE003A01024",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "exchange": "NSE",
+      "symbol": "SIEMENS",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

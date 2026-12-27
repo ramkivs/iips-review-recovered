@@ -204,6 +204,17 @@ describe('sector-specific valuation calculators', () => {
     assert.ok(lowRes.notApplicableReason?.startsWith('SOLVENCY_BELOW_REGULATORY_FLOOR'));
   });
 
+  test('Insurance P_EMBEDDED_VALUE reports NON_LIFE_INSURER_NOT_APPLICABLE for general insurers', () => {
+    const base = makeContext('Insurance', [
+      metric('IN:CIN:L67200MH2000PLC129408', 'IM_SOLVENCY', 2.67, 'RATIO', '2026-03-31'),
+    ]);
+    const genRes = evaluateMethods({ ...base, sectorSubsegment: 'general' }).find((m) => m.methodId === 'P_EMBEDDED_VALUE')!;
+    assert.equal(genRes.applicable, false);
+    assert.ok(genRes.notApplicableReason?.startsWith('NON_LIFE_INSURER_NOT_APPLICABLE:'));
+    assert.equal(genRes.inputs[0]?.name, 'solvencyRatio');
+    assert.equal(genRes.inputs[0]?.observation.value, 2.67);
+  });
+
   test('Energy EV_EBITDAX modulates multiple by lifting cost and discloses EBITDA proxy', () => {
     const ctx = makeContext(
       'Energy',

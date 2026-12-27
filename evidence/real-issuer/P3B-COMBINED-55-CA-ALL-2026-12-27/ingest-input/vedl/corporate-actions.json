@@ -1,0 +1,37 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-VEDL-DEMERGER-2026-04-30",
+      "type": "DEMERGER",
+      "effectiveDate": "2026-04-30",
+      "subjectIssuerId": "IN:CIN:L13209MH1965PLC291394",
+      "subjectSecurityId": "IN:ISIN:INE205A01025",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.5234,
+      "factorBasis": "Ex-demerger 2026-04-30 (effective/record date 2026-05-01, holiday) spinning off 4 entities (1:1 each: VAML, TSPL/Vedanta Power, MEL/Vedanta Oil & Gas, VISL; listed 2026-06-15). Official Section 49(2C) cost-of-acquisition apportionment: VEDL 52.34%, VAML 7.15%, TSPL 12.23%, MEL 21.49%, VISL 6.79% (sums to 100.00%). Prevents comparing post-demerger price (INR 222.00 on 2026-12-24) to pre-demerger FY24-FY26 consolidated filings [Statutory Section 49(2C) retained-entity cost-of-acquisition factor 0.5234; perShareComparable remains false so unadjusted comparisons are refused]",
+      "successors": [
+        {
+          "issuerId": "IN:CIN:L13209MH1965PLC291394",
+          "ratio": 0.5234
+        },
+        {
+          "issuerId": "IN:CIN:L24202MH2023PLC411663",
+          "ratio": 0.0715
+        },
+        {
+          "issuerId": "IN:CIN:U40101MH2007PLC433557",
+          "ratio": 0.1223
+        },
+        {
+          "issuerId": "IN:CIN:U31300MH2001PLC428719",
+          "ratio": 0.2149
+        },
+        {
+          "issuerId": "IN:CIN:U24109MH2023PLC411777",
+          "ratio": 0.0679
+        }
+      ],
+      "sourceRef": "VAML Information Memorandum dated 2026-06-08 (CINs U24202MH2023PLC411663, U40101MH2007PLC433557, U31300MH2001PLC428719, U24109MH2023PLC411777); VAML BSE filing VAML/Sec./SE/26-27/59 (CIN L24202MH2023PLC411663); NCLT Mumbai order 2025-12-16; cost-of-acquisition apportionment May 2026"
+    }
+  ]
+}

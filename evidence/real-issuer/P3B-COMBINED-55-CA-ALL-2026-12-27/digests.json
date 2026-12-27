@@ -1,0 +1,28 @@
+{
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:4ec0741e2a1683c9ed4b2b062071f6a03ae779aed5dc37f82c517b785bd30b9f",
+  "contentDigest": "sha256:4ec0741e2a1683c9ed4b2b062071f6a03ae779aed5dc37f82c517b785bd30b9f",
+  "coverage": {
+    "annualPeriods": 175,
+    "corporateActions": 10,
+    "earliestPeriodEnd": "2022-03-31",
+    "issuers": 55,
+    "latestPeriodEnd": "2026-09-30",
+    "listings": 52,
+    "operatingMetricRecords": 331,
+    "prices": 191,
+    "quarterlyPeriods": 5,
+    "securities": 50
+  },
+  "issuersWithThreePlusAnnual": 55,
+  "totalIssuers": 55,
+  "verifyResult": "PASS",
+  "verifyPassed": 29,
+  "verifyFailed": 0,
+  "updatedBundles": {
+    "siemens": "sha256:431314c70fa3095a8da5dcb72a194141f80a9222ea33aade5878b05cdc28a053",
+    "vedl": "sha256:b666b25827a9f748315f9424c6c4065b8d1befc89f578e33a624988679b92ad8",
+    "motilalofs": "sha256:9d87a0a1a20ad53a1bc638bf4e2489d0ad96a539ab648d7de8c3daacf21722db",
+    "hdfcbank": "sha256:a39b2bc1c56c7a6b8f2310a74954facc2baa54e9171230cfcda4345a44748e28"
+  }
+}
