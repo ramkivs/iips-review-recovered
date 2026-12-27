@@ -21,6 +21,7 @@
     "iid:disposition:candidate": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/investment/cli/generate-candidate-disposition.ts",
     "iid:disposition:holding": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/investment/cli/generate-holding-disposition.ts",
     "iid:portfolio:batch": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/investment/cli/generate-portfolio-dispositions.ts",
+    "iid:sector:classify": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/investment/cli/prepare-sector-classification.ts",
     "portfolio:capture": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/user-portfolio/capture/capture-owner-bound-portfolio.ts",
     "w06:observe": "tsx server/market-data/runW06ObservationCli.ts",
     "w28:measure": "tsx --env-file-if-exists=../.env.local --env-file-if-exists=.env.local server/w28/measureCoverageCli.ts",
