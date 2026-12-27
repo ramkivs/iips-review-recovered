@@ -110,6 +110,26 @@ describe('Invoke-IidOperatorSession.ps1 — the operator session script', () => 
     expect(CODE).toContain('generate-holding-disposition.ts');
   });
 
+  it('passes the store and the Reports carrier as FLAGS, so a lost variable cannot break a run', () => {
+    // The operator lost IIPS_NP04_DATABASE_PATH between setting it and running the mint, and the
+    // mint failed with PERSISTENCE_UNAVAILABLE naming only the setting. The flags win over the
+    // environment inside these CLIs, so the same command resolves the same store either way.
+    expect(CODE).toContain("'--db'");
+    expect(CODE).toContain("'--owner-carrier'");
+    // Each of the three commands that accept them gets both flags.
+    expect(CODE.match(/'--db'/g)?.length).toBe(3);
+    expect(CODE.match(/'--owner-carrier'/g)?.length).toBe(3);
+  });
+
+  it('distinguishes the command that CREATES the store from the ones that only READ one', () => {
+    // 'mint' is the one caller that may bring a store into existence. 'chain' and 'holding' read
+    // an existing store with READ intent, which never creates one -- so an absent store there is a
+    // precondition failure, and the script must say so before running.
+    expect(CODE).toContain("$Command -eq 'mint'");
+    expect(CODE).toMatch(/\$Command -eq 'chain' -or \$Command -eq 'holding'/);
+    expect(CODE).toMatch(/only READS an existing store/);
+  });
+
   it('passes --dry-run only to the commands that accept it', () => {
     // `iid-readiness.ts` does not take --dry-run; the other three do.
     expect(CODE).toMatch(/if \(\$DryRun -and \$Command -ne 'readiness'\)/);

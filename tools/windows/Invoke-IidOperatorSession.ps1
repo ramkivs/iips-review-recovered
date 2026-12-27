@@ -143,6 +143,27 @@ if (-not (Test-Path -LiteralPath $datasetManifest -PathType Leaf)) {
   [void]$problems.Add(('dataset manifest missing: {0}' -f $datasetManifest))
 }
 
+# The assessment store is state-dependent: 'mint' CREATES it, the two READ commands require it to
+# already exist. Saying which is which here is the difference between a clear next step and a
+# PERSISTENCE_UNAVAILABLE that names only the missing setting.
+$storeExists = Test-Path -LiteralPath $AssessmentStore -PathType Leaf
+if ($Command -eq 'mint') {
+  if ($storeExists) {
+    Write-Ok ('  assessment store -> present (mint will add a version to it)')
+  }
+  if (-not $storeExists) {
+    Write-Ok ('  assessment store -> absent (mint will create it: {0})' -f $AssessmentStore)
+  }
+}
+if ($Command -eq 'chain' -or $Command -eq 'holding') {
+  if ($storeExists) {
+    Write-Ok '  assessment store -> present'
+  }
+  if (-not $storeExists) {
+    [void]$problems.Add(('assessment store does not exist, and {0} only READS an existing store: {1}. Run -Command mint first.' -f $Command, $AssessmentStore))
+  }
+}
+
 foreach ($key in @('IIPS_DATA_DIR', 'IIPS_NP04_DATABASE_PATH', 'IIPS_G2_IPC_ENDPOINT', 'IIPS_G3_IPC_BINDING_PROVISIONED', 'IIPS_LOCAL_PERSONAL_USE')) {
   $value = [Environment]::GetEnvironmentVariable($key, 'Process')
   if ([string]::IsNullOrWhiteSpace($value)) {
@@ -161,6 +182,12 @@ if ($problems.Count -gt 0) {
 
 # --------------------------------------------------------------------------------------------
 # 3. Run the requested command with the settings in force.
+#
+#    The store path and the Reports carrier are ALSO passed as command-line flags where the CLI
+#    accepts them. The flags win over the environment inside these CLIs, so a command run from a
+#    shell whose environment lost a variable still resolves the right store and the right owner
+#    partition. The environment is still set, because the readiness diagnostic reads only the
+#    environment and the IPC binding names come from the managed startup script.
 # --------------------------------------------------------------------------------------------
 $cli = @()
 if ($Command -eq 'readiness') {
@@ -170,14 +197,21 @@ if ($Command -eq 'mint') {
   $cli = @('server\investment\cli\generate-investment-artifacts.ts',
            '--issuer', $IssuerId,
            '--data-dir', (Join-Path $DataRoot 'investment\dataset'),
-           '--identity-dir', (Join-Path $DataRoot 'investment\identity'))
+           '--identity-dir', (Join-Path $DataRoot 'investment\identity'),
+           '--db', $AssessmentStore,
+           '--owner-carrier', (Join-Path $CarrierDir 'reports-owner-context.json'))
 }
 if ($Command -eq 'chain') {
-  $cli = @('server\investment\cli\show-investment-chain.ts', '--issuer', $IssuerId)
+  $cli = @('server\investment\cli\show-investment-chain.ts',
+           '--issuer', $IssuerId,
+           '--db', $AssessmentStore,
+           '--owner-carrier', (Join-Path $CarrierDir 'reports-owner-context.json'))
 }
 if ($Command -eq 'holding') {
   $cli = @('server\investment\cli\generate-holding-disposition.ts',
-           '--portfolio', $PortfolioId, '--holding', $Holding)
+           '--portfolio', $PortfolioId, '--holding', $Holding,
+           '--db', $AssessmentStore,
+           '--owner-carrier', (Join-Path $CarrierDir 'reports-owner-context.json'))
 }
 
 if ($DryRun -and $Command -ne 'readiness') { $cli += '--dry-run' }
