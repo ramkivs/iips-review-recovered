@@ -142,6 +142,15 @@ describe('generate-candidate-disposition — the producer the candidate path was
       expect(subject.quantities).toBe('NOT_APPLICABLE');
       expect(subject.contextPortfolioId).toBeNull();
       expect(subject.positionKey).toBeUndefined();
+
+      // The candidate's own sector reference does NOT become a holding either. The portfolio context is
+      // built from an empty portfolio view, so there is nothing measured, no weight and no sector exposure.
+      const block = read.payload.portfolioContext;
+      expect(block?.holdingsMeasured).toBe(0);
+      expect(block?.weightPct.presence).toBe('MISSING');
+      expect(block?.weightPct.value).toBeNull();
+      expect(block?.countBasedSectorExposure).toEqual({});
+      expect(block?.countBasedConcentrationPct).toBe(0);
     });
   });
 
