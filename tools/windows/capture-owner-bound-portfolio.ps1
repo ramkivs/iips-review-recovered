@@ -397,5 +397,15 @@ if ($captureExitCode -ne 0) {
 }
 Write-Host ''
 Write-Info 'Run again with:'
-Write-Info ('  powershell -NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $repo 'tools\windows\capture-owner-bound-portfolio.ps1') + '"')
+# The command is built from the parameters this run actually used, so re-running it reproduces this
+# run. When the outcome needs a portfolio id and the operator supplied none, the PLACEHOLDER is
+# added: no portfolio id value is ever printed, and none is read out of the candidates file here.
+$again = '  powershell -NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $repo 'tools\windows\capture-owner-bound-portfolio.ps1') + '"'
+$again += ' -RepoRoot "' + $repo + '"'
+$again += ' -OutputRoot "' + $OutputRoot + '"'
+if ($MaxAttempts -ne 3) { $again += ' -MaxAttempts ' + $MaxAttempts }
+if (-not $PortfolioId) {
+  if ($captureExitCode -eq 12) { $again += ' -PortfolioId "<id>"' }
+}
+Write-Info $again
 exit $captureExitCode
