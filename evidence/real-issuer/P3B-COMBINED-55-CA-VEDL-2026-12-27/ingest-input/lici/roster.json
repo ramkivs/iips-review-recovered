@@ -1,0 +1,41 @@
+{
+  "_stagingStatus": "POPULATED_STAGED_NO_V5_BUILD",
+  "_identityResolution": {
+    "statutoryBasis": "Life Insurance Corporation Act, 1956 (no Companies Act MCA CIN; 0 hits across 3/3 AR PDFs)",
+    "isinEvidence": "5/5 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-21, 2026-12-24) + raw-push-addendum.json"
+  },
+  "_notes": "FY26_dhan_lodr_candidate.pdf filename retained; IM_PERSISTENCY held back (both premium & policy bases retained pending PA ruling); IM_COMBINED_RATIO unpublished for life insurer (never fabricated); FY26 investment discount amortisation policy change disclosed (Note 35/36). 1:1 bonus allotted 2026-06-01 (LIC/SE/2026-27/48; 6,324,997,701 -> 12,649,995,402 shares). FY24-FY26 AR filings are pre-bonus; 2026-12-24 close (INR 401.50) is post-bonus.",
+  "issuers": [
+    {
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "legalName": "Life Insurance Corporation of India",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Insurance",
+      "subSegment": "life",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "Staged from sealed intake lici-extraction.json; awaiting PA freeze & IM-001/IM-005 calibration rulings."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:LICI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "exchange": "NSE",
+      "symbol": "LICI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}
