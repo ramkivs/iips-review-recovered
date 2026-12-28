@@ -1,0 +1,27 @@
+# Phase 1 — all-row source pass
+
+The generated `phase1-row-assessment/assessment.json`, CSV and explorer contain all 192 bank/quarter/input records. Each row now carries independent evidence-state gates and a decision derived from them; **NOT_ESTABLISHED is an open evidence requirement, not a finding that the underlying disclosure is false**. A local hash match or numeric token alone does not pass a filing, period, definition or capture gate. Missing, ambiguous and numerical leads remain distinct.
+
+## Work completed across the set
+
+- Re-read the referenced local pages with `pypdf` for every numeric lead with a local page: **162** have an equal numeric token on the cited page. This only checks page-level presence, not the metric label, column, scale, period or correct value. Four AU CET1 leads have no locally held source PDF; non-numeric/absent leads are not token-checked. AU Q2 CAR is the sole numeric token not extracted: the OCR layer reads `t8.54%`, while the previously visually reviewed figure is 18.54%. The issuer's independently accessed parsed Pillar III table also reports 18.54%; neither fact is a hash of that PDF.
+- Compared **76 distinct row leads** against current-session issuer/exchange parsed text: 14 ICICI Q1/Q2 leads from `PHASE-1-ICICI-EXCHANGE-TEXT-CORROBORATION.json` and 62 AU, HDFC, ICICI and SBI leads from `PHASE-1-MULTIBANK-SOURCE-CORROBORATION.json`. Each entry identifies the actual URL, source excerpt, current-session date, local locator, and basis caveat. These are semantic checks; the exchange/issuer raw PDF bytes and exact attachment-to-local-byte identity were not obtained. Other rows retain their existing individually reviewed evidence and notes; no inference is made that absence of this extra cross-check disproves them.
+- The additional source text establishes bank scope for **16** of those leads and the stated advances-based target definition for **six HDFC NPA** rows. Those six paired GNPA/NNPA rows also pass the numerical order check on the explicitly same-scope table. This is field-level evidence, **not** admission: byte provenance and dates are still independently evaluated. HDFC presentation CAR values rounded to one decimal are not falsely reported as exact matches to the results' two-decimal values.
+- HDFC results explicitly distinguish gross NPAs/gross advances from net NPAs/net advances. ICICI customer-assets NPA ratios remain separate from advances-based ratios. SBI's Q2 presentation distinguishes whole-bank NIM 2.94% from domestic 3.11%, and gross advances growth 17.84% from deposit growth. AU's Q2 CET1 is explicitly labelled CET I; no Tier I substitution.
+- All **16** third-party market rows remain reference leads, not admitted closes: the supplied Windows close store has not been accessible or joined and has not been declared empty. Exchange source, security, unique EOD, action coverage and study as-of must be validated before selection.
+
+## Actual decisions and temporal boundary
+
+| Row decision | Count | Meaning |
+|---|---:|---|
+| Evidence incomplete, not admitted | 160 | Numeric lead exists; one or more required evidence states remain unestablished. |
+| Ambiguous, not admitted | 16 | Approximation, period, label, conflicting figures or missing reported value remains ambiguous. |
+| Missing in joined review | 16 | Market close not joined here; not a claim the Windows store lacks records. |
+
+**Zero were admitted by this pass.** This result is derived from the row gates, not an assertion that all financial values are wrong or permanently ineligible. None of the 192 has a presently established pinned as-of EOD: 169 have no pinned claim joined in this assessment; the other 23 have a 2026-12-24 claim, which is after the review date of 2026-12-13. The date is the supplied ceiling, not an automatically assumed as-of for other rows. The local intake `RunAt` claim attached to 172 rows is also 2026-12-24 and therefore cannot establish a capture already completed by 2026-12-13. A future as-of can be evaluated when reached with valid observations; an earlier study requires an explicitly pinned earlier as-of and proper evidence. Exchange text read during this session does not establish intraday availability at the historical pilot's unspecified cutoff.
+
+Other unresolved requirements vary by row and are visible in its `admission_gates` and `open_requirements`, including the exact local bytes-to-filing join, publication and observation evidence, scope, field basis and, where applicable, comparable GNPA/NNPA or CET1/CAR. Token presence is deliberately not a qualification gate. Source-text quarter/scope/basis passes reflect the cited source text, not byte identity with the local PDF. No source's file hash is invented. Earlier closeout counts and claims remain historical; this pass does not rewrite manifests, baselines or sector engines.
+
+## Reproduce and verify
+
+Follow `phase1-row-assessment/README.md`. The all-row tool fails closed on duplicate/mismatching corroboration records, unsafe paths and incomplete review keys. Focused tests exercise data coverage, source-page checks, future-date handling, HDFC basis and paired ratios, ambiguous/missing outcomes, and output generation. Neither full regression nor Phase 2, scoring, routing, calibration or engine registration is run or modified. Three distinct archetypes and four *comparable* quarters per bank are not established by a four-by-four inventory; the Phase 2 boundary stays closed.

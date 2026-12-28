@@ -19,6 +19,14 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(a.numeric_check('marketClose', '0'), 'NOT_POSITIVE')
         self.assertEqual(a.numeric_check('marketClose', '1'), 'POSITIVE')
 
+    def test_token_check_is_not_a_column_check(self):
+        result = a.page_value_evidence('Gross NPA 0.35. The prior period was 1.23 and the current period was 2.45. ' * 2, '1.23')
+        self.assertEqual(result['status'], 'NUMERIC_TOKEN_PRESENT_NOT_A_COLUMN_CHECK')
+        self.assertEqual(result['matching_token_count'], 2)
+        self.assertEqual(a.page_value_evidence('too short', '1')['status'], 'TEXT_UNAVAILABLE_OR_TOO_SHORT')
+        self.assertEqual(a.page_value_evidence('x'*50, '0')['status'], 'NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE')
+        self.assertEqual(a.page_value_evidence('x'*50, '~1')['status'], 'NOT_CHECKED_NON_NUMERIC')
+
     def test_path_cannot_escape(self):
         with tempfile.TemporaryDirectory() as t:
             with self.assertRaises(ValueError):
@@ -51,6 +59,11 @@ class AssessmentTests(unittest.TestCase):
         data = a.build(root)
         self.assertEqual(data['counts']['rows'], 192)
         self.assertEqual(data['counts']['exchange_text_corroborated_leads'], 14)
+        self.assertEqual(data['counts']['multibank_text_corroborated_leads'], 62)
+        self.assertEqual(data['counts']['numeric_token_present'], 162)
+        self.assertEqual(data['counts']['numeric_token_not_extracted'], 1)
+        self.assertEqual(data['counts']['source_text_scope_established'], 16)
+        self.assertEqual(data['counts']['source_text_target_basis_established'], 6)
         self.assertEqual(data['counts']['future_intake_run_claims'], 172)
         self.assertEqual(data['counts']['local_hash_match'], 172)
         self.assertEqual(data['counts']['page_in_bounds'], 172)
@@ -64,6 +77,21 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(rows['HDFC_Bank','Q2FY27','bookValuePerShare']['value_claim'], '379')
         self.assertIsNone(rows['AU_SFB','Q2FY27','cet1']['source_sha256_actual'])
         self.assertTrue(all(not r['candidate_eligible'] for r in data['rows']))
+        self.assertTrue(all(r['admission_gates']['pinned_as_of_eod']=='NOT_ESTABLISHED' for r in data['rows']))
+        for quarter in ('Q1FY27', 'Q2FY27', 'Q4FY26'):
+            for field in ('gnpa', 'nnpa'):
+                gates = rows['HDFC_Bank',quarter,field]['admission_gates']
+                self.assertEqual(gates['scope'], 'PASS')
+                self.assertEqual(gates['basis_comparability'], 'PASS')
+                self.assertEqual(gates['cross_field'], 'PASS')
+                self.assertEqual(gates['filing_to_local_bytes'], 'NOT_ESTABLISHED')
+        au = rows['AU_SFB','Q2FY27','car']
+        self.assertEqual(au['page_numeric_token_check']['status'], 'NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE')
+        self.assertIn('INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED', au['open_requirements'])
+        self.assertEqual(rows['SBI','Q2FY27','marketClose']['decision'], 'MISSING_IN_JOINED_REVIEW')
+        self.assertEqual(rows['SBI','Q2FY27','growth']['admission_gates']['quarter_end'], 'PASS')
+        self.assertEqual(rows['ICICI_Bank','Q2FY27','roe']['admission_gates']['scope'], 'PASS')
+        self.assertEqual(rows['SBI','Q2FY27','roe']['decision'], 'AMBIGUOUS_NOT_ADMITTED')
         with tempfile.TemporaryDirectory() as t:
             output = Path(t) / 'result'
             a.write_outputs(output, data)

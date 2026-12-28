@@ -9,6 +9,7 @@ import collections
 import csv
 import hashlib
 import json
+import re
 from decimal import Decimal, InvalidOperation
 from datetime import date
 from pathlib import Path
@@ -19,6 +20,7 @@ REVIEW = Path('handoff/banking-v3-blueprint/PHASE-1-REVIEWED-INPUT-SET.json')
 BACKFILL = Path('handoff/banking-v3-blueprint/PHASE-2-ORIGINAL-25-PROVENANCE-BACKFILL.csv')
 MARKET = Path('handoff/banking-v3-blueprint/PHASE-1-THIRD-PARTY-MARKET-LEADS.json')
 INTAKE = Path('evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv')
+MULTIBANK = Path('handoff/banking-v3-blueprint/PHASE-1-MULTIBANK-SOURCE-CORROBORATION.json')
 CORROBORATION = Path('handoff/banking-v3-blueprint/PHASE-1-ICICI-EXCHANGE-TEXT-CORROBORATION.json')
 RELEASE = Path('evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/release-manifest.json')
 AS_OF_CEILING = '2026-12-24'
@@ -67,6 +69,44 @@ def numeric_check(field, value):
     return 'FINITE_NO_RANGE_ASSUMED'
 
 
+def page_value_evidence(text, value):
+    """Check token presence only; this does not establish row/column or basis."""
+    if value is None or not finite_number(value):
+        return {'status': 'NOT_CHECKED_NON_NUMERIC', 'matching_token_count': 0, 'contexts': []}
+    if not text or len(text.strip()) < 40:
+        return {'status': 'TEXT_UNAVAILABLE_OR_TOO_SHORT', 'matching_token_count': 0, 'contexts': []}
+    target = Decimal(str(value))
+    contexts = []
+    count = 0
+    for match in re.finditer(r'(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])', text):
+        if Decimal(match.group()) == target:
+            count += 1
+            if len(contexts) < 2:
+                contexts.append(' '.join(text[max(0, match.start()-90):min(len(text), match.end()+90)].split()))
+    return {'status': 'NUMERIC_TOKEN_PRESENT_NOT_A_COLUMN_CHECK' if count else 'NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE',
+            'matching_token_count': count, 'contexts': contexts}
+
+
+def admission_gates(row):
+    """A conservative evidence-state calculation; UNKNOWN is not proven failure."""
+    checks = {
+        'reported_value': 'PASS' if row['value_evidence_state'] == 'REPORTED_VALUE' else 'NOT_ESTABLISHED',
+        'unit': 'PASS' if row['unit_check'] == 'EXPECTED_UNIT_CLAIM' else 'NOT_ESTABLISHED',
+        'local_source_hash': 'PASS' if row['local_hash_check'] == 'HASH_MATCH' else 'NOT_ESTABLISHED',
+        'physical_locator': 'PASS' if row['page_check'] == 'PAGE_IN_BOUNDS' else 'NOT_ESTABLISHED',
+        'numeric_sanity': 'REVIEW' if row['numeric_sanity_check'] in ('NOT_POSITIVE', 'OUTSIDE_ZERO_TO_100_REVIEW') else ('NOT_ESTABLISHED' if row['numeric_sanity_check'] == 'NOT_NUMERIC' else 'PASS'),
+        'scope': 'PASS' if row['scope_verification'] == 'VERIFIED' or row['source_text_scope_established'] else 'NOT_ESTABLISHED',
+        'basis_comparability': 'PASS' if row['source_text_target_basis_established'] or 'BASIS_COMPARABILITY_NOT_ADJUDICATED' not in row['open_requirements'] else 'NOT_ESTABLISHED',
+        'filing_to_local_bytes': 'NOT_ESTABLISHED' if any(x in row['open_requirements'] for x in ('SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED', 'LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED')) else 'PASS',
+        'quarter_end': 'PASS' if row['source_text_period_established'] else 'NOT_ESTABLISHED',
+        'pinned_as_of_eod': 'NOT_ESTABLISHED' if any(x in row['open_requirements'] for x in ('AS_OF_EOD_NOT_PINNED', 'PINNED_AS_OF_AFTER_REVIEW_DATE', 'PINNED_AS_OF_INVALID')) else 'PASS',
+        'publication_and_observation': 'NOT_ESTABLISHED' if 'PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED' in row['open_requirements'] else 'PASS',
+        'cross_field': 'REVIEW' if row['cross_field_display_check'] == 'DISPLAY_ORDER_REQUIRES_REVIEW' else ('PASS' if row['source_text_pair_established'] and row['cross_field_display_check'] == 'DISPLAY_ORDER_OK_BASIS_UNVERIFIED' else ('NOT_ESTABLISHED' if row['field'] in ('gnpa','nnpa','cet1','car') else 'NOT_APPLICABLE')),
+        'market_security_date_actions': ('NOT_ESTABLISHED' if 'STUDY_AS_OF_TRADE_DATE_SECURITY_AND_ACTIONS_NOT_JOINED' in row['open_requirements'] else 'PASS') if row['field'] == 'marketClose' else 'NOT_APPLICABLE',
+    }
+    return checks
+
+
 def load_csv(path):
     with path.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
@@ -107,6 +147,13 @@ def build(root):
         if k in corroboration_index:
             raise ValueError('duplicate corroboration key')
         corroboration_index[k] = item
+    multibank = json.loads((root / MULTIBANK).read_text(encoding='utf-8'))
+    multi_index = {}
+    for item in multibank['rows']:
+        k = (item['issuer'], item['quarter'], item['field'])
+        if k in multi_index:
+            raise ValueError('duplicate multibank corroboration key')
+        multi_index[k] = item
     records = reviewed['rows']
     wanted = {(b, q, f) for b in BANKS for q in QUARTERS for f in FIELDS}
     by_key = {(r['issuer'], r['quarter'], r['field']): r for r in records}
@@ -126,6 +173,7 @@ def build(root):
             raise ValueError('duplicate market reference')
         market_index[key] = r['third_party_row']
     source_cache = {}
+    text_cache = {}
     result = []
     for key in sorted(wanted):
         r = by_key[key]
@@ -167,6 +215,7 @@ def build(root):
             raise ValueError('duplicate provenance claim')
         pub_claim = provenance[0]['publication_date_claim'] or None if provenance else None
         observation_claim = provenance[0]['observation_date_claim'] or None if provenance else None
+        pinned_as_of_claim = provenance[0]['pinned_as_of_eod'] or None if provenance else None
         expected_unit = 'INR_PER_SHARE' if r['field'] in ('bookValuePerShare', 'marketClose') else 'PERCENT'
         value = r.get('reported_lead')
         numeric = finite_number(value)
@@ -177,6 +226,9 @@ def build(root):
         corroborated = corroboration_index.get(key)
         if corroborated and (corroborated['value'] != value or corroborated['local_path'] != source_path or corroborated['local_page'] != r.get('physical_page') or corroborated['local_sha256'] != expected_hash):
             raise ValueError('corroboration no longer matches review row')
+        multi = multi_index.get(key)
+        if multi and (multi['value_claim'] != value or multi['local_path'] != source_path or multi['local_page'] != r.get('physical_page') or multi['local_sha256'] != expected_hash):
+            raise ValueError('multibank corroboration no longer matches review row')
         flags = []
         if value_state != 'REPORTED_VALUE': flags.append('VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING')
         if source_status != 'HASH_MATCH': flags.append('LOCAL_SOURCE_BYTES_NOT_MATCHED')
@@ -184,10 +236,21 @@ def build(root):
         if manifest_status != 'MANIFEST_HASH_MATCH': flags.append('INTAKE_MANIFEST_MATCH_NOT_ESTABLISHED')
         if unit_status != 'EXPECTED_UNIT_CLAIM': flags.append('EXPECTED_UNIT_NOT_ESTABLISHED')
         # Scope and methodology were recorded as unverified in the reviewed corpus.
-        if r.get('scope_verification') != 'VERIFIED': flags.append('SCOPE_NOT_VERIFIED')
-        flags.append('BASIS_COMPARABILITY_NOT_ADJUDICATED')
-        flags.append('LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED' if corroborated else 'SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED')
+        source_scope = bool((corroborated and corroborated.get('explicit_bank_scope')) or (multi and multi.get('explicit_bank_scope')))
+        source_basis = bool((corroborated and corroborated.get('target_basis_explicit')) or (multi and multi.get('target_basis_explicit')))
+        source_pair = bool(multi and multi.get('paired_ratios_same_table_and_scope'))
+        if r.get('scope_verification') != 'VERIFIED' and not source_scope: flags.append('SCOPE_NOT_VERIFIED')
+        if not source_basis: flags.append('BASIS_COMPARABILITY_NOT_ADJUDICATED')
+        flags.append('LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED' if (corroborated or multi) else 'SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED')
         flags.append('PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED')
+        if not pinned_as_of_claim:
+            flags.append('AS_OF_EOD_NOT_PINNED')
+        else:
+            try:
+                if date.fromisoformat(pinned_as_of_claim[:10]) > date.fromisoformat(REVIEW_DATE):
+                    flags.append('PINNED_AS_OF_AFTER_REVIEW_DATE')
+            except ValueError:
+                flags.append('PINNED_AS_OF_INVALID')
         if capture_claim:
             try:
                 if date.fromisoformat(capture_claim[:10]) > date.fromisoformat(REVIEW_DATE):
@@ -205,30 +268,61 @@ def build(root):
             'issuer': r['issuer'], 'quarter': r['quarter'], 'quarter_end_claim': r['quarter_end_claim'], 'field': r['field'],
             'value_claim': value, 'value_evidence_state': value_state, 'numeric_sanity_check': numeric_status, 'unit_claim': r.get('unit'), 'unit_check': unit_status,
             'scope_claim': r.get('scope_claim'), 'scope_verification': r.get('scope_verification'),
+            'source_text_scope_established': source_scope, 'source_text_target_basis_established': source_basis,
+            'source_text_pair_established': source_pair, 'source_text_period_established': bool(corroborated or multi),
             'review_state': r['review_state'], 'source_path': source_path, 'source_sha256_claim': expected_hash,
             'source_sha256_actual': actual, 'local_hash_check': source_status, 'manifest_hash_check': manifest_status,
             'physical_page': r.get('physical_page'), 'physical_page_count': pages, 'page_check': page_status,
             'release_asset_name_and_hash_claim': release_match,
             'exchange_text_corroboration': ({**corroborated, 'source_url': corroboration['source_url'], 'observation_date': corroboration['observation_date'], 'limitations': corroboration['limitations']} if corroborated else None),
+            'multibank_source_corroboration': multi,
             'pdf_error': error, 'source_basis_and_limitations': r.get('basis_and_limitations'),
             'review_source': r.get('review_source'), 'supplemental_review_source': r.get('supplemental_review_source'),
             'publication_date_claim': pub_claim, 'publication_date_evidence_claim': provenance[0]['publication_date_evidence'] if provenance else None,
-            'observation_date_claim': observation_claim, 'intake_run_at_claim': capture_claim,
+            'observation_date_claim': observation_claim, 'pinned_as_of_eod_claim': pinned_as_of_claim, 'intake_run_at_claim': capture_claim,
             'chronology_status': 'CLAIMS_ONLY_NOT_AUTHENTICATED' if provenance else 'NOT_ESTABLISHED',
             'as_of_ceiling': AS_OF_CEILING, 'historical_pilot_date': PILOT_DATE,
             'cross_field_display_check': counterpart, 'market_reference_not_admitted': reference,
-            'open_requirements': flags, 'candidate_eligible': False,
-            'decision': 'NOT_ADMITTED_REQUIREMENTS_OPEN',
+            'open_requirements': flags,
         })
+        entry = result[-1]
+        page_number = entry['physical_page']
+        text_key = (source_path, page_number)
+        if source_path and page_status == 'PAGE_IN_BOUNDS':
+            if text_key not in text_cache:
+                try:
+                    text_cache[text_key] = PdfReader(str(local_path(root, source_path))).pages[page_number-1].extract_text() or ''
+                except Exception:
+                    text_cache[text_key] = ''
+            text = text_cache[text_key]
+        else:
+            text = ''
+        entry['page_numeric_token_check'] = page_value_evidence(text, value)
+        entry['admission_gates'] = admission_gates(entry)
+        entry['candidate_eligible'] = all(v in ('PASS', 'NOT_APPLICABLE') for v in entry['admission_gates'].values())
+        if entry['candidate_eligible']:
+            entry['decision'] = 'CANDIDATE_REQUIREMENTS_ESTABLISHED'
+        elif r['review_state'] == 'MISSING':
+            entry['decision'] = 'MISSING_IN_JOINED_REVIEW'
+        elif r['review_state'] == 'AMBIGUOUS_WITHHELD':
+            entry['decision'] = 'AMBIGUOUS_NOT_ADMITTED'
+        else:
+            entry['decision'] = 'EVIDENCE_INCOMPLETE_NOT_ADMITTED'
+
     return {'title': 'Banking Phase 1 — 192 row evidence assessment',
             'interpretation': 'Each check is independent. HASH_MATCH proves local bytes match a recorded claim, not issuer authenticity. A NOT_ADMITTED result is not proof the disclosure is false. No qualification, score, routing or engine was run.',
-            'inputs': {str(p): hash_file(root / p) for p in (REVIEW, BACKFILL, INTAKE, MARKET, RELEASE, CORROBORATION)},
+            'inputs': {str(p): hash_file(root / p) for p in (REVIEW, BACKFILL, INTAKE, MARKET, RELEASE, CORROBORATION, MULTIBANK)},
             'as_of_ceiling': AS_OF_CEILING, 'historical_pilot_date': PILOT_DATE,
             'windows_store': 'Not available or joined here; 13 close rows per subject are operator-reported, not refuted. MISSING means missing in this joined review only.',
             'counts': {'rows': len(result), 'local_hash_match': sum(r['local_hash_check']=='HASH_MATCH' for r in result),
                        'page_in_bounds': sum(r['page_check']=='PAGE_IN_BOUNDS' for r in result),
                        'reported_numeric_lead': sum(r['value_evidence_state']=='REPORTED_VALUE' for r in result),
                        'date_claims_present': sum(r['chronology_status']=='CLAIMS_ONLY_NOT_AUTHENTICATED' for r in result),
+                       'source_text_scope_established': sum(r['source_text_scope_established'] for r in result),
+                       'source_text_target_basis_established': sum(r['source_text_target_basis_established'] for r in result),
+                       'numeric_token_present': sum(r['page_numeric_token_check']['status']=='NUMERIC_TOKEN_PRESENT_NOT_A_COLUMN_CHECK' for r in result),
+                       'numeric_token_not_extracted': sum(r['page_numeric_token_check']['status']=='NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE' for r in result),
+                       'multibank_text_corroborated_leads': sum(r['multibank_source_corroboration'] is not None for r in result),
                        'exchange_text_corroborated_leads': sum(r['exchange_text_corroboration'] is not None for r in result),
                        'future_intake_run_claims': sum('INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED' in r['open_requirements'] for r in result),
                        'market_references_not_admitted': sum(r['market_reference_not_admitted'] is not None for r in result),
@@ -241,7 +335,7 @@ def build(root):
 def write_outputs(output, data):
     output.mkdir(parents=True, exist_ok=False)
     (output / 'assessment.json').write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    cols = ['issuer','quarter','quarter_end_claim','field','value_claim','value_evidence_state','numeric_sanity_check','unit_claim','unit_check','scope_claim','scope_verification','local_hash_check','manifest_hash_check','page_check','source_path','physical_page','source_sha256_actual','publication_date_claim','observation_date_claim','intake_run_at_claim','chronology_status','cross_field_display_check','open_requirements','source_basis_and_limitations','decision']
+    cols = ['issuer','quarter','quarter_end_claim','field','value_claim','value_evidence_state','numeric_sanity_check','unit_claim','unit_check','scope_claim','scope_verification','local_hash_check','manifest_hash_check','page_check','source_path','physical_page','source_sha256_actual','publication_date_claim','observation_date_claim','pinned_as_of_eod_claim','intake_run_at_claim','chronology_status','cross_field_display_check','page_numeric_token_check','admission_gates','open_requirements','source_basis_and_limitations','decision']
     with (output / 'assessment.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore', lineterminator='\n'); writer.writeheader()
         for r in data['rows']:
@@ -251,7 +345,7 @@ def write_outputs(output, data):
     (output / 'index.html').write_text(PAGE.replace('__DATA__', encoded), encoding='utf-8')
 
 
-PAGE = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banking evidence assessment</title><style>body{font:15px system-ui;max-width:1400px;margin:auto;padding:24px;color:#1b293b}h1{margin-bottom:4px}p{line-height:1.45}select,input{padding:8px;margin:4px;border:1px solid #aab9c9;border-radius:5px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #d8e0e8;text-align:left;padding:8px;vertical-align:top}th{background:#edf2f6}details{min-width:15em}code{overflow-wrap:anywhere}.banner{padding:12px;background:#fff2d6;border-left:4px solid #cb8c05}.wrap{overflow-x:auto}</style><h1>Banking input evidence</h1><p class="banner">Row-level evidence checks, not qualification or scoring. A local hash match is not proof of issuer origin. The Windows close store was not joined. Third-party price references are not admitted.</p><p id="counts"></p><label>Bank <select id="bank"><option value="">All</option></select></label><label>Quarter <select id="quarter"><option value="">All</option></select></label><label>Field <select id="field"><option value="">All</option></select></label><label>Search <input id="search" placeholder="Value, file or issue"></label><p id="shown"></p><div class="wrap"><table><thead><tr><th>Bank / quarter</th><th>Field / lead</th><th>Local source checks</th><th>Open requirements and evidence</th></tr></thead><tbody id="rows"></tbody></table></div><script>const data=__DATA__;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const rs=data.rows;const bank=document.getElementById('bank'),quarter=document.getElementById('quarter'),field=document.getElementById('field'),search=document.getElementById('search'),shown=document.getElementById('shown'),rows=document.getElementById('rows');for(const [id,key] of [['bank','issuer'],['quarter','quarter'],['field','field']]){const el=document.getElementById(id);[...new Set(rs.map(r=>r[key]))].sort().forEach(v=>{const x=document.createElement('option');x.value=x.textContent=v;el.append(x)});el.onchange=render}document.getElementById('search').oninput=render;document.getElementById('counts').textContent=`${data.counts.rows} rows · ${data.counts.local_hash_match} matching local hash claims · ${data.counts.page_in_bounds} page locators in bounds · ${data.counts.reported_numeric_lead} numeric reported leads · ${data.counts.market_references_not_admitted} third-party market references`;function render(){let list=rs.filter(r=>(!bank.value||r.issuer===bank.value)&&(!quarter.value||r.quarter===quarter.value)&&(!field.value||r.field===field.value)&&JSON.stringify(r).toLowerCase().includes(search.value.toLowerCase()));shown.textContent=`${list.length} rows shown`;rows.innerHTML=list.map(r=>`<tr><td><b>${esc(r.issuer)}</b><br>${esc(r.quarter)}<br>${esc(r.quarter_end_claim)}</td><td><b>${esc(r.field)}</b><br>${esc(r.value_claim)} ${esc(r.unit_claim)}<br>${esc(r.value_evidence_state)}<br>${esc(r.numeric_sanity_check)}</td><td>${esc(r.local_hash_check)}<br>${esc(r.manifest_hash_check)}<br>${esc(r.page_check)}<br><code>${esc(r.source_path)}</code> p${esc(r.physical_page)}</td><td><details><summary>${r.open_requirements.length} open checks</summary><p>${r.open_requirements.map(esc).join('<br>')}</p><p>${esc(r.source_basis_and_limitations)}</p><p>Exchange parsed-text corroboration: ${esc(r.exchange_text_corroboration?JSON.stringify(r.exchange_text_corroboration):null)}</p><p>Release asset metadata: ${esc(r.release_asset_name_and_hash_claim?JSON.stringify(r.release_asset_name_and_hash_claim):null)}</p><p>Publication claim: ${esc(r.publication_date_claim)}; observation claim: ${esc(r.observation_date_claim)}; intake run claim: ${esc(r.intake_run_at_claim)}</p><p>Market reference (not admitted): ${esc(r.market_reference_not_admitted?JSON.stringify(r.market_reference_not_admitted):null)}</p></details></td></tr>`).join('')}render();</script></html>'''
+PAGE = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banking evidence assessment</title><style>body{font:15px system-ui;max-width:1400px;margin:auto;padding:24px;color:#1b293b}h1{margin-bottom:4px}p{line-height:1.45}select,input{padding:8px;margin:4px;border:1px solid #aab9c9;border-radius:5px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #d8e0e8;text-align:left;padding:8px;vertical-align:top}th{background:#edf2f6}details{min-width:15em}code{overflow-wrap:anywhere}.banner{padding:12px;background:#fff2d6;border-left:4px solid #cb8c05}.wrap{overflow-x:auto}</style><h1>Banking input evidence</h1><p class="banner">Row-level evidence checks, not qualification or scoring. A local hash match is not proof of issuer origin. The Windows close store was not joined. Third-party price references are not admitted.</p><p id="counts"></p><label>Bank <select id="bank"><option value="">All</option></select></label><label>Quarter <select id="quarter"><option value="">All</option></select></label><label>Field <select id="field"><option value="">All</option></select></label><label>Search <input id="search" placeholder="Value, file or issue"></label><p id="shown"></p><div class="wrap"><table><thead><tr><th>Bank / quarter</th><th>Field / lead</th><th>Local source checks</th><th>Open requirements and evidence</th></tr></thead><tbody id="rows"></tbody></table></div><script>const data=__DATA__;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const rs=data.rows;const bank=document.getElementById('bank'),quarter=document.getElementById('quarter'),field=document.getElementById('field'),search=document.getElementById('search'),shown=document.getElementById('shown'),rows=document.getElementById('rows');for(const [id,key] of [['bank','issuer'],['quarter','quarter'],['field','field']]){const el=document.getElementById(id);[...new Set(rs.map(r=>r[key]))].sort().forEach(v=>{const x=document.createElement('option');x.value=x.textContent=v;el.append(x)});el.onchange=render}document.getElementById('search').oninput=render;document.getElementById('counts').textContent=`${data.counts.rows} rows · ${data.counts.local_hash_match} matching local hash claims · ${data.counts.page_in_bounds} page locators in bounds · ${data.counts.reported_numeric_lead} numeric reported leads · ${data.counts.market_references_not_admitted} third-party market references`;function render(){let list=rs.filter(r=>(!bank.value||r.issuer===bank.value)&&(!quarter.value||r.quarter===quarter.value)&&(!field.value||r.field===field.value)&&JSON.stringify(r).toLowerCase().includes(search.value.toLowerCase()));shown.textContent=`${list.length} rows shown`;rows.innerHTML=list.map(r=>`<tr><td><b>${esc(r.issuer)}</b><br>${esc(r.quarter)}<br>${esc(r.quarter_end_claim)}</td><td><b>${esc(r.field)}</b><br>${esc(r.value_claim)} ${esc(r.unit_claim)}<br>${esc(r.value_evidence_state)}<br>${esc(r.numeric_sanity_check)}</td><td>${esc(r.local_hash_check)}<br>${esc(r.manifest_hash_check)}<br>${esc(r.page_check)}<br><code>${esc(r.source_path)}</code> p${esc(r.physical_page)}</td><td><details><summary>${r.open_requirements.length} open checks</summary><p>${r.open_requirements.map(esc).join('<br>')}</p><p>${esc(r.source_basis_and_limitations)}</p><p>Admission evidence states: ${esc(JSON.stringify(r.admission_gates))}</p><p>Page token check (not a row or column check): ${esc(JSON.stringify(r.page_numeric_token_check))}</p><p>Additional source parsed-text corroboration: ${esc(r.multibank_source_corroboration?JSON.stringify(r.multibank_source_corroboration):null)}</p><p>Exchange parsed-text corroboration: ${esc(r.exchange_text_corroboration?JSON.stringify(r.exchange_text_corroboration):null)}</p><p>Release asset metadata: ${esc(r.release_asset_name_and_hash_claim?JSON.stringify(r.release_asset_name_and_hash_claim):null)}</p><p>Publication claim: ${esc(r.publication_date_claim)}; observation claim: ${esc(r.observation_date_claim)}; pinned as-of claim: ${esc(r.pinned_as_of_eod_claim)}; intake run claim: ${esc(r.intake_run_at_claim)}</p><p>Market reference (not admitted): ${esc(r.market_reference_not_admitted?JSON.stringify(r.market_reference_not_admitted):null)}</p></details></td></tr>`).join('')}render();</script></html>'''
 
 
 def main():
