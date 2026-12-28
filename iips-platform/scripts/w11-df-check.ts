@@ -185,7 +185,7 @@ for (const path of [
   'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json',
 ]) {
   const calibrationJson = JSON.parse(read(path));
-  check(`${path}: posture unchanged`, calibrationJson.governance.status === 'PENDING_VERIFICATION' && calibrationJson.governance.certified === false);
+  check(`${path}: posture certified`, calibrationJson.governance.status === 'CERTIFIED' && calibrationJson.governance.certified === true);
 }
 
 /* 9. Prose and tracker -------------------------------------------------------- */

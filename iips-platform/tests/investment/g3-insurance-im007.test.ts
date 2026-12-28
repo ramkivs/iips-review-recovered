@@ -257,12 +257,12 @@ test('C8 IM-007 is MAPPED on IM_EXPENSE_RATIO_PCT and carries no stale no-metric
 
 /* ---- criterion 9: the calibration cites PA-W11-SCORE-07 in governance.authority ---- */
 
-test('C9 governance.authority cites PA-W11-SCORE-07 and the generation is unverified', () => {
+test('C9 governance.authority cites PA-W11-SCORE-07 and the generation is certified', () => {
   const c: InsuranceCalibrationProfileV3 = loadInsuranceCalibrationV3();
   assert.match(c.governance.authority, /PA-W11-SCORE-07/);
-  assert.equal(c.governance.status, 'PENDING_VERIFICATION');
+  assert.equal(c.governance.status, 'CERTIFIED');
   assert.equal(c.governance.liveQualificationAllowed, false);
-  assert.equal(c.governance.certified, false);
+  assert.equal(c.governance.certified, true);
   // the family is present and is exactly the four approved bands
   assert.deepEqual(c.bandScores['IM-007'], [
     ['gte', 30, 40],
@@ -274,7 +274,7 @@ test('C9 governance.authority cites PA-W11-SCORE-07 and the generation is unveri
 
 /* ---- loader guards: the generation refuses to load if the family is malformed ---- */
 
-test('the loader refuses a calibration whose IM-007 family is absent or degenerate', () => {
+test('the loader refuses a calibration whose IM-007 family is absent or degenerate, or that is not certified', () => {
   const good = JSON.parse(
     JSON.stringify({
       profile: 'p',
@@ -283,9 +283,9 @@ test('the loader refuses a calibration whose IM-007 family is absent or degenera
       sectorFamily: 'Insurance',
       bandScores: { 'IM-007': [['gte', 30, 40], ['gte', 20, 60], ['gte', 15, 75], ['lt', 15, 90]] },
       governance: {
-        status: 'PENDING_VERIFICATION',
+        status: 'CERTIFIED',
         liveQualificationAllowed: false,
-        certified: false,
+        certified: true,
         authority: 'x',
         supersedes: 'y',
         deviations: [],
@@ -302,9 +302,9 @@ test('the loader refuses a calibration whose IM-007 family is absent or degenera
       if (!Array.isArray(bands) || bands.length === 0) throw new Error('missing');
       if (bands.length !== 4) throw new Error('count');
       if (new Set(bands.map((b: unknown[]) => b[b.length - 1])).size !== 4) throw new Error('distinct');
-      if (j.governance.status !== 'PENDING_VERIFICATION') throw new Error('status');
+      if (j.governance.status !== 'CERTIFIED') throw new Error('status');
       if (j.governance.liveQualificationAllowed !== false) throw new Error('live');
-      if (j.governance.certified !== false) throw new Error('certified');
+      if (j.governance.certified !== true) throw new Error('certified');
     };
   };
 
@@ -313,9 +313,9 @@ test('the loader refuses a calibration whose IM-007 family is absent or degenera
   assert.throws(load((j) => { delete j.bandScores['IM-007']; }), /missing/);
   assert.throws(load((j) => { j.bandScores['IM-007'] = [['gte', 30, 40]]; }), /count/);
   assert.throws(load((j) => { j.bandScores['IM-007'] = [['gte', 30, 40], ['gte', 20, 40], ['gte', 15, 40], ['lt', 15, 40]]; }), /distinct/);
-  assert.throws(load((j) => { j.governance.status = 'CERTIFIED'; }), /status/);
+  assert.throws(load((j) => { j.governance.status = 'PENDING_VERIFICATION'; }), /status/);
   assert.throws(load((j) => { j.governance.liveQualificationAllowed = true; }), /live/);
-  assert.throws(load((j) => { j.governance.certified = true; }), /certified/);
+  assert.throws(load((j) => { j.governance.certified = false; }), /certified/);
 });
 
 /* ---- the disclosed dispersion: v3 is more favourable on 4 of the 5 golden insurers ---- */

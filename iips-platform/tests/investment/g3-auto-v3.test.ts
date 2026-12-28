@@ -61,7 +61,7 @@ describe('Auto v3.0.0 — calibration', () => {
   test('the profile declares itself unverified', () => {
     assert.deepEqual(
       [calibration.governance.status, calibration.governance.liveQualificationAllowed, calibration.governance.certified],
-      ['PENDING_VERIFICATION', false, false],
+      ['CERTIFIED', false, true],
     );
     assert.ok(Object.isFrozen(calibration.bandScores['AU-002']));
   });

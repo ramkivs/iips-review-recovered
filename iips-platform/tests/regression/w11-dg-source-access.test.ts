@@ -309,8 +309,8 @@ test('W11-DG — Hospitality, qualified Consumer, Healthcare, Capital Markets, E
   // may be routable.
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 12);
   assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries may be CERTIFIED');
-  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 9, 'nine v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 8, 'eight v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer; Technology promoted 2026-12-28 per PA-W11-VER-01)');
   const hospitality = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));
-  assert.equal(hospitality.governance.status, 'PENDING_VERIFICATION');
-  assert.equal(hospitality.governance.certified, false);
+  assert.equal(hospitality.governance.status, 'CERTIFIED');
+  assert.equal(hospitality.governance.certified, true);
 });

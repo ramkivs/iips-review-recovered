@@ -309,9 +309,9 @@
     }
   ],
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "PA-W11-SCORE-02 / IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08 (2026-12-08) implementing PA-PH-A-08 for input 004 (CM-001) only",
     "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive and covers CM-001 only",
     "deviations": [

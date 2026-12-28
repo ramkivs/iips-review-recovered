@@ -324,9 +324,9 @@ check('the frozen validation evidence still names the Revision 5 manifest it was
 /* 6. Posture did not move ------------------------------------------------------ */
 for (const path of CALIBRATIONS) {
   const calibration = JSON.parse(read(path));
-  check(`${path}: still PENDING_VERIFICATION`, calibration.governance.status === 'PENDING_VERIFICATION', calibration.governance.status);
+  check(`${path}: CERTIFIED`, calibration.governance.status === 'CERTIFIED', calibration.governance.status);
   check(`${path}: live qualification still refused`, calibration.governance.liveQualificationAllowed === false);
-  check(`${path}: not certified`, calibration.governance.certified === false);
+  check(`${path}: certified`, calibration.governance.certified === true);
   check(`${path}: cites ${SCORE_INSTRUMENT}`, calibration.ratification?.instrument === SCORE_INSTRUMENT, calibration.ratification?.instrument);
   check(`${path}: ratified on 2026-12-04 by the Principal`, calibration.ratification?.ratifiedAt === '2026-12-04' && /Principal/.test(calibration.ratification?.ratifier ?? ''));
   check(`${path}: ratified under W11-DD`, calibration.ratification?.workItem === 'W11-DD');

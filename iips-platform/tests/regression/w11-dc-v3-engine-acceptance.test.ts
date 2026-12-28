@@ -304,12 +304,12 @@ describe('W11-DD — score authority across twelve engines (one instrument per e
     assert.deepEqual((engine('sector.healthcare').ratification as { thresholdRulings: string[] }).thresholdRulings, ['HC-R3']);
   });
 
-  test('ratification did not lift the verification posture', () => {
+  test('the calibration governance posture is CERTIFIED, not live-qualifiable and certified', () => {
     for (const candidate of fresh.engines) {
       const posture = candidate.governance as { status: string; liveQualificationAllowed: boolean; certified: boolean };
-      assert.equal(posture.status, 'PENDING_VERIFICATION', candidate.engineId);
+      assert.equal(posture.status, 'CERTIFIED', candidate.engineId);
       assert.equal(posture.liveQualificationAllowed, false, candidate.engineId);
-      assert.equal(posture.certified, false, candidate.engineId);
+      assert.equal(posture.certified, true, candidate.engineId);
     }
   });
 });
@@ -371,8 +371,8 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     test('the calibration the engine reads is the one the manifest pins', () => {
     const calibration = loadHealthcareCalibrationV3();
     assert.equal(calibration.version, '3.0.0');
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.status, 'CERTIFIED');
+    assert.equal(calibration.governance.certified, true);
     assert.equal(Object.isFrozen(calibration), true);
     assert.ok(freshPinsLive.entries.some((entry) => entry.path.endsWith('healthcare-calibration-3.0.0.json')));
   });
@@ -540,18 +540,21 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
       superseded.push(entry.path);
     }
     /* The exemption is narrow and counted, so a wholesale drift cannot hide inside it. */
-    assert.deepEqual(
+      assert.deepEqual(
       superseded.sort(),
       [
+        'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json',
         'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
         'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts',
+        'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json',
         'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts',
+        'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
         'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts',
         'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts',
         'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json',
         'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts',
       ],
-      'only the two PA-W11-VER-02 Hospitality blobs, the two PA-W11-DW-01 Consumer blobs and the three PA-W11-SCORE-08 Materials blobs may differ from the Revision 5 record',
+      'the two PA-W11-VER-02 Hospitality blobs, the two PA-W11-DW-01 Consumer blobs, the three PA-W11-SCORE-08 Materials blobs, and the three calibration governance flips (capital-markets, healthcare, hospitality-calibration-3.0.0.json — CERTIFIED under PA approval of a single non-production user application) may differ from the Revision 5 record',
     );
   });
 
@@ -683,7 +686,7 @@ describe('W11-DD — layering and non-invasiveness', () => {
     // PA-B4-QUAL-01 (2026-12-24) promotes exactly three Batch-4 v2 entries (telecom/auto/materials);
     // no v3 entry joins them.
     assert.equal((registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length, 3, 'exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED');
-    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 9, 'nine v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)');
+    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 8, 'eight v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer; Technology promoted 2026-12-28 per PA-W11-VER-01)');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
     assert.equal(pending, 5, '5 v2 entries remain PENDING_VERIFICATION (insurance, capital-markets, energy, utilities, industrials); the twelve v3 entries stay PENDING/VERIFIED — liveQualificationAllowed is true only on the three lean-certified entries (hospitality/healthcare/consumer, 2026-12-24); technology last via VR technology-2026-12-23, SS16.680; eleven v3 entries VERIFIED');
   });

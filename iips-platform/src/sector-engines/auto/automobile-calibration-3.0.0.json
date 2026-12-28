@@ -5,9 +5,9 @@
   "program": "v3.0.0 Track (G-3.Auto)",
   "contractVersion": "IES-017 v3.0.0 (G-3.Auto / PA-W11-SCORE-09)",
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "G-3.Auto (2026-12-23), recorded with the score instrument PA-W11-SCORE-09; AU-007 removal PA-PH-A-18; AU-002 bands PA-B4-CAL-055; supplier treatment PA-B4-NA-01",
     "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive",
     "deviations": [

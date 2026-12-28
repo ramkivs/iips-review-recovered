@@ -6,13 +6,14 @@ const DECLARATIONS = ['subSegment', 'archetype', 'notApplicableFields', 'waivedF
  * Default apiVersion for direct engine dispatch when the caller does not specify one.
  * Migrated sectors score on their VERIFIED v3.0.0 hosts (Materials & Metals, Industrials,
  * Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare,
- * Automobile — owner-ordered per-sector switches, 2026-12-24, all eleven approved
- * sectors); every other engine keeps the historic '1.0' default — Banking has no v3
- * engine and stays '1.0' permanently; Technology stays '1.0' by recorded deferral
- * (v3 calibration scores only it-services and refuses software-saas — the frozen
- * reference subject TE-001 is software-saas; a governance decision, never a
- * selector injection). Every baseline engine id has an explicit entry (Phase 3
- * cleanup): explicit apiVersion always honoured — no fallback.
+ * Automobile — owner-ordered per-sector switches, 2026-12-24; Technology — 2026-12-28
+ * IT-services reference subject per PA-W11-VER-01, routingEligible); every other engine
+ * keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0'
+ * permanently. The Technology v3.0.0 engine scores it-services ONLY (V-06) and refuses
+ * every other subsegment; the certified surface injects the verified IT-services
+ * reference subject (technology-golden-reference-3.0.0) via withReferenceSelectors.
+ * Every baseline engine id has an explicit entry (Phase 3 cleanup): explicit apiVersion
+ * always honoured — no fallback.
  */
 export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
   'sector.materials': '3.0',
@@ -26,7 +27,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
   'sector.healthcare': '3.0',
   'sector.hospitality': '3.0',
   'sector.banking': '1.0', // no v3 engine — permanent v1 control sector
-  'sector.technology': '1.0', // deferred by design: v3.0.0 calibration scores only it-services and refuses software-saas (subsegment-not-supported) — the frozen reference subject TE-001 is software-saas; switching needs a governance decision (new reference subject/baseline revision or recalibration + re-verification), never a selector injection
+  'sector.technology': '3.0', // Technology v3 app switch (2026-12-28, PA-W11-VER-01): scores the verified IT-services reference subject; explicit apiVersion still honoured
   'sector.auto': '3.0', // Automobile app switch (2026-12-24) — Auto now scores on the v3.0.0 host by default (OEM reference subject); explicit apiVersion still honoured
 };
 

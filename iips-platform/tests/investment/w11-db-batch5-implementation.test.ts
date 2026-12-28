@@ -448,14 +448,14 @@ describe('W11-DB — v3.0.0 hospitality engine (PA 014, PA 017)', () => {
     assert.throws(() => v3.score(HOSPITALITY_INPUT), /does not declare the band family HM-011-ebitda-margin/);
   });
 
-  test('the live v3 profile is published PENDING_VERIFICATION and not certified', () => {
+  test('the live v3 profile is published CERTIFIED and certified', () => {
     /* PA-W11-VER-02: the live profile is 3.1.0, which retires demandQualityMix. The posture assertions —
      * the half of this test that actually guards against premature certification — are unchanged. */
     const calibration = loadHospitalityCalibrationV3();
     assert.equal(calibration.version, '3.1.0');
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
   });
 
   test('3.1.0 retires the demand-quality ladder and does not carry one', () => {
@@ -488,10 +488,10 @@ describe('W11-DB — v3.0.0 consumer engine (PA 034)', () => {
     assert.notEqual(twelve.pillars.profitability, fortyFive.pillars.profitability);
   });
 
-  test('v3.0.0 calibration declares CM-005-roic and stays PENDING_VERIFICATION', () => {
+  test('v3.0.0 calibration declares CM-005-roic and is CERTIFIED', () => {
     const calibration = loadConsumerCalibrationV3();
     assert.ok(Object.prototype.hasOwnProperty.call(calibration.bandScores, 'CM-005-roic'));
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
   });
 });

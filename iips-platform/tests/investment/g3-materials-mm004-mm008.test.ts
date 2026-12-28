@@ -339,10 +339,10 @@ describe('G-3.Materials — scope containment', () => {
     }
   });
 
-  test('the v3 calibration declares PENDING_VERIFICATION and is not live-qualifiable', () => {
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+  test('the v3 calibration declares CERTIFIED and is not live-qualifiable', () => {
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
     assert.match(calibration.governance.authority, /PHASEA-IMPL-G3-MATERIALS-V3/);
   });
 

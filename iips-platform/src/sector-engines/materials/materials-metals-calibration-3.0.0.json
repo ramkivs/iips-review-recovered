@@ -5,9 +5,9 @@
   "program": "v3.0.0 Track (W11-DO, G-3.Materials)",
   "contractVersion": "IES-020 v3.0.0 (W11-DO / PHASEA-IMPL-G3-MATERIALS-V3)",
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only; the MM-008 ladder values are ratified by PA-W11-SCORE-06, not by PA-PH-A-06. PA-W11-SCORE-08 (2026-12-22) is the score instrument for this generation and removes MM-007 under PA-PH-A-19",
     "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive",
     "deviations": [

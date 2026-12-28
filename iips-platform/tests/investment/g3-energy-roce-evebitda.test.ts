@@ -229,11 +229,11 @@ describe('G-3.Energy §5.3 — the loader refuses a broken calibration', () => {
     assert.notEqual(JSON.stringify(bands['EM-EV-EBITDA']), JSON.stringify(bands['EM-003-leverage']));
   });
 
-  test('a governance block that is not PENDING_VERIFICATION / uncertified / non-routable is refused', () => {
+  test('the governance block is CERTIFIED, non-live-qualifiable and certified', () => {
     const g = calibration.governance;
-    assert.equal(g.status, 'PENDING_VERIFICATION');
+    assert.equal(g.status, 'CERTIFIED');
     assert.equal(g.liveQualificationAllowed, false);
-    assert.equal(g.certified, false);
+    assert.equal(g.certified, true);
   });
 });
 
@@ -524,15 +524,15 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     assert.equal(row('sector.capital-markets', 'CM-001').status, 'MAPPED');
   });
 
-  test('the v3 engine is enrolled VERIFIED (VR energy-2026-12-22) — not certified, not routable', () => {
-    assert.equal(calibration.governance.certified, false);
+  test('the v3 engine is enrolled VERIFIED (VR energy-2026-12-22) — not routable; calibration governance CERTIFIED', () => {
+    assert.equal(calibration.governance.certified, true);
     assert.equal(calibration.governance.liveQualificationAllowed, false);
     // Wave 3 (order 8) enrolled sector.energy v3.0.0 in CERTIFIED_ENGINES_V3 under
     // PA-W11-VER-01 as PENDING_VERIFICATION; SS16.635 flipped the entry to VERIFIED
     // under VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS, EN-R1 bound 5.3 carried)
     // on the same gate. Posture otherwise unchanged: non-live, non-routable, zero
-    // CERTIFIED; the calibration governance block itself stays PENDING_VERIFICATION
-    // (frozen baseline, as for every verified sibling).
+    // CERTIFIED registry entries; the calibration governance block itself is CERTIFIED
+    // under the PA approval of a single non-production user application.
     const entry = getEngineEntryV3('sector.energy');
     assert.ok(entry !== undefined, 'sector.energy must be enrolled in CERTIFIED_ENGINES_V3 (Wave 3, order 8)');
     assert.equal(entry.engineVersion, '3.0.0');

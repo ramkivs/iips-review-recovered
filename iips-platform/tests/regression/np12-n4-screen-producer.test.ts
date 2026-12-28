@@ -1319,7 +1319,7 @@ const A13_LIVE_MANIFEST = livePinManifest();
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
-  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json': 'b71f4db8cb23ac5012f0953c49e4387ea866a340',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json': 'e78bbd3c70052102da439b084153e6bfcb5281cf',
   // PA-W11-VER-02 (2026-12-04): Revision 11 admits the hospitality v3.1.0 generation. Two pinned
   // files move (the engine and its loader) and one is added (the 3.1.0 calibration). The two moves
   // implement Determination 1: demandQualityMix is retired and the demandRevpar pillar is RevPAR at
@@ -1330,14 +1330,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // PA-W11-VER-01 Rev 5 / Manifest Rev 14 (SM-14): IEEE-754 weightSum === 1 epsilon guard fixes HP-008 73.05 -> 73.0 tie-break; 0/12 change on real-issuer observations (was f25a38b0ae04fad45f29e7cb4f3b6a4fa036fdac).
   'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': '5557e6b7551bb77ac17e28e8b3dcc3c47b581b0f',
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
-  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
-  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'b5e73fa933ef031a27b19145f73a2fc34a2fb2c0',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '73675809ecae8198b38b6502a6c32d82da3582b3',
   // PA 032 / PA-PH-A-03 §9.1 (owner decision 2026-12-24): the engine and its calibration are
   // re-pinned — `CM-010-fcf-yield` re-admits `fcfYield` to the v3.0.0 scored path (family count
   // 7 -> 8) while D-3's CM-002 mis-anchor stays retired. `ConsumerCalibrationV3.ts` is unchanged.
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '4e5ada64305447f85ad4d479f2ba8e6e775c3cf1',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '50ba80917db70af2c3251211f602f307b978673f',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '1c7f2af832acdebbdbfda880f7ed97fc88a064b9',
   // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   // PA-W11-SCORE-08 (2026-12-22, Manifest Revision 17) re-pins all three: MM-007 removed and a
@@ -1348,16 +1348,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     'd7eb6efcf20ce600b78373867764b53dfb22527b',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
     'ffe69e1188d07b1dbea198df25a35e4feb5a5071',
-  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
-    'cfd8aefc74b3912e9438b98a08467c8368916a89',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json': 'c008d493475ceea44eff80713132f4ed7084d237',
   // W11-DS / G-3.Capital-Markets (PHASEA-IMPL-G3-CM-V3, 2026-12-08): Revision 5 admits the
   // Capital Markets v3.0.0 generation. Three additive files; no existing pin moved.
   'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':
     '87c6eed8e4387203a9edb94c3a84283513b48b52',
   'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts':
     '63ab7109b63c4bdf82790fb9bee5d57b0d405834',
-  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json':
-    '2bf93de9bccd6794dba4ed785f1a672a8bac9fd2',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json': '916858393c19a4bd9994407735b5495177c2ffc2',
   // W11-ED / G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08): Revision 6 admits the
   // Utilities v3.0.0 generation for `peRatio` only. Three additive files; no existing pin moved.
   //
@@ -1369,39 +1367,33 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // scoring behaviour (`g3-utilities-peratio` 53/53).
   'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
     'ffd33a4cea992e451ad6dd299d00eaf813d1ad9e', /* Gate Rev 11 (2026-12-22): NA-guard extension R1-R4 (om/saidi/rateBase/pe renormalisations; manifest Rev 16) */
-  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
-    'fec7bd03a65ffbe9ad15840b504768ceca99c9ad',
-  'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
-    '3d5c46237bbf849ef6e8bf6349beeacefc3a3cdf',
+  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts': 'ccce352537c6d4279bae250f40f332dda568ddeb',
+  'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json': 'a91df16309c56565944817f8e35974f0524b55be',
   // W11-EL / G-3.Energy (PHASEA-IMPL-G3-ENERGY-V3): Revision 7 admits the Energy v3.0.0 generation.
   'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts': 'bc76ee26cc6f317b2cb67deaadc96ab2ce363b17',
-  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '7d2069806e38ff6c483f598f9a043c4d3cbff0d4',
-  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': 'f717759a9be24af7233533fea2def4a17967c7ae',
+  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '21ad1c562e7e9bf08f8d578baa193a4e708b9228',
+  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': 'e8cf1098a5c6ca542e0020818eb9641a752a7e74',
   // W11-EQ / G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3, 2026-12-08): Revision 9 ADDS the Insurance
   // v3.0.0 generation for `IM-007` only. Three additive files; no existing pin moved. This is the first
   // membership change since Revision 6 — Revision 7 and Revision 8 were content-only.
   'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts':
     'cd94e7ae54c6a8a9b9028d2e42148d5511fd3c6d', /* Gate Rev 10 (2026-12-22): NA-guard extension (`[]`/`[IM-001]`/`[IM-003,IM-004,IM-005]` admitted; manifest Rev 15) */
-  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts':
-    '67e0a5278e387092a3442a61fd98c10481be80d1',
-  'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
-    'e6caf8c02997cfabdfa2c28ec510754bb85deead',
+  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts': 'f69cb76c17aba4812b68e30b13a1ede2f4faeddf',
+  'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json': '5c9add8161590e7b0c4ada68081e960fb17a2b72',
   // G-3.Auto (PA-W11-SCORE-09, 2026-12-23): Revision 18 admits the Auto v3.0.0 generation. Three
   // additive files; no existing pin moved.
   'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV3.ts':
     'f44da16b09362cc00609fa95294f78c1b6d5518f',
   'iips-platform/src/sector-engines/auto/calibration/AutoCalibrationV3.ts':
     '8a892decaed2ccc8a17d99d1190ad37f8466a55c',
-  'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json':
-    '28084871aa0e41990ec13b166438e6452e2d8836',
+  'iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json': '2b3736de922fe9c0b307a07fc7b34858f5b319c6',
   // Telecom v3.0.0 (local build, user decision — defaults approved 2026-12-23): Revision 19 admits
   // the Telecom v3.0.0 generation. Three additive files; no existing pin moved.
   'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV3.ts':
     'f836ce626ef6654737c85caab5f884be856e39fb',
   'iips-platform/src/sector-engines/telecom/calibration/TelecomCalibrationV3.ts':
     '68234d462117f5974279620ee4fc60b6632de986',
-  'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json':
-    '8a590d710ee120234a53c11bfa426850bfdddb7e',
+  'iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json': '334d8637cd608c193fcc62a031543cf68dcf1406',
   // Industrials v3.0.0 (Phase 2V C6, user decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23;
   // landed at Gate Rev 19 by PR #902 resolution): Revision 23 admits the Industrials v3.0.0
   // generation clone of v2.0.0. Four additive files; no existing pin moved.
@@ -1409,8 +1401,7 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '1891bc60b3363f23f0b4df37b8e6ab7317372959',
   'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts':
     '7a2c5ccd4eff8cc0725b44710f02b22b2b69ee92',
-  'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json':
-    '35a7f9179111694b49df4b03b1b64e43bb32ec60',
+  'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json': '245096e5af28b87323ce88da4d22bb80d39535b1',
   'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
     '1acac6f71d854004b1b991cdb32c28d362f5390c',
   // Technology v3.0.0 (user decision, 2026-12-23): Revision 25 admits three additive files; no existing pin moved.
@@ -1418,8 +1409,7 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     'd5aa31b156b49343c668bc2d7b18a821a515f2d4',
   'iips-platform/src/sector-engines/technology/calibration/TechnologyCalibrationV3.ts':
     '79030cf1159879284b792a4901545450964dd716',
-  'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json':
-    '857189d86ce4cf95747a82ded8e84c5ec06f46b1',
+  'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json': '0ec382b8d2bf2381ba95e7f50c31ccf0e596d3cf',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1973,16 +1963,65 @@ describe('Wave 4 Order 9 C5 — Screen producer Industrials v3.0.0 opt-in', () =
     assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
   });
 
-  test('fail-closed: a v3 registry entry without a v3 screener host (technology) is refused, never silently produced at v1', () => {
-    /* Telecom graduated into the producer's opt-in factory in its own app switch
-     * (2026-12-24), then Capital Markets, Healthcare and Hospitality — so the
-     * example moves to Technology, still enrolled in the v3 registry (IES-015)
-     * with no producer host (deferred sector: the app never opts it in). The
-     * invariant is unchanged: a v3 registry resolution without a v3 host
-     * refuses; it never falls back to v1. */
+  test('Technology v3 opt-in produces at engineVersion 3.0.0 with authoritative evidence (app switch 2026-12-28)', () => {
+    /* Technology graduated into the producer's opt-in factory in its own app switch
+     * (2026-12-28, PA-W11-VER-01): the v3 scorer requires subsegment 'it-services'
+     * (V-06 refuses every other subsegment). In the app the governed selector source
+     * is executive-transport's withReferenceSelectors, which injects the frozen
+     * technology-golden-reference-3.0.0 IT-services reference subject. This test
+     * injects the same resolved IT-services input explicitly. */
     const techReq = build13BaselineRequests().find((r) => r.sector === 'Technology')!;
+    // The v1 baseline carries nrr/recurringRevenuePct values; the v3 IT-services
+    // contract declares both NOT_APPLICABLE, so strip any such carriers before inject.
+    const baseline = { ...techReq.inputs };
+    delete baseline.nrr;
+    delete baseline.recurringRevenuePct;
+    const itServices: Record<string, unknown> = {
+      subsegment: 'it-services',
+      ebitdaMargin: 26.281366955027917,
+      revenueGrowth: 6.064944361293678,
+      debtEbitda: 0.19205808198711363,
+      evRevenue: 14.531952478880383,
+      fcfYield: 5.140779356992594,
+      grossMargin: 30.457696791214182,
+      customerConcentration: 20.5,
+      capexIntensity: 1.3724768390698816,
+      notApplicableFields: ['nrr', 'recurringRevenuePct'],
+    };
+    const produced = produceScreenMember({ ...techReq, inputs: { ...baseline, ...itServices }, registry: v3Lookup('sector.technology') });
+    assert.equal(produced.memberInput.engineVersion, '3.0.0');
+    assert.equal(produced.memberInput.calibrationVersion, '3.0.0');
+    assert.equal(produced.memberInput.conviction, '68.3');
+    // Producer quality axis for Technology = quality pillar (60 live, IT-services reference subject).
+    assert.equal(produced.memberInput.quality, '60');
+    assert.equal(produced.provenance.engineVersion, '3.0.0');
+    assert.ok(typeof produced.provenance.evidenceId === 'string' && produced.provenance.evidenceId.length > 0, 'GDS-09 evidenceRef present');
+    assert.ok(typeof produced.provenance.snapshotId === 'string' && produced.provenance.snapshotId.length > 0);
+  });
+
+  test('fail-closed: a v3 registry entry without a v3 screener host is refused, never silently produced at v1', () => {
+    /* The invariant is unchanged: a v3 registry resolution without a v3 host
+     * refuses; it never falls back to v1. Technology now has a v3 host (app switch
+     * 2026-12-28), so the example moves to a synthetic v3 entry for sector.banking —
+     * which has a v1 host (BankingEngine) but no v3 host. The producer resolves the
+     * v3 registry entry, finds no v3 factory, falls through to the v1 factory, and the
+     * registry-identity check fails: PRODUCER_METADATA_INVALID, fail-closed. */
+    const bankingV3Entry = {
+      engineId: 'sector.banking', ies: 'IES-002', iesTitle: 'Banking Sector Engine',
+      sectorFamily: 'Banking', engineVersion: '3.0.0', secVersion: '1.0', semcVersion: '1.0',
+      calibrationProfile: 'banking-calibration-3.0.0', calibrationVersion: '3.0.0',
+      contractVersion: 'IES-002 v3.0.0', capabilities: ['metrics', 'scoring', 'calibration'],
+      ontologyDimensions: 8, freezeManifest: 'synthetic', readinessCertificate: 'synthetic',
+      verificationStatus: 'VERIFIED', verificationGate: 'PA-W11-VER-01',
+      frozenBaseline: 'synthetic', liveQualificationAllowed: false, routingEligible: false,
+    } as const;
+    const syntheticV3Lookup: EngineRegistryLookup = {
+      getEngine: (candidate) => (candidate === 'sector.banking' ? bankingV3Entry : DEFAULT_ENGINE_REGISTRY.getEngine(candidate)),
+      getEngineForSector: (family) => DEFAULT_ENGINE_REGISTRY.getEngineForSector?.(family),
+    };
+    const bankReq = build13BaselineRequests().find((r) => r.sector === 'Banking')!;
     assert.throws(
-      () => produceScreenMember({ ...techReq, registry: v3Lookup('sector.technology') }),
+      () => produceScreenMember({ ...bankReq, registry: syntheticV3Lookup }),
       (err: unknown) => err instanceof ScreenProducerError && err.code === 'PRODUCER_METADATA_INVALID',
     );
   });

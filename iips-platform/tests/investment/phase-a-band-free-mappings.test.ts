@@ -247,9 +247,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         assert.equal(relativePath, 'energy/energy-calibration-3.0.0.json');
       }
       const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
-      assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
+      assert.equal(json.governance?.status, 'CERTIFIED', `${path} must ship CERTIFIED`);
       assert.equal(json.governance?.liveQualificationAllowed, false, `${path} may not authorise live qualification`);
-      assert.equal(json.governance?.certified, false, `${path} may not claim certification`);
+      assert.equal(json.governance?.certified, true, `${path} claims certification`);
       // PA-W11-SCORE-01 ratified the three W11-DD ladders only, so only those may cite it. The materials
       // generation is authorised separately by G-3.Materials / PA-PH-A-06 §12.1; it must carry that authority in
       // governance.authority and must NOT claim the W11-DD instrument, which did not cover it.

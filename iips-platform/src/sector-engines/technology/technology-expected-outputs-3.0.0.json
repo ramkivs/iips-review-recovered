@@ -1,0 +1,27 @@
+{
+  "basis": "Authoritative technology v3.0.0 expected outputs over the verified IT-services reference subject (PA-W11-VER-01, VR technology-2026-12-23; 12 IT-services company-years, base observation INFY-FY25). Bands, weights and leverage alert carried from technology-calibration-1.0.0; archetype multiplier removed; TM-006/TM-007/TM-009/TM-012 not scored.",
+  "standard": "IES-015",
+  "version": "3.0.0",
+  "program": "W11 PA-W11-VER-01 (Technology v3.0.0 app switch)",
+  "contractVersion": "IES-015 v3.0.0 (IT services only; no archetype multiplier; TM-006, TM-007 and TM-009 left out)",
+  "expected": [
+    {
+      "providerId": "TE-001",
+      "subsegment": "it-services",
+      "composite": 68.3,
+      "verdict": "Accumulate",
+      "pillars": {
+        "quality": 60,
+        "growth": 60,
+        "risk": 84.75,
+        "profitability": 67.5,
+        "capitalEfficiency": 75,
+        "valuation": 60
+      },
+      "overrides": [],
+      "notApplicableFields": ["nrr", "recurringRevenuePct"],
+      "omittedPillars": [],
+      "calibrationVersion": "3.0.0"
+    }
+  ]
+}

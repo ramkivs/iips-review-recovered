@@ -391,10 +391,10 @@ describe('G-3.Utilities — mapping row and scope', () => {
 /* ------------------------------------------------------------------ */
 
 describe('G-3.Utilities — governance and provenance', () => {
-  test('the v3 calibration is PENDING_VERIFICATION, not live-qualifiable and not certified', () => {
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+  test('the v3 calibration is CERTIFIED, not live-qualifiable and certified', () => {
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
     assert.match(calibration.governance.authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/);
   });
 

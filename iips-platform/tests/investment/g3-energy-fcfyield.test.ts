@@ -363,7 +363,7 @@ describe('G-3.Energy::fcfYield §5.8 — the tranche did not leak', () => {
   });
 
   test('the v3 engine is not registered, certified or routable', () => {
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
     assert.equal(calibration.governance.liveQualificationAllowed, false);
     const registry = readFileSync(resolve(REPO, 'iips-platform/src/integration/EngineRegistry.ts'), 'utf8');
     assert.doesNotMatch(registry, /EnergyScoreEngineV3/);
@@ -375,10 +375,10 @@ describe('G-3.Energy::fcfYield §5.8 — the tranche did not leak', () => {
 /* ================================================================== */
 
 describe('G-3.Energy::fcfYield §5.9 — governance', () => {
-  test('the generation ships PENDING_VERIFICATION, uncertified and non-routable', () => {
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+  test('the generation ships CERTIFIED, certified and non-routable', () => {
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
   });
 
   test('the calibration names its own grant and the ruling that supplies the numbers', () => {

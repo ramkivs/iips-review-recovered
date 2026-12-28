@@ -216,10 +216,10 @@ describe('G-3.Capital-Markets — mapping and governance', () => {
     );
   });
 
-  test('the calibration ships PENDING_VERIFICATION, uncertified and not routable', () => {
-    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+  test('the calibration ships CERTIFIED, certified and not routable', () => {
+    assert.equal(calibration.governance.status, 'CERTIFIED');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
-    assert.equal(calibration.governance.certified, false);
+    assert.equal(calibration.governance.certified, true);
     assert.match(calibration.governance.authority, /PA-W11-SCORE-02/);
     // It must NOT claim the W11-DD instrument, which covered only consumer/hospitality/healthcare.
     assert.doesNotMatch(calibration.governance.authority, /PA-W11-SCORE-01/);

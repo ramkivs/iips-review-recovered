@@ -349,9 +349,9 @@ check('no role was attested by this tranche', gateState.roles.every((role: any) 
 check('the registry still contains no v3 entry', !/V3/.test(read(REGISTRY)));
 check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24)', (read(REGISTRY).match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 5);
 check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
-check('the hospitality calibration remains PENDING_VERIFICATION and uncertified', (() => {
+check('the hospitality calibration is CERTIFIED and certified', (() => {
   const profile = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));
-  return profile.governance.status === 'PENDING_VERIFICATION' && profile.governance.certified === false;
+  return profile.governance.status === 'CERTIFIED' && profile.governance.certified === true;
 })());
 check('the engine contract is unchanged — nine inputs', ENGINE_UNIT.revpar === 'INR/room' && Object.keys(ENGINE_UNIT).length === 9);
 check('the derivation gap is still recorded in code', DERIVATION_GAPS.length === 1 && DERIVATION_GAPS[0].field === 'demandQualityMix');

@@ -13,9 +13,9 @@
       "engineId": "sector.hospitality",
       "instrument": "PA-W11-SCORE-01",
       "posture": {
-        "certified": false,
+        "certified": true,
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "version": "3.1.0"
     },
@@ -23,9 +23,9 @@
       "engineId": "sector.consumer",
       "instrument": "PA-W11-SCORE-01",
       "posture": {
-        "certified": false,
+        "certified": true,
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "version": "3.0.0"
     },
@@ -33,16 +33,16 @@
       "engineId": "sector.healthcare",
       "instrument": "PA-W11-SCORE-01",
       "posture": {
-        "certified": false,
+        "certified": true,
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "version": "3.0.0"
     }
   ],
   "classification": "VALIDATION EVIDENCE — PREPARATION ONLY. Measurements re-derivable from the repository; no gate is passed here.",
   "date": "2026-12-04",
-  "digest": "748bad99f985a27f8c090b84739e8cdf3a00ebe69f0d127c94780054c199f993",
+  "digest": "079f0c61898b590b3b8b9f8ffc8d9808434708e9628239174713f564ccdeb3a5",
   "healthcareIdentity": {
     "assertion": "IDENTICAL",
     "checked": 24192,

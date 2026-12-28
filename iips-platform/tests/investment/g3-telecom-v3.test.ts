@@ -44,9 +44,9 @@ test('calibration: v3.0.0 carries v2.0.0 weights, segments and verdict bands byt
   assert.deepEqual(calibration.verdictMapping, v2.verdictMapping);
   assert.equal(calibration.version, '3.0.0');
   assert.equal(calibration.profileId, 'telecommunications-calibration-3.0.0');
-  assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+  assert.equal(calibration.governance.status, 'CERTIFIED');
   assert.equal(calibration.governance.liveQualificationAllowed, false);
-  assert.equal(calibration.governance.certified, false);
+  assert.equal(calibration.governance.certified, true);
 });
 
 test('calibration: TL-005 ladder is the v2.0.0 51-A ladder, verbatim', () => {

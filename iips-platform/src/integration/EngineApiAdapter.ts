@@ -1484,6 +1484,7 @@ export class TechnologyEngineV3 implements SectorPlugin {
   private readonly calibration = loadTechnologyCalibrationV3();
   private readonly scoreEngine = new TechnologyScoreEngineV3(this.calibration);
   private runtime!: RuntimeCoordinator;
+  private evidencePipeline!: EvidencePipeline;
 
   onDiscover(): void { /* no-op */ }
 
@@ -1493,6 +1494,7 @@ export class TechnologyEngineV3 implements SectorPlugin {
 
   onInitialize(ctx: Container): void {
     this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+    this.evidencePipeline = ctx.resolve<EvidencePipeline>('evidenceService');
   }
 
   execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
@@ -1506,9 +1508,31 @@ export class TechnologyEngineV3 implements SectorPlugin {
       request.requestId,
     );
 
+    /* Evidence emission mirrors the Materials/Industrials/Auto v3 hosts: the governed
+     * Screen producer requires an authoritative evidenceRef (GDS-09). Inline (no new
+     * evidence class); only numeric pillars are supporting scores. */
+    const evidence = this.evidencePipeline.build({
+      engineId: this.identity.engineId,
+      recommendation: score.verdict,
+      compositeScore: score.composite,
+      confidence: 0.8,
+      supportingScores: Object.entries(score.pillars)
+        .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
+        .map(([id, value]) => ({ id, name: id, value })),
+      calibrationVersion: this.calibration.version,
+      replayReference: snapshot.snapshotId,
+      provenance: {
+        frameworkVersion: '1.0',
+        engineVersion: '3.0.0',
+        methodologyVersion: 'IES-015 v3.0',
+        snapshotId: snapshot.snapshotId,
+      },
+    });
+
     return {
       state: 'COMPLETED',
       snapshotRef: snapshot.snapshotId,
+      evidenceRef: evidence.evidenceId,
       metadata: {
         verdict: score.verdict,
         composite: score.composite,

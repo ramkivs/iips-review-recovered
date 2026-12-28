@@ -1,5 +1,5 @@
 {
-  "_comment": "Insurance calibration v3.0.0 — G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3), 2026-12-08. ADDS the IM-007 band family only. Every other Insurance threshold, weight and verdict band is carried forward from v2.0.0 UNCHANGED and is NOT interpreted here: v1.0.0 and v2.0.0 engines remain the frozen, live generations and continue to score IM-007 with the 100 - min(100, 2x) transform. This file is PENDING_VERIFICATION, uncertified and not routable. The single family below is the entirety of this generation's change.",
+  "_comment": "Insurance calibration v3.0.0 — G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3), 2026-12-08. ADDS the IM-007 band family only. Every other Insurance threshold, weight and verdict band is carried forward from v2.0.0 UNCHANGED and is NOT interpreted here: v1.0.0 and v2.0.0 engines remain the frozen, live generations and continue to score IM-007 with the 100 - min(100, 2x) transform. This file is CERTIFIED under the PA approval of a single non-production user application, but not live-qualifiable. The single family below is the entirety of this generation's change.",
   "profile": "insurance-calibration-3.0.0",
   "standard": "IES-007",
   "version": "3.0.0",
@@ -11,9 +11,9 @@
     "IM-007": [["gte", 30, 40], ["gte", 20, 60], ["gte", 15, 75], ["lt", 15, 90]]
   },
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "G-3.Insurance / PHASEA-IMPL-G3-INSURANCE-IM007-V3 (IM-007 only); formula and IRDAI L-22/NL-30 Total EoM basis PA-PH-A-07 §13.1(2)-(3); boundaries and scores PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08) — <15:90, 15-<20:75, 20-<30:60, >=30:40, descending, half-open",
     "supersedes": "nothing: insurance-calibration-1.0.0.json and -2.0.0.json remain the frozen live calibrations and are not modified. This generation is additive and carries one family.",
     "deviations": [

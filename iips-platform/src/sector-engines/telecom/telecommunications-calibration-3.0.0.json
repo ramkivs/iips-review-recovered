@@ -250,9 +250,9 @@
     }
   ],
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "assumptions": [
       "TL-002 input is in MILLIONS of subscribers (issuer-reported subscriber base as filed: active where the filing states active, else total subscriber base; scope as filed). Bands: <100:40, 100-<200:60, 200-<350:75, >=350:90.",
       "TL-006 scores 40/60/75/90 for <0 / 0-3 / 3-6 / >=6 percent; signed-negative FCF yield falls in the lowest band.",

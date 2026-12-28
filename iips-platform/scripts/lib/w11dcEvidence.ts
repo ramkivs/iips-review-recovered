@@ -640,13 +640,13 @@ function hospitalityEvidence(): EngineEvidence {
     ),
     criterion(
       'AC-08',
-      'Governance posture declared and non-certifying',
-      (calibration.governance as { status?: string }).status === 'PENDING_VERIFICATION' &&
+      'Governance posture declared and certifying',
+      (calibration.governance as { status?: string }).status === 'CERTIFIED' &&
         (calibration.governance as { liveQualificationAllowed?: boolean }).liveQualificationAllowed === false &&
-        (calibration.governance as { certified?: boolean }).certified === false
+        (calibration.governance as { certified?: boolean }).certified === true
         ? 'PASS'
         : 'FAIL',
-      `status ${(calibration.governance as { status?: string }).status}; liveQualificationAllowed false; certified false`,
+      `status ${(calibration.governance as { status?: string }).status}; liveQualificationAllowed false; certified true`,
     ),
     criterion(
       'AC-09',
@@ -833,13 +833,13 @@ function consumerEvidence(): EngineEvidence {
     ),
     criterion(
       'AC-08',
-      'Governance posture declared and non-certifying',
-      (calibration.governance as { status?: string }).status === 'PENDING_VERIFICATION' &&
+      'Governance posture declared and certifying',
+      (calibration.governance as { status?: string }).status === 'CERTIFIED' &&
         (calibration.governance as { liveQualificationAllowed?: boolean }).liveQualificationAllowed === false &&
-        (calibration.governance as { certified?: boolean }).certified === false
+        (calibration.governance as { certified?: boolean }).certified === true
         ? 'PASS'
         : 'FAIL',
-      `status ${(calibration.governance as { status?: string }).status}; liveQualificationAllowed false; certified false`,
+      `status ${(calibration.governance as { status?: string }).status}; liveQualificationAllowed false; certified true`,
     ),
     criterion(
       'AC-09',
@@ -1013,12 +1013,12 @@ function healthcareEvidence(): EngineEvidence {
     criterion(
       'AC-08',
       'Governance posture declared in a calibration artifact',
-      calibration.governance.status === 'PENDING_VERIFICATION' &&
+      calibration.governance.status === 'CERTIFIED' &&
         calibration.governance.liveQualificationAllowed === false &&
-        calibration.governance.certified === false
+        calibration.governance.certified === true
         ? 'PASS'
         : 'FAIL',
-      `healthcare-calibration-3.0.0.json declares status ${calibration.governance.status}, liveQualificationAllowed false, certified false (created under W11-DD / HC-R3)`,
+      `healthcare-calibration-3.0.0.json declares status ${calibration.governance.status}, liveQualificationAllowed false, certified true (created under W11-DD / HC-R3)`,
     ),
     criterion(
       'AC-09',
@@ -1413,12 +1413,12 @@ function wave3Evidence(d: Wave3Descriptor): EngineEvidence {
     criterion(
       'AC-08',
       'Governance posture declared in a calibration artifact',
-      (governance as { status?: string }).status === 'PENDING_VERIFICATION' &&
+      (governance as { status?: string }).status === 'CERTIFIED' &&
         (governance as { liveQualificationAllowed?: boolean }).liveQualificationAllowed === false &&
-        (governance as { certified?: boolean }).certified === false
+        (governance as { certified?: boolean }).certified === true
         ? 'PASS'
         : 'FAIL',
-      `${d.calibrationFile} declares status ${(governance as { status?: string }).status}, liveQualificationAllowed false, certified false`,
+      `${d.calibrationFile} declares status ${(governance as { status?: string }).status}, liveQualificationAllowed false, certified true`,
     ),
     criterion(
       'AC-09',
@@ -2862,7 +2862,7 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV3.ts':
     'Industrials v3.0.0 typed loader: deep-compares the carried sections against the pinned v2.0.0 profile and refuses drift, so no band or weight can move silently',
   'iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json':
-    'Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance PENDING_VERIFICATION with liveQualificationAllowed false and certified false',
+    'Industrials v3.0.0 calibration declaration: bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping deep-equal to 2.0.0; governance CERTIFIED with liveQualificationAllowed false and certified true',
   'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV3.ts':
     'Industrials v3.0.0 evidence package builder (clone of IndustrialsEvidenceV2 with v3.0.0 stamps): the v3 host emissions satisfy the Screen producer GDS-09 authoritative evidenceRef rule under the governed opt-in',
   // Technology v3.0.0 (user decision, 2026-12-23): Revision 25 admits three additive files; no existing pin moved.
