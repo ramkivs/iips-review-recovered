@@ -36,3 +36,5 @@ Eleven issuer-hosted share-count component leads are shown on selected BVPS rows
 For a fail-closed, review-only way to acquire and compare the 14 NSE candidate attachment bodies on a network-enabled machine, see `../PHASE-1-PROVENANCE-RECEIPTS.md`. This tool does not authenticate filing links or past capture.
 
 Operator-supplied NSE receipt claims now link to 69 rows; see `../PHASE-1-NSE-RECEIPTS-REVIEW.md`. Their remote bytes and clock are not independently verified, and no admission gate changes.
+
+Three different-byte candidate comparisons are linked to 17 rows; see `../PHASE-1-MISMATCH-RESULTS-REVIEW.md` for the offset-page claims, independently rechecked local text and remaining limitations. Remote PDFs were not supplied.

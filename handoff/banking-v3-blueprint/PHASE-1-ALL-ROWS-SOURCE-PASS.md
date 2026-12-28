@@ -51,3 +51,7 @@ These checks strengthen the reported-value and period evidence, including the op
 ## Operator NSE receipt claims
 
 The operator supplied 14 download receipt claims; 11 claimed remote hashes match independently checked local intake files and three differ. The explorer attaches the claims to 69 rows without treating them as authenticated downloads or changing eligibility. The claimed clock is later than both pilot and ceiling and conflicts with the assessment date. See `PHASE-1-NSE-RECEIPTS-REVIEW.md`.
+
+## Comparison of three different-byte NSE candidates
+
+The operator reports that HDFC Q2 results and ICICI Q1 presentation have matching normalized text at a one-page offset for all 17 and 59 intake pages, respectively; the HDFC Q4 candidate is a one-page earnings-call notice, not the local 38-page presentation. Remote PDFs were not supplied and the text comparison is not byte identity. Four HDFC Q2 local text hashes did not reproduce in this environment. Details and caveats: `PHASE-1-MISMATCH-RESULTS-REVIEW.md`. No rows were admitted.

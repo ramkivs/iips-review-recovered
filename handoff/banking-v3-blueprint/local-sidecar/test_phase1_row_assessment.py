@@ -72,8 +72,13 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['release_named_asset_different_hash_claim'], 92)
         self.assertEqual(data['counts']['market_references_not_admitted'], 16)
         self.assertEqual(data['counts']['operator_receipt_row_links'], 69)
+        self.assertEqual(data['counts']['operator_mismatch_comparison_row_links'], 17)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
+        mismatch = rows['ICICI_Bank','Q1FY27','roe']['operator_mismatch_comparison_claim']
+        self.assertEqual(len(mismatch['operator_claimed_offset_one_local_pages']), 59)
+        self.assertFalse(mismatch['downloaded_bytes_provided'])
+        self.assertEqual(rows['ICICI_Bank','Q1FY27','roe']['admission_gates']['filing_to_local_bytes'], 'NOT_ESTABLISHED')
         receipt = rows['SBI','Q1FY27','roe']['operator_nse_receipt_claim']
         self.assertTrue(receipt['remote_hash_claim_matches_verified_local'])
         self.assertTrue(receipt['clock_claim_after_review_date'])
