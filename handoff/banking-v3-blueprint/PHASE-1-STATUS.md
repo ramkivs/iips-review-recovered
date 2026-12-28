@@ -33,3 +33,7 @@ See `PHASE-1-CONSOLIDATED-REVIEW.md` for methodology and the input set for indiv
 ## Subsequent direct sourcing
 
 Issuer-hosted Pillar 3 disclosures and annual-report text leads are recorded in `PHASE-1-DIRECT-SOURCE-REVIEW.md` and `PHASE-1-AU-PILLAR3-SOURCED.json`. The four AU CET I rows in the consolidated set are now reported leads, not unlocated ambiguities; none is eligible.
+
+## Subsequent market reference sourcing
+
+A pinned third-party compressed cash-market dataset supplies 16 date/symbol reference rows, including a March 30 reference because NSE lists March 31 as a holiday. They do not establish the required as-of, exchange-byte authenticity, security identity or unadjusted basis; all 16 formal closes remain missing. See `PHASE-1-MARKET-MIRROR-REVIEW.md` and `PHASE-1-THIRD-PARTY-MARKET-LEADS.json`.

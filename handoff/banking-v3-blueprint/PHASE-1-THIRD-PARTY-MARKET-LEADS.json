@@ -1,0 +1,349 @@
+{
+  "title": "Third-party quarter-end cash-market reference leads, NOT admissible closes",
+  "source_url": "https://github.com/sayaliwangane/-nifty-agents-cost-study/blob/d70cac45cdb93625a918b629ee7dad5a03dcd8a3/data/cm_bhavcopy_12m.csv.gz",
+  "source_git_commit": "d70cac45cdb93625a918b629ee7dad5a03dcd8a3",
+  "source_git_blob_sha1": "ed5ef86e08d922cd383c1a3693d54a313d130413",
+  "source_gzip_sha256": "72ad16a36689401d285418152a3869ee6252a95b989968c6f2680aa989f123c4",
+  "retrieval_time": "UNVERIFIED_CLOCK_DISCREPANCY",
+  "source_notes": "Third-party concatenation described by its publisher as NSE cash bhavcopy; no independent exchange byte comparison or unadjusted-price proof. Identifiers are unverified row claims. Dates are reference dates, not study as-of. Historical possession not established.",
+  "march_date_exception": "NSE circular NSE/CMTR/71775 lists 2026-03-31 as a capital-market trading holiday. 2026-03-30 is a reference only, not an automatic as-of substitution.",
+  "exchange_calendar_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+  "rows": [
+    {
+      "issuer_hint": "AU_SFB",
+      "quarter_end_reference": "2025-12-31",
+      "third_party_row": {
+        "TradDt": "2025-12-31",
+        "BizDt": "2025-12-31",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "21238",
+        "ISIN": "INE949L01017",
+        "TckrSymb": "AUBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "996.05",
+        "HghPric": "1006.10",
+        "LwPric": "989.65",
+        "ClsPric": "994.50",
+        "TtlTradgVol": "1523909"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "AU_SFB",
+      "quarter_end_reference": "2026-03-31",
+      "third_party_row": {
+        "TradDt": "2026-03-30",
+        "BizDt": "2026-03-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "21238",
+        "ISIN": "INE949L01017",
+        "TckrSymb": "AUBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "877.60",
+        "HghPric": "877.60",
+        "LwPric": "836.10",
+        "ClsPric": "842.70",
+        "TtlTradgVol": "4276408"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "AU_SFB",
+      "quarter_end_reference": "2026-06-30",
+      "third_party_row": {
+        "TradDt": "2026-06-30",
+        "BizDt": "2026-06-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "21238",
+        "ISIN": "INE949L01017",
+        "TckrSymb": "AUBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1035.00",
+        "HghPric": "1043.80",
+        "LwPric": "1023.85",
+        "ClsPric": "1037.05",
+        "TtlTradgVol": "1997809"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "AU_SFB",
+      "quarter_end_reference": "2026-09-30",
+      "third_party_row": {
+        "TradDt": "2026-09-30",
+        "BizDt": "2026-09-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "21238",
+        "ISIN": "INE949L01017",
+        "TckrSymb": "AUBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1001.90",
+        "HghPric": "1015.10",
+        "LwPric": "995.20",
+        "ClsPric": "1010.30",
+        "TtlTradgVol": "1358165"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "HDFC_Bank",
+      "quarter_end_reference": "2025-12-31",
+      "third_party_row": {
+        "TradDt": "2025-12-31",
+        "BizDt": "2025-12-31",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "1333",
+        "ISIN": "INE040A01034",
+        "TckrSymb": "HDFCBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "991.00",
+        "HghPric": "997.60",
+        "LwPric": "987.60",
+        "ClsPric": "991.20",
+        "TtlTradgVol": "10963454"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "HDFC_Bank",
+      "quarter_end_reference": "2026-03-31",
+      "third_party_row": {
+        "TradDt": "2026-03-30",
+        "BizDt": "2026-03-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "1333",
+        "ISIN": "INE040A01034",
+        "TckrSymb": "HDFCBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "745.20",
+        "HghPric": "751.00",
+        "LwPric": "726.65",
+        "ClsPric": "731.55",
+        "TtlTradgVol": "103500135"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "HDFC_Bank",
+      "quarter_end_reference": "2026-06-30",
+      "third_party_row": {
+        "TradDt": "2026-06-30",
+        "BizDt": "2026-06-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "1333",
+        "ISIN": "INE040A01034",
+        "TckrSymb": "HDFCBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "806.10",
+        "HghPric": "806.10",
+        "LwPric": "792.75",
+        "ClsPric": "797.95",
+        "TtlTradgVol": "45778356"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "HDFC_Bank",
+      "quarter_end_reference": "2026-09-30",
+      "third_party_row": {
+        "TradDt": "2026-09-30",
+        "BizDt": "2026-09-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "1333",
+        "ISIN": "INE040A01034",
+        "TckrSymb": "HDFCBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "711.50",
+        "HghPric": "720.30",
+        "LwPric": "708.70",
+        "ClsPric": "708.70",
+        "TtlTradgVol": "39365496"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "ICICI_Bank",
+      "quarter_end_reference": "2025-12-31",
+      "third_party_row": {
+        "TradDt": "2025-12-31",
+        "BizDt": "2025-12-31",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "4963",
+        "ISIN": "INE090A01021",
+        "TckrSymb": "ICICIBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1342.80",
+        "HghPric": "1350.00",
+        "LwPric": "1339.50",
+        "ClsPric": "1342.90",
+        "TtlTradgVol": "6150634"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "ICICI_Bank",
+      "quarter_end_reference": "2026-03-31",
+      "third_party_row": {
+        "TradDt": "2026-03-30",
+        "BizDt": "2026-03-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "4963",
+        "ISIN": "INE090A01021",
+        "TckrSymb": "ICICIBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1216.50",
+        "HghPric": "1222.60",
+        "LwPric": "1200.40",
+        "ClsPric": "1205.90",
+        "TtlTradgVol": "23952775"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "ICICI_Bank",
+      "quarter_end_reference": "2026-06-30",
+      "third_party_row": {
+        "TradDt": "2026-06-30",
+        "BizDt": "2026-06-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "4963",
+        "ISIN": "INE090A01021",
+        "TckrSymb": "ICICIBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1402.00",
+        "HghPric": "1402.00",
+        "LwPric": "1366.10",
+        "ClsPric": "1375.20",
+        "TtlTradgVol": "18398057"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "ICICI_Bank",
+      "quarter_end_reference": "2026-09-30",
+      "third_party_row": {
+        "TradDt": "2026-09-30",
+        "BizDt": "2026-09-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "4963",
+        "ISIN": "INE090A01021",
+        "TckrSymb": "ICICIBANK",
+        "SctySrs": "EQ",
+        "OpnPric": "1295.30",
+        "HghPric": "1337.00",
+        "LwPric": "1295.30",
+        "ClsPric": "1321.70",
+        "TtlTradgVol": "14095232"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "SBI",
+      "quarter_end_reference": "2025-12-31",
+      "third_party_row": {
+        "TradDt": "2025-12-31",
+        "BizDt": "2025-12-31",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "3045",
+        "ISIN": "INE062A01020",
+        "TckrSymb": "SBIN",
+        "SctySrs": "EQ",
+        "OpnPric": "975.25",
+        "HghPric": "985.65",
+        "LwPric": "973.50",
+        "ClsPric": "982.20",
+        "TtlTradgVol": "5807630"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "SBI",
+      "quarter_end_reference": "2026-03-31",
+      "third_party_row": {
+        "TradDt": "2026-03-30",
+        "BizDt": "2026-03-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "3045",
+        "ISIN": "INE062A01020",
+        "TckrSymb": "SBIN",
+        "SctySrs": "EQ",
+        "OpnPric": "1005.00",
+        "HghPric": "1009.40",
+        "LwPric": "975.80",
+        "ClsPric": "979.40",
+        "TtlTradgVol": "21438137"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "SBI",
+      "quarter_end_reference": "2026-06-30",
+      "third_party_row": {
+        "TradDt": "2026-06-30",
+        "BizDt": "2026-06-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "3045",
+        "ISIN": "INE062A01020",
+        "TckrSymb": "SBIN",
+        "SctySrs": "EQ",
+        "OpnPric": "1040.00",
+        "HghPric": "1044.00",
+        "LwPric": "1025.05",
+        "ClsPric": "1026.90",
+        "TtlTradgVol": "11161643"
+      },
+      "candidate_eligible": false
+    },
+    {
+      "issuer_hint": "SBI",
+      "quarter_end_reference": "2026-09-30",
+      "third_party_row": {
+        "TradDt": "2026-09-30",
+        "BizDt": "2026-09-30",
+        "Sgmt": "CM",
+        "Src": "NSE",
+        "FinInstrmTp": "STK",
+        "FinInstrmId": "3045",
+        "ISIN": "INE062A01020",
+        "TckrSymb": "SBIN",
+        "SctySrs": "EQ",
+        "OpnPric": "964.70",
+        "HghPric": "972.80",
+        "LwPric": "959.50",
+        "ClsPric": "959.50",
+        "TtlTradgVol": "8010571"
+      },
+      "candidate_eligible": false
+    }
+  ]
+}
