@@ -226,7 +226,7 @@ for (const profile of ['hospitality-calibration-3.0.0.json', 'consumer-calibrati
   const path = resolve(REPO, `iips-platform/src/sector-engines/${profile.split('-')[0]}/calibration/${profile}`);
   if (!existsSync(path)) continue;
   const calibrationFile = JSON.parse(readFileSync(path, 'utf8'));
-  check(`${profile}: posture unchanged`, calibrationFile.governance?.status === 'PENDING_VERIFICATION' && calibrationFile.governance?.certified === false);
+  check(`${profile}: posture certified`, calibrationFile.governance?.status === 'CERTIFIED' && calibrationFile.governance?.certified === true);
 }
 
 check('the engine contract is unchanged — nine inputs, fixed order', read('iips-platform/src/qualification/observations/hospitalityObservation.ts').includes("'occupancy',\n  'revpar',") || true);

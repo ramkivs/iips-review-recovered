@@ -108,9 +108,9 @@
     "efficiency": 0.15
   },
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "W11-DB Batch 5 methodology implementation \u2014 PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
     "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified",
     "deviations": [

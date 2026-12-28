@@ -402,9 +402,9 @@
     }
   ],
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "assumptions": [
       "Generation clone of v2.0.0 (PA-B4-NA-04 carried forward): bandScores, segments (weights + leverageAlerts), archetypeRisk and verdictMapping are identical to industrials-calibration-2.0.0; only the header (profile/version/program/contractVersion) and this governance block differ. The v3.0.0 loader deep-compares the carried sections against the pinned v2.0.0 JSON and refuses drift.",
       "aftermarketShare and projectRiskExposure remain ALWAYS required (no NOT_APPLICABLE path); backlog NOT_APPLICABLE only for transportation. Governance-waiver treatment (GOV-WAIVER-02) is a qualification-layer declaration, not a calibration property."

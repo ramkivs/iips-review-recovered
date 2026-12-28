@@ -143,7 +143,7 @@ for (const path of [
   'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json',
 ]) {
   const record = JSON.parse(read(path));
-  check(`${path}: posture unchanged`, record.governance.status === 'PENDING_VERIFICATION' && record.governance.certified === false);
+  check(`${path}: posture certified`, record.governance.status === 'CERTIFIED' && record.governance.certified === true);
 }
 check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
 

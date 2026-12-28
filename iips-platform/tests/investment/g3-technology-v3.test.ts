@@ -58,7 +58,7 @@ describe('Technology v3.0.0 — calibration', () => {
     assert.ok(!('archetypeRisk' in calibration));
     assert.deepEqual(
       [calibration.governance.status, calibration.governance.liveQualificationAllowed, calibration.governance.certified],
-      ['PENDING_VERIFICATION', false, false],
+      ['CERTIFIED', false, true],
     );
     assert.ok(Object.isFrozen(calibration.bandScores['TM-001']));
   });

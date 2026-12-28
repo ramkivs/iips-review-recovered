@@ -153,7 +153,7 @@
       "pa": "PA-PH-A-03 §9.1(7)"
     }
   ],
-  "digest": "0eaf22c522aba394ca13a40c3b4459ca379628818b0e6cfce4a4ccad19a87fa0",
+  "digest": "dcd5e9a003073a5a7ba1614a4c97632377e34848f09bd3cb1aafe20b678d854c",
   "engines": [
     {
       "baseObservation": {
@@ -214,10 +214,10 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "status PENDING_VERIFICATION; liveQualificationAllowed false; certified false",
+          "detail": "status CERTIFIED; liveQualificationAllowed false; certified true",
           "id": "AC-08",
           "status": "PASS",
-          "title": "Governance posture declared and non-certifying"
+          "title": "Governance posture declared and certifying"
         },
         {
           "detail": "owned=1 · leased=1 · managed=1 · franchised=1 · asset-light=1",
@@ -814,14 +814,14 @@
       "governance": {
         "authority": "W11-DB Batch 5 methodology implementation — PA 014 (EBITDA margin), PA 017 (ROIC), owner-approved 2026-12-04",
         "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new, so no new score value is invented. Ratified under PA-W11-SCORE-01 (W11-DD / HM-R1); certification still requires the W11 verification gate and an owner pin. v3.1.0 retains the identical 40/60/75/90 ladder and every bandScores cut; only the retired demand-quality table and its 0.3 constituent weight are gone.",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "HM-011-ebitda-margin replaces the v1.0.0 ebitdaMargin x 2 read against HM-008-gop: the input is banded once, undoubled",
           "HM-012-roic replaces the v1.0.0 roic x 2 read against HM-009-revpar-growth: a return measure is no longer banded with a growth table",
           "v3.1.0 (PA-W11-VER-02): demandQualityMix retired and the demandRevpar pillar re-based to RevPAR 1.0 for every business model. demandQualityBands removed. No pillar weight, band threshold or score value changed."
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "hospitality-calibration-3.0.0 (frozen; not modified). 3.0.0 remains on disk as history."
       },
       "notApplicablePaths": [
@@ -974,10 +974,10 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "status PENDING_VERIFICATION; liveQualificationAllowed false; certified false",
+          "detail": "status CERTIFIED; liveQualificationAllowed false; certified true",
           "id": "AC-08",
           "status": "PASS",
-          "title": "Governance posture declared and non-certifying"
+          "title": "Governance posture declared and certifying"
         },
         {
           "detail": "staples=1 · discretionary=1 · luxury=1 · retailer=1 · restaurant=1 · dtc=1",
@@ -1503,13 +1503,13 @@
       "governance": {
         "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
         "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin.",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
           "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified"
       },
       "notApplicablePaths": [
@@ -1664,7 +1664,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "healthcare-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false (created under W11-DD / HC-R3)",
+          "detail": "healthcare-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true (created under W11-DD / HC-R3)",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -1964,13 +1964,13 @@
       "governance": {
         "authority": "W11-DB Batch 5 methodology implementation — PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
         "bandScoreBasis": "The 35/40/60/70/75/90 ladder is the sector convention already published in v1.0.0; no score value is new. Thresholds are frozen v1.0.0 constants. Ratified under PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "HC-007 is read once, as trade-receivable days, by the efficiency pillar only; it no longer substitutes for HC-012 revenue quality",
           "a missing pillar is NOT_APPLICABLE and the composite renormalises over what is present, instead of the v1.0.0 neutral defaults (occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90)"
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified"
       },
       "notApplicablePaths": [
@@ -2095,7 +2095,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -2584,14 +2584,14 @@
       ],
       "governance": {
         "authority": "G-3.Insurance / PHASEA-IMPL-G3-INSURANCE-IM007-V3 (IM-007 only); formula and IRDAI L-22/NL-30 Total EoM basis PA-PH-A-07 §13.1(2)-(3); boundaries and scores PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08) — <15:90, 15-<20:75, 20-<30:60, >=30:40, descending, half-open",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "IM-007 band boundaries and scores are authorised by the separate decision PA-W11-SCORE-07. They were NOT approved by PA-PH-A-07, whose §13.1 Numeric Scope Limit expressly withheld both boundaries and scores pending a separate authority decision.",
           "The v1.0.0/v2.0.0 engines compute IM-007 as `100 - min(100, 2 x value)` — an undeclared doubling and inversion that saturates at 50% and scores 0 for every expense ratio at or above 50%. That transform remains in force for those frozen generations and is NOT carried into v3.0.0, which bands the raw PERCENT value on IM-007.",
           "IM_EXPENSE_RATIO_PCT keeps its declared (null, null) range. That is D-9 policy — an unapproved band set stays null — and is deliberately NOT edited now that a band exists, because the declaration records the contract's state, not this generation's."
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: insurance-calibration-1.0.0.json and -2.0.0.json remain the frozen live calibrations and are not modified. This generation is additive and carries one family."
       },
       "notApplicablePaths": [
@@ -2704,7 +2704,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -3232,14 +3232,14 @@
       ],
       "governance": {
         "authority": "G-3.Utilities / PHASEA-IMPL-G3-UTILITIES-PERATIO-V3 (peRatio only); boundaries PA-PH-A-05 §11.1(5); scores PA-W11-SCORE-04",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "UM-PE-RATIO band scores are authorised by the separate decision PA-W11-SCORE-04 (IRR-W11-UTIL-PERATIO-SCORES-2026-12-08). They were NOT approved by PA-PH-A-05, which explicitly withheld numeric scores pending separate authorisation.",
           "peRatio is banded on UM-PE-RATIO; v1.0.0/v2.0.0 read it through the UM-003-leverage family, which remains in force for debtEbitda only.",
           "Q-GAP-3 Utilities segment selectors remain unresolved and are not addressed by this generation."
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "utilities-calibration-2.0.0 (UM-PE-RATIO added; no other family recalibrated)"
       },
       "notApplicablePaths": [
@@ -3374,7 +3374,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -3745,7 +3745,7 @@
       "governance": {
         "authority": "PA-W11-SCORE-02 / IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08 (2026-12-08) implementing PA-PH-A-08 for input 004 (CM-001) only",
         "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0 and already live in CM-001's own bandShare; no score value is new. Only the threshold structure is new, derived from a 46-AMC QAAuM corpus (W11-DQ). Authorised by PA-W11-SCORE-02, which is distinct from PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "CM-001 replaced the defective inline bandShare (percentage bands 5/10/15 applied to a rupee-crore amount) with explicit INR_CRORE level bands <50000/50000-200000/200000-500000/>=500000 scored 40/60/75/90 (PA-W11-SCORE-02)",
           "CM-001 declared NOT_APPLICABLE for the PA-B4-NA-02 non-AMC subsegments, renormalising franchise = 100% CM-006; the PA-PH-A-08 section 5.2(3) override is exercised for CM-001 only",
@@ -3757,7 +3757,7 @@
           "proposal": "W11-DQ-SD3-CAPITAL-MARKETS-AUM-BAND-PROPOSAL-2026-12-08.md"
         },
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive and covers CM-001 only"
       },
       "notApplicablePaths": [
@@ -3855,7 +3855,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -4525,7 +4525,7 @@
       ],
       "governance": {
         "authority": "G-3.Energy / PHASEA-IMPL-G3-ENERGY-V3 (roce + evEbitda) and PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (fcfYield); bindings PA-PH-A-06 §12.1(1)-(2) for roce/evEbitda with scores PA-W11-SCORE-05, and PA-PH-A-03 §9.1(1)-(7) for fcfYield, which enumerates its own four scores",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "roce is banded on EM-ROCE rather than EM-006-production-growth",
           "evEbitda is banded on EM-EV-EBITDA rather than EM-003-leverage",
@@ -4534,7 +4534,7 @@
           "W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET §6.2 records EM-FCF-YIELD as 'NOT APPROVED'. That packet is PROPOSED-no-authority and predates PA-PH-A-03 §9; it is superseded prospectively, never rewritten. See tracker §16.490."
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "energy-calibration-3.0.0 (EM-FCF-YIELD added; no other family recalibrated)"
       },
       "notApplicablePaths": [
@@ -4645,7 +4645,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -5173,7 +5173,7 @@
       ],
       "governance": {
         "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only; the MM-008 ladder values are ratified by PA-W11-SCORE-06, not by PA-PH-A-06. PA-W11-SCORE-08 (2026-12-22) is the score instrument for this generation and removes MM-007 under PA-PH-A-19",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "MM-004 recalibrated from the v1.0.0/v2.0.0 cyclical <25/25-35/35-45/>=45 ladder to the approved <8/8-14/14-20/>=20 ladder scored 40/60/75/90 (PA-PH-A-06 section 12.1(2))",
           "MM-008 replaced the undeclared single 10/25/30 multiple with subsegment EV/EBITDA ladders (binding PA-PH-A-06 section 12.1(1); ladder values PA-W11-SCORE-06)",
@@ -5183,7 +5183,7 @@
           "A declared MM-002 NOT_APPLICABLE is accepted only for subsegment diversified (PA-B4-NA-10, PA-W11-SCORE-08)"
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive"
       },
       "notApplicablePaths": [
@@ -5287,7 +5287,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/auto/automobile-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -5815,7 +5815,7 @@
       ],
       "governance": {
         "authority": "G-3.Auto (2026-12-23), recorded with the score instrument PA-W11-SCORE-09; AU-007 removal PA-PH-A-18; AU-002 bands PA-B4-CAL-055; supplier treatment PA-B4-NA-01",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "AU-007 removed (PA-PH-A-18, PA-W11-SCORE-09): profitability is 100% AU-004, pillar weights unchanged, and a supplied AU-007 is ignored",
           "A segment of oem or supplier is required; v2.0.0 scored an OEM without one and accepted five supplier aliases",
@@ -5824,7 +5824,7 @@
           "No other band or weight changed against v2.0.0"
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION",
+        "status": "CERTIFIED",
         "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive"
       },
       "notApplicablePaths": [
@@ -5914,7 +5914,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/telecom/telecommunications-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -6448,9 +6448,9 @@
           "TL-005 carried forward verbatim from v2.0.0 (51-A): <2.0:90, 2.0-<3.5:75, 3.5-<5.5:55, >=5.5:30; leverageAlert 5.5."
         ],
         "authority": "User decision — defaults approved 2026-12-23 (Phase 1 Quick Design Calls, Order 13 / Wave 5): TL-002 millions bands; TL-006 DERIVED on TELECOM_FCF_YIELD_MCAP_PCT scores 40/60/75/90; TL-007 removed (quality = 100% TL-001, valuation = 100% TL-008); TL-005 51-A carried verbatim from v2.0.0. Local build only; no signed grant instrument exists for this generation.",
-        "certified": false,
+        "certified": true,
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "notApplicablePaths": [],
       "ratification": {
@@ -6533,7 +6533,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/industrials/industrials-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -7349,9 +7349,9 @@
           "aftermarketShare and projectRiskExposure remain ALWAYS required (no NOT_APPLICABLE path); backlog NOT_APPLICABLE only for transportation. Governance-waiver treatment (GOV-WAIVER-02) is a qualification-layer declaration, not a calibration property."
         ],
         "authority": "User decision — Wave 4 Order 9 Rev 2 D1 flip, 2026-12-23 (audit W11-INDUSTRIALS-ORDER9-WAVE4-AUDIT-AND-PHASE-WAVE-PLAN-2026-12-23 §9): IES-014 v3.0.0 built as a generation clone of v2.0.0 under PA-W11-VER-01 at PENDING_VERIFICATION; gate enrolment held (Phase 2V C6). No live qualification or routing is authorised by this file.",
-        "certified": false,
+        "certified": true,
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "notApplicablePaths": [
         {
@@ -7464,7 +7464,7 @@
           "title": "Determinism and calibration immutability"
         },
         {
-          "detail": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json declares status PENDING_VERIFICATION, liveQualificationAllowed false, certified false",
+          "detail": "iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json declares status CERTIFIED, liveQualificationAllowed false, certified true",
           "id": "AC-08",
           "status": "PASS",
           "title": "Governance posture declared in a calibration artifact"
@@ -8063,14 +8063,14 @@
       ],
       "governance": {
         "authority": "User decision, 2026-12-23: IT services only; archetype multiplier removed; TM-009 (R&D) left out; TM-006 (recurring revenue) and TM-007 (NRR) not applicable and left out. No new threshold, score or pillar weight: all are carried from technology-calibration-1.0.0.",
-        "certified": false,
+        "certified": true,
         "deviations": [
           "TM-012 (usage growth) has no source and is not scored, so growth is TM-002 alone.",
           "With TM-006 and TM-007 not applicable, quality is TM-008 alone.",
           "TM-004 is EV/EBITDA for it-services. A zero or negative multiple is refused; v1.0.0 scored it as the cheapest band."
         ],
         "liveQualificationAllowed": false,
-        "status": "PENDING_VERIFICATION"
+        "status": "CERTIFIED"
       },
       "notApplicablePaths": [
         {

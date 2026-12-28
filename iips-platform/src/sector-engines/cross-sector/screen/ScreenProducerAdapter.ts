@@ -27,7 +27,7 @@ import {
   getEngineForSector,
   type EngineRegistryEntry,
 } from '../../../integration/EngineRegistry';
-import { AutoEngineV3, CapitalMarketsEngineV3, ConsumerEngineV3, EnergyEngineV3, HealthcareEngineV3, HospitalityEngineV3, IndustrialsEngineV3, InsuranceEngineV3, MaterialsEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
+import { AutoEngineV3, CapitalMarketsEngineV3, ConsumerEngineV3, EnergyEngineV3, HealthcareEngineV3, HospitalityEngineV3, IndustrialsEngineV3, InsuranceEngineV3, MaterialsEngineV3, TechnologyEngineV3, TelecomEngineV3, UtilitiesEngineV3 } from '../../../integration/EngineApiAdapter';
 import type {
   ExecutionRequest,
   ExecutionResult,
@@ -265,6 +265,11 @@ const ENGINE_FACTORY_V3_BY_ID: Readonly<Record<string, () => SectorPlugin>> = Ob
   [HOSPITALITY_ENGINE_ID]: () => new HospitalityEngineV3(),
   // Automobile (per-sector app switch, 2026-12-24): AutoEngineV3 (IES-017, cal 3.0.0, OEM reference subject).
   [AUTO_ENGINE_ID]: () => new AutoEngineV3(),
+  // Technology (per-sector app switch, 2026-12-28, PA-W11-VER-01): TechnologyEngineV3
+  // (IES-015, cal 3.0.0, it-services-only — refuses every other subsegment, V-06). The
+  // app's screener resolves sector.technology at v3.0.0 through its own registry
+  // override; the default registry stays v1 so other callers are unchanged.
+  [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngineV3(),
 });
 
 /** Governed provenance attached to a produced Screen member envelope (`GDS-08`, `GDS-09`). */

@@ -48,7 +48,7 @@ import { EnergyEngine, ENERGY_ENGINE_ID } from '../../iips-platform/src/sector-e
 import { UtilitiesEngine, UTILITIES_ENGINE_ID } from '../../iips-platform/src/sector-engines/utilities/UtilitiesEngine';
 import { ConsumerEngine, CONSUMER_ENGINE_ID } from '../../iips-platform/src/sector-engines/consumer/ConsumerEngine';
 import { IndustrialsEngine, INDUSTRIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/industrials/IndustrialsEngine';
-import { TechnologyEngine, TECHNOLOGY_ENGINE_ID } from '../../iips-platform/src/sector-engines/technology/TechnologyEngine';
+import { TECHNOLOGY_ENGINE_ID } from '../../iips-platform/src/sector-engines/technology/TechnologyEngine';
 import { TelecomEngine, TELECOM_ENGINE_ID } from '../../iips-platform/src/sector-engines/telecom/TelecomEngine';
 import { AUTO_ENGINE_ID } from '../../iips-platform/src/sector-engines/auto/AutoEngine';
 import { MATERIALS_ENGINE_ID } from '../../iips-platform/src/sector-engines/materials/MaterialsEngine';
@@ -80,14 +80,14 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   [UTILITIES_ENGINE_ID]: () => new UtilitiesEngineV3(),
   [CONSUMER_ENGINE_ID]: () => new ConsumerEngineV3(),
   [INDUSTRIALS_ENGINE_ID]: () => new IndustrialsEngineV3(),
-  [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngine(),
+  [TECHNOLOGY_ENGINE_ID]: () => new TechnologyEngineV3(),
   [TELECOM_ENGINE_ID]: () => new TelecomEngineV3(),
   [AUTO_ENGINE_ID]: () => new AutoEngineV3(),
   // Sectors switched to their VERIFIED v3.0.0 hosts (per-sector owner-ordered app
   // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
   // Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile
-  // 2026-12-24); Banking keeps v1.0.0 permanently (no v3 engine) and Technology
-  // stays v1.0.0 by recorded deferral (see ENGINE_DEFAULT_API_VERSION).
+  // 2026-12-24; Technology 2026-12-28 IT-services reference subject per PA-W11-VER-01);
+  // Banking keeps v1.0.0 permanently (no v3 engine).
   // Banking has no v3 engine.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
@@ -178,6 +178,24 @@ function loadGoldenPillars(): Record<string, { pillars: Record<string, number>; 
       ...(typeof first.archetype === 'string' ? { archetype: first.archetype } : {}),
     };
   }
+  // Technology v3 app switch (2026-12-28, PA-W11-VER-01): the v1 expected-outputs asset
+  // records the superseded software-saas reference subject (composite 76.3), which no
+  // longer matches the certified v3.0.0 IT-services reference. Override the governed
+  // golden pillars from the frozen v3.0.0 expected-outputs so GOLDEN_PILLARS['Technology']
+  // reflects the certified v3 reference (composite 68.3, IT-services pillars). The v3
+  // asset declares no confidence/subsegment/archetype, so those stay null/absent.
+  const techV3Asset = path.resolve(__dirname, '../../iips-platform/src/sector-engines/technology/technology-expected-outputs-3.0.0.json');
+  if (fs.existsSync(techV3Asset)) {
+    const techV3 = JSON.parse(fs.readFileSync(techV3Asset, 'utf8')) as { expected: Array<{ pillars?: Record<string, number>; composite?: number; compositeScore?: number; confidence?: number; subsegment?: string; archetype?: string }> };
+    const techFirst = techV3.expected[0];
+    out['Technology'] = {
+      pillars: techFirst.pillars ?? {},
+      composite: techFirst.composite ?? techFirst.compositeScore ?? 0,
+      confidence: typeof techFirst.confidence === 'number' ? techFirst.confidence : null,
+      ...(typeof techFirst.subsegment === 'string' ? { subsegment: techFirst.subsegment } : {}),
+      ...(typeof techFirst.archetype === 'string' ? { archetype: techFirst.archetype } : {}),
+    };
+  }
   return out;
 }
 
@@ -216,10 +234,10 @@ const GOLDEN_PILLARS = loadGoldenPillars();
  * 2026-12-24); Insurance (IES-007, 2026-12-24); Capital Markets (IES-008,
  * 2026-12-24).
  */
-const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID, AUTO_ENGINE_ID]);
+const V3_MIGRATED_ENGINE_IDS: ReadonlySet<string> = new Set([MATERIALS_ENGINE_ID, INDUSTRIALS_ENGINE_ID, ENERGY_ENGINE_ID, UTILITIES_ENGINE_ID, TELECOM_ENGINE_ID, CONSUMER_ENGINE_ID, INSURANCE_ENGINE_ID, CAPITAL_MARKETS_ENGINE_ID, HEALTHCARE_ENGINE_ID, HOSPITALITY_ENGINE_ID, AUTO_ENGINE_ID, TECHNOLOGY_ENGINE_ID]);
 
 /** Aggregate provenance label naming every sector migrated to v3.0.0 so far. */
-const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0';
+const V3_MIGRATED_LABEL = 'Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile, Technology on v3.0.0';
 
 /**
  * Honest limitations note for a migrated sector: the governed registry's readiness
@@ -275,6 +293,25 @@ export function withReferenceSelectors(engineId: string, input: Record<string, u
       throw new Error(`auto v3 reference selectors unavailable: no 2.0.0 subSegment declaration for matched subject ${subject.id}`);
     }
     return { ...input, subSegment: decl.subSegment };
+  }
+  if (engineId === TECHNOLOGY_ENGINE_ID) {
+    // Technology v3 app switch (2026-12-28, PA-W11-VER-01): the v3.0.0 engine scores
+    // IT-services ONLY (V-06) and refuses every other subsegment, so the frozen v1.1
+    // baseline's software-saas/subscription subject cannot be scored by it. The certified
+    // surface therefore scores the verified IT-services reference subject from the frozen
+    // v3.0.0 golden reference. The baseline's software-saas metric values are NOT reused
+    // (they are a different subject); the full reference subject input is returned, with
+    // the v3 not-applicable guard declared. Fail closed if the frozen asset is absent or
+    // declares no it-services subject — never guess or fall back to v1.
+    const g300 = JSON.parse(fs.readFileSync(
+      path.resolve(__dirname, '../../iips-platform/src/sector-engines/technology/technology-golden-reference-3.0.0.json'), 'utf8',
+    )) as { providers: Array<Record<string, unknown>> };
+    const subject = g300.providers.find((p) => p.subsegment === 'it-services');
+    if (!subject || typeof subject.id !== 'string') {
+      throw new Error('technology v3 reference subject unavailable: frozen v3.0.0 golden reference declares no it-services subject');
+    }
+    const { id, ...rest } = subject;
+    return { id, ...rest } as Record<string, unknown>;
   }
   return input;
 }
@@ -409,7 +446,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -462,7 +499,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -508,7 +545,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -626,7 +663,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine; Technology: deferred subject mismatch), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -643,8 +680,8 @@ function computeCertifiedCompany(sectorId: string): unknown {
   const golden = GOLDEN_PILLARS[key];
   // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy,
   // Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality,
-  // Automobile); v1 sectors (Banking — no v3 engine; Technology — deferred, subject
-  // mismatch) and plain-VERIFIED v3 (Materials) bytes stay untouched.
+  // Automobile); v1 sectors (Banking — no v3 engine) and plain-VERIFIED v3 (Materials,
+  // Technology) bytes stay untouched.
   const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
     companyId: `${d.sector}-H1`,
@@ -685,7 +722,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
 const port = Number(process.env.EXEC_TRANSPORT_PORT ?? 8787);
 
 // IIPS v3.0 — E2E-025 Engine Integration — additive engine API adapter (certified engines, no methodology change).
-import { EngineApiAdapter, AutoEngineV3, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
+import { EngineApiAdapter, AutoEngineV3, MaterialsEngineV3, IndustrialsEngineV3, EnergyEngineV3, UtilitiesEngineV3, TelecomEngineV3, ConsumerEngineV3, InsuranceEngineV3, CapitalMarketsEngineV3, HealthcareEngineV3, HospitalityEngineV3, TechnologyEngineV3 } from '../../iips-platform/src/integration/EngineApiAdapter';
 import { engineRequestFromBody } from './engine-request';
 export { ENGINE_DEFAULT_API_VERSION, resolveEngineApiVersion } from './engine-request';
 import { getEngineEntry, getEngineEntryV3 } from '../../iips-platform/src/integration/EngineRegistry';

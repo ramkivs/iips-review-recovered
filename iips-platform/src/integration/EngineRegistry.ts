@@ -802,7 +802,7 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-015 v3.0.0 — PA-W11-VER-01 VERIFIED (VR technology-2026-12-23)',
     liveQualificationAllowed: false,
-    routingEligible: false,
+    routingEligible: true,
   },
 ] as const;
 

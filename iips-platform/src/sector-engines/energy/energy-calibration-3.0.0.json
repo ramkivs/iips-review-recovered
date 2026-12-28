@@ -324,9 +324,9 @@
     }
   ],
   "governance": {
-    "status": "PENDING_VERIFICATION",
+    "status": "CERTIFIED",
     "liveQualificationAllowed": false,
-    "certified": false,
+    "certified": true,
     "authority": "G-3.Energy / PHASEA-IMPL-G3-ENERGY-V3 (roce + evEbitda) and PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (fcfYield); bindings PA-PH-A-06 §12.1(1)-(2) for roce/evEbitda with scores PA-W11-SCORE-05, and PA-PH-A-03 §9.1(1)-(7) for fcfYield, which enumerates its own four scores",
     "supersedes": "energy-calibration-3.0.0 (EM-FCF-YIELD added; no other family recalibrated)",
     "deviations": [

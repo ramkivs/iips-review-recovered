@@ -40,7 +40,7 @@ const FULL_INPUT: Record<string, unknown> = {
   roic: 12,
 };
 
-test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certified; nothing CERTIFIED, nine entries non-routable', () => {
+test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certified; nothing CERTIFIED, eight entries non-routable', () => {
   const hospitality = getEngineEntryV3('sector.hospitality');
   assert.ok(hospitality, 'sector.hospitality must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(hospitality.verificationStatus, 'VERIFIED', 'VR v4 registry eligibility is realised as VERIFIED');
@@ -68,7 +68,7 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certi
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 12, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 3, 'the three lean-certified entries (hospitality/healthcare/consumer) are routable; nine are not');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 4, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01); eight are not');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {

@@ -25,14 +25,14 @@ function assertRefused(response: Response, reason: RegExp, label = ''): void {
   assert.equal(response.engineVersion, '3.0.0', 'a refusal is attributed to v3, never answered by v1');
 }
 
-test('registry: v3.0.0 is VERIFIED, and neither live-qualified nor routable; there is no v2', () => {
+test('registry: v3.0.0 is VERIFIED and routable, but not live-qualified; there is no v2', () => {
   const entry = getEngineEntryV3('sector.technology');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-015');
   assert.equal(entry.calibrationProfile, 'technology-calibration-3.0.0');
   assert.deepEqual(
     [entry.verificationStatus, entry.verificationGate, entry.liveQualificationAllowed, entry.routingEligible],
-    ['VERIFIED', 'PA-W11-VER-01', false, false],
+    ['VERIFIED', 'PA-W11-VER-01', false, true],
   );
   assert.match(entry.readinessCertificate, /VR technology-2026-12-23/);
   assert.equal(getEngineEntryByVersion('sector.technology', '3.0.0'), entry);

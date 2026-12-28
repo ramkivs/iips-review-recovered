@@ -76,7 +76,7 @@ describe('resolveEngineApiVersion (direct-dispatch defaulting)', () => {
     expect(resolveEngineApiVersion('sector.hospitality')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.auto')).toBe('3.0');
     expect(resolveEngineApiVersion('sector.banking')).toBe('1.0');
-    expect(resolveEngineApiVersion('sector.technology')).toBe('1.0');
+    expect(resolveEngineApiVersion('sector.technology')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {
@@ -163,7 +163,7 @@ describe('Automobile reference surface scores on v3.0.0 (governed selector injec
     const auto = decisions.find((d) => d.sector === 'Automobile');
     expect(auto).toMatchObject({ composite: 68.8, verdict: 'Accumulate' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile, Technology on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });

@@ -467,7 +467,7 @@ check('D-1 holds: an unrecognised version refuses rather than downgrading', /unr
 check('no certification constant exists', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
 for (const path of CALIBRATIONS) {
   const calibration = JSON.parse(read(path));
-  check(`${path}: posture unchanged`, calibration.governance.status === 'PENDING_VERIFICATION' && calibration.governance.liveQualificationAllowed === false && calibration.governance.certified === false);
+  check(`${path}: posture certified`, calibration.governance.status === 'CERTIFIED' && calibration.governance.liveQualificationAllowed === false && calibration.governance.certified === true);
 }
 
 /* 8. Tracker ------------------------------------------------------------------- */

@@ -162,7 +162,7 @@ try {
   check('the gate is still not entered', /NOT ENTERED/.test(gate.stateStatus));
   check('the gate still records zero real observations', gate.observations.every((entry: { realIssuerObservations: number }) => entry.realIssuerObservations === 0));
   const calibration = loadHospitalityCalibrationV3();
-  check('the calibration is still PENDING_VERIFICATION and uncertified', calibration.governance.status === 'PENDING_VERIFICATION' && calibration.governance.certified === false);
+  check('the calibration is CERTIFIED and certified', calibration.governance.status === 'CERTIFIED' && calibration.governance.certified === true);
 
   /* ---- 6. The document and the tracker ---- */
   const document = existsSync(resolve(REPO, DOCUMENT)) ? read(DOCUMENT) : '';

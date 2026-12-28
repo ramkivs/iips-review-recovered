@@ -166,7 +166,7 @@ describe('Industrials reference surface scores on v3.0.0', () => {
     const industrials = decisions.find((d) => d.sector === 'Industrials');
     expect(industrials).toMatchObject({ composite: 77.2, verdict: 'Buy' });
     const provenance = body.provenance as { dataSource: string };
-    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile on v3.0.0');
+    expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile, Technology on v3.0.0');
     expect(provenance.dataSource).toContain('not V3-verified');
   }, 60000);
 });

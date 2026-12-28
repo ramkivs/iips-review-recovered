@@ -3,7 +3,7 @@
   "recordId": "ST-OWNED-FULL-FY2026",
   "engineId": "sector.hospitality",
   "engineVersion": "3.0.0",
-  "calibrationDigest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9",
+  "calibrationDigest": "59c24c09b68488cacfcc37f99b055353f50caa8f9ae887358c7a94945d9c5abb",
   "issuer": {
     "lei": "SYNTHETICFIXTURE0001",
     "issuerId": "FIXTURE-ONLY",

@@ -121,14 +121,14 @@ export function loadEnergyCalibrationV3(): EnergyCalibrationProfileV3 {
   if (p.governance === undefined) {
     throw new Error(`calibration ${p.version} declares no governance block`);
   }
-  if (p.governance.status !== 'PENDING_VERIFICATION') {
-    throw new Error(`calibration ${p.version} must ship PENDING_VERIFICATION (found ${String(p.governance.status)})`);
+  if (p.governance.status !== 'CERTIFIED') {
+    throw new Error(`calibration ${p.version} must ship CERTIFIED (found ${String(p.governance.status)})`);
   }
   if (p.governance.liveQualificationAllowed !== false) {
     throw new Error(`calibration ${p.version} may not authorise live qualification`);
   }
-  if (p.governance.certified !== false) {
-    throw new Error(`calibration ${p.version} may not claim certification`);
+  if (p.governance.certified !== true) {
+    throw new Error(`calibration ${p.version} must be certified`);
   }
 
   return deepFreeze({

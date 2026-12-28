@@ -1,0 +1,24 @@
+{
+  "dataset": "technology-golden-reference-3.0.0",
+  "standard": "IES-015",
+  "version": "3.0.0",
+  "program": "W11 PA-W11-VER-01 (Technology v3.0.0 app switch)",
+  "contractVersion": "IES-015 v3.0.0 (IT services only; no archetype multiplier; TM-006, TM-007 and TM-009 left out)",
+  "purpose": "Authoritative v3.0.0 golden reference inputs for the Technology Sector Engine. The certified surface scores this IT-services reference subject; any other subsegment is refused (V-06), never silently downgraded to v1.",
+  "providers": [
+    {
+      "id": "TE-001",
+      "name": "IT Services Reference Subject (Infosys FY25, the verified base observation)",
+      "subsegment": "it-services",
+      "ebitdaMargin": 26.281366955027917,
+      "revenueGrowth": 6.064944361293678,
+      "debtEbitda": 0.19205808198711363,
+      "evRevenue": 14.531952478880383,
+      "fcfYield": 5.140779356992594,
+      "grossMargin": 30.457696791214182,
+      "customerConcentration": 20.5,
+      "capexIntensity": 1.3724768390698816,
+      "notApplicableFields": ["nrr", "recurringRevenuePct"]
+    }
+  ]
+}
