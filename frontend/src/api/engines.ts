@@ -106,7 +106,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' |
   'sector.healthcare': '3.0',
   'sector.hospitality': '3.0',
   'sector.banking': '1.0', // no v3 engine — permanent v1 control sector
-  'sector.technology': '1.0', // deferred by design: v3.0.0 calibration scores only it-services and refuses software-saas (subsegment-not-supported) — the frozen reference subject TE-001 is software-saas; switching needs a governance decision (new reference subject/baseline revision or recalibration + re-verification), never a selector injection
+  'sector.technology': '3.0', // Technology v3 app switch (2026-12-28, PA-W11-VER-01): scores the verified IT-services reference subject (INFY-FY25); v3.0.0 calibration refuses software-saas (V-06 fail-closed, no silent fallback); explicit apiVersion still honoured
   'sector.auto': '3.0', // Automobile app switch (2026-12-24) — Auto now scores on the v3.0.0 host by default (OEM reference subject); explicit apiVersion still honoured
 };
 
