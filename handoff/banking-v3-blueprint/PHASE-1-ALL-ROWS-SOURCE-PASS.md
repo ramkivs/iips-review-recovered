@@ -25,3 +25,7 @@ Other unresolved requirements vary by row and are visible in its `admission_gate
 ## Reproduce and verify
 
 Follow `phase1-row-assessment/README.md`. The all-row tool fails closed on duplicate/mismatching corroboration records, unsafe paths and incomplete review keys. Focused tests exercise data coverage, source-page checks, future-date handling, HDFC basis and paired ratios, ambiguous/missing outcomes, and output generation. Neither full regression nor Phase 2, scoring, routing, calibration or engine registration is run or modified. Three distinct archetypes and four *comparable* quarters per bank are not established by a four-by-four inventory; the Phase 2 boundary stays closed.
+
+## Subsequent correction: BSE reference rows
+
+The branch already contained a BSE-format daily file; Windows store access was not required to locate these four references. The 2026-03-30 AU, HDFC, ICICI and SBI rows match selected BSE parsed response text and are displayed in the explorer. They are reference leads, not automatic as-of substitutions or formal admissions. See `PHASE-1-BSE-CLOSE-REVIEW.md` for prices, provenance, unresolved conditions and why BSE close must not be confused with its settlement or an NSE close. Zero admissions from this conservative review does not prove all rows fail eligibility.
