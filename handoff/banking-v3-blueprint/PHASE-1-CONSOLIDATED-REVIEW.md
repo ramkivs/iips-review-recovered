@@ -4,11 +4,11 @@
 
 | Review state | Rows | Meaning |
 |---|---:|---|
-| Reported lead, withheld | 156 | A reported figure or lead was located; target basis, issuer scope, provenance and dates remain open. |
-| Ambiguous, withheld | 20 | Insufficient or conflicting source/period/basis, including approximate values. A few records retain an explicitly approximate source lead. |
+| Reported lead, withheld | 160 | A reported figure or lead was located; target basis, issuer scope, provenance and dates remain open. |
+| Ambiguous, withheld | 16 | Insufficient or conflicting source/period/basis, including approximate values. A few records retain an explicitly approximate source lead. |
 | Missing | 16 | Market closes, not invented or selected from unrelated portfolio prices. |
 
-All 192 remain ineligible. The four AU CET1 rows have no supporting locator: Tier I is not automatically CET1. SBI BVPS remains unresolved, and the four SBI CASA leads are **domestic-deposit** ratios, not necessarily the required total-deposit ratio. No arithmetic was used to manufacture a financial observation. NIM, growth, capital profit/dividend treatment, expense adjustments, share class and period/scope comparability remain open as described in the row notes and earlier methodology reviews.
+All 192 remain ineligible. Four AU CET1 rows now have issuer-hosted Pillar 3 parsed-text leads, but no downloaded PDF-byte hash or visually verified page; Tier I was not substituted. SBI BVPS remains unresolved, and the four SBI CASA leads are **domestic-deposit** ratios, not necessarily the required total-deposit ratio. No arithmetic was used to manufacture a financial observation. NIM, growth, capital profit/dividend treatment, expense adjustments, share class and period/scope comparability remain open as described in the row notes and earlier methodology reviews.
 
 ## Correction and source confidence
 
@@ -24,3 +24,7 @@ The session-supplied date and host clock differ. Preserve the claimed dates and 
 - Inspect the already supplied annual-report bytes for AU CET1 and the relevant bank BVPS, NIM and equity/share definitions; do not treat inability to fetch the release as evidence of absence.
 - Supply or locate independently verifiable, date-aligned same-share raw EOD closes, identity, market calendar and corporate-action coverage; keep all 16 missing until established.
 - Establish three distinct comparable archetypes and four comparable quarters per bank before any separately reviewed Phase 2 calibration or routing. No V1, scoring, routing, qualification, manifests or baseline CSVs were changed.
+
+## Subsequent direct sources
+
+`PHASE-1-AU-PILLAR3-SOURCED.json` records issuer-hosted parsed-text leads for AU CET I across all four quarters; the input set incorporates these as withheld leads. Raw PDF bytes and the original release PDF bytes are not available in this environment. See `PHASE-1-DIRECT-SOURCE-REVIEW.md` for sources and limitations.

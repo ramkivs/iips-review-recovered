@@ -1,0 +1,72 @@
+{
+  "issuer": "AU_SFB",
+  "title": "Issuer Pillar 3 web-rendered CET I leads",
+  "method": "Web fetch returned parsed text of linked issuer PDFs, not raw PDF bytes. Values are transcribed from Table DF-2, Total and Tier I Capital Ratio; page number has not been verified visually. These are issuer-hosted leads, not authenticated PDF-byte evidence.",
+  "retrieval_time": "UNVERIFIED_CLOCK_DISCREPANCY",
+  "publication_dates": "UNVERIFIED",
+  "pdf_sha256": null,
+  "limitations": [
+    "Raw PDF bytes were not obtained by this environment; no PDF SHA-256, physical-page validation or byte-preserving source capture is claimed.",
+    "Document period headings are not publication dates or proof of contemporaneous possession.",
+    "CET I is explicitly labelled in each disclosure, not substituted from Tier I. Scope, profit/dividend treatment and as-of remain unverified.",
+    "All four leads withheld; no qualifying, scoring or routing."
+  ],
+  "rows": [
+    {
+      "quarter": "Q3FY26",
+      "period_end": "2025-12-31",
+      "field": "cet1",
+      "reported_value": "17.14",
+      "unit": "PERCENT",
+      "reported_total_car": "19.01",
+      "section": "Table DF-2: CAPITAL ADEQUACY / Total and Tier I Capital Ratio",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2025-2026/pillar-iii-disclosures-31st-december-2025.pdf",
+      "pdf_sha256": null,
+      "physical_pdf_page": null,
+      "source_method": "issuer-hosted PDF text returned by web fetch; not byte capture",
+      "candidate_eligible": false
+    },
+    {
+      "quarter": "Q4FY26",
+      "period_end": "2026-03-31",
+      "field": "cet1",
+      "reported_value": "16.86",
+      "unit": "PERCENT",
+      "reported_total_car": "18.68",
+      "section": "Table DF-2: CAPITAL ADEQUACY / Total and Tier I Capital Ratio",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2025-2026/PILLAR-3-Disclosures-at_March-31-2026.pdf",
+      "pdf_sha256": null,
+      "physical_pdf_page": null,
+      "source_method": "issuer-hosted PDF text returned by web fetch; not byte capture",
+      "candidate_eligible": false
+    },
+    {
+      "quarter": "Q1FY27",
+      "period_end": "2026-06-30",
+      "field": "cet1",
+      "reported_value": "17.14",
+      "unit": "PERCENT",
+      "reported_total_car": "18.93",
+      "section": "Table DF-2: CAPITAL ADEQUACY / Total and Tier I Capital Ratio",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2026-2027/PILLAR-3-DISCLOSURES-AT-June-30-2026.pdf",
+      "pdf_sha256": null,
+      "physical_pdf_page": null,
+      "source_method": "issuer-hosted PDF text returned by web fetch; not byte capture",
+      "candidate_eligible": false
+    },
+    {
+      "quarter": "Q2FY27",
+      "period_end": "2026-09-30",
+      "field": "cet1",
+      "reported_value": "16.81",
+      "unit": "PERCENT",
+      "reported_total_car": "18.54",
+      "section": "Table DF-2: CAPITAL ADEQUACY / Total and Tier I Capital Ratio",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2026-2027/PILLAR-3-Disclosures-at_Sep-30-2026.pdf",
+      "pdf_sha256": null,
+      "physical_pdf_page": null,
+      "source_method": "issuer-hosted PDF text returned by web fetch; not byte capture",
+      "candidate_eligible": false
+    }
+  ]
+}

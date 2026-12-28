@@ -1,16 +1,17 @@
 {
   "title": "Banking Phase 1 consolidated review-only input set",
-  "purpose": "Read-only synthesis of 192 observations. A reported lead is not an admitted input. Scope, dates, source authentication, calculation basis and cross-period comparability remain unverified. No scoring, routing or qualification.",
-  "source_precedence": "remaining review, then 22-row continuation, then original overlay; inherited values preserved separately",
+  "purpose": "Read-only synthesis of 192 observations. A reported lead is not an admitted input. Scope, dates, source authentication, calculation basis and cross-period comparability remain unverified. No scoring, routing or qualification. Four AU CET1 leads come from issuer PDF web-parsed text, not locally captured PDF bytes; they remain withheld.",
+  "source_precedence": "issuer Pillar 3 parsed-text leads for four AU CET1 rows, then remaining review, then 22-row continuation, then original overlay; inherited values preserved separately",
   "source_sha256": {
     "PHASE-1-INPUT-OVERLAY.json": "1648837958d7b43d872129dcbed956c5debb256b6260652ca4fdaafd9b3d5a04",
     "PHASE-1-CONTINUATION-SOURCE-REVIEW.md": "d3405c1535255627dcdd3e36006dbf2ad1ee9dce0b54250dcbbcee30e2ec4ec1",
-    "PHASE-1-REMAINING-REVIEW.json": "34ebcdeb1d9bdb440710973c0866842d8a8aed297043ca33704c6b75f221dfb2"
+    "PHASE-1-REMAINING-REVIEW.json": "34ebcdeb1d9bdb440710973c0866842d8a8aed297043ca33704c6b75f221dfb2",
+    "PHASE-1-AU-PILLAR3-SOURCED.json": "b92bcd18bbc1c0d944bdbd4c47a01ab8546d95695844cc5a7af3e870a1d2b20d"
   },
   "state_counts": {
-    "AMBIGUOUS_WITHHELD": 20,
+    "AMBIGUOUS_WITHHELD": 16,
     "MISSING": 16,
-    "REPORTED_LEAD_WITHHELD": 156
+    "REPORTED_LEAD_WITHHELD": 160
   },
   "eligible_count": 0,
   "rows": [
@@ -97,14 +98,18 @@
       "observation_date": null,
       "as_of_provenance": "UNVERIFIED_RETRIEVED_LATER",
       "candidate_eligible": false,
-      "review_state": "AMBIGUOUS_WITHHELD",
-      "reported_lead": null,
-      "unit": null,
+      "review_state": "REPORTED_LEAD_WITHHELD",
+      "reported_lead": "17.14",
+      "unit": "PERCENT",
       "source_path": null,
       "physical_page": null,
       "source_sha256": null,
-      "basis_and_limitations": "No CET1 value established; published Tier I cannot be substituted. The annual-report definitions have not been examined.",
-      "review_source": "PHASE-1-REMAINING-REVIEW.json"
+      "basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
+      "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2026-2027/PILLAR-3-DISCLOSURES-AT-June-30-2026.pdf",
+      "source_format": "WEB_FETCH_PARSED_PDF_TEXT_ONLY",
+      "review_extract_path": "handoff/banking-v3-blueprint/PHASE-1-AU-PILLAR3-SOURCED.json",
+      "review_extract_sha256": "b92bcd18bbc1c0d944bdbd4c47a01ab8546d95695844cc5a7af3e870a1d2b20d"
     },
     {
       "issuer": "AU_SFB",
@@ -373,14 +378,18 @@
       "observation_date": null,
       "as_of_provenance": "UNVERIFIED_RETRIEVED_LATER",
       "candidate_eligible": false,
-      "review_state": "AMBIGUOUS_WITHHELD",
-      "reported_lead": null,
-      "unit": null,
+      "review_state": "REPORTED_LEAD_WITHHELD",
+      "reported_lead": "16.81",
+      "unit": "PERCENT",
       "source_path": null,
       "physical_page": null,
       "source_sha256": null,
-      "basis_and_limitations": "No CET1 value established; published Tier I cannot be substituted. The annual-report definitions have not been examined.",
-      "review_source": "PHASE-1-REMAINING-REVIEW.json"
+      "basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
+      "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2026-2027/PILLAR-3-Disclosures-at_Sep-30-2026.pdf",
+      "source_format": "WEB_FETCH_PARSED_PDF_TEXT_ONLY",
+      "review_extract_path": "handoff/banking-v3-blueprint/PHASE-1-AU-PILLAR3-SOURCED.json",
+      "review_extract_sha256": "b92bcd18bbc1c0d944bdbd4c47a01ab8546d95695844cc5a7af3e870a1d2b20d"
     },
     {
       "issuer": "AU_SFB",
@@ -649,14 +658,18 @@
       "observation_date": null,
       "as_of_provenance": "UNVERIFIED_RETRIEVED_LATER",
       "candidate_eligible": false,
-      "review_state": "AMBIGUOUS_WITHHELD",
-      "reported_lead": null,
-      "unit": null,
+      "review_state": "REPORTED_LEAD_WITHHELD",
+      "reported_lead": "17.14",
+      "unit": "PERCENT",
       "source_path": null,
       "physical_page": null,
       "source_sha256": null,
-      "basis_and_limitations": "No CET1 value established; published Tier I cannot be substituted. The annual-report definitions have not been examined.",
-      "review_source": "PHASE-1-REMAINING-REVIEW.json"
+      "basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
+      "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2025-2026/pillar-iii-disclosures-31st-december-2025.pdf",
+      "source_format": "WEB_FETCH_PARSED_PDF_TEXT_ONLY",
+      "review_extract_path": "handoff/banking-v3-blueprint/PHASE-1-AU-PILLAR3-SOURCED.json",
+      "review_extract_sha256": "b92bcd18bbc1c0d944bdbd4c47a01ab8546d95695844cc5a7af3e870a1d2b20d"
     },
     {
       "issuer": "AU_SFB",
@@ -925,14 +938,18 @@
       "observation_date": null,
       "as_of_provenance": "UNVERIFIED_RETRIEVED_LATER",
       "candidate_eligible": false,
-      "review_state": "AMBIGUOUS_WITHHELD",
-      "reported_lead": null,
-      "unit": null,
+      "review_state": "REPORTED_LEAD_WITHHELD",
+      "reported_lead": "16.86",
+      "unit": "PERCENT",
       "source_path": null,
       "physical_page": null,
       "source_sha256": null,
-      "basis_and_limitations": "No CET1 value established; published Tier I cannot be substituted. The annual-report definitions have not been examined.",
-      "review_source": "PHASE-1-REMAINING-REVIEW.json"
+      "basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
+      "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
+      "source_pdf_url": "https://www.au.bank.in/pdfs/regulatory-disclosures/2025-2026/PILLAR-3-Disclosures-at_March-31-2026.pdf",
+      "source_format": "WEB_FETCH_PARSED_PDF_TEXT_ONLY",
+      "review_extract_path": "handoff/banking-v3-blueprint/PHASE-1-AU-PILLAR3-SOURCED.json",
+      "review_extract_sha256": "b92bcd18bbc1c0d944bdbd4c47a01ab8546d95695844cc5a7af3e870a1d2b20d"
     },
     {
       "issuer": "AU_SFB",
