@@ -12,14 +12,15 @@
  * @vitest-environment node
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { runCli, writeSummary, type CliSummary } from './generate-investment-artifacts';
 import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
 import { loadAuthoritativeNp04Persistence } from '../../reports/persistence-port';
 import { createInvestmentArtifactService } from '../investmentArtifacts';
-import { M1_ISSUER_ID } from '../demo/m1Data';
+import { readDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
+import { M1_ISSUER_ID, writeM1Dataset } from '../demo/m1Data';
 import { M1_NOW, M1_NOW_V2, prepareM1Environment } from '../demo/m1Pipeline';
 
 const env = prepareM1Environment();
@@ -216,5 +217,125 @@ describe('the summary is machine-readable and persistable', () => {
       'limitations',
       'failure',
     ]);
+  });
+});
+
+/**
+ * The sector that drives method selection comes from the DATASET, not from the identity roster.
+ *
+ * The defect this pins: the mint used to read `sector` from the identity roster and cast it to
+ * `SectorName` unchecked. `identity/sources.ts` maps an absent roster sector to the literal string
+ * `'UNCLASSIFIED'`, and `'UNCLASSIFIED'` is not a key in `SECTOR_METHODS` — so for any issuer whose
+ * roster record omits a sector the engine indexed `SECTOR_METHODS['UNCLASSIFIED']` (undefined) and the
+ * run died with `UNEXPECTED: import_methodMatrix.SECTOR_METHODS[context.sector] is not iterable`. 55 of
+ * the 67 issuers in the published roster carry no sector at all, so this was not an edge case.
+ *
+ * The dataset is the authority the rest of the product already uses for this field (`coverage/measure.ts`
+ * reads the issuer sector from the dataset, where `S3-D1` validated it at ingestion).
+ */
+describe('the sector comes from the dataset, not the identity roster', () => {
+  it('mints an issuer whose ROSTER record has no sector, using the dataset sector', async () => {
+    // A roster with no sector for the issuer, and a dataset that classifies it. This is the exact
+    // shape of RateGain in the published 67-issuer roster (`sector: null`, dataset `Technology`).
+    const scoped = prepareM1Environment(join(env.root, 'sector-dataset-authority'));
+    try {
+      const identityDir = join(scoped.root, 'identity-no-sector');
+      mkdirSync(identityDir, { recursive: true });
+      const roster = JSON.parse(readFileSync(join(scoped.identityDir, 'eligible-roster.json'), 'utf8')) as {
+        issuers: { sector?: string | null }[];
+      };
+      for (const issuer of roster.issuers) issuer.sector = null;
+      writeFileSync(join(identityDir, 'eligible-roster.json'), `${JSON.stringify(roster, null, 2)}\n`, 'utf8');
+      writeFileSync(
+        join(identityDir, 'listing-map.json'),
+        readFileSync(join(scoped.identityDir, 'listing-map.json'), 'utf8'),
+        'utf8',
+      );
+      writeFileSync(
+        join(identityDir, 'corporate-actions.json'),
+        readFileSync(join(scoped.identityDir, 'corporate-actions.json'), 'utf8'),
+        'utf8',
+      );
+
+      const dbPath = join(scoped.root, 'sector.db');
+      const { exitCode, summary } = await runCli([
+        '--issuer',
+        M1_ISSUER_ID,
+        '--data-dir',
+        scoped.datasetV1Dir,
+        '--identity-dir',
+        identityDir,
+        '--db',
+        dbPath,
+        '--owner-carrier',
+        scoped.carrierPath,
+        '--generated-at',
+        M1_NOW,
+      ]);
+
+      // Before the fix this was `UNEXPECTED` with a message naming an internal module path.
+      expect(summary.failure).toBeNull();
+      expect(exitCode).toBe(0);
+      expect(steps(summary)).toMatchObject({ assessment: 'OK', persist: 'OK', verify: 'OK' });
+      expect(summary.assessment?.adequacy).toBe('SUFFICIENT');
+    } finally {
+      scoped.cleanup();
+    }
+  });
+
+  it('refuses with a named reason when NEITHER the dataset nor the roster classifies the issuer', async () => {
+    // A governed absence state is not a sector. It is never coerced and never guessed, so the run
+    // stops with a code that names the issuer — instead of crashing inside the method matrix.
+    const scoped = prepareM1Environment(join(env.root, 'sector-absent'));
+    try {
+      const identityDir = join(scoped.root, 'identity-no-sector');
+      mkdirSync(identityDir, { recursive: true });
+      const roster = JSON.parse(readFileSync(join(scoped.identityDir, 'eligible-roster.json'), 'utf8')) as {
+        issuers: { sector?: string | null }[];
+      };
+      for (const issuer of roster.issuers) issuer.sector = null;
+      writeFileSync(join(identityDir, 'eligible-roster.json'), `${JSON.stringify(roster, null, 2)}\n`, 'utf8');
+      writeFileSync(
+        join(identityDir, 'listing-map.json'),
+        readFileSync(join(scoped.identityDir, 'listing-map.json'), 'utf8'),
+        'utf8',
+      );
+      writeFileSync(
+        join(identityDir, 'corporate-actions.json'),
+        readFileSync(join(scoped.identityDir, 'corporate-actions.json'), 'utf8'),
+        'utf8',
+      );
+
+      // And the dataset carries no sector for it either.
+      const datasetDir = join(scoped.root, 'dataset-no-sector');
+      const dataset = readDataset(scoped.datasetV1Dir);
+      for (const issuer of dataset.content.issuers) issuer.sector = null;
+      writeM1Dataset(datasetDir, dataset.content, M1_NOW);
+
+      const dbPath = join(scoped.root, 'absent.db');
+      const { exitCode, summary } = await runCli([
+        '--issuer',
+        M1_ISSUER_ID,
+        '--data-dir',
+        datasetDir,
+        '--identity-dir',
+        identityDir,
+        '--db',
+        dbPath,
+        '--owner-carrier',
+        scoped.carrierPath,
+        '--generated-at',
+        M1_NOW,
+      ]);
+
+      expect(exitCode).toBe(1);
+      expect(summary.failure?.code).toBe('ISSUER_SECTOR_UNCLASSIFIED');
+      expect(summary.failure?.message).toContain(M1_ISSUER_ID);
+      expect(summary.artifact).toBeNull();
+      // Nothing was written.
+      expect(existsSync(dbPath)).toBe(false);
+    } finally {
+      scoped.cleanup();
+    }
   });
 });

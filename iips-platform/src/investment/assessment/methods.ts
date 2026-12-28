@@ -45,6 +45,7 @@ export interface MethodContext {
   readonly series: SeriesSelection;
   readonly structure: CapitalStructure;
   readonly sector: SectorName;
+  readonly sectorSubsegment?: string | null;
   readonly policy: ValuationPolicy;
   readonly wacc: number;
   readonly growth: number;
@@ -94,7 +95,15 @@ const IMPLEMENTED: ReadonlySet<MethodId> = new Set<MethodId>([
   'EV_EBITDA',
   'EV_REVENUE',
   'DIVIDEND_DISCOUNT',
+  'REGULATED_ASSET_BASE',
+  'P_AUM',
+  'NAV_RESERVES',
+  'P_EMBEDDED_VALUE',
+  'EV_EBITDAX',
+  'EV_SUBSCRIBER',
 ]);
+
+const CRORE_TO_INR = 1e7;
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -133,6 +142,38 @@ function metricFor(context: MethodContext, metricId: MetricId): OperatingMetricR
       record.statementScope === context.series.statementScope,
   );
   return candidates.length === 0 ? null : candidates[candidates.length - 1]!;
+}
+
+/**
+ * Scope-and-period-disclosed lookup for newly implemented sector calculators (`REGULATED_ASSET_BASE`,
+ * `P_AUM`, `Materials/NAV_RESERVES`). Prefers an exact match on latest annual period and statement scope;
+ * falls back to `STANDALONE` on the latest period (e.g., GERC regulated distribution licences filed
+ * standalone inside a consolidated utility), or to the most recent valid period when an issuer's latest
+ * annual report has not yet restated that operating metric. Callers MUST record any fallback scope or
+ * periodEnd in `assumptions` and the basis string.
+ */
+function metricForCalculator(context: MethodContext, metricId: MetricId): OperatingMetricRecord | null {
+  const exact = metricFor(context, metricId);
+  if (exact !== null) return exact;
+  const latestPeriod = context.series.annual[0]?.periodEnd ?? null;
+  const validPresent = context.metrics.filter(
+    (record) =>
+      record.metricId === metricId &&
+      record.validation === 'VALID' &&
+      record.observation.presence === 'PRESENT' &&
+      satisfiesMinimumSourceClass(record.sourceClass, 'OPERATOR_ENTERED'),
+  );
+  if (validPresent.length === 0) return null;
+  const samePeriodAnyScope = latestPeriod === null
+    ? []
+    : validPresent.filter((record) => record.periodEnd === latestPeriod);
+  if (samePeriodAnyScope.length > 0) return samePeriodAnyScope[samePeriodAnyScope.length - 1]!;
+  const sameScope = validPresent
+    .filter((record) => record.statementScope === context.series.statementScope)
+    .sort((a, b) => a.periodEnd.localeCompare(b.periodEnd));
+  if (sameScope.length > 0) return sameScope[sameScope.length - 1]!;
+  const sorted = [...validPresent].sort((a, b) => a.periodEnd.localeCompare(b.periodEnd));
+  return sorted[sorted.length - 1]!;
 }
 
 /** R-3: a method whose mandatory metrics are absent or unvalidated is inapplicable, with the gap named. */
@@ -623,6 +664,519 @@ function emptyPeriod(): FinancialPeriodView {
   };
 }
 
+/**
+ * Utilities — Regulated Asset Base (`REGULATED_ASSET_BASE`, formula v1.0.0).
+ *
+ * Uses regulator-approved `UM_RAB` (`INR_CRORE` -> ×1e7 INR) and post-tax base `UM_ALLOWED_ROE` (`PERCENT`).
+ * Justified EV/RAB multiple = clamp((allowedRoE − g) / (CoE − g), RAB_MIN, RAB_MAX).
+ * Enterprise value = RAB × justifiedMultiple (±10% low/high band for regulated cash flows), converted to
+ * per-share equity value through the published conditional equity bridge (`equityValueFromEnterprise`).
+ */
+function regulatedAssetBase(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  const rabRecord = metricForCalculator(context, 'UM_RAB');
+  const roeRecord = metricForCalculator(context, 'UM_ALLOWED_ROE');
+  const inputs: MethodInput[] = [
+    inputOf('regulatedAssetBase', rabRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('allowedRoe', roeRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY'),
+  ];
+  const absent: string[] = [];
+  if (rabRecord === null || rabRecord.observation.value === null) absent.push('UM_RAB');
+  if (roeRecord === null || roeRecord.observation.value === null) absent.push('UM_ALLOWED_ROE');
+  if (absent.length > 0) {
+    return notApplicable('REGULATED_ASSET_BASE', role, `MANDATORY_METRIC_MISSING: ${absent.join(', ')}`, inputs);
+  }
+  const rabValue = rabRecord!.observation.value as number;
+  const roePct = roeRecord!.observation.value as number;
+  if (rabValue <= 0) {
+    return notApplicable('REGULATED_ASSET_BASE', role, 'NON_POSITIVE_BASE: regulated asset base must be positive', inputs);
+  }
+  if (context.structure.netDebt.presence !== 'PRESENT') {
+    return notApplicable('REGULATED_ASSET_BASE', role, 'CAPITAL_STRUCTURE_INCOMPLETE: net debt is unavailable', inputs);
+  }
+  const rabInr = rabValue * CRORE_TO_INR;
+  const allowedRoe = roePct / 100;
+  const coe = context.policy.discountRate.costOfEquity;
+  if (coe <= context.growth || allowedRoe <= context.growth) {
+    return {
+      ...notApplicable('REGULATED_ASSET_BASE', role, 'ROE_LE_TERMINAL_GROWTH: justified RAB multiple is undefined', inputs),
+      applicable: true,
+    };
+  }
+  const justified = (allowedRoe - context.growth) / (coe - context.growth);
+  const multiple = clamp(justified, context.policy.multiples.RAB_MIN, context.policy.multiples.RAB_MAX);
+  const toPerShare = (ev: number): NumericObservation =>
+    perShare(equityValueFromEnterprise(present(ev, DERIVED, { basis: 'DERIVED' }), context.structure), context.structure, periodEndOf(context));
+  const scopeNote = rabRecord!.statementScope !== context.series.statementScope ? ` [${rabRecord!.statementScope} metric scope]` : '';
+  return {
+    methodId: 'REGULATED_ASSET_BASE',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(rabInr * multiple * 0.9).value,
+      toPerShare(rabInr * multiple),
+      toPerShare(rabInr * multiple * 1.1).value,
+      enterpriseValueBasis(`RAB ₹${rabValue.toFixed(2)} Cr (${rabRecord!.periodEnd}${scopeNote})`, Number(multiple.toFixed(4))),
+    ),
+    inputs,
+    assumptions: {
+      rabCrore: rabValue,
+      allowedRoePct: roePct,
+      coe,
+      growth: context.growth,
+      wacc: context.wacc,
+      justifiedRabMultiple: Number(multiple.toFixed(4)),
+      metricPeriodEnd: rabRecord!.periodEnd,
+      metricScope: rabRecord!.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'REGULATED_ASSET_BASE',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-RAB'],
+  };
+}
+
+/**
+ * Capital Markets (AMCs) — Price-to-AUM (`P_AUM`, formula v1.0.0).
+ *
+ * Direct equity-value multiple on closing `CM_AUM` (`INR_CRORE` -> ×1e7 INR) using policy default
+ * `P_AUM_PCT` (4.5% of AUM, ±20% band: 3.6% / 4.5% / 5.4%). Marked `POLICY_DEFAULT` so R-4.3 confidence
+ * caps apply transparently.
+ */
+function pAum(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  const aumRecord = metricForCalculator(context, 'CM_AUM');
+  const inputs: MethodInput[] = [inputOf('aum', aumRecord?.observation ?? missing('NOT_REPORTED'))];
+  if (aumRecord === null || aumRecord.observation.value === null) {
+    return notApplicable('P_AUM', role, 'MANDATORY_METRIC_MISSING: CM_AUM', inputs);
+  }
+  const aumCrore = aumRecord.observation.value as number;
+  if (aumCrore <= 0) {
+    return notApplicable('P_AUM', role, 'NON_POSITIVE_BASE: closing AUM must be positive', inputs);
+  }
+  const aumInr = aumCrore * CRORE_TO_INR;
+  const pct = context.policy.multiples.P_AUM_PCT;
+  const toPerShare = (equityValue: number): NumericObservation =>
+    perShare(present(equityValue, DERIVED, { basis: 'DERIVED' }), context.structure, periodEndOf(context));
+  const midObs = toPerShare(aumInr * pct);
+  if (midObs.presence !== 'PRESENT' || midObs.value === null) {
+    return notApplicable('P_AUM', role, `CAPITAL_STRUCTURE_INCOMPLETE: ${midObs.reason ?? 'diluted share count unavailable'}`, inputs);
+  }
+  return {
+    methodId: 'P_AUM',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(aumInr * pct * 0.8).value,
+      midObs,
+      toPerShare(aumInr * pct * 1.2).value,
+      `AUM ₹${aumCrore.toFixed(2)} Cr (${aumRecord.periodEnd}) × ${(pct * 100).toFixed(2)}% = equity value`,
+    ),
+    inputs,
+    assumptions: {
+      aumCrore,
+      targetMultiple: pct,
+      multipleBasis: 'POLICY_DEFAULT',
+      metricPeriodEnd: aumRecord.periodEnd,
+      metricScope: aumRecord.statementScope,
+    },
+    allowsImputation: false,
+    formulaId: 'P_AUM',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-PAUM'],
+  };
+}
+
+/**
+ * Materials — Finite-life Reserve-based NAV (`NAV_RESERVES`, formula v1.0.0).
+ *
+ * Values mined reserves as the present value of a finite-life post-tax EBITDA annuity discounted at WACC,
+ * scaled by the global cost-curve quartile multiplier (`NAV_COST_QUARTILE_MULT`: Q1 1.10, Q2 1.00, Q3 0.90,
+ * Q4 0.80). Enterprise value is converted to per-share equity value through the published conditional equity
+ * bridge (`equityValueFromEnterprise`). `Energy` (`EM_RESERVE_REPLACEMENT`) remains explicitly unimplemented
+ * in Engine v1.
+ */
+function navReserves(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  if (context.sector === 'Energy') {
+    return energyNavReserves(context, role);
+  }
+  if (context.sector !== 'Materials') {
+    return notApplicable(
+      'NAV_RESERVES',
+      role,
+      `METHOD_NOT_IMPLEMENTED_IN_ENGINE_V1: ${context.sector} reserve NAV has no implementation in this engine version`,
+    );
+  }
+  const lifeRecord = metricForCalculator(context, 'MM_RESERVE_LIFE');
+  const costRecord = metricForCalculator(context, 'MM_COST_POSITION');
+  const latest = context.series.annual[0];
+  const ebitdaObs = latest === undefined ? missing('NOT_REPORTED') : periodObservation(latest, 'EBITDA');
+  const inputs: MethodInput[] = [
+    inputOf('reserveLifeYears', lifeRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('costPositionQuartile', costRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY'),
+    inputOf('ebitda', ebitdaObs, 'SECONDARY'),
+  ];
+  const absent: string[] = [];
+  if (lifeRecord === null || lifeRecord.observation.value === null) absent.push('MM_RESERVE_LIFE');
+  if (costRecord === null || costRecord.observation.value === null) absent.push('MM_COST_POSITION');
+  if (absent.length > 0) {
+    return notApplicable('NAV_RESERVES', role, `MANDATORY_METRIC_MISSING: ${absent.join(', ')}`, inputs);
+  }
+  if (ebitdaObs.presence !== 'PRESENT' || ebitdaObs.value === null || ebitdaObs.value <= 0) {
+    return notApplicable('NAV_RESERVES', role, 'MISSING_INPUT: positive latest annual EBITDA is required for reserve NAV cash proxy', inputs);
+  }
+  if (context.structure.netDebt.presence !== 'PRESENT') {
+    return notApplicable('NAV_RESERVES', role, 'CAPITAL_STRUCTURE_INCOMPLETE: net debt is unavailable', inputs);
+  }
+  const rawLife = lifeRecord!.observation.value as number;
+  const life = clamp(rawLife, context.policy.multiples.NAV_RESERVE_LIFE_MIN_YEARS, context.policy.multiples.NAV_RESERVE_LIFE_MAX_YEARS);
+  const rawQuartile = Math.round(costRecord!.observation.value as number);
+  const quartile = clamp(rawQuartile, 1, 4);
+  const costMult = context.policy.multiples.NAV_COST_QUARTILE_MULT[quartile - 1]!;
+  const taxRate = context.policy.discountRate.taxRate;
+  const wacc = context.wacc;
+  if (wacc <= 0) {
+    return notApplicable('NAV_RESERVES', role, 'INVALID_DISCOUNT_RATE: WACC must be positive', inputs);
+  }
+  const annualCashProxy = ebitdaObs.value * (1 - taxRate);
+  const annuityFactor = (1 - (1 + wacc) ** -life) / wacc;
+  const reserveEv = annualCashProxy * annuityFactor * costMult;
+  const toPerShare = (ev: number): NumericObservation =>
+    perShare(equityValueFromEnterprise(present(ev, DERIVED, { basis: 'DERIVED' }), context.structure), context.structure, periodEndOf(context));
+  return {
+    methodId: 'NAV_RESERVES',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(reserveEv * 0.85).value,
+      toPerShare(reserveEv),
+      toPerShare(reserveEv * 1.15).value,
+      enterpriseValueBasis(
+        `post-tax EBITDA annuity (${life.toFixed(2)} yrs @ ${(wacc * 100).toFixed(2)}% WACC × Q${quartile} ${costMult.toFixed(2)}x)`,
+        1,
+      ),
+    ),
+    inputs,
+    assumptions: {
+      reserveLifeYears: rawLife,
+      effectiveLifeYears: life,
+      costQuartile: quartile,
+      costCurveMultiplier: costMult,
+      taxRate,
+      wacc,
+      annuityFactor: Number(annuityFactor.toFixed(4)),
+      annualCashProxy: Math.round(annualCashProxy),
+      metricPeriodEnd: lifeRecord!.periodEnd,
+      metricScope: lifeRecord!.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'NAV_RESERVES',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-NAVRESERVES'],
+  };
+}
+
+/**
+ * Energy — Reserve-replacement-adjusted NAV (`NAV_RESERVES`, formula v1.0.0).
+ *
+ * Values upstream reserves as the present value of a finite-life post-tax EBITDA annuity over
+ * `ENERGY_NAV_BASE_RESERVE_LIFE_YEARS` (15 yrs) discounted at WACC, scaled by clamped reserve replacement ratio
+ * `EM_RESERVE_REPLACEMENT` (`[0.5, 1.5]`). Converted to per-share equity value through `equityValueFromEnterprise`.
+ */
+function energyNavReserves(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  const rrrRecord = metricForCalculator(context, 'EM_RESERVE_REPLACEMENT');
+  const latest = context.series.annual[0];
+  const ebitdaObs = latest === undefined ? missing('NOT_REPORTED') : periodObservation(latest, 'EBITDA');
+  const inputs: MethodInput[] = [
+    inputOf('reserveReplacementRatio', rrrRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('ebitda', ebitdaObs, 'SECONDARY'),
+  ];
+  if (rrrRecord === null || rrrRecord.observation.value === null) {
+    return notApplicable('NAV_RESERVES', role, 'MANDATORY_METRIC_MISSING: EM_RESERVE_REPLACEMENT', inputs);
+  }
+  const rawRrr = rrrRecord.observation.value as number;
+  if (rawRrr <= 0) {
+    return notApplicable('NAV_RESERVES', role, 'NON_POSITIVE_BASE: reserve replacement ratio must be positive', inputs);
+  }
+  if (ebitdaObs.presence !== 'PRESENT' || ebitdaObs.value === null || ebitdaObs.value <= 0) {
+    return notApplicable('NAV_RESERVES', role, 'MISSING_INPUT: positive latest annual EBITDA is required for Energy reserve NAV cash proxy', inputs);
+  }
+  if (context.structure.netDebt.presence !== 'PRESENT') {
+    return notApplicable('NAV_RESERVES', role, 'CAPITAL_STRUCTURE_INCOMPLETE: net debt is unavailable', inputs);
+  }
+  const wacc = context.wacc;
+  if (wacc <= 0) {
+    return notApplicable('NAV_RESERVES', role, 'INVALID_DISCOUNT_RATE: WACC must be positive', inputs);
+  }
+  const life = context.policy.multiples.ENERGY_NAV_BASE_RESERVE_LIFE_YEARS;
+  const rrrFactor = clamp(rawRrr, context.policy.multiples.ENERGY_NAV_RRR_MIN, context.policy.multiples.ENERGY_NAV_RRR_MAX);
+  const taxRate = context.policy.discountRate.taxRate;
+  const annualCashProxy = ebitdaObs.value * (1 - taxRate);
+  const annuityFactor = (1 - (1 + wacc) ** -life) / wacc;
+  const reserveEv = annualCashProxy * annuityFactor * rrrFactor;
+  const toPerShare = (ev: number): NumericObservation =>
+    perShare(equityValueFromEnterprise(present(ev, DERIVED, { basis: 'DERIVED' }), context.structure), context.structure, periodEndOf(context));
+  const scopeNote = rrrRecord.statementScope !== context.series.statementScope ? ` [${rrrRecord.statementScope} metric scope]` : '';
+  return {
+    methodId: 'NAV_RESERVES',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(reserveEv * 0.85).value,
+      toPerShare(reserveEv),
+      toPerShare(reserveEv * 1.15).value,
+      enterpriseValueBasis(
+        `post-tax EBITDA annuity (${life} yrs @ ${(wacc * 100).toFixed(2)}% WACC × RRR ${rrrFactor.toFixed(2)}x, ${rrrRecord.periodEnd}${scopeNote})`,
+        1,
+      ),
+    ),
+    inputs,
+    assumptions: {
+      baseReserveLifeYears: life,
+      reserveReplacementRatio: rawRrr,
+      rrrFactor: Number(rrrFactor.toFixed(4)),
+      taxRate,
+      wacc,
+      annuityFactor: Number(annuityFactor.toFixed(4)),
+      annualCashProxy: Math.round(annualCashProxy),
+      metricPeriodEnd: rrrRecord.periodEnd,
+      metricScope: rrrRecord.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'NAV_RESERVES',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-NAVRESERVES'],
+  };
+}
+
+/**
+ * Insurance (Life) — Price-to-Embedded-Value (`P_EMBEDDED_VALUE`, formula v1.0.0).
+ *
+ * Direct equity-value multiple on `IM_EMBEDDED_VALUE` (`INR_CRORE` -> ×1e7 INR), modulated by
+ * `IM_VNB_MARGIN` (`PERCENT`) around `P_EV_VNB_MARGIN_REF_PCT` (18%), gated on IRDAI regulatory
+ * floor `IM_SOLVENCY >= P_EV_MIN_SOLVENCY_RATIO` (1.50).
+ */
+function pEmbeddedValue(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  if (context.sectorSubsegment?.trim().toLowerCase() === 'general') {
+    const solvencyRecord = metricForCalculator(context, 'IM_SOLVENCY');
+    return notApplicable(
+      'P_EMBEDDED_VALUE',
+      role,
+      'NON_LIFE_INSURER_NOT_APPLICABLE: embedded value (EV/VNB) applies to life insurers only; general/non-life insurers are valued on P/B and P/E',
+      [inputOf('solvencyRatio', solvencyRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY')],
+    );
+  }
+  const evRecord = metricForCalculator(context, 'IM_EMBEDDED_VALUE');
+  const vnbMarginRecord = metricForCalculator(context, 'IM_VNB_MARGIN');
+  const solvencyRecord = metricForCalculator(context, 'IM_SOLVENCY');
+  const inputs: MethodInput[] = [
+    inputOf('embeddedValue', evRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('vnbMargin', vnbMarginRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY'),
+    inputOf('solvencyRatio', solvencyRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY'),
+  ];
+  const absent: string[] = [];
+  if (evRecord === null || evRecord.observation.value === null) absent.push('IM_EMBEDDED_VALUE');
+  if (vnbMarginRecord === null || vnbMarginRecord.observation.value === null) absent.push('IM_VNB_MARGIN');
+  if (solvencyRecord === null || solvencyRecord.observation.value === null) absent.push('IM_SOLVENCY');
+  if (absent.length > 0) {
+    return notApplicable('P_EMBEDDED_VALUE', role, `MANDATORY_METRIC_MISSING: ${absent.join(', ')}`, inputs);
+  }
+  const evCrore = evRecord!.observation.value as number;
+  const vnbMarginPct = vnbMarginRecord!.observation.value as number;
+  const solvency = solvencyRecord!.observation.value as number;
+  if (evCrore <= 0) {
+    return notApplicable('P_EMBEDDED_VALUE', role, 'NON_POSITIVE_BASE: embedded value must be positive', inputs);
+  }
+  if (solvency < context.policy.multiples.P_EV_MIN_SOLVENCY_RATIO) {
+    return {
+      ...notApplicable(
+        'P_EMBEDDED_VALUE',
+        role,
+        `SOLVENCY_BELOW_REGULATORY_FLOOR: solvency ratio ${solvency.toFixed(2)} is below ${context.policy.multiples.P_EV_MIN_SOLVENCY_RATIO.toFixed(2)}`,
+        inputs,
+      ),
+      applicable: true,
+    };
+  }
+  const vnbAdj = clamp(1 + ((vnbMarginPct - context.policy.multiples.P_EV_VNB_MARGIN_REF_PCT) / 100) * 5, 0.75, 1.5);
+  const multiple = clamp(context.policy.multiples.P_EV_MULTIPLE * vnbAdj, context.policy.multiples.P_EV_MIN, context.policy.multiples.P_EV_MAX);
+  const evInr = evCrore * CRORE_TO_INR;
+  const toPerShare = (equityValue: number): NumericObservation =>
+    perShare(present(equityValue, DERIVED, { basis: 'DERIVED' }), context.structure, periodEndOf(context));
+  const midObs = toPerShare(evInr * multiple);
+  if (midObs.presence !== 'PRESENT' || midObs.value === null) {
+    return notApplicable('P_EMBEDDED_VALUE', role, `CAPITAL_STRUCTURE_INCOMPLETE: ${midObs.reason ?? 'diluted share count unavailable'}`, inputs);
+  }
+  return {
+    methodId: 'P_EMBEDDED_VALUE',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(evInr * multiple * 0.85).value,
+      midObs,
+      toPerShare(evInr * multiple * 1.15).value,
+      `Embedded Value ₹${evCrore.toFixed(2)} Cr (${evRecord!.periodEnd}) × ${multiple.toFixed(3)}x (VNB margin ${vnbMarginPct.toFixed(1)}%, solvency ${solvency.toFixed(2)}) = equity value`,
+    ),
+    inputs,
+    assumptions: {
+      embeddedValueCrore: evCrore,
+      vnbMarginPct,
+      solvencyRatio: solvency,
+      baseMultiple: context.policy.multiples.P_EV_MULTIPLE,
+      vnbAdjustment: Number(vnbAdj.toFixed(4)),
+      targetMultiple: Number(multiple.toFixed(4)),
+      metricPeriodEnd: evRecord!.periodEnd,
+      metricScope: evRecord!.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'P_EMBEDDED_VALUE',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-PEV'],
+  };
+}
+
+/**
+ * Energy (Upstream) — EV/EBITDAX (`EV_EBITDAX`, formula v1.0.0).
+ *
+ * Modulates the policy default EV/EBITDAX multiple (6.0×) by `EM_LIFTING_COST_USD_BOE` relative to
+ * `EV_EBITDAX_LIFTING_REF_USD_BOE` ($25/boe). Because the dataset schema carries no separate exploration
+ * expense line item, latest annual `EBITDA` is used as a disclosed proxy (`ebitdaxProxy`).
+ */
+function evEbitdax(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  const liftingRecord = metricForCalculator(context, 'EM_LIFTING_COST_USD_BOE');
+  const latest = context.series.annual[0];
+  const ebitdaObs = latest === undefined ? missing('NOT_REPORTED') : periodObservation(latest, 'EBITDA');
+  const inputs: MethodInput[] = [
+    inputOf('liftingCostUsdBoe', liftingRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('ebitda', ebitdaObs, 'SECONDARY'),
+  ];
+  if (liftingRecord === null || liftingRecord.observation.value === null) {
+    return notApplicable('EV_EBITDAX', role, 'MANDATORY_METRIC_MISSING: EM_LIFTING_COST_USD_BOE', inputs);
+  }
+  const liftingUsdBoe = liftingRecord.observation.value as number;
+  if (liftingUsdBoe <= 0) {
+    return notApplicable('EV_EBITDAX', role, 'NON_POSITIVE_BASE: lifting cost must be positive', inputs);
+  }
+  if (ebitdaObs.presence !== 'PRESENT' || ebitdaObs.value === null || ebitdaObs.value <= 0) {
+    return notApplicable('EV_EBITDAX', role, 'MISSING_INPUT: positive latest annual EBITDA is required for EV/EBITDAX', inputs);
+  }
+  if (context.structure.netDebt.presence !== 'PRESENT') {
+    return notApplicable('EV_EBITDAX', role, 'CAPITAL_STRUCTURE_INCOMPLETE: net debt is unavailable', inputs);
+  }
+  const costAdj = clamp(1 - (liftingUsdBoe - context.policy.multiples.EV_EBITDAX_LIFTING_REF_USD_BOE) / 100, 0.7, 1.3);
+  const multiple = clamp(
+    context.policy.multiples.EV_EBITDAX_MULT * costAdj,
+    context.policy.multiples.EV_EBITDAX_MIN,
+    context.policy.multiples.EV_EBITDAX_MAX,
+  );
+  const evMid = ebitdaObs.value * multiple;
+  const toPerShare = (ev: number): NumericObservation =>
+    perShare(equityValueFromEnterprise(present(ev, DERIVED, { basis: 'DERIVED' }), context.structure), context.structure, periodEndOf(context));
+  const scopeNote = liftingRecord.statementScope !== context.series.statementScope ? ` [${liftingRecord.statementScope} metric scope]` : '';
+  return {
+    methodId: 'EV_EBITDAX',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(evMid * 0.85).value,
+      toPerShare(evMid),
+      toPerShare(evMid * 1.15).value,
+      enterpriseValueBasis(
+        `EBITDA proxy (${periodEndOf(context)}, no exploration add-back) × ${multiple.toFixed(3)}x (lifting cost $${liftingUsdBoe.toFixed(2)}/boe, ${liftingRecord.periodEnd}${scopeNote})`,
+        1,
+      ),
+    ),
+    inputs,
+    assumptions: {
+      liftingCostUsdBoe: liftingUsdBoe,
+      baseMultiple: context.policy.multiples.EV_EBITDAX_MULT,
+      costAdjustment: Number(costAdj.toFixed(4)),
+      targetMultiple: Number(multiple.toFixed(4)),
+      ebitdaxProxy: 'EBITDA_AS_FILED_NO_EXPLORATION_ADD_BACK',
+      metricPeriodEnd: liftingRecord.periodEnd,
+      metricScope: liftingRecord.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'EV_EBITDAX',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-EVEBITDAX'],
+  };
+}
+
+/**
+ * Telecom — EV per Subscriber qualified by ARPU (`EV_SUBSCRIBER`, formula v1.0.0).
+ *
+ * Enterprise value = `TL_SUBSCRIBERS × (TL_ARPU × 12) × EV_SUB_ANNUAL_ARPU_MULT` (5.0 years of annualised
+ * ARPU per subscriber, ±15% band), converted to per-share equity value through `equityValueFromEnterprise`.
+ */
+function evSubscriber(context: MethodContext, role: MethodRole): ValuationMethodResult {
+  const subsRecord = metricForCalculator(context, 'TL_SUBSCRIBERS');
+  const arpuRecord = metricForCalculator(context, 'TL_ARPU');
+  const inputs: MethodInput[] = [
+    inputOf('subscribers', subsRecord?.observation ?? missing('NOT_REPORTED')),
+    inputOf('arpuMonthlyInr', arpuRecord?.observation ?? missing('NOT_REPORTED'), 'SECONDARY'),
+  ];
+  const absent: string[] = [];
+  if (subsRecord === null || subsRecord.observation.value === null) absent.push('TL_SUBSCRIBERS');
+  if (arpuRecord === null || arpuRecord.observation.value === null) absent.push('TL_ARPU');
+  if (absent.length > 0) {
+    return notApplicable('EV_SUBSCRIBER', role, `MANDATORY_METRIC_MISSING: ${absent.join(', ')}`, inputs);
+  }
+  const subscribers = subsRecord!.observation.value as number;
+  const arpuInr = arpuRecord!.observation.value as number;
+  if (subscribers <= 0 || arpuInr <= 0) {
+    return notApplicable('EV_SUBSCRIBER', role, 'NON_POSITIVE_BASE: subscribers and ARPU must be positive', inputs);
+  }
+  if (context.structure.netDebt.presence !== 'PRESENT') {
+    return notApplicable('EV_SUBSCRIBER', role, 'CAPITAL_STRUCTURE_INCOMPLETE: net debt is unavailable', inputs);
+  }
+  const mult = context.policy.multiples.EV_SUB_ANNUAL_ARPU_MULT;
+  const evPerSub = arpuInr * 12 * mult;
+  const evMid = subscribers * evPerSub;
+  const toPerShare = (ev: number): NumericObservation =>
+    perShare(equityValueFromEnterprise(present(ev, DERIVED, { basis: 'DERIVED' }), context.structure), context.structure, periodEndOf(context));
+  const scopeNote = subsRecord!.statementScope !== context.series.statementScope ? ` [${subsRecord!.statementScope} metric scope]` : '';
+  return {
+    methodId: 'EV_SUBSCRIBER',
+    role,
+    applicable: true,
+    notApplicableReason: null,
+    output: outputFrom(
+      toPerShare(evMid * 0.85).value,
+      toPerShare(evMid),
+      toPerShare(evMid * 1.15).value,
+      enterpriseValueBasis(
+        `${(subscribers / 1e6).toFixed(2)}M subscribers × ₹${arpuInr.toFixed(2)}/mo × 12 × ${mult.toFixed(1)} yrs (${subsRecord!.periodEnd}${scopeNote})`,
+        1,
+      ),
+    ),
+    inputs,
+    assumptions: {
+      subscribers,
+      arpuMonthlyInr: arpuInr,
+      annualisedArpuInr: Number((arpuInr * 12).toFixed(2)),
+      evPerSubscriberInr: Number(evPerSub.toFixed(2)),
+      annualArpuMultiple: mult,
+      metricPeriodEnd: subsRecord!.periodEnd,
+      metricScope: subsRecord!.statementScope,
+      multipleBasis: 'POLICY_DEFAULT',
+    },
+    allowsImputation: false,
+    formulaId: 'EV_SUBSCRIBER',
+    formulaVersion: FORMULA_VERSION,
+    evidenceIds: ['EV-METHOD-EVSUB'],
+  };
+}
+
 /* ------------------------------------------------------------------ evaluate */
 
 /**
@@ -652,10 +1206,29 @@ export function evaluateMethods(context: MethodContext): readonly ValuationMetho
       );
       continue;
     }
-    const gap = metricGap(context, requirement);
-    if (gap !== null) {
-      results.push(notApplicable(requirement.methodId, requirement.role, gap));
+    if (requirement.methodId === 'NAV_RESERVES' && context.sector !== 'Materials' && context.sector !== 'Energy') {
+      results.push(
+        notApplicable(
+          'NAV_RESERVES',
+          requirement.role,
+          `METHOD_NOT_IMPLEMENTED_IN_ENGINE_V1: ${context.sector} reserve NAV has no implementation in this engine version`,
+        ),
+      );
       continue;
+    }
+    const usesCalculatorMetricLookup =
+      requirement.methodId === 'REGULATED_ASSET_BASE' ||
+      requirement.methodId === 'P_AUM' ||
+      requirement.methodId === 'NAV_RESERVES' ||
+      requirement.methodId === 'P_EMBEDDED_VALUE' ||
+      requirement.methodId === 'EV_EBITDAX' ||
+      requirement.methodId === 'EV_SUBSCRIBER';
+    if (!usesCalculatorMetricLookup) {
+      const gap = metricGap(context, requirement);
+      if (gap !== null) {
+        results.push(notApplicable(requirement.methodId, requirement.role, gap));
+        continue;
+      }
     }
     switch (requirement.methodId) {
       case 'DCF_FCFF':
@@ -678,6 +1251,24 @@ export function evaluateMethods(context: MethodContext): readonly ValuationMetho
         break;
       case 'DIVIDEND_DISCOUNT':
         results.push(dividendDiscount(context, requirement.role));
+        break;
+      case 'REGULATED_ASSET_BASE':
+        results.push(regulatedAssetBase(context, requirement.role));
+        break;
+      case 'P_AUM':
+        results.push(pAum(context, requirement.role));
+        break;
+      case 'NAV_RESERVES':
+        results.push(navReserves(context, requirement.role));
+        break;
+      case 'P_EMBEDDED_VALUE':
+        results.push(pEmbeddedValue(context, requirement.role));
+        break;
+      case 'EV_EBITDAX':
+        results.push(evEbitdax(context, requirement.role));
+        break;
+      case 'EV_SUBSCRIBER':
+        results.push(evSubscriber(context, requirement.role));
         break;
       default:
         results.push(notApplicable(requirement.methodId, requirement.role, 'METHOD_NOT_IMPLEMENTED_IN_ENGINE_V1'));

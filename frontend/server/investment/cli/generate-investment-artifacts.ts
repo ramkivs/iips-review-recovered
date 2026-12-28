@@ -32,6 +32,7 @@ import { assessCompany } from '../../../../iips-platform/src/investment/assessme
 import type { QuoteValuationEvidence } from '../../../../iips-platform/src/investment/assessment/types';
 import { PERSONAL_QUOTE_VALUATION_POLICY } from '../../../../iips-platform/src/investment/assessment/margin';
 import type { SectorName } from '../../../../iips-platform/src/investment/contracts/operatingMetrics';
+import { isSectorName } from '../../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { loadIdentitySources, IDENTITY_FILE_NAMES } from '../../../../iips-platform/src/investment/identity/sources';
 import { buildBinding, resolveIdentity } from '../../../../iips-platform/src/investment/identity/resolver';
 import type {
@@ -596,11 +597,46 @@ export async function runCli(
 
     // ---- 3 assessment -----------------------------------------------------------------------
     const issuerRecord = sources.roster.issuers.find((entry) => entry.issuerId === args.issuer)!;
+    /**
+     * The sector that drives method selection is the DATASET's, not the identity roster's.
+     *
+     * Why this was wrong, and why it is not a style preference. `coverage/` reads the issuer's
+     * sector from the dataset (`measure.ts`), where `S3-D1` validated it at ingestion: a value is
+     * either a canonical sector or one of the two governed absence states (`null`, `UNCLASSIFIED`),
+     * and an off-vocabulary string is refused outright. The identity roster is a DIFFERENT source
+     * with a DIFFERENT completeness profile: `identity/sources.ts` maps an absent roster sector to
+     * the literal string `'UNCLASSIFIED'`, and 55 of the 67 issuers in the published roster carry
+     * no sector at all. The mint used to read the sector from that roster and cast it to
+     * `SectorName` unchecked, so for any issuer whose roster record omits a sector the engine
+     * indexed `SECTOR_METHODS['UNCLASSIFIED']` — a key that does not exist — and the run died with
+     * an opaque `UNEXPECTED: import_methodMatrix.SECTOR_METHODS[context.sector] is not iterable`.
+     *
+     * The dataset is the authority the rest of the product already uses for this field, it is
+     * validated at ingestion, and where the roster and the dataset both carry a sector they agree.
+     * So the dataset is read first and the roster is only a fallback for an issuer the dataset
+     * does not carry.
+     */
+    const datasetIssuer = datasetRead.content.issuers.find((entry) => entry.issuerId === args.issuer);
+    const datasetSector = datasetIssuer === undefined ? undefined : datasetIssuer.sector;
+    const rosterSector = issuerRecord.sector;
+    const resolvedSector = datasetSector ?? rosterSector;
+    if (!isSectorName(resolvedSector)) {
+      // A governed absence state, never a silent coercion and never a guessed sector. An issuer
+      // with no canonical sector has no sector methods, so no assessment can be produced for it;
+      // saying so is the answer, and it names the issuer so the operator can act on it.
+      const state = resolvedSector === null || resolvedSector === undefined ? 'null' : String(resolvedSector);
+      throw new CliFailure(
+        'ISSUER_SECTOR_UNCLASSIFIED',
+        `issuer ${args.issuer} carries no canonical sector (${state}) in the dataset or the identity roster; ` +
+          'an issuer with no sector has no sector methods, so no assessment can be created for it. ' +
+          'Classify the issuer in the dataset (a canonical sector) and re-run. Nothing was written.',
+      );
+    }
     const engineResult = assessCompany({
       issuerId: args.issuer,
       legalName: issuerRecord.legalName,
-      sector: issuerRecord.sector as SectorName,
-      sectorSubsegment: issuerRecord.subSegment,
+      sector: resolvedSector,
+      sectorSubsegment: datasetIssuer?.subSegment ?? issuerRecord.subSegment,
       securityId: resolution.securityId ?? args.issuer,
       dataset: datasetRead.content,
       datasetVersion: manifest.datasetVersion,

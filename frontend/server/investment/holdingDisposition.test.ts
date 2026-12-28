@@ -24,15 +24,16 @@
  * @vitest-environment node
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { loadIdentitySourcesFromDir } from '../../../iips-platform/src/investment/identity/sources';
 import { LIMITS_POLICY_VERSION } from '../../../iips-platform/src/investment/disposition/types';
+import type { IssuerSector } from '../../../iips-platform/src/investment/fundamentals/types';
 import { REPORTS_OWNER_PATH_ENV, resolveReportsOwnerContext } from '../reports-owner-resolver';
 import type { G2HoldingView, G2PortfolioView } from '../user-portfolio/userPortfolioContract';
 import { M1_NOW, assembleAssessment, prepareM1Environment } from './demo/m1Pipeline';
-import { M1_ISIN, M1_ISSUER_ID, M1_SECURITY_ID, M1_SYMBOL, writeM1IdentityDir } from './demo/m1Data';
+import { M1_ISIN, M1_ISSUER_ID, M1_LEGAL_NAME, M1_SECURITY_ID, M1_SYMBOL, writeM1IdentityDir } from './demo/m1Data';
 import { createDispositionRecordsService } from './dispositionService';
 import {
   HoldingDispositionFailure,
@@ -71,6 +72,13 @@ function dataRoot(name: string, policy: string | null): string {
     mkdirSync(join(path, '..'), { recursive: true });
     writeFileSync(path, policy, 'utf8');
   }
+  return root;
+}
+
+/** A data root that ALSO carries the operator dataset, the way the owner's root does. */
+function dataRootWithDataset(name: string, policy: string | null): string {
+  const root = dataRoot(name, policy);
+  cpSync(env.datasetV1Dir, join(root, 'investment', 'dataset'), { recursive: true });
   return root;
 }
 
@@ -501,6 +509,200 @@ describe('S6-1b — persistence failure reporting (stand-in port, writes refused
 });
 
 // ---------------------------------------------------------------------------------------------------------------
+// The sector classification, on the path that produces the disposition.
+//
+// THE DEFECT THIS COVERS. On the owner's live portfolio the block published
+// `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector references covered `100.00%` of
+// measured weight, when 59 of 65 measured holdings carried no sector at all — because the identity roster
+// records an absent sector as the literal `'UNCLASSIFIED'` and that literal was treated as a sector.
+//
+// The four properties, each pinned below:
+//   1 the DATASET answers the sector question first, the roster is the fallback;
+//   2 a governed absence (`null` / `'UNCLASSIFIED'`) is never published as a sector;
+//   3 the count-based denominator is the KNOWN-SECTOR count, and the report states it;
+//   4 the subject is INSIDE the sector exposure it is measured against — it inherits its assessment's
+//     sector when no source classifies its issuer.
+// ---------------------------------------------------------------------------------------------------------------
+const SECOND_ISSUER_ID = 'IN:EQISIN:IN0000000300';
+const SECOND_ISIN = 'IN0000000300';
+const SECOND_SECURITY_ID = 'IN:ISIN:IN0000000300';
+const SECOND_SYMBOL = 'SOMESYN';
+
+/** An identity directory whose roster sectors the test controls. A missing sector means 'UNCLASSIFIED'. */
+function identityDirWith(name: string, sectors: Readonly<Record<string, string | undefined>>): string {
+  const dir = join(env.root, 'identities', name);
+  mkdirSync(dir, { recursive: true });
+  const write = (fileName: string, value: unknown): void => {
+    writeFileSync(join(dir, fileName), `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  };
+  const issuer = (issuerId: string, legalName: string, equityIsin: string, sector: string | undefined) => ({
+    issuerId,
+    legalName,
+    cin: null,
+    equityIsin,
+    issuerKeyBasis: 'EQUITY_ISIN',
+    ...(sector === undefined ? {} : { sector }),
+    subSegment: null,
+    status: 'ELIGIBLE',
+    statusReason: null,
+    foreignIssuer: false,
+  });
+  write('eligible-roster.json', {
+    schemaVersion: 'IIPS_INVESTMENT_IDENTITY_V1',
+    rosterLabel: `sector fixture (${name})`,
+    issuers: [
+      issuer(M1_ISSUER_ID, M1_LEGAL_NAME, M1_ISIN, sectors[M1_ISSUER_ID]),
+      issuer(SECOND_ISSUER_ID, 'Some Synthetic Limited', SECOND_ISIN, sectors[SECOND_ISSUER_ID]),
+    ],
+    securities: [
+      { securityId: M1_SECURITY_ID, issuerId: M1_ISSUER_ID, isin: M1_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null },
+      { securityId: SECOND_SECURITY_ID, issuerId: SECOND_ISSUER_ID, isin: SECOND_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null },
+    ],
+  });
+  write('listing-map.json', {
+    schemaVersion: 'IIPS_INVESTMENT_IDENTITY_V1',
+    entries: [
+      { listingId: 'IN:NSE:AARAVSYN:EQ:EQUITY', securityId: M1_SECURITY_ID, issuerId: M1_ISSUER_ID, exchange: 'NSE', symbol: M1_SYMBOL, series: 'EQ', instrumentType: 'EQUITY', effectiveFrom: '2020-06-01', effectiveTo: null, sourceRef: 'fixture' },
+      { listingId: 'IN:NSE:SOMESYN:EQ:EQUITY', securityId: SECOND_SECURITY_ID, issuerId: SECOND_ISSUER_ID, exchange: 'NSE', symbol: SECOND_SYMBOL, series: 'EQ', instrumentType: 'EQUITY', effectiveFrom: '2020-06-01', effectiveTo: null, sourceRef: 'fixture' },
+    ],
+  });
+  write('corporate-actions.json', { schemaVersion: 'IIPS_INVESTMENT_IDENTITY_V1', actions: [] });
+  return dir;
+}
+
+function secondRow(overrides: Partial<G2HoldingView> = {}): G2HoldingView {
+  return {
+    symbol: SECOND_SYMBOL,
+    companyId: 'company-some',
+    isin: SECOND_ISIN,
+    exchange: 'NSE',
+    quantity: 100,
+    averageBuyPrice: 100,
+    currentPrice: 110,
+    marketValue: 11_000,
+    weightPercentage: 50,
+    active: true,
+    sourceBroker: 'fixture-broker',
+    lineageDigest: 'c'.repeat(64),
+    identityStatus: 'RESOLVED',
+    resolutionDisposition: 'CANONICAL_P04',
+    ...overrides,
+  };
+}
+
+describe.each(portCases)('S6-1b — sector classification over the $label', (portCase) => {
+  const run = async (
+    port: unknown,
+    options: {
+      readonly identityDir: string;
+      readonly view: G2PortfolioView;
+      readonly loadDatasetSectors?: () => ReadonlyMap<string, IssuerSector>;
+    },
+  ) => {
+    const deps: GenerateHoldingDispositionDeps = {
+      loadPortfolioView: async () => options.view,
+      loadIdentitySources: () => loadIdentitySourcesFromDir(options.identityDir),
+      loadLimitsPolicy: (asOf) => loadOperatorLimitsPolicy({ asOf, dataRoot: ABSENT_ROOT }),
+      ...(options.loadDatasetSectors === undefined ? {} : { loadDatasetSectors: options.loadDatasetSectors }),
+      port,
+      owner: OWNER,
+    };
+    return generateHoldingDisposition(
+      { portfolioId: PORTFOLIO_ID, holding: parseHoldingSelector(`symbol:${M1_SYMBOL}`), generatedAt: RUN_AT },
+      deps,
+    );
+  };
+
+  it('[1] a governed absence is never published as a sector, and the count denominator is the known-sector count', async () => {
+    const port = openWith(portCase, 'absence');
+    // Neither issuer is classified by any source: the roster carries no sector for either, and there is no dataset.
+    const report = await run(port, {
+      identityDir: identityDirWith('absence', {}),
+      view: viewOf([heldRow(), secondRow()]),
+    });
+    const block = report.payload.portfolioContext!;
+    // The roster's literal 'UNCLASSIFIED' is not a sector: it is not a key of the map.
+    expect(Object.keys(block.countBasedSectorExposure)).not.toContain('UNCLASSIFIED');
+    // The subject is the only holding with a sector, so the known-sector denominator is 1 — not 2.
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 100 });
+    expect(block.countBasedConcentrationPct).toBe(100);
+    expect(block.sectorMeasuredWeightPct.value).toBe(25);
+    expect(report.sectorContext).toMatchObject({
+      datasetAvailable: false,
+      subjectSector: 'Technology',
+      measuredHoldings: 2,
+      holdingsWithKnownSector: 1,
+      holdingsWithoutSector: 1,
+      countDenominator: 1,
+    });
+    expect(block.notes.join(' ')).toMatch(/share of the 1 holding\(s\) whose sector is known, not of the 2 measured holdings/);
+  });
+
+  it('[2] the subject is INSIDE the sector exposure it is measured against', async () => {
+    const port = openWith(portCase, 'subject-inside');
+    // The roster classifies the subject's issuer as nothing at all — the RateGain case. The subject's sector
+    // then comes from its own persisted assessment, so it is measured against an exposure that includes it.
+    const report = await run(port, {
+      identityDir: identityDirWith('subject-inside', {}),
+      view: viewOf([heldRow(), secondRow()]),
+    });
+    const block = report.payload.portfolioContext!;
+    expect(block.weightPct.value).toBe(25);
+    expect(block.sectorExposurePct.value).toBe(25);
+    expect(report.sectorContext.subjectSector).toBe('Technology');
+    // The held-subject projection is `measuredSector − measuredSingle + projectedSingle`; it is only
+    // meaningful when the measured sector exposure includes the holding being judged.
+    expect((block.sectorExposurePct.value ?? 0) - (block.weightPct.value ?? 0)).toBe(0);
+  });
+
+  it('[3] the dataset answers first: its classification wins over the roster’s', async () => {
+    const port = openWith(portCase, 'dataset-first');
+    const report = await run(port, {
+      // The roster says the second issuer is Consumer; the dataset says Banking. The dataset wins.
+      identityDir: identityDirWith('dataset-first', { [SECOND_ISSUER_ID]: 'Consumer' }),
+      view: viewOf([heldRow(), secondRow()]),
+      loadDatasetSectors: () =>
+        new Map<string, IssuerSector>([
+          [M1_ISSUER_ID, 'Technology'],
+          [SECOND_ISSUER_ID, 'Banking'],
+        ]),
+    });
+    const block = report.payload.portfolioContext!;
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 50, Banking: 50 });
+    expect(report.sectorContext.datasetAvailable).toBe(true);
+    expect(report.sectorContext.countDenominator).toBe(2);
+  });
+
+  it('[4] the roster is the fallback for an issuer the dataset does not carry', async () => {
+    const port = openWith(portCase, 'roster-fallback');
+    const report = await run(port, {
+      identityDir: identityDirWith('roster-fallback', { [SECOND_ISSUER_ID]: 'Consumer' }),
+      view: viewOf([heldRow(), secondRow()]),
+      loadDatasetSectors: () => new Map<string, IssuerSector>([[M1_ISSUER_ID, 'Technology']]),
+    });
+    const block = report.payload.portfolioContext!;
+    expect(block.countBasedSectorExposure).toEqual({ Technology: 50, Consumer: 50 });
+  });
+
+  it('[5] a dataset that cannot be read stops the run; nothing is written', async () => {
+    const port = openWith(portCase, 'dataset-unreadable');
+    const failure = await failureOf(
+      run(port, {
+        identityDir: identityDirWith('dataset-unreadable', {}),
+        view: viewOf([heldRow(), secondRow()]),
+        loadDatasetSectors: () => {
+          throw new Error('dataset digest mismatch');
+        },
+      }),
+    );
+    expect(failure.code).toBe('DATASET_UNAVAILABLE');
+    expect(failure.detail.message).toMatch(/digest mismatch/);
+    // Nothing was written: no disposition chain exists for the holding.
+    expect(() => createDispositionRecordsService({ port, owner: OWNER }).readHolding(PORTFOLIO_ID, M1_SECURITY_ID)).toThrow();
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
 // The CLI wrapper, with the store and the portfolio view injected
 // ---------------------------------------------------------------------------------------------------------------
 describe('S6-1b — generate-holding-disposition CLI', () => {
@@ -574,5 +776,38 @@ describe('S6-1b — generate-holding-disposition CLI', () => {
   it('refuses a malformed invocation before touching anything', async () => {
     await expect(runCli(['--portfolio', PORTFOLIO_ID], { env: cliEnv() })).rejects.toThrow(/usage/);
     await expect(runCli(['--portfolio', PORTFOLIO_ID, '--holding', 'X', '--as-of', '22-11-2026'], { env: cliEnv() })).rejects.toThrow(/--as-of/);
+  });
+
+  it('reads the operator dataset for the sector classification and reports that it did', async () => {
+    const port = new Np04StandInPort();
+    createInvestmentArtifactService({ port, owner: OWNER }).recordAssessment(V1.composed);
+    const root = dataRootWithDataset('with-dataset', null);
+    const outcome = await runCli(
+      ['--portfolio', PORTFOLIO_ID, '--holding', 'index:0', '--owner-carrier', env.carrierPath, '--data-root', root, '--dry-run'],
+      { env: cliEnv(), now: () => RUN_AT, loadPort: async () => port, loadPortfolioView: async () => STANDARD_VIEW },
+    );
+    expect(outcome.exitCode).toBe(0);
+    if (outcome.exitCode !== 0) return;
+    expect(outcome.report.sectorContext.datasetAvailable).toBe(true);
+    expect(outcome.report.sectorContext.subjectSector).toBe('Technology');
+    // One measured holding carries a sector; the unresolved one does not count.
+    expect(outcome.report.sectorContext.countDenominator).toBe(1);
+    expect(outcome.report.sectorContext.holdingsWithoutSector).toBe(0);
+    expect(summaryLines(outcome).join('\n')).toContain('dataset=read');
+  });
+
+  it('proceeds on the identity roster alone when the data root carries no dataset, and says so', async () => {
+    const port = new Np04StandInPort();
+    createInvestmentArtifactService({ port, owner: OWNER }).recordAssessment(V1.composed);
+    const root = dataRoot('without-dataset', null);
+    const outcome = await runCli(
+      ['--portfolio', PORTFOLIO_ID, '--holding', 'index:0', '--owner-carrier', env.carrierPath, '--data-root', root, '--dry-run'],
+      { env: cliEnv(), now: () => RUN_AT, loadPort: async () => port, loadPortfolioView: async () => STANDARD_VIEW },
+    );
+    expect(outcome.exitCode).toBe(0);
+    if (outcome.exitCode !== 0) return;
+    // The absence is disclosed, not hidden, and the run still decides the disposition.
+    expect(outcome.report.sectorContext.datasetAvailable).toBe(false);
+    expect(summaryLines(outcome).join('\n')).toContain('dataset=absent');
   });
 });

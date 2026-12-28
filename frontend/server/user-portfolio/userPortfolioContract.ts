@@ -194,7 +194,12 @@ export const G2_DISPOSITIONS = Object.freeze([
 ] as const);
 export type G2Disposition = (typeof G2_DISPOSITIONS)[number];
 
-/** Broker vocabulary admitted on holdings (`FinappBrokerType` in G24 UI types). */
+/**
+ * Broker vocabulary admitted by the pinned G24 import contract (`FinappBrokerType` in G24 UI types).
+ * This is NOT a read-side filter: `G2HoldingView.sourceBroker` is an opaque provenance string, so a
+ * newer read view can carry another label without changing this frozen import vocabulary. Supporting
+ * another importer still requires the corresponding governed adapter and contract change.
+ */
 export const G2_BROKERS = Object.freeze(['ZERODHA', 'DHAN', 'GROWW', 'GENERIC', 'UNKNOWN'] as const);
 export type G2Broker = (typeof G2_BROKERS)[number];
 

@@ -24,14 +24,14 @@
 .EXAMPLE
   # Refresh to a specific future pack:
   .\scripts\Refresh-Dataset.ps1 `
-    -PackDir "evidence\real-issuer\P3B-COMBINED-53-SIGNED-CLEAN-2026-12-26" `
-    -AuthRecord "docs\integration\IID-O3-P3B-COMBINED-53-SIGNED-CLEAN-PA-DECISION-2026-12-26.md" `
-    -AsOf "2026-12-26"
+    -PackDir "evidence\real-issuer\P3B-COMBINED-55-CA-ALL-2026-12-27" `
+    -AuthRecord "docs\integration\IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md" `
+    -AsOf "2026-12-27"
 #>
 [CmdletBinding()]
 param(
-  [string]$PackDir = "evidence\real-issuer\P3B-COMBINED-53-SIGNED-CLEAN-2026-12-26",
-  [string]$AuthRecord = "docs\integration\IID-O3-P3B-COMBINED-53-SIGNED-CLEAN-PA-DECISION-2026-12-26.md",
+  [string]$PackDir = "evidence\real-issuer\P3B-COMBINED-55-CA-ALL-2026-12-27",
+  [string]$AuthRecord = "docs\integration\IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md",
   [string]$DataRoot = "H:\IIPS\runtime\iips-data",
   [string]$G3DatabasePath = "C:\iips-data\iips\user-portfolio.sqlite",
   [string]$AsOf = (Get-Date -Format "yyyy-MM-dd"),

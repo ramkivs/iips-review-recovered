@@ -542,6 +542,12 @@ attribution legs. Boundary reports persisted on `icr:` chains; ephemeral reports
 6. `changeComposition.ts`: boundary reports on append; `EPHEMERAL` projections for ranges.
 7. `reconcile-boundaries.ts` CLI: scan chains, find unexplained versions, generate
    `VERSION_BOUNDARY_RECONSTRUCTED` reports where the original model is unavailable.
+   *Implemented 2026-12-26* as `frontend/server/investment/cli/reconcile-boundaries.ts`
+   (`npm run iid:reconcile`). The change service could already reconcile a chain
+   (`createChangeService().reconcile()`); what was missing was the operator entry point that could
+   INVOKE it, so every stored chain kept a permanent unexplained boundary gap. The command reports the
+   gaps (`--dry-run` writes nothing), fills them through the same service path the read surface uses,
+   and creates nothing on a second run because a boundary is a pure function of the two stored payloads.
 8. Read routes: `/changes?from=&to=` and `boundaryCoverage` in the assessment read model.
 
 **Tests and acceptance criteria.**

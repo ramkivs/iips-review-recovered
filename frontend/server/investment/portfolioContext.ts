@@ -6,7 +6,7 @@
  * three numbers a disposition needs (this subject's weight, the issuer's exposure across securities, the
  * sector's exposure) and states, in labelled notes, what it could not measure.
  *
- * THE TWO RULES THAT MATTER:
+ * THE THREE RULES THAT MATTER:
  *
  *   1. An unmeasured weight is never 0. When the read model reports a weight sum below 100 %, the shortfall
  *      is `unmeasuredWeightPct`, not a silent zero — a zero would read as "this holding is empty" and would
@@ -14,6 +14,11 @@
  *   2. A sector exposure that covers only part of the portfolio says so. `sectorMeasuredWeightPct` is the
  *      share of measured weight whose sector reference is known, so a partial sum cannot be mistaken for a
  *      complete one.
+ *   3. A governed ABSENCE is not a sector. `'UNCLASSIFIED'` and `null` are the two states the platform uses
+ *      for "this issuer has no sector"; they are never published as a sector and never counted as one. A
+ *      positive sector is one that passes the canonical `isSectorName` check. So the sector exposure sums
+ *      over the KNOWN-sector holdings, and the count-based map divides by the KNOWN-SECTOR denominator,
+ *      which this block states explicitly rather than leaving the reader to guess.
  *
  * No CSIP scoring is fabricated. The count-based fields are counts, the diversification band is `null` with
  * a note, and the sector-reference block carries no conviction/quality/risk numbers it did not receive.
@@ -22,15 +27,22 @@ import type { G2HoldingView, G2PortfolioView } from '../user-portfolio/userPortf
 import type { PortfolioContextBlock } from '../../../iips-platform/src/investment/disposition/types';
 import type { PortfolioFacts } from '../../../iips-platform/src/investment/disposition/gates';
 import { missing, notComputable, notApplicable, present } from '../../../iips-platform/src/investment/contracts/observation';
+import { isSectorName, type SectorName } from '../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { effectiveHoldingIsin } from './sources.js';
 
 const SOURCE = Object.freeze({ kind: 'DATASET' as const, ref: 'user-portfolio:view' });
 const DERIVED = Object.freeze({ kind: 'DERIVED' as const, ref: 'disposition/portfolio-context' });
 
-/** What a holding's sector/issuer resolves to, when anything does. Injected: never guessed here. */
+/**
+ * What a holding's sector/issuer resolves to, when anything does. Injected: never guessed here.
+ *
+ * `sector` is a canonical `SectorName` or `null`. The resolver that produces it is responsible for the
+ * classification rule (dataset first, roster fallback, canonical validation); this module re-checks it at
+ * runtime, because the value arrives across an injected boundary.
+ */
 export interface HoldingIdentity {
   readonly issuerId: string | null;
-  readonly sector: string | null;
+  readonly sector: SectorName | null;
 }
 
 export type HoldingIdentityResolver = (holding: G2HoldingView) => HoldingIdentity;
@@ -40,7 +52,13 @@ export interface PortfolioContextInput {
   /** The subject this context is FOR. */
   readonly subjectSecurityId: string;
   readonly subjectIssuerId: string;
-  /** Sector of the subject, from its assessment payload (never inferred from a name). */
+  /**
+   * Sector of the subject, from its assessment payload (never inferred from a name).
+   *
+   * Typed as a plain string because it crosses a boundary that is not type-checked end to end; a value that
+   * is not a canonical sector is treated as NO sector reference (see `isKnownSector`), so an off-vocabulary
+   * string can never be published as a sector.
+   */
   readonly subjectSector: string | null;
   readonly asOf: string;
   readonly resolveIdentity?: HoldingIdentityResolver;
@@ -49,10 +67,54 @@ export interface PortfolioContextInput {
 export interface PortfolioContextResult {
   readonly block: PortfolioContextBlock;
   readonly facts: PortfolioFacts;
+  /**
+   * The sector COUNTS behind the block, so a caller can publish the denominator it used.
+   *
+   * The block itself carries `countBasedSectorExposure` as PERCENTAGES, so the counts cannot be read back
+   * from it. These four numbers are the disclosure the count-based fields need: how many measured holdings
+   * there were, how many carry a canonical sector, how many do not, and the denominator the shares used.
+   */
+  readonly sectorCounts: PortfolioContextSectorCounts;
+}
+
+export interface PortfolioContextSectorCounts {
+  /** Measured holdings in total. */
+  readonly measuredHoldings: number;
+  /** Measured holdings that carry a canonical sector. */
+  readonly holdingsWithKnownSector: number;
+  /** Measured holdings that carry no sector reference (a governed absence). */
+  readonly holdingsWithoutSector: number;
+  /** The denominator the count-based fields used: the KNOWN-SECTOR holding count. */
+  readonly countDenominator: number;
 }
 
 function round2(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+/**
+ * Is this holding's sector reference a KNOWN sector?
+ *
+ * A governed absence state is not a sector. `identity/sources.ts` maps an absent roster sector to the literal
+ * string `'UNCLASSIFIED'` (an owner-ratified absence) and the dataset carries the same state as `null` (no
+ * decision). `coverage/investmentCoverage.ts` is explicit that both are "not sectors and are never named here
+ * as if they were", and `execution/inputs.ts` refuses an engine for either.
+ *
+ * This predicate matters because the block below publishes sector EXPOSURE and sector COVERAGE. Counting an
+ * absence state as a known sector does not merely add a row: it moves the denominator, so every holding that
+ * carries no sector at all is published as if it did, and the coverage figure claims a completeness the
+ * portfolio does not have. A historical owner snapshot had 59 of 65 active holdings without a sector,
+ * and the block reported `sectorMeasuredWeightPct = 100` — "sector references cover 100.00% of measured
+ * weight" — with `countBasedSectorExposure.UNCLASSIFIED = 90.77` as if `UNCLASSIFIED` were a sector.
+ * That example is evidence of the defect, not a fixed portfolio size or roster.
+ *
+ * So the two governed absence states are excluded here, exactly as the rest of the platform excludes them,
+ * and a POSITIVE sector is admitted only when it passes the canonical `isSectorName` check. The count-based
+ * denominator and the coverage figure then describe the sector reference the portfolio actually has, and the
+ * block discloses how much of the portfolio that covers.
+ */
+export function isKnownSector(sector: string | null | undefined): sector is SectorName {
+  return typeof sector === 'string' && isSectorName(sector);
 }
 
 function isMeasured(holding: G2HoldingView): boolean {
@@ -74,7 +136,7 @@ function holdingMatchesSecurity(holding: G2HoldingView, subjectSecurityId: strin
 }
 
 export function buildPortfolioContext(input: PortfolioContextInput): PortfolioContextResult {
-  const { view, subjectSecurityId, subjectIssuerId, subjectSector, asOf } = input;
+  const { view, subjectSecurityId, subjectIssuerId, asOf } = input;
   const resolve = input.resolveIdentity ?? ((): HoldingIdentity => ({ issuerId: null, sector: null }));
 
   const active = view.holdings.filter((holding) => holding.active);
@@ -97,19 +159,45 @@ export function buildPortfolioContext(input: PortfolioContextInput): PortfolioCo
       .reduce((sum, holding) => sum + holding.weightPercentage, 0),
   );
 
+  /*
+   * The subject's sector, admitted only when it is a canonical sector. An off-vocabulary value is not a
+   * sector: it is treated as no sector reference, so the block publishes no exposure for it and says so.
+   */
+  const subjectSector: SectorName | null = isKnownSector(input.subjectSector) ? input.subjectSector : null;
+  const subjectSectorRejected =
+    typeof input.subjectSector === 'string' && input.subjectSector.length > 0 && subjectSector === null;
+
+  /*
+   * The sector of every measured holding, resolved ONCE. The resolver is injected and may be expensive (it
+   * reads identity sources and the dataset), so it is called once per holding and the answer is cached.
+   */
+  const sectorCache = new Map<G2HoldingView, SectorName | null>();
+  const sectorOf = (holding: G2HoldingView): SectorName | null => {
+    const cached = sectorCache.get(holding);
+    if (cached !== undefined) return cached;
+    const raw = resolve(holding).sector;
+    const sector = isKnownSector(raw) ? raw : null;
+    sectorCache.set(holding, sector);
+    return sector;
+  };
+
   const notes: string[] = [];
-  const sectorKnown = measured.filter((holding) => resolve(holding).sector !== null);
+  const sectorKnown = measured.filter((holding) => sectorOf(holding) !== null);
   const sectorMeasuredWeight = round2(sectorKnown.reduce((sum, holding) => sum + holding.weightPercentage, 0));
   const sectorExposure =
     subjectSector === null
       ? null
       : round2(
           sectorKnown
-            .filter((holding) => resolve(holding).sector === subjectSector)
+            .filter((holding) => sectorOf(holding) === subjectSector)
             .reduce((sum, holding) => sum + holding.weightPercentage, 0),
         );
   if (subjectSector === null) {
-    notes.push('the subject has no sector reference, so sector exposure cannot be computed for it');
+    notes.push(
+      subjectSectorRejected
+        ? `the subject's sector reference "${String(input.subjectSector)}" is not a canonical sector, so it is treated as no sector reference and no sector exposure is computed for it`
+        : 'the subject has no sector reference, so sector exposure cannot be computed for it',
+    );
   }
   if (sectorMeasuredWeight < measuredWeight) {
     notes.push(
@@ -120,16 +208,42 @@ export function buildPortfolioContext(input: PortfolioContextInput): PortfolioCo
 
   const counts = new Map<string, number>();
   for (const holding of sectorKnown) {
-    const sector = resolve(holding).sector!;
+    const sector = sectorOf(holding);
+    /* c8 ignore next 3 -- `sectorKnown` is exactly the holdings whose sector is known. */
+    if (sector === null) continue;
     counts.set(sector, (counts.get(sector) ?? 0) + 1);
   }
-  const totalCount = sectorKnown.length;
+  /*
+   * The denominator is the KNOWN-SECTOR count: the holdings that carry a canonical sector.
+   *
+   * A governed absence (`null` / `'UNCLASSIFIED'`) is not a sector and is never counted as one, so it cannot
+   * be in the numerator — and it must not be in the denominator either, because a denominator that includes
+   * holdings which are not in any bucket makes every published share a statement about a portfolio the map
+   * does not describe. The block therefore states the denominator it used, next to the numerator, so the
+   * share is never read as a share of the whole portfolio.
+   *
+   * The count-based fields remain LABELLED CONTEXT (L-027): they are holding counts, they are not weights,
+   * and they drive no verb. What they are a share OF is now stated rather than implied.
+   */
+  const knownSectorCount = sectorKnown.length;
   const countBasedSectorExposure: Record<string, number> = {};
   for (const [sector, count] of counts) {
-    countBasedSectorExposure[sector] = totalCount === 0 ? 0 : round2((count / totalCount) * 100);
+    countBasedSectorExposure[sector] = knownSectorCount === 0 ? 0 : round2((count / knownSectorCount) * 100);
   }
   const countBasedConcentrationPct =
-    totalCount === 0 ? 0 : round2((Math.max(...counts.values(), 0) / totalCount) * 100);
+    knownSectorCount === 0 ? 0 : round2((Math.max(...counts.values(), 0) / knownSectorCount) * 100);
+
+  const sectorlessCount = measured.length - knownSectorCount;
+  if (sectorlessCount > 0) {
+    notes.push(
+      `${sectorlessCount} of ${measured.length} measured holdings carry no sector reference; ` +
+        'they are excluded from the sector counts rather than counted as a sector, so the count-based map is ' +
+        `a share of the ${knownSectorCount} holding(s) whose sector is known, not of the ${measured.length} measured holdings`,
+    );
+  }
+  notes.push(
+    `the count-based sector exposure and concentration are shares of the known-sector denominator (${knownSectorCount} holding(s) with a canonical sector)`,
+  );
 
   notes.push(
     'count-based sector exposure and concentration are holding COUNTS, not weights; they are labelled context and drive no verb',
@@ -185,7 +299,7 @@ export function buildPortfolioContext(input: PortfolioContextInput): PortfolioCo
     correlationFlags: [],
     sectorReferenceContext: {
       evidenceClass: 'SECTOR_REFERENCE' as const,
-      sector: subjectSector as never,
+      sector: subjectSector,
       normalizedHolding: null,
       note: 'CSIP sector reference is not available for user-portfolio holdings in this phase; this block is labelled context and governs nothing',
     },
@@ -200,7 +314,16 @@ export function buildPortfolioContext(input: PortfolioContextInput): PortfolioCo
     topHoldingWeightPct: measured.length === 0 ? null : round2(topHolding),
   });
 
-  return { block, facts };
+  return {
+    block,
+    facts,
+    sectorCounts: {
+      measuredHoldings: measured.length,
+      holdingsWithKnownSector: knownSectorCount,
+      holdingsWithoutSector: sectorlessCount,
+      countDenominator: knownSectorCount,
+    },
+  };
 }
 
 /** The facts a candidate gets: it holds nothing, so every position measure is NOT_APPLICABLE, not 0. */
