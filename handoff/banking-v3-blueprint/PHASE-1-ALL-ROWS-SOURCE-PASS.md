@@ -33,3 +33,7 @@ The branch already contained a BSE-format daily file; Windows store access was n
 ## Common current-review snapshot
 
 With delegated date and venue choice, the review uses BSE EOD 2026-12-11 as one common cross-bank snapshot, not as a historical price for each quarter. Four BSE parsed-text references are linked across the 16 quarter labels, with retrieval-after-as-of and open evidence explicitly shown. This does not change candidate eligibility. See `PHASE-1-COMMON-SNAPSHOT-REVIEW.md`.
+
+## Continued issuer share-count work
+
+Five AU, HDFC and ICICI period-specific share-count leads were located in issuer-hosted parsed disclosures, including HDFC's annual-return bonus issue and ICICI's separate depository-receipt and ESOP columns. These support component review but are not automatically the BVPS denominator. See `PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md` and the BVPS explorer details.

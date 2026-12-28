@@ -29,6 +29,7 @@
     "market_references_not_admitted": 16,
     "bse_references_not_admitted": 4,
     "bse_common_snapshot_row_links": 16,
+    "issuer_share_count_leads": 5,
     "release_named_asset_same_hash_claim": 71,
     "release_named_asset_different_hash_claim": 92,
     "not_admitted": 192
@@ -99,6 +100,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -197,6 +199,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -295,6 +298,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -388,6 +392,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -470,6 +475,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -568,6 +574,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -666,6 +673,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -827,6 +835,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -928,6 +937,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1026,6 +1036,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1124,6 +1135,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1223,6 +1235,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1306,6 +1319,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1404,6 +1418,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -1483,6 +1498,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1576,6 +1592,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -1657,6 +1674,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1739,6 +1757,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1821,6 +1840,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1982,6 +2002,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -2067,6 +2088,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2149,6 +2171,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2231,6 +2254,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2314,6 +2338,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2397,6 +2422,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2496,6 +2522,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2595,6 +2622,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -2687,6 +2715,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -2769,6 +2798,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2867,6 +2897,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2949,6 +2980,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -3110,6 +3142,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -3211,6 +3244,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3310,6 +3344,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3408,6 +3443,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3507,6 +3543,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3590,6 +3627,25 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": {
+        "issuer": "AU_SFB",
+        "quarter": "Q4FY26",
+        "period_end": "2026-03-31",
+        "isin": "INE949L01017",
+        "bse_code": "540611",
+        "security_class": "Equity Shares",
+        "source_url": "https://www.au.bank.in/pdfs/quaterly-compliance/2025-26/q4/Shareholding-Pattern-March-2026.pdf",
+        "source_locator": "General information and Table I summary, Total row, parsed response chunk 0",
+        "source_type": "issuer-hosted quarterly shareholding pattern; parsed text",
+        "total_shares_held": 748267121,
+        "notes": "The parsed table reports 748267121 fully paid and total shares held. The extracted diluted table headers are not reliably aligned; do not infer the BVPS denominator.",
+        "observation_date": "2026-12-13",
+        "raw_document_bytes_sha256": null,
+        "capture_before_snapshot_proven": false,
+        "bvps_denominator_established": false,
+        "candidate_eligible": false,
+        "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
+      },
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3688,6 +3744,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -3770,6 +3827,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3863,6 +3921,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -3944,6 +4003,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4026,6 +4086,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4108,6 +4169,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4337,6 +4399,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -4422,6 +4485,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4505,6 +4569,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4587,6 +4652,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4670,6 +4736,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4753,6 +4820,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4851,6 +4919,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -4932,6 +5001,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5014,6 +5084,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5096,6 +5167,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5194,6 +5266,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -5274,6 +5347,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5435,6 +5509,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -5520,6 +5595,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5619,6 +5695,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -5699,6 +5776,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5781,6 +5859,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5863,6 +5942,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5962,6 +6042,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -6038,6 +6119,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6120,6 +6202,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6202,6 +6285,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6295,6 +6379,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -6375,6 +6460,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6536,6 +6622,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -6621,6 +6708,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6714,6 +6802,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -6794,6 +6883,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6876,6 +6966,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6958,6 +7049,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7040,6 +7132,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7117,6 +7210,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7199,6 +7293,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7281,6 +7376,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7358,6 +7454,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7441,6 +7538,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7602,6 +7700,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -7687,6 +7786,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7765,6 +7865,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7847,6 +7948,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7929,6 +8031,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8011,6 +8114,45 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": {
+        "issuer": "HDFC_Bank",
+        "quarter": "Q4FY26",
+        "period_end": "2026-03-31",
+        "isin": "INE040A01034",
+        "bse_code": "500180",
+        "security_class": "Equity Shares",
+        "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/Annual-Return-FY-2025-26-combined-unsigned.pdf",
+        "source_locator": "FY2025-26 MGT-7, section IV(i)(a) and (d), parsed response chunks 0 and 1",
+        "source_type": "issuer-hosted annual return; parsed text, not an independently authenticated MCA filing",
+        "total_paid_up_equity_shares": 15393368328,
+        "nominal_inr_per_share": 1,
+        "reported_companies_act_net_worth_inr": 5608115120613,
+        "bonus_shares_issued_during_fy": 7677039761,
+        "notes": "FY-end shares and Companies Act net worth are separate reported components; the latter is not demonstrated to be the BVPS numerator. The local Q1FY27 results report a 1:1 bonus allotment on 28 Aug 2025 and retrospective presentation of share and per-share figures in those financial results; chart methodology and full action coverage remain open. BSE code is the matching market-row identifier, not asserted as shown in the annual-return excerpt.",
+        "observation_date": "2026-12-13",
+        "raw_document_bytes_sha256": null,
+        "capture_before_snapshot_proven": false,
+        "bvps_denominator_established": false,
+        "candidate_eligible": false,
+        "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open.",
+        "hdfc_bonus_action": {
+          "record_date_claim": "2025-08-27",
+          "record_date_source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/about-us/stakeholders-information/disclosures/other-stock-exchange-disclosure/18/19july2025-board-bonus-issue-03.pdf",
+          "record_date_status": "Board proposal subject to approvals, not by itself proof of allotment or ex-date",
+          "allotment_date": "2025-08-28",
+          "bonus_ratio": "1:1",
+          "allotted_equity_shares": 7677039761,
+          "local_results_pdf": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Results.pdf",
+          "local_results_sha256": "37e6f967dbddf87d0ea4f7b57ee1616b6516c910c44376c6fcf50aaf716da8c4",
+          "local_results_physical_pages": [
+            3,
+            10
+          ],
+          "issuer_results_url": "https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-1/financial-results-for-the-quarter-ended-june-30-2026.pdf",
+          "source_quote": "All shares and per share information in the financial results reflect the effect of bonus shares issuance retrospectively.",
+          "limitations": "Not evidence the presentation chart uses the same retrospective treatment, not the ex-date, not complete action coverage; parsed online text not proven byte-identical to local results."
+        }
+      },
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8109,6 +8251,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -8185,6 +8328,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8267,6 +8411,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8349,6 +8494,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8442,6 +8588,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -8522,6 +8669,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8750,6 +8898,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -8835,6 +8984,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8929,6 +9079,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -9009,6 +9160,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9091,6 +9243,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9194,6 +9347,29 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "period_end": "2026-06-30",
+        "isin": "INE090A01021",
+        "bse_code": "532174",
+        "security_class": "Equity Shares",
+        "source_url": "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/share-price-and-ownership/2026/SHAREHOLDINGPATTERNJUNE302026.pdf",
+        "source_locator": "General information and Table I summary, Total row, parsed response chunk 0",
+        "source_type": "issuer-hosted quarterly shareholding pattern; parsed text",
+        "total_shares_held": 7173615744,
+        "fully_paid_equity_shares_column": 6023642029,
+        "shares_underlying_depository_receipts_column": 1149973715,
+        "outstanding_esop_column": 160145686,
+        "fully_diluted_shares_column": 7333761430,
+        "notes": "The source separates paid-up shares and underlying depository receipts. Do not add ADS shares again to the total or assume either total is the BVPS chart denominator. ESOP and diluted figures are distinct from the total shares held.",
+        "observation_date": "2026-12-13",
+        "raw_document_bytes_sha256": null,
+        "capture_before_snapshot_proven": false,
+        "bvps_denominator_established": false,
+        "candidate_eligible": false,
+        "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -9294,6 +9470,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9376,6 +9553,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9474,6 +9652,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9578,6 +9757,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9660,6 +9840,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9758,6 +9939,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9919,6 +10101,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -10025,6 +10208,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10107,6 +10291,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10210,6 +10395,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10313,6 +10499,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -10416,6 +10603,29 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "period_end": "2026-09-30",
+        "isin": "INE090A01021",
+        "bse_code": "532174",
+        "security_class": "Equity Shares",
+        "source_url": "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/share-price-and-ownership/2026/shareholding-pattern-2.pdf",
+        "source_locator": "General information and Table I summary, Total row, parsed response chunk 0",
+        "source_type": "issuer-hosted quarterly shareholding pattern; parsed text",
+        "total_shares_held": 7178746196,
+        "fully_paid_equity_shares_column": 6047732481,
+        "shares_underlying_depository_receipts_column": 1131013715,
+        "outstanding_esop_column": 155568918,
+        "fully_diluted_shares_column": 7334315114,
+        "notes": "The source separates paid-up shares and underlying depository receipts. Do not add ADS shares again to the total or assume either total is the BVPS chart denominator. ESOP and diluted figures are distinct from the total shares held.",
+        "observation_date": "2026-12-13",
+        "raw_document_bytes_sha256": null,
+        "capture_before_snapshot_proven": false,
+        "bvps_denominator_established": false,
+        "candidate_eligible": false,
+        "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -10522,6 +10732,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10625,6 +10836,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10728,6 +10940,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10832,6 +11045,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10914,6 +11128,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11017,6 +11232,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11179,6 +11395,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -11285,6 +11502,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11367,6 +11585,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11470,6 +11689,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11573,6 +11793,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -11655,6 +11876,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -11740,6 +11962,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11822,6 +12045,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11904,6 +12128,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11987,6 +12212,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12069,6 +12295,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12151,6 +12378,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12313,6 +12541,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -12398,6 +12627,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12481,6 +12711,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12563,6 +12794,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12645,6 +12877,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12743,6 +12976,29 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q4FY26",
+        "period_end": "2026-03-31",
+        "isin": "INE090A01021",
+        "bse_code": "532174",
+        "security_class": "Equity Shares",
+        "source_url": "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/investor/share-price-and-ownership/2026/SHAREHOLDINGPA-TTERNMARCH312026.pdf",
+        "source_locator": "General information and Table I summary, Total row, parsed response chunk 0",
+        "source_type": "issuer-hosted quarterly shareholding pattern; parsed text",
+        "total_shares_held": 7160112569,
+        "fully_paid_equity_shares_column": 5871542106,
+        "shares_underlying_depository_receipts_column": 1288570463,
+        "outstanding_esop_column": 155224205,
+        "fully_diluted_shares_column": 7315336774,
+        "notes": "The source separates paid-up shares and underlying depository receipts. Do not add ADS shares again to the total or assume either total is the BVPS chart denominator. ESOP and diluted figures are distinct from the total shares held.",
+        "observation_date": "2026-12-13",
+        "raw_document_bytes_sha256": null,
+        "capture_before_snapshot_proven": false,
+        "bvps_denominator_established": false,
+        "candidate_eligible": false,
+        "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -12828,6 +13084,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12910,6 +13167,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12992,6 +13250,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13091,6 +13350,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13173,6 +13433,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13255,6 +13516,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13483,6 +13745,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -13584,6 +13847,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13667,6 +13931,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13765,6 +14030,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13864,6 +14130,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -13945,6 +14212,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -14043,6 +14311,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14141,6 +14410,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14223,6 +14493,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14321,6 +14592,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14419,6 +14691,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14517,6 +14790,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14678,6 +14952,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -14779,6 +15054,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14877,6 +15153,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14975,6 +15252,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15073,6 +15351,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15155,6 +15434,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -15253,6 +15533,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15351,6 +15632,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15433,6 +15715,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15515,6 +15798,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15613,6 +15897,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15711,6 +15996,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15872,6 +16158,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -15973,6 +16260,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16071,6 +16359,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16169,6 +16458,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16251,6 +16541,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -16332,6 +16623,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -16414,6 +16706,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -16497,6 +16790,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16579,6 +16873,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -16662,6 +16957,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16744,6 +17040,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16826,6 +17123,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16987,6 +17285,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -17072,6 +17371,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -17155,6 +17455,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17237,6 +17538,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17319,6 +17621,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -17401,6 +17704,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -17499,6 +17803,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17597,6 +17902,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17679,6 +17985,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17777,6 +18084,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17875,6 +18183,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17973,6 +18282,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -18201,6 +18511,7 @@
         ],
         "candidate_eligible": false
       },
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -18302,6 +18613,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -18400,6 +18712,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -18482,6 +18795,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -18564,6 +18878,7 @@
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
+      "issuer_share_count_lead": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
