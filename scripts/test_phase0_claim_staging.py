@@ -20,6 +20,7 @@ out=pathlib.Path(a.output_dir);out.mkdir(parents=True,exist_ok=True)
 card={'subject':a.subject,'operator_claims':[],'identity_claims':[{'claim':'same'}], 'market_close_rows':[{'event_date':'x','retrieved_date':'y','tier':'retrieved_later','capture_sha256':'c','locator':'row'}], 'gaps':[{'area':'bvps_equity_denominator_proof','status':'not_evidenced'}]}
 if a.bvps_value:card['operator_claims'].append({'kind':'bvps_reported_value','value':a.bvps_value,'locator':a.bvps_locator,'tier':'operator_supplied_claim'})
 (out/'card.json').write_text(json.dumps(card),encoding='utf8')
+(out/'card.md').write_text('# synthetic card\\n',encoding='utf8')
 '''
 
 
@@ -67,7 +68,7 @@ class ClaimStageTests(unittest.TestCase):
                 self.assertEqual(x['operator_card_reference']['locator_as_recorded'],refs[x['subject']]['locator'])
         self.assertEqual(m.evaluate(first,self.r/'evaluation.json',self.store,self.backup),4)
         report=json.loads((self.r/'evaluation.json').read_text())
-        self.assertEqual(report['status'],'UNKNOWN_SBI_BASELINE_MARKER')
+        self.assertEqual(report['status'],'UNKNOWN_REVIEW_REQUIRED')
         self.assertTrue(all(x['checks']['second_run_semantically_identical'] for x in report['subjects'].values()))
         self.assertTrue(all(report['subjects'][s]['checks']['denominator_gap_open'] for s in m.SUBJECTS if s!='IHCL'))
         m.restore(first,self.r/'restored',self.store,self.backup)
@@ -127,12 +128,12 @@ class ClaimStageTests(unittest.TestCase):
         code=m.run_all(self.store,self.backup,self.r/'workspace',True)
         self.assertEqual(code,4)
         report=json.loads((self.r/'workspace/run-summary.json').read_text())
-        self.assertEqual(report['status'],'UNKNOWN_SBI_BASELINE_MARKER')
+        self.assertEqual(report['status'],'UNKNOWN_REVIEW_REQUIRED')
         m.snapshot_verify(self.r/'workspace/store-snapshot')
         m.verify(self.r/'workspace/restored-evaluation-bundle')
         self.assertEqual(before,{str(p):m.digest(p) for root in (self.store,self.backup) for p in root.rglob('*') if p.is_file()})
 
-    def test_legacy_locator_conflicts_are_preserved_and_still_fail_card_check(self):
+    def test_legacy_locators_preserved_in_card_and_require_review(self):
         for subject in ('AU_SFB','HDFC_Bank'):
             out=m.SUBJECTS[subject][1]
             path=self.backup/out/'card.json'
@@ -151,12 +152,20 @@ class ClaimStageTests(unittest.TestCase):
         with self.assertRaises(ValueError):m.verify(old)
         original_manifest=m.digest(manifest_path)
         new=self.r/'upgraded';report=self.r/'upgrade-report.json'
-        self.assertEqual(m.upgrade_and_evaluate(old,new,report,self.store,self.backup),3)
+        cards=self.r/'derived-cards'
+        self.assertEqual(m.upgrade_and_evaluate(old,new,report,self.store,self.backup,cards),4)
         result=json.loads(report.read_text())
         for subject in ('AU_SFB','HDFC_Bank'):
-            self.assertEqual(result['subjects'][subject]['status'],'FAIL')
-            self.assertFalse(result['subjects'][subject]['checks']['prior_claims_preserved'])
-            self.assertTrue(result['subjects'][subject]['checks']['prior_claims_retained_in_proposal'])
+            self.assertEqual(result['subjects'][subject]['status'],'UNKNOWN_PRIOR_CLAIM_ONLY_IN_PROVENANCE')
+            self.assertFalse(result['subjects'][subject]['prior_claims_present_in_raw_evaluator_card'])
+            self.assertTrue(result['subjects'][subject]['checks']['prior_claims_preserved_in_derived_card'])
+            card=json.loads((cards/subject/'card.json').read_text())
+            raw=json.loads((cards/subject/'raw-evaluator-card.json').read_text())
+            self.assertEqual(card['operator_claims'],raw['operator_claims'])
+            self.assertEqual(len(card['operator_claims']),1)
+            self.assertEqual(card['operator_claim_provenance']['baseline_card_provenance']['operator_claims_as_recorded'][0]['locator'],'different earlier locator')
+            self.assertIn('different earlier locator',(cards/subject/'card.md').read_text())
+            self.assertNotIn('operator_claim_provenance',raw)
             entry=next(x for x in m.verify(new)[1] if x['subject']==subject)
             prior=entry['baseline_card_provenance']['operator_claims_as_recorded'][0]
             self.assertEqual(prior['locator'],'different earlier locator')
@@ -164,6 +173,19 @@ class ClaimStageTests(unittest.TestCase):
         self.assertEqual(m.digest(manifest_path),original_manifest)
         self.assertEqual(result['subjects']['SBI']['status'],'UNKNOWN_SBI_BASELINE_MARKER')
         self.assertEqual(result['subjects']['IHCL']['status'],'PASS_CHECKED_FIELDS')
+
+    def test_prior_conflicting_value_is_failure_not_reconciled(self):
+        subject='AU_SFB';out=m.SUBJECTS[subject][1]
+        path=self.backup/out/'card.json';card=json.loads(path.read_text())
+        card['operator_claims']=[{'kind':'bvps_reported_value','value':'999','tier':'operator_supplied_claim','locator':'earlier'}]
+        path.write_text(json.dumps(card))
+        bundle=self.r/'bundle';m.prepare(self.store,self.backup,bundle)
+        code=m.evaluate(bundle,self.r/'report.json',self.store,self.backup,self.r/'cards')
+        self.assertEqual(code,3)
+        result=json.loads((self.r/'report.json').read_text())
+        self.assertEqual(result['subjects'][subject]['status'],'FAIL')
+        self.assertFalse(result['subjects'][subject]['checks']['prior_claim_kind_value_tier_compatible'])
+        self.assertTrue(result['subjects'][subject]['checks']['prior_claims_preserved_in_derived_card'])
 
     def test_original_claim_conflict_rejected(self):
         p=self.store/m.DRAFT;draft=json.loads(p.read_text());draft[0]['tier']='verified';p.write_text(json.dumps(draft))
