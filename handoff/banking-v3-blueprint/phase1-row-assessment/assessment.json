@@ -28,6 +28,7 @@
     "future_intake_run_claims": 172,
     "market_references_not_admitted": 16,
     "bse_references_not_admitted": 4,
+    "bse_common_snapshot_row_links": 16,
     "release_named_asset_same_hash_claim": 71,
     "release_named_asset_different_hash_claim": 92,
     "not_admitted": 192
@@ -97,6 +98,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -194,6 +196,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -291,6 +294,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -383,6 +387,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -464,6 +469,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -561,6 +567,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -658,6 +665,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -749,6 +757,76 @@
         "TtlTradgVol": "1997809"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "AU_SFB",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "540611",
+          "ISIN": "INE949L01017",
+          "TckrSymb": "AUBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "AU Small Finance Bank Limited",
+          "OpnPric": "948.55",
+          "HghPric": "977.00",
+          "LwPric": "948.55",
+          "ClsPric": "957.15",
+          "LastPric": "957.15",
+          "PrvsClsgPric": "952.00",
+          "UndrlygPric": "",
+          "SttlmPric": "955.17",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "113897",
+          "TtlTrfVal": "109262060.00",
+          "TtlNbOfTxsExctd": "5026",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "957.15",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -849,6 +927,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -946,6 +1025,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1043,6 +1123,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1141,6 +1222,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1223,6 +1305,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1320,6 +1403,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -1398,6 +1482,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1490,6 +1575,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -1570,6 +1656,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1651,6 +1738,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1732,6 +1820,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1823,6 +1912,76 @@
         "TtlTradgVol": "1358165"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "AU_SFB",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "540611",
+          "ISIN": "INE949L01017",
+          "TckrSymb": "AUBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "AU Small Finance Bank Limited",
+          "OpnPric": "948.55",
+          "HghPric": "977.00",
+          "LwPric": "948.55",
+          "ClsPric": "957.15",
+          "LastPric": "957.15",
+          "PrvsClsgPric": "952.00",
+          "UndrlygPric": "",
+          "SttlmPric": "955.17",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "113897",
+          "TtlTrfVal": "109262060.00",
+          "TtlNbOfTxsExctd": "5026",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "957.15",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -1907,6 +2066,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1988,6 +2148,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2069,6 +2230,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2151,6 +2313,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2233,6 +2396,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2331,6 +2495,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2429,6 +2594,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -2520,6 +2686,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -2601,6 +2768,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2698,6 +2866,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -2779,6 +2948,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -2870,6 +3040,76 @@
         "TtlTradgVol": "1523909"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "AU_SFB",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "540611",
+          "ISIN": "INE949L01017",
+          "TckrSymb": "AUBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "AU Small Finance Bank Limited",
+          "OpnPric": "948.55",
+          "HghPric": "977.00",
+          "LwPric": "948.55",
+          "ClsPric": "957.15",
+          "LastPric": "957.15",
+          "PrvsClsgPric": "952.00",
+          "UndrlygPric": "",
+          "SttlmPric": "955.17",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "113897",
+          "TtlTrfVal": "109262060.00",
+          "TtlNbOfTxsExctd": "5026",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "957.15",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -2970,6 +3210,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3068,6 +3309,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3165,6 +3407,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3263,6 +3506,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3345,6 +3589,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3442,6 +3687,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -3523,6 +3769,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3615,6 +3862,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
         "PHYSICAL_PAGE_NOT_CHECKABLE",
@@ -3695,6 +3943,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3776,6 +4025,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -3857,6 +4107,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4016,6 +4267,76 @@
         ],
         "candidate_eligible": false
       },
+      "bse_common_snapshot_reference": {
+        "issuer": "AU_SFB",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "540611",
+          "ISIN": "INE949L01017",
+          "TckrSymb": "AUBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "AU Small Finance Bank Limited",
+          "OpnPric": "948.55",
+          "HghPric": "977.00",
+          "LwPric": "948.55",
+          "ClsPric": "957.15",
+          "LastPric": "957.15",
+          "PrvsClsgPric": "952.00",
+          "UndrlygPric": "",
+          "SttlmPric": "955.17",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "113897",
+          "TtlTrfVal": "109262060.00",
+          "TtlNbOfTxsExctd": "5026",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "957.15",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -4100,6 +4421,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4182,6 +4504,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4263,6 +4586,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4345,6 +4669,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4427,6 +4752,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4524,6 +4850,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -4604,6 +4931,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4685,6 +5013,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4766,6 +5095,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -4863,6 +5193,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -4942,6 +5273,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5033,6 +5365,76 @@
         "TtlTradgVol": "45778356"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "HDFC_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500180",
+          "ISIN": "INE040A01034",
+          "TckrSymb": "HDFCBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "HDFC BANK LTD.",
+          "OpnPric": "848.30",
+          "HghPric": "873.00",
+          "LwPric": "847.60",
+          "ClsPric": "868.60",
+          "LastPric": "868.60",
+          "PrvsClsgPric": "854.90",
+          "UndrlygPric": "",
+          "SttlmPric": "867.67",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "1344351",
+          "TtlTrfVal": "1162434262.00",
+          "TtlNbOfTxsExctd": "18780",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "868.60",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -5117,6 +5519,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5215,6 +5618,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -5294,6 +5698,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5375,6 +5780,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5456,6 +5862,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5554,6 +5961,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -5629,6 +6037,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5710,6 +6119,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5791,6 +6201,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -5883,6 +6294,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -5962,6 +6374,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6053,6 +6466,76 @@
         "TtlTradgVol": "39365496"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "HDFC_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500180",
+          "ISIN": "INE040A01034",
+          "TckrSymb": "HDFCBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "HDFC BANK LTD.",
+          "OpnPric": "848.30",
+          "HghPric": "873.00",
+          "LwPric": "847.60",
+          "ClsPric": "868.60",
+          "LastPric": "868.60",
+          "PrvsClsgPric": "854.90",
+          "UndrlygPric": "",
+          "SttlmPric": "867.67",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "1344351",
+          "TtlTrfVal": "1162434262.00",
+          "TtlNbOfTxsExctd": "18780",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "868.60",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -6137,6 +6620,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6229,6 +6713,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -6308,6 +6793,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6389,6 +6875,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6470,6 +6957,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6551,6 +7039,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6627,6 +7116,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6708,6 +7198,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6789,6 +7280,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6865,6 +7357,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -6947,6 +7440,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7038,6 +7532,76 @@
         "TtlTradgVol": "10963454"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "HDFC_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500180",
+          "ISIN": "INE040A01034",
+          "TckrSymb": "HDFCBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "HDFC BANK LTD.",
+          "OpnPric": "848.30",
+          "HghPric": "873.00",
+          "LwPric": "847.60",
+          "ClsPric": "868.60",
+          "LastPric": "868.60",
+          "PrvsClsgPric": "854.90",
+          "UndrlygPric": "",
+          "SttlmPric": "867.67",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "1344351",
+          "TtlTrfVal": "1162434262.00",
+          "TtlNbOfTxsExctd": "18780",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "868.60",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -7122,6 +7686,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7199,6 +7764,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7280,6 +7846,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7361,6 +7928,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7442,6 +8010,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7539,6 +8108,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -7614,6 +8184,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7695,6 +8266,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7776,6 +8348,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -7868,6 +8441,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -7947,6 +8521,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8105,6 +8680,76 @@
         ],
         "candidate_eligible": false
       },
+      "bse_common_snapshot_reference": {
+        "issuer": "HDFC_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500180",
+          "ISIN": "INE040A01034",
+          "TckrSymb": "HDFCBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "HDFC BANK LTD.",
+          "OpnPric": "848.30",
+          "HghPric": "873.00",
+          "LwPric": "847.60",
+          "ClsPric": "868.60",
+          "LastPric": "868.60",
+          "PrvsClsgPric": "854.90",
+          "UndrlygPric": "",
+          "SttlmPric": "867.67",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "1344351",
+          "TtlTrfVal": "1162434262.00",
+          "TtlNbOfTxsExctd": "18780",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "868.60",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -8189,6 +8834,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8282,6 +8928,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
         "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
@@ -8361,6 +9008,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8442,6 +9090,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8544,6 +9193,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -8643,6 +9293,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8724,6 +9375,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8821,6 +9473,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -8924,6 +9577,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9005,6 +9659,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9102,6 +9757,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9193,6 +9849,76 @@
         "TtlTradgVol": "18398057"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "ICICI_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "532174",
+          "ISIN": "INE090A01021",
+          "TckrSymb": "ICICIBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "ICICI BANK LTD.",
+          "OpnPric": "1654.00",
+          "HghPric": "1678.00",
+          "LwPric": "1646.00",
+          "ClsPric": "1676.05",
+          "LastPric": "1676.05",
+          "PrvsClsgPric": "1658.30",
+          "UndrlygPric": "",
+          "SttlmPric": "1674.01",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "287697",
+          "TtlTrfVal": "479148919.00",
+          "TtlNbOfTxsExctd": "8355",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1676.05",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -9298,6 +10024,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9379,6 +10106,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9481,6 +10209,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9583,6 +10312,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -9685,6 +10415,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -9790,6 +10521,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9892,6 +10624,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -9994,6 +10727,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10097,6 +10831,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10178,6 +10913,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10280,6 +11016,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10372,6 +11109,76 @@
         "TtlTradgVol": "14095232"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "ICICI_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "532174",
+          "ISIN": "INE090A01021",
+          "TckrSymb": "ICICIBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "ICICI BANK LTD.",
+          "OpnPric": "1654.00",
+          "HghPric": "1678.00",
+          "LwPric": "1646.00",
+          "ClsPric": "1676.05",
+          "LastPric": "1676.05",
+          "PrvsClsgPric": "1658.30",
+          "UndrlygPric": "",
+          "SttlmPric": "1674.01",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "287697",
+          "TtlTrfVal": "479148919.00",
+          "TtlNbOfTxsExctd": "8355",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1676.05",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -10477,6 +11284,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10558,6 +11366,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10660,6 +11469,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -10762,6 +11572,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -10843,6 +11654,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -10927,6 +11739,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11008,6 +11821,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11089,6 +11903,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11171,6 +11986,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11252,6 +12068,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11333,6 +12150,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11425,6 +12243,76 @@
         "TtlTradgVol": "6150634"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "ICICI_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "532174",
+          "ISIN": "INE090A01021",
+          "TckrSymb": "ICICIBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "ICICI BANK LTD.",
+          "OpnPric": "1654.00",
+          "HghPric": "1678.00",
+          "LwPric": "1646.00",
+          "ClsPric": "1676.05",
+          "LastPric": "1676.05",
+          "PrvsClsgPric": "1658.30",
+          "UndrlygPric": "",
+          "SttlmPric": "1674.01",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "287697",
+          "TtlTrfVal": "479148919.00",
+          "TtlNbOfTxsExctd": "8355",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1676.05",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -11509,6 +12397,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11591,6 +12480,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11672,6 +12562,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11753,6 +12644,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -11850,6 +12742,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -11934,6 +12827,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12015,6 +12909,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12096,6 +12991,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12194,6 +13090,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12275,6 +13172,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12356,6 +13254,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12514,6 +13413,76 @@
         ],
         "candidate_eligible": false
       },
+      "bse_common_snapshot_reference": {
+        "issuer": "ICICI_Bank",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "532174",
+          "ISIN": "INE090A01021",
+          "TckrSymb": "ICICIBANK",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "ICICI BANK LTD.",
+          "OpnPric": "1654.00",
+          "HghPric": "1678.00",
+          "LwPric": "1646.00",
+          "ClsPric": "1676.05",
+          "LastPric": "1676.05",
+          "PrvsClsgPric": "1658.30",
+          "UndrlygPric": "",
+          "SttlmPric": "1674.01",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "287697",
+          "TtlTrfVal": "479148919.00",
+          "TtlNbOfTxsExctd": "8355",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1676.05",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -12614,6 +13583,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12696,6 +13666,7 @@
       "cross_field_display_check": "DISPLAY_ORDER_OK_BASIS_UNVERIFIED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12793,6 +13764,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -12891,6 +13863,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -12971,6 +13944,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -13068,6 +14042,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13165,6 +14140,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13246,6 +14222,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13343,6 +14320,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13440,6 +14418,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13537,6 +14516,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13628,6 +14608,76 @@
         "TtlTradgVol": "11161643"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "SBI",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500112",
+          "ISIN": "INE062A01020",
+          "TckrSymb": "SBIN",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "STATE BANK OF INDIA",
+          "OpnPric": "1125.85",
+          "HghPric": "1140.20",
+          "LwPric": "1119.00",
+          "ClsPric": "1140.20",
+          "LastPric": "1140.20",
+          "PrvsClsgPric": "1130.35",
+          "UndrlygPric": "",
+          "SttlmPric": "1140.98",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "229779",
+          "TtlTrfVal": "259535747.00",
+          "TtlNbOfTxsExctd": "8058",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1140.20",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -13728,6 +14778,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13825,6 +14876,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -13922,6 +14974,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14019,6 +15072,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14100,6 +15154,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -14197,6 +15252,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14294,6 +15350,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14375,6 +15432,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14456,6 +15514,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14553,6 +15612,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14650,6 +15710,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14741,6 +15802,76 @@
         "TtlTradgVol": "8010571"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "SBI",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500112",
+          "ISIN": "INE062A01020",
+          "TckrSymb": "SBIN",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "STATE BANK OF INDIA",
+          "OpnPric": "1125.85",
+          "HghPric": "1140.20",
+          "LwPric": "1119.00",
+          "ClsPric": "1140.20",
+          "LastPric": "1140.20",
+          "PrvsClsgPric": "1130.35",
+          "UndrlygPric": "",
+          "SttlmPric": "1140.98",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "229779",
+          "TtlTrfVal": "259535747.00",
+          "TtlNbOfTxsExctd": "8058",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1140.20",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -14841,6 +15972,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -14938,6 +16070,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15035,6 +16168,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15116,6 +16250,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -15196,6 +16331,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -15277,6 +16413,7 @@
       "cross_field_display_check": "NOT_COMPARABLE_OR_INCOMPLETE",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -15359,6 +16496,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15440,6 +16578,7 @@
       "cross_field_display_check": "NOT_COMPARABLE_OR_INCOMPLETE",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -15522,6 +16661,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15603,6 +16743,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15684,6 +16825,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -15775,6 +16917,76 @@
         "TtlTradgVol": "5807630"
       },
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": {
+        "issuer": "SBI",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500112",
+          "ISIN": "INE062A01020",
+          "TckrSymb": "SBIN",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "STATE BANK OF INDIA",
+          "OpnPric": "1125.85",
+          "HghPric": "1140.20",
+          "LwPric": "1119.00",
+          "ClsPric": "1140.20",
+          "LastPric": "1140.20",
+          "PrvsClsgPric": "1130.35",
+          "UndrlygPric": "",
+          "SttlmPric": "1140.98",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "229779",
+          "TtlTrfVal": "259535747.00",
+          "TtlNbOfTxsExctd": "8058",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1140.20",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -15859,6 +17071,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "SCOPE_NOT_VERIFIED",
@@ -15941,6 +17154,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16022,6 +17236,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16103,6 +17318,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -16184,6 +17400,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",
@@ -16281,6 +17498,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16378,6 +17596,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16459,6 +17678,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16556,6 +17776,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16653,6 +17874,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16750,6 +17972,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -16908,6 +18131,76 @@
         ],
         "candidate_eligible": false
       },
+      "bse_common_snapshot_reference": {
+        "issuer": "SBI",
+        "snapshot_as_of_eod": "2026-12-11",
+        "exchange": "BSE",
+        "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+        "source_observed_date": "2026-12-13",
+        "retrieved_later": true,
+        "source_kind": "Manual transcription of four rows of BSE parsed text, not downloaded full-file bytes",
+        "excerpt_path": "handoff/banking-v3-blueprint/PHASE-1-BSE-20261211-EXCHANGE-TEXT.csv",
+        "excerpt_sha256": "b8122d458a6ea6c491c849e5d9728b6623d2b425389283f6008884996b0e0d49",
+        "source_row": {
+          "TradDt": "2026-12-11",
+          "BizDt": "2026-12-11",
+          "Sgmt": "CM",
+          "Src": "BSE",
+          "FinInstrmTp": "STK",
+          "FinInstrmId": "500112",
+          "ISIN": "INE062A01020",
+          "TckrSymb": "SBIN",
+          "SctySrs": "A",
+          "XpryDt": "",
+          "FininstrmActlXpryDt": "",
+          "StrkPric": "",
+          "OptnTp": "",
+          "FinInstrmNm": "STATE BANK OF INDIA",
+          "OpnPric": "1125.85",
+          "HghPric": "1140.20",
+          "LwPric": "1119.00",
+          "ClsPric": "1140.20",
+          "LastPric": "1140.20",
+          "PrvsClsgPric": "1130.35",
+          "UndrlygPric": "",
+          "SttlmPric": "1140.98",
+          "OpnIntrst": "",
+          "ChngInOpnIntrst": "",
+          "TtlTradgVol": "229779",
+          "TtlTrfVal": "259535747.00",
+          "TtlNbOfTxsExctd": "8058",
+          "SsnId": "F1",
+          "NewBrdLotQty": "1",
+          "Rmks": "",
+          "Rsvd1": "",
+          "Rsvd2": "",
+          "Rsvd3": "",
+          "Rsvd4": ""
+        },
+        "cls_price_inr": "1140.20",
+        "reused_for_quarter_review_labels": [
+          "Q3FY26",
+          "Q4FY26",
+          "Q1FY27",
+          "Q2FY27"
+        ],
+        "not_a_quarter_end_or_point_in_time_price": true,
+        "checks_passed": [
+          "single_record_per_isin_in_excerpt",
+          "security_code_and_symbol_match_expected",
+          "bse_date_and_session_match_snapshot",
+          "positive_volume_and_trades",
+          "positive_close_within_day_range"
+        ],
+        "open_requirements": [
+          "FULL_EXCHANGE_FILE_BYTES_AND_HASH_NOT_CAPTURED",
+          "AS_OF_POSSESSION_NOT_PROVEN",
+          "PUBLICATION_AND_FILING_DOCUMENT_JOIN_NOT_AUTHENTICATED",
+          "SAME_SHARE_BVPS_AND_CORPORATE_ACTIONS_NOT_ESTABLISHED",
+          "RAW_UNADJUSTED_BASIS_NOT_ESTABLISHED"
+        ],
+        "candidate_eligible": false
+      },
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -17008,6 +18301,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17105,6 +18399,7 @@
       "cross_field_display_check": "SCOPE_NOT_ESTABLISHED",
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17186,6 +18481,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -17267,6 +18563,7 @@
       "cross_field_display_check": null,
       "market_reference_not_admitted": null,
       "bse_reference_not_admitted": null,
+      "bse_common_snapshot_reference": null,
       "open_requirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
         "EXPECTED_UNIT_NOT_ESTABLISHED",

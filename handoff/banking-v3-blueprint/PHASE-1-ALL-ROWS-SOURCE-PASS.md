@@ -29,3 +29,7 @@ Follow `phase1-row-assessment/README.md`. The all-row tool fails closed on dupli
 ## Subsequent correction: BSE reference rows
 
 The branch already contained a BSE-format daily file; Windows store access was not required to locate these four references. The 2026-03-30 AU, HDFC, ICICI and SBI rows match selected BSE parsed response text and are displayed in the explorer. They are reference leads, not automatic as-of substitutions or formal admissions. See `PHASE-1-BSE-CLOSE-REVIEW.md` for prices, provenance, unresolved conditions and why BSE close must not be confused with its settlement or an NSE close. Zero admissions from this conservative review does not prove all rows fail eligibility.
+
+## Common current-review snapshot
+
+With delegated date and venue choice, the review uses BSE EOD 2026-12-11 as one common cross-bank snapshot, not as a historical price for each quarter. Four BSE parsed-text references are linked across the 16 quarter labels, with retrieval-after-as-of and open evidence explicitly shown. This does not change candidate eligibility. See `PHASE-1-COMMON-SNAPSHOT-REVIEW.md`.

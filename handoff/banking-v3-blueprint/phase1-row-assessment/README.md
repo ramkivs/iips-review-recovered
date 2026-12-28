@@ -28,3 +28,5 @@ The review date is **2026-12-13**, whereas the supplied 2026-12-24 study ceiling
 The subsequent `../PHASE-1-ALL-ROWS-SOURCE-PASS.md` describes the all-row token checks, 62 additional issuer/exchange text corroborations, individually evaluated evidence states, and why no study as-of is established. `PASS` for text-derived period, scope or definition refers to the independently cited text and does not assert that those source bytes match the local file. Page token checks do not prove that a number belongs to the correct row or column. Use the field-specific notes and gate results together.
 
 The four Q4FY26 `marketClose` rows now also display independently compared BSE parsed-text references. See `../PHASE-1-BSE-CLOSE-REVIEW.md` for provenance, venue distinctions and eligibility limitations. These are not admitted closes.
+
+A separate common BSE snapshot reference dated 2026-12-11 is linked to all 16 quarterly market rows; it is four prices repeated as review context, not 16 observations or point-in-time quarter prices. See `../PHASE-1-COMMON-SNAPSHOT-REVIEW.md`.
