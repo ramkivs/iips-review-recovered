@@ -36,3 +36,7 @@ Physical PDF page numbers are one-based. Hashes below are locally calculated in 
 - The exact NSE filing-to-attachment-to-local-byte mapping remains unresolved. Same-hash comparisons and internally consistent records are not a filing match. The Q2FY27 HDFC NSE item inspected earlier is a notice, not the presentation. See `PHASE-1-EVIDENCE-RUN-REVIEW.md`; no new exact attachment matches are asserted here.
 - The session-supplied date is 2026-12-13 while the host clock reports 2026-12-28. Treat intake/run timestamps as claims and retain the clock discrepancy and `retrieved_later`; do not backdate. In the source timeline, the claimed 2026-12-28 capture is later than the 2026-12-24 ceiling.
 - No score, calibration, routing, qualification or V1 changes.
+
+## Subsequent continuation
+
+The 93 rows described above were subsequently reviewed in `PHASE-1-REMAINING-REVIEW.json` (81 reported leads withheld and 12 ambiguous withheld). This supersedes the earlier statement that those 93 rows still await review; the original overlay itself remains unchanged. The companion `PHASE-1-FILING-PATH-RECONCILIATION.md` lists candidate URL path-level leads, not verified attachment matches.

@@ -56,3 +56,7 @@ The 192-row crosswalk is a **Phase 1 review closeout with explicit open states**
 
 - Regenerated the inherited report with `phase1_input_review.py --repo . --as-of 2026-12-13`; its SHA-256 matched the input used for this overlay: `058ab0bfc7aca70586cfc7b4777d1879b15d39038f0f7239e88c3789fc59db25`.
 - Checked 192 unique issuer/quarter/field keys, 61 reviewed source-file hashes against the intake claims, 16 missing closes and zero eligible rows. The original CSV and manifest remain unchanged.
+
+## Subsequent source review
+
+The original 115 inventory-only/ambiguous rows received subsequent review: 22 in `PHASE-1-CONTINUATION-SOURCE-REVIEW.md` and the other 93 in `PHASE-1-REMAINING-REVIEW.json`. The latter records 81 reported leads and 12 ambiguities, all withheld; review does not establish qualification or fix open chronology, definition and source-authentication gaps. The unchanged original overlay is historical and must be read with both addenda. For candidate URL path-level reconciliation, not exact-byte filing matches, see `PHASE-1-FILING-PATH-RECONCILIATION.md`.
