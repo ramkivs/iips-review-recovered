@@ -1,6 +1,7 @@
 /**
  * Engine client apiVersion defaulting: migrated engines (Materials & Metals, Industrials,
- * Energy, Utilities, Telecom) execute at '3.0' when the caller does not specify a version
+ * Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality,
+ * Automobile, Technology) execute at '3.0' when the caller does not specify a version
  * (mirrors the server rule); an explicit version is always honoured and every other
  * engine keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0'.
  */
@@ -21,8 +22,8 @@ describe('resolveExecuteApiVersion', () => {
     expect(resolveExecuteApiVersion('sector.hospitality')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.auto')).toBe('3.0');
     expect(resolveExecuteApiVersion('sector.banking')).toBe('1.0');
-    
-    expect(resolveExecuteApiVersion('sector.technology')).toBe('1.0');
+
+    expect(resolveExecuteApiVersion('sector.technology')).toBe('3.0');
   });
 
   it('always honours an explicit version', () => {

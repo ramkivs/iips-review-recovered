@@ -153,7 +153,7 @@ describe('Telecommunications reference surface scores on v3.0.0', () => {
     expect(tel).toMatchObject({ composite: 70.3, verdict: 'Watch' });
     const provenance = body.provenance as { dataSource: string };
     expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile, Technology on v3.0.0');
-    expect(provenance.dataSource).toContain('not V3-verified');
+    expect(provenance.dataSource).toContain('Banking on v1.0.0');
   }, 60000);
 });
 

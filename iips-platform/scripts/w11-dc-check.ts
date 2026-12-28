@@ -185,7 +185,7 @@ check('nine of the twelve v3.0.0 entries stay non-routable (lean certification 2
  * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;
  * industrials flipped VERIFIED WITH LIMITATIONS via VR industrials-2026-12-24, SS16.675). */
 check('five of the eight v2.0.0 entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials on 2026-12-24; the twelve v3 engines stay PENDING/VERIFIED, technology last via VR technology-2026-12-23 SS16.680)', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 5);
-check('fourteen entries keep liveQualificationAllowed false (five v2 pending + nine un-promoted v3); six are live-true — the three PA-B4-QUAL-01 v2 entries (telecom/auto/materials) plus the three lean-certified v3 entries (hospitality/healthcare/consumer, 2026-12-24)', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 14);
+check('fourteen entries keep liveQualificationAllowed false (five v2 pending + eight un-promoted v3 + one routing-eligible-but-live-disabled v3, technology); six are live-true — the three PA-B4-QUAL-01 v2 entries (telecom/auto/materials) plus the three lean-certified v3 entries (hospitality/healthcare/consumer, 2026-12-24)', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 14);
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED (telecom/auto/materials); five remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
 
 /* Report ------------------------------------------------------------------ */
