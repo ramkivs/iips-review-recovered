@@ -37,3 +37,7 @@ Issuer-hosted Pillar 3 disclosures and annual-report text leads are recorded in 
 ## Subsequent market reference sourcing
 
 A pinned third-party compressed cash-market dataset supplies 16 date/symbol reference rows, including a March 30 reference because NSE lists March 31 as a holiday. They do not establish the required as-of, exchange-byte authenticity, security identity or unadjusted basis; all 16 formal closes remain missing. See `PHASE-1-MARKET-MIRROR-REVIEW.md` and `PHASE-1-THIRD-PARTY-MARKET-LEADS.json`.
+
+## Further identity and price-source cross-check
+
+Exchange-hosted text links each of the four bank names to the symbol and ISIN claimed in the third-party reference rows. A separate pinned mirror agrees on all selected fields for 31 Dec 2025, subject to shared-upstream and original-byte caveats. See `PHASE-1-EXCHANGE-IDENTITY-SOURCE-REVIEW.md` and `PHASE-1-MARKET-CROSSCHECK.json`. These documents do not establish continuous listing, as-of alignment or action coverage, and formal market-close states remain MISSING.
