@@ -1,0 +1,20 @@
+# Phase 1 row evidence explorer
+
+Open `index.html` locally. Filter by bank, quarter or input, and expand a row for its individual evidence, dates, checks and outstanding review. `assessment.json` is the detailed machine-readable export; `assessment.csv` is a flatter extract. This is a review aid, not a scorer, qualification decision or a replacement for the source documents.
+
+The 192 rows preserve the existing input review: 160 numerical reported leads, 16 ambiguous and 16 missing. The script independently checks local file hashes, PDF page bounds, exact-key matches to the provenance backfill, simple numeric checks, and pair ordering where scopes are reported alike. Hash/page matches establish byte consistency and that a page exists, **not** that the claimed value or basis is correct. A filename-correlated release asset and its declared hash are compared separately; matching metadata is not a verified filing attachment or independent authentication. The 16 market numbers are third-party references, not exchange-certified closes or a join to the Windows store. No calculation converts them into inputs.
+
+The 23 publication-date matches are operator/backfill claims matched on bank, quarter, field, PDF path and page; they are not verified publication or retrieval events. Both the stated 2026-12-24 ceiling and the historical 2026-12-13 pilot comparison are shown separately. Some earlier review notes describe dates differently; do not use their narrative alone to infer that a source existed at either cutoff. A disclosure date, a locally consistent hash and a later capture do not prove the document was available or captured at the historical pilot. Future-dated or incorrectly recorded claims should be resolved against independent sources before use.
+
+**Important limitation:** `candidate_eligible: false` means nothing has been promoted by this review. Common flags mark scope, basis and authentication as *not adjudicated*, not independently proven false for every row. They cannot support a claim that every numerical lead fails the full contract. Review the source content and establish filing-to-document provenance, scope, period, basis and timing individually before any admission. Missing and ambiguous values remain withheld for their own stated reasons. AU Pillar III leads lack locally verified raw PDF bytes and physical-page locators; SBI and other missing inputs remain missing. Pair-order checks do not establish comparable bases. The Windows close store was not accessible here; its reported rows are not treated as absent or validated.
+
+Reproduce from the repository root using Python 3 and `pypdf` (for example `python -m pip install pypdf`), writing to a **new** output directory:
+
+```sh
+python handoff/banking-v3-blueprint/local-sidecar/phase1_row_assessment.py \
+  --repo . --output /tmp/banking-assessment
+PYTHONPATH=handoff/banking-v3-blueprint/local-sidecar python -m unittest discover \
+  -s handoff/banking-v3-blueprint/local-sidecar -p 'test_phase1*.py'
+```
+
+The output directory must not already exist; this avoids overwriting an earlier review. Only the financial and market observations present in the review are assessed; the four-bank, four-quarter coverage here does not constitute approval of four comparable quarters or proof of the required distinct archetypes. No scoring, routing, adapters, qualification gates or Phase 2 data are changed.

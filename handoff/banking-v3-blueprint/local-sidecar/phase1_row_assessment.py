@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Build a row-by-row evidence assessment, never a score or qualification decision.
+
+Requires pypdf for checking physical PDF page bounds. Run against the repository
+and write to a new output directory; immutable historical inventories are inputs.
+"""
+import argparse
+import collections
+import csv
+import hashlib
+import json
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from pypdf import PdfReader
+
+REVIEW = Path('handoff/banking-v3-blueprint/PHASE-1-REVIEWED-INPUT-SET.json')
+BACKFILL = Path('handoff/banking-v3-blueprint/PHASE-2-ORIGINAL-25-PROVENANCE-BACKFILL.csv')
+MARKET = Path('handoff/banking-v3-blueprint/PHASE-1-THIRD-PARTY-MARKET-LEADS.json')
+INTAKE = Path('evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv')
+RELEASE = Path('evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/release-manifest.json')
+AS_OF_CEILING = '2026-12-24'
+PILOT_DATE = '2026-12-13'
+BANKS = {'AU_SFB', 'HDFC_Bank', 'ICICI_Bank', 'SBI'}
+QUARTERS = {'Q3FY26', 'Q4FY26', 'Q1FY27', 'Q2FY27'}
+FIELDS = {'roa', 'roe', 'nim', 'casa', 'gnpa', 'nnpa', 'cet1', 'car', 'growth', 'efficiency', 'bookValuePerShare', 'marketClose'}
+
+
+def hash_file(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(1048576), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def local_path(root, value):
+    p = Path(value)
+    if p.is_absolute() or '..' in p.parts:
+        raise ValueError('unsafe input path')
+    out = (root / p).resolve()
+    if not out.is_relative_to(root.resolve()):
+        raise ValueError('source escapes root')
+    return out
+
+
+def finite_number(value):
+    if value is None or isinstance(value, bool):
+        return False
+    try:
+        return Decimal(str(value)).is_finite()
+    except (InvalidOperation, ValueError):
+        return False
+
+
+def numeric_check(field, value):
+    if not finite_number(value):
+        return 'NOT_NUMERIC'
+    v = Decimal(str(value))
+    if field in ('bookValuePerShare', 'marketClose'):
+        return 'POSITIVE' if v > 0 else 'NOT_POSITIVE'
+    if field in ('casa', 'gnpa', 'nnpa', 'cet1', 'car'):
+        return 'WITHIN_ZERO_TO_100' if Decimal(0) <= v <= Decimal(100) else 'OUTSIDE_ZERO_TO_100_REVIEW'
+    return 'FINITE_NO_RANGE_ASSUMED'
+
+
+def load_csv(path):
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError('invalid CSV headers')
+        rows = list(reader)
+        if any(None in r for r in rows):
+            raise ValueError('malformed CSV row')
+        return rows
+
+
+def classify_pair(rows, low, high):
+    a, b = rows[low], rows[high]
+    if any(x['review_state'] != 'REPORTED_LEAD_WITHHELD' or not finite_number(x['reported_lead']) for x in (a, b)):
+        return 'NOT_COMPARABLE_OR_INCOMPLETE'
+    if a.get('scope_claim') != b.get('scope_claim') or a.get('scope_claim') != 'STANDALONE':
+        return 'SCOPE_NOT_ESTABLISHED'
+    # Numerical sanity only. This is not a claim that bases/rounding are comparable.
+    return 'DISPLAY_ORDER_OK_BASIS_UNVERIFIED' if Decimal(str(a['reported_lead'])) <= Decimal(str(b['reported_lead'])) else 'DISPLAY_ORDER_REQUIRES_REVIEW'
+
+
+def build(root):
+    root = root.resolve()
+    reviewed = json.loads((root / REVIEW).read_text(encoding='utf-8'))
+    backfill = load_csv(root / BACKFILL)
+    intake = load_csv(root / INTAKE)
+    market = json.loads((root / MARKET).read_text(encoding='utf-8'))
+    release_files = json.loads((root / RELEASE).read_text(encoding='utf-8'))['files']
+    release_index = {}
+    for item in release_files:
+        if item['asset'] in release_index:
+            raise ValueError('duplicate release asset name')
+        release_index[item['asset']] = item
+    records = reviewed['rows']
+    wanted = {(b, q, f) for b in BANKS for q in QUARTERS for f in FIELDS}
+    by_key = {(r['issuer'], r['quarter'], r['field']): r for r in records}
+    if len(records) != 192 or set(by_key) != wanted:
+        raise ValueError('review keys are incomplete or duplicated')
+    backfill_index = collections.defaultdict(list)
+    for r in backfill:
+        backfill_index[(r['bank'], r['quarter'], r['field'], r['pdf_path'], r['physical_page'])].append(r)
+    manifest_index = collections.defaultdict(list)
+    for r in intake:
+        name = r['File'].replace('\\', '/').split('/')[-1].lower()
+        manifest_index[(r['Issuer'], r['Period'], name)].append(r)
+    market_index = {}
+    for r in market['rows']:
+        key = (r['issuer_hint'], r['quarter_end_reference'])
+        if key in market_index:
+            raise ValueError('duplicate market reference')
+        market_index[key] = r['third_party_row']
+    source_cache = {}
+    result = []
+    for key in sorted(wanted):
+        r = by_key[key]
+        source_path, expected_hash = r.get('source_path'), r.get('source_sha256')
+        source_status, page_status, manifest_status, capture_claim = 'NOT_AVAILABLE', 'NOT_AVAILABLE', 'NOT_AVAILABLE', None
+        if source_path:
+            if source_path not in source_cache:
+                path = local_path(root, source_path)
+                if path.is_file():
+                    try:
+                        source_cache[source_path] = (hash_file(path), len(PdfReader(str(path)).pages), None)
+                    except Exception as exc:
+                        source_cache[source_path] = (hash_file(path), None, type(exc).__name__)
+                else:
+                    source_cache[source_path] = (None, None, 'FILE_MISSING')
+            actual, pages, error = source_cache[source_path]
+            source_status = 'HASH_MATCH' if actual and actual == expected_hash else 'FILE_MISSING' if actual is None else 'HASH_MISMATCH_OR_UNCLAIMED'
+            page = r.get('physical_page')
+            page_status = 'PAGE_IN_BOUNDS' if isinstance(page, int) and not isinstance(page, bool) and pages is not None and 1 <= page <= pages else 'PAGE_UNVERIFIED_OR_OUT_OF_BOUNDS'
+            matches = manifest_index[(r['issuer'], r['quarter'], Path(source_path).name.lower())]
+            if len(matches) == 1:
+                manifest_status = 'MANIFEST_HASH_MATCH' if actual and matches[0]['SHA256'].lower() == actual else 'MANIFEST_HASH_MISMATCH'
+                capture_claim = matches[0]['RunAt'] or None
+            else:
+                manifest_status = 'MANIFEST_MATCH_MISSING_OR_DUPLICATE'
+        else:
+            actual, pages, error = None, None, None
+        release_match = None
+        if source_path:
+            release_name = Path(source_path).stem + '_NSE.pdf'
+            if release_name in release_index:
+                asset = release_index[release_name]
+                release_match = {'asset_name': release_name, 'release_sha256_claim': asset['sha256'],
+                                 'comparison_to_local': 'SAME_HASH_CLAIM' if actual and actual == asset['sha256'] else 'DIFFERENT_HASH_CLAIM',
+                                 'caveat': 'Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes.'}
+        pkey = (r['issuer'], r['quarter'], r['field'], source_path or '', str(r.get('physical_page') or ''))
+        provenance = backfill_index[pkey]
+        if len(provenance) > 1:
+            raise ValueError('duplicate provenance claim')
+        pub_claim = provenance[0]['publication_date_claim'] or None if provenance else None
+        observation_claim = provenance[0]['observation_date_claim'] or None if provenance else None
+        expected_unit = 'INR_PER_SHARE' if r['field'] in ('bookValuePerShare', 'marketClose') else 'PERCENT'
+        value = r.get('reported_lead')
+        numeric = finite_number(value)
+        value_state = ('MISSING' if value is None else 'NON_NUMERIC_OR_APPROXIMATE' if not numeric else
+                       'REPORTED_VALUE' if r['review_state'] == 'REPORTED_LEAD_WITHHELD' else 'AMBIGUOUS_VALUE')
+        numeric_status = numeric_check(r['field'], value)
+        unit_status = 'EXPECTED_UNIT_CLAIM' if r.get('unit') == expected_unit else 'UNIT_NOT_ESTABLISHED'
+        flags = []
+        if value_state != 'REPORTED_VALUE': flags.append('VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING')
+        if source_status != 'HASH_MATCH': flags.append('LOCAL_SOURCE_BYTES_NOT_MATCHED')
+        if page_status != 'PAGE_IN_BOUNDS': flags.append('PHYSICAL_PAGE_NOT_CHECKABLE')
+        if manifest_status != 'MANIFEST_HASH_MATCH': flags.append('INTAKE_MANIFEST_MATCH_NOT_ESTABLISHED')
+        if unit_status != 'EXPECTED_UNIT_CLAIM': flags.append('EXPECTED_UNIT_NOT_ESTABLISHED')
+        # Scope and methodology were recorded as unverified in the reviewed corpus.
+        if r.get('scope_verification') != 'VERIFIED': flags.append('SCOPE_NOT_VERIFIED')
+        flags.append('BASIS_COMPARABILITY_NOT_ADJUDICATED')
+        flags.append('SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED')
+        flags.append('PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED')
+        if r['field'] == 'marketClose':
+            flags.append('STUDY_AS_OF_TRADE_DATE_SECURITY_AND_ACTIONS_NOT_JOINED')
+        counterpart = None
+        if r['field'] in ('nnpa', 'gnpa', 'cet1', 'car'):
+            pair = ('nnpa', 'gnpa') if r['field'] in ('nnpa', 'gnpa') else ('cet1', 'car')
+            counterpart = classify_pair({f: by_key[(key[0], key[1], f)] for f in pair}, *pair)
+        reference = market_index.get((r['issuer'], r['quarter_end_claim'])) if r['field'] == 'marketClose' else None
+        result.append({
+            'issuer': r['issuer'], 'quarter': r['quarter'], 'quarter_end_claim': r['quarter_end_claim'], 'field': r['field'],
+            'value_claim': value, 'value_evidence_state': value_state, 'numeric_sanity_check': numeric_status, 'unit_claim': r.get('unit'), 'unit_check': unit_status,
+            'scope_claim': r.get('scope_claim'), 'scope_verification': r.get('scope_verification'),
+            'review_state': r['review_state'], 'source_path': source_path, 'source_sha256_claim': expected_hash,
+            'source_sha256_actual': actual, 'local_hash_check': source_status, 'manifest_hash_check': manifest_status,
+            'physical_page': r.get('physical_page'), 'physical_page_count': pages, 'page_check': page_status,
+            'release_asset_name_and_hash_claim': release_match,
+            'pdf_error': error, 'source_basis_and_limitations': r.get('basis_and_limitations'),
+            'review_source': r.get('review_source'), 'supplemental_review_source': r.get('supplemental_review_source'),
+            'publication_date_claim': pub_claim, 'publication_date_evidence_claim': provenance[0]['publication_date_evidence'] if provenance else None,
+            'observation_date_claim': observation_claim, 'intake_run_at_claim': capture_claim,
+            'chronology_status': 'CLAIMS_ONLY_NOT_AUTHENTICATED' if provenance else 'NOT_ESTABLISHED',
+            'as_of_ceiling': AS_OF_CEILING, 'historical_pilot_date': PILOT_DATE,
+            'cross_field_display_check': counterpart, 'market_reference_not_admitted': reference,
+            'open_requirements': flags, 'candidate_eligible': False,
+            'decision': 'NOT_ADMITTED_REQUIREMENTS_OPEN',
+        })
+    return {'title': 'Banking Phase 1 — 192 row evidence assessment',
+            'interpretation': 'Each check is independent. HASH_MATCH proves local bytes match a recorded claim, not issuer authenticity. A NOT_ADMITTED result is not proof the disclosure is false. No qualification, score, routing or engine was run.',
+            'inputs': {str(p): hash_file(root / p) for p in (REVIEW, BACKFILL, INTAKE, MARKET, RELEASE)},
+            'as_of_ceiling': AS_OF_CEILING, 'historical_pilot_date': PILOT_DATE,
+            'windows_store': 'Not available or joined here; 13 close rows per subject are operator-reported, not refuted. MISSING means missing in this joined review only.',
+            'counts': {'rows': len(result), 'local_hash_match': sum(r['local_hash_check']=='HASH_MATCH' for r in result),
+                       'page_in_bounds': sum(r['page_check']=='PAGE_IN_BOUNDS' for r in result),
+                       'reported_numeric_lead': sum(r['value_evidence_state']=='REPORTED_VALUE' for r in result),
+                       'date_claims_present': sum(r['chronology_status']=='CLAIMS_ONLY_NOT_AUTHENTICATED' for r in result),
+                       'market_references_not_admitted': sum(r['market_reference_not_admitted'] is not None for r in result),
+                       'release_named_asset_same_hash_claim': sum(bool(r['release_asset_name_and_hash_claim'] and r['release_asset_name_and_hash_claim']['comparison_to_local']=='SAME_HASH_CLAIM') for r in result),
+                       'release_named_asset_different_hash_claim': sum(bool(r['release_asset_name_and_hash_claim'] and r['release_asset_name_and_hash_claim']['comparison_to_local']=='DIFFERENT_HASH_CLAIM') for r in result),
+                       'not_admitted': sum(not r['candidate_eligible'] for r in result)},
+            'rows': result}
+
+
+def write_outputs(output, data):
+    output.mkdir(parents=True, exist_ok=False)
+    (output / 'assessment.json').write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    cols = ['issuer','quarter','quarter_end_claim','field','value_claim','value_evidence_state','numeric_sanity_check','unit_claim','unit_check','scope_claim','scope_verification','local_hash_check','manifest_hash_check','page_check','source_path','physical_page','source_sha256_actual','publication_date_claim','observation_date_claim','intake_run_at_claim','chronology_status','cross_field_display_check','open_requirements','source_basis_and_limitations','decision']
+    with (output / 'assessment.csv').open('w', encoding='utf-8', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore', lineterminator='\n'); writer.writeheader()
+        for r in data['rows']:
+            row = dict(r); row['open_requirements'] = ' | '.join(r['open_requirements']); writer.writerow(row)
+    # Browser reads only this generated, self-contained file; no server or network.
+    encoded = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+    (output / 'index.html').write_text(PAGE.replace('__DATA__', encoded), encoding='utf-8')
+
+
+PAGE = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banking evidence assessment</title><style>body{font:15px system-ui;max-width:1400px;margin:auto;padding:24px;color:#1b293b}h1{margin-bottom:4px}p{line-height:1.45}select,input{padding:8px;margin:4px;border:1px solid #aab9c9;border-radius:5px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #d8e0e8;text-align:left;padding:8px;vertical-align:top}th{background:#edf2f6}details{min-width:15em}code{overflow-wrap:anywhere}.banner{padding:12px;background:#fff2d6;border-left:4px solid #cb8c05}.wrap{overflow-x:auto}</style><h1>Banking input evidence</h1><p class="banner">Row-level evidence checks, not qualification or scoring. A local hash match is not proof of issuer origin. The Windows close store was not joined. Third-party price references are not admitted.</p><p id="counts"></p><label>Bank <select id="bank"><option value="">All</option></select></label><label>Quarter <select id="quarter"><option value="">All</option></select></label><label>Field <select id="field"><option value="">All</option></select></label><label>Search <input id="search" placeholder="Value, file or issue"></label><p id="shown"></p><div class="wrap"><table><thead><tr><th>Bank / quarter</th><th>Field / lead</th><th>Local source checks</th><th>Open requirements and evidence</th></tr></thead><tbody id="rows"></tbody></table></div><script>const data=__DATA__;const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const rs=data.rows;const bank=document.getElementById('bank'),quarter=document.getElementById('quarter'),field=document.getElementById('field'),search=document.getElementById('search'),shown=document.getElementById('shown'),rows=document.getElementById('rows');for(const [id,key] of [['bank','issuer'],['quarter','quarter'],['field','field']]){const el=document.getElementById(id);[...new Set(rs.map(r=>r[key]))].sort().forEach(v=>{const x=document.createElement('option');x.value=x.textContent=v;el.append(x)});el.onchange=render}document.getElementById('search').oninput=render;document.getElementById('counts').textContent=`${data.counts.rows} rows · ${data.counts.local_hash_match} matching local hash claims · ${data.counts.page_in_bounds} page locators in bounds · ${data.counts.reported_numeric_lead} numeric reported leads · ${data.counts.market_references_not_admitted} third-party market references`;function render(){let list=rs.filter(r=>(!bank.value||r.issuer===bank.value)&&(!quarter.value||r.quarter===quarter.value)&&(!field.value||r.field===field.value)&&JSON.stringify(r).toLowerCase().includes(search.value.toLowerCase()));shown.textContent=`${list.length} rows shown`;rows.innerHTML=list.map(r=>`<tr><td><b>${esc(r.issuer)}</b><br>${esc(r.quarter)}<br>${esc(r.quarter_end_claim)}</td><td><b>${esc(r.field)}</b><br>${esc(r.value_claim)} ${esc(r.unit_claim)}<br>${esc(r.value_evidence_state)}<br>${esc(r.numeric_sanity_check)}</td><td>${esc(r.local_hash_check)}<br>${esc(r.manifest_hash_check)}<br>${esc(r.page_check)}<br><code>${esc(r.source_path)}</code> p${esc(r.physical_page)}</td><td><details><summary>${r.open_requirements.length} open checks</summary><p>${r.open_requirements.map(esc).join('<br>')}</p><p>${esc(r.source_basis_and_limitations)}</p><p>Release asset metadata: ${esc(r.release_asset_name_and_hash_claim?JSON.stringify(r.release_asset_name_and_hash_claim):null)}</p><p>Publication claim: ${esc(r.publication_date_claim)}; observation claim: ${esc(r.observation_date_claim)}; intake run claim: ${esc(r.intake_run_at_claim)}</p><p>Market reference (not admitted): ${esc(r.market_reference_not_admitted?JSON.stringify(r.market_reference_not_admitted):null)}</p></details></td></tr>`).join('')}render();</script></html>'''
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repo', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    args = p.parse_args()
+    data = build(args.repo)
+    write_outputs(args.output, data)
+    print(json.dumps(data['counts'], sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
