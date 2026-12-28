@@ -30,7 +30,7 @@ import { Link } from 'react-router-dom';
 import { fetchCrossSectorData, type CrossSectorData } from '../../api/crossSector';
 import { DataTable } from '../../components/data/DataComponents';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor } from '../../components/ui/Badges';
 
 /** A certified `null` is shown as "unavailable" — never as 0, never invented. */
 function certified(value: number | null | undefined): string {
@@ -65,7 +65,7 @@ export function IntelligenceRankings() {
       <header style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>Rankings</h1>
-          <CertifiedBadge />
+          <CertifiedBadge label={certifiedLabelFor('3.0.0')} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>
           Ordered Comparison framing view — presentation over the existing certified cross-sector

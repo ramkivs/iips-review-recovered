@@ -16,7 +16,7 @@ import { DecisionBadge } from '../../components/decision/DecisionComponents';
 import { EvidenceCard, type EvidenceReference } from '../../components/evidence/EvidenceComponents';
 import { Accordion } from '../../components/interaction/InteractionComponents';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge, FreshnessBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor, FreshnessBadge } from '../../components/ui/Badges';
 
 type SortKey = 'sector' | 'composite' | 'weight';
 
@@ -59,7 +59,7 @@ export function PortfolioWorkspace() {
       <header style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>Portfolio</h1>
-          <CertifiedBadge />
+          <CertifiedBadge label={certifiedLabelFor('3.0.0')} />
           <FreshnessBadge state={provenance.freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>{provenance.dataSource}</p>
