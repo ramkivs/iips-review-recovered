@@ -102,6 +102,13 @@ describe('Invoke-IidOperatorSession.ps1 — the operator session script', () => 
     }
   });
 
+  it('requires an explicit portfolio id for held dispositions instead of assuming Dhan', () => {
+    expect(CODE).toContain("[string]$PortfolioId = '',");
+    expect(CODE).not.toContain("$PortfolioId = 'DHAN_PORTFOLIO'");
+    expect(CODE).toMatch(/if \(\$Command -eq 'holding' -and \[string\]::IsNullOrWhiteSpace\(\$PortfolioId\)\)/);
+    expect(CODE).toContain("'--portfolio', $PortfolioId");
+  });
+
   it('runs only the four documented IID commands', () => {
     expect(CODE).toMatch(/ValidateSet\('readiness', 'mint', 'chain', 'holding'\)/);
     expect(CODE).toContain('iid-readiness.ts');

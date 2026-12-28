@@ -26,7 +26,7 @@
   Issuer id for 'mint' and 'chain'. Defaults to the Infosys issuer in the operator's dataset.
 
 .PARAMETER PortfolioId
-  Portfolio id for 'holding'. Defaults to DHAN_PORTFOLIO.
+  Portfolio id for 'holding'. Required for that command; no portfolio id is assumed.
 
 .PARAMETER Holding
   Holding selector for 'holding': symbol:X | isin:Y | index:N | a bare symbol or ISIN.
@@ -50,7 +50,7 @@
   .\Invoke-IidOperatorSession.ps1 -Command mint -DryRun
 
 .EXAMPLE
-  .\Invoke-IidOperatorSession.ps1 -Command holding -Holding 'isin:INE009A01021' -DryRun
+  .\Invoke-IidOperatorSession.ps1 -Command holding -PortfolioId '<portfolio-id>' -Holding 'isin:INE009A01021' -DryRun
 #>
 [CmdletBinding()]
 param(
@@ -60,7 +60,7 @@ param(
 
   [string]$IssuerId = 'IN:CIN:L85110KA1981PLC013115',
 
-  [string]$PortfolioId = 'DHAN_PORTFOLIO',
+  [string]$PortfolioId = '',
 
   [string]$Holding = 'index:0',
 
@@ -84,6 +84,12 @@ $Tsx = Join-Path $FrontendRoot 'node_modules\tsx\dist\cli.mjs'
 function Write-Step { param([string]$Text) Write-Host $Text -ForegroundColor Cyan }
 function Write-Ok   { param([string]$Text) Write-Host $Text -ForegroundColor Green }
 function Write-Bad  { param([string]$Text) Write-Host $Text -ForegroundColor Red }
+
+# A held disposition must name the portfolio being read. Never fall back to the stale Dhan snapshot.
+if ($Command -eq 'holding' -and [string]::IsNullOrWhiteSpace($PortfolioId)) {
+  Write-Bad 'PortfolioId is required for -Command holding. Pass the exact id from the owner-scoped portfolio list.'
+  exit 2
+}
 
 # --------------------------------------------------------------------------------------------
 # 1. The settings. IIPS_REPORTS_OWNER_PATH and IIPS_OWNER_CONTEXT_PATH are DIFFERENT carriers

@@ -2,9 +2,10 @@
 /**
  * Prepare owner-supplied issuer sector decisions without changing a live roster.
  *
- * This is deliberately a STAGING tool, not an automatic classifier. The repository does not contain
- * sector decisions for the 65-holding portfolio, and company names/NSE master labels are not a
- * classification authority. Supply an owner decision file when you want to apply decisions.
+ * This is deliberately a STAGING tool, not an automatic classifier. Sector decisions are specific
+ * to the supplied roster, whose size and broker provenance may change after a fresh import; company
+ * names/NSE master labels are not a classification authority. Supply an owner decision file when you
+ * want to apply decisions.
  *
  * Input is either an ingestion bundle containing roster.json or an identity source containing
  * eligible-roster.json. With --decisions, the complete input directory is copied to --out and only

@@ -299,10 +299,11 @@ export interface GenerateHoldingDispositionDeps {
 /**
  * What the run could establish about the portfolio's sector references.
  *
- * Published because the sector context is where a governed absence used to be hidden: the owner saw
- * `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector references covered 100 % of
- * measured weight, when 59 of 65 active holdings carry no sector at all. These four numbers — and the
- * denominator the counts used — make the gap visible in the run report itself, not only in prose.
+ * Published because the sector context is where a governed absence used to be hidden: a historical
+ * owner snapshot showed `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector
+ * references covered 100 % of measured weight, when 59 of 65 active holdings had no sector at all.
+ * Those numbers are a historical defect example, not a fixed portfolio scope. The reported counts and
+ * denominator make the gap visible in the run report itself, not only in prose.
  */
 export interface HoldingDispositionSectorContext {
   /** Whether the operator dataset was read for the sector classification. */

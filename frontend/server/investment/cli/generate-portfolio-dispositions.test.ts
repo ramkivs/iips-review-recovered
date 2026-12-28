@@ -19,6 +19,7 @@ import {
   writeM1Dataset,
   writeM1IdentityDir,
 } from '../demo/m1Data';
+import { luhnCheckDigit } from '../../../../iips-platform/src/investment/contracts/ids';
 import { M1_NOW, m1Sources, prepareM1Environment } from '../demo/m1Pipeline';
 import { holdingOf, portfolioView, PORTFOLIO_ID } from '../dispositionTestFixtures';
 import {
@@ -81,6 +82,84 @@ function sourcesWithSecondSecurity() {
     roster: { ...sources.roster, securities: [...sources.roster.securities, secondSecurity] },
     listingMap: { ...sources.listingMap, entries: [...sources.listingMap.entries, secondListing] },
   };
+}
+
+/**
+ * Build valid, distinct synthetic ISINs without using a real issuer roster.
+ *
+ * The ISIN check digit is calculated with the same Luhn primitive used by the identity contract;
+ * these rows are fixtures only and are never used for assessment minting.
+ */
+function syntheticIsin(index: number): string {
+  const body = `IN${String(index).padStart(9, '0')}`;
+  const expanded = [...body]
+    .map((character) => (character >= '0' && character <= '9' ? character : String(character.charCodeAt(0) - 55)))
+    .join('');
+  return `${body}${luhnCheckDigit(expanded)}`;
+}
+
+/**
+ * A portfolio larger than the historical Dhan roster, with every row resolved through the real
+ * identity ladder. Broker labels are opaque provenance on the read-side holding view; they do not
+ * select or limit the batch. The Angel One/Indmoney labels are synthetic here, not a claim that the
+ * pinned write-side importer supports them. No financial dataset is needed because this test uses an
+ * operations adapter.
+ */
+function futureMultiBrokerFixture(count: number) {
+  const base = m1Sources(fixture.identityDir);
+  const issuerTemplate = base.roster.issuers[0]!;
+  const securityTemplate = base.roster.securities[0]!;
+  const listingTemplate = base.listingMap.entries[0]!;
+  const brokers = ['GROWW', 'ANGELONE', 'INDMONEY', 'ZERODHA'] as const;
+  const rows = Array.from({ length: count }, (_, index) => {
+    const isin = syntheticIsin(index);
+    const issuerId = `IN:EQISIN:${isin}`;
+    const securityId = `IN:ISIN:${isin}`;
+    const symbol = `SYNTHETIC${index}`;
+    return {
+      isin,
+      issuerId,
+      securityId,
+      symbol,
+      broker: brokers[index % brokers.length]!,
+      issuer: {
+        ...issuerTemplate,
+        issuerId,
+        legalName: `Synthetic future holding ${index}`,
+        cin: null,
+        equityIsin: isin,
+      },
+      security: { ...securityTemplate, issuerId, securityId, isin },
+      listing: {
+        ...listingTemplate,
+        listingId: `IN:NSE:${symbol}:EQ:EQUITY`,
+        issuerId,
+        securityId,
+        symbol,
+      },
+    };
+  });
+  const sources = {
+    ...base,
+    roster: {
+      ...base.roster,
+      issuers: rows.map((row) => row.issuer),
+      securities: rows.map((row) => row.security),
+    },
+    listingMap: { ...base.listingMap, entries: rows.map((row) => row.listing) },
+  };
+  const holdings = rows.map((row) => holdingOf(row.isin, {
+    symbol: row.symbol,
+    companyId: row.issuerId,
+    sourceBroker: row.broker,
+    weightPercentage: 100 / count,
+  }));
+  const view = {
+    ...portfolioView(holdings, 41),
+    portfolioId: 'pf-future-multi-broker',
+    portfolioName: 'Synthetic future multi-broker portfolio',
+  };
+  return { view, sources };
 }
 
 function viewWith(holdings: ReturnType<typeof holdingOf>[]): ReturnType<typeof portfolioView> {
@@ -266,6 +345,54 @@ describe('portfolio batch argument and orchestration contracts', () => {
     expect(result.report.holdings[0]?.mint.failure?.code).toBe('ISSUER_SECTOR_UNCLASSIFIED');
     expect(result.report.holdings[0]?.disposition.outcome).toBe('SKIPPED');
     expect(dispositionCalls).toBe(1);
+  });
+
+  it('processes every holding of a different multi-broker portfolio without a fixed roster or count cap', async () => {
+    const count = 120;
+    const { view, sources } = futureMultiBrokerFixture(count);
+    const requestedPortfolioIds: string[] = [];
+    const dispositionIndexes: number[] = [];
+    const mintIssuers: string[] = [];
+    const operations: BatchOperations = {
+      disposition: async (request) => {
+        dispositionIndexes.push(request.holdingIndex);
+        return operation({ outcome: 'UNCHANGED', wrote: false });
+      },
+      mint: async (request) => {
+        mintIssuers.push(request.issuerId);
+        return operation();
+      },
+    };
+    const result = await runPortfolioBatch(
+      ['--portfolio', view.portfolioId, '--generated-at', M1_NOW],
+      {
+        ...dependencies(view, operations, sources),
+        loadPortfolioView: async (portfolioId) => {
+          requestedPortfolioIds.push(portfolioId);
+          return view;
+        },
+      },
+    );
+
+    expect(requestedPortfolioIds).toEqual([view.portfolioId]);
+    expect(result.exitCode).toBe(0);
+    expect(result.report.portfolio).toMatchObject({
+      portfolioId: view.portfolioId,
+      revision: 41,
+      holdingsCount: count,
+      activeHoldingsCount: count,
+    });
+    expect(result.report.summary).toMatchObject({
+      total: count,
+      active: count,
+      resolved: count,
+      mintAttempts: 0,
+      dispositionsUnchanged: count,
+      failed: 0,
+    });
+    expect(dispositionIndexes).toEqual(Array.from({ length: count }, (_, index) => index));
+    expect(mintIssuers).toEqual([]);
+    expect(result.report.holdings.map((holding) => holding.index)).toEqual(dispositionIndexes);
   });
 });
 

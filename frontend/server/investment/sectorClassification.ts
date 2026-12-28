@@ -10,11 +10,12 @@
  *   · the DATASET (`fundamentals/types.ts`) types the field as `IssuerSector = SectorName | 'UNCLASSIFIED' | null`,
  *     validated at ingestion against the frozen thirteen-sector vocabulary.
  *
- * Treating the roster's `'UNCLASSIFIED'` as a sector is what produced the defect the owner saw: 59 of 65
- * measured holdings carry no sector at all, yet the block published `countBasedSectorExposure.UNCLASSIFIED =
- * 90.77` and a note claiming sector references covered `100.00%` of measured weight. A governed ABSENCE is
- * not a sector. `coverage/investmentCoverage.ts` says so in as many words, and `execution/inputs.ts` refuses
- * an engine for either absence state.
+ * Treating the roster's `'UNCLASSIFIED'` as a sector produced a historical defect: 59 of 65 measured
+ * holdings in one owner snapshot had no sector at all, yet the block published
+ * `countBasedSectorExposure.UNCLASSIFIED = 90.77` and a note claiming sector references covered `100.00%`
+ * of measured weight. That snapshot is not a fixed future roster. A governed ABSENCE is not a sector.
+ * `coverage/investmentCoverage.ts` says so in as many words, and `execution/inputs.ts` refuses an engine
+ * for either absence state.
  *
  * THE RULE, in one place:
  *

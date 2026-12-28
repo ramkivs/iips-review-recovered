@@ -12,7 +12,8 @@
   they are not in the default managed-startup locations.
 
 .EXAMPLE
-  .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId DHAN_PORTFOLIO -DryRun
+  # Use the exact portfolio id returned by the owner-scoped portfolio list; do not assume a Dhan id.
+  .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId '<portfolio-id>' -DryRun
 
 .EXAMPLE
   .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId OTHER_PORTFOLIO `

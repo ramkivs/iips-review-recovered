@@ -6,9 +6,11 @@
  *     [--data-root <dir>] [--db <path>] [--owner-carrier <path>] \
  *     [--as-of <YYYY-MM-DD>] [--generated-at <iso>] [--dry-run] [--out <file>]
  *
- * The portfolio is read ONCE through the same-host IPC channel used by the application. That one
- * snapshot is used for identity resolution and for every disposition in the batch. For each ACTIVE,
- * RESOLVED holding the command tries the existing held-disposition producer. If that producer says
+ * The portfolio is read ONCE through the same-host IPC channel used by the application. The caller's
+ * portfolio id, the returned revision, and the holding count all come from that snapshot; no Dhan roster,
+ * 65-row portfolio, or 55-issuer pack is a fixed scope. That one snapshot is used for identity resolution
+ * and for every disposition in the batch. For each ACTIVE, RESOLVED holding the command tries the existing
+ * held-disposition producer. If that producer says
  * the issuer assessment is absent (or the store does not exist yet), it invokes the existing IID-3
  * mint producer for that issuer, then retries the disposition once. Existing assessments are not
  * re-minted merely because the batch is running.

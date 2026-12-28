@@ -103,9 +103,10 @@ function round2(value: number): number {
  * This predicate matters because the block below publishes sector EXPOSURE and sector COVERAGE. Counting an
  * absence state as a known sector does not merely add a row: it moves the denominator, so every holding that
  * carries no sector at all is published as if it did, and the coverage figure claims a completeness the
- * portfolio does not have. On the owner's live portfolio 59 of 65 active holdings carry no sector, and the
- * block reported `sectorMeasuredWeightPct = 100` — "sector references cover 100.00% of measured weight" —
- * with `countBasedSectorExposure.UNCLASSIFIED = 90.77` as if `UNCLASSIFIED` were a sector.
+ * portfolio does not have. A historical owner snapshot had 59 of 65 active holdings without a sector,
+ * and the block reported `sectorMeasuredWeightPct = 100` — "sector references cover 100.00% of measured
+ * weight" — with `countBasedSectorExposure.UNCLASSIFIED = 90.77` as if `UNCLASSIFIED` were a sector.
+ * That example is evidence of the defect, not a fixed portfolio size or roster.
  *
  * So the two governed absence states are excluded here, exactly as the rest of the platform excludes them,
  * and a POSITIVE sector is admitted only when it passes the canonical `isSectorName` check. The count-based
