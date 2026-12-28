@@ -34,3 +34,5 @@ A separate common BSE snapshot reference dated 2026-12-11 is linked to all 16 qu
 Eleven issuer-hosted share-count component leads are shown on selected BVPS rows. They are not proven denominators. See `../PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md`.
 
 For a fail-closed, review-only way to acquire and compare the 14 NSE candidate attachment bodies on a network-enabled machine, see `../PHASE-1-PROVENANCE-RECEIPTS.md`. This tool does not authenticate filing links or past capture.
+
+Operator-supplied NSE receipt claims now link to 69 rows; see `../PHASE-1-NSE-RECEIPTS-REVIEW.md`. Their remote bytes and clock are not independently verified, and no admission gate changes.

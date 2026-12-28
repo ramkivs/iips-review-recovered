@@ -8,7 +8,8 @@
     "handoff/banking-v3-blueprint/PHASE-1-THIRD-PARTY-MARKET-LEADS.json": "f0e2e39c86265204a29e83918b186ec59756d1f34cf216a4ffb2bf17ca4919b8",
     "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/release-manifest.json": "c093f7afbdf0362373c050f149ffc7db0a467169bb3c88ba78024b9583f50e78",
     "handoff/banking-v3-blueprint/PHASE-1-ICICI-EXCHANGE-TEXT-CORROBORATION.json": "a8cb6ee2d7cde9729951a10754819d81a83514c60ebf4590a9fd31d761605878",
-    "handoff/banking-v3-blueprint/PHASE-1-MULTIBANK-SOURCE-CORROBORATION.json": "7bb6ae84029e3557d13a011a0563d02b9a61ea788bd82f1e2ab157d40be28c04"
+    "handoff/banking-v3-blueprint/PHASE-1-MULTIBANK-SOURCE-CORROBORATION.json": "7bb6ae84029e3557d13a011a0563d02b9a61ea788bd82f1e2ab157d40be28c04",
+    "handoff/banking-v3-blueprint/PHASE-1-NSE-SOURCE-RECEIPTS-CLAIMS.json": "3227099f03665a5f1079f9673bc2e5252c756e2870f38a02f8f3bb418a30f3a2"
   },
   "as_of_ceiling": "2026-12-24",
   "historical_pilot_date": "2026-12-13",
@@ -30,6 +31,7 @@
     "bse_references_not_admitted": 4,
     "bse_common_snapshot_row_links": 16,
     "issuer_share_count_leads": 11,
+    "operator_receipt_row_links": 69,
     "release_named_asset_same_hash_claim": 71,
     "release_named_asset_different_hash_claim": 92,
     "not_admitted": 192
@@ -65,6 +67,20 @@
         "release_sha256_claim": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -193,6 +209,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -292,6 +309,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -386,6 +417,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -485,6 +517,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -567,6 +613,20 @@
         "release_sha256_claim": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -667,6 +727,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -761,6 +835,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -931,6 +1006,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1030,6 +1119,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1128,6 +1231,20 @@
         "release_sha256_claim": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -1229,6 +1346,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/AUBANK_25072026133942_Investor_Presentation_Submission.pdf",
+        "operator_claimed_remote_sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+        "operator_claimed_remote_size": 4711259,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:55.468865+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1329,6 +1460,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1429,6 +1561,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1525,6 +1658,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -1603,6 +1737,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -1701,6 +1836,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -1784,6 +1920,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -1867,6 +2004,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -1945,6 +2083,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2115,6 +2254,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2198,6 +2338,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2281,6 +2422,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2365,6 +2507,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2449,6 +2592,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -2550,6 +2694,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -2650,6 +2795,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -2743,6 +2889,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -2842,6 +2989,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -2925,6 +3073,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3024,6 +3173,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -3102,6 +3252,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -3272,6 +3423,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3372,6 +3524,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3471,6 +3624,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3571,6 +3725,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3670,6 +3825,20 @@
         "release_sha256_claim": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -3789,6 +3958,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026162647_BM_Outcome.pdf",
+        "operator_claimed_remote_sha256": "9bb13c6d9701842dceb08828339bd2185256a1e965c144967e8c0fe7f66071e2",
+        "operator_claimed_remote_size": 6916752,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:52.651436+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -3888,6 +4071,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -3966,6 +4163,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "AU_SFB",
@@ -4064,6 +4262,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4146,6 +4358,20 @@
         "release_sha256_claim": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -4230,6 +4456,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4309,6 +4549,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4546,6 +4787,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4630,6 +4885,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4712,6 +4981,20 @@
         "release_sha256_claim": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -4797,6 +5080,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SUMIT1_27042026163933_Investor_Presentation_Disclosure.pdf",
+        "operator_claimed_remote_sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+        "operator_claimed_remote_size": 5204182,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:54.288039+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4881,6 +5178,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -4964,6 +5262,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -5062,6 +5361,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5145,6 +5445,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5228,6 +5529,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5311,6 +5613,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -5408,6 +5711,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5486,6 +5790,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5656,6 +5961,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5740,6 +6046,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -5837,6 +6144,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -5920,6 +6228,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6003,6 +6312,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6108,6 +6418,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -6201,6 +6512,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6284,6 +6596,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6367,6 +6680,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6445,6 +6759,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -6542,6 +6857,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6620,6 +6936,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6790,6 +7107,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -6868,6 +7186,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -6965,6 +7284,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7048,6 +7368,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7131,6 +7452,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7214,6 +7536,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7292,6 +7615,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7375,6 +7699,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7458,6 +7783,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7536,6 +7862,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7620,6 +7947,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7698,6 +8026,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7868,6 +8197,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -7947,6 +8277,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8030,6 +8361,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8113,6 +8445,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8195,6 +8528,20 @@
         "release_sha256_claim": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -8317,6 +8664,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -8410,6 +8771,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8492,6 +8854,20 @@
         "release_sha256_claim": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -8576,6 +8952,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8654,6 +9044,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -8751,6 +9142,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -8829,6 +9234,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -9066,6 +9472,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -9145,6 +9565,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "HDFC_Bank",
@@ -9242,6 +9663,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -9325,6 +9760,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+        "operator_claimed_remote_sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+        "operator_claimed_remote_size": 253980,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:42.510698+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -9407,6 +9856,20 @@
         "release_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
@@ -9536,6 +9999,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -9635,6 +10112,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -9717,6 +10208,20 @@
         "release_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -9817,6 +10322,20 @@
         "release_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
@@ -9922,6 +10441,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -10004,6 +10524,20 @@
         "release_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -10099,6 +10633,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -10269,6 +10804,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q1FY27",
@@ -10373,6 +10922,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -10455,6 +11005,20 @@
         "release_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
@@ -10560,6 +11124,20 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18072026163744_NSEBSE_InvestorPresentation.pdf",
+        "operator_claimed_remote_sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+        "operator_claimed_remote_size": 1145977,
+        "remote_hash_claim_matches_verified_local": false,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.373610+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q1FY27",
@@ -10664,6 +11242,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -10793,6 +11372,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -10897,6 +11477,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11001,6 +11582,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11106,6 +11688,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11210,6 +11793,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -11293,6 +11877,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11393,6 +11978,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -11563,6 +12149,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11667,6 +12254,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -11750,6 +12338,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11854,6 +12443,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": {
         "issuer": "ICICI_Bank",
         "quarter": "Q2FY27",
@@ -11958,6 +12548,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12044,6 +12635,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12127,6 +12719,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12210,6 +12803,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12294,6 +12888,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12377,6 +12972,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12460,6 +13056,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12539,6 +13136,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12709,6 +13307,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12793,6 +13392,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12876,6 +13476,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -12959,6 +13560,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13042,6 +13644,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -13166,6 +13769,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13249,6 +13853,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13332,6 +13937,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13416,6 +14022,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -13515,6 +14122,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13598,6 +14206,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13676,6 +14285,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -13913,6 +14523,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -14013,6 +14624,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -14096,6 +14708,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -14196,6 +14809,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "ICICI_Bank",
@@ -14293,6 +14907,20 @@
         "release_sha256_claim": "8273b62fa3a9dfd13e290e738a2863640737d0ac6a2ca85cbe4f28d2ac5a9920",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026134346_FR.pdf",
+        "operator_claimed_remote_sha256": "8273b62fa3a9dfd13e290e738a2863640737d0ac6a2ca85cbe4f28d2ac5a9920",
+        "operator_claimed_remote_size": 10761160,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:46.689543+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -14397,6 +15025,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -14495,6 +15137,20 @@
         "release_sha256_claim": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -14595,6 +15251,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -14677,6 +15347,20 @@
         "release_sha256_claim": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -14777,6 +15461,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -14876,6 +15574,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -14970,6 +15682,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -15140,6 +15853,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -15238,6 +15965,20 @@
         "release_sha256_claim": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -15338,6 +16079,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -15437,6 +16192,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_07082026135619_Presentation.pdf",
+        "operator_claimed_remote_sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+        "operator_claimed_remote_size": 1982600,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:48.822079+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -15535,6 +16304,20 @@
         "release_sha256_claim": "1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf",
+        "operator_claimed_remote_sha256": "1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e",
+        "operator_claimed_remote_size": 5179396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:49.491691+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -15639,6 +16422,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -15737,6 +16534,20 @@
         "release_sha256_claim": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -15837,6 +16648,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -15920,6 +16745,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -16002,6 +16841,20 @@
         "release_sha256_claim": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -16102,6 +16955,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -16196,6 +17063,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -16366,6 +17234,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -16464,6 +17346,20 @@
         "release_sha256_claim": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -16564,6 +17460,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -16663,6 +17573,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+        "operator_claimed_remote_sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+        "operator_claimed_remote_size": 1933396,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:51.142092+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -16745,6 +17669,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -16848,6 +17773,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -16932,6 +17858,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17015,6 +17942,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17099,6 +18027,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17182,6 +18111,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17265,6 +18195,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17343,6 +18274,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17513,6 +18445,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17597,6 +18530,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17680,6 +18614,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17763,6 +18698,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -17845,6 +18781,20 @@
         "release_sha256_claim": "7c29c7c5be633b14b0ebbf829a718d3091e65fded6ef16b854da6b480b0fb1bf",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026140049_Results_Q4_080526.pdf",
+        "operator_claimed_remote_sha256": "7c29c7c5be633b14b0ebbf829a718d3091e65fded6ef16b854da6b480b0fb1bf",
+        "operator_claimed_remote_size": 4910341,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:43.916191+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
@@ -17949,6 +18899,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -18047,6 +19011,20 @@
         "release_sha256_claim": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -18147,6 +19125,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -18229,6 +19221,20 @@
         "release_sha256_claim": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -18329,6 +19335,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -18428,6 +19448,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -18522,6 +19556,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "operator_nse_receipt_claim": null,
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -18759,6 +19794,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
         "issuer": "SBI",
@@ -18857,6 +19906,20 @@
         "release_sha256_claim": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": {
@@ -18957,6 +20020,20 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
+      },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,
       "pdf_error": null,
@@ -19039,6 +20116,20 @@
         "release_sha256_claim": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
+      },
+      "operator_nse_receipt_claim": {
+        "candidate_url": "https://nsearchives.nseindia.com/corporate/SBIN_08052026142836_Presentation.pdf",
+        "operator_claimed_remote_sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+        "operator_claimed_remote_size": 2151900,
+        "remote_hash_claim_matches_verified_local": true,
+        "operator_clock_utc_claim": "2026-12-28T20:23:45.958872+00:00",
+        "clock_claim_after_review_date": true,
+        "clock_claim_after_pilot_date": true,
+        "clock_claim_after_study_ceiling": true,
+        "remote_bytes_provided": false,
+        "capture_time_trusted": false,
+        "filing_attachment_link_verified": false,
+        "limitations": "Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified."
       },
       "exchange_text_corroboration": null,
       "multibank_source_corroboration": null,

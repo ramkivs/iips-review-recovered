@@ -71,8 +71,13 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['release_named_asset_same_hash_claim'], 71)
         self.assertEqual(data['counts']['release_named_asset_different_hash_claim'], 92)
         self.assertEqual(data['counts']['market_references_not_admitted'], 16)
+        self.assertEqual(data['counts']['operator_receipt_row_links'], 69)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
+        receipt = rows['SBI','Q1FY27','roe']['operator_nse_receipt_claim']
+        self.assertTrue(receipt['remote_hash_claim_matches_verified_local'])
+        self.assertTrue(receipt['clock_claim_after_review_date'])
+        self.assertFalse(receipt['filing_attachment_link_verified'])
         self.assertEqual(rows['SBI','Q2FY27','roe']['value_evidence_state'], 'MISSING')
         self.assertEqual(rows['HDFC_Bank','Q2FY27','bookValuePerShare']['value_claim'], '379')
         self.assertIsNone(rows['AU_SFB','Q2FY27','cet1']['source_sha256_actual'])
