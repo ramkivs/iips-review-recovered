@@ -106,7 +106,21 @@ def reference(store, subject, rel, expected):
             'sha256': hashlib.sha256(data).hexdigest()}
 
 
-def proposed(store):
+def baseline_reference(backup, subject):
+    out = SUBJECTS[subject][1]
+    path = checked(backup, out + '/card.json')
+    raw = path.read_bytes()
+    if len(raw) > MAX_JSON:
+        raise ValueError('baseline card too large: ' + subject)
+    card = json.loads(raw.decode('utf-8-sig'))
+    if not isinstance(card, dict) or card.get('subject') != subject or not isinstance(card.get('operator_claims'), list) or any(not isinstance(x, dict) for x in card['operator_claims']):
+        raise ValueError('invalid baseline claims: ' + subject)
+    return {'path': out + '/card.json', 'sha256': hashlib.sha256(raw).hexdigest(),
+            'operator_claims_as_recorded': card['operator_claims'],
+            'meaning': 'Historical baseline claims retained as recorded, not new evidence or a second current claim.'}
+
+
+def proposed(store, backup=None):
     draft = read_json(checked(store, DRAFT))
     if not isinstance(draft, list) or any(not isinstance(x, dict) for x in draft):
         raise ValueError('unexpected original draft')
@@ -127,16 +141,24 @@ def proposed(store):
             raise ValueError('original already contains operator_card_reference; review required')
         item['operator_card_reference'] = {'path': refs[subject]['path'], 'sha256': refs[subject]['sha256'],
                                            'locator_as_recorded': refs[subject]['locator']}
+        if backup is not None:
+            item['baseline_card_provenance'] = baseline_reference(backup, subject)
         result.append(item)
     for subject in ('ICICI_Bank', 'APOLLOHOSP'):
         ref = refs[subject]
-        result.append({'subject': subject, 'area': 'bvps_reported_value', 'value': ref['value'],
+        item = {'subject': subject, 'area': 'bvps_reported_value', 'value': ref['value'],
                        'tier': 'operator_supplied_claim', 'status': 'operator_recorded_not_independently_verified',
                        'denominator_gap_action': 'keep_open (bvps_equity_denominator_proof)',
                        'operator_card_reference': {'path': ref['path'], 'sha256': ref['sha256'],
-                                                   'locator_as_recorded': ref['locator']}})
-    result.append({'subject': 'SBI', 'area': 'bvps_reported_value', 'status': 'UNRESOLVED_GAP',
-                   'origin': 'operator-directed context; baseline marker not verified'})
+                                                   'locator_as_recorded': ref['locator']}}
+        if backup is not None:
+            item['baseline_card_provenance'] = baseline_reference(backup, subject)
+        result.append(item)
+    item = {'subject': 'SBI', 'area': 'bvps_reported_value', 'status': 'UNRESOLVED_GAP',
+            'origin': 'operator-directed context; baseline marker not verified'}
+    if backup is not None:
+        item['baseline_card_provenance'] = baseline_reference(backup, 'SBI')
+    result.append(item)
     return result, refs
 
 
@@ -162,7 +184,7 @@ def expected_files():
     return sorted(paths)
 
 
-def verify(bundle):
+def verify(bundle, allow_legacy=False):
     if bundle.is_symlink() or not bundle.is_dir():
         raise ValueError('bundle missing or unsafe')
     manifest = read_json(checked(bundle, MANIFEST))
@@ -183,9 +205,12 @@ def verify(bundle):
     for rel, sha in EVALUATORS.values():
         if digest(checked(bundle, 'backup/' + rel)) != sha:
             raise ValueError('unexpected evaluator: ' + rel)
-    proposal, refs = proposed(bundle / 'store')
-    if read_json(checked(bundle, PROPOSAL)) != proposal:
-        raise ValueError('proposal differs from preserved originals and cards')
+    proposal, refs = proposed(bundle / 'store', bundle / 'backup')
+    recorded_proposal = read_json(checked(bundle, PROPOSAL))
+    if recorded_proposal != proposal:
+        legacy, _ = proposed(bundle / 'store')
+        if not allow_legacy or recorded_proposal != legacy:
+            raise ValueError('proposal differs from preserved originals and cards')
     for subject, (_, out, _, _) in SUBJECTS.items():
         if summary(read_json(checked(bundle, 'backup/' + out + '/card.json')))['subject'] != subject:
             raise ValueError('baseline subject mismatch: ' + subject)
@@ -222,7 +247,7 @@ def prepare(store, backup, dest):
         raise ValueError('backup DB WAL/SHM/journal exists')
     if digest(db) != DB_HASH:
         raise ValueError('backup DB differs from reviewed snapshot')
-    proposal, _ = proposed(store)
+    proposal, _ = proposed(store, backup)
     source_map = {'backup/db/research.db': db, 'store/' + DRAFT: checked(store, DRAFT)}
     for rel, expected in EVALUATORS.values():
         path = checked(backup, rel)
@@ -385,6 +410,7 @@ def evaluate(bundle, report_path, store, backup):
     report = {'scope': 'Evaluation on a temporary database copy only; no full rebuild, restore or live integration.',
               'limitations': ['Exact evaluator bytes are pinned; subprocesses are not OS sandboxed.',
                 'Bundle manifest checks byte consistency, not source authenticity.',
+                'Historical baseline claims are retained in the proposal, but differing locators remain absent from generated cards and fail the strict card check.',
                 'Operator claims and locators are not evidence authentication; denominator proof remains open.',
                 'SBI UNRESOLVED_GAP is operator context; the baseline marker was not verified.',
                 'IHCL is outside BVPS scope; evaluation append rows mean database bytes are not idempotent.',
@@ -427,9 +453,12 @@ def evaluate(bundle, report_path, store, backup):
             old_gaps = Counter(baseline['gaps'])
             if rel and claim_ok:
                 old_gaps = Counter({k: v for k, v in old_gaps.items() if not (json.loads(k).get('area') == 'bvps_reported_value' and json.loads(k).get('status') == 'not_evidenced')})
+            provenance = by_subject.get(subject, {}).get('baseline_card_provenance')
+            provenance_claims = Counter(json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':'), default=str) for x in provenance['operator_claims_as_recorded']) if provenance else None
             checks = {'subject_matches': baseline['subject'] == subject and first['subject'] == subject, 'reference_claim_matches': claim_ok,
                       'identity_unchanged': baseline['identity'] == first['identity'], 'close_lineage_unchanged': baseline['closes'] == first['closes'],
                       'prior_claims_preserved': not bool(baseline['claims'] - first['claims']),
+                      'prior_claims_retained_in_proposal': provenance_claims == baseline['claims'] if provenance_claims is not None else None,
                       'prior_gaps_preserved_except_claim_gap': not bool(old_gaps - first['gaps']),
                       'denominator_gap_open': denominator, 'second_run_semantically_identical': first == second}
             ok = all(v is not False for v in checks.values())
@@ -484,11 +513,29 @@ def run_all(store, backup, destination, acknowledged):
     return evaluation_code
 
 
+
+def upgrade_and_evaluate(bundle, destination, report, store, backup):
+    """Preserve exact baseline claims in a new proposal; never mutate old bundle."""
+    new_destination(destination, (bundle, store, backup))
+    if report.exists() or report.is_symlink() or not report.parent.is_dir():
+        raise ValueError('report must be a new file in an existing directory')
+    if any(not disjoint(report, root) for root in (bundle, destination, store, backup)):
+        raise ValueError('report must be separate from source, destination, store and backup')
+    verify(bundle, allow_legacy=True)
+    before = digest(checked(bundle, MANIFEST))
+    prepare(bundle / 'store', bundle / 'backup', destination)
+    verify(bundle, allow_legacy=True)
+    if digest(checked(bundle, MANIFEST)) != before:
+        raise ValueError('source bundle changed during upgrade')
+    return evaluate(destination, report, store, backup)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--store', type=Path, default=Path(r'G:\iips-research'))
     parser.add_argument('--backup', type=Path, default=Path(r'G:\iips-research-backup-20261228-115442'))
     sub = parser.add_subparsers(dest='action', required=True)
+    a = sub.add_parser('upgrade-evaluate'); a.add_argument('--bundle', type=Path, required=True); a.add_argument('--destination', type=Path, required=True); a.add_argument('--report', type=Path, required=True)
     a = sub.add_parser('run'); a.add_argument('--workspace', type=Path, required=True); a.add_argument('--ack-quiescent', action='store_true')
     a = sub.add_parser('snapshot'); a.add_argument('--bundle', type=Path, required=True); a.add_argument('--ack-quiescent', action='store_true')
     a = sub.add_parser('snapshot-verify'); a.add_argument('--bundle', type=Path, required=True)
@@ -509,7 +556,12 @@ def main():
         bundle = args.bundle.resolve()
         if not disjoint(bundle, store) or not disjoint(bundle, backup):
             raise ValueError('bundle must be outside and separate from store and backup')
-        if args.action == 'snapshot':
+        if args.action == 'upgrade-evaluate':
+            code = upgrade_and_evaluate(bundle, args.destination.resolve(), args.report.resolve(), store, backup)
+            print('Upgraded proposal:', args.destination, '| report:', args.report, '| exit:', code)
+            print('Historical claims are retained in the proposal; differing generated-card locators still fail.')
+            return code
+        elif args.action == 'snapshot':
             print('Quiescent file-tree snapshot:', bundle, '| files:', snapshot_store(store, backup, bundle, args.ack_quiescent))
         elif args.action == 'snapshot-verify':
             snapshot_verify(bundle); print('File-tree snapshot bytes verified:', bundle)
