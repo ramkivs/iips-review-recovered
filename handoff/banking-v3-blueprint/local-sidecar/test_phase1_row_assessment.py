@@ -59,7 +59,7 @@ class AssessmentTests(unittest.TestCase):
         data = a.build(root)
         self.assertEqual(data['counts']['rows'], 192)
         self.assertEqual(data['counts']['exchange_text_corroborated_leads'], 14)
-        self.assertEqual(data['counts']['multibank_text_corroborated_leads'], 62)
+        self.assertEqual(data['counts']['multibank_text_corroborated_leads'], 65)
         self.assertEqual(data['counts']['numeric_token_present'], 162)
         self.assertEqual(data['counts']['numeric_token_not_extracted'], 1)
         self.assertEqual(data['counts']['source_text_scope_established'], 16)
@@ -85,6 +85,17 @@ class AssessmentTests(unittest.TestCase):
                 self.assertEqual(gates['basis_comparability'], 'PASS')
                 self.assertEqual(gates['cross_field'], 'PASS')
                 self.assertEqual(gates['filing_to_local_bytes'], 'NOT_ESTABLISHED')
+        for quarter, value in [('Q3FY26','255'), ('Q4FY26','267'), ('Q1FY27','279'), ('Q2FY27','290')]:
+            bvps = rows['AU_SFB',quarter,'bookValuePerShare']
+            self.assertEqual(bvps['value_claim'], value)
+            self.assertEqual(bvps['admission_gates']['quarter_end'], 'PASS')
+            self.assertEqual(bvps['admission_gates']['basis_comparability'], 'NOT_ESTABLISHED')
+            self.assertEqual(bvps['admission_gates']['filing_to_local_bytes'], 'NOT_ESTABLISHED')
+            self.assertFalse(bvps['candidate_eligible'])
+            from pypdf import PdfReader
+            text = PdfReader(root / bvps['source_path']).pages[bvps['physical_page']-1].extract_text()
+            self.assertIn('BVPS / EPS', text)
+            self.assertIn('₹'+value, text)
         au = rows['AU_SFB','Q2FY27','car']
         self.assertEqual(au['page_numeric_token_check']['status'], 'NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE')
         self.assertIn('INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED', au['open_requirements'])
