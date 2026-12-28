@@ -18,3 +18,9 @@ PYTHONPATH=handoff/banking-v3-blueprint/local-sidecar python -m unittest discove
 ```
 
 The output directory must not already exist; this avoids overwriting an earlier review. Only the financial and market observations present in the review are assessed; the four-bank, four-quarter coverage here does not constitute approval of four comparable quarters or proof of the required distinct archetypes. No scoring, routing, adapters, qualification gates or Phase 2 data are changed.
+
+## ICICI exchange-text cross-check and date warning
+
+Fourteen ICICI Q1/Q2 leads have additional, row-specific semantic corroboration against an exchange-hosted presentation. See `../PHASE-1-ICICI-EXCHANGE-TEXT-REVIEW.md` and the expandable row details. This verifies neither the exchange PDF's bytes nor an attachment-to-local-hash join. It resolves some reported labels, periods and bases, not overall eligibility.
+
+The review date is **2026-12-13**, whereas the supplied 2026-12-24 study ceiling is still in the future. Intake run claims after the review date are explicitly flagged and cannot establish completed past captures; the later-dated release claims likewise require independent date reconciliation. Earlier statements treating December 24 or 28 as already elapsed should not be relied on. The pilot date is a calendar date and does not by itself establish an intraday cutoff.

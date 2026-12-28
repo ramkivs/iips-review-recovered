@@ -6,7 +6,8 @@
     "handoff/banking-v3-blueprint/PHASE-2-ORIGINAL-25-PROVENANCE-BACKFILL.csv": "053eeb89baca223df01d1e4d690aa52fbf8611cb947c4a1bbbf9db4f18c5ea17",
     "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv": "4a26e2b4cc91f80c121f8e5c084487eafd37b7226db8ae62967f63a51674e54a",
     "handoff/banking-v3-blueprint/PHASE-1-THIRD-PARTY-MARKET-LEADS.json": "f0e2e39c86265204a29e83918b186ec59756d1f34cf216a4ffb2bf17ca4919b8",
-    "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/release-manifest.json": "c093f7afbdf0362373c050f149ffc7db0a467169bb3c88ba78024b9583f50e78"
+    "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/release-manifest.json": "c093f7afbdf0362373c050f149ffc7db0a467169bb3c88ba78024b9583f50e78",
+    "handoff/banking-v3-blueprint/PHASE-1-ICICI-EXCHANGE-TEXT-CORROBORATION.json": "7fe48bb71f48002a7863aacd5144e6b7d402ccb615b0e266fbd1fec191d7e2ac"
   },
   "as_of_ceiling": "2026-12-24",
   "historical_pilot_date": "2026-12-13",
@@ -17,6 +18,8 @@
     "page_in_bounds": 172,
     "reported_numeric_lead": 160,
     "date_claims_present": 23,
+    "exchange_text_corroborated_leads": 14,
+    "future_intake_run_claims": 172,
     "market_references_not_admitted": 16,
     "release_named_asset_same_hash_claim": 71,
     "release_named_asset_different_hash_claim": 92,
@@ -50,6 +53,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported BVPS in rupees; share class and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -67,7 +71,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -99,6 +104,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported CAR. Note 10 on physical p6 references RBI capital directions. Precise RWA and profit-treatment compatibility remains open.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -116,7 +122,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -148,6 +155,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Issuer CASA ratio; rounded as presented; denominator compatibility open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -165,7 +173,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -192,6 +201,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
       "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
@@ -244,6 +254,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Cost-to-income excluding guarantee premium / CGFMU; comparability to unadjusted expenses-income is open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -261,7 +272,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -293,6 +305,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported GNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -310,7 +323,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -342,6 +356,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported gross advances YoY, distinct from gross loan portfolio growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -359,7 +374,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -386,6 +402,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -456,6 +473,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NIM, daily average interest-earning assets including off-book; annualisation and compatibility with other banks require review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -473,7 +491,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -505,6 +524,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -522,7 +542,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -554,6 +575,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised return on assets; average total assets based on monthly averages.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -571,7 +593,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -603,6 +626,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROE; denominator definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -620,7 +644,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -652,6 +677,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported BVPS in rupees; share class and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -669,7 +695,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -701,6 +728,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported CAR. Visually read; note 13 on p7 says intangible assets are deducted for CAR and net-worth computation from 30 September 2026. Precise RWA and profit-treatment compatibility remains open.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -718,7 +746,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -750,6 +779,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Issuer CASA ratio; rounded as presented; denominator compatibility open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -767,7 +797,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -794,6 +825,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
       "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
@@ -846,6 +878,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Cost-to-income excluding guarantee premium / CGFMU; comparability to unadjusted expenses-income is open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -863,7 +896,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -895,6 +929,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported GNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -912,7 +947,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -944,6 +980,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported gross advances YoY, distinct from gross loan portfolio growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -961,7 +998,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -988,6 +1026,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1058,6 +1097,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NIM, daily average interest-earning assets including off-book; annualisation and compatibility with other banks require review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1075,7 +1115,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1107,6 +1148,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1124,7 +1166,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1156,6 +1199,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised return on assets; average total assets based on monthly averages.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1173,7 +1217,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1205,6 +1250,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROE; denominator definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1222,7 +1268,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1254,6 +1301,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported BVPS in rupees; share class and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1271,7 +1319,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1303,6 +1352,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported CAR. Note 11 on physical p8 references RBI capital directions. Precise RWA and profit-treatment compatibility remains open.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1320,7 +1370,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1352,6 +1403,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Says CASA ratio remained stable at approximately 29%; approximation cannot be turned into exact reported figure.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1370,7 +1422,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1397,6 +1450,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
       "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
@@ -1449,6 +1503,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Chart reports 59.7%, with separate 0.6 percentage-point exceptional labour-code impact; do not silently add or remove it.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -1466,7 +1521,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1498,6 +1554,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported GNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1515,7 +1572,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1547,6 +1605,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Claimed results page does not report the requested YoY gross-advances growth; presentation loan portfolio 19.3% is not established as gross advances. No arithmetic or substitution.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1566,7 +1625,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1593,6 +1653,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1663,6 +1724,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NIM, daily average interest-earning assets including off-book; annualisation and compatibility with other banks require review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1680,7 +1742,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1712,6 +1775,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1729,7 +1793,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1761,6 +1826,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised return on assets; average total assets based on monthly averages.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1778,7 +1844,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1810,6 +1877,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROE; denominator definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1827,7 +1895,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1859,6 +1928,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported BVPS in rupees; share class and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1876,7 +1946,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1908,6 +1979,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported CAR. Notes 14–15 on physical p9: proposed dividend effect considered; references RBI capital directions. Precise RWA and profit-treatment compatibility remains open.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -1925,7 +1997,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -1957,6 +2030,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Issuer CASA ratio; rounded as presented; denominator compatibility open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -1974,7 +2048,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2001,6 +2076,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Explicit CET I ratio in issuer-hosted Pillar 3 Table DF-2; no Tier I substitution. Web-parsed text only: raw PDF SHA-256 and physical page unverified; publication, capture, scope, profit/dividend treatment and as-of remain open.",
       "review_source": "PHASE-1-AU-PILLAR3-SOURCED.json",
@@ -2053,6 +2129,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Cost-to-income excluding guarantee premium / CGFMU; comparability to unadjusted expenses-income is open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2070,7 +2147,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2102,6 +2180,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported GNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2119,7 +2198,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2151,6 +2231,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported gross advances YoY, distinct from gross loan portfolio growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2168,7 +2249,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2195,6 +2277,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2265,6 +2348,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NIM, daily average interest-earning assets including off-book; annualisation and compatibility with other banks require review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2282,7 +2366,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2314,6 +2399,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported NNPA; denominator and scope compatibility require review.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2331,7 +2417,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2363,6 +2450,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised return on assets; average total assets based on monthly averages.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2380,7 +2468,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2412,6 +2501,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROE; denominator definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2429,7 +2519,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2461,6 +2552,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Chart explicitly labels standalone book value per share, shown in integer rupees; exact share class, equity components, precision and historical availability unproven. Pre-Q2 Sep 2025 chart values adjusted for bonus issuance. Do not mix standalone and consolidated. Standalone reported net worth, paid-up equity capital and face value are separately transcribed in supplemental review; no equivalence to chart numerator or denominator is asserted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2478,7 +2570,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2510,6 +2603,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CAR as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2527,7 +2621,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2559,6 +2654,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone balance sheet mix labels CASA ratio at Jun 2026 32%, integer displayed; denominator and as-of checks remain open.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2576,7 +2672,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2608,6 +2705,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2625,7 +2723,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2657,6 +2756,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone core cost-to-income, not necessarily the unadjusted expense/income definition.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -2674,7 +2774,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2706,6 +2807,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone gross NPA; Q1FY27 results page identifies gross-advances denominator.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -2723,7 +2825,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2755,6 +2858,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported end-of-period gross advances YoY; not average advances or AUM.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2772,7 +2876,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2799,6 +2904,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2869,6 +2975,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone presentation NIM (IEA); charts show one decimal for Q3/Q4/Q1, Q2 p3 explicitly shows 3.32%. Averaging and annualisation unproven; total-assets NIM is distinct.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -2886,7 +2993,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2918,6 +3026,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone net NPA as percentage of net advances, results table.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -2935,7 +3044,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -2967,6 +3077,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoA; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -2984,7 +3095,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3016,6 +3128,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoE; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3033,7 +3146,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3065,6 +3179,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Chart explicitly labels standalone book value per share, shown in integer rupees; exact share class, equity components, precision and historical availability unproven. Pre-Q2 Sep 2025 chart values adjusted for bonus issuance. Do not mix standalone and consolidated. Standalone reported net worth, paid-up equity capital and face value are separately transcribed in supplemental review; no equivalence to chart numerator or denominator is asserted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -3082,7 +3197,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3114,6 +3230,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CAR as displayed, rounded; full calculation and profit/dividend basis need verification. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3131,7 +3248,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3158,6 +3276,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter end per press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3175,7 +3294,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3207,6 +3327,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 as displayed, rounded; full calculation and profit/dividend basis need verification. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3224,7 +3345,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3256,6 +3378,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone core cost-to-income; may not equal unadjusted expense/income. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3273,7 +3396,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3300,6 +3424,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Gross NPA as percentage of gross advances; press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3317,7 +3442,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3349,6 +3475,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported end-of-period gross advances YoY; not average advances or AUM. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3366,7 +3493,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3393,6 +3521,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -3463,6 +3592,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone presentation NIM (IEA); charts show one decimal for Q3/Q4/Q1, Q2 p3 explicitly shows 3.32%. Averaging and annualisation unproven; total-assets NIM is distinct.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -3480,7 +3610,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3507,6 +3638,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Net NPA as percentage of net advances; press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3524,7 +3656,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3556,6 +3689,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoA; scope and denominator details remain to be established. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3573,7 +3707,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3605,6 +3740,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoE; scope and denominator details remain to be established. The differently hashed NSE-labelled Q2 presentation asset is a notice, not this presentation.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3622,7 +3758,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3654,6 +3791,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Chart explicitly labels standalone book value per share, shown in integer rupees; exact share class, equity components, precision and historical availability unproven. Pre-Q2 Sep 2025 chart values adjusted for bonus issuance. Do not mix standalone and consolidated. Standalone reported net worth, paid-up equity capital and face value are separately transcribed in supplemental review; no equivalence to chart numerator or denominator is asserted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -3671,7 +3809,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3703,6 +3842,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CAR as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3720,7 +3860,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3747,6 +3888,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter end per press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3764,7 +3906,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3796,6 +3939,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3813,7 +3957,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3845,6 +3990,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone core cost-to-income, not necessarily the unadjusted expense/income definition. Excludes estimated employee-benefit impact under new labour code.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -3862,7 +4008,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3889,6 +4036,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone gross NPA; this press release identifies the gross-advances denominator.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -3906,7 +4054,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3938,6 +4087,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported end-of-period gross advances YoY; not average advances or AUM.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -3955,7 +4105,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -3982,6 +4133,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4052,6 +4204,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone presentation NIM (IEA); charts show one decimal for Q3/Q4/Q1, Q2 p3 explicitly shows 3.32%. Averaging and annualisation unproven; total-assets NIM is distinct.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4069,7 +4222,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4096,6 +4250,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Net NPA as percentage of net advances; press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4113,7 +4268,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4145,6 +4301,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoA; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4162,7 +4319,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4194,6 +4352,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoE; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4211,7 +4370,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4243,6 +4403,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Chart explicitly labels standalone book value per share, shown in integer rupees; exact share class, equity components, precision and historical availability unproven. Pre-Q2 Sep 2025 chart values adjusted for bonus issuance. Do not mix standalone and consolidated. Standalone reported net worth, paid-up equity capital and face value are separately transcribed in supplemental review; no equivalence to chart numerator or denominator is asserted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4260,7 +4421,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4292,6 +4454,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CAR as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4309,7 +4472,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4336,6 +4500,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter end per press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4353,7 +4518,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4385,6 +4551,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 as displayed, rounded; full calculation and profit/dividend basis need verification.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4402,7 +4569,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4434,6 +4602,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone core cost-to-income, not necessarily the unadjusted expense/income definition.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -4451,7 +4620,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4478,6 +4648,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone gross NPA; this press release identifies the gross-advances denominator.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -4495,7 +4666,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4527,6 +4699,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported end-of-period gross advances YoY; not average advances or AUM.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4544,7 +4717,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4571,6 +4745,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4641,6 +4816,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone presentation NIM (IEA); charts show one decimal for Q3/Q4/Q1, Q2 p3 explicitly shows 3.32%. Averaging and annualisation unproven; total-assets NIM is distinct.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4658,7 +4834,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4685,6 +4862,7 @@
       "physical_page_count": 6,
       "page_check": "PAGE_IN_BOUNDS",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Net NPA as percentage of net advances; press release.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4702,7 +4880,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4734,6 +4913,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoA; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4751,7 +4931,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4783,6 +4964,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Presentation quarterly RoE; scope and denominator details remain to be established.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -4800,7 +4982,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4832,6 +5015,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "bookValuePerShare",
+        "value": "492.8",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+        "local_required_text": [
+          "Book value",
+          "492.8"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q1FY27",
+        "exchange_excerpt": "Q2FY27 502.3; Q1FY27 492.8",
+        "field_basis": "The slide says book value (rupees), not explicitly per share; numerator, denominator, share class and scope are not established by this line.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Table labels Book value (₹), not explicitly per share; ordinary-share denominator and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -4850,8 +5053,9 @@
         "EXPECTED_UNIT_NOT_ESTABLISHED",
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4883,6 +5087,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone total capital ratio; includes period profits. After proposed/assumed dividend.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -4900,7 +5105,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4932,6 +5138,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter-end.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -4949,7 +5156,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -4981,6 +5189,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 ratio; includes period profits. After proposed/assumed dividend.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -4998,7 +5207,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5030,6 +5240,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "efficiency",
+        "value": "38.1",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+        "local_required_text": [
+          "Cost-to-income",
+          "38.1"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q1FY27",
+        "exchange_excerpt": "Q2FY27 38.4; Q1FY27 38.1",
+        "field_basis": "Reported cost-to-income; treatment of income components and cross-bank comparability remain open.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio; compatibility with target definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -5046,8 +5276,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5079,6 +5310,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5096,7 +5328,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5128,6 +5361,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY total advances; domestic book is net of BRDS/IBPC.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -5145,7 +5379,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5172,6 +5407,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5242,6 +5478,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "nim",
+        "value": "4.36",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+        "local_required_text": [
+          "Net interest margin",
+          "4.36"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q1FY27",
+        "exchange_excerpt": "Q2FY27 4.18; Q1FY27 4.36",
+        "field_basis": "NIM annualised by number of months; impact of tax-refund interest negligible in Q2 and 8 bps in Q1. Denominator comparability still needs verification.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly NIM, annualised using number of months; interest-earning-asset denominator not established by this page, and tax-refund footnote applies.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5258,8 +5514,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5291,6 +5548,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5308,7 +5566,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5340,6 +5599,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "roa",
+        "value": "2.49",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+        "local_required_text": [
+          "Return on average assets",
+          "2.49"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q1FY27",
+        "exchange_excerpt": "Q2FY27 2.26; Q1FY27 2.49",
+        "field_basis": "Return on average assets. The local results separately label annualised ROA; confirm denominator methodology across banks.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly return on average assets; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -5356,8 +5635,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5389,6 +5669,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "roe",
+        "value": "17.1",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+        "local_required_text": [
+          "Standalone return on equity",
+          "17.1"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q1FY27",
+        "exchange_excerpt": "Q2FY27 16.6; Q1FY27 17.1",
+        "field_basis": "Explicit standalone return on equity; denominator and annualisation methodology not fully resolved.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly standalone return on equity; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -5405,8 +5705,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5438,6 +5739,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "bookValuePerShare",
+        "value": "502.3",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Book value",
+          "502.3"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q2FY27",
+        "exchange_excerpt": "Q2FY27 502.3; Q1FY27 492.8",
+        "field_basis": "The slide says book value (rupees), not explicitly per share; numerator, denominator, share class and scope are not established by this line.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Table labels Book value (₹), not explicitly per share; ordinary-share denominator and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5456,8 +5777,9 @@
         "EXPECTED_UNIT_NOT_ESTABLISHED",
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5489,6 +5811,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "car",
+        "value": "16.68",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 35,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Total capital",
+          "16.68"
+        ],
+        "exchange_section": "Key highlights for Q2-2027",
+        "exchange_column": "Sep 30, 2026",
+        "exchange_excerpt": "16.68%",
+        "field_basis": "Local standalone capital adequacy slide includes profits for the period and assumes/proposes dividend. Exchange-parsed highlights confirm the ratio and profit inclusion; raw exchange slide bytes remain unchecked.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone total capital ratio; includes period profits. After proposed/assumed dividend.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -5505,8 +5847,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5538,6 +5881,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "casa",
+        "value": "36.1",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 12,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "CASA",
+          "36.1"
+        ],
+        "exchange_section": "Outstanding deposits",
+        "exchange_column": "Sep 30, 2026",
+        "exchange_excerpt": "36.1%",
+        "field_basis": "Period-end CASA share of total deposits, not average CASA (35.8%).",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter-end.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -5554,8 +5917,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5587,6 +5951,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "cet1",
+        "value": "16.01",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 35,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "CET1",
+          "16.01"
+        ],
+        "exchange_section": "Key highlights for Q2-2027",
+        "exchange_column": "Sep 30, 2026",
+        "exchange_excerpt": "16.01%",
+        "field_basis": "Local standalone capital adequacy slide includes profits for the period and assumes/proposes dividend. Exchange-parsed highlights confirm the ratio and profit inclusion; raw exchange slide bytes remain unchecked.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 ratio; includes period profits. After proposed/assumed dividend.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -5603,8 +5987,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5636,6 +6021,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "efficiency",
+        "value": "38.4",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Cost-to-income",
+          "38.4"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q2FY27",
+        "exchange_excerpt": "Q2FY27 38.4; Q1FY27 38.1",
+        "field_basis": "Reported cost-to-income; treatment of income components and cross-bank comparability remain open.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio; compatibility with target definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -5652,8 +6057,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5685,6 +6091,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5702,7 +6109,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5734,6 +6142,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "growth",
+        "value": "30.0",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 14,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Total advances",
+          "30.0"
+        ],
+        "exchange_section": "Loan portfolio",
+        "exchange_column": "Sep 30, 2026",
+        "exchange_excerpt": "30.0%",
+        "field_basis": "Total advances year-on-year; includes overseas book and differs from 24.1% excluding international loans against FCNR(B) deposits.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY total advances; domestic book is net of BRDS/IBPC. Bank separately reports 24.1% excluding international-branch loans against FCNR(B) deposits.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -5750,8 +6178,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5778,6 +6207,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5848,6 +6278,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "nim",
+        "value": "4.18",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Net interest margin",
+          "4.18"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q2FY27",
+        "exchange_excerpt": "Q2FY27 4.18; Q1FY27 4.36",
+        "field_basis": "NIM annualised by number of months; impact of tax-refund interest negligible in Q2 and 8 bps in Q1. Denominator comparability still needs verification.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly NIM, annualised using number of months; interest-earning-asset denominator not established by this page, and tax-refund footnote applies.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5864,8 +6314,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5897,6 +6348,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -5914,7 +6366,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5946,6 +6399,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "roa",
+        "value": "2.26",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Return on average assets",
+          "2.26"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q2FY27",
+        "exchange_excerpt": "Q2FY27 2.26; Q1FY27 2.49",
+        "field_basis": "Return on average assets. The local results separately label annualised ROA; confirm denominator methodology across banks.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly return on average assets; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -5962,8 +6435,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -5995,6 +6469,26 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": {
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "roe",
+        "value": "16.6",
+        "local_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+        "local_page": 9,
+        "local_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+        "local_required_text": [
+          "Standalone return on equity",
+          "16.6"
+        ],
+        "exchange_section": "Key ratios",
+        "exchange_column": "Q2FY27",
+        "exchange_excerpt": "Q2FY27 16.6; Q1FY27 17.1",
+        "field_basis": "Explicit standalone return on equity; denominator and annualisation methodology not fully resolved.",
+        "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+        "observation_date": "2026-12-13",
+        "limitations": "The cover is a document-date claim, not authenticated exchange timestamp. The fetched PDF includes a cover and its bytes have not been downloaded or hashed. Claimed 2026-12-24 intake/release dates are in the future relative to this observation and cannot establish capture. No row is promoted."
+      },
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly standalone return on equity; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -6011,8 +6505,9 @@
       "open_requirements": [
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
-        "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6044,6 +6539,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Table labels Book value (₹), not explicitly per share; ordinary-share denominator and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6063,7 +6559,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6095,6 +6592,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone total capital ratio; includes period profits. Alternative table excludes nine-month profits (CAR 15.59%, CET1 14.71%); do not mix bases.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6112,7 +6610,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6144,6 +6643,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter-end.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6161,7 +6661,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6193,6 +6694,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone CET1 ratio; includes period profits. Alternative table excludes nine-month profits (CAR 15.59%, CET1 14.71%); do not mix bases.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6210,7 +6712,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6242,6 +6745,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio; compatibility with target definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -6259,7 +6763,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6291,6 +6796,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6308,7 +6814,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6340,6 +6847,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY total advances; domestic book is net of BRDS/IBPC.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6357,7 +6865,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6384,6 +6893,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6454,6 +6964,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly NIM, annualised using number of months; interest-earning-asset denominator not established by this page, and tax-refund footnote applies.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6471,7 +6982,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6503,6 +7015,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6520,7 +7033,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6552,6 +7066,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly return on average assets; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -6569,7 +7084,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6601,6 +7117,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly standalone return on equity; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -6618,7 +7135,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6650,6 +7168,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Table labels Book value (₹), not explicitly per share; ordinary-share denominator and equity components remain unproven.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6669,7 +7188,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6701,6 +7221,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone capital adequacy table, March 31, 2026; footnote: after reckoning the impact of proposed dividend. Same-quarter source replaces the later-quarter citation only for this review lead.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6718,7 +7239,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6750,6 +7272,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "CASA share of total deposits at quarter-end.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6767,7 +7290,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6799,6 +7323,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Standalone capital adequacy table, March 31, 2026; footnote: after reckoning the impact of proposed dividend. Same-quarter source replaces the later-quarter citation only for this review lead.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6816,7 +7341,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6848,6 +7374,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio; compatibility with target definition remains open.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -6865,7 +7392,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6897,6 +7425,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -6914,7 +7443,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6946,6 +7476,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY total advances; domestic book is net of BRDS/IBPC.",
       "review_source": "PHASE-1-CONTINUATION-SOURCE-REVIEW.md",
@@ -6963,7 +7494,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -6990,6 +7522,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7060,6 +7593,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly NIM, annualised using number of months; interest-earning-asset denominator not established by this page, and tax-refund footnote applies.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7077,7 +7611,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7109,6 +7644,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Footnote 1: gross non-performing advances net of write-off to gross advances, or net non-performing advances to net advances. The customer-assets table has different denominators and must not be substituted.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7126,7 +7662,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7158,6 +7695,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly return on average assets; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7175,7 +7713,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7207,6 +7746,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly standalone return on equity; do not use FY or half-year column.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7224,7 +7764,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7256,6 +7797,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Claimed results page contains loan-transfer disclosures rather than a reported BVPS. No arithmetic from equity/share capital; denominator and equity components remain unproven.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7275,7 +7817,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7307,6 +7850,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7324,7 +7868,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7356,6 +7901,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Alternate presentation page reports CASA as share of domestic deposits, not all deposits; target denominator compatibility unresolved.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7373,7 +7919,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7405,6 +7952,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7422,7 +7970,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7454,6 +8003,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio in financial table; non-interest income can contain one-off stake-sale profit.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7471,7 +8021,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7503,6 +8054,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7520,7 +8072,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7552,6 +8105,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY gross advances in key indicators, not CASA deposit growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7569,7 +8123,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7596,6 +8151,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7666,6 +8222,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly whole-bank NIM, distinct from domestic NIM; denominator and annualisation need verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7683,7 +8240,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7715,6 +8273,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7732,7 +8291,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7764,6 +8324,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROA in financial-ratios table; do not use nine-month/FY columns.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7781,7 +8342,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7813,6 +8375,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Correction: physical p25 places 17.87 in the Q1FY27 column, with the Q4FY26 cell blank. Summary p6 and Q2FY27 presentation p25 agree on 17.87 for Q1FY27. Denominator, scope and provenance still require review. The prior addendum incorrectly read the Q4/Q1 columns.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7830,7 +8393,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7862,6 +8426,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Claimed results page contains loan-transfer disclosures rather than a reported BVPS. No arithmetic from equity/share capital; denominator and equity components remain unproven.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7881,7 +8446,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7913,6 +8479,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review. Page states profit plough-back effected in Jun and Sep 2026 quarters.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -7930,7 +8497,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -7962,6 +8530,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Alternate presentation page reports CASA as share of domestic deposits, not all deposits; target denominator compatibility unresolved.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -7979,7 +8548,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8011,6 +8581,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review. Page states profit plough-back effected in Jun and Sep 2026 quarters.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8028,7 +8599,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8060,6 +8632,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio in financial table; non-interest income can contain one-off stake-sale profit.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8077,7 +8650,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8109,6 +8683,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8126,7 +8701,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8158,6 +8734,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY gross advances in key indicators, not CASA deposit growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8175,7 +8752,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8202,6 +8780,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8272,6 +8851,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly whole-bank NIM, distinct from domestic NIM; denominator and annualisation need verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8289,7 +8869,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8321,6 +8902,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8338,7 +8920,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8370,6 +8953,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROA in financial-ratios table; do not use nine-month/FY columns.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8387,7 +8971,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8419,6 +9004,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "The Q2FY27 quarterly ROE cell is blank. The inherited 20.21 is printed in the H1FY26 column, not Q2FY27. No quarterly value may be substituted or calculated from other periods.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8437,7 +9023,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8469,6 +9056,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Claimed results page contains loan-transfer disclosures rather than a reported BVPS. No arithmetic from equity/share capital; denominator and equity components remain unproven.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8488,7 +9076,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8520,6 +9109,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review. Chart also separately states profit-inclusive 9MFY26 ratios; not interchangeable.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8538,7 +9128,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8570,6 +9161,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Alternate presentation page reports CASA as share of domestic deposits, not all deposits; target denominator compatibility unresolved.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8587,7 +9179,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8619,6 +9212,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review. Chart also separately states profit-inclusive 9MFY26 ratios; not interchangeable.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8637,7 +9231,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8669,6 +9264,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio in financial table; non-interest income can contain one-off stake-sale profit.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8686,7 +9282,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8718,6 +9315,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8735,7 +9333,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8767,6 +9366,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY gross advances in key indicators, not CASA deposit growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8784,7 +9384,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8811,6 +9412,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8881,6 +9483,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly whole-bank NIM, distinct from domestic NIM; denominator and annualisation need verification. Later Q4FY26 presentation physical p24 reports 2.98% for Q3FY26; discrepancy unresolved; do not silently choose a restatement.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8899,7 +9502,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8931,6 +9535,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -8948,7 +9553,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -8980,6 +9586,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROA in financial-ratios table; do not use nine-month/FY columns.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -8997,7 +9604,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9029,6 +9637,7 @@
         "comparison_to_local": "DIFFERENT_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly ROE cell blank in presentation financial-ratios table; nine-month/FY values do not establish a quarterly value.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9048,7 +9657,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9080,6 +9690,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Claimed results page contains loan-transfer disclosures rather than a reported BVPS. No arithmetic from equity/share capital; denominator and equity components remain unproven.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9099,7 +9710,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9131,6 +9743,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9148,7 +9761,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9180,6 +9794,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Alternate presentation page reports CASA as share of domestic deposits, not all deposits; target denominator compatibility unresolved.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9197,7 +9812,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9229,6 +9845,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Capital ratio chart, quarter-labelled bar; standalone bank scope remains independently checked. Risk-weighted asset, profit/dividend treatment and as-of provenance need review.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9246,7 +9863,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9278,6 +9896,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly cost-to-income ratio in financial table; non-interest income can contain one-off stake-sale profit.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9295,7 +9914,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9327,6 +9947,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9344,7 +9965,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9376,6 +9998,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported YoY gross advances in key indicators, not CASA deposit growth.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9393,7 +10016,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9420,6 +10044,7 @@
       "physical_page_count": null,
       "page_check": "NOT_AVAILABLE",
       "release_asset_name_and_hash_claim": null,
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Inherited inventory only; this pass did not independently inspect this specific row. No eligibility follows.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9490,6 +10115,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Reported quarterly whole-bank NIM, distinct from domestic NIM; denominator and annualisation need verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9507,7 +10133,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9539,6 +10166,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Bank-reported gross/net NPA ratio in key-indicators table; denominator, whole-bank scope and historical provenance require independent verification.",
       "review_source": "PHASE-1-INPUT-OVERLAY.json",
@@ -9556,7 +10184,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9588,6 +10217,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly annualised ROA in financial-ratios table; do not use nine-month/FY columns.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9605,7 +10235,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"
@@ -9637,6 +10268,7 @@
         "comparison_to_local": "SAME_HASH_CLAIM",
         "caveat": "Filename correlation and claimed digest only; not proof of attachment URL or independent access to release bytes."
       },
+      "exchange_text_corroboration": null,
       "pdf_error": null,
       "source_basis_and_limitations": "Quarterly ROE cell blank in presentation financial-ratios table; nine-month/FY values do not establish a quarterly value.",
       "review_source": "PHASE-1-REMAINING-REVIEW.json",
@@ -9656,7 +10288,8 @@
         "SCOPE_NOT_VERIFIED",
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
         "SOURCE_AUTHENTICITY_AND_FILING_JOIN_NOT_VERIFIED",
-        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED"
+        "PUBLICATION_AND_OBSERVATION_NOT_AUTHENTICATED",
+        "INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED"
       ],
       "candidate_eligible": false,
       "decision": "NOT_ADMITTED_REQUIREMENTS_OPEN"

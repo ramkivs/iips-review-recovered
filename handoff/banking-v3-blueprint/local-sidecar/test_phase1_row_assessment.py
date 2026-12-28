@@ -33,10 +33,25 @@ class AssessmentTests(unittest.TestCase):
         rows['gnpa']['scope_claim'] = 'AMBIGUOUS'
         self.assertEqual(a.classify_pair(rows, 'nnpa', 'gnpa'), 'SCOPE_NOT_ESTABLISHED')
 
+    def test_icici_corroboration_local_locators(self):
+        from pypdf import PdfReader
+        root = Path(__file__).resolve().parents[3]
+        corpus = json.loads((root / a.CORROBORATION).read_text())
+        self.assertEqual(len(corpus['rows']), 14)
+        for row in corpus['rows']:
+            with self.subTest(quarter=row['quarter'], field=row['field']):
+                path = root / row['local_path']
+                self.assertEqual(a.hash_file(path), row['local_sha256'])
+                text = PdfReader(path).pages[row['local_page']-1].extract_text().lower()
+                for claim in row['local_required_text']:
+                    self.assertIn(claim.lower(), text)
+
     def test_assessment_on_real_inputs(self):
         root = Path(__file__).resolve().parents[3]
         data = a.build(root)
         self.assertEqual(data['counts']['rows'], 192)
+        self.assertEqual(data['counts']['exchange_text_corroborated_leads'], 14)
+        self.assertEqual(data['counts']['future_intake_run_claims'], 172)
         self.assertEqual(data['counts']['local_hash_match'], 172)
         self.assertEqual(data['counts']['page_in_bounds'], 172)
         self.assertEqual(data['counts']['date_claims_present'], 23)
