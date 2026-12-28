@@ -1,0 +1,31 @@
+# Banking V3 Phase 1 — status
+
+**Overall: IN PROGRESS / WITHHELD.** The corpus and all 176 non-price inventory rows have been reviewed and the review-only input set has explicit missing/ambiguous states. Phase 1 is **not complete as an evidence-backed, admission-ready Banking input set**. No V3 scores, routing, calibration or qualification have been enabled.
+
+## Completed
+
+- Identified four banks × four quarter ends (Q3/Q4 FY26 and Q1/Q2 FY27) × 12 fields: 192 unique review rows. Verified all 43 local intake PDFs against their intake-manifest SHA-256 claims; equality establishes byte consistency, not issuer authenticity or historical capture.
+- Reviewed the 176 financial rows and consolidated the original 61-row review, 22-row continuation and 93-row continuation in `PHASE-1-REVIEWED-INPUT-SET.json`. Original coverage CSV remains unchanged. Corrected the SBI Q1FY27 ROE column reading: the source reports 17.87% for Q1; it remains withheld.
+- Reconciled the supplied release inventory and metadata: 67 release assets; 29 non-PDF branch copies and later-captured NSE records checked for internal consistency. Fifteen of 32 exchange-named PDF asset hashes match the local intake PDF and 17 differ; neither result proves a specific filing-to-byte chain. Fourteen candidate URL paths match across different hosts, also not exact filing or byte matches.
+- Created explicit field definitions, source paths/pages and review caveats. Preserved all 16 absent market closes as missing. No scoring, route, qualification, V1, baseline, inventory CSV or calibration changes were made.
+
+## Pending / blocked
+
+| Work | Current status and exact boundary |
+|---|---|
+| Evidence-backed admissible inputs | **0/192 eligible.** Current review states are 156 reported leads withheld, 20 ambiguous withheld and 16 missing. A reported lead is not a compatible or authenticated observation. Original inventory counts 123/53/16 measure presence, not eligibility. |
+| AU CET1 | Four quarter rows are ambiguous; available presentation Tier I is not a CET1 substitute. Inspect AU FY26/FY27 quarter-end Pillar III/Basel disclosures if located, and the already supplied AU FY2025–26 annual report where applicable. No claim that these documents necessarily resolve the issue. |
+| BVPS and equity | SBI BVPS unresolved in all four quarters; ICICI's four `Book value (₹)` leads have unproven per-ordinary-share denominator and equity components. AU and HDFC reported BVPS leads still need share class and equity-component proof; HDFC standalone versus consolidated must remain distinct. |
+| ROE and CASA | SBI Q2FY27, Q3FY26 and Q4FY26 discrete-quarter ROE remain ambiguous; do not use annual/half-year values. SBI CASA leads are shares of **domestic** deposits, not established all-deposit ratios. AU Q3FY26 CASA is approximate. |
+| Other methodology | Resolve NIM denominator/off-book assets and annualisation, SBI Q3 NIM source discrepancy, AU Q3 advances growth, cost-to-income adjustments, scope, and CET1/CAR profit/dividend basis before treating fields as comparable. |
+| Provenance and chronology | Establish exact filing → attachment → local bytes and issuer/period; publication and observation dates, pinned as-of, restatements and contemporaneous possession are not established. Claimed later retrieval must not be backdated. The session-supplied date and host clock differ; preserve that caveat. |
+| Supplied annual reports and differing PDFs | User supplied these in public pre-release `banking-phase1-20261228-185958`; the release-asset download host is inaccessible in this sandbox, so their contents cannot yet be inspected here. FY2025–26 assets include AU, HDFC, ICICI and SBI annual reports; AU's three named copies are duplicates by hash and source URL. No re-upload is requested merely because of this environment limitation. |
+| Market prices | All 16 issuer/quarter closes remain missing. Establish security/share identity, actual as-of and market date, positive raw unadjusted EOD close, calendar and corporate-action coverage; do not substitute portfolio prices or infer missing coverage. |
+| Phase 2 gate | Four calendar quarters per bank are inventoried, but three distinct archetypes and four **comparable eligible** quarters per bank are not established. Phase 2 calibration/routing remains stopped pending separate review. |
+
+## Latest checks
+
+- Compared all 43 intake-manifest hashes with local files: 43 match, 0 missing/mismatched. Verified 192 unique consolidated keys, all source-review hashes and PDF page bounds, 16 missing closes and zero eligible rows. Six focused Phase 1 input-review tests passed.
+- A targeted text search across the five supplied AU quarterly/annual-query raw NSE announcement arrays found no `Pillar III`, `Pillar 3` or `Basel` text hits. This searches only those captured arrays, not every issuer or exchange source, and does **not** prove disclosure absence.
+
+See `PHASE-1-CONSOLIDATED-REVIEW.md` for methodology and the input set for individual evidence and exceptions. Detailed release/filing limitations remain in `PHASE-1-EVIDENCE-RUN-REVIEW.md` and `PHASE-1-FILING-PATH-RECONCILIATION.md`.
