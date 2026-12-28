@@ -16,7 +16,7 @@ import { DecisionBadge } from '../../components/decision/DecisionComponents';
 import { MetricCard, MetricGroup, DataTable, TrendIndicator } from '../../components/data/DataComponents';
 import { EvidenceCard, type EvidenceReference } from '../../components/evidence/EvidenceComponents';
 import { LoadingState, ErrorState, StaleDataState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge, FreshnessBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor, FreshnessBadge } from '../../components/ui/Badges';
 
 /**
  * Governed 13-sector display-name -> canonical engineId mapping (REG-08; mirrors
@@ -74,7 +74,7 @@ export function ExecutiveDashboard() {
       <header style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>Executive</h1>
-          <CertifiedBadge />
+          <CertifiedBadge label={certifiedLabelFor('3.0.0')} />
           <FreshnessBadge state={provenance.freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>

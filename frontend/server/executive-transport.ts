@@ -446,7 +446,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -499,7 +499,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -545,7 +545,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -663,7 +663,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: `v1.0.0 sector engines (not V3-verified — Banking: no v3 engine), ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',

@@ -272,7 +272,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, 1.0.0 answers by default; nine 3.0.0 engines off, three lean-certified', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engines off, one routing-eligible-but-live-disabled, three lean-certified', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -281,9 +281,10 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; nine 3.0.0 engine
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the nine un-promoted 3.0.0 engines are refused by name; the three lean-certified answer', () => {
+  test('the eight fully-off 3.0.0 engines and the one routing-eligible-but-live-disabled engine are refused by name; the three lean-certified answer', () => {
     assert.equal(V3_IDS.length, 12);
     const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer']);
+    const ROUTING_ELIGIBLE_LIVE_DISABLED = new Set(['sector.technology']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {
@@ -293,6 +294,13 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; nine 3.0.0 engine
       assert.equal(route.ok, false, engineId);
       if (route.ok) continue;
       assert.equal(route.code, 'ENGINE_VERSION_NOT_ROUTABLE');
+      if (ROUTING_ELIGIBLE_LIVE_DISABLED.has(engineId)) {
+        // Technology was switched on for routing (routingEligible: true) but live qualification
+        // is still off: refused on the liveQualificationAllowed flag alone, never on routingEligible.
+        assert.match(route.detail, /liveQualificationAllowed is false/);
+        assert.doesNotMatch(route.detail, /routingEligible is false/);
+        continue;
+      }
       assert.match(route.detail, /liveQualificationAllowed is false; routingEligible is false/);
     }
   });
