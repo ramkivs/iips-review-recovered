@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-DRREDDY-SPLIT-2024-10-28",
+      "type": "SPLIT",
+      "effectiveDate": "2024-10-28",
+      "subjectIssuerId": "IN:CIN:L85195TG1984PLC004507",
+      "subjectSecurityId": "IN:ISIN:INE089A01031",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.2,
+      "factorBasis": "5:1 stock split: each equity share of FV INR 5 (old ISIN INE089A01023) subdivided into 5 equity shares of FV INR 1 (new ISIN INE089A01031) on record date 2024-10-28; paid-up shares 166,876,946 -> 834,384,730 (exactly 5x); FY24 EPS INR 335.22 is pre-split (x0.2 = INR 67.04) while FY25-FY26 filings and 2025-03-28/2026-03-30/2026-12-24 prices are post-split",
+      "successors": [],
+      "sourceRef": "SEC Form 6-K Exhibit 99.1 dated 2024-10-29 (board approval 2024-07-27; record/split date 2024-10-28; ISIN INE089A01023 -> INE089A01031 confirmed in NSE Bhavcopy 2024-03-28 vs 2025-03-28)"
+    }
+  ]
+}

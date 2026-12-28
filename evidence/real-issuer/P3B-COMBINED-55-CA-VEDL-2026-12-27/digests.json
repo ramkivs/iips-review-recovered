@@ -1,0 +1,29 @@
+{
+  "datasetSchema": "IIPS_INVESTMENT_FUNDAMENTALS_V5",
+  "datasetVersion": "sha256:c4a4d17ee3f7d3196bc690291ff45611c32222420bbf8d04f84af34653450cc5",
+  "contentDigest": "sha256:c4a4d17ee3f7d3196bc690291ff45611c32222420bbf8d04f84af34653450cc5",
+  "coverage": {
+    "annualPeriods": 175,
+    "corporateActions": 6,
+    "earliestPeriodEnd": "2022-03-31",
+    "issuers": 55,
+    "latestPeriodEnd": "2026-09-30",
+    "listings": 52,
+    "operatingMetricRecords": 331,
+    "prices": 191,
+    "quarterlyPeriods": 5,
+    "securities": 50
+  },
+  "issuersWithThreePlusAnnual": 55,
+  "totalIssuers": 55,
+  "verifyResult": "PASS",
+  "verifyPassed": 29,
+  "verifyFailed": 0,
+  "updatedBundles": {
+    "drreddy": "sha256:84840b14ef9f0ec53305dda94e3fdff108880d7c0dbc5ca0b744fda3e106999b",
+    "lalpathlab": "sha256:b71aef200412bd86ea7639f349c113f8b5c1785826e1bc499f02298bd6d654c1",
+    "lici": "sha256:4d2739e9f24ddb031a6c87313c1f243ec0b0fd08330cab6f3d849dbea6643083",
+    "hdfcamc": "sha256:c88f92c9b2252ebcafa613abfe16c47c93926d7dc143075204bacef49258acee",
+    "vedl": "sha256:9b4da1dabe08732dfdfd6c56deae8cda23333612c40b02e167001d20250cfa31"
+  }
+}

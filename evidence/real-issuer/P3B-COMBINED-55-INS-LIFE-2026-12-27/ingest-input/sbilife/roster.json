@@ -1,0 +1,40 @@
+{
+  "_identityResolution": {
+    "cinEvidence": "INS-SBILIFE-FY24/FY25/FY26.pdf cover/notices/financial statements: L99999MH2000PLC129113",
+    "isinEvidence": "4/4 NSE Bhavcopy files (2024-03-28, 2025-03-28, 2026-03-30, 2026-12-24): INE123W01016"
+  },
+  "_notes": "FY24 Form A-BS/PL/RA/R&P reported in INR '000 (converted /1e4 -> CRORE); FY25-FY26 reported in INR Lakh (converted /1e2 -> CRORE). Embedded Value / VoNB / APE reports printed in INR billion (converted x100 -> INR_CRORE). FY26 Closing IEV is the official WTW-reviewed, Board-reported figure of INR 807.91 bn (80,791 Cr, post GST & Labour code impact of -5.70 bn); pre-impact Closing IEV was INR 813.61 bn (81,361 Cr) per FY26 p.256. Borrowings are nil in all three years. TOTAL_INCOME uses Policyholders' Form A-RA Total (A) excluding Shareholders' Account contribution transfers for 3-year comparability (FY24: 132631.41 - 1627.58 = 131003.83; FY25: FY26 comparative p.151 = 115780.45; FY26: p.151 = 111100.83). IM_COMBINED_RATIO unpublished for life insurer. IM_PERSISTENCY held back pending PA basis ruling.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L99999MH2000PLC129113",
+      "legalName": "SBI Life Insurance Company Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Insurance",
+      "subSegment": "life",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE123W01016",
+      "issuerId": "IN:CIN:L99999MH2000PLC129113",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "Admitted from verified custody AR PDFs (evidence/insurance-life-intake-raw@e4e21e7f) and NSE Bhavcopy closes."
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:SBILIFE:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE123W01016",
+      "issuerId": "IN:CIN:L99999MH2000PLC129113",
+      "exchange": "NSE",
+      "symbol": "SBILIFE",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

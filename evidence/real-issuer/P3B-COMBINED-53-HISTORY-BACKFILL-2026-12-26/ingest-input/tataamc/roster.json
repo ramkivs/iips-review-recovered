@@ -1,0 +1,18 @@
+{
+  "_stagingStatus": "DATA_STAGED_NO_V5_BUILD",
+  "_identityNotes": "MCA CIN verified (TATAAMC_FY26.pdf FlateDecode stream scan 4 hits). Unlisted subsidiary \u2014 no public NSE security/listing.",
+  "_custodyFlag": "Boundary unlisted AMC (EV-3 SS16.598): no public equity listing / Bhavcopy prices. | FY24 and FY25 are FS-only bundles (no AUM / no CM-004/CM-005 prints own-vintage; FY26-book comparative AAUM 177,082.19 Cr recorded as sensitivity only). | FY26 AAUM 217,692.18 Cr (crosses 200,000 Cr threshold); explicit Fee & Commission Expense line (Note 3.24). | PA-W11-VER-01 untouched.",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:U65990MH1994PTC077090",
+      "legalName": "Tata Asset Management Private Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "asset-management",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [],
+  "listings": []
+}

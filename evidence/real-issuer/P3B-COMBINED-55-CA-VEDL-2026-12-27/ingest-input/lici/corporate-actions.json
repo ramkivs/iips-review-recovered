@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-LICI-BONUS-2026-06-01",
+      "type": "BONUS",
+      "effectiveDate": "2026-06-01",
+      "subjectIssuerId": "IN:EQISIN:INE0J1Y01017",
+      "subjectSecurityId": "IN:ISIN:INE0J1Y01017",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.5,
+      "factorBasis": "1:1 bonus issue: 1 new fully paid-up equity share (FV INR 10, unchanged) for every 1 existing share held on record date 2026-05-29; allotted 2026-06-01; paid-up shares 6,324,997,701 -> 12,649,995,402 (exactly 2x), so pre-bonus per-share figures convert to post-bonus terms by factor 0.5 (post-bonus 2026-12-24 close INR 401.50 vs pre-bonus 2026-03-30 close INR 725.65)",
+      "successors": [],
+      "sourceRef": "BSE/NSE Reg 30 filing Ref. No. LIC/SE/2026-27/48 dated 2026-06-01 (board approval 2026-04-13 LIC/SE/2026-27/10; postal ballot 2026-05-18; record date 2026-05-29; allotment 2026-06-01)"
+    }
+  ]
+}

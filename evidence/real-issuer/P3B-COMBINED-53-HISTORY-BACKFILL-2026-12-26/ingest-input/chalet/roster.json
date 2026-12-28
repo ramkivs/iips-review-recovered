@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "legalName": "Chalet Hotels Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "archetype": "asset-owner",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:CHALET:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "exchange": "NSE",
+      "symbol": "CHALET",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ]
+}

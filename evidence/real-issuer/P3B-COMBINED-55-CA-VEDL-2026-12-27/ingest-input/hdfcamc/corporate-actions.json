@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-HDFCAMC-BONUS-2025-11-27",
+      "type": "BONUS",
+      "effectiveDate": "2025-11-27",
+      "subjectIssuerId": "IN:CIN:L65991MH1999PLC123027",
+      "subjectSecurityId": "IN:ISIN:INE127D01025",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.5,
+      "factorBasis": "1:1 bonus issue: 1 new fully paid-up equity share (FV INR 5, unchanged) for every 1 existing share held on record date 2025-11-26; allotted 2025-11-27; paid-up shares 214,154,246 -> 428,308,492 (exactly 2x); FY24-FY25 EPS (91.15, 115.20) and 2024-03-28/2025-03-28 closes are pre-bonus while FY26 EPS (66.80) and 2026-03-30/2026-12-24 closes are post-bonus",
+      "successors": [],
+      "sourceRef": "BSE Notice DR-764/2025-2026 dated 2025-11-24 (board approval 2025-10-15; record/ex-date 2025-11-26; allotment 2025-11-27)"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "legalName": "Dr. Reddy's Laboratories Limited",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "reportingCurrency": "INR",
+      "fiscalYearEnd": "03-31"
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null
+    }
+  ],
+  "listings": [
+    {
+      "listingId": "IN:NSE:DRREDDY:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "exchange": "NSE",
+      "symbol": "DRREDDY",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null
+    }
+  ],
+  "_notes": "5:1 stock split 2024-10-28 (INE089A01023 -> INE089A01031); added verified post-split NSE Bhavcopy closes 2025-03-28 (1144.20) and 2026-03-30 (1254.90). Pre-split 2024-03-28 close (6157.90, old ISIN INE089A01023) not mixed into INE089A01031 series."
+}

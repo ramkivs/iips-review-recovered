@@ -1,0 +1,16 @@
+{
+  "corporateActions": [
+    {
+      "actionId": "CA-LALPATHLAB-BONUS-2025-12-22",
+      "type": "BONUS",
+      "effectiveDate": "2025-12-22",
+      "subjectIssuerId": "IN:CIN:L74899DL1995PLC065388",
+      "subjectSecurityId": "IN:ISIN:INE600L01024",
+      "perShareComparable": false,
+      "adjustmentFactor": 0.5,
+      "factorBasis": "1:1 bonus issue: 1 new fully paid-up equity share (FV INR 10, unchanged) for every 1 existing share held on record date 2025-12-19; deemed allotment 2025-12-22; paid-up shares 83,775,510 -> 167,551,020 (exactly 2x); FY24-FY25 EPS (43.05, 58.48) and 2024-03-28/2025-03-28 closes are pre-bonus while FY26 EPS (30.24) and 2026-03-30/2026-12-24 closes are post-bonus",
+      "successors": [],
+      "sourceRef": "BSE/NSE Reg 30 filing (board approval 2025-12-08; record date 2025-12-19; deemed allotment 2025-12-22 per SEBI circular CIR/CFD/PoD/2024/122)"
+    }
+  ]
+}
