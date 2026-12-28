@@ -9,6 +9,12 @@ RECEIPTS = Path('handoff/banking-v3-blueprint/PHASE-1-NSE-SOURCE-RECEIPTS-CLAIMS
 PILOT = date(2026, 12, 13)
 CEILING = date(2026, 12, 24)
 REVIEW = date(2026, 12, 13)
+ATTACHMENTS = Path('evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments')
+PROVIDED = {
+    '002-HDFC_Bank-Q4FY26-Presentation.pdf',
+    '003-HDFC_Bank-Q2FY27-Results.pdf',
+    '004-ICICI_Bank-Q1FY27-Presentation.pdf',
+}
 
 
 def build(root):
@@ -45,6 +51,11 @@ def build(root):
             raise ValueError('clock claim lacks timezone')
         # The UTC date is used only to flag the day; no trusted capture time is inferred.
         claimed_day = timestamp.astimezone(timezone.utc).date()
+        provided = row.get('captured_file') in PROVIDED
+        if provided:
+            attachment = root / ATTACHMENTS / row['captured_file']
+            if not attachment.is_file() or attachment.stat().st_size != row['captured_size'] or sha256(attachment.read_bytes()) != digest:
+                raise ValueError('provided PDF differs from receipt claim')
         result[path] = {'candidate_url':row['candidate_url'], 'operator_claimed_remote_sha256':digest,
                         'operator_claimed_remote_size':row['captured_size'],
                         'remote_hash_claim_matches_verified_local':digest == local_hash,
@@ -52,9 +63,9 @@ def build(root):
                         'clock_claim_after_review_date':claimed_day > REVIEW,
                         'clock_claim_after_pilot_date':claimed_day > PILOT,
                         'clock_claim_after_study_ceiling':claimed_day > CEILING,
-                        'remote_bytes_provided':False, 'capture_time_trusted':False,
+                        'remote_bytes_provided':provided, 'provided_pdf_path':str(ATTACHMENTS / row['captured_file']) if provided else None, 'capture_time_trusted':False,
                         'filing_attachment_link_verified':False,
-                        'limitations':'Operator-supplied receipt; remote bytes not provided or independently verified. Clock and URL-to-filing relationship remain unverified.'}
+                        'limitations':'Receipt and source URL are operator claims. Provided PDFs are hash checked where noted; receipt, clock and URL-to-filing relationship remain unverified.'}
     if len(result) != len(expected):
         raise ValueError('receipt set incomplete')
     return result

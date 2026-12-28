@@ -1,0 +1,1306 @@
+{
+  "title": "Operator-exported four-bank BSE close and capture claims",
+  "source_note": "Selected fields exported from a copied Windows database; capture blobs were not exported. No admission.",
+  "close_observations": [
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 887,
+      "kind": "market_close_row",
+      "event_date": "2026-12-24",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3b4f8da24a8e6dfd5bcac6e8147a31e4d008cf7a218794c08412f5a9d0628331",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3019",
+      "payload_allowlisted": {
+        "ClsPric": "952.00",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-12-24",
+        "TtlTradgVol": "21447"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 888,
+      "kind": "market_close_row",
+      "event_date": "2026-03-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3218",
+      "payload_allowlisted": {
+        "ClsPric": "842.75",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-03-30",
+        "TtlTradgVol": "97947"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 889,
+      "kind": "market_close_row",
+      "event_date": "2025-12-31",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3fabdbfba33b47b40efe99d993f8bf4a8579e17aa26a21c0baeb1481f9a70ed6",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3110",
+      "payload_allowlisted": {
+        "ClsPric": "994.40",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2025-12-31",
+        "TtlTradgVol": "21921"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 890,
+      "kind": "market_close_row",
+      "event_date": "2026-06-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "9c9675ce6bfe86e0e3dba457a8e70a82aa5809139831a60a7f49125773f452d8",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3063",
+      "payload_allowlisted": {
+        "ClsPric": "1037.30",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-06-30",
+        "TtlTradgVol": "34636"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 891,
+      "kind": "market_close_row",
+      "event_date": "2026-09-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "e2b7cea2672aed05df3ce55f3c531a153cb2b5215e2b493b2735cd9be116acce",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3078",
+      "payload_allowlisted": {
+        "ClsPric": "1015.00",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-09-30",
+        "TtlTradgVol": "18822"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 892,
+      "kind": "market_close_row",
+      "event_date": "2026-01-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "0c0120881f63cd6e37a2837383f426af21ac0a7124e008a1e80ef7ecc52e5bde",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3097",
+      "payload_allowlisted": {
+        "ClsPric": "981.45",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-01-30",
+        "TtlTradgVol": "287076"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 893,
+      "kind": "market_close_row",
+      "event_date": "2026-07-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "1d2ca8d1897607cc4f8d4fe7e5ecbaf6354428a43764381a0a12c27ef3987af3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3061",
+      "payload_allowlisted": {
+        "ClsPric": "1046.95",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-07-31",
+        "TtlTradgVol": "299180"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 894,
+      "kind": "market_close_row",
+      "event_date": "2026-10-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "20fa6a19603114450cccdec4d2777f5a4ae23094e1f88e99f21042a884a9372c",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3036",
+      "payload_allowlisted": {
+        "ClsPric": "864.00",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-10-30",
+        "TtlTradgVol": "340992"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 895,
+      "kind": "market_close_row",
+      "event_date": "2026-04-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "224a173bae7c3bf934aba521e3fc65041a5adde1187f7591ebfad09d169cd8df",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3039",
+      "payload_allowlisted": {
+        "ClsPric": "1017.25",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-04-30",
+        "TtlTradgVol": "139545"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 896,
+      "kind": "market_close_row",
+      "event_date": "2026-11-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "429987b11ce2ac065cdfe720cf104c9e3a2321b12e1dc6c5797ec24a03a011f9",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3179",
+      "payload_allowlisted": {
+        "ClsPric": "1005.50",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-11-30",
+        "TtlTradgVol": "25558"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 897,
+      "kind": "market_close_row",
+      "event_date": "2026-02-27",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "719c786dbf66861b074dc71f24300b067debeb78b683b45df6a566ef4a0c0170",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3084",
+      "payload_allowlisted": {
+        "ClsPric": "958.65",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-02-27",
+        "TtlTradgVol": "123336"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 898,
+      "kind": "market_close_row",
+      "event_date": "2026-05-29",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "c11b4705f80a3e7a6ff721891f4307b13403a028284de4a7e131adfbe66caff3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3100",
+      "payload_allowlisted": {
+        "ClsPric": "987.10",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-05-29",
+        "TtlTradgVol": "712642"
+      }
+    },
+    {
+      "subject_key": "AU_SFB",
+      "observation_id": 899,
+      "kind": "market_close_row",
+      "event_date": "2026-08-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "cc2216eb81d6ff2f792a06e2ca118b460fe8c5279fd662e798d95fabfcf64f5b",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 3201",
+      "payload_allowlisted": {
+        "ClsPric": "1085.00",
+        "FinInstrmId": "540611",
+        "ISIN": "INE949L01017",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "AUBANK",
+        "TradDt": "2026-08-31",
+        "TtlTradgVol": "29354"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 928,
+      "kind": "market_close_row",
+      "event_date": "2026-12-24",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3b4f8da24a8e6dfd5bcac6e8147a31e4d008cf7a218794c08412f5a9d0628331",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 85",
+      "payload_allowlisted": {
+        "ClsPric": "861.20",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-12-24",
+        "TtlTradgVol": "1450452"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 929,
+      "kind": "market_close_row",
+      "event_date": "2026-03-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 87",
+      "payload_allowlisted": {
+        "ClsPric": "731.80",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-03-30",
+        "TtlTradgVol": "7787669"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 930,
+      "kind": "market_close_row",
+      "event_date": "2025-12-31",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3fabdbfba33b47b40efe99d993f8bf4a8579e17aa26a21c0baeb1481f9a70ed6",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 84",
+      "payload_allowlisted": {
+        "ClsPric": "991.75",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2025-12-31",
+        "TtlTradgVol": "398496"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 931,
+      "kind": "market_close_row",
+      "event_date": "2026-06-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "9c9675ce6bfe86e0e3dba457a8e70a82aa5809139831a60a7f49125773f452d8",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 86",
+      "payload_allowlisted": {
+        "ClsPric": "798.40",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-06-30",
+        "TtlTradgVol": "1823075"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 932,
+      "kind": "market_close_row",
+      "event_date": "2026-09-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "e2b7cea2672aed05df3ce55f3c531a153cb2b5215e2b493b2735cd9be116acce",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 87",
+      "payload_allowlisted": {
+        "ClsPric": "709.70",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-09-30",
+        "TtlTradgVol": "1121467"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 933,
+      "kind": "market_close_row",
+      "event_date": "2026-01-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "0c0120881f63cd6e37a2837383f426af21ac0a7124e008a1e80ef7ecc52e5bde",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 85",
+      "payload_allowlisted": {
+        "ClsPric": "929.35",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-01-30",
+        "TtlTradgVol": "1197750"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 934,
+      "kind": "market_close_row",
+      "event_date": "2026-07-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "1d2ca8d1897607cc4f8d4fe7e5ecbaf6354428a43764381a0a12c27ef3987af3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 85",
+      "payload_allowlisted": {
+        "ClsPric": "747.90",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-07-31",
+        "TtlTradgVol": "979148"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 935,
+      "kind": "market_close_row",
+      "event_date": "2026-10-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "20fa6a19603114450cccdec4d2777f5a4ae23094e1f88e99f21042a884a9372c",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 86",
+      "payload_allowlisted": {
+        "ClsPric": "692.30",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-10-30",
+        "TtlTradgVol": "1324114"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 936,
+      "kind": "market_close_row",
+      "event_date": "2026-04-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "224a173bae7c3bf934aba521e3fc65041a5adde1187f7591ebfad09d169cd8df",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 86",
+      "payload_allowlisted": {
+        "ClsPric": "771.20",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-04-30",
+        "TtlTradgVol": "3836316"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 937,
+      "kind": "market_close_row",
+      "event_date": "2026-11-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "429987b11ce2ac065cdfe720cf104c9e3a2321b12e1dc6c5797ec24a03a011f9",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 88",
+      "payload_allowlisted": {
+        "ClsPric": "873.10",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-11-30",
+        "TtlTradgVol": "990235"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 938,
+      "kind": "market_close_row",
+      "event_date": "2026-02-27",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "719c786dbf66861b074dc71f24300b067debeb78b683b45df6a566ef4a0c0170",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 85",
+      "payload_allowlisted": {
+        "ClsPric": "887.40",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-02-27",
+        "TtlTradgVol": "2398282"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 939,
+      "kind": "market_close_row",
+      "event_date": "2026-05-29",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "c11b4705f80a3e7a6ff721891f4307b13403a028284de4a7e131adfbe66caff3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 85",
+      "payload_allowlisted": {
+        "ClsPric": "744.75",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-05-29",
+        "TtlTradgVol": "1799471"
+      }
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "observation_id": 940,
+      "kind": "market_close_row",
+      "event_date": "2026-08-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "cc2216eb81d6ff2f792a06e2ca118b460fe8c5279fd662e798d95fabfcf64f5b",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 88",
+      "payload_allowlisted": {
+        "ClsPric": "709.00",
+        "FinInstrmId": "500180",
+        "ISIN": "INE040A01034",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "HDFCBANK",
+        "TradDt": "2026-08-31",
+        "TtlTradgVol": "3946627"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 953,
+      "kind": "market_close_row",
+      "event_date": "2026-12-24",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3b4f8da24a8e6dfd5bcac6e8147a31e4d008cf7a218794c08412f5a9d0628331",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "1092.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-12-24",
+        "TtlTradgVol": "716699"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 954,
+      "kind": "market_close_row",
+      "event_date": "2026-03-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 52",
+      "payload_allowlisted": {
+        "ClsPric": "979.80",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-03-30",
+        "TtlTradgVol": "1211649"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 955,
+      "kind": "market_close_row",
+      "event_date": "2025-12-31",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3fabdbfba33b47b40efe99d993f8bf4a8579e17aa26a21c0baeb1481f9a70ed6",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 50",
+      "payload_allowlisted": {
+        "ClsPric": "982.20",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2025-12-31",
+        "TtlTradgVol": "332569"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 956,
+      "kind": "market_close_row",
+      "event_date": "2026-06-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "9c9675ce6bfe86e0e3dba457a8e70a82aa5809139831a60a7f49125773f452d8",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "1027.10",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-06-30",
+        "TtlTradgVol": "505560"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 957,
+      "kind": "market_close_row",
+      "event_date": "2026-09-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "e2b7cea2672aed05df3ce55f3c531a153cb2b5215e2b493b2735cd9be116acce",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "960.70",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-09-30",
+        "TtlTradgVol": "425944"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 958,
+      "kind": "market_close_row",
+      "event_date": "2026-01-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "0c0120881f63cd6e37a2837383f426af21ac0a7124e008a1e80ef7ecc52e5bde",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "1077.55",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-01-30",
+        "TtlTradgVol": "392217"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 959,
+      "kind": "market_close_row",
+      "event_date": "2026-07-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "1d2ca8d1897607cc4f8d4fe7e5ecbaf6354428a43764381a0a12c27ef3987af3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 50",
+      "payload_allowlisted": {
+        "ClsPric": "1026.80",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-07-31",
+        "TtlTradgVol": "795754"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 960,
+      "kind": "market_close_row",
+      "event_date": "2026-10-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "20fa6a19603114450cccdec4d2777f5a4ae23094e1f88e99f21042a884a9372c",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "961.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-10-30",
+        "TtlTradgVol": "339255"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 961,
+      "kind": "market_close_row",
+      "event_date": "2026-04-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "224a173bae7c3bf934aba521e3fc65041a5adde1187f7591ebfad09d169cd8df",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 51",
+      "payload_allowlisted": {
+        "ClsPric": "1068.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-04-30",
+        "TtlTradgVol": "1398848"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 962,
+      "kind": "market_close_row",
+      "event_date": "2026-11-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "429987b11ce2ac065cdfe720cf104c9e3a2321b12e1dc6c5797ec24a03a011f9",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 52",
+      "payload_allowlisted": {
+        "ClsPric": "1161.20",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-11-30",
+        "TtlTradgVol": "472831"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 963,
+      "kind": "market_close_row",
+      "event_date": "2026-02-27",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "719c786dbf66861b074dc71f24300b067debeb78b683b45df6a566ef4a0c0170",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 50",
+      "payload_allowlisted": {
+        "ClsPric": "1202.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-02-27",
+        "TtlTradgVol": "1772436"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 964,
+      "kind": "market_close_row",
+      "event_date": "2026-05-29",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "c11b4705f80a3e7a6ff721891f4307b13403a028284de4a7e131adfbe66caff3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 50",
+      "payload_allowlisted": {
+        "ClsPric": "964.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-05-29",
+        "TtlTradgVol": "390130"
+      }
+    },
+    {
+      "subject_key": "SBI",
+      "observation_id": 965,
+      "kind": "market_close_row",
+      "event_date": "2026-08-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "cc2216eb81d6ff2f792a06e2ca118b460fe8c5279fd662e798d95fabfcf64f5b",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 52",
+      "payload_allowlisted": {
+        "ClsPric": "1060.00",
+        "FinInstrmId": "500112",
+        "ISIN": "INE062A01020",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "SBIN",
+        "TradDt": "2026-08-31",
+        "TtlTradgVol": "197118"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 975,
+      "kind": "market_close_row",
+      "event_date": "2026-12-24",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3b4f8da24a8e6dfd5bcac6e8147a31e4d008cf7a218794c08412f5a9d0628331",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 1998",
+      "payload_allowlisted": {
+        "ClsPric": "1630.25",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-12-24",
+        "TtlTradgVol": "792094"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 976,
+      "kind": "market_close_row",
+      "event_date": "2026-03-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2143",
+      "payload_allowlisted": {
+        "ClsPric": "1205.20",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-03-30",
+        "TtlTradgVol": "672718"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 977,
+      "kind": "market_close_row",
+      "event_date": "2025-12-31",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "3fabdbfba33b47b40efe99d993f8bf4a8579e17aa26a21c0baeb1481f9a70ed6",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2061",
+      "payload_allowlisted": {
+        "ClsPric": "1342.90",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2025-12-31",
+        "TtlTradgVol": "144631"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 978,
+      "kind": "market_close_row",
+      "event_date": "2026-06-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "9c9675ce6bfe86e0e3dba457a8e70a82aa5809139831a60a7f49125773f452d8",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2023",
+      "payload_allowlisted": {
+        "ClsPric": "1376.40",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-06-30",
+        "TtlTradgVol": "530475"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 979,
+      "kind": "market_close_row",
+      "event_date": "2026-09-30",
+      "retrieved_date": "2026-12-26",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "e2b7cea2672aed05df3ce55f3c531a153cb2b5215e2b493b2735cd9be116acce",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2042",
+      "payload_allowlisted": {
+        "ClsPric": "1322.50",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-09-30",
+        "TtlTradgVol": "515850"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 980,
+      "kind": "market_close_row",
+      "event_date": "2026-01-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "0c0120881f63cd6e37a2837383f426af21ac0a7124e008a1e80ef7ecc52e5bde",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2059",
+      "payload_allowlisted": {
+        "ClsPric": "1355.05",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-01-30",
+        "TtlTradgVol": "222341"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 981,
+      "kind": "market_close_row",
+      "event_date": "2026-07-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "1d2ca8d1897607cc4f8d4fe7e5ecbaf6354428a43764381a0a12c27ef3987af3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2024",
+      "payload_allowlisted": {
+        "ClsPric": "1435.25",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-07-31",
+        "TtlTradgVol": "289496"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 982,
+      "kind": "market_close_row",
+      "event_date": "2026-10-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "20fa6a19603114450cccdec4d2777f5a4ae23094e1f88e99f21042a884a9372c",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2019",
+      "payload_allowlisted": {
+        "ClsPric": "1394.00",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-10-30",
+        "TtlTradgVol": "323375"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 983,
+      "kind": "market_close_row",
+      "event_date": "2026-04-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "224a173bae7c3bf934aba521e3fc65041a5adde1187f7591ebfad09d169cd8df",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2020",
+      "payload_allowlisted": {
+        "ClsPric": "1262.75",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-04-30",
+        "TtlTradgVol": "1473430"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 984,
+      "kind": "market_close_row",
+      "event_date": "2026-11-30",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "429987b11ce2ac065cdfe720cf104c9e3a2321b12e1dc6c5797ec24a03a011f9",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2124",
+      "payload_allowlisted": {
+        "ClsPric": "1665.10",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-11-30",
+        "TtlTradgVol": "304416"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 985,
+      "kind": "market_close_row",
+      "event_date": "2026-02-27",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "719c786dbf66861b074dc71f24300b067debeb78b683b45df6a566ef4a0c0170",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2046",
+      "payload_allowlisted": {
+        "ClsPric": "1379.00",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-02-27",
+        "TtlTradgVol": "517501"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 986,
+      "kind": "market_close_row",
+      "event_date": "2026-05-29",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "c11b4705f80a3e7a6ff721891f4307b13403a028284de4a7e131adfbe66caff3",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2062",
+      "payload_allowlisted": {
+        "ClsPric": "1256.00",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-05-29",
+        "TtlTradgVol": "281716"
+      }
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "observation_id": 987,
+      "kind": "market_close_row",
+      "event_date": "2026-08-31",
+      "retrieved_date": "2026-12-27",
+      "parser_name": "parse_bhavcopy",
+      "capture_sha256": "cc2216eb81d6ff2f792a06e2ca118b460fe8c5279fd662e798d95fabfcf64f5b",
+      "tier": "retrieved_later",
+      "locator": "CSV data record 2132",
+      "payload_allowlisted": {
+        "ClsPric": "1450.00",
+        "FinInstrmId": "532174",
+        "ISIN": "INE090A01021",
+        "Sgmt": "CM",
+        "Src": "BSE",
+        "TckrSymb": "ICICIBANK",
+        "TradDt": "2026-08-31",
+        "TtlTradgVol": "526612"
+      }
+    }
+  ],
+  "referenced_capture_metadata": [
+    {
+      "sha256": "0c0120881f63cd6e37a2837383f426af21ac0a7124e008a1e80ef7ecc52e5bde",
+      "size_bytes": 824475,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260130_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "1d2ca8d1897607cc4f8d4fe7e5ecbaf6354428a43764381a0a12c27ef3987af3",
+      "size_bytes": 835639,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260731_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "20fa6a19603114450cccdec4d2777f5a4ae23094e1f88e99f21042a884a9372c",
+      "size_bytes": 855162,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20261030_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "224a173bae7c3bf934aba521e3fc65041a5adde1187f7591ebfad09d169cd8df",
+      "size_bytes": 813922,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260430_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "3b4f8da24a8e6dfd5bcac6e8147a31e4d008cf7a218794c08412f5a9d0628331",
+      "size_bytes": 859726,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+      "captured_at_claim": "2026-12-26T08:12:05Z"
+    },
+    {
+      "sha256": "3fabdbfba33b47b40efe99d993f8bf4a8579e17aa26a21c0baeb1481f9a70ed6",
+      "size_bytes": 818361,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20251231_F_0000.CSV",
+      "captured_at_claim": "2026-12-26T17:08:19Z"
+    },
+    {
+      "sha256": "429987b11ce2ac065cdfe720cf104c9e3a2321b12e1dc6c5797ec24a03a011f9",
+      "size_bytes": 898088,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20261130_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0",
+      "size_bytes": 871851,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "captured_at_claim": "2026-12-26T08:45:43Z"
+    },
+    {
+      "sha256": "719c786dbf66861b074dc71f24300b067debeb78b683b45df6a566ef4a0c0170",
+      "size_bytes": 813998,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260227_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "9c9675ce6bfe86e0e3dba457a8e70a82aa5809139831a60a7f49125773f452d8",
+      "size_bytes": 840821,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260630_F_0000.CSV",
+      "captured_at_claim": "2026-12-26T17:08:19Z"
+    },
+    {
+      "sha256": "c11b4705f80a3e7a6ff721891f4307b13403a028284de4a7e131adfbe66caff3",
+      "size_bytes": 845698,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260529_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "cc2216eb81d6ff2f792a06e2ca118b460fe8c5279fd662e798d95fabfcf64f5b",
+      "size_bytes": 876193,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260831_F_0000.CSV",
+      "captured_at_claim": "2026-12-27T14:07:09Z"
+    },
+    {
+      "sha256": "e2b7cea2672aed05df3ce55f3c531a153cb2b5215e2b493b2735cd9be116acce",
+      "size_bytes": 868796,
+      "original_name": "BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV",
+      "captured_at_claim": "2026-12-26T17:08:19Z"
+    }
+  ],
+  "warnings": [],
+  "limitations": [
+    "Copied database/WAL/SHM may not be an atomic snapshot even if files were unchanged during copy.",
+    "Only recognized close rows, selected scalar fields and identity claim types exported; omissions are not proof of absence.",
+    "No capture blobs or whole database are exported. Values, identity, dates and provenance are unverified claims."
+  ],
+  "identity_claim_summaries": [
+    {
+      "subject_key": "AU_SFB",
+      "claim_kind": "exchange",
+      "claim_value": "BSE",
+      "count": 13
+    },
+    {
+      "subject_key": "AU_SFB",
+      "claim_kind": "instrument_id",
+      "claim_value": "540611",
+      "count": 13
+    },
+    {
+      "subject_key": "AU_SFB",
+      "claim_kind": "isin",
+      "claim_value": "INE949L01017",
+      "count": 13
+    },
+    {
+      "subject_key": "AU_SFB",
+      "claim_kind": "issuer_name",
+      "claim_value": "AU Small Finance Bank Limited",
+      "count": 13
+    },
+    {
+      "subject_key": "AU_SFB",
+      "claim_kind": "ticker",
+      "claim_value": "AUBANK",
+      "count": 13
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "claim_kind": "exchange",
+      "claim_value": "BSE",
+      "count": 13
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "claim_kind": "instrument_id",
+      "claim_value": "500180",
+      "count": 13
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "claim_kind": "isin",
+      "claim_value": "INE040A01034",
+      "count": 13
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "claim_kind": "issuer_name",
+      "claim_value": "HDFC BANK LTD.",
+      "count": 13
+    },
+    {
+      "subject_key": "HDFC_Bank",
+      "claim_kind": "ticker",
+      "claim_value": "HDFCBANK",
+      "count": 13
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "claim_kind": "exchange",
+      "claim_value": "BSE",
+      "count": 13
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "claim_kind": "instrument_id",
+      "claim_value": "532174",
+      "count": 13
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "claim_kind": "isin",
+      "claim_value": "INE090A01021",
+      "count": 13
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "claim_kind": "issuer_name",
+      "claim_value": "ICICI BANK LTD.",
+      "count": 13
+    },
+    {
+      "subject_key": "ICICI_Bank",
+      "claim_kind": "ticker",
+      "claim_value": "ICICIBANK",
+      "count": 13
+    },
+    {
+      "subject_key": "SBI",
+      "claim_kind": "exchange",
+      "claim_value": "BSE",
+      "count": 13
+    },
+    {
+      "subject_key": "SBI",
+      "claim_kind": "instrument_id",
+      "claim_value": "500112",
+      "count": 13
+    },
+    {
+      "subject_key": "SBI",
+      "claim_kind": "isin",
+      "claim_value": "INE062A01020",
+      "count": 13
+    },
+    {
+      "subject_key": "SBI",
+      "claim_kind": "issuer_name",
+      "claim_value": "STATE BANK OF INDIA",
+      "count": 13
+    },
+    {
+      "subject_key": "SBI",
+      "claim_kind": "ticker",
+      "claim_value": "SBIN",
+      "count": 13
+    }
+  ]
+}

@@ -8,7 +8,7 @@ The generated `phase1-row-assessment/assessment.json`, CSV and explorer contain 
 - Compared **79 distinct row leads** against current-session issuer/exchange parsed text: 14 ICICI Q1/Q2 leads from `PHASE-1-ICICI-EXCHANGE-TEXT-CORROBORATION.json` and 65 AU, HDFC, ICICI and SBI leads from `PHASE-1-MULTIBANK-SOURCE-CORROBORATION.json`. Each entry identifies the actual URL, source excerpt, current-session date, local locator, and basis caveat. These are semantic checks; the exchange/issuer raw PDF bytes and exact attachment-to-local-byte identity were not obtained. Other rows retain their existing individually reviewed evidence and notes; no inference is made that absence of this extra cross-check disproves them.
 - The additional source text establishes bank scope for **16** of those leads and the stated advances-based target definition for **six HDFC NPA** rows. Those six paired GNPA/NNPA rows also pass the numerical order check on the explicitly same-scope table. This is field-level evidence, **not** admission: byte provenance and dates are still independently evaluated. HDFC presentation CAR values rounded to one decimal are not falsely reported as exact matches to the results' two-decimal values.
 - HDFC results explicitly distinguish gross NPAs/gross advances from net NPAs/net advances. ICICI customer-assets NPA ratios remain separate from advances-based ratios. SBI's Q2 presentation distinguishes whole-bank NIM 2.94% from domestic 3.11%, and gross advances growth 17.84% from deposit growth. AU's Q2 CET1 is explicitly labelled CET I; no Tier I substitution.
-- All **16** third-party market rows remain reference leads, not admitted closes: the supplied Windows close store has not been accessible or joined and has not been declared empty. Exchange source, security, unique EOD, action coverage and study as-of must be validated before selection.
+- All **16** third-party market rows remain reference leads, not admitted closes. A later targeted Windows export is now linked as additional unadmitted row claims; the full store and source capture blobs were not supplied. Exchange source, security, unique EOD, action coverage and study as-of must be validated before selection.
 
 ## Actual decisions and temporal boundary
 
@@ -16,7 +16,7 @@ The generated `phase1-row-assessment/assessment.json`, CSV and explorer contain 
 |---|---:|---|
 | Evidence incomplete, not admitted | 160 | Numeric lead exists; one or more required evidence states remain unestablished. |
 | Ambiguous, not admitted | 16 | Approximation, period, label, conflicting figures or missing reported value remains ambiguous. |
-| Missing in joined review | 16 | Market close not joined here; not a claim the Windows store lacks records. |
+| Unadmitted close reference only | 16 | Candidate close remains unpopulated; exported Windows references are now visible but not admitted. |
 
 **Zero were admitted by this pass.** This result is derived from the row gates, not an assertion that all financial values are wrong or permanently ineligible. None of the 192 has a presently established pinned as-of EOD: 169 have no pinned claim joined in this assessment; the other 23 have a 2026-12-24 claim, which is after the review date of 2026-12-13. The date is the supplied ceiling, not an automatically assumed as-of for other rows. The local intake `RunAt` claim attached to 172 rows is also 2026-12-24 and therefore cannot establish a capture already completed by 2026-12-13. A future as-of can be evaluated when reached with valid observations; an earlier study requires an explicitly pinned earlier as-of and proper evidence. Exchange text read during this session does not establish intraday availability at the historical pilot's unspecified cutoff.
 
@@ -55,3 +55,7 @@ The operator supplied 14 download receipt claims; 11 claimed remote hashes match
 ## Comparison of three different-byte NSE candidates
 
 The operator reports that HDFC Q2 results and ICICI Q1 presentation have matching normalized text at a one-page offset for all 17 and 59 intake pages, respectively; the HDFC Q4 candidate is a one-page earnings-call notice, not the local 38-page presentation. Remote PDFs were not supplied and the text comparison is not byte identity. Four HDFC Q2 local text hashes did not reproduce in this environment. Details and caveats: `PHASE-1-MISMATCH-RESULTS-REVIEW.md`. No rows were admitted.
+
+## Targeted Windows export and PDF bodies
+
+The targeted export supplied 52 four-bank close claims and the three mismatched candidate PDFs. Direct same-extractor comparison confirms 17/17 HDFC Q2 and 59/59 ICICI Q1 offset page-text pairs; HDFC Q4 is a notice. Two local BSE files independently match the claimed capture hashes and selected fields for eight rows. These checks do not authenticate exchange provenance or historical capture; no market input or financial row is admitted. See `PHASE-1-WINDOWS-EVIDENCE-REVIEW.md`.

@@ -73,11 +73,13 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['market_references_not_admitted'], 16)
         self.assertEqual(data['counts']['operator_receipt_row_links'], 69)
         self.assertEqual(data['counts']['operator_mismatch_comparison_row_links'], 17)
+        self.assertEqual(data['counts']['windows_quarter_reference_row_links'], 16)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
         mismatch = rows['ICICI_Bank','Q1FY27','roe']['operator_mismatch_comparison_claim']
         self.assertEqual(len(mismatch['operator_claimed_offset_one_local_pages']), 59)
-        self.assertFalse(mismatch['downloaded_bytes_provided'])
+        self.assertTrue(mismatch['downloaded_bytes_provided'])
+        self.assertEqual(len(mismatch['direct_same_extractor_offset_one_local_pages']),59)
         self.assertEqual(rows['ICICI_Bank','Q1FY27','roe']['admission_gates']['filing_to_local_bytes'], 'NOT_ESTABLISHED')
         receipt = rows['SBI','Q1FY27','roe']['operator_nse_receipt_claim']
         self.assertTrue(receipt['remote_hash_claim_matches_verified_local'])
@@ -109,7 +111,9 @@ class AssessmentTests(unittest.TestCase):
         au = rows['AU_SFB','Q2FY27','car']
         self.assertEqual(au['page_numeric_token_check']['status'], 'NUMERIC_TOKEN_NOT_EXTRACTED_REVIEW_PAGE')
         self.assertIn('INTAKE_RUN_CLAIM_AFTER_REVIEW_DATE_UNVERIFIED', au['open_requirements'])
-        self.assertEqual(rows['SBI','Q2FY27','marketClose']['decision'], 'MISSING_IN_JOINED_REVIEW')
+        self.assertEqual(rows['SBI','Q2FY27','marketClose']['decision'], 'UNADMITTED_CLOSE_REFERENCE_ONLY')
+        self.assertEqual(rows['SBI','Q2FY27','marketClose']['windows_quarter_date_reference_not_admitted']['source_row_claim']['ClsPric'],'960.70')
+        self.assertTrue(rows['SBI','Q2FY27','marketClose']['windows_ceiling_date_reference_not_admitted']['event_after_review_date'])
         self.assertEqual(rows['SBI','Q2FY27','growth']['admission_gates']['quarter_end'], 'PASS')
         self.assertEqual(rows['ICICI_Bank','Q2FY27','roe']['admission_gates']['scope'], 'PASS')
         self.assertEqual(rows['SBI','Q2FY27','roe']['decision'], 'AMBIGUOUS_NOT_ADMITTED')

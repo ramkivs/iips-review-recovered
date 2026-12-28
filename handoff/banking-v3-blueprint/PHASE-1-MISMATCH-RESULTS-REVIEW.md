@@ -1,3 +1,5 @@
+> **Subsequent update:** the operator later supplied the three PDF bodies. Direct same-extractor comparisons and updated limitations are in `PHASE-1-WINDOWS-EVIDENCE-REVIEW.md`; this earlier report records the prior claim-only state.
+
 # Review of the three NSE candidate PDF mismatches
 
 The operator supplied `PHASE-1-MISMATCH-COMPARISON-CLAIMS.json`; remote PDF bodies were not supplied. The report's remote page and text hashes are operator-provided claims. Independently, the review checks the original intake PDF bytes against the prior receipt/manifest and re-extracts the local text. Comparison output is a navigation and provenance lead, not independent verification of the remote PDF or a filing-to-byte join.

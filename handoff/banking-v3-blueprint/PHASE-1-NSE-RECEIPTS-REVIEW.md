@@ -1,3 +1,5 @@
+> **Subsequent update:** the three mismatched PDF bodies were later supplied and hash-checked; see `PHASE-1-WINDOWS-EVIDENCE-REVIEW.md`. The other receipt-linked bodies remain unprovided.
+
 # NSE candidate receipt claims — Phase 1 blocker 1
 
 The operator supplied `PHASE-1-NSE-SOURCE-RECEIPTS-CLAIMS.json`, describing a Windows run of the review-only downloader. The corresponding PDF bodies were **not** supplied for independent inspection. These are operator-supplied claims, not independently verified HTTP receipts, authenticated exchange publication or proof of historical possession.
