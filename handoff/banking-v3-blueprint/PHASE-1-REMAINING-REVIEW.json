@@ -1210,13 +1210,13 @@
       "field": "roe",
       "inherited_state": "INVENTORY_ONLY_WITHHELD",
       "inherited_value": "17.87",
-      "review_state": "AMBIGUOUS_WITHHELD",
-      "reported_lead": null,
+      "review_state": "REPORTED_LEAD_WITHHELD",
+      "reported_lead": "17.87",
       "unit": "PERCENT",
       "source_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q1FY27_2026-06-30/SBI_Q1FY27_Presentation.pdf",
       "physical_page": 6,
       "sha256_actual": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
-      "review_note": "Summary p6 labels 17.87% as Q1 ROE, but financial-ratios table p25 places 17.87 under Q4 and leaves Q1 ROE blank. Internal inconsistency; do not accept as resolved.",
+      "review_note": "Correction: physical p25 places 17.87 in the Q1FY27 column, with the Q4FY26 cell blank. Summary p6 and Q2FY27 presentation p25 agree on 17.87 for Q1FY27. Denominator, scope and provenance still require review. The prior addendum incorrectly read the Q4/Q1 columns.",
       "candidate_eligible": false
     },
     {

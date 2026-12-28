@@ -59,4 +59,6 @@ The 192-row crosswalk is a **Phase 1 review closeout with explicit open states**
 
 ## Subsequent source review
 
-The original 115 inventory-only/ambiguous rows received subsequent review: 22 in `PHASE-1-CONTINUATION-SOURCE-REVIEW.md` and the other 93 in `PHASE-1-REMAINING-REVIEW.json`. The latter records 81 reported leads and 12 ambiguities, all withheld; review does not establish qualification or fix open chronology, definition and source-authentication gaps. The unchanged original overlay is historical and must be read with both addenda. For candidate URL path-level reconciliation, not exact-byte filing matches, see `PHASE-1-FILING-PATH-RECONCILIATION.md`.
+The original 115 inventory-only/ambiguous rows received subsequent review: 22 in `PHASE-1-CONTINUATION-SOURCE-REVIEW.md` and the other 93 in `PHASE-1-REMAINING-REVIEW.json`. The latter records 82 reported leads and 11 ambiguities, all withheld; review does not establish qualification or fix open chronology, definition and source-authentication gaps. The unchanged original overlay is historical and must be read with both addenda. For candidate URL path-level reconciliation, not exact-byte filing matches, see `PHASE-1-FILING-PATH-RECONCILIATION.md`.
+
+The consolidated read-only view and later SBI Q1FY27 ROE column correction are in `PHASE-1-CONSOLIDATED-REVIEW.md` and `PHASE-1-REVIEWED-INPUT-SET.json`. They supersede the erroneous Q1 ROE conflict described in the earlier version of the 93-row review; no eligibility was conferred.
