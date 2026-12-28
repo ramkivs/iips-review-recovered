@@ -1,6 +1,6 @@
-# Issuer share-count leads: AU, HDFC and ICICI
+# Issuer share-count leads: AU, HDFC, ICICI and SBI
 
-The continued source pass located **five period-specific share-count leads** from issuer-hosted documents. They are now attached to the corresponding BVPS rows in the explorer. They are not proof of the BVPS chart denominator, not newly computed BVPS, and not candidate admissions. No arithmetic has been used to derive financial inputs. All source observations below were of parsed text on 2026-12-13; raw document bytes, byte hashes, precise publication timing, contemporaneous possession and authoritative filing-to-document joins have not been established.
+The continued source pass located **eleven period-specific share-count leads** from issuer-hosted documents. They are now attached to the corresponding BVPS rows in the explorer. They are not proof of the BVPS chart denominator, not newly computed BVPS, and not candidate admissions. No arithmetic has been used to derive financial inputs. All source observations below were of parsed text on 2026-12-13; raw document bytes, byte hashes, precise publication timing, contemporaneous possession and authoritative filing-to-document joins have not been established.
 
 | Issuer / period end | Reported share count | Issuer source and locator | Key limitation |
 |---|---:|---|---|
@@ -14,8 +14,25 @@ ICICI's Table I distinguishes fully paid equity shares held, shares underlying d
 
 HDFC's annual return reports ₹5,608,115,120,613 as Companies Act net worth. This is a separate reported definition from the ₹5,46,325.46 crore net-worth lead in the quarterly standalone financial results and is **not** shown to be the BVPS numerator. The return also reports 7,677,039,761 bonus shares issued during FY2025-26; the annual-return excerpt alone does not establish the action's exact date; the additional Q1 disclosure below reports the allotment date. This is positive evidence of an action, not evidence of zero actions or sufficient coverage of the period to the 2026-12-11 price. Q4 comparative year-end figures from later publications do not establish year-end availability.
 
-The source inventory remains incomplete for the other 11 bank-quarter combinations, particularly SBI, and source patterns do not settle the denomination and formula used in the individual charts. Keep the operator's HDFC ₹395 and ICICI ₹502.3 claims and the underlying unverified states unchanged. In particular, HDFC's ₹395 chart is consolidated, while the standalone chart reports ₹379 for Q2FY27. The selected BSE snapshot and its associated security rows remain references only; no price-to-book is calculated.
+The source inventory remains incomplete for the other five bank-quarter combinations, and source patterns do not settle the denomination and formula used in the individual charts. Keep the operator's HDFC ₹395 and ICICI ₹502.3 claims and the underlying unverified states unchanged. In particular, HDFC's ₹395 chart is consolidated, while the standalone chart reports ₹379 for Q2FY27. The selected BSE snapshot and its associated security rows remain references only; no price-to-book is calculated.
 
 ### HDFC bonus: additional direct disclosure
 
 The bank's [19 July 2025 board-outcome disclosure](https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/about-us/stakeholders-information/disclosures/other-stock-exchange-disclosure/18/19july2025-board-bonus-issue-03.pdf) proposed a 1:1 issue and stated 27 August 2025 as the record date, subject to the stated approvals. The local `HDFC_Bank_Q1FY27_Results.pdf`, SHA-256 `37e6f967dbddf87d0ea4f7b57ee1616b6516c910c44376c6fcf50aaf716da8c4`, physical pages 3 and 10, reports allotment of 7,677,039,761 bonus shares on **28 August 2025** and states that *all shares and per-share information in those financial results* reflect the bonus retrospectively. An [issuer-hosted Q1FY27 results document](https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-1/financial-results-for-the-quarter-ended-june-30-2026.pdf) provides the same parsed statement; byte identity between the web source and local PDF has not been established. This is more specific action evidence than the annual-return annual total, but record date is not automatically the ex-date, and the financial-results statement does not establish that the separate presentation BVPS chart uses identical treatment. No adjustment factor has been applied. Further actions or gaps through the snapshot remain unassessed.
+
+## Further issuer-hosted pattern leads
+
+The [AU June 2026 pattern](https://www.au.bank.in/pdfs/quaterly-compliance/2026-27/q1/Shareholding-Pattern_Q1.pdf), General Information and Table I total, reports 748,971,958 fully paid and total shares and 22,542,051 outstanding ESOPs, with 771,514,009 in the diluted column. These are separate figures; the table does not identify the BVPS chart denominator.
+
+SBI's issuer site links quarterly patterns. Their summary Grand Total rows report the following, including the separate depository-receipt column in each total:
+
+| Period | Total shares held | DR-underlying shares | Issuer pattern |
+|---|---:|---:|---|
+| 31 Dec 2025 | 9,230,617,586 | 78,287,410 | [December](https://sbi.bank.in/documents/17836/171814/06022026_820.pdf/26a07929-a0e4-553a-0e2d-ac023182dcb1?t=1770382883750) |
+| 31 Mar 2026 | 9,230,617,586 | 81,534,820 | [March](https://sbi.bank.in/documents/17836/22946/27042026_SHP_31032026.pdf/489ed27f-e4e8-827c-6db4-3f526755b512?t=1777287547463) |
+| 30 Jun 2026 | 9,230,617,586 | 72,555,790 | [June](https://sbi.bank.in/documents/17836/22946/18072026_SHP_30062026.pdf/2d4633d0-011e-267d-6bdd-08b0e1333c09?t=1784354256171) |
+| 30 Sep 2026 | 9,230,766,786 | 70,396,990 | [September](https://sbi.bank.in/documents/17836/59689049/SHP_30092026.pdf/458a1482-df99-86fb-945e-a08d2723c881?t=1796214854518) |
+
+These are parsed-text leads, not raw-byte capture or filing-to-document authentication. Do not add DR shares a second time or infer a BVPS numerator, formula or reported BVPS from share counts. The SBI BVPS claim remains **UNRESOLVED_GAP**. The issuer pattern identifies SBI and its scrip; the ISIN in the machine-readable record is a separately cross-referenced identity claim. The observation date does not establish time of day or prior possession at the pilot.
+
+The [HDFC September 2026 issuer pattern](https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/about-us/stakeholders-information/shareholding-ownership/shareholding-pattern-sep-2026-website.pdf), Table I total, displays 13,367,582,962 fully paid, 2,051,014,386 DR-underlying and 15,418,597,348 total shares, plus 312,978,505 outstanding ESOPs. The [BSE pattern](https://beta.bseindia.com/XBRLFILES/SHPXBRLDataXML/500180_6102026165824_SP.html) presents these columns as well. The DR figure is already included in the displayed total; the denominator and treatment for the separate BVPS chart remain unproved.

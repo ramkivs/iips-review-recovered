@@ -31,4 +31,4 @@ The four Q4FY26 `marketClose` rows now also display independently compared BSE p
 
 A separate common BSE snapshot reference dated 2026-12-11 is linked to all 16 quarterly market rows; it is four prices repeated as review context, not 16 observations or point-in-time quarter prices. See `../PHASE-1-COMMON-SNAPSHOT-REVIEW.md`.
 
-Five issuer-hosted share-count component leads are shown on selected BVPS rows. They are not proven denominators. See `../PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md`.
+Eleven issuer-hosted share-count component leads are shown on selected BVPS rows. They are not proven denominators. See `../PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md`.

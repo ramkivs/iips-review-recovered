@@ -37,3 +37,7 @@ With delegated date and venue choice, the review uses BSE EOD 2026-12-11 as one 
 ## Continued issuer share-count work
 
 Five AU, HDFC and ICICI period-specific share-count leads were located in issuer-hosted parsed disclosures, including HDFC's annual-return bonus issue and ICICI's separate depository-receipt and ESOP columns. These support component review but are not automatically the BVPS denominator. See `PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md` and the BVPS explorer details.
+
+## Additional issuer capital leads
+
+The explorer now links eleven issuer shareholding leads, including AU June and all four SBI quarters. SBI BVPS remains unresolved: share counts do not establish its numerator or denominator. Source limitations, DR columns and locators are recorded in `PHASE-1-ISSUER-SHARE-COUNT-REVIEW.md`; no input has been promoted.
