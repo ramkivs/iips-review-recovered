@@ -41,3 +41,7 @@ A pinned third-party compressed cash-market dataset supplies 16 date/symbol refe
 ## Further identity and price-source cross-check
 
 Exchange-hosted text links each of the four bank names to the symbol and ISIN claimed in the third-party reference rows. A separate pinned mirror agrees on all selected fields for 31 Dec 2025, subject to shared-upstream and original-byte caveats. See `PHASE-1-EXCHANGE-IDENTITY-SOURCE-REVIEW.md` and `PHASE-1-MARKET-CROSSCHECK.json`. These documents do not establish continuous listing, as-of alignment or action coverage, and formal market-close states remain MISSING.
+
+## HDFC equity-component source review
+
+Four reported standalone net-worth and paid-up equity-capital leads, with face value, have now been transcribed from local results and linked to all four HDFC BVPS rows. Separate standalone and consolidated BVPS charts and balance-sheet components are recorded in `PHASE-1-HDFC-EQUITY-SOURCE-REVIEW.md` and `PHASE-1-HDFC-EQUITY-COMPONENT-LEADS.json`. This is evidence toward the missing basis, not a demonstrated BVPS formula or authenticated historical capture; no admissions changed. The Q2 standalone balance-sheet comparative has a duplicated date header and is not silently corrected.
