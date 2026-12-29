@@ -60,6 +60,13 @@ jobs:
         shell: bash
         working-directory: frontend
     steps:
+      # Evidence paths exceed Git for Windows' default limit. Configure the ephemeral runner
+      # before checkout; the evidence and its paths remain unchanged.
+      - name: Enable Git long paths on the Windows runner
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - name: Check out the exact commit under test
         uses: actions/checkout@v4
         with:
