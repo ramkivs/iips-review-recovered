@@ -17,5 +17,15 @@
   "mismatch_candidate_pdfs_missing_locally": 11,
   "corporate_actions_coverage": "NOT_EVIDENCED",
   "calendar_open_record": "NOT_EVIDENCED",
-  "phase1_admission_ready": false
+  "phase1_admission_ready": false,
+  "operator_fetch_receipt": {
+    "receipt_file": "phase1_local_fetch_verification_receipt.csv",
+    "receipt_sha256": "133acb9318819a0413863e92bffcb673bcebbc4be58da70f1a3378e23656c795",
+    "claimed_items_present_and_hash_match": 14,
+    "claimed_pdf_items": 11,
+    "claimed_pdf_affected_rows": 57,
+    "claimed_bse_files": 3,
+    "claimed_bse_market_rows": 12,
+    "independent_source_byte_verification": false
+  }
 }

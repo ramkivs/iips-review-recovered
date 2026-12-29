@@ -15,3 +15,9 @@
 ## Status
 
 All nine HDFC rows, 92 mismatch rows and 16 market rows remain WITHHELD. The mismatch source summary says RESTAMPED_NSE_SAME_FILING, but all 16 templates say PENDING_MANUAL_CHECK; no verdict was invented. `phase1_admission_ready` remains false; scoring, routing, calibration and frozen V1 are unchanged. The manifest excludes its own hash.
+
+## Operator receipt added
+
+The attached `phase1_local_fetch_verification_receipt.csv` reports all 14 requested files exist on the operator's machine and match their expected hashes. It covers 11 PDFs (57 mismatch rows) and three BSE CSVs (12 market rows). The source files themselves were not supplied to this environment; these are receipt claims, not independently checked source bytes. The local-fetch manifest's three BSE sizes have been backfilled from the reported sizes, not independently verified.
+
+The receipt records `size_match=False` for the three BSE files; their previous expected-size fields were blank, so these are not successful size comparisons. That field remains unchanged in the archived receipt; the false values are not represented as successful size comparisons. The 11 PDF entries report `size_match=True`. Edition/doc-type, BSE calendar, corporate-action/security-continuity and authenticated timestamp gates remain open; all affected rows remain WITHHELD and admission remains false.
