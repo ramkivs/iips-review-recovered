@@ -44,6 +44,24 @@ class PushBankingTests(unittest.TestCase):
    (repo/'row.csv').write_bytes(b'a,b\r\n1,2\r\n')
    subprocess.run(['git','-C',str(repo),'add','--','.gitattributes','row.csv'],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
    with self.assertRaises(ValueError):m.verify_git_blob(repo,'row.csv',m.sha_file(repo/'row.csv'))
+ def test_windows_extended_paths(self):
+  self.assertEqual(m.windows_extended_string(r'C:\dir\file.csv'),r'\\?\C:\dir\file.csv')
+  self.assertEqual(m.windows_extended_string(r'\\server\share\file.csv'),r'\\?\UNC\server\share\file.csv')
+  self.assertEqual(m.windows_extended_string(r'\\?\C:\dir\file.csv'),r'\\?\C:\dir\file.csv')
+ def test_long_nested_path_and_crlf_preserved_through_git(self):
+  if not shutil.which('git'): self.skipTest('git unavailable')
+  with tempfile.TemporaryDirectory() as t:
+   base=Path(t);repo=base/'repo';src=base/'src';repo.mkdir();src.mkdir()
+   subprocess.run(['git','init','-q','--initial-branch='+m.BRANCH,str(repo)],check=True)
+   subprocess.run(['git','-C',str(repo),'config','core.autocrlf','true'],check=True)
+   nested=src/('a'*100)/('b'*100);nested.mkdir(parents=True);(nested/'test.csv').write_bytes(b'a,b\r\n1,2\r\n')
+   dest=repo/'evidence'/'snapshot';dest.mkdir(parents=True)
+   (dest/'.gitattributes').write_text(m.BYTE_ATTRIBUTES,encoding='utf-8',newline='\n')
+   entries=m.snapshot({'run':src},dest,{})
+   subprocess.run(['git','-C',str(repo),'add','-f','--','evidence/snapshot'],check=True,stderr=subprocess.PIPE)
+   for x in entries:m.verify_git_blob(repo,'evidence/snapshot/'+x['path'],x['sha256'])
+   subprocess.run(['git','-C',str(repo),'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-q','-m','fixture','--','evidence/snapshot'],check=True,stderr=subprocess.PIPE)
+   for x in entries:m.verify_git_blob(repo,'evidence/snapshot/'+x['path'],x['sha256'],'HEAD:')
  def test_symlink_fails_closed(self):
   with tempfile.TemporaryDirectory() as t:
    a=Path(t)/'a';a.mkdir();(a/'one').write_text('x')
