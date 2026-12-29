@@ -74,8 +74,15 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['operator_receipt_row_links'], 69)
         self.assertEqual(data['counts']['operator_mismatch_comparison_row_links'], 17)
         self.assertEqual(data['counts']['windows_quarter_reference_row_links'], 16)
+        self.assertEqual(data['counts']['annual_fy26_bvps_context_row_links'], 4)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
+        for bank in ('SBI','ICICI_Bank','HDFC_Bank','AU_SFB'):
+            bvps=rows[bank,'Q4FY26','bookValuePerShare']
+            self.assertFalse(bvps['candidate_eligible'])
+            self.assertEqual(bvps['annual_fy26_bvps_context_not_admitted']['decision'], 'WITHHELD')
+        self.assertEqual(rows['SBI','Q4FY26','bookValuePerShare']['annual_fy26_bvps_context_not_admitted']['reported_context']['reported_value'],'512.31')
+        self.assertIsNone(rows['SBI','Q4FY26','bookValuePerShare']['value_claim'])
         mismatch = rows['ICICI_Bank','Q1FY27','roe']['operator_mismatch_comparison_claim']
         self.assertEqual(len(mismatch['operator_claimed_offset_one_local_pages']), 59)
         self.assertTrue(mismatch['downloaded_bytes_provided'])

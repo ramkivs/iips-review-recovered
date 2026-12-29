@@ -1,3 +1,5 @@
+> **Update:** FY26 annual reports were subsequently read from the evidence branch and indexed, including SBI’s ₹512.31 and ICICI’s ₹471.18 and glossary. The FY26 source-evidence status below is superseded by `PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md`; both banks remain WITHHELD.
+
 # Banking V3 — BVPS and field-definitions reconciliation
 
 **Review-only, read-only pass.** No store, draft, original PDF, frozen V1 engine, qualification gate, adapter, routing, scoring or Phase 2 policy was changed. The accompanying `PHASE-1-BVPS-FIELD-CONTRACT-REVIEW.json` locks the **review specification**, not an engine or an approval decision. All four Banking V3 BVPS results in this pass are **WITHHELD**.

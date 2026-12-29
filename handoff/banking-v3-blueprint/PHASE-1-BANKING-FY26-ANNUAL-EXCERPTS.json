@@ -1,0 +1,114 @@
+{
+  "title": "FY26 annual reports: branch byte checks and selected normalized page text",
+  "branch_commit": "df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+  "limitations": [
+    "Source bytes downloaded from GitHub branch and hashed against the branch manifest; this does not authenticate original issuer delivery or prove historical possession.",
+    "Pages are text extraction only; ordering, encoding, graphics and exact visual labels should be checked against source PDFs.",
+    "Annual report amounts are contextual reported leads, not substituted inputs or admission.",
+    "The branch manifest claims retrieval 26 December 2026, after the 24 December study ceiling; timestamp is a claim, not publication or capture proof."
+  ],
+  "documents": [
+    {
+      "issuer": "AU_SFB",
+      "fiscal_year": "FY26",
+      "period_end": "2026-03-31",
+      "branch_ref": "evidence/banking-ar-intake-raw",
+      "branch_commit": "df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+      "source_path": "evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/AUBANK_FY26_Annual_Report.pdf",
+      "source_sha256": "1dd40214d09eacff741247e4b179b76f83f3cda44bb64d1b69ba6113a8e1608b",
+      "source_bytes": 30296301,
+      "branch_manifest_retrieval_timestamp_claim": "2026-12-26T09:54:38+05:30",
+      "branch_manifest_source_url_claim": "https://www.au.bank.in/content-fragmnets/pdf/reports-presentation/annual-report-2026.pdf",
+      "source_bytes_read_and_sha_verified": true,
+      "source_issuer_authentication": "not_established",
+      "page_extraction": "PyMuPDF 2.3 page.get_text whitespace normalized",
+      "excerpts": [
+        {
+          "physical_page": 40,
+          "text": "AU Small Finance Bank Limited Integrated Annual Report 2025-26 77 78 Capital-wise Value Creation > Financial Capital Financial Performance for FY 2025-26 Profit and Loss Metrics TOTAL INCOME ₹ (in Crore) 2022 2024 2025 2023 2026 6,915 9,240 18,590 12,2521 21,614 2022 2024 2025 2023 2026 3,234 4,425 8,012 5,157 9,113 2022 2024 2025 2023 2026 994 1,034 2,526 1,6971 2,978 NET INTEREST INCOME ₹ (in Crore) OTHER INCOME ₹ (in Crore) 2022 2024 2025 2023 2026 1,130 1,428 2,106 1,5922 2,641 2022 2024 2025 2023 2026 16.4 15.4 13.13 13.52 14.2 2022 2024 2025 2023 2026 1.9 1.8 1.5 1.62 1.6 PROFIT AFTER TAX ₹ (in Crore) RETURN ON EQUITY (RoE) (%) RETURN ON ASSETS (RoA) (%) 2Excluding exceptional items. 3For FY 2024-25, average shareholders’ funds is calculated on the basis of April 1,2024 merged shareholders’ funds. 1Recovery of bad debts has been reclassified from ‘Other Income’ to ‘Provisions and Contingencies’. Accordingly, the figures for FY 2023-24 have been reclassified. ^PCR includes technical write-offs Asset Quality 2022 2024 2025 2023 2026 1.98 1.66 2.28 1.67 2.03 2022 2024 2025 2023 2026 0.50 0.42 0.74 0.55 0.74 2022 2024 2025 2023 2026 76.6 78.3 84.4 75.9 84.8 GROSS NPA (%) NET NPA (%) PROVISION COVERAGE RATIO^ (%) Key Ratios 2022 2024 2025 2023 2026 5.7 6.1 5.9 5.4 5.7 NET INTEREST MARGIN4 (%) 2022 2024 2025 2023 2026 21.0 23.6 20.1 20.1 18.7 CAPITAL ADEQUACY RATIO (%) 4NIM is calculated on a daily-average basis and includes off-book assets from FY 2022-23 onwards. 2022 2024 2025 2023 2026 5.9 6.0 7.1 6.8 6.7 AVERAGE COST OF FUNDS (%) Growth Metrics 2022 2024 2025 2023 2026 7,514 10,977 17,166 12,560 19,974 2022 2024 2025 2023 2026 119 165 231 188 267 2022 2024 2025 2023 2026 18 22 28 23 35 BOOK VALUE PER SHARE (₹) SHAREHOLDERS’ FUNDS ₹ (in Crore) EARNINGS PER SHARE (₹) Balance Sheet Metrics 2022 2024 2025 2023 2026 69,078 90,216 1,57,846 1,09,426 1,91,797 TOTAL BALANCE SHEET SIZE ₹ (in Crore) 2022 2024 2025 2023 2026 46,789 59,158 1,08,778 73,999 1,36,041 GROSS ADVANCES ₹ (in Crore) 2022 2024 2025 2023 2026 52,585 69,365 1,24,269 87,182 1,52,661 DEPOSITS ₹ (in Crore)",
+          "utf8_sha256": "f9e09427110e079dc61b38e52f7535a56f7e73a4644e7dcd9b752d125f256069"
+        },
+        {
+          "physical_page": 70,
+          "text": "AU Small Finance Bank Limited Integrated Annual Report 2025-26 137 138 Statutory Reports > Management Discussion & Analysis RoA Tree (in %) FY 2025-26 FY 2024-25 Net Interest Income 5.4 5.8 Other Income 1.8 1.8 Operating Expense 4.2 4.3 Pre-Provision Operating Profit (PPoP) 3.0 3.3 Provision and Contingency 1.0 1.3 Return on Assets (RoA) 1.6 1.5 Return on Equity (RoE) 14.2 13.1 FY 2025-26 FY 2024-25 Growth Earnings per Share (EPS) 35 28 25% Book Value per Share (BVPS) 267 231 16% Earnings and Book Value Distribution We have structurally expanded our physical and digital distribution footprint, reinforcing our transition into a well- diversified pan-India banking franchise. As part of our network optimisation strategy, we have converted select asset centres into full-service branches and added new banking outlets. During the year, we added 334 net touchpoints, including 78 new liability branches, with a strategic focus on urban markets to further strengthen our deposit franchise and improve liability granularity. In FY 2025-26, excluding banking outlets/business correspondents/unbanked branches, the urban branch network was 504 and the Swadesh branch network was 199. Read more on page 59 Priority Sector Lending Priority Sector Lending (PSL) continues to play a pivotal role in expanding access to formal credit across underserved segments of the economy. Despite significant progress in financial inclusion, certain sections particularly micro enterprises, small farmers and informal businesses — continue to face gaps in timely and affordable institutional finance. In this context, PSL acts as a key enabler for channelising credit towards sectors critical for inclusive growth, including agriculture, MSMEs, housing, education and weaker sections. RBI has mandated a revised PSL target for Small Finance Banks (SFBs) at 60% of Adjusted Net Bank Credit effective FY 2025-26, as compared to the earlier threshold of 75%. This recalibration provides greater flexibility for portfolio diversification while continuing to ensure adequate credit flow to priority segments. PSL remains integral to our core purpose of enabling financial inclusion and supporting underserved Earnings per share increased by 25% Y-o-Y to ₹35 per fully paid-up equity share whereas the book value of each fully paid-up equity share improved from ₹231 per share as on FY 2024-25 to ₹267 as on FY 2025-26, an increase of 16% Y-o-Y. communities, rather than being viewed solely as a regulatory obligation. We have consistently maintained a strong PSL performance, remaining comfortably above the revised regulatory threshold during FY 2025-26, supported by a well-diversified portfolio across key segments. We continue to play a catalytic role in supporting entrepreneurship, improving livelihood opportunities, and fostering financial resilience among micro entrepreneurs, self-employed individuals, and rural households. Going forward, we will continue to expand our PSL franchise through a calibrated approach that balances growth, risk, and impact, while contributing meaningfully to the broader objectives of inclusive and sustainable economic development. Segment Performance Building a Diversified and Granular Banking Franchise FY 2025-26 marked continued strengthening of our core operating engine, reflected in the steady expansion of both advances and deposits. Growth across the balance sheet was underpinned by a calibrated strategy focused on deepening core segments, improving mix and enhancing operating efficiency. On the assets side, we maintained a granular and diversified loan portfolio, while on the liabilities side, we continued to scale a stable and well‑distributed deposit franchise. This dual focus enabled us to reinforce funding resilience, support sustained credit growth and improve overall balance sheet quality, with each business vertical contributing to a more balanced and robust operating profile. Central: 10% North: 49% West: 30% South: 9% East: 2% Deposits — By Product Deposits — By Geography Central: 18% North: 42% West: 28% South: 11% East: 1% Loan portfolio — By Geography Loan portfolio — By Product HL: 6% Wheels: 33% MBL: 25% Commercial Banking: 22% Gold Loan: 3% Credit Cards and PL: 2% Microfinance: 5% Others: 5% Term Deposits: 68% Savings Account: 22% Certificate of Deposits: 4% Current Account: 6%",
+          "utf8_sha256": "d211a7b7bc27e7e1d8c658779100a8f97224a9fca7cec42a9154fa9601a48c66"
+        }
+      ],
+      "candidate_eligible": false
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "fiscal_year": "FY26",
+      "period_end": "2026-03-31",
+      "branch_ref": "evidence/banking-ar-intake-raw",
+      "branch_commit": "df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+      "source_path": "evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/HDFCBANK_FY26_Annual_Report.pdf",
+      "source_sha256": "ec2d162371db0a5b4af04fe1ed78b77bd50e097259e1b940b4155139b20b4848",
+      "source_bytes": 18608098,
+      "branch_manifest_retrieval_timestamp_claim": "2026-12-26T09:54:22+05:30",
+      "branch_manifest_source_url_claim": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/annual-reports/2025-26/reports/HDFC_Bank_IR26.pdf",
+      "source_bytes_read_and_sha_verified": true,
+      "source_issuer_authentication": "not_established",
+      "page_extraction": "PyMuPDF 2.3 page.get_text whitespace normalized",
+      "excerpts": [
+        {
+          "physical_page": 234,
+          "text": "LEADING THROUGH PERFORMANCE 10 YEAR FINANCIAL HIGHLIGHTS H Crore 2016-17 2017-18 2018-19 2019-20 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26 Interest income 69,305.96 80,241.35 98,972.05 1,14,812.65 1,20,858.23 1,27,753.12 1,61,585.54 2,58,340.58 3,00,517.04 3,07,522.07 Interest expense 36,166.74 40,146.49 50,728.83 58,626.40 55,978.66 55,743.53 74,743.32 1,49,808.10 1,77,846.95 1,78,836.04 Net interest income 33,139.22 40,094.86 48,243.22 56,186.25 64,879.57 72,009.59 86,842.22 1,08,532.48 1,22,670.09 1,28,686.03 Other income 12,296.49 15,220.31 17,625.87 23,260.82 25,204.89 29,509.90 31,214.83 49,241.00 45,632.28 62,532.57 Net revenues 45,435.71 55,315.17 65,869.09 79,447.07 90,084.46 1,01,519.49 1,18,057.05 1,57,773.48 1,68,302.37 1,91,218.60 Operating costs 19,703.32 22,690.36 26,119.37 30,697.53 32,722.63 37,442.19 47,652.08 63,386.02 68,174.88 72,660.32 Operating result 25,732.39 32,624.81 39,749.72 48,749.54 57,361.83 64,077.30 70,404.97 94,387.46 1,00,127.49 1,18,558.28 Provisions and contingencies 3,593.30 5,927.49 7,550.08 12,142.39 15,702.85 15,061.83 11,919.66 23,492.15 11,649.43 23,389.58 Loan loss provisions 3,145.30 4,910.43 6,394.11 9,083.32 11,450.19 10,119.38 11,783.25 10,764.66 12,803.11 11,404.74 Others 448.00 1,017.06 1,155.97 3,059.07 4,252.66 4,942.45 136.41 12,727.49 (1,153.68) 11,984.84 Profit before tax 22,139.09 26,697.32 32,199.64 36,607.15 41,658.98 49,015.47 58,485.31 70,895.31 88,478.06 95,168.70 Provision for taxation 7,589.43 9,210.57 11,121.50 10,349.84 10,542.46 12,054.12 14,376.60 10,083.03 21,130.70 20,497.40 Profit after tax 14,549.66 17,486.75 21,078.14 26,257.31 31,116.52 36,961.35 44,108.71 60,812.28 67,347.36 74,671.30 Funds : Deposits 6,43,639.66 7,88,770.64 9,23,140.93 11,47,502.29 13,35,060.22 15,59,217.44 18,83,394.65 23,79,786.28 27,14,714.90 31,05,250.47 Subordinated debt 13,182.00 21,107.00 18,232.00 18,232.00 17,127.00 21,795.25 33,956.00 34,133.12 34,362.69 35,249.43 Stockholders’ equity 89,462.38 1,06,295.03 1,49,206.32 1,70,986.03 2,03,720.83 2,40,092.94 2,80,199.01 4,40,245.81 5,01,424.64 5,62,900.91 Working funds 8,63,840.19 10,63,934.32 12,44,540.69 15,30,511.26 17,46,870.52 20,68,535.05 24,66,081.47 36,17,623.09 39,10,198.94 43,64,886.33 Loans 5,54,568.20 6,58,333.09 8,19,401.22 9,93,702.88 11,32,836.63 13,68,820.93 16,00,585.90 24,84,861.52 26,19,608.62 29,37,166.27 Investments 2,14,463.34 2,42,200.24 2,93,116.07 3,91,826.66 4,43,728.29 4,55,535.69 5,17,001.43 7,02,414.96 8,36,359.67 8,84,201.47 Key Ratios : Earnings per share (H)1 14.30 16.94 19.66 24.01 28.29 33.40 39.63 42.92 44.15 48.62 Return on equity 18.04% 18.22% 16.30% 16.76% 16.60% 16.90% 17.39% 16.09% 14.56% 14.29% Tier 1 capital ratio 12.79% 13.25% 15.78% 17.23% 17.56% 17.87% 17.13% 16.79% 17.69% 17.73% Total capital ratio 14.55% 14.82% 17.11% 18.52% 18.79% 18.90% 19.26% 18.80% 19.55% 19.71% Dividend per share (H)1 2.75 3.25 3.75 Nil3 3.254 7.75 9.50 9.75 11.00 15.505 Dividend payout ratio 23.32% 23.26% 23.36% NA3 11.54%4 23.28% 24.07% 24.38% 25.00% 31.94%5 Book value per share as at March 31 (H)1 87.28 102.40 136.97 155.92 184.77 216.47 251.09 289.76 327.64 365.68 Market price per share as at March 31 (H)1,2 360.64 482.25 579.73 430.95 746.83 735.18 804.78 723.95 914.10 731.55 Price to earnings ratio 25.23 28.47 29.48 17.95 26.40 22.01 20.31 16.87 20.71 15.05 ` 1 crore = ` 10 million 1 \u0007Per share information for the prior period/ years has been adjusted to reflect the effect of issuance of bonus equity shares during FY 2025-26 in the ratio of 1:1 and the split of equity shares in FY 2020 from nominal value of ` 2 each into two equity shares of nominal value of ` 1 each. 2 \u0007Source : NSE 3 Basis RBI notifications dated April 17, 2020 and December 4, 2020 4 Basis RBI notification dated April 22, 2021 5 Special Interim Dividend ` 2.5 and Proposed Dividend ` 13 238 239 HDFC Bank Limited Integrated Annual Report 2025-26 Responsible Business",
+          "utf8_sha256": "1042788b1e855a0d7abc792b33cc8b44d3a9e8042c98e7df29ca93acd5fae503"
+        }
+      ],
+      "candidate_eligible": false
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "fiscal_year": "FY26",
+      "period_end": "2026-03-31",
+      "branch_ref": "evidence/banking-ar-intake-raw",
+      "branch_commit": "df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+      "source_path": "evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/ICICIBANK_FY26_Annual_Report.pdf",
+      "source_sha256": "01dda1c4d4031f4ed2c2032aabdcf8398e6c6a2a85525ac1f1fe29ad394b56b4",
+      "source_bytes": 23776312,
+      "branch_manifest_retrieval_timestamp_claim": "2026-12-26T09:54:29+05:30",
+      "branch_manifest_source_url_claim": "https://nsearchives.nseindia.in/annual_reports/AR_29895_ICICIBANK_2025_2026_A_23776312_18072026185534.pdf",
+      "source_bytes_read_and_sha_verified": true,
+      "source_issuer_authentication": "not_established",
+      "page_extraction": "PyMuPDF 2.3 page.get_text whitespace normalized",
+      "excerpts": [
+        {
+          "physical_page": 219,
+          "text": "MANAGEMENT DISCUSSION & ANALYSIS 118 | Annual Report 2025-26 OPERATING RESULTS DATA The following table sets forth, for the periods indicated, the operating results data. ` in billion, except percentages Particulars Fiscal 2025 Fiscal 2026 % change Interest income ` 1,632.64 ` 1,699.46 4.1% Interest expense 820.99 818.71 (0.3) Net interest income 811.65 880.75 8.5 Fee income1 238.70 257.42 7.8 Dividend from subsidiaries /associates 26.19 34.58 32.0 Other income 1.14 3.60 - Core operating income 1,077.68 1,176.35 9.2 Operating expenses 423.72 472.34 11.5 Core operating profit 653.96 704.01 7.7 Provisions, net of write-backs 46.83 53.80 14.9 Profit before tax excluding treasury gains 607.13 650.21 7.1 Treasury gains 19.03 11.98 (37.0) Profit before tax 626.16 662.19 5.8 Tax, including deferred tax 153.89 160.72 4.4 Profit after tax ` 472.27 ` 501.47 6.2% 1. \u0007Includes merchant foreign exchange income, margin on customer derivative transactions and income on sale of priority sector lending certificates (PSLCs) 2. All amounts have been rounded off to the nearest ` 10.0 million. 3. Prior period figures have been re-grouped/re-arranged, where necessary. Key ratios The following table sets forth, for the periods indicated, the key financial ratios. Particulars Fiscal 2025 Fiscal 2026 Net interest margin (%) 4.32 4.32 Cost to income (%)3 38.64 39.75 Provisions to core operating profit (%) 7.16 7.64 Return on average equity (%)1 17.95 15.97 Return on average assets (%)2 2.40 2.32 Earnings per share (`) 67.01 70.21 Book value per share (`) 410.11 471.18 1. Return on average equity is the ratio of the net profit after tax to the quarterly average equity share capital and reserves. 2. Return on average assets is the ratio of net profit after tax to average assets. 3. Cost represents operating expenses. Income represents net interest income and non-interest income. WICICIBank",
+          "utf8_sha256": "fa7ffd5cc43228078ec2448fbbd69afbefc349e4c75c2e50e55446db48b9e47c"
+        },
+        {
+          "physical_page": 447,
+          "text": "346 | Annual Report 2025-26 GLOSSARY OF TERMS Terms Definition Average assets For the purpose of performance analysis, represents averages of daily balances Average cost of funds Cost of interest bearing liabilities Average equity Quarterly average of equity share capital and reserves and surplus Average yield Yield on interest earning assets Book value per share Share capital plus reserves and surplus divided by outstanding number of equity shares Capital (for CRAR) Capital includes share capital, reserves and surplus (revaluation reserve and foreign currency translation reserve are considered at discounted amount), capital instruments and general provisions as per the RBI Basel III guidelines Capital to risk weighted assets ratio (CRAR) Capital (for CRAR) divided by Risk Weighted Assets (RWAs) Core operating income Total income excluding treasury gains Core operating profit Profit before provisions and contingencies, excluding treasury gains Cost to income Operating expenses divided by net interest income and non-interest income Earnings per share Net profit after tax divided by weighted average number of equity shares outstanding during the year Effective tax rate Tax expenses divided by profit before tax High quality liquid assets Stock of liquid assets which can be readily sold at little or no loss of value or used as collateral to obtain funds Interest spread Average yield less average cost of funds Liquidity coverage ratio Ratio of unencumbered high quality liquid assets to total net cash outflows estimated for the next 30 calendar days Net interest income Total interest earned less total interest expended Net interest margin Total interest earned less total interest expended divided by average interest earning assets Net worth Total of equity share capital, employees stock options outstanding and reserves and surplus Operating profit Profit before provisions and contingencies Provision coverage ratio Provision for non-performing advances divided by gross non-performing advances Provisions to core operating profit Provisions and contingencies (excluding taxation) divided by core operating profit Return on average assets Net profit after tax divided by average assets Return on average equity Net profit after tax divided by average equity Risk weighted assets (RWAs) RWAs are computed by assigning risk weights as per the RBI Basel III guidelines to various on-balance sheet exposure and off-balance sheet exposures WICICIBank",
+          "utf8_sha256": "a392bbd2e893148b1ba8d120b0430b326daec6d9314574e18f98882297da92b3"
+        }
+      ],
+      "candidate_eligible": false
+    },
+    {
+      "issuer": "SBI",
+      "fiscal_year": "FY26",
+      "period_end": "2026-03-31",
+      "branch_ref": "evidence/banking-ar-intake-raw",
+      "branch_commit": "df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252",
+      "source_path": "evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/SBIN_FY26_Annual_Report.pdf",
+      "source_sha256": "3675260e80fd4074f8be5b7fd51b1f0d1e1f3cfdbc5dc78b613a09b2ce2bd069",
+      "source_bytes": 19078288,
+      "branch_manifest_retrieval_timestamp_claim": "2026-12-26T09:54:34+05:30",
+      "branch_manifest_source_url_claim": "https://sbi.bank.in/documents/17836/58092042/Annual+Report+FY2026.pdf/0f165880-8752-4d67-6d87-422984f5cc3f?t=1778164340579",
+      "source_bytes_read_and_sha_verified": true,
+      "source_issuer_authentication": "not_established",
+      "page_extraction": "PyMuPDF 2.3 page.get_text whitespace normalized",
+      "excerpts": [
+        {
+          "physical_page": 177,
+          "text": "Company Overview Responsible Approach Governance Statutory Reports Financial Statements 175 Market Price Data Months BSE (`) NSE (`) LSE (GDR) US$ High Low High Low High Low Apr-25 822.45 742.05 822.40 742.20 96.53 85.61 May-25 812.40 768.75 812.30 769.00 94.92 89.72 Jun-25 820.35 784.70 820.35 785.10 95.60 89.70 Jul-25 831.55 796.45 831.70 796.55 96.77 90.93 Aug-25 830.35 793.95 830.40 794.00 95.49 90.70 Sep-25 872.55 803.95 872.45 803.90 98.20 91.00 Oct-25 939.80 858.05 939.75 858.25 106.20 97.10 Nov-25 984.05 950.25 983.90 949.70 110.60 106.60 Dec-25 982.20 948.05 982.20 948.10 109.00 105.00 Jan-26 1077.55 984.70 1077.15 984.75 118.20 110.80 Feb-26 1227.80 1017.15 1227.80 1018.20 135.40 112.60 Mar-26 1189.40 979.80 1189.90 979.40 130.80 104.80 Note: Monthly high and low is extracted from daily closing price of the share. Book value per share ₹ 512.31 as on 31.03.2026 Shareholding Pattern as on 31st March 2026 Sr.\\ No. Description % of Total Shares 1 President of India 55.03 2 Non-residents (FIIs/OCBs/NRIs/GDRs) 12.49 3 Mutual Funds & UTI 13.57 4 Private Corporate Bodies 0.61 5 Banks/ FIs/ Insurance Cos., etc. 12.44 6 Others (including Resident Individuals) 5.86 Total 100.00 Top Ten Shareholders as on 31st March 2026 Sr.\\ No. Description % of Total Shares 1 President of India 55.03 2 Life Insurance Corporation of India 8.70 3 SBI Mutual Fund 3.37 4 NPS Trust 1.97 5 HDFC Mutual Fund 1.73 6 Nippon India Mutual Fund 1.22 7 ICICI Prudential Mutual Fund 1.20 8 Kotak Mutual Fund 1.03 9 UTI Mutual Fund 0.93 10 The Bank of New York Mellon 0.88",
+          "utf8_sha256": "ce4fd156f2ce201c347530ac9e0747798b29904f537533bd4800cc56c0096939"
+        }
+      ],
+      "candidate_eligible": false
+    }
+  ]
+}
