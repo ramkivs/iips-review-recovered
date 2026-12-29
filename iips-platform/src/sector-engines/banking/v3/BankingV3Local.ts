@@ -3,7 +3,9 @@ export const BANKING_V3_FIELDS = ['roa','roe','nim','casa','gnpa','nnpa','cet1',
 export type BankingV3Field = typeof BANKING_V3_FIELDS[number];
 export type BankingV3Values = Readonly<Record<BankingV3Field, number | null>>;
 export type BankingV3Issuer = 'AU_SFB' | 'HDFC_Bank' | 'ICICI_Bank' | 'SBI';
-export type BankingV3Quarter = 'Q3FY26' | 'Q4FY26' | 'Q1FY27' | 'Q2FY27';
+export type BankingV3Quarter = string;
+/** Quarter identifiers are labels, not inferred publication or capture dates. */
+export function isBankingV3Quarter(value: unknown): value is BankingV3Quarter { return typeof value === 'string' && /^Q[1-4]FY[0-9]{2}$/.test(value); }
 export interface BankingV3Capture {
   readonly sourceRef: string;
   readonly retrievedLater: boolean | null;
@@ -68,7 +70,7 @@ function validateCapture(c: BankingV3Capture): void {
   } else if (c.capturePrecision !== 'UNKNOWN' || c.captureTimestamp !== null || c.captureDate !== null) throw new Error('Invalid capture precision');
 }
 export function scoreBankingV3Local(input: BankingV3Input): BankingV3Result {
-  if (!input || !['AU_SFB','HDFC_Bank','ICICI_Bank','SBI'].includes(input.issuer) || !['Q3FY26','Q4FY26','Q1FY27','Q2FY27'].includes(input.quarter) || !input.values || !input.maskReasons || !Array.isArray(input.sourceCaptures)) throw new Error('Invalid Banking V3 input');
+  if (!input || !['AU_SFB','HDFC_Bank','ICICI_Bank','SBI'].includes(input.issuer) || !isBankingV3Quarter(input.quarter) || !input.values || !input.maskReasons || !Array.isArray(input.sourceCaptures)) throw new Error('Invalid Banking V3 input');
   if (Object.keys(input.values).length !== BANKING_V3_FIELDS.length || Object.keys(input.values).some(k=>!(BANKING_V3_FIELDS as readonly string[]).includes(k))) throw new Error('Exactly 12 metric fields are required');
   const masked: {field:BankingV3Field;reason:string}[] = []; const present = new Set<BankingV3Field>();
   for (const field of BANKING_V3_FIELDS) {

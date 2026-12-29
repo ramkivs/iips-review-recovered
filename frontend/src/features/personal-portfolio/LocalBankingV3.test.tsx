@@ -37,6 +37,11 @@ describe('local Banking V3 shadow integration',()=>{
   fireEvent.change(screen.getByLabelText('Bank'),{target:{value:'ICICI_Bank'}});fireEvent.click(screen.getByRole('button',{name:'Load saved research leads'}));await run();
   expect(await screen.findByText(/Provisional V3 score/)).toBeInTheDocument();expect(screen.getByText(/Masked \(1\)/)).toHaveTextContent('BVPS');
  });
+ it('accepts a future-quarter label without copying old results or granting a waiver',async()=>{
+  render(<LocalBankingV3/>);fireEvent.click(screen.getByText('Banking V3 local calculation'));
+  fireEvent.change(screen.getByLabelText('Quarter'),{target:{value:'OTHER'}});fireEvent.change(screen.getByLabelText('Quarter identifier'),{target:{value:'Q3FY27'}});await run();
+  expect(await screen.findByText(/score withheld/)).toBeInTheDocument();expect(screen.getByText(/Masked \(12\)/)).toBeInTheDocument();expect(screen.queryByText(/AU_Q3_COVERAGE_WAIVER/)).not.toBeInTheDocument();
+ });
  it('unavailable coverage is withheld and no V1 result is substituted',async()=>{
   render(<LocalBankingV3/>);fireEvent.click(screen.getByText('Banking V3 local calculation'));await run();
   expect(await screen.findByText(/score withheld/)).toBeInTheDocument();expect(screen.queryByText(/Provisional V3 score/)).not.toBeInTheDocument();expect(screen.getByText(/V1 baseline:/)).toHaveTextContent('55.00');

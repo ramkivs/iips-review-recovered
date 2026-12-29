@@ -17,6 +17,8 @@ const empty = (): Record<BankingV3Field,string> => Object.fromEntries(BANKING_V3
 export function LocalBankingV3() {
   const [issuer,setIssuer]=useState<BankingV3Issuer>('HDFC_Bank');
   const [quarter,setQuarter]=useState<BankingV3Quarter>('Q2FY27');
+  const [customQuarter,setCustomQuarter]=useState('');
+  const actualQuarter=quarter==='OTHER' ? customQuarter.trim().toUpperCase() : quarter;
   const [basis,setBasis]=useState<BankingV3Input['nimBasis']>(null);
   const [values,setValues]=useState(empty);
   const [response,setResponse]=useState<BankingV3ShadowView|null>(null);
@@ -31,14 +33,14 @@ export function LocalBankingV3() {
     try {
       const parsed=Object.fromEntries(BANKING_V3_FIELDS.map(f=>[f,values[f].trim()===''?null:Number(values[f])])) as unknown as BankingV3Values;
       const reasons=Object.fromEntries(BANKING_V3_FIELDS.filter(f=>parsed[f]===null).map(f=>[f,'Not reported or not supplied']));
-      const output=await executeBankingV3Shadow({issuer,quarter,values:parsed,maskReasons:reasons,nimBasis:basis,sourceCaptures:[]},`banking-shadow-${Date.now()}-${current}`);
+      const output=await executeBankingV3Shadow({issuer,quarter:actualQuarter,values:parsed,maskReasons:reasons,nimBasis:basis,sourceCaptures:[]},`banking-shadow-${Date.now()}-${current}`);
       if(sequence.current===current)setResponse(output);
     } catch(e) {if(sequence.current===current)setError(e instanceof Error?e.message:'Unable to calculate');}
     finally {if(sequence.current===current)setPending(false);}
   }
   function changeIssuer(next:BankingV3Issuer){setIssuer(next);setBasis(null);setValues(empty());clearResult();setError('');}
   function loadLeads(){
-    setError('');clearResult();const row=leads.rows.find(x=>x.issuer===issuer && x.quarter===quarter);
+    setError('');clearResult();const row=leads.rows.find(x=>x.issuer===issuer && x.quarter===actualQuarter);
     if(!row){setValues(empty());setBasis(null);setError('No saved research leads for this bank and quarter.');return;}
     const source=row.values as Record<BankingV3Field,string|null>;
     setValues(Object.fromEntries(BANKING_V3_FIELDS.map(f=>[f,source[f] ?? ''])) as Record<BankingV3Field,string>);
@@ -52,8 +54,9 @@ export function LocalBankingV3() {
         <option value="HDFC_Bank">HDFC Bank</option><option value="ICICI_Bank">ICICI Bank</option><option value="AU_SFB">AU Small Finance Bank</option><option value="SBI">SBI</option>
       </select></label>{' '}
       <label>Quarter <select value={quarter} onChange={e=>{setQuarter(e.target.value as BankingV3Quarter);setValues(empty());setBasis(null);setError('');clearResult();}}>
-        <option value="Q3FY26">Q3 FY26</option><option value="Q4FY26">Q4 FY26</option><option value="Q1FY27">Q1 FY27</option><option value="Q2FY27">Q2 FY27</option>
+        <option value="Q3FY26">Q3 FY26</option><option value="Q4FY26">Q4 FY26</option><option value="Q1FY27">Q1 FY27</option><option value="Q2FY27">Q2 FY27</option><option value="OTHER">Another quarter</option>
       </select></label>{' '}
+      {quarter==='OTHER' ? <label>Quarter identifier <input value={customQuarter} placeholder="Q3FY27" onChange={e=>{setCustomQuarter(e.target.value);setValues(empty());setBasis(null);setError('');clearResult();}} /></label> : null}
       <label>NIM basis <select value={basis ?? ''} onChange={e=>{setBasis((e.target.value || null) as BankingV3Input['nimBasis']);clearResult();}}>
         <option value="">Select a basis</option><option value="IEA">Interest-earning assets</option><option value="WHOLE_BANK">Whole bank</option><option value="ISSUER_REPORTED">Issuer-reported basis</option>
       </select></label>
