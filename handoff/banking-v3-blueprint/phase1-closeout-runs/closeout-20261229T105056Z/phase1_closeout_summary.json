@@ -1,0 +1,38 @@
+{
+  "total_rows": 192,
+  "hdfc_missing_9_rows": "CONFIRMED_IN_RESULTS_FILING",
+  "hdfc_row_numbers": [
+    "63",
+    "66",
+    "70",
+    "75",
+    "78",
+    "82",
+    "87",
+    "90",
+    "94"
+  ],
+  "hdfc_decision": "WITHHELD",
+  "mismatch_document_classification": {
+    "PRESS_RELEASE_NOT_RESULTS": 1,
+    "CANDIDATE_PDF_MISSING_OFFLINE": 11,
+    "POINTER_LETTER_NOT_DECK": 3,
+    "TEXT_PARITY_EXTRA_COVER": 1
+  },
+  "mismatch_verdict": "PENDING_MANUAL_CHECK",
+  "mismatch_affected_rows": 92,
+  "market_close_claims": 16,
+  "market_claims_with_local_file_and_row_match": 4,
+  "market_claims_missing_local_source_bytes": 12,
+  "unique_missing_bse_csv_files": 3,
+  "mismatch_candidate_files_missing": 11,
+  "market_gate_disposition": "WITHHELD",
+  "corporate_actions_coverage": "NOT_EVIDENCED",
+  "calendar_open_record": "NOT_EVIDENCED",
+  "authenticated_capture_timestamps": "NOT_EVIDENCED",
+  "phase1_admission_ready": false,
+  "source_summary_mismatch_claim": "RESTAMPED_NSE_SAME_FILING",
+  "source_template_mismatch_verdict": "PENDING_MANUAL_CHECK",
+  "conflict_resolution": "NOT_ADJUDICATED",
+  "historical_triage_buckets_retained": true
+}
