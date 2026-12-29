@@ -1,0 +1,10 @@
+{
+  "phase1_admission_ready": false,
+  "three_archetypes_four_comparable_quarters": "NOT_ESTABLISHED",
+  "sbi_q3_visible": 7,
+  "sbi_q3_masked": 5,
+  "source_columns_selected": 29,
+  "source_columns_pending": 147,
+  "formal_admitted_rows": 0,
+  "scoring_enabled": false
+}
