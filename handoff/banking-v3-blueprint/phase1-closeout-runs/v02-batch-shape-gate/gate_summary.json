@@ -1,0 +1,16 @@
+{
+  "phase1_admission_ready": false,
+  "phase2_admission_pass": false,
+  "scorer_run": false,
+  "scorer_blocker": "No implemented scorer or approved/locked metric transformations; source and eligibility gates not met.",
+  "source_selection_is_eligibility": false,
+  "sbi_q3_scenario": "10/12; 6/7 pillars; ROE and BVPS masked; source leads not admitted",
+  "au_q3_scenario": "10/12; 5/7 pillars; funding and growth absent; shape fails",
+  "failing_cell_rows": 137,
+  "cohort": {
+    "AU_SFB": "small-finance",
+    "HDFC_Bank": "private-universal",
+    "SBI": "public-sector-universal"
+  },
+  "live_qualified": false
+}
