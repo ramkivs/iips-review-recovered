@@ -4,7 +4,7 @@
  *
  *   npm run iid:portfolio:batch -- --portfolio <portfolioId> \
  *     [--data-root <dir>] [--db <path>] [--owner-carrier <path>] \
- *     [--as-of <YYYY-MM-DD>] [--generated-at <iso>] [--dry-run] [--out <file>]
+ *     [--as-of <YYYY-MM-DD>] [--generated-at <iso>] [--dry-run] [--rebuild] [--out <file>]
  *
  * The portfolio is read ONCE through the same-host IPC channel used by the application. The caller's
  * portfolio id, the returned revision, and the holding count all come from that snapshot; no Dhan roster,
@@ -13,7 +13,11 @@
  * held-disposition producer. If that producer says
  * the issuer assessment is absent (or the store does not exist yet), it invokes the existing IID-3
  * mint producer for that issuer, then retries the disposition once. Existing assessments are not
- * re-minted merely because the batch is running.
+ * re-minted merely because the batch is running. The explicit --rebuild flag is the exception: it
+ * requests a mint for every active, resolved holding, including issuers that already have an
+ * assessment, and refreshes the disposition when that mint changes the assessment. Normal artifact
+ * idempotency still applies; rebuild never invents missing financial inputs or bypasses the store's
+ * integrity checks.
  *
  * An issuer with several securities therefore needs at most one mint attempt in a batch. A failed
  * holding does not prevent later holdings from being attempted. The JSON report names every row and
@@ -28,7 +32,7 @@
  *   IIPS_OWNER_CONTEXT_PATH                  -> server-owned IPC binding owner context
  * The portfolio read also requires IIPS_G2_IPC_ENDPOINT and IIPS_G3_IPC_BINDING_PROVISIONED=true.
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import { loadRuntimeIdentitySources, runtimeIdentityDir } from '../../../../iips-platform/src/investment/identity/runtime';
@@ -62,7 +66,7 @@ export const PORTFOLIO_BATCH_SCHEMA = 'iid-stage6/portfolio-batch/1' as const;
 export const PORTFOLIO_BATCH_USAGE =
   'usage: npm run iid:portfolio:batch -- --portfolio <portfolioId> ' +
   '[--data-root <dir>] [--db <path>] [--owner-carrier <path>] [--as-of <YYYY-MM-DD>] ' +
-  '[--generated-at <iso>] [--dry-run] [--out <file>]';
+  '[--generated-at <iso>] [--dry-run] [--rebuild] [--out <file>]';
 
 export interface PortfolioBatchArgs {
   readonly portfolioId: string;
@@ -72,6 +76,8 @@ export interface PortfolioBatchArgs {
   readonly asOf: string | null;
   readonly generatedAt: string | null;
   readonly dryRun: boolean;
+  /** Explicitly reprocess existing assessments and dispositions; never implied by a normal run. */
+  readonly rebuild: boolean;
   readonly out: string | null;
 }
 
@@ -169,6 +175,7 @@ export interface PortfolioBatchReport {
   readonly generatedAt: string;
   readonly asOf: string;
   readonly dryRun: boolean;
+  readonly rebuild: boolean;
   readonly portfolio: {
     readonly portfolioId: string;
     readonly revision: number;
@@ -192,12 +199,15 @@ class PortfolioBatchUsageError extends Error {}
 export function parsePortfolioBatchArgs(argv: readonly string[]): PortfolioBatchArgs {
   const values = new Map<string, string>();
   let dryRun = false;
+  let rebuild = false;
   const valueFlags = new Set(['--portfolio', '--db', '--owner-carrier', '--data-root', '--as-of', '--generated-at', '--out']);
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index]!;
-    if (flag === '--dry-run') {
-      if (dryRun) throw new PortfolioBatchUsageError(`--dry-run was supplied more than once\n${PORTFOLIO_BATCH_USAGE}`);
-      dryRun = true;
+    if (flag === '--dry-run' || flag === '--rebuild') {
+      const selected = flag === '--dry-run' ? dryRun : rebuild;
+      if (selected) throw new PortfolioBatchUsageError(`${flag} was supplied more than once\n${PORTFOLIO_BATCH_USAGE}`);
+      if (flag === '--dry-run') dryRun = true;
+      else rebuild = true;
       continue;
     }
     if (!valueFlags.has(flag)) throw new PortfolioBatchUsageError(`unknown argument ${flag}\n${PORTFOLIO_BATCH_USAGE}`);
@@ -225,6 +235,7 @@ export function parsePortfolioBatchArgs(argv: readonly string[]): PortfolioBatch
     asOf,
     generatedAt,
     dryRun,
+    rebuild,
     out: values.get('--out') ?? null,
   };
 }
@@ -357,6 +368,7 @@ function baseReport(
   assessmentsWritten: number,
   topFailure: BatchFailure | null,
   unexpected = false,
+  rebuild = false,
 ): PortfolioBatchOutcome {
   const summary = {
     ...emptySummary(),
@@ -388,6 +400,7 @@ function baseReport(
       generatedAt,
       asOf,
       dryRun,
+      rebuild,
       portfolio,
       holdings,
       summary,
@@ -434,6 +447,22 @@ async function acquireBatchReadPort(
   } finally {
     if (previous === undefined) delete process.env[NP04_DATABASE_PATH_ENV];
     else process.env[NP04_DATABASE_PATH_ENV] = previous;
+  }
+}
+
+/**
+ * Distinguish a confirmed absent store from every other read problem. In particular, a permission
+ * error must never look like permission to initialise or overwrite a store.
+ */
+function batchStoreState(dbPath: string | null, env: NodeJS.ProcessEnv): 'STORE_NOT_FOUND' | 'STORE_UNAVAILABLE' {
+  const configured = dbPath ?? env[NP04_DATABASE_PATH_ENV];
+  if (configured === undefined || configured.trim().length === 0) return 'STORE_UNAVAILABLE';
+  try {
+    statSync(resolve(configured));
+    return 'STORE_UNAVAILABLE';
+  } catch (cause) {
+    const code = (cause as NodeJS.ErrnoException).code;
+    return code === 'ENOENT' || code === 'ENOTDIR' ? 'STORE_NOT_FOUND' : 'STORE_UNAVAILABLE';
   }
 }
 
@@ -500,9 +529,14 @@ function productionOperations(
         return operationFailure('PERSISTENCE_UNAVAILABLE', cause instanceof Error ? cause.message : String(cause));
       }
       if (acquired.port === null) {
+        const storeState = batchStoreState(args.dbPath, env);
+        const storeNotFound = storeState === 'STORE_NOT_FOUND';
         return operationFailure(
           'PERSISTENCE_UNAVAILABLE',
-          'the authoritative NP-04 store is unavailable; the mint producer may initialise it when this is a new batch',
+          storeNotFound
+            ? 'the authoritative NP-04 store does not exist; the mint producer may initialise it when this is a new batch'
+            : 'the authoritative NP-04 store could not be read; no assessment mint was authorised by this failure',
+          { code: storeState },
         );
       }
       try {
@@ -575,14 +609,20 @@ function productionOperations(
   };
 }
 
-/** A missing assessment is the only disposition failure that authorises a mint attempt. */
+/**
+ * A missing assessment—or a store that is explicitly confirmed absent—is the only disposition
+ * failure that authorises a mint attempt. An existing but unreadable store is not a missing chain:
+ * retrying a write against it could hide an integrity or permissions failure.
+ */
 function needsMint(result: BatchOperationResult): boolean {
   const code = result.failure?.code;
-  if (code === 'PERSISTENCE_UNAVAILABLE') return true;
+  // The real adapter mirrors this value in both places; accepting either keeps the test seam and
+  // third-party adapters from losing the distinction between an absent and an unreadable store.
+  const storeCode = result.failure?.detail?.code ?? result.detail.code;
+  if (code === 'PERSISTENCE_UNAVAILABLE') return storeCode === 'STORE_NOT_FOUND';
   if (code !== 'ASSESSMENT_UNAVAILABLE') return false;
   // A chain-read integrity failure is not the same as a missing chain. Do not mint over a corrupt
   // chain; only the explicit no-chain/no-version shape is eligible.
-  const storeCode = result.failure?.detail?.code;
   return storeCode === undefined || storeCode === 'CHAIN_NOT_FOUND';
 }
 
@@ -690,6 +730,15 @@ export async function runPortfolioBatch(
       return operationFailure('UNEXPECTED', errorMessage(cause));
     }
   };
+  const mintOnce = async (issuerId: string): Promise<BatchOperationResult> => {
+    const cached = mintCache.get(issuerId);
+    if (cached !== undefined) return cached;
+    mintAttempts += 1;
+    const result = await mintSafely({ issuerId, generatedAt: runGeneratedAt, dryRun: args.dryRun });
+    mintCache.set(issuerId, result);
+    if (result.wrote) writtenMintIssuers.add(issuerId);
+    return result;
+  };
 
   for (let index = 0; index < view.holdings.length; index += 1) {
     const holding: G2HoldingView = view.holdings[index]!;
@@ -740,34 +789,54 @@ export async function runPortfolioBatch(
       asOf,
       dryRun: args.dryRun,
     };
-    let disposition = await dispositionSafely(request);
+    let disposition: BatchOperationResult;
     let mint: BatchHoldingReport['mint'] = noMint();
-    if (disposition.ok) knownAssessmentIssuers.add(identity.issuerId);
-
-    const mayMint = !knownAssessmentIssuers.has(identity.issuerId) || mintCache.has(identity.issuerId);
-    if (!disposition.ok && needsMint(disposition) && mayMint) {
-      let mintResult = mintCache.get(identity.issuerId);
-      if (mintResult === undefined) {
-        mintAttempts += 1;
-        mintResult = await mintSafely({ issuerId: identity.issuerId, generatedAt: runGeneratedAt, dryRun: args.dryRun });
-        mintCache.set(identity.issuerId, mintResult);
+    if (args.rebuild) {
+      // Read first even during rebuild. An unreadable existing store is not a missing assessment and
+      // must never be bypassed by going straight to INITIALISE. An existing assessment does not
+      // suppress the requested mint, but a failed disposition with another cause remains a stop.
+      disposition = await dispositionSafely(request);
+      if (disposition.ok || needsMint(disposition)) {
+        const mintResult = await mintOnce(identity.issuerId);
+        mint = mintReport(mintResult);
+        if (!mintResult.ok) {
+          disposition = controlResult('SKIPPED', mintResult.failure ?? failure('ASSESSMENT_MINT_FAILED', 'the issuer assessment could not be minted'));
+        } else if (args.dryRun) {
+          // A dry-run mint cannot supply a new assessment to read back. If the initial disposition
+          // already succeeded, retain its DRY_RUN result; otherwise the rebuild is pending.
+          if (!disposition.ok) disposition = controlResult('PENDING');
+        } else if (!disposition.ok || mintResult.wrote) {
+          // A changed assessment must be read back before the disposition is refreshed. If the mint
+          // was unchanged and the first disposition succeeded, that result is already current.
+          disposition = await dispositionSafely(request);
+          if (disposition.ok) knownAssessmentIssuers.add(identity.issuerId);
+        } else if (disposition.ok) {
+          knownAssessmentIssuers.add(identity.issuerId);
+        }
       }
-      mint = mintReport(mintResult);
-      if (mintResult.wrote) writtenMintIssuers.add(identity.issuerId);
-      if (!mintResult.ok) {
-        disposition = controlResult('SKIPPED', mintResult.failure ?? failure('ASSESSMENT_MINT_FAILED', 'the issuer assessment could not be minted'));
-      } else if (args.dryRun) {
-        disposition = controlResult('PENDING');
-      } else {
-        disposition = await dispositionSafely(request);
-        if (disposition.ok) knownAssessmentIssuers.add(identity.issuerId);
+    } else {
+      disposition = await dispositionSafely(request);
+      if (disposition.ok) knownAssessmentIssuers.add(identity.issuerId);
+
+      const mayMint = !knownAssessmentIssuers.has(identity.issuerId) || mintCache.has(identity.issuerId);
+      if (!disposition.ok && needsMint(disposition) && mayMint) {
+        const mintResult = await mintOnce(identity.issuerId);
+        mint = mintReport(mintResult);
+        if (!mintResult.ok) {
+          disposition = controlResult('SKIPPED', mintResult.failure ?? failure('ASSESSMENT_MINT_FAILED', 'the issuer assessment could not be minted'));
+        } else if (args.dryRun) {
+          disposition = controlResult('PENDING');
+        } else {
+          disposition = await dispositionSafely(request);
+          if (disposition.ok) knownAssessmentIssuers.add(identity.issuerId);
+        }
       }
     }
 
     holdings.push({ ...base, mint, disposition: dispositionReport(disposition) });
   }
 
-  return baseReport(runGeneratedAt, asOf, args.dryRun, portfolioReport(view), holdings, mintAttempts, writtenMintIssuers.size, null, unexpected);
+  return baseReport(runGeneratedAt, asOf, args.dryRun, portfolioReport(view), holdings, mintAttempts, writtenMintIssuers.size, null, unexpected, args.rebuild);
 }
 
 /** Operator-facing stderr lines; stdout and --out carry the complete machine-readable report. */
