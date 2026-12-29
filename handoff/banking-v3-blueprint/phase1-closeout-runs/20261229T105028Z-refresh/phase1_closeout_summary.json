@@ -1,0 +1,21 @@
+{
+  "run_clock_utc_claim": "2026-12-29T10:50:28.164780+00:00",
+  "total_rows": 192,
+  "hdfc_missing_9_rows": "CONFIRMED_IN_RESULTS_FILING",
+  "hdfc_decision": "WITHHELD",
+  "mismatch_classifications": {
+    "DIFFERENT_DOCUMENT_TYPE_LOCAL_BYTES_FOUND": 1,
+    "CANDIDATE_PDF_MISSING_OFFLINE": 11,
+    "POINTER_LETTER_NOT_DECK": 3,
+    "TEXT_PARITY_EXTRA_COVER": 1
+  },
+  "mismatch_manual_verdict": "PENDING_MANUAL_CHECK",
+  "market_close_claims": 16,
+  "market_claims_matched_local_file": 4,
+  "market_claims_source_file_missing_locally": 12,
+  "distinct_bse_files_missing_locally": 3,
+  "mismatch_candidate_pdfs_missing_locally": 11,
+  "corporate_actions_coverage": "NOT_EVIDENCED",
+  "calendar_open_record": "NOT_EVIDENCED",
+  "phase1_admission_ready": false
+}
