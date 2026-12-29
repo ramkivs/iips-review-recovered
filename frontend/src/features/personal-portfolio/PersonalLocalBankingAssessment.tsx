@@ -6,6 +6,7 @@ import icici from './localIciciAssessment.generated.json';
 import sensitivity from './localBankingSensitivity.generated.json';
 import quarterComparison from './localBankingQuarterComparison.generated.json';
 import type { UserPortfolioHolding } from '../../api/userPortfolios';
+import { LocalBankingV3 } from './LocalBankingV3';
 
 function matchesIsin(holding: UserPortfolioHolding, isin: string): boolean {
   if (holding.active !== true) return false;
@@ -101,6 +102,7 @@ export function PersonalLocalBankingAssessment({ holdings, enabled }: {
       {hasHdfc ? <SensitivityDetails isin={hdfc.isin} label="HDFC" baseline={hdfc.composite} /> : null}
       {hasIcici ? <SensitivityDetails isin={icici.isin} label="ICICI" baseline={icici.composite} /> : null}
       <QuarterComparison />
+      <LocalBankingV3 />
     </section>
   );
 }
