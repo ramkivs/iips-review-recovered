@@ -76,8 +76,13 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['windows_quarter_reference_row_links'], 16)
         self.assertEqual(data['counts']['annual_fy26_bvps_context_row_links'], 4)
         self.assertEqual(data['counts']['bvps_quarterly_review_row_links'], 16)
+        self.assertEqual(data['counts']['field_methodology_review_row_links'], 160)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
+        self.assertIn('off-book', rows['AU_SFB','Q2FY27','nim']['field_methodology_review']['issuer_specific_note'])
+        self.assertIn('customer-assets', rows['ICICI_Bank','Q2FY27','gnpa']['field_methodology_review']['issuer_specific_note'])
+        self.assertIn('2.98', rows['SBI','Q3FY26','nim']['field_methodology_review']['issuer_specific_note'])
+        self.assertIsNone(rows['SBI','Q2FY27','roe']['value_claim'])
         for bank in ('SBI','ICICI_Bank','HDFC_Bank','AU_SFB'):
             bvps=rows[bank,'Q4FY26','bookValuePerShare']
             self.assertFalse(bvps['candidate_eligible'])

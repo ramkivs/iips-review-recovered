@@ -169,6 +169,7 @@
     "windows_quarter_reference_row_links": 16,
     "annual_fy26_bvps_context_row_links": 4,
     "bvps_quarterly_review_row_links": 16,
+    "field_methodology_review_row_links": 160,
     "release_named_asset_same_hash_claim": 71,
     "release_named_asset_different_hash_claim": 92,
     "not_admitted": 192
@@ -286,6 +287,7 @@
         "fully_diluted_shares_column": 771514009,
         "notes": "The source reports no depository-receipt shares and separates outstanding ESOP from total shares. These disclosures do not identify the BVPS denominator."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "279",
@@ -403,6 +405,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -525,6 +540,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -628,6 +656,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Pillar III issuer-text leads exist for four periods; do not substitute reported Tier I for CET1. Raw bytes and historical capture remain open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -734,6 +775,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -856,6 +910,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -978,6 +1045,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Reported advances growth differs from portfolio/AUM growth. Q3 lead remains ambiguous and must not be filled by interpolation.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1288,6 +1368,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1413,6 +1494,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Issuer pages describe daily-average earning assets including off-book assets; comparability to other banks remains open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1535,6 +1629,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1657,6 +1764,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1780,6 +1900,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -1890,6 +2023,7 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "290",
@@ -2007,6 +2141,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2096,6 +2243,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2199,6 +2359,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Pillar III issuer-text leads exist for four periods; do not substitute reported Tier I for CET1. Raw bytes and historical capture remain open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2290,6 +2463,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2382,6 +2568,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2474,6 +2673,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Reported advances growth differs from portfolio/AUM growth. Q3 lead remains ambiguous and must not be filled by interpolation.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2784,6 +2996,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2879,6 +3092,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Issuer pages describe daily-average earning assets including off-book assets; comparability to other banks remains open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -2971,6 +3197,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3063,6 +3302,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3156,6 +3408,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3266,6 +3531,7 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "255",
@@ -3384,6 +3650,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3493,6 +3772,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3595,6 +3887,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Pillar III issuer-text leads exist for four periods; do not substitute reported Tier I for CET1. Raw bytes and historical capture remain open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3687,6 +3992,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3795,6 +4113,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -3887,6 +4218,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Reported advances growth differs from portfolio/AUM growth. Q3 lead remains ambiguous and must not be filled by interpolation.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4197,6 +4541,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4308,6 +4653,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Issuer pages describe daily-average earning assets including off-book assets; comparability to other banks remains open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4417,6 +4775,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4525,6 +4896,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4634,6 +5018,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -4776,6 +5173,7 @@
         "candidate_eligible": false,
         "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "267",
@@ -4938,6 +5336,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5044,6 +5455,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5147,6 +5571,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Pillar III issuer-text leads exist for four periods; do not substitute reported Tier I for CET1. Raw bytes and historical capture remain open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5252,6 +5689,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5358,6 +5808,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5464,6 +5927,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Reported advances growth differs from portfolio/AUM growth. Q3 lead remains ambiguous and must not be filled by interpolation.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5858,6 +6334,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -5967,6 +6444,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Issuer pages describe daily-average earning assets including off-book assets; comparability to other banks remains open.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6074,6 +6564,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6180,6 +6683,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6287,6 +6803,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6380,6 +6909,7 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "379",
@@ -6497,6 +7027,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6588,6 +7131,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6680,6 +7236,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6772,6 +7341,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Source identifies core cost-to-income; reconcile exclusions before cross-bank comparison.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6880,6 +7462,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -6970,6 +7565,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7280,6 +7888,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7378,6 +7987,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Interest-earning-asset NIM differs from total-assets NIM; Q3/Q4/Q1 chart labels have one-decimal precision.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7487,6 +8109,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7577,6 +8212,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7669,6 +8317,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -7782,6 +8443,7 @@
         "candidate_eligible": false,
         "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "379",
@@ -7970,6 +8632,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8056,6 +8731,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8148,6 +8836,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8240,6 +8941,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Source identifies core cost-to-income; reconcile exclusions before cross-bank comparison.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8343,6 +9057,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8433,6 +9160,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8743,6 +9483,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8841,6 +9582,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Interest-earning-asset NIM differs from total-assets NIM; Q3/Q4/Q1 chart labels have one-decimal precision.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -8944,6 +9698,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9034,6 +9801,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9126,6 +9906,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9218,6 +10011,7 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "353",
@@ -9319,6 +10113,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9406,6 +10213,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9498,6 +10318,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9590,6 +10423,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Source identifies core cost-to-income; reconcile exclusions before cross-bank comparison.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9677,6 +10523,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -9770,6 +10629,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10080,6 +10952,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10178,6 +11051,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Interest-earning-asset NIM differs from total-assets NIM; Q3/Q4/Q1 chart labels have one-decimal precision.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10266,6 +11152,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10358,6 +11257,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10450,6 +11362,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -10645,6 +11570,7 @@
           "limitations": "Not evidence the presentation chart uses the same retrospective treatment, not the ex-date, not complete action coverage; parsed online text not proven byte-identical to local results."
         }
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "366",
@@ -10958,6 +11884,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -11075,6 +12014,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -11263,6 +12215,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -11451,6 +12416,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Source identifies core cost-to-income; reconcile exclusions before cross-bank comparison.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -11585,6 +12563,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -11771,6 +12762,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -12195,6 +13199,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -12389,6 +13394,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Interest-earning-asset NIM differs from total-assets NIM; Q3/Q4/Q1 chart labels have one-decimal precision.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -12524,6 +13542,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -12710,6 +13741,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -12898,6 +13942,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": [
@@ -13270,6 +14327,7 @@
         "candidate_eligible": false,
         "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "492.8",
@@ -13595,6 +14653,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -13893,6 +14964,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -14207,6 +15291,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -14527,6 +15624,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "FY26 annual glossary defines cost to income as operating expenses divided by net interest and non-interest income; period-specific applicability still requires review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -14619,6 +15729,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Use advances GNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -14933,6 +16056,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Q2 reports 30.0% including overseas FCNR(B)-backed loans and 24.1% excluding; do not silently interchange.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -15243,6 +16379,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -15565,6 +16702,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "FY26 annual glossary defines NIM using average interest earning assets; quarter footnotes specify annualisation by months. Do not assume applicability without source-period review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -15657,6 +16807,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Use advances NNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -15976,6 +17139,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16295,6 +17471,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16430,6 +17619,7 @@
         "candidate_eligible": false,
         "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "502.3",
@@ -16555,6 +17745,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16668,6 +17871,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16781,6 +17997,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16895,6 +18124,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "FY26 annual glossary defines cost to income as operating expenses divided by net interest and non-interest income; period-specific applicability still requires review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -16987,6 +18229,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Use advances GNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17100,6 +18355,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Q2 reports 30.0% including overseas FCNR(B)-backed loans and 24.1% excluding; do not silently interchange.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17411,6 +18679,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17527,6 +18796,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "FY26 annual glossary defines NIM using average interest earning assets; quarter footnotes specify annualisation by months. Do not assume applicability without source-period review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17619,6 +18901,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Use advances NNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17732,6 +19027,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17845,6 +19153,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -17937,6 +19258,7 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "451.9",
@@ -18041,6 +19363,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18133,6 +19468,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18225,6 +19573,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18318,6 +19679,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "FY26 annual glossary defines cost to income as operating expenses divided by net interest and non-interest income; period-specific applicability still requires review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18410,6 +19784,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Use advances GNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18502,6 +19889,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Q2 reports 30.0% including overseas FCNR(B)-backed loans and 24.1% excluding; do not silently interchange.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18813,6 +20213,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -18908,6 +20309,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "FY26 annual glossary defines NIM using average interest earning assets; quarter footnotes specify annualisation by months. Do not assume applicability without source-period review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19001,6 +20415,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Use advances NNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19093,6 +20520,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19185,6 +20625,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19315,6 +20768,7 @@
         "candidate_eligible": false,
         "caveat": "Parsed issuer-hosted text only; not a byte-hashed raw source or proof of historical capture. Publication time and connection to chart methodology remain open."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": "471.2",
@@ -19450,6 +20904,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19542,6 +21009,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19634,6 +21114,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19743,6 +21236,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "FY26 annual glossary defines cost to income as operating expenses divided by net interest and non-interest income; period-specific applicability still requires review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19835,6 +21341,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Use advances GNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -19927,6 +21446,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Q2 reports 30.0% including overseas FCNR(B)-backed loans and 24.1% excluding; do not silently interchange.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20320,6 +21852,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20431,6 +21964,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "FY26 annual glossary defines NIM using average interest earning assets; quarter footnotes specify annualisation by months. Do not assume applicability without source-period review.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20524,6 +22070,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Use advances NNPA rather than customer-assets ratio; confirm same period and scope.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20632,6 +22191,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20741,6 +22313,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -20866,6 +22451,7 @@
         "shares_underlying_depository_receipts_column": 72555790,
         "notes": "Grand Total already includes the DR-underlying column; do not add it again or infer the BVPS denominator. Scrip is identified by the issuer pattern; ISIN is a separately cross-referenced identity claim, not proven by this table. The value of SBI BVPS remains unresolved."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": null,
@@ -20992,6 +22578,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 15.62 differs from 14.04 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21114,6 +22713,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Source leads use domestic CASA; do not silently equate domestic with whole-bank ratios.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21220,6 +22832,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 12.57 differs from 10.99 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21342,6 +22967,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21464,6 +23102,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21586,6 +23237,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -21896,6 +23560,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22021,6 +23686,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Separate domestic and whole-bank margins. Q3 FY26 source reports 2.99 while later Q4 comparative reports 2.98; retain discrepancy.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22143,6 +23821,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22265,6 +23956,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22387,6 +24091,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Q1 FY27 reports 17.87; Q2 remains ambiguous, and Q3/Q4 are not filled from annual ratios or later comparatives.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22513,6 +24230,7 @@
         "shares_underlying_depository_receipts_column": 70396990,
         "notes": "Grand Total already includes the DR-underlying column; do not add it again or infer the BVPS denominator. Scrip is identified by the issuer pattern; ISIN is a separately cross-referenced identity claim, not proven by this table. The value of SBI BVPS remains unresolved."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": null,
@@ -22639,6 +24357,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 15.62 differs from 14.04 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22761,6 +24492,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Source leads use domestic CASA; do not silently equate domestic with whole-bank ratios.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22867,6 +24611,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 12.57 differs from 10.99 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -22973,6 +24730,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23095,6 +24865,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23217,6 +25000,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23527,6 +25323,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23652,6 +25449,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Separate domestic and whole-bank margins. Q3 FY26 source reports 2.99 while later Q4 comparative reports 2.98; retain discrepancy.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23774,6 +25584,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -23896,6 +25719,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24002,6 +25838,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Q1 FY27 reports 17.87; Q2 remains ambiguous, and Q3/Q4 are not filled from annual ratios or later comparatives.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24113,6 +25962,7 @@
         "shares_underlying_depository_receipts_column": 78287410,
         "notes": "Grand Total already includes the DR-underlying column; do not add it again or infer the BVPS denominator. Scrip is identified by the issuer pattern; ISIN is a separately cross-referenced identity claim, not proven by this table. The value of SBI BVPS remains unresolved."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": null,
@@ -24209,6 +26059,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 15.62 differs from 14.04 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24302,6 +26165,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Source leads use domestic CASA; do not silently equate domestic with whole-bank ratios.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24394,6 +26270,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 12.57 differs from 10.99 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24487,6 +26376,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24579,6 +26481,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24671,6 +26586,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -24981,6 +26909,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25076,6 +27005,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Separate domestic and whole-bank margins. Q3 FY26 source reports 2.99 while later Q4 comparative reports 2.98; retain discrepancy.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25169,6 +27111,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25261,6 +27216,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25353,6 +27321,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Q1 FY27 reports 17.87; Q2 remains ambiguous, and Q3/Q4 are not filled from annual ratios or later comparatives.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25479,6 +27460,7 @@
         "shares_underlying_depository_receipts_column": 81534820,
         "notes": "Grand Total already includes the DR-underlying column; do not add it again or infer the BVPS denominator. Scrip is identified by the issuer pattern; ISIN is a separately cross-referenced identity claim, not proven by this table. The value of SBI BVPS remains unresolved."
       },
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": {
         "status": "WITHHELD",
         "reported_value": null,
@@ -25635,6 +27617,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Total regulatory capital ratio on risk-weighted assets; identify scope and profit/dividend treatment.",
+        "unresolved_methodology": "CAR_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 15.62 differs from 14.04 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25757,6 +27752,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported current plus savings deposits ratio; confirm numerator, deposit denominator, domestic scope and period.",
+        "unresolved_methodology": "CASA_SCOPE_AND_DENOMINATOR",
+        "issuer_specific_note": "Source leads use domestic CASA; do not silently equate domestic with whole-bank ratios.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25863,6 +27871,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Common equity tier 1 capital ratio on risk-weighted assets; do not substitute Tier I.",
+        "unresolved_methodology": "CET1_SCOPE_PROFIT_TREATMENT",
+        "issuer_specific_note": "Capital source distinguishes profit treatment; Q3 FY26 profit-inclusive 12.57 differs from 10.99 lead. Do not interchange bases.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -25985,6 +28006,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported cost-to-income ratio; confirm operating expense and income definitions and exclusions.",
+        "unresolved_methodology": "COST_INCOME_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26107,6 +28141,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Gross non-performing advances ratio; confirm gross-advances denominator and disclosure scope.",
+        "unresolved_methodology": "GNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26229,6 +28276,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported comparable year-on-year gross advances growth; distinguish loan book from broader AUM and special-inclusion variants.",
+        "unresolved_methodology": "ADVANCES_VS_PORTFOLIO_GROWTH",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26622,6 +28682,7 @@
         "candidate_eligible": false
       },
       "issuer_share_count_lead": null,
+      "field_methodology_review": null,
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26747,6 +28808,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported net interest margin; distinguish earning-asset denominator, average convention, off-book scope and annualisation.",
+        "unresolved_methodology": "NIM_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Separate domestic and whole-bank margins. Q3 FY26 source reports 2.99 while later Q4 comparative reports 2.98; retain discrepancy.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26869,6 +28943,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Net non-performing advances ratio; confirm net-advances denominator and disclosure scope.",
+        "unresolved_methodology": "NNPA_BASIS",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -26975,6 +29062,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average assets; require average-asset definition and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Confirm issuer-specific scope, period and source methodology; no cross-bank equivalence assumed.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,
@@ -27081,6 +29181,19 @@
       "bse_reference_not_admitted": null,
       "bse_common_snapshot_reference": null,
       "issuer_share_count_lead": null,
+      "field_methodology_review": {
+        "review_status": "WITHHELD",
+        "target_definition": "Reported discrete-quarter return on average equity; require equity definition, period and annualisation.",
+        "unresolved_methodology": "RETURN_DENOMINATOR_AND_ANNUALISATION",
+        "issuer_specific_note": "Q1 FY27 reports 17.87; Q2 remains ambiguous, and Q3/Q4 are not filled from annual ratios or later comparatives.",
+        "source_review_references": [
+          "PHASE-1-NIM-SOURCE-REVIEW.md",
+          "PHASE-1-CAPITAL-SOURCE-REVIEW.md",
+          "PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md",
+          "PHASE-1-ALL-ROWS-SOURCE-PASS.md"
+        ],
+        "interpretation": "Review context only. Does not set or change a value, qualify a candidate, establish filing authenticity or override admission gates."
+      },
       "bvps_quarterly_source_review": null,
       "annual_fy26_bvps_context_not_admitted": null,
       "hdfc_q4_artifact_dispositions": null,

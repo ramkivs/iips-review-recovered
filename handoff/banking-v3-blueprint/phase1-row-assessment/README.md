@@ -44,3 +44,5 @@ The HDFC Q4 artifact review is available in the explorer's top-level disposition
 The FY26 annual reports on `evidence/banking-ar-intake-raw` have been indexed as unadmitted Q4 BVPS contexts for all four banks. SBI’s ₹512.31 is contextual evidence, not a populated candidate value. See `../PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md`.
 
 All 16 BVPS rows have a separate source-check block; 12 have a cited local page and token check, while SBI's four joined values remain missing. See `../PHASE-1-QUARTERLY-BVPS-SOURCE-AUDIT.md`. Token matches are not column, scope or provenance proof.
+
+The 160 non-BVPS/non-price rows include inline review-only field definitions and issuer-specific caveats; see `../PHASE-1-FIELD-DEFINITIONS-ONE-PASS.md`. No gate or input was altered.
