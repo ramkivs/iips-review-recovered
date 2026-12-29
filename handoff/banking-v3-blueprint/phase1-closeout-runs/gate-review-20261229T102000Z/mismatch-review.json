@@ -1,0 +1,393 @@
+[
+  {
+    "issuer": "AU_SFB",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_Results.pdf",
+    "intake_sha256": "c705812a21eb39d449b1da12adae4f11c37ba2fbdff4e31dc1803b2461ae9110",
+    "candidate_sha256_claim": "806b596ca8c4215ca1897713c206672f81db84a2b962c4f352ff0a67c948ddb9",
+    "candidate_release_asset_claim": "AU_SFB_Q3FY26_Results_NSE.pdf",
+    "candidate_size_claim": 1568432,
+    "affected_rows": 2,
+    "row_numbers": [
+      "26",
+      "31"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "HDFC_Bank",
+    "quarter": "Q1FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Presentation.pdf",
+    "intake_sha256": "5bece3e8d330c0f75ee4ab36d82a5af90b456d389fa881c30a6573d4fbc91e5e",
+    "candidate_sha256_claim": "2058db8cf54a01107272ba7df35ebd54a64f0c47810feadb7f4121d5b8a3b24f",
+    "candidate_release_asset_claim": "HDFC_Bank_Q1FY27_Presentation_NSE.pdf",
+    "candidate_size_claim": 296457,
+    "affected_rows": 9,
+    "row_numbers": [
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "55",
+      "57",
+      "59",
+      "60"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "HDFC_Bank",
+    "quarter": "Q1FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q1FY27_2026-06-30/HDFC_Bank_Q1FY27_Results.pdf",
+    "intake_sha256": "37e6f967dbddf87d0ea4f7b57ee1616b6516c910c44376c6fcf50aaf716da8c4",
+    "candidate_sha256_claim": "d4dbfc8542276e1e572380efd1855f6b3c1b2bb62ef1b12a7fb4b6eb3519c3a7",
+    "candidate_release_asset_claim": "HDFC_Bank_Q1FY27_Results_NSE.pdf",
+    "candidate_size_claim": 931229,
+    "affected_rows": 2,
+    "row_numbers": [
+      "54",
+      "58"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "HDFC_Bank",
+    "quarter": "Q2FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
+    "intake_sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21",
+    "candidate_sha256_claim": "11d34b4ddcdd931d5eb3cfe1bfb42625021db65539f314395b70a7bc3152b60e",
+    "candidate_release_asset_claim": "HDFC_Bank_Q2FY27_Presentation_NSE.pdf",
+    "candidate_size_claim": 291517,
+    "affected_rows": 8,
+    "row_numbers": [
+      "61",
+      "62",
+      "64",
+      "65",
+      "67",
+      "69",
+      "71",
+      "72"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/missing/run_20261229_140654/HDFC_Q2FY27_candidates/HDFCBANK_17102026151509_SE_Intimation_earningcall_presentation17oct2026.pdf",
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/HDFC_Bank_Q2FY27_Presentation_NSE.pdf"
+    ],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD",
+    "text_comparison": {
+      "intake_pages": 45,
+      "candidate_pages": 1,
+      "nonempty_intake_pages": 45,
+      "best_offset": null,
+      "matching_nonempty_pages": 0,
+      "comparison": "normalized extractable text only; no visual or provenance finding"
+    }
+  },
+  {
+    "issuer": "HDFC_Bank",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q3FY26_2025-12-31/HDFC_Bank_Q3FY26_Presentation.pdf",
+    "intake_sha256": "0c833d1e9f221f522e9219f8e032f7cced7bfc163983e22d314d47267dbd2012",
+    "candidate_sha256_claim": "8721c22902cbf67f5bcb2586c85b663a29c7520ae21a738ddcbc21fa820b8037",
+    "candidate_release_asset_claim": "HDFC_Bank_Q3FY26_Presentation_NSE.pdf",
+    "candidate_size_claim": 581548,
+    "affected_rows": 8,
+    "row_numbers": [
+      "73",
+      "74",
+      "76",
+      "77",
+      "79",
+      "81",
+      "83",
+      "84"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026173635_SE_Intimation_earningcall_presentation.pdf"
+    ],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD",
+    "text_comparison": {
+      "intake_pages": 37,
+      "candidate_pages": 1,
+      "nonempty_intake_pages": 37,
+      "best_offset": null,
+      "matching_nonempty_pages": 0,
+      "comparison": "normalized extractable text only; no visual or provenance finding"
+    }
+  },
+  {
+    "issuer": "HDFC_Bank",
+    "quarter": "Q4FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Presentation.pdf",
+    "intake_sha256": "d5d998e80f1210a082f717f0a7b3e128c60089cb94fe106d32d98300054905a6",
+    "candidate_sha256_claim": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+    "candidate_release_asset_claim": "HDFC_Bank_Q4FY26_Presentation_NSE.pdf",
+    "candidate_size_claim": 253980,
+    "affected_rows": 8,
+    "row_numbers": [
+      "85",
+      "86",
+      "88",
+      "89",
+      "91",
+      "93",
+      "95",
+      "96"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/002-HDFC_Bank-Q4FY26-Presentation.pdf",
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/hdfc-q4fy26/1792664915776.pdf"
+    ],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD",
+    "text_comparison": {
+      "intake_pages": 38,
+      "candidate_pages": 1,
+      "nonempty_intake_pages": 38,
+      "best_offset": null,
+      "matching_nonempty_pages": 0,
+      "comparison": "normalized extractable text only; no visual or provenance finding"
+    }
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q1FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Presentation.pdf",
+    "intake_sha256": "66e6147a46b44ffd652414ab1377d1330f76d0dbaf4a84bd40b1c36419a0951f",
+    "candidate_sha256_claim": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+    "candidate_release_asset_claim": "ICICI_Bank_Q1FY27_Presentation_NSE.pdf",
+    "candidate_size_claim": 1145977,
+    "affected_rows": 9,
+    "row_numbers": [
+      "97",
+      "98",
+      "99",
+      "100",
+      "101",
+      "103",
+      "105",
+      "107",
+      "108"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [
+      "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/004-ICICI_Bank-Q1FY27-Presentation.pdf"
+    ],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD",
+    "text_comparison": {
+      "intake_pages": 59,
+      "candidate_pages": 60,
+      "nonempty_intake_pages": 59,
+      "best_offset": 1,
+      "matching_nonempty_pages": 59,
+      "comparison": "normalized extractable text only; no visual or provenance finding"
+    }
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q1FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q1FY27_2026-06-30/ICICI_Bank_Q1FY27_Results.pdf",
+    "intake_sha256": "b95bef731a963323ad256416cf2cc473c3c2554f6c09e4a83744ee1a6a094e2a",
+    "candidate_sha256_claim": "1b3599e2a01fc9b77f913fef7a3068bca6ec43c722010a1c1bc4c01c55033c03",
+    "candidate_release_asset_claim": "ICICI_Bank_Q1FY27_Results_NSE.pdf",
+    "candidate_size_claim": 18820084,
+    "affected_rows": 2,
+    "row_numbers": [
+      "102",
+      "106"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q2FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
+    "intake_sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a",
+    "candidate_sha256_claim": "ca7af6caa5bc2a733e07a14a1b022a60093337f128b2ad366dae1ee5f9074ada",
+    "candidate_release_asset_claim": "ICICI_Bank_Q2FY27_Presentation_NSE.pdf",
+    "candidate_size_claim": 1210986,
+    "affected_rows": 9,
+    "row_numbers": [
+      "109",
+      "110",
+      "111",
+      "112",
+      "113",
+      "115",
+      "117",
+      "119",
+      "120"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q2FY27",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Results.pdf",
+    "intake_sha256": "c48d0ba657986097242f02d7d185d4255ebfe4e6864c7a96ce611a1a24573c02",
+    "candidate_sha256_claim": "b28a719174d31592413f317e9baf527e4dd127f18b2468179d9cc0bfa74fabd1",
+    "candidate_release_asset_claim": "ICICI_Bank_Q2FY27_Results_NSE.pdf",
+    "candidate_size_claim": 6152296,
+    "affected_rows": 2,
+    "row_numbers": [
+      "114",
+      "118"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q3FY26_2025-12-31/ICICI_Bank_Q3FY26_Presentation.pdf",
+    "intake_sha256": "f361607a948175b108661e31e245ea7fd18aed32b78e65a890ebf38122ea792e",
+    "candidate_sha256_claim": "b8b5a31e382837f8d8c26b72246acb55e69e76ef744e8b2d5a1d2b9eb139a66f",
+    "candidate_release_asset_claim": "ICICI_Bank_Q3FY26_Presentation_NSE.pdf",
+    "candidate_size_claim": 1074033,
+    "affected_rows": 9,
+    "row_numbers": [
+      "121",
+      "122",
+      "123",
+      "124",
+      "125",
+      "127",
+      "129",
+      "131",
+      "132"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q3FY26_2025-12-31/ICICI_Bank_Q3FY26_Results.pdf",
+    "intake_sha256": "08f4bf6efba66a0d402ce6fe4f53d7f03ecb6052cc990328fe05707ea0b0abcd",
+    "candidate_sha256_claim": "a9d9f5ecb35ee92f24d58e51747f81d3d32efd62884060496d87cde57ba646f5",
+    "candidate_release_asset_claim": "ICICI_Bank_Q3FY26_Results_NSE.pdf",
+    "candidate_size_claim": 5286033,
+    "affected_rows": 2,
+    "row_numbers": [
+      "126",
+      "130"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q4FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q4FY26_2026-03-31/ICICI_Bank_Q4FY26_Presentation.pdf",
+    "intake_sha256": "0837ccc948a1b6ee40c47f5845a0ae4d510210e726224c9563796993777798aa",
+    "candidate_sha256_claim": "94405cc8c58ac81565bdf4c77c4d9690e5534b49dcef64a2b3e0803deeff293a",
+    "candidate_release_asset_claim": "ICICI_Bank_Q4FY26_Presentation_NSE.pdf",
+    "candidate_size_claim": 1383127,
+    "affected_rows": 9,
+    "row_numbers": [
+      "133",
+      "134",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "143",
+      "144"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "ICICI_Bank",
+    "quarter": "Q4FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q4FY26_2026-03-31/ICICI_Bank_Q4FY26_Results.pdf",
+    "intake_sha256": "731df7dda7663bdc832c0deb49db0aaf5bbc1c0cce7aca70dc60adfcd14ad368",
+    "candidate_sha256_claim": "44317bd3945fc8e057864c0f12468d47523e8d2529fc915bcbc89d599e2d3a4b",
+    "candidate_release_asset_claim": "ICICI_Bank_Q4FY26_Results_NSE.pdf",
+    "candidate_size_claim": 11478238,
+    "affected_rows": 2,
+    "row_numbers": [
+      "138",
+      "142"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "SBI",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q3FY26_2025-12-31/SBI_Q3FY26_Presentation.pdf",
+    "intake_sha256": "7d1ecfaff77a7b3fde25dc62bd5665973add62e494779ca7b84dfabcc8b4f4e1",
+    "candidate_sha256_claim": "e0f8e7ded387eee8646b6aa668fa0d926b31f4410904eea8e7e5a38ac668d163",
+    "candidate_release_asset_claim": "SBI_Q3FY26_Presentation_NSE.pdf",
+    "candidate_size_claim": 2012607,
+    "affected_rows": 10,
+    "row_numbers": [
+      "170",
+      "171",
+      "172",
+      "173",
+      "174",
+      "175",
+      "177",
+      "178",
+      "179",
+      "180"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  },
+  {
+    "issuer": "SBI",
+    "quarter": "Q3FY26",
+    "intake_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q3FY26_2025-12-31/SBI_Q3FY26_Results.pdf",
+    "intake_sha256": "0dabe35300f89ddc702ec85935a49b3b7bbe5c95c497523c97a13758e2f1f95e",
+    "candidate_sha256_claim": "646235dd7888db4bf1bdeb86b6cf00637dc856d98296703786c0e682ca1c3738",
+    "candidate_release_asset_claim": "SBI_Q3FY26_Results_NSE.pdf",
+    "candidate_size_claim": 4172673,
+    "affected_rows": 1,
+    "row_numbers": [
+      "169"
+    ],
+    "template_verdict": "PENDING_MANUAL_CHECK",
+    "candidate_local_paths": [],
+    "disposition": "PENDING_MANUAL_CHECK",
+    "decision": "WITHHELD"
+  }
+]

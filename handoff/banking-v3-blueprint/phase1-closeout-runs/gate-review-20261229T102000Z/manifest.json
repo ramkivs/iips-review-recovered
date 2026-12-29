@@ -1,0 +1,28 @@
+{
+  "run_clock_utc_claim": "2026-12-29T10:24:37.653192+00:00",
+  "inputs": {
+    "snapshot_inventory_sha256": "ff210400dd4d861fac632996bc2ba7ebf27e02d7f4ab98ac43d287a08e2490ff",
+    "previous_closeout_sha256": "5584698ec9bdc78719232a98afefccb63af6f4856ac85b65931408e3f91030e3",
+    "release_manifest_sha256": "c093f7afbdf0362373c050f149ffc7db0a467169bb3c88ba78024b9583f50e78",
+    "local_bse_sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 3058,
+      "sha256": "87f33609caf355d4d783ef5a0a8d01e086e2cc359539fbbbfe998b4ddfc1bd95"
+    },
+    {
+      "path": "market-close-review.json",
+      "size_bytes": 11593,
+      "sha256": "012a0d7f626b5d9837af485a69ee7fe295ae796aa95b0f46cf9424fec6119b1e"
+    },
+    {
+      "path": "mismatch-review.json",
+      "size_bytes": 14414,
+      "sha256": "103daeceef72eab10f36402baa4b58d05141f10b7b96e58323023a6feb977286"
+    }
+  ],
+  "phase1_admission_ready": false,
+  "note": "Manifest does not hash itself; clock is not independently authenticated."
+}
