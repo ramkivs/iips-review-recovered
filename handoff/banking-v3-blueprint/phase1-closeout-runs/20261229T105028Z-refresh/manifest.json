@@ -1,0 +1,94 @@
+{
+  "inputs": [
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/snapshot-inventory.json",
+      "size_bytes": 9518,
+      "sha256": "ff210400dd4d861fac632996bc2ba7ebf27e02d7f4ab98ac43d287a08e2490ff"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/hdfc_press_evidence_verified.csv",
+      "size_bytes": 3068,
+      "sha256": "366c76888085cde39c7989ab36e75bec2f0c46e7014179875f2a653dfe597e17"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7550,
+      "sha256": "836102ec9f562dd11af54046848941da46f2d22b11352af72133ca65bc34afdf"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_mismatch_verdict_template.csv",
+      "size_bytes": 6668,
+      "sha256": "66c0e4eb9b3e5db7eabca17b574be2a7314a986a4bdfc7c0d53748b5dea8b627"
+    },
+    {
+      "path": "handoff/banking-v3-blueprint/phase1-closeout-runs/20261229T101526Z/phase1_closeout_manifest.json",
+      "size_bytes": 2621,
+      "sha256": "cd2a4ecfd696e6c3d225331bfb4e26f1e39193af35aec1a71eb3552c9c35cbe9"
+    },
+    {
+      "path": "handoff/banking-v3-blueprint/phase1-closeout-runs/gate-review-20261229T102000Z/manifest.json",
+      "size_bytes": 1091,
+      "sha256": "2c273374e1d3e24af85c4caf5270bc7e9a8614e388081326e3d5fc8aa5f2a3fd"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_PressRelease.pdf",
+      "size_bytes": 1568432,
+      "sha256": "806b596ca8c4215ca1897713c206672f81db84a2b962c4f352ff0a67c948ddb9"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 3746,
+      "sha256": "44a800afc1842f773c7f4e0f58c7cf7d9639fc911023978d5b1f9f56f7e86dce"
+    },
+    {
+      "path": "fetch_receipt_reconciliation.json",
+      "size_bytes": 6522,
+      "sha256": "69efd81ed64e4d6714491f1cb5f259be9c444846402390d4b3e904238a99cfae"
+    },
+    {
+      "path": "hdfc_missing_deferral_log.csv",
+      "size_bytes": 7560,
+      "sha256": "38346ca9de53d3257600a4b9ae389a254afb96bfeda3ce69dcd8a323a4e63a2f"
+    },
+    {
+      "path": "local_fetch_manifest.csv",
+      "size_bytes": 4653,
+      "sha256": "39218ec89dd39df956b048a112bd6d5d8f1f6b40d28b4003ae10c8d11daa122d"
+    },
+    {
+      "path": "manifest_check_reconciliation.json",
+      "size_bytes": 819,
+      "sha256": "d5422873f08211c317bccdde6dff7a6daa0e2b733112d34be5cbc5627c8c68e3"
+    },
+    {
+      "path": "mismatch_classification.csv",
+      "size_bytes": 6215,
+      "sha256": "70c14d0e278fbaccc92e515924fbee4104685927ad46f224ace31dd6c549d89f"
+    },
+    {
+      "path": "phase1_closeout_summary.json",
+      "size_bytes": 1506,
+      "sha256": "250d60c2ca24ff69a2d1b7dc17f9d2fdef121b517059ad4d74651596e4b29ffa"
+    },
+    {
+      "path": "phase1_local_fetch_verification_receipt.csv",
+      "size_bytes": 2353,
+      "sha256": "133acb9318819a0413863e92bffcb673bcebbc4be58da70f1a3378e23656c795"
+    },
+    {
+      "path": "phase1_manifest_check_14_of_14.csv",
+      "size_bytes": 941,
+      "sha256": "e8de4400e2369019573218d0e7e1826455960430bc651db1b27937bf0062b62e"
+    },
+    {
+      "path": "phase1_master_triage_closeout.csv",
+      "size_bytes": 152369,
+      "sha256": "5584698ec9bdc78719232a98afefccb63af6f4856ac85b65931408e3f91030e3"
+    }
+  ],
+  "phase1_admission_ready": false,
+  "clock_note": "Run clock is a local claim, not a trusted timestamp; manifest does not hash itself.",
+  "receipt_note": "Both operator receipts preserved; source files not independently read. Manifest does not hash itself."
+}

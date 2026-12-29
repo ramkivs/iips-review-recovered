@@ -1,0 +1,15 @@
+{
+  "research_pack_status": "LOCKED_UNSCORED_REVIEW_ONLY",
+  "rows": 192,
+  "masked": 16,
+  "visible_unscored_not_eligible": 176,
+  "formal_admitted": 0,
+  "phase1_admission_ready": false,
+  "scoring_enabled": false,
+  "notes": [
+    "Nine masks directly requested; seven candidates masked after quick review did not establish required standalone scope, basis or edition.",
+    "Visible means a reported lead is displayed, not that scope, comparability or admission checks passed.",
+    "Receipt-attested market closes and operator batch policies are not independent provenance proof.",
+    "No neutral values, replacement zeros or score renormalisation."
+  ]
+}

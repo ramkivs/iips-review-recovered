@@ -1,0 +1,209 @@
+{
+  "purpose": "Unmodified operator-provided Phase 1 sidecar files, not evidence admission",
+  "branch": "arena/d1a83251-iips-review-recovered",
+  "snapshot_id": "20261229T101259Z-3019f9cf",
+  "local_clock_utc_claim": "2026-12-29T10:13:02.114180+00:00",
+  "source_labels": [
+    "missing/run_20261229_140654",
+    "reconcile_out/20261229T065517Z"
+  ],
+  "file_count": 38,
+  "files": [
+    {
+      "path": "missing/run_20261229_140654/bse_eod_close.csv",
+      "size_bytes": 6036,
+      "sha256": "72ed4d6b7f0a1debd63c28d06f54b7bcc83977b687dcd094502332214f8ddadf"
+    },
+    {
+      "path": "missing/run_20261229_140654/check_values.py",
+      "size_bytes": 770,
+      "sha256": "495dcdb99adb691b5b9c0dd06943552d8e0d9b6d0286b1f0ba589027175626cc"
+    },
+    {
+      "path": "missing/run_20261229_140654/hdfc_press_candidates.csv",
+      "size_bytes": 8381,
+      "sha256": "8b4a669bcff1afcbd9eb87ead3e695de389eadd6f49a8eaa9406dea129d44a1d"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q2FY27_candidates/HDFCBANK_17102026135520_OutcomeofBMResults_17oct2026.pdf",
+      "size_bytes": 1193121,
+      "sha256": "1a25f460842bbd8e3632a000cdbc625d7aa1ec2934d3b0d8b60d270bb33e3bdf"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q2FY27_candidates/HDFCBANK_17102026151509_SE_Intimation_earningcall_presentation17oct2026.pdf",
+      "size_bytes": 291517,
+      "sha256": "11d34b4ddcdd931d5eb3cfe1bfb42625021db65539f314395b70a7bc3152b60e"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q2FY27_candidates/HDFCBANK_17102026161248_Stockexchangeintimation_LV_KB.pdf",
+      "size_bytes": 306394,
+      "sha256": "27275352c44e255aa5b23e5a9f090abe437e1785d3cc2a72bd738091f13eaae7"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q2FY27_candidates/HDFCBANK_17102026220738_SEintimation-RECORDING-17oct2026.pdf",
+      "size_bytes": 243773,
+      "sha256": "91ba748c6d3a3b16d3db0cfe62aba9fc159e0e5a8177ba71cfc8b3a8afc482ca"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026143925_SEResultReg3017012026.pdf",
+      "size_bytes": 1083926,
+      "sha256": "9470fbb066c471317f6d6da622f6a728f10c13e50383d16250b2dc86f68b789f"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026150241_SEResultReg3017012026.pdf",
+      "size_bytes": 1083926,
+      "sha256": "9470fbb066c471317f6d6da622f6a728f10c13e50383d16250b2dc86f68b789f"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026150829_SEResultReg3017012026.pdf",
+      "size_bytes": 1083926,
+      "sha256": "9470fbb066c471317f6d6da622f6a728f10c13e50383d16250b2dc86f68b789f"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026173635_SE_Intimation_earningcall_presentation.pdf",
+      "size_bytes": 581548,
+      "sha256": "8721c22902cbf67f5bcb2586c85b663a29c7520ae21a738ddcbc21fa820b8037"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q3FY26_candidates/HDFCBANK_17012026221218_SEintimation-RECORDING17Jan2026.pdf",
+      "size_bytes": 206539,
+      "sha256": "da77277996092b39460c9d66378704ae80c708209df12169824ec5524f9579d8"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026144226_SEResultOutcome18042026.pdf",
+      "size_bytes": 1194113,
+      "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026145049_SEResultOutcome18042026.pdf",
+      "size_bytes": 1194113,
+      "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026145701_SEResultOutcome18042026.pdf",
+      "size_bytes": 1194113,
+      "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026150823_SEResultOutcome18042026.pdf",
+      "size_bytes": 1194113,
+      "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026153755_SE_Intimation_earningcall_presentation.pdf",
+      "size_bytes": 253980,
+      "sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026194551_Outcome_of_BM-18APRIL2026BZ.pdf",
+      "size_bytes": 259723,
+      "sha256": "1f248a001693aa3da1d72bf6ee258e64627213e5ebe51bb66a7f318c2481adf6"
+    },
+    {
+      "path": "missing/run_20261229_140654/HDFC_Q4FY26_candidates/HDFCBANK_18042026222238_SEintimation-RECORDING-18April-_2026.pdf",
+      "size_bytes": 202430,
+      "sha256": "91042053d40a777289de58e62b8346ddd06d89ee36c653750fcdf8abe274b7bd"
+    },
+    {
+      "path": "missing/run_20261229_140654/NSE_HDFCBANK_Q2FY27.json",
+      "size_bytes": 3121,
+      "sha256": "ded2c15e89d4ceec69b456b238e82e28832ab371b5c52e6ddafdd55201b59c1b"
+    },
+    {
+      "path": "missing/run_20261229_140654/NSE_HDFCBANK_Q3FY26.json",
+      "size_bytes": 3746,
+      "sha256": "fa91d8fc344e097b52236d24846ae2484e56a279bb35ef8701c6696916180d68"
+    },
+    {
+      "path": "missing/run_20261229_140654/NSE_HDFCBANK_Q4FY26.json",
+      "size_bytes": 5256,
+      "sha256": "8a72d2cd3843be8bb51306ad9c62a66e06ded086c83fb025b0b0e2862c46ae4a"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_download_receipts.csv",
+      "size_bytes": 1716,
+      "sha256": "823aaedaffaf95c70d6bad2276ab9f915689af12e1729d9240da76f4bb4cc2a4"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_downloads/AU_SFB_Q1FY27_FY2026-27_Pillar3.pdf",
+      "size_bytes": 912883,
+      "sha256": "2244a13104c01b77d07012302050f80334054f5c07a1aa72c7da42d6961dd4ee"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_downloads/AU_SFB_Q2FY27_FY2026-27_Pillar3.pdf",
+      "size_bytes": 1383942,
+      "sha256": "2921d9d51c9121f74fe92ae7d27c508b9a68fcdc100e0cbb6a8e3d269f2d949c"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_downloads/AU_SFB_Q3FY26_FY2025-26_Pillar3.pdf",
+      "size_bytes": 369351,
+      "sha256": "be8e78da5b8e14c4ea536125d9f733d070244a38b9b85a8c4a8b3840e67b34a5"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_downloads/AU_SFB_Q4FY26_FY2025-26_Pillar3.pdf",
+      "size_bytes": 980747,
+      "sha256": "34ea0ca25980c0898b8b8748d9d56fb3eec0a02eed1d92aebb06396a10e5916f"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/au_pillar3_verified_overlay.csv",
+      "size_bytes": 1753,
+      "sha256": "c79dbd96829fa005017055a8d4ee6ee89a9daade9dc39f422b63a6a0e9e82162"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/hdfc_press_evidence_verified.csv",
+      "size_bytes": 3068,
+      "sha256": "366c76888085cde39c7989ab36e75bec2f0c46e7014179875f2a653dfe597e17"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_au_cet1_merged_review.csv",
+      "size_bytes": 3873,
+      "sha256": "4e82b9c4d037125e77184f95913166172304173302dc0008f253c0968696bbf7"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_closeout_manifest.json",
+      "size_bytes": 582,
+      "sha256": "6696f349ecb8a3a0415e3f1e4bc8f53faa0bde5f07923f465bd4307e8cf2e953"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_final_closeout_summary.json",
+      "size_bytes": 814,
+      "sha256": "3ef21aa0d8f8ed7db83731d01e28543e77e37172867c3c35224d8701c8b6f1ed"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7550,
+      "sha256": "836102ec9f562dd11af54046848941da46f2d22b11352af72133ca65bc34afdf"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_market_close_gate_log.csv",
+      "size_bytes": 12412,
+      "sha256": "f4327b884051b3b6bc2b9d8561bb4755c533d1cde83e099ca68c8fae321c304f"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_master_triage_view.csv",
+      "size_bytes": 149871,
+      "sha256": "9a4fd9280f79692c44660345017259f05ffd9c6dda19f740cb0587ca31c27641"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_mismatch_verdict_template.csv",
+      "size_bytes": 6668,
+      "sha256": "66c0e4eb9b3e5db7eabca17b574be2a7314a986a4bdfc7c0d53748b5dea8b627"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_reconcile_report.csv",
+      "size_bytes": 133529,
+      "sha256": "0fc1cc0072b656f6286b74f85c4b8a8987deb44cf8b61207e9779888191ff044"
+    },
+    {
+      "path": "reconcile_out/20261229T065517Z/phase1_reconcile_summary.json",
+      "size_bytes": 1075,
+      "sha256": "91e0fc2d21d9d4f23bcdfe0efc5f7f65dbcd3e5d7883eeced3363c52164b5c99"
+    }
+  ],
+  "limitations": [
+    "Files were scanned, copied, hashed and re-read; this is not an atomic snapshot guarantee.",
+    "Local clock and file contents are operator-environment claims, not independent provenance.",
+    "Existing closeout summaries and verdict templates may be stale or inconsistent; no reconciliation is implied.",
+    "No Phase 1 admission, scoring, routing, calibration, or frozen V1 changes were made."
+  ]
+}

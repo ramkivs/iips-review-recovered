@@ -1,0 +1,6 @@
+bank,quarter,check,before,after,reason
+AU_SFB,Q3FY26,DRAFT_MASK_SHAPE_ONLY,FAIL,WAIVED_PASS,AU_Q3_COVERAGE_WAIVER
+SBI,Q3FY26,NIM_SOURCE_PRECEDENCE,Q3_2.99_VS_Q4_2.98_UNRESOLVED,Q3_2.99_SELECTED_WITH_1BP_REVISION_FLAG,research-only original-period presentation precedence; later comparative retained
+COHORT,ALL,DRAFT_COHORT_MASK_SHAPE,FAIL,WAIVED_PASS,only research source-lead shape; AU Q3 waiver is required
+COHORT,ALL,DRAFT_SCORER_EXECUTION,NOT_RUN,RUN_DRAFT_UNVERIFIED,arbitrary transforms; valuation excluded; non-production only
+COHORT,ALL,PHASE2_FORMAL_ADMISSION,NOT_ESTABLISHED,NOT_ESTABLISHED,waiver and source selections do not establish comparable eligible inputs or authenticated chronology

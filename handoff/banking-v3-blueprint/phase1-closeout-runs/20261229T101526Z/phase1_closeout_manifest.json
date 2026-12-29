@@ -1,0 +1,60 @@
+{
+  "run_clock_utc_claim": "20261229T101526Z",
+  "source_commit": "fa99cb96ed8ba2c6e3d3f3165cd3bc1b08575586",
+  "inputs": [
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/snapshot-inventory.json",
+      "size_bytes": 9518,
+      "sha256": "ff210400dd4d861fac632996bc2ba7ebf27e02d7f4ab98ac43d287a08e2490ff"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/hdfc_press_evidence_verified.csv",
+      "size_bytes": 3068,
+      "sha256": "366c76888085cde39c7989ab36e75bec2f0c46e7014179875f2a653dfe597e17"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7550,
+      "sha256": "836102ec9f562dd11af54046848941da46f2d22b11352af72133ca65bc34afdf"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_master_triage_view.csv",
+      "size_bytes": 149871,
+      "sha256": "9a4fd9280f79692c44660345017259f05ffd9c6dda19f740cb0587ca31c27641"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_mismatch_verdict_template.csv",
+      "size_bytes": 6668,
+      "sha256": "66c0e4eb9b3e5db7eabca17b574be2a7314a986a4bdfc7c0d53748b5dea8b627"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_final_closeout_summary.json",
+      "size_bytes": 814,
+      "sha256": "3ef21aa0d8f8ed7db83731d01e28543e77e37172867c3c35224d8701c8b6f1ed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "CHECKLIST.md",
+      "size_bytes": 1488,
+      "sha256": "e9ef2c6e18be84900b2c45bc6531b0875f67d8d5ea4b81efda1215d57d5946e7"
+    },
+    {
+      "path": "phase1_closeout_summary.json",
+      "size_bytes": 1130,
+      "sha256": "a5c4534a1ee0b9d61fd2143c159a1ef9c38b12977fae69b7eedabcc3835df08f"
+    },
+    {
+      "path": "phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7560,
+      "sha256": "38346ca9de53d3257600a4b9ae389a254afb96bfeda3ce69dcd8a323a4e63a2f"
+    },
+    {
+      "path": "phase1_master_triage_closeout.csv",
+      "size_bytes": 152369,
+      "sha256": "5584698ec9bdc78719232a98afefccb63af6f4856ac85b65931408e3f91030e3"
+    }
+  ],
+  "manifest_note": "The manifest does not hash itself.",
+  "phase1_admission_ready": false
+}

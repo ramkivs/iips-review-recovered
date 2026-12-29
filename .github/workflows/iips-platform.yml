@@ -136,6 +136,21 @@ jobs:
           status=$?
           set -e
           tail -n 40 "$RUNNER_TEMP/regression.tap"
+          # The summary gate reports names, but the TAP diagnostics carry the actual assertion.
+          # Emit failed top-level test blocks from the existing run; do not rerun tests or alter gates.
+          if [ "$status" -ne 0 ]; then
+            echo '--- Regression failure diagnostics (from the existing TAP output) ---'
+            awk '/^not ok [0-9]+ - / { printing=1; lines=0 } printing { if (lines++ < 300) print; else if (lines == 301) print "  [diagnostic truncated]" } printing && /^  \.\.\.$/ { printing=0 }' "$RUNNER_TEMP/regression.tap"
+            # API-visible annotations also work when the runner log archive cannot be fetched.
+            node -e '
+              const text = require("node:fs").readFileSync(process.argv[1], "utf8");
+              const blocks = [...text.matchAll(/^not ok [0-9]+ - [^\n]*\n[\s\S]*?^  \.\.\.$/gm)];
+              const escape = s => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+              for (const [block] of blocks.slice(0, 10)) {
+                console.log("::error title=Regression failure::" + escape(block.slice(0, 20000)));
+              }
+            ' "$RUNNER_TEMP/regression.tap"
+          fi
           node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/regression.tap" \
             --suite regression \
             --floor-tests "$FLOOR_REGRESSION_TESTS" --floor-pass "$FLOOR_REGRESSION_PASS" \

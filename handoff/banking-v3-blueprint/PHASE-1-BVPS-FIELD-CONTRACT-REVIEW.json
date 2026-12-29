@@ -1,0 +1,46 @@
+{
+  "status": "REVIEW_ONLY_CONTRACT_LOCK_NOT_ENGINE_POLICY",
+  "scope": "Banking V3 candidate research only; no adapter, routing, scoring, qualification, frozen V1 or registry changes.",
+  "field": "bookValuePerShare",
+  "basis": "standalone primary; consolidated is a separately labelled comparative and cannot substitute",
+  "measure": "issuer-reported INR per ordinary share at the specified quarter end; reported values only",
+  "proof_required": [
+    "primary issuer/statutory source and verified provenance",
+    "same issuer, share class and quarter-end identity",
+    "standalone scope and reported period",
+    "ordinary shareholders equity numerator and actual end-of-period ordinary share denominator with explicit source methodology",
+    "capital and reserves components, attribution, inclusions and exclusions",
+    "effective-date corporate-action and security continuity coverage",
+    "consistent adjustment basis with as-of close",
+    "publication/capture chronology appropriate to the historical gate"
+  ],
+  "capital_and_reserve_rule": "Do not assume specific inclusions or exclusions for share capital, reserves, options, minority interests, preference instruments or intangibles. Require issuer methodology and ordinary-owner attribution; do not derive BVPS from aggregate equity and average shares.",
+  "corporate_action_rule": "No inferred split/bonus ratios, dates, zero actions, retroactive conversions or adjustments. Preserve issuer reported as-published basis; compare only after verified share class, effective dates and price/BVPS adjustment alignment. Otherwise WITHHELD.",
+  "quarter_and_annualisation_rule": "BVPS is a point-in-time stock metric, not a period flow: never annualise, sum quarters or interpolate. Do not annualise or deannualise ROA, ROE, NIM or other periodic ratios; require the issuer-reported discrete-period basis and annualisation convention and retain incompatible values as WITHHELD.",
+  "market_preconditions": {
+    "corporate_actions_coverage": "not_evidenced",
+    "calendar_open_record": "not_evidenced"
+  },
+  "review_status_by_bank": {
+    "HDFC_Bank": {
+      "status": "WITHHELD",
+      "reason": "Draft Q2 standalone label conflicts with the local presentation Q2 chart; share numerator/denominator, filing provenance and chronology remain unproven."
+    },
+    "AU_SFB": {
+      "status": "WITHHELD",
+      "reason": "Q2 reported 290 is a lead; standalone scope, numerator, denominator, provenance and chronology remain unproven."
+    },
+    "ICICI_Bank": {
+      "status": "WITHHELD",
+      "reason": "FY26 annual report now indexed: source-reported BVPS and glossary provide leads, but candidate scope, period-specific application, provenance and chronology remain unverified."
+    },
+    "SBI": {
+      "status": "WITHHELD",
+      "reason": "FY26 annual report now indexed: ₹512.31 at 31 March 2026 is a reported lead, not an admitted candidate; scope, components, provenance and chronology remain unverified."
+    }
+  },
+  "out_of_scope_treatment": {
+    "JSWENERGY": "quarantine_from_banking_review_only_no_source_mutation"
+  },
+  "policy_or_engine_change": false
+}

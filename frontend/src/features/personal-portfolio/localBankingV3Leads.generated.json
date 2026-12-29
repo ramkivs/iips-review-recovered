@@ -1,0 +1,293 @@
+{
+  "note": "Unverified research leads from RESEARCH_V02_PROVISIONAL; not certified, not an investment signal.",
+  "rows": [
+    {
+      "issuer": "AU_SFB",
+      "quarter": "Q1FY27",
+      "values": {
+        "bookValuePerShare": "279",
+        "car": "18.93",
+        "casa": "29",
+        "cet1": "17.14",
+        "efficiency": "56.6",
+        "gnpa": "2.10",
+        "growth": "26",
+        "marketClose": "1037.3",
+        "nim": "5.9",
+        "nnpa": "0.76",
+        "roa": "1.7",
+        "roe": "15.6"
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "quarter": "Q2FY27",
+      "values": {
+        "bookValuePerShare": "290",
+        "car": "18.54",
+        "casa": "29.5",
+        "cet1": "16.81",
+        "efficiency": "56.8",
+        "gnpa": "1.99",
+        "growth": "28",
+        "marketClose": "1015.0",
+        "nim": "5.8",
+        "nnpa": "0.81",
+        "roa": "1.7",
+        "roe": "16.1"
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "quarter": "Q3FY26",
+      "values": {
+        "bookValuePerShare": "255",
+        "car": "19.01",
+        "casa": null,
+        "cet1": "17.14",
+        "efficiency": "59.7",
+        "gnpa": "2.30",
+        "growth": null,
+        "marketClose": "994.4",
+        "nim": "5.7",
+        "nnpa": "0.88",
+        "roa": "1.6",
+        "roe": "14.3"
+      }
+    },
+    {
+      "issuer": "AU_SFB",
+      "quarter": "Q4FY26",
+      "values": {
+        "bookValuePerShare": "267",
+        "car": "18.68",
+        "casa": "28",
+        "cet1": "16.86",
+        "efficiency": "59.2",
+        "gnpa": "2.03",
+        "growth": "25",
+        "marketClose": "842.75",
+        "nim": "5.96",
+        "nnpa": "0.74",
+        "roa": "1.8",
+        "roe": "17.0"
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "quarter": "Q1FY27",
+      "values": {
+        "bookValuePerShare": "379",
+        "car": "19.6",
+        "casa": "32",
+        "cet1": "17.4",
+        "efficiency": "39.2",
+        "gnpa": "1.17",
+        "growth": "15.4",
+        "marketClose": "798.4",
+        "nim": "3.4",
+        "nnpa": "0.41",
+        "roa": "1.85",
+        "roe": "13.8"
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "quarter": "Q2FY27",
+      "values": {
+        "bookValuePerShare": "379",
+        "car": "18.9",
+        "casa": "31.6",
+        "cet1": "17.1",
+        "efficiency": "39.1",
+        "gnpa": "1.11",
+        "growth": "16.3",
+        "marketClose": "709.7",
+        "nim": "3.32",
+        "nnpa": "0.37",
+        "roa": "1.78",
+        "roe": "13.5"
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "quarter": "Q3FY26",
+      "values": {
+        "bookValuePerShare": "353",
+        "car": "19.9",
+        "casa": "33.6",
+        "cet1": "17.4",
+        "efficiency": "39.2",
+        "gnpa": "1.24",
+        "growth": "11.9",
+        "marketClose": "991.75",
+        "nim": "3.5",
+        "nnpa": "0.42",
+        "roa": "1.92",
+        "roe": "13.9"
+      }
+    },
+    {
+      "issuer": "HDFC_Bank",
+      "quarter": "Q4FY26",
+      "values": {
+        "bookValuePerShare": "366",
+        "car": "19.7",
+        "casa": "34.1",
+        "cet1": "17.3",
+        "efficiency": "39.9",
+        "gnpa": "1.15",
+        "growth": "12.0",
+        "marketClose": "731.8",
+        "nim": "3.5",
+        "nnpa": "0.38",
+        "roa": "1.96",
+        "roe": "14.1"
+      }
+    },
+    {
+      "issuer": "SBI",
+      "quarter": "Q1FY27",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "15.67",
+        "casa": "39.24",
+        "cet1": "12.89",
+        "efficiency": "46.71",
+        "gnpa": "1.47",
+        "growth": "18.63",
+        "marketClose": "1027.1",
+        "nim": "2.86",
+        "nnpa": "0.38",
+        "roa": "1.11",
+        "roe": "17.87"
+      }
+    },
+    {
+      "issuer": "SBI",
+      "quarter": "Q2FY27",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "16.09",
+        "casa": "38.32",
+        "cet1": "13.34",
+        "efficiency": "49.82",
+        "gnpa": "1.39",
+        "growth": "17.84",
+        "marketClose": "960.7",
+        "nim": "2.94",
+        "nnpa": "0.36",
+        "roa": "1.19",
+        "roe": null
+      }
+    },
+    {
+      "issuer": "SBI",
+      "quarter": "Q3FY26",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "14.04",
+        "casa": "39.13",
+        "cet1": "10.99",
+        "efficiency": "48.29",
+        "gnpa": "1.57",
+        "growth": "15.14",
+        "marketClose": "982.2",
+        "nim": "2.99",
+        "nnpa": "0.39",
+        "roa": "1.19",
+        "roe": null
+      }
+    },
+    {
+      "issuer": "SBI",
+      "quarter": "Q4FY26",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "15.40",
+        "casa": "39.46",
+        "cet1": "12.29",
+        "efficiency": "55.09",
+        "gnpa": "1.49",
+        "growth": "16.87",
+        "marketClose": "979.8",
+        "nim": "2.81",
+        "nnpa": "0.39",
+        "roa": "1.07",
+        "roe": null
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "quarter": "Q3FY26",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "17.34",
+        "casa": "40.2",
+        "cet1": "16.46",
+        "efficiency": "40.8",
+        "gnpa": "1.57",
+        "growth": "11.5",
+        "marketClose": "1342.9",
+        "nim": "4.30",
+        "nnpa": "0.39",
+        "roa": "2.11",
+        "roe": "14.3"
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "quarter": "Q4FY26",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "17.18",
+        "casa": "41.4",
+        "cet1": "16.35",
+        "efficiency": "39.9",
+        "gnpa": "1.44",
+        "growth": "15.8",
+        "marketClose": "1205.2",
+        "nim": "4.32",
+        "nnpa": "0.35",
+        "roa": "2.40",
+        "roe": "16.6"
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "quarter": "Q1FY27",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "16.84",
+        "casa": "39.5",
+        "cet1": "16.19",
+        "efficiency": "38.1",
+        "gnpa": "1.42",
+        "growth": "19.6",
+        "marketClose": "1376.4",
+        "nim": "4.36",
+        "nnpa": "0.36",
+        "roa": "2.49",
+        "roe": "17.1"
+      }
+    },
+    {
+      "issuer": "ICICI_Bank",
+      "quarter": "Q2FY27",
+      "values": {
+        "bookValuePerShare": null,
+        "car": "16.68",
+        "casa": "36.1",
+        "cet1": "16.01",
+        "efficiency": "38.4",
+        "gnpa": "1.23",
+        "growth": "30.0",
+        "marketClose": "1322.5",
+        "nim": "4.18",
+        "nnpa": "0.31",
+        "roa": "2.26",
+        "roe": "16.6"
+      }
+    }
+  ]
+}

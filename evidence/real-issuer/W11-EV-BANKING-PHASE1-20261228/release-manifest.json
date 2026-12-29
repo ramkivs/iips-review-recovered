@@ -1,0 +1,412 @@
+{
+  "purpose": "byte inventory only; not publication, issuer authentication or eligibility",
+  "release_tag": "banking-phase1-20261228-185958",
+  "release_url": "https://github.com/ramkivs/iips-review-recovered/releases/tag/banking-phase1-20261228-185958",
+  "release_assets_public": true,
+  "source_run_name_claim": "run_20261228_185958",
+  "branch_copies": "Non-PDF files also stored under source-files/ preserving their paths and bytes.",
+  "files": [
+    {
+      "path": "annual_reports/AUBANK_AnnualReport_FY2025-26_1.pdf",
+      "bytes": 22660544,
+      "sha256": "8baf4e558fa7c39a7e9547c96f052513370a130e3327771e5ad2797f8e4f6895",
+      "asset": "AUBANK_AnnualReport_FY2025-26_1.pdf"
+    },
+    {
+      "path": "annual_reports/AUBANK_AnnualReport_FY2025-26_2.pdf",
+      "bytes": 22660544,
+      "sha256": "8baf4e558fa7c39a7e9547c96f052513370a130e3327771e5ad2797f8e4f6895",
+      "asset": "AUBANK_AnnualReport_FY2025-26_2.pdf"
+    },
+    {
+      "path": "annual_reports/AUBANK_AnnualReport_FY2025-26_3.pdf",
+      "bytes": 22660544,
+      "sha256": "8baf4e558fa7c39a7e9547c96f052513370a130e3327771e5ad2797f8e4f6895",
+      "asset": "AUBANK_AnnualReport_FY2025-26_3.pdf"
+    },
+    {
+      "path": "annual_reports/HDFCBANK_AnnualReport_FY2025-26_1.pdf",
+      "bytes": 12667766,
+      "sha256": "92de3c75b6fc05afe8731e97705c9d3534cc192e677af02f4b325e3d82eafca6",
+      "asset": "HDFCBANK_AnnualReport_FY2025-26_1.pdf"
+    },
+    {
+      "path": "annual_reports/ICICIBANK_AnnualReport_FY2025-26_1.pdf",
+      "bytes": 23776312,
+      "sha256": "01dda1c4d4031f4ed2c2032aabdcf8398e6c6a2a85525ac1f1fe29ad394b56b4",
+      "asset": "ICICIBANK_AnnualReport_FY2025-26_1.pdf"
+    },
+    {
+      "path": "annual_reports/SBIN_AnnualReport_FY2025-26_1.pdf",
+      "bytes": 22551017,
+      "sha256": "7508cd516295d096d222f18cf302f1b6b8f8000a419ed920185c3f6f32a3bd76",
+      "asset": "SBIN_AnnualReport_FY2025-26_1.pdf"
+    },
+    {
+      "path": "evidence/run_20261228_185958/coverage.csv",
+      "bytes": 2270,
+      "sha256": "3d3fabe262d9247fbd56b0f88244ac883ea644629ad6eac27883a61fc1dd0450",
+      "asset": "coverage.csv"
+    },
+    {
+      "path": "evidence/run_20261228_185958/downloaded_files.csv",
+      "bytes": 1745,
+      "sha256": "e6ba620bc5de4f268eeca6542c68cf55ee4af705754f4e9f66dcd6c421f51913",
+      "asset": "downloaded_files.csv"
+    },
+    {
+      "path": "evidence/run_20261228_185958/publication_evidence.csv",
+      "bytes": 27073,
+      "sha256": "3b492381246163d0b827b040eed2f80424503bed0493988f77e8a6e8bf103ff3",
+      "asset": "publication_evidence.csv"
+    },
+    {
+      "path": "evidence/run_20261228_185958/query_log.csv",
+      "bytes": 2775,
+      "sha256": "5e87c35ae0f4aa1bd78d834f244ebd8b6397e0f83861872b94542aae3e33f302",
+      "asset": "query_log.csv"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw_hashes.csv",
+      "bytes": 2322,
+      "sha256": "1099a97d3513bccbcd394d2f71a5f61c17489f8c92c4281ee7eea5c43a49be13",
+      "asset": "raw_hashes.csv"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_annual_reports.json",
+      "bytes": 3935,
+      "sha256": "170cb12ded96cfba63ae02e9cf229b70aa9089b60ae6ab07b1f60cdc14c68085",
+      "asset": "NSE_AUBANK_annual_reports.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_FY26_AR.json",
+      "bytes": 52881,
+      "sha256": "19ffc6a63143a124b14918e2602291d703f13f66930c10780058616db35ed89a",
+      "asset": "NSE_AUBANK_FY26_AR.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_FY26_Q3.json",
+      "bytes": 21971,
+      "sha256": "4e1c8f44da4ad20af455a4650cd5d7d9796186bbbbe3104a4befd9fcdfac77e5",
+      "asset": "NSE_AUBANK_FY26_Q3.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_FY26_Q4.json",
+      "bytes": 25109,
+      "sha256": "6d301320b25dea9f8feabb7de7ac49937249083d3cedbb01c059f7f1067ab824",
+      "asset": "NSE_AUBANK_FY26_Q4.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_FY27_Q1.json",
+      "bytes": 16436,
+      "sha256": "3b9fba964b0cb43204a4107daf60ce4023c0ac29ad1a98a3a6e9f021f6c1a80e",
+      "asset": "NSE_AUBANK_FY27_Q1.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_AUBANK_FY27_Q2.json",
+      "bytes": 14757,
+      "sha256": "371eaa5ddf2b1aaa114899313000e748586ebaccd73d3e504958a6c28ddea867",
+      "asset": "NSE_AUBANK_FY27_Q2.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_annual_reports.json",
+      "bytes": 5635,
+      "sha256": "ba33e9ca1ce71d01bd36ead78cfa1a30c927b8a7254337a6c568fa1207851084",
+      "asset": "NSE_HDFCBANK_annual_reports.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_FY26_AR.json",
+      "bytes": 60147,
+      "sha256": "caced47473feec65ae05c00a4b05ac6392633abfbd0d1144a7794ba97a15558e",
+      "asset": "NSE_HDFCBANK_FY26_AR.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_FY26_Q3.json",
+      "bytes": 17041,
+      "sha256": "142da9cce24392f54b59b125d61a2be70a80d77f5e7538e23fce9c058be82cfa",
+      "asset": "NSE_HDFCBANK_FY26_Q3.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_FY26_Q4.json",
+      "bytes": 24441,
+      "sha256": "d60057e75814652dbd35ee41bc850d70d89299e87bcba53f45e3e9261d897a3f",
+      "asset": "NSE_HDFCBANK_FY26_Q4.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_FY27_Q1.json",
+      "bytes": 20680,
+      "sha256": "127dda1599e687770cf2dfd2a6f983d0f3217bd915c5af4fadfedf20c9666468",
+      "asset": "NSE_HDFCBANK_FY27_Q1.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_HDFCBANK_FY27_Q2.json",
+      "bytes": 22852,
+      "sha256": "f71004f573db47fd363819727ac16661198cbfe9056c24e592854e58104cfd82",
+      "asset": "NSE_HDFCBANK_FY27_Q2.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_annual_reports.json",
+      "bytes": 5027,
+      "sha256": "ca55ccdfd3c1044dc72ac8bcf114324628bf6b2e00ab3837b9b3f260d21ad17f",
+      "asset": "NSE_ICICIBANK_annual_reports.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_FY26_AR.json",
+      "bytes": 107790,
+      "sha256": "d46794a2d2cfb1f96f1dedfda2fe9de1c6089e1ceb497c66f26e3570109e0b91",
+      "asset": "NSE_ICICIBANK_FY26_AR.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_FY26_Q3.json",
+      "bytes": 29817,
+      "sha256": "4dbbf61be68b8cf366f2e758289cc8299114f9cc9d03b87a9e27ce37c3167f74",
+      "asset": "NSE_ICICIBANK_FY26_Q3.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_FY26_Q4.json",
+      "bytes": 36485,
+      "sha256": "d959a0cb8da495803a4cc54fdd807600f6a3b5b17da0c3c21f874ba51bc56438",
+      "asset": "NSE_ICICIBANK_FY26_Q4.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_FY27_Q1.json",
+      "bytes": 45383,
+      "sha256": "94f38d4e75f8c667d9b63427380f098af77b1fb304f4f0f40b07e492495706c4",
+      "asset": "NSE_ICICIBANK_FY27_Q1.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_ICICIBANK_FY27_Q2.json",
+      "bytes": 27084,
+      "sha256": "65a14e52d92488d287e1baea6e8959456da6850edc77ccbaf9557dfdbcf669ad",
+      "asset": "NSE_ICICIBANK_FY27_Q2.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_annual_reports.json",
+      "bytes": 5184,
+      "sha256": "51dfc0f7aa1fc20b1245deca7b30a3b147b377fb0ab66616092cd996a267bd4b",
+      "asset": "NSE_SBIN_annual_reports.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_FY26_AR.json",
+      "bytes": 78312,
+      "sha256": "480c8fbacdce2f0770509d30316e9676ce498aa011bc74e5efb34d3d159624ee",
+      "asset": "NSE_SBIN_FY26_AR.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_FY26_Q3.json",
+      "bytes": 23769,
+      "sha256": "f8f1d896ac2e0092e42affd7163293e1c19b93ceb0f448f886853328dba56d5e",
+      "asset": "NSE_SBIN_FY26_Q3.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_FY26_Q4.json",
+      "bytes": 37955,
+      "sha256": "9f71dfaa2eefea47dfda5b2b43c09bb0cd7fbe550bc9fad7e43161f80b3d084f",
+      "asset": "NSE_SBIN_FY26_Q4.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_FY27_Q1.json",
+      "bytes": 26873,
+      "sha256": "f097b39774b4b82d11e6ddeeeda9369ae54814cfcd115888fe9e5cf899350f26",
+      "asset": "NSE_SBIN_FY27_Q1.json"
+    },
+    {
+      "path": "evidence/run_20261228_185958/raw/NSE_SBIN_FY27_Q2.json",
+      "bytes": 15729,
+      "sha256": "7f6ea52b2172bbc80edfd610992f0d8cf10739846d200620401395648da61f73",
+      "asset": "NSE_SBIN_FY27_Q2.json"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q1FY27_Presentation_NSE.pdf",
+      "bytes": 4711259,
+      "sha256": "50a3d15c520eb42a83aa5d4896e3f99f3d202a5986da969562b4e9ae597f79ab",
+      "asset": "AU_SFB_Q1FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q1FY27_Results_NSE.pdf",
+      "bytes": 5438374,
+      "sha256": "a1b3f4778e1d92c633b47e0af3e14420b2dce167caba45ea95a4c7b72105fb8e",
+      "asset": "AU_SFB_Q1FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q2FY27_Presentation_NSE.pdf",
+      "bytes": 2500345,
+      "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188",
+      "asset": "AU_SFB_Q2FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q2FY27_Results_NSE.pdf",
+      "bytes": 5109994,
+      "sha256": "894f3251bafa9d60781c06ddb2ced762ee61c320a0a640608af7f6a28ad67b4e",
+      "asset": "AU_SFB_Q2FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q3FY26_Presentation_NSE.pdf",
+      "bytes": 3570211,
+      "sha256": "3541c4ba08a9a4f187e35f0911a1f77d26d8a0921f4f1b2905b7d2b46f02316e",
+      "asset": "AU_SFB_Q3FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q3FY26_Results_NSE.pdf",
+      "bytes": 1568432,
+      "sha256": "806b596ca8c4215ca1897713c206672f81db84a2b962c4f352ff0a67c948ddb9",
+      "asset": "AU_SFB_Q3FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q4FY26_Presentation_NSE.pdf",
+      "bytes": 5204182,
+      "sha256": "48bc628cfe47732ae18f7d81565859a708e4c271d95e1a07d6b3fb276f2a5420",
+      "asset": "AU_SFB_Q4FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/AU_SFB_Q4FY26_Results_NSE.pdf",
+      "bytes": 6916752,
+      "sha256": "9bb13c6d9701842dceb08828339bd2185256a1e965c144967e8c0fe7f66071e2",
+      "asset": "AU_SFB_Q4FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q1FY27_Presentation_NSE.pdf",
+      "bytes": 296457,
+      "sha256": "2058db8cf54a01107272ba7df35ebd54a64f0c47810feadb7f4121d5b8a3b24f",
+      "asset": "HDFC_Bank_Q1FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q1FY27_Results_NSE.pdf",
+      "bytes": 931229,
+      "sha256": "d4dbfc8542276e1e572380efd1855f6b3c1b2bb62ef1b12a7fb4b6eb3519c3a7",
+      "asset": "HDFC_Bank_Q1FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q2FY27_Presentation_NSE.pdf",
+      "bytes": 291517,
+      "sha256": "11d34b4ddcdd931d5eb3cfe1bfb42625021db65539f314395b70a7bc3152b60e",
+      "asset": "HDFC_Bank_Q2FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q2FY27_Results_NSE.pdf",
+      "bytes": 1193121,
+      "sha256": "1a25f460842bbd8e3632a000cdbc625d7aa1ec2934d3b0d8b60d270bb33e3bdf",
+      "asset": "HDFC_Bank_Q2FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q3FY26_Presentation_NSE.pdf",
+      "bytes": 581548,
+      "sha256": "8721c22902cbf67f5bcb2586c85b663a29c7520ae21a738ddcbc21fa820b8037",
+      "asset": "HDFC_Bank_Q3FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q3FY26_Results_NSE.pdf",
+      "bytes": 1083926,
+      "sha256": "9470fbb066c471317f6d6da622f6a728f10c13e50383d16250b2dc86f68b789f",
+      "asset": "HDFC_Bank_Q3FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q4FY26_Presentation_NSE.pdf",
+      "bytes": 253980,
+      "sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+      "asset": "HDFC_Bank_Q4FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/HDFC_Bank_Q4FY26_Results_NSE.pdf",
+      "bytes": 1194113,
+      "sha256": "2d754667c7d562c9430b944d78999405b1f700073f63be76fb93384a261bd5c8",
+      "asset": "HDFC_Bank_Q4FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q1FY27_Presentation_NSE.pdf",
+      "bytes": 1145977,
+      "sha256": "c521cb437e6fcff5de368a8661a42dbec8d8d77313a0cd5bb01e4f4cf1c574c0",
+      "asset": "ICICI_Bank_Q1FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q1FY27_Results_NSE.pdf",
+      "bytes": 18820084,
+      "sha256": "1b3599e2a01fc9b77f913fef7a3068bca6ec43c722010a1c1bc4c01c55033c03",
+      "asset": "ICICI_Bank_Q1FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q2FY27_Presentation_NSE.pdf",
+      "bytes": 1210986,
+      "sha256": "ca7af6caa5bc2a733e07a14a1b022a60093337f128b2ad366dae1ee5f9074ada",
+      "asset": "ICICI_Bank_Q2FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q2FY27_Results_NSE.pdf",
+      "bytes": 6152296,
+      "sha256": "b28a719174d31592413f317e9baf527e4dd127f18b2468179d9cc0bfa74fabd1",
+      "asset": "ICICI_Bank_Q2FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q3FY26_Presentation_NSE.pdf",
+      "bytes": 1074033,
+      "sha256": "b8b5a31e382837f8d8c26b72246acb55e69e76ef744e8b2d5a1d2b9eb139a66f",
+      "asset": "ICICI_Bank_Q3FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q3FY26_Results_NSE.pdf",
+      "bytes": 5286033,
+      "sha256": "a9d9f5ecb35ee92f24d58e51747f81d3d32efd62884060496d87cde57ba646f5",
+      "asset": "ICICI_Bank_Q3FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q4FY26_Presentation_NSE.pdf",
+      "bytes": 1383127,
+      "sha256": "94405cc8c58ac81565bdf4c77c4d9690e5534b49dcef64a2b3e0803deeff293a",
+      "asset": "ICICI_Bank_Q4FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/ICICI_Bank_Q4FY26_Results_NSE.pdf",
+      "bytes": 11478238,
+      "sha256": "44317bd3945fc8e057864c0f12468d47523e8d2529fc915bcbc89d599e2d3a4b",
+      "asset": "ICICI_Bank_Q4FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q1FY27_Presentation_NSE.pdf",
+      "bytes": 1982600,
+      "sha256": "3c1c44e454757330989fc0e7666b93b63cb41a71f8265a07a72719c6bc0e009b",
+      "asset": "SBI_Q1FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q1FY27_Results_NSE.pdf",
+      "bytes": 10761160,
+      "sha256": "8273b62fa3a9dfd13e290e738a2863640737d0ac6a2ca85cbe4f28d2ac5a9920",
+      "asset": "SBI_Q1FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q2FY27_Presentation_NSE.pdf",
+      "bytes": 1933396,
+      "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2",
+      "asset": "SBI_Q2FY27_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q2FY27_Results_NSE.pdf",
+      "bytes": 5179396,
+      "sha256": "1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e",
+      "asset": "SBI_Q2FY27_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q3FY26_Presentation_NSE.pdf",
+      "bytes": 2012607,
+      "sha256": "e0f8e7ded387eee8646b6aa668fa0d926b31f4410904eea8e7e5a38ac668d163",
+      "asset": "SBI_Q3FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q3FY26_Results_NSE.pdf",
+      "bytes": 4172673,
+      "sha256": "646235dd7888db4bf1bdeb86b6cf00637dc856d98296703786c0e682ca1c3738",
+      "asset": "SBI_Q3FY26_Results_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q4FY26_Presentation_NSE.pdf",
+      "bytes": 2151900,
+      "sha256": "48be0cf7f587b04ec75d0e9c83b326f84e885fca1ef704d52df778c308294a08",
+      "asset": "SBI_Q4FY26_Presentation_NSE.pdf"
+    },
+    {
+      "path": "exchange_copies/SBI_Q4FY26_Results_NSE.pdf",
+      "bytes": 4910341,
+      "sha256": "7c29c7c5be633b14b0ebbf829a718d3091e65fded6ef16b854da6b480b0fb1bf",
+      "asset": "SBI_Q4FY26_Results_NSE.pdf"
+    }
+  ]
+}

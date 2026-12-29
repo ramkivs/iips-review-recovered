@@ -26,6 +26,7 @@ import { Transport } from '../framework/transport/Transport';
 import type { SectorPlugin, ExecutionRequest, ExecutionResult, PluginManifest, PluginIdentity } from '../plugin-loader/PluginContract';
 
 import { BankingEngine } from '../sector-engines/banking/BankingEngine';
+import { scoreBankingV3Local, type BankingV3Input, type BankingV3Result } from '../sector-engines/banking/v3/BankingV3Local';
 import { InsuranceEngine } from '../sector-engines/insurance/InsuranceEngine';
 import { CapitalMarketsEngine } from '../sector-engines/capital-markets/CapitalMarketsEngine';
 import { HealthcareEngine } from '../sector-engines/healthcare/HealthcareEngine';
@@ -1590,6 +1591,38 @@ export interface EngineApiRequest {
   readonly waivedFields?: readonly string[];
 }
 
+/** Explicit local shadow contract; never used as a live V3 or fallback response. */
+export interface BankingV3ShadowRequest {
+  readonly executionScope: 'LOCAL_SHADOW_ONLY';
+  readonly requestId: string;
+  readonly input: BankingV3Input;
+}
+export interface BankingV3ShadowResponse {
+  readonly mode: 'SHADOW_ONLY';
+  readonly engineId: 'sector.banking';
+  readonly requestId: string;
+  readonly baselineV1: EngineApiResponse;
+  readonly shadowV3: {
+    readonly engineVersion: 'RESEARCH_V02_PROVISIONAL';
+    readonly certificationStatus: 'PROVISIONAL_WAIVED';
+    readonly outputTag: 'BANKING_V3_SHADOW_NON_BASELINE';
+    readonly historyPolicy: 'EXCLUDE_FROM_BASELINE_AND_DELTAS';
+    readonly persistence: 'EPHEMERAL_NOT_PERSISTED';
+    readonly liveRoutingEligible: false;
+    readonly engine_version: 'RESEARCH_V02_PROVISIONAL';
+    readonly certification_status: 'PROVISIONAL_WAIVED';
+    readonly routing_eligibility: 'SHADOW_ONLY';
+    readonly provenance_and_waivers: {
+      readonly waiver: 'AU_Q3_COVERAGE_WAIVER' | null;
+      readonly notes: readonly string[];
+      readonly masked_cells: {readonly count:number; readonly refs:readonly {readonly issuer:string;readonly quarter:string;readonly field:string;readonly reason:string}[]};
+      readonly source_captures: readonly {readonly source_ref:string;readonly retrieved_later:boolean|null;readonly capture_precision:string;readonly capture_timestamp:string|null;readonly capture_date:string|null}[];
+    };
+    readonly maskedCellRefs: readonly {readonly issuer: string; readonly quarter: string; readonly field: string; readonly reason: string}[];
+    readonly result: BankingV3Result;
+  };
+}
+
 export interface EngineApiMixedRequest {
   readonly engineId: string;
   readonly requestId: string;
@@ -2450,6 +2483,33 @@ export class EngineApiAdapter {
         },
       },
       ...(transportValid ? {} : { reason: 'transport-validation-failed' }),
+    };
+  }
+
+  /** Isolated opt-in Banking shadow evaluation; no shadow snapshot or history writes. */
+  executeBankingV3Shadow(req: BankingV3ShadowRequest): BankingV3ShadowResponse {
+    if (!req || req.executionScope !== 'LOCAL_SHADOW_ONLY' || typeof req.requestId !== 'string' || !req.requestId.trim()) {
+      throw new ApiValidationError(422, 'banking-shadow-requires-local-shadow-only-and-request-id');
+    }
+    // Validate and run V3 first; an error never falls back to a V1-derived shadow value.
+    const shadow = scoreBankingV3Local(req.input);
+    const fields = {roa:'BM-001',roe:'BM-002',nim:'BM-003',casa:'BM-004',gnpa:'BM-005',nnpa:'BM-006',cet1:'BM-014',car:'BM-015'} as const;
+    const baselineInputs: Record<string, number> = {};
+    for (const [field, bm] of Object.entries(fields)) {
+      const value = req.input.values[field as keyof typeof fields];
+      if (value !== null) baselineInputs[bm] = value;
+    }
+    const baselineV1 = this.execute({apiVersion:'1.0',engineId:'sector.banking',requestId:req.requestId,inputs:baselineInputs});
+    const refs=shadow.maskedCells.map(x=>({issuer:req.input.issuer,quarter:req.input.quarter,...x}));
+    return {
+      mode:'SHADOW_ONLY',engineId:'sector.banking',requestId:req.requestId,baselineV1,
+      shadowV3:{engineVersion:'RESEARCH_V02_PROVISIONAL',certificationStatus:'PROVISIONAL_WAIVED',
+        outputTag:'BANKING_V3_SHADOW_NON_BASELINE',historyPolicy:'EXCLUDE_FROM_BASELINE_AND_DELTAS',
+        persistence:'EPHEMERAL_NOT_PERSISTED',liveRoutingEligible:false,
+        engine_version:'RESEARCH_V02_PROVISIONAL',certification_status:'PROVISIONAL_WAIVED',routing_eligibility:'SHADOW_ONLY',
+        provenance_and_waivers:{waiver:shadow.metadata.waiver,notes:shadow.metadata.caveats,masked_cells:{count:refs.length,refs},
+          source_captures:shadow.metadata.sourceCaptures.map(c=>({source_ref:c.sourceRef,retrieved_later:c.retrievedLater,capture_precision:c.capturePrecision,capture_timestamp:c.captureTimestamp,capture_date:c.captureDate}))},
+        maskedCellRefs:refs,result:shadow},
     };
   }
 

@@ -1,0 +1,13 @@
+bank,archetype,quarter,scenario_visible_count,scenario_masked_fields,scenario_present_pillars,draft_mask_shape,comparable_eligible
+AU_SFB,small-finance,Q1FY27,12,,7,PASS,NOT_ESTABLISHED
+AU_SFB,small-finance,Q2FY27,12,,7,PASS,NOT_ESTABLISHED
+AU_SFB,small-finance,Q3FY26,10,casa | growth,5,FAIL,NOT_ESTABLISHED
+AU_SFB,small-finance,Q4FY26,12,,7,PASS,NOT_ESTABLISHED
+HDFC_Bank,private-universal,Q1FY27,12,,7,PASS,NOT_ESTABLISHED
+HDFC_Bank,private-universal,Q2FY27,12,,7,PASS,NOT_ESTABLISHED
+HDFC_Bank,private-universal,Q3FY26,12,,7,PASS,NOT_ESTABLISHED
+HDFC_Bank,private-universal,Q4FY26,12,,7,PASS,NOT_ESTABLISHED
+SBI,public-sector-universal,Q1FY27,11,bookValuePerShare,6,PASS,NOT_ESTABLISHED
+SBI,public-sector-universal,Q2FY27,10,bookValuePerShare | roe,6,PASS,NOT_ESTABLISHED
+SBI,public-sector-universal,Q3FY26,10,bookValuePerShare | roe,6,PASS,NOT_ESTABLISHED
+SBI,public-sector-universal,Q4FY26,10,bookValuePerShare | roe,6,PASS,NOT_ESTABLISHED

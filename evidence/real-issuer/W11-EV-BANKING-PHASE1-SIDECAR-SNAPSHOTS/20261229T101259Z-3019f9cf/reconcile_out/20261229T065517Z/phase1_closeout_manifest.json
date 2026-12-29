@@ -1,0 +1,18 @@
+{
+  "run_folder": "G:\\W05_Filings\\Banking\\Phase1\\reconcile_out\\20261229T065517Z",
+  "worklist_sha256": "f702036e2e02f677946a0aab51a6db18c4a7b0d6e396dfad3e44001afa1801e6",
+  "total_rows": 192,
+  "triage_buckets": {
+    "SHA256_MISMATCH_QUARANTINE": 92,
+    "HASH_MATCHED_HOLD": 71,
+    "MARKET_CLOSE_GATE_BLOCKED": 16,
+    "MISSING_EXCHANGE_COPY": 9,
+    "AU_CET1_VERIFIED_STILL_WITHHELD": 4
+  },
+  "mismatch_unique_files": 16,
+  "gates": {
+    "corporate_actions_coverage": "not_evidenced",
+    "calendar_open_record": "not_evidenced",
+    "phase1_admission_ready": false
+  }
+}

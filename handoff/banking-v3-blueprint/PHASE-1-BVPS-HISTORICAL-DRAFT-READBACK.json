@@ -1,0 +1,126 @@
+{
+  "evidence_kind": "historical_operator_supplied_readback_not_current_store_access",
+  "source_store_claim": "G:\\iips-research",
+  "source_relative_path": "claims-drafts/bvps-q2fy27-drafts.json",
+  "report_generated_utc_claim": "2026-12-28T10:45:45.997456+00:00",
+  "source_status_claim": "READ",
+  "source_bytes_claim": 4482,
+  "source_sha256_claim": "8547fb911077ef63d096fa56caa73f0aab2d27781743f55bfcada3553cb8ae48",
+  "readback_report_filename": "iips-bvps-review-20261228-161519.json",
+  "readback_report_sha256_actual": "77718b44df11cc859ba6fe0e5d2fb01a2a44069244b8d48ba651e62441c7a6a3",
+  "second_report_filename": "iips-claim-review.json",
+  "second_report_sha256_actual": "3620418def313eacab7e64575a7db34d701105740e8036e8dbbbc0a33c5e9e33",
+  "second_report_agrees_on_source_hash_and_parsed_records": true,
+  "source_original_bytes_supplied": false,
+  "current_store_read": false,
+  "records_exact_as_reported": [
+    {
+      "claim_id": "op_claim_hdfc_bank_q2fy27_bvps_standalone",
+      "subject": "HDFC_Bank",
+      "area": "bvps_reported_value",
+      "basis": "standalone_presentation_reported",
+      "period": "Q2FY27 (as of 2026-09-30)",
+      "value": 395,
+      "unit": "INR_per_share",
+      "tier": "operator_supplied_claim",
+      "status": "provisional_visual_verify_columns",
+      "source": {
+        "document": "HDFC_Bank_Q2FY27_Presentation.pdf",
+        "page": 31,
+        "section": "Book value performance (COMPOUNDING VALUE)"
+      },
+      "cli_locator_projection": "standalone provisional_visual_verify_columns: HDFC_Bank_Q2FY27_Presentation.pdf p.31 Book value performance (COMPOUNDING VALUE), standalone series ends 395 at Q2 Sep'26 (consolidated comparative 379 same page, secondary); sanity divergence >2% vs probed Results components — implied ~368 matches printed Dec'25 point, column alignment unconfirmed; denominator proof open (operator-supplied)",
+      "denominator_gap_action": "keep_open (bvps_equity_denominator_proof)",
+      "caveats": [
+        "Consolidated comparative BVPS is 379 on p.31 (secondary; keep out of primary slot).",
+        "Subsidiary slides (p.23/266.7, p.27/2098) excluded.",
+        "~7% divergence vs probed Results ratio (566722.23 / 1541.86 ≈ 368); verify p.1 column headers visually."
+      ]
+    },
+    {
+      "claim_id": "op_claim_au_sfb_q2fy27_bvps",
+      "subject": "AU_SFB",
+      "area": "bvps_reported_value",
+      "basis": "presentation_reported_confirm_basis",
+      "period": "Q2FY27 (as of 2026-09-30)",
+      "value": 290,
+      "unit": "INR_per_share",
+      "tier": "operator_supplied_claim",
+      "status": "provisional_confirm_standalone",
+      "source": {
+        "document": "AU_SFB_Q2FY27_Presentation.pdf",
+        "pages": [
+          10,
+          16,
+          35
+        ],
+        "section": "RoA Tree % table (Q2'FY27 column)"
+      },
+      "cli_locator_projection": "basis provisional_confirm_standalone: AU_SFB_Q2FY27_Presentation.pdf p.10/p.16 BVPS Rs.290 Q2FY27 (Q1FY27 279, Q2FY26 245), corroborated p.35; divergence vs Results components ~1.8% (<2%); denominator proof open (operator-supplied)",
+      "denominator_gap_action": "keep_open (bvps_equity_denominator_proof)",
+      "caveats": [
+        "Confirm standalone vs consolidated deck basis visually before promotion.",
+        "AU_SFB_Q2FY27_Results.pdf showed glyph-corrupted text on pp.2, 6, and 7."
+      ]
+    },
+    {
+      "claim_id": "op_claim_jswenergy_fy26_bvps_standalone",
+      "subject": "JSWENERGY",
+      "area": "bvps_reported_value",
+      "basis": "standalone_annual_report_reported",
+      "period": "2025-26 (FY26)",
+      "value": 138.02,
+      "unit": "INR_per_share",
+      "tier": "operator_supplied_claim",
+      "status": "visually_confirmed",
+      "source": {
+        "document": "JSWENERGY_FY26_AR_AR_29400_JSWENERGY_2025_2026_A_16735826_16062026235243.pdf",
+        "page": "printed pp.680-681 (PDF p.344)",
+        "section": "Financial Highlights (Standalone), Total Equity block, Book Value Per Share (INR)"
+      },
+      "series_standalone": [
+        82.04,
+        82.75,
+        91.88,
+        127.22,
+        138.02
+      ],
+      "column_headers": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+        "2025-26"
+      ],
+      "comparative_consolidated": {
+        "value": 174.99,
+        "basis": "consolidated_attributable_to_owners",
+        "section": "Financial Highlights (Consolidated), Total Equity attributable to owners block",
+        "series": [
+          105.93,
+          113.27,
+          126.66,
+          156.55,
+          174.99
+        ],
+        "role": "comparative_only_not_primary"
+      },
+      "derivation_policy": "fail_closed_no_denominator_inference",
+      "denominator_gap_action": "keep_open (bvps_equity_denominator_proof)",
+      "caveats": [
+        "Visually confirmed: Financial Highlights (Standalone), Total Equity block, 2025-26 column, Book Value Per Share (INR), no footnote markers on the row.",
+        "Consolidated comparative Rs.174.99 same spread, Financial Highlights (Consolidated), Total Equity attributable to owners block, no footnote markers (secondary, not primary).",
+        "Series jump 2023-24 to 2024-25 appears in both standalone and consolidated series with no row footnote as printed; no cause inferred.",
+        "p.211 aggregate book value of quoted investments excluded - not per-share.",
+        "Does not close bvps_equity_denominator_proof or any other gap."
+      ]
+    }
+  ],
+  "limitations": [
+    "The uploaded readback report claims to have read the source; this environment cannot directly read the current G: store.",
+    "Source bytes were not supplied: the source SHA-256 is a report claim, not independently recomputed.",
+    "All source keys and parsed JSON values are preserved; lexical formatting of the original JSON is not preserved.",
+    "The second uploaded report repeats the same parsed records and claimed source hash; it is not independent access to the store.",
+    "Out-of-scope records are preserved for audit only, not installed or admitted."
+  ]
+}

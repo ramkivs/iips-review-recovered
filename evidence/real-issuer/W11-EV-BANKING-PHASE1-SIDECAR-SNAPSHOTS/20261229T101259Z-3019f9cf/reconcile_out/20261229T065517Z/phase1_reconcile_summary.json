@@ -1,0 +1,32 @@
+{
+  "script": "phase1_reconcile_ro.py",
+  "run_started_utc": "2026-12-29T06:55:17Z",
+  "run_finished_utc": "2026-12-29T06:55:21Z",
+  "mode": "fetch_au_pillar3",
+  "worklist_path": "G:\\W05_Filings\\Banking\\Phase1\\phase1-192-row-worklist.csv",
+  "worklist_sha256": "f702036e2e02f677946a0aab51a6db18c4a7b0d6e396dfad3e44001afa1801e6",
+  "worklist_encoding": "cp1252",
+  "worklist_delimiter": "','",
+  "unwrapped_quoted_lines": 193,
+  "parsed_columns": 24,
+  "indexed_subtree_files": 74,
+  "output_dir": "G:\\W05_Filings\\Banking\\Phase1\\reconcile_out\\20261229T065517Z",
+  "counts": {
+    "total_rows": 192,
+    "local_file_found": 163,
+    "local_file_missing": 29,
+    "suffix_fallback_rows": 163,
+    "hash_matched": 71,
+    "hash_mismatch": 92,
+    "hash_unchecked": 29,
+    "claimed_hash_match_rows": 172,
+    "withheld_rows": 192,
+    "flagged_rows": 34
+  },
+  "au_pillar3_downloads": 4,
+  "gates": {
+    "corporate_actions_coverage": "not_evidenced",
+    "calendar_open_record": "not_evidenced",
+    "phase1_admission_ready": false
+  }
+}

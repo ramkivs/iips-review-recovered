@@ -1,0 +1,119 @@
+{
+  "phase1_admission_ready": false,
+  "decision": "NOT_READY",
+  "scope": "ONE_LOCAL_RESEARCH_REEVALUATION",
+  "hard_exceptions": {
+    "missing_non_market_financial_inputs": [
+      {
+        "row": "31",
+        "issuer": "AU_SFB",
+        "quarter": "Q3FY26",
+        "field": "growth"
+      },
+      {
+        "row": "145",
+        "issuer": "SBI",
+        "quarter": "Q1FY27",
+        "field": "bookValuePerShare"
+      },
+      {
+        "row": "157",
+        "issuer": "SBI",
+        "quarter": "Q2FY27",
+        "field": "bookValuePerShare"
+      },
+      {
+        "row": "168",
+        "issuer": "SBI",
+        "quarter": "Q2FY27",
+        "field": "roe"
+      },
+      {
+        "row": "169",
+        "issuer": "SBI",
+        "quarter": "Q3FY26",
+        "field": "bookValuePerShare"
+      },
+      {
+        "row": "180",
+        "issuer": "SBI",
+        "quarter": "Q3FY26",
+        "field": "roe"
+      },
+      {
+        "row": "181",
+        "issuer": "SBI",
+        "quarter": "Q4FY26",
+        "field": "bookValuePerShare"
+      },
+      {
+        "row": "192",
+        "issuer": "SBI",
+        "quarter": "Q4FY26",
+        "field": "roe"
+      }
+    ],
+    "approximate_non_market_input": [
+      {
+        "row": "27",
+        "issuer": "AU_SFB",
+        "quarter": "Q3FY26",
+        "field": "casa",
+        "recorded_lead": "~29"
+      }
+    ],
+    "other_flagged_ambiguous_financial_inputs": [
+      {
+        "row": "97",
+        "issuer": "ICICI_Bank",
+        "quarter": "Q1FY27",
+        "field": "bookValuePerShare",
+        "recorded_lead": "492.8"
+      },
+      {
+        "row": "109",
+        "issuer": "ICICI_Bank",
+        "quarter": "Q2FY27",
+        "field": "bookValuePerShare",
+        "recorded_lead": "502.3"
+      },
+      {
+        "row": "121",
+        "issuer": "ICICI_Bank",
+        "quarter": "Q3FY26",
+        "field": "bookValuePerShare",
+        "recorded_lead": "451.9"
+      },
+      {
+        "row": "133",
+        "issuer": "ICICI_Bank",
+        "quarter": "Q4FY26",
+        "field": "bookValuePerShare",
+        "recorded_lead": "471.2"
+      },
+      {
+        "row": "170",
+        "issuer": "SBI",
+        "quarter": "Q3FY26",
+        "field": "car",
+        "recorded_lead": "14.04"
+      },
+      {
+        "row": "172",
+        "issuer": "SBI",
+        "quarter": "Q3FY26",
+        "field": "cet1",
+        "recorded_lead": "10.99"
+      },
+      {
+        "row": "177",
+        "issuer": "SBI",
+        "quarter": "Q3FY26",
+        "field": "nim",
+        "recorded_lead": "2.99"
+      }
+    ],
+    "financial_scope_and_basis": "Existing financial scope and basis flags remain unadjudicated; operator batch identity/actions/timing/edition defaults do not establish financial comparability."
+  },
+  "policy_note": "Four sessions and bank attestations are recorded, and 16 receipt-attested closes are displayed separately. They are not automatically admitted or written into original recorded leads."
+}

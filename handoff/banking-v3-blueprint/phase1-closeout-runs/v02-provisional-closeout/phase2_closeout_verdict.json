@@ -1,0 +1,20 @@
+{
+  "phase2_closeout_verdict": "CONDITIONALLY_QUALIFIED_FOR_V3_REVIEW",
+  "meaning": "Operator-authorized provisional research review only; NOT formal Phase 2 admission, proof of comparability, certification or live qualification.",
+  "scorer_version": "RESEARCH_V02_PROVISIONAL",
+  "scorer_calibration": "DRAFT_UNVERIFIED_ARBITRARY_ENGINEERING_FIXTURE",
+  "matrix_policy_promoted": 176,
+  "matrix_hard_exclusions": [],
+  "standalone_basis": "OPERATOR_POLICY_SELECTION_NOT_SOURCE_VERIFICATION",
+  "au_q3_coverage_waiver": "AU_Q3_COVERAGE_WAIVER",
+  "sbi_q3_nim": "2.99% ORIGINAL_Q3_WITH_1BP_REVISION_FLAG; 2.98% LATER_COMPARATIVE",
+  "comparable_eligible_quarters": "NOT_ESTABLISHED",
+  "formal_phase2_admission_ready": false,
+  "phase1_admission_ready": false,
+  "registered": false,
+  "production_routing_changed": false,
+  "live_qualified": false,
+  "valuation_scored": false,
+  "row_source_audit_performed": false,
+  "data_collection_requested": false
+}

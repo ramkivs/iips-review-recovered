@@ -1,0 +1,17 @@
+{
+  "receipt_file": "phase1_manifest_check_14_of_14.csv",
+  "receipt_size_bytes": 941,
+  "receipt_sha256": "e8de4400e2369019573218d0e7e1826455960430bc651db1b27937bf0062b62e",
+  "manifest_file": "local_fetch_manifest.csv",
+  "manifest_sha256": "39218ec89dd39df956b048a112bd6d5d8f1f6b40d28b4003ae10c8d11daa122d",
+  "unique_names_joined": 14,
+  "operator_reported_passes": 14,
+  "source_files_independently_read": false,
+  "receipt_does_not_contain_actual_hash_or_size": true,
+  "prior_output_sha256": {
+    "manifest.json": "e055cffa37645f1a9b31479ffb661e26ad78be3ec059a52001d25750bfe3eb3c",
+    "phase1_closeout_summary.json": "440ec7e140c65589908b5a45968d02bdf164d2e2ba9b99495ec6c8b22b4ac95d",
+    "README.md": "638d59181278250c9d4bf811869edcdbc0b1b3747dfcd4173dcb9add0b8fdf40"
+  },
+  "phase1_admission_ready": false
+}

@@ -1,0 +1,21 @@
+{
+  "phase5_closeout_status": "SHADOW_HOLD",
+  "parity_scope": "SYNTHETIC_RUNTIME_SHAPE_ONLY_NOT_FORMAL_FINANCIAL_PARITY",
+  "certification_status": "PROVISIONAL_WAIVED",
+  "engine_version": "RESEARCH_V02_PROVISIONAL",
+  "routing_eligibility": "SHADOW_ONLY",
+  "live_routing_enabled": false,
+  "v1_fallback": false,
+  "calibration": "DRAFT_UNVERIFIED",
+  "valuation": "WITHHELD",
+  "formal_phase2_admission": false,
+  "delta_maintenance": {
+    "mode": "DELTA_ONLY",
+    "execution": "PLAN_ONLY_NO_WRITES",
+    "prior_history": "READ_ONLY_UNCHANGED",
+    "future_quarter_shadow_input": "SUPPORTED_AS_UNVERIFIED_LABEL",
+    "automatic_ingestion_or_promotion": false
+  },
+  "metadata": ["AU_Q3_COVERAGE_WAIVER", "SBI_Q3_NIM_1BP_FLAG", "HDFC_NIM_DENOMINATOR_NOTE", "masked_cell_refs", "retrieved_later"],
+  "ci": "PR 981 prior platform integration and Windows checkout failed; Windows filename too long; platform log unavailable"
+}

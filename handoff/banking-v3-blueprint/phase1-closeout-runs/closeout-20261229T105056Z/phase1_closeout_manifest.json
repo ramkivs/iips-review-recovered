@@ -1,0 +1,79 @@
+{
+  "run_clock_utc_claim": "2026-12-29T10:51:11.907622+00:00",
+  "inputs": [
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/snapshot-inventory.json",
+      "size_bytes": 9518,
+      "sha256": "ff210400dd4d861fac632996bc2ba7ebf27e02d7f4ab98ac43d287a08e2490ff"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/hdfc_press_evidence_verified.csv",
+      "size_bytes": 3068,
+      "sha256": "366c76888085cde39c7989ab36e75bec2f0c46e7014179875f2a653dfe597e17"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7550,
+      "sha256": "836102ec9f562dd11af54046848941da46f2d22b11352af72133ca65bc34afdf"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/reconcile_out/20261229T065517Z/phase1_mismatch_verdict_template.csv",
+      "size_bytes": 6668,
+      "sha256": "66c0e4eb9b3e5db7eabca17b574be2a7314a986a4bdfc7c0d53748b5dea8b627"
+    },
+    {
+      "path": "handoff/banking-v3-blueprint/phase1-closeout-runs/gate-review-20261229T102000Z/mismatch-review.json",
+      "size_bytes": 14414,
+      "sha256": "103daeceef72eab10f36402baa4b58d05141f10b7b96e58323023a6feb977286"
+    },
+    {
+      "path": "handoff/banking-v3-blueprint/phase1-closeout-runs/gate-review-20261229T102000Z/market-close-review.json",
+      "size_bytes": 11593,
+      "sha256": "012a0d7f626b5d9837af485a69ee7fe295ae796aa95b0f46cf9424fec6119b1e"
+    },
+    {
+      "path": "handoff/banking-v3-blueprint/phase1-closeout-runs/20261229T101526Z/phase1_master_triage_closeout.csv",
+      "size_bytes": 152369,
+      "sha256": "5584698ec9bdc78719232a98afefccb63af6f4856ac85b65931408e3f91030e3"
+    },
+    {
+      "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q3FY26_2025-12-31/AU_SFB_Q3FY26_PressRelease.pdf",
+      "size_bytes": 1568432,
+      "sha256": "806b596ca8c4215ca1897713c206672f81db84a2b962c4f352ff0a67c948ddb9"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 2523,
+      "sha256": "9897e2de0a3e8e8708d63164741b7196acc1290825b4c0156488c6f81e890fe6"
+    },
+    {
+      "path": "local_fetch_manifest.csv",
+      "size_bytes": 7324,
+      "sha256": "7c19e97f6824a7e238cda412344bbecbdc8c02f4cc3fc78228f54de8dadce789"
+    },
+    {
+      "path": "phase1_closeout_summary.json",
+      "size_bytes": 1145,
+      "sha256": "0e08d72f3d6922be99f0a39fe90cf2e841874080f72a7b89f10b2589e456f3fd"
+    },
+    {
+      "path": "phase1_hdfc_missing_deferral_log.csv",
+      "size_bytes": 7560,
+      "sha256": "38346ca9de53d3257600a4b9ae389a254afb96bfeda3ce69dcd8a323a4e63a2f"
+    },
+    {
+      "path": "phase1_master_triage_closeout.csv",
+      "size_bytes": 152369,
+      "sha256": "5584698ec9bdc78719232a98afefccb63af6f4856ac85b65931408e3f91030e3"
+    },
+    {
+      "path": "phase1_mismatch_classification.csv",
+      "size_bytes": 6021,
+      "sha256": "55590484c50f9b43b67a372b8e61ea66785c9b3710eb0e1a96dacc64fd8d36e7"
+    }
+  ],
+  "phase1_admission_ready": false,
+  "note": "This manifest does not hash itself; clock is not independently authenticated."
+}

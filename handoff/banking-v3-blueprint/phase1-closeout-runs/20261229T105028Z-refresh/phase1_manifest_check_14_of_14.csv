@@ -1,0 +1,15 @@
+type,filename,exists,size_match,hash_match
+MISMATCH_PDF,HDFC_Bank_Q1FY27_Presentation_NSE.pdf,True,True,True
+MISMATCH_PDF,HDFC_Bank_Q1FY27_Results_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q1FY27_Results_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q2FY27_Presentation_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q2FY27_Results_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q3FY26_Presentation_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q3FY26_Results_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q4FY26_Presentation_NSE.pdf,True,True,True
+MISMATCH_PDF,ICICI_Bank_Q4FY26_Results_NSE.pdf,True,True,True
+MISMATCH_PDF,SBI_Q3FY26_Presentation_NSE.pdf,True,True,True
+MISMATCH_PDF,SBI_Q3FY26_Results_NSE.pdf,True,True,True
+BSE_EOD_CSV,BhavCopy_BSE_CM_0_0_0_20251231_F_0000.CSV,True,True,True
+BSE_EOD_CSV,BhavCopy_BSE_CM_0_0_0_20260630_F_0000.CSV,True,True,True
+BSE_EOD_CSV,BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV,True,True,True

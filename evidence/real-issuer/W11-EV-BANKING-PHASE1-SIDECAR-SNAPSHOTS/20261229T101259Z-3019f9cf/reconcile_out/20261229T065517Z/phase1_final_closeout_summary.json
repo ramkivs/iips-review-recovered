@@ -1,0 +1,23 @@
+{
+  "run_folder": "G:\\W05_Filings\\Banking\\Phase1\\reconcile_out\\20261229T065517Z",
+  "total_rows": 192,
+  "triage_buckets": {
+    "SHA256_MISMATCH_QUARANTINE": 92,
+    "HASH_MATCHED_HOLD": 71,
+    "MARKET_CLOSE_GATE_BLOCKED": 16,
+    "MISSING_EXCHANGE_COPY": 9,
+    "AU_CET1_VERIFIED_STILL_WITHHELD": 4
+  },
+  "sidecar_reviews_completed": {
+    "mismatch_16_files_92_rows": "RESTAMPED_NSE_SAME_FILING",
+    "hdfc_missing_9_rows": "DEFER_MISSING_PRESS_RELEASE",
+    "market_close_16_rows": "WITHHELD_PENDING_EOD_AND_CALENDAR_GATES",
+    "au_pillar3_cet1_4_rows": "PILLAR3_BYTES_AND_CET1_VERIFIED_STILL_WITHHELD"
+  },
+  "open_gates": {
+    "corporate_actions_coverage": "NOT_EVIDENCED",
+    "calendar_open_record": "NOT_EVIDENCED",
+    "bse_eod_close_captures": "MISSING"
+  },
+  "phase1_admission_ready": false
+}
