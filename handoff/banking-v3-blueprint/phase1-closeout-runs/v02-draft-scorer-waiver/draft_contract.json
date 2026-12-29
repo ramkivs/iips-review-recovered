@@ -1,0 +1,66 @@
+{
+  "mode": "RESEARCH_ONLY_UNREGISTERED_NON_PRODUCTION",
+  "transforms_and_calibration": "DRAFT_UNVERIFIED",
+  "sbi_q3_nim_rule": "original Q3 filing 2.99% with 1bp_revision_flag; later Q4 comparative 2.98%",
+  "AU_Q3_COVERAGE_WAIVER": "Only AU Q3; allow the exact two masked funding/growth fields and 5 raw-lead pillars for hypothetical mask shape, never eligibility; valuation remains excluded from actual score",
+  "draft_cohort_mask_shape_all_pass_or_waived": true,
+  "formal_phase2_gate": "NOT_ESTABLISHED",
+  "phase1_admission_ready": false,
+  "phase2_admission_ready": false,
+  "registered": false,
+  "live_qualified": false,
+  "no_valuation_or_price_to_book_scored": true,
+  "scores_are_not_investment_signals": true,
+  "transform_bounds": {
+    "roa": [
+      "0",
+      "3",
+      false
+    ],
+    "roe": [
+      "0",
+      "25",
+      false
+    ],
+    "nim": [
+      "0",
+      "8",
+      false
+    ],
+    "casa": [
+      "0",
+      "60",
+      false
+    ],
+    "gnpa": [
+      "0",
+      "10",
+      true
+    ],
+    "nnpa": [
+      "0",
+      "5",
+      true
+    ],
+    "cet1": [
+      "0",
+      "25",
+      false
+    ],
+    "car": [
+      "0",
+      "30",
+      false
+    ],
+    "growth": [
+      "0",
+      "40",
+      false
+    ],
+    "efficiency": [
+      "0",
+      "100",
+      true
+    ]
+  }
+}
