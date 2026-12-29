@@ -663,3 +663,10 @@ export function resolveMixedEngineProfile(
   if (v1) return { entry: v1, targetApiVersion: '1.0' };
   return undefined;
 }
+
+/** Phase 3 review-only registry; intentionally separate from routable engine discovery. */
+export {
+  V3_PROVISIONAL_CERTIFICATION_REGISTRY,
+  getV3ProvisionalCertification,
+} from './V3ProvisionalCertificationRegistry';
+export type { V3ProvisionalCertificationRecord } from './V3ProvisionalCertificationRegistry';
