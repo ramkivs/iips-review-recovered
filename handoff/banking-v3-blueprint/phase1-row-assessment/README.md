@@ -38,3 +38,5 @@ For a fail-closed, review-only way to acquire and compare the 14 NSE candidate a
 Operator-supplied NSE receipt claims now link to 69 rows; see `../PHASE-1-NSE-RECEIPTS-REVIEW.md`. The three mismatched PDF bodies were subsequently supplied and hash-checked; the other remote bodies and claimed clock are not independently verified. No admission gate changes.
 
 Three different-byte candidate comparisons are linked to 17 rows. The PDF bodies were subsequently supplied; direct same-extractor comparison and the 52 exported Windows close claims are detailed in `../PHASE-1-WINDOWS-EVIDENCE-REVIEW.md`. No candidate was admitted.
+
+The HDFC Q4 artifact review is available in the explorer's top-level disposition panel and on HDFC Q4 rows. The presentation gap is resolved at the artifact-identification level only; neither PDF is admitted. Q4/Q2 BVPS comparison and fail-closed HDFC market-coverage flags are review-only; see `../PHASE-1-HDFC-Q4-ARTIFACT-REVIEW.md`.

@@ -87,6 +87,12 @@ class AssessmentTests(unittest.TestCase):
         self.assertFalse(receipt['filing_attachment_link_verified'])
         self.assertEqual(rows['SBI','Q2FY27','roe']['value_evidence_state'], 'MISSING')
         self.assertEqual(rows['HDFC_Bank','Q2FY27','bookValuePerShare']['value_claim'], '379')
+        q4 = rows['HDFC_Bank','Q4FY26','bookValuePerShare']
+        self.assertEqual(q4['hdfc_q4_artifact_dispositions'][0]['disposition'], 'notice_only')
+        self.assertEqual(q4['hdfc_q4_artifact_dispositions'][1]['admission_status'], 'unadmitted_pending_chronology_review')
+        self.assertEqual(q4['hdfc_q4_q2_bvps_review']['q2fy27_draft']['value_claim'], 395)
+        self.assertEqual(rows['HDFC_Bank','Q2FY27','marketClose']['hdfc_market_preconditions_review']['calendar_open_record'], 'not_evidenced')
+        self.assertEqual(rows['HDFC_Bank','Q4FY26','marketClose']['hdfc_market_preconditions_review']['corporate_actions_coverage'], 'not_evidenced')
         self.assertIsNone(rows['AU_SFB','Q2FY27','cet1']['source_sha256_actual'])
         self.assertTrue(all(not r['candidate_eligible'] for r in data['rows']))
         self.assertTrue(all(r['admission_gates']['pinned_as_of_eod']=='NOT_ESTABLISHED' for r in data['rows']))

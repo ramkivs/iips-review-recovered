@@ -31,3 +31,5 @@ All 52 exported rows claim retrieval on **26 or 27 December 2026**, after their 
 ## Status
 
 The explorer now shows 16 quarter-date reference links plus the separate 24 December claims; their financial input values remain unpopulated and their decisions are `UNADMITTED_CLOSE_REFERENCE_ONLY`. The Windows rows are not proof that all 16 candidate values are absent; they are unadmitted evidence with identifiable outstanding date, origin, action and methodology requirements. No close, BVPS, input, score or engine has been promoted. The formal qualification, scoring, routing and Phase 2 boundary are unchanged.
+
+> **Later HDFC Q4 clarification:** the operator supplied the notice and the 38-page earnings presentation separately. The presentation matches the intake bytes; the substantive-document gap is resolved, while admission remains blocked pending provenance and chronology. See `PHASE-1-HDFC-Q4-ARTIFACT-REVIEW.md` and its additive manifest. The 1-page notice remains a pointer, not the slides.

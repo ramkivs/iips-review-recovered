@@ -1,0 +1,122 @@
+{
+  "issuer": "HDFC_Bank",
+  "quarter": "Q4FY26",
+  "period_end": "2026-03-31",
+  "classification_scope": "Review-only artifact dispositions; no candidate admission or qualification.",
+  "presentation_gap": "presentation_resolved",
+  "presentation_gap_meaning": "Substantive 38-page presentation bytes located and match the previously inventoried intake PDF; provenance, filing link and chronology remain unresolved.",
+  "announcement_slot": {
+    "timestamp_claim": "2026-04-18T15:41:25+05:30",
+    "source": "user-provided announcement-slot claim",
+    "verified": false,
+    "link_kind": "user-supplied notice association; no verified attachment join"
+  },
+  "artifacts": [
+    {
+      "id": "hdfc_q4_notice",
+      "original_filename": "1792664915776.pdf",
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/hdfc-q4fy26/1792664915776.pdf",
+      "sha256": "34a636c43f323f5e357a6e658c819361f4b9d3bd22528dc84e628b34546bda67",
+      "physical_pages": 1,
+      "disposition": "notice_only",
+      "document_role": "pointer_letter",
+      "reference": "SE/2026-27/14",
+      "document_date_claim": "2026-04-18",
+      "signature_metadata_time_claim": "2026-04-18T15:36:40+05:30",
+      "signature_validation": "not_verified",
+      "announcement_association": "announcement_slot",
+      "candidate_eligible": false,
+      "limitations": "Refers to an IR page, not enclosed slides. Signature time is a PDF metadata claim; neither signature validity nor announcement attachment linkage is verified."
+    },
+    {
+      "id": "hdfc_q4_presentation",
+      "original_filename": "q4fy26-earnings-presentation.pdf",
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-20261228/review-attachments/hdfc-q4fy26/q4fy26-earnings-presentation.pdf",
+      "sha256": "d5d998e80f1210a082f717f0a7b3e128c60089cb94fe106d32d98300054905a6",
+      "physical_pages": 38,
+      "disposition": "presentation_resolved",
+      "document_role": "earnings_presentation",
+      "document_date_claim": "2026-04-18",
+      "admission_status": "unadmitted_pending_chronology_review",
+      "intake_match_path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Presentation.pdf",
+      "candidate_eligible": false,
+      "limitations": "Matching local bytes and content do not authenticate issuer origin, direct notice-to-presentation linkage, publication or historical possession."
+    }
+  ],
+  "bvps_review": {
+    "q4_reported": [
+      {
+        "metric": "book_value_per_share",
+        "scope": "standalone",
+        "value": 366,
+        "unit": "INR/share",
+        "physical_page": 30
+      },
+      {
+        "metric": "book_value_per_share",
+        "scope": "consolidated",
+        "value": 381,
+        "unit": "INR/share",
+        "physical_page": 30
+      },
+      {
+        "metric": "equity_and_reserves",
+        "scope": "standalone",
+        "value": 5629,
+        "unit": "INR bn",
+        "physical_page": 5
+      },
+      {
+        "metric": "average_number_of_shares",
+        "scope": "standalone",
+        "value": 15.39,
+        "unit": "bn shares",
+        "physical_page": 20,
+        "limitation": "Quarterly average shares shown with EPS; not established as period-end BVPS denominator."
+      },
+      {
+        "metric": "profit_after_tax",
+        "scope": "standalone",
+        "value": 192.2,
+        "unit": "INR bn",
+        "physical_page": 4
+      },
+      {
+        "metric": "consolidated_profit",
+        "scope": "consolidated",
+        "value": 203.5,
+        "unit": "INR bn",
+        "physical_page": 27,
+        "limitation": "Presentation labels this consolidated profit; attribution to parent not established here."
+      }
+    ],
+    "q2fy27_draft": {
+      "file_claim": "claims-drafts/bvps-q2fy27-drafts.json",
+      "issuer": "HDFC_Bank",
+      "value_claim": 395,
+      "unit": "INR/share",
+      "source": "operator claim, echoed in repository Phase 0 review scripts",
+      "actual_draft_file_available": false,
+      "scope_and_denominator": "unverified"
+    },
+    "display_differences_only": {
+      "q2_draft_minus_q4_standalone_inr_per_share": 29,
+      "q2_draft_minus_q4_consolidated_inr_per_share": 14
+    },
+    "reconciliation": "basis_and_denominator_reconciliation_needed_before_phase2",
+    "limitations": "Q4 and Q2 are different quarters; differences are arithmetic comparisons only, not errors, substitutions, growth, or proof of common scope. Equity and reserves, quarterly PAT and average shares do not establish BVPS numerator or period-end denominator.",
+    "separate_q2_presentation_context": {
+      "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
+      "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21",
+      "physical_page": 31,
+      "q2fy27_standalone_inr_per_share": 379,
+      "q2fy27_consolidated_inr_per_share": 395,
+      "limitation": "Independent of unavailable draft file; matching 395 does not establish draft scope, source, chronology or denominator."
+    }
+  },
+  "market_preconditions": {
+    "corporate_actions_coverage": "not_evidenced",
+    "calendar_open_record": "not_evidenced"
+  },
+  "qualification_policy_changed": false
+}
