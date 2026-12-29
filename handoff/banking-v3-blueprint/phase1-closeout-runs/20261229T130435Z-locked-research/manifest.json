@@ -1,0 +1,28 @@
+{
+  "source_batch_manifest_sha256": "ec469c6d07f29292575076fa1f9b78d9f00df1d6b4a99dbe5b891ade4ba8ae66",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 1375,
+      "sha256": "8128b3928d65fcb21e55f3940a979f44e9b5f842fbccd513805d8cfe2caa33c9"
+    },
+    {
+      "path": "mask_decisions.csv",
+      "size_bytes": 2595,
+      "sha256": "cba5509da048123d1c1898c17aa1468fad69dab7e9c1ade571008ee2287b3bfb"
+    },
+    {
+      "path": "pack_summary.json",
+      "size_bytes": 662,
+      "sha256": "703d72fc0d22718d51ef913bc200f583aebd8d504186e16d022d1e6365306271"
+    },
+    {
+      "path": "research_pack.csv",
+      "size_bytes": 88581,
+      "sha256": "0053d87083181f5dcd0991987dc3e07f9ef5204c13bdb4eee80670c0f27f6cb0"
+    }
+  ],
+  "clock_utc_claim": "2026-12-29T13:04:35.393904+00:00",
+  "phase1_admission_ready": false,
+  "note": "Local clock not independently authenticated; manifest does not hash itself."
+}

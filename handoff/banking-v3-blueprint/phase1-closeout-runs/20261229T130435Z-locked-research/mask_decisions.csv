@@ -1,0 +1,17 @@
+row_num,issuer,quarter,field,prior_lead_for_audit_only,operator_decision,basis,review_note
+27,AU_SFB,Q3FY26,casa,~29,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+31,AU_SFB,Q3FY26,growth,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+97,ICICI_Bank,Q1FY27,bookValuePerShare,492.8,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q1 deck physical p9: Book value (₹) 492.8; page does not explicitly establish per-ordinary-share standalone basis.
+109,ICICI_Bank,Q2FY27,bookValuePerShare,502.3,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q2 deck physical p9: Book value (₹) 502.3; page does not explicitly establish per-ordinary-share standalone basis.
+121,ICICI_Bank,Q3FY26,bookValuePerShare,451.9,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q3 deck physical p10: Book value (₹) 451.9; page does not explicitly establish per-ordinary-share standalone basis.
+133,ICICI_Bank,Q4FY26,bookValuePerShare,471.2,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q4 deck physical p9: Book value (₹) 471.2; page does not explicitly establish per-ordinary-share standalone basis.
+145,SBI,Q1FY27,bookValuePerShare,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+157,SBI,Q2FY27,bookValuePerShare,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+168,SBI,Q2FY27,roe,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+169,SBI,Q3FY26,bookValuePerShare,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+170,SBI,Q3FY26,car,14.04,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q3 deck physical p30 reports total capital ratio 14.04 and a separate profit-inclusive ratio; compatible bank-level scope/basis not established in this quick check.
+172,SBI,Q3FY26,cet1,10.99,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q3 deck physical p30 reports CET1 10.99 and a separate profit-inclusive ratio; compatible bank-level scope/basis not established in this quick check.
+177,SBI,Q3FY26,nim,2.99,MASK,QUICK_REVIEW_UNRESOLVED_MASK_PER_OPERATOR,Q3 deck physical p8 reports whole-bank NIM 2.99; Q4 deck physical p24 reports prior-quarter 2.98 with a general regrouping/reclassification note. No specific edition rule established.
+180,SBI,Q3FY26,roe,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+181,SBI,Q4FY26,bookValuePerShare,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
+192,SBI,Q4FY26,roe,,MASK,OPERATOR_MASK,Missing or approximate cell; mask without further chasing.
