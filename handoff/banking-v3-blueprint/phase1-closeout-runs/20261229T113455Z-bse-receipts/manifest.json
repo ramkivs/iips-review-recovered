@@ -1,0 +1,41 @@
+{
+  "run_clock_utc_claim": "2026-12-29T11:34:55.316929+00:00",
+  "inputs": [
+    {
+      "label": "prior_market_sidecar",
+      "path": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf/missing/run_20261229_140654/bse_eod_close.csv",
+      "size_bytes": 6036,
+      "sha256": "72ed4d6b7f0a1debd63c28d06f54b7bcc83977b687dcd094502332214f8ddadf"
+    },
+    {
+      "label": "branch_march_bhavcopy",
+      "path": "handoff/consumer-e06-2026-12-13/reviews/_sources/BhavCopy_BSE_CM_0_0_0_20260330_F_0000.CSV",
+      "size_bytes": 871851,
+      "sha256": "5197f95457d4171433eb10af00b3c4c2dd424354aaa5971f309e5fea8e97b6a0"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 1942,
+      "sha256": "a881206a1ed3dbda2d34d9cf69e316c1bd6fe90b242a9224f0426559d9a8de14"
+    },
+    {
+      "path": "bse_bhavcopy_bank_closes.csv",
+      "size_bytes": 1754,
+      "sha256": "d9bcccfde2ce48170c707b5017a2ece06ac89a80dbaf668b87167128dfaa86d7"
+    },
+    {
+      "path": "bse_bhavcopy_calendar_check.csv",
+      "size_bytes": 627,
+      "sha256": "46a07c17f1968dc6c1ec0dcdf7bb501600ed3293fe64d4fc2780e52c4f2c3212"
+    },
+    {
+      "path": "bse_receipt_reconciliation.json",
+      "size_bytes": 7820,
+      "sha256": "6879df29252f5530f822dca222172626783a7cc7535ebe04a35a912cd159b191"
+    }
+  ],
+  "phase1_admission_ready": false,
+  "note": "Receipt and clock are operator/environment claims; manifest does not hash itself."
+}
