@@ -410,7 +410,7 @@ function computeCertifiedPlatform(): {
 
   // Run the certified CSIP engine over the real engine outputs -> real portfolio intelligence.
   const csip = new CrossSectorEngine();
-  const pr = csip.run({ portfolioId: 'PF-REAL', scenario: 'Balanced', strategy: 'Balanced', outputs: engineOutputs.map(csipOutput), topN: 10 });
+  const pr = csip.run({ portfolioId: 'PF-REAL', scenario: 'Balanced', strategy: 'Balanced', outputs: engineOutputs.map(csipOutput), topN: 13 });
 
   return { engineOutputs, engineDetails, csip: pr };
 }
