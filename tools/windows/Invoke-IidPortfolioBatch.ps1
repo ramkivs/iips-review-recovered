@@ -5,7 +5,8 @@
 .DESCRIPTION
   Windows entry point for frontend/server/investment/cli/generate-portfolio-dispositions.ts.
   The portfolio is read through the already-running IPD IPC service. The script sets process-scoped
-  settings only; it does not change the managed startup configuration or start IPD.
+  settings only; it does not change the managed startup configuration or start IPD. Use -Rebuild to
+  explicitly reprocess existing assessments; normal artifact idempotency and store checks still apply.
 
   ReportsOwnerCarrier and OwnerContextCarrier are DIFFERENT files. The first authorises the NP-04
   artifact store; the second authorises the server-owned IPC binding read. Pass both explicitly when
@@ -16,7 +17,7 @@
   .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId '<portfolio-id>' -DryRun
 
 .EXAMPLE
-  .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId OTHER_PORTFOLIO `
+  .\tools\windows\Invoke-IidPortfolioBatch.ps1 -PortfolioId OTHER_PORTFOLIO -Rebuild `
     -DataRoot 'H:\IIPS\runtime\iips-data' `
     -AssessmentStore 'H:\IIPS\runtime\np04\reports.sqlite' `
     -ReportsOwnerCarrier 'H:\IIPS\runtime\reports-owner\reports-owner-context.json' `
@@ -34,7 +35,8 @@ param(
   [string]$IpcEndpoint = '\\.\pipe\iips-user-portfolio-v1',
   [string]$RepoRoot = '',
   [string]$Out = '',
-  [switch]$DryRun
+  [switch]$DryRun,
+  [switch]$Rebuild
 )
 
 $ErrorActionPreference = 'Stop'
@@ -110,6 +112,7 @@ $cliArgs = @(
   '--owner-carrier', $ReportsOwnerCarrier
 )
 if ($DryRun) { $cliArgs += '--dry-run' }
+if ($Rebuild) { $cliArgs += '--rebuild' }
 if ($Out) { $cliArgs += @('--out', $Out) }
 
 Write-Step ('Reading portfolio {0}; missing assessments will be minted before dispositions.' -f $PortfolioId)

@@ -16,11 +16,12 @@ import {
   M1_ISSUER_ID,
   M1_SYMBOL,
   m1Dataset,
+  m1DatasetV2,
   writeM1Dataset,
   writeM1IdentityDir,
 } from '../demo/m1Data';
 import { luhnCheckDigit } from '../../../../iips-platform/src/investment/contracts/ids';
-import { M1_NOW, m1Sources, prepareM1Environment } from '../demo/m1Pipeline';
+import { M1_NOW, M1_NOW_V2, m1Sources, prepareM1Environment } from '../demo/m1Pipeline';
 import { holdingOf, portfolioView, PORTFOLIO_ID } from '../dispositionTestFixtures';
 import {
   parsePortfolioBatchArgs,
@@ -190,6 +191,8 @@ describe('portfolio batch argument and orchestration contracts', () => {
     expect(() => parsePortfolioBatchArgs([])).toThrow(/usage:/);
     expect(() => parsePortfolioBatchArgs(['--portfolio', PORTFOLIO_ID, '--unknown'])).toThrow(/unknown argument/);
     expect(parsePortfolioBatchArgs(args(['--dry-run'])).dryRun).toBe(true);
+    expect(parsePortfolioBatchArgs(args(['--rebuild'])).rebuild).toBe(true);
+    expect(() => parsePortfolioBatchArgs(args(['--rebuild', '--rebuild']))).toThrow(/more than once/);
   });
 
   it('mints a missing assessment and retries the disposition once', async () => {
@@ -233,6 +236,135 @@ describe('portfolio batch argument and orchestration contracts', () => {
     expect(result.report.summary.mintAttempts).toBe(0);
     expect(result.report.summary.dispositionsUnchanged).toBe(1);
     expect(mintCalls).toBe(0);
+  });
+
+  it('rebuilds existing assessments only when --rebuild is explicit', async () => {
+    const { view, sources } = futureMultiBrokerFixture(2);
+    let dispositionCalls = 0;
+    const mintIssuers: string[] = [];
+    const operations: BatchOperations = {
+      disposition: async () => {
+        dispositionCalls += 1;
+        return operation({ outcome: 'UNCHANGED', wrote: false });
+      },
+      mint: async (request) => {
+        mintIssuers.push(request.issuerId);
+        return operation({ outcome: 'APPENDED', reportId: 'assessment-report', wrote: true });
+      },
+    };
+    const result = await runPortfolioBatch(
+      ['--portfolio', view.portfolioId, '--generated-at', M1_NOW, '--rebuild'],
+      dependencies(view, operations, sources),
+    );
+
+    expect(result.exitCode).toBe(0);
+    expect(result.report.rebuild).toBe(true);
+    expect(result.report.summary).toMatchObject({
+      total: 2,
+      mintAttempts: 2,
+      assessmentsWritten: 2,
+      dispositionsUnchanged: 2,
+      failed: 0,
+    });
+    expect(mintIssuers).toHaveLength(2);
+    // Each row reads first and then reads again because the test mint changed the assessment.
+    expect(dispositionCalls).toBe(4);
+    expect(result.report.holdings.every((holding) => holding.mint.attempted)).toBe(true);
+  });
+
+  it('does not mint when an existing store cannot be read', async () => {
+    const view = viewWith([holdingOf(M1_ISIN, { symbol: M1_SYMBOL })]);
+    let mintCalls = 0;
+    const operations: BatchOperations = {
+      disposition: async () => operation({
+        ok: false,
+        outcome: 'FAILED',
+        failure: { code: 'PERSISTENCE_UNAVAILABLE', message: 'store read failed' },
+        reportId: null,
+        artifactVersion: null,
+        verb: null,
+        wrote: false,
+        detail: { code: 'STORE_UNAVAILABLE' },
+      }),
+      mint: async () => {
+        mintCalls += 1;
+        return operation();
+      },
+    };
+    const result = await runPortfolioBatch(args(), dependencies(view, operations));
+
+    expect(result.exitCode).toBe(2);
+    expect(result.report.holdings[0]?.disposition.failure?.code).toBe('PERSISTENCE_UNAVAILABLE');
+    expect(mintCalls).toBe(0);
+  });
+
+  it('does not bypass an unreadable store during rebuild', async () => {
+    const view = viewWith([holdingOf(M1_ISIN, { symbol: M1_SYMBOL })]);
+    let dispositionCalls = 0;
+    let mintCalls = 0;
+    const operations: BatchOperations = {
+      disposition: async () => {
+        dispositionCalls += 1;
+        return operation({
+          ok: false,
+          outcome: 'FAILED',
+          failure: {
+            code: 'PERSISTENCE_UNAVAILABLE',
+            message: 'store read failed',
+            detail: { code: 'STORE_UNAVAILABLE' },
+          },
+          reportId: null,
+          artifactVersion: null,
+          verb: null,
+          wrote: false,
+          detail: { code: 'STORE_UNAVAILABLE' },
+        });
+      },
+      mint: async () => {
+        mintCalls += 1;
+        return operation();
+      },
+    };
+    const result = await runPortfolioBatch(args(['--rebuild']), dependencies(view, operations));
+
+    expect(result.exitCode).toBe(2);
+    expect(result.report.holdings[0]?.disposition.failure?.code).toBe('PERSISTENCE_UNAVAILABLE');
+    expect(dispositionCalls).toBe(1);
+    expect(mintCalls).toBe(0);
+  });
+
+  it('allows a mint only for an explicitly missing store', async () => {
+    const view = viewWith([holdingOf(M1_ISIN, { symbol: M1_SYMBOL })]);
+    let dispositionCalls = 0;
+    let mintCalls = 0;
+    const operations: BatchOperations = {
+      disposition: async () => {
+        dispositionCalls += 1;
+        if (dispositionCalls === 1) {
+          return operation({
+            ok: false,
+            outcome: 'FAILED',
+            failure: { code: 'PERSISTENCE_UNAVAILABLE', message: 'store is absent' },
+            reportId: null,
+            artifactVersion: null,
+            verb: null,
+            wrote: false,
+            detail: { code: 'STORE_NOT_FOUND' },
+          });
+        }
+        return operation();
+      },
+      mint: async () => {
+        mintCalls += 1;
+        return operation({ outcome: 'CREATED', wrote: true });
+      },
+    };
+    const result = await runPortfolioBatch(args(), dependencies(view, operations));
+
+    expect(result.exitCode).toBe(0);
+    expect(result.report.summary.mintAttempts).toBe(1);
+    expect(mintCalls).toBe(1);
+    expect(dispositionCalls).toBe(2);
   });
 
   it('shares one issuer mint across two holdings and counts the write once', async () => {
@@ -432,6 +564,45 @@ describe('the real mint and held-disposition producers in one batch', () => {
     expect(second.report.summary).toMatchObject({ mintAttempts: 0, assessmentsWritten: 0, dispositionsUnchanged: 1, failed: 0 });
     expect(second.report.holdings[0]?.mint.attempted).toBe(false);
     expect(second.report.holdings[0]?.disposition.outcome).toBe('UNCHANGED');
+  }, 30_000);
+
+  it('rebuilds an existing assessment through the real governed write path', async () => {
+    const dataRoot = join(fixture.root, 'rebuild-data-root');
+    writeM1IdentityDir(join(dataRoot, 'investment', 'identity'));
+    writeM1Dataset(join(dataRoot, 'investment', 'dataset'), m1Dataset(), M1_NOW);
+    const view = viewWith([holdingOf(M1_ISIN, {
+      symbol: M1_SYMBOL,
+      companyId: M1_ISSUER_ID,
+      currentPrice: 2640,
+      marketValue: 2_640_000,
+      weightPercentage: 40,
+    })]);
+    const dbPath = join(fixture.root, 'rebuild.db');
+    const batchArgs = args([
+      '--data-root', dataRoot,
+      '--db', dbPath,
+      '--owner-carrier', fixture.carrierPath,
+    ]);
+    const deps: PortfolioBatchDependencies = {
+      env: { ...process.env, IIPS_DATA_DIR: dataRoot },
+      now: () => M1_NOW,
+      loadPortfolioView: async () => view,
+    };
+
+    const first = await runPortfolioBatch(batchArgs, deps);
+    expect(first.exitCode).toBe(0);
+    expect(first.report.holdings[0]?.mint.outcome).toBe('CREATED');
+
+    // Change the input, not just the clock, so the normal artifact service must append a version.
+    writeM1Dataset(join(dataRoot, 'investment', 'dataset'), m1DatasetV2(), M1_NOW_V2);
+    const rebuildArgs = [...batchArgs, '--rebuild'];
+    rebuildArgs[rebuildArgs.indexOf('--generated-at') + 1] = M1_NOW_V2;
+    const second = await runPortfolioBatch(rebuildArgs, { ...deps, now: () => M1_NOW_V2 });
+
+    expect(second.exitCode).toBe(0);
+    expect(second.report.holdings[0]?.mint.outcome).toBe('APPENDED');
+    expect(second.report.holdings[0]?.disposition.failure).toBeNull();
+    expect(second.report.summary).toMatchObject({ mintAttempts: 1, assessmentsWritten: 1, failed: 0 });
   }, 30_000);
 
   it('does not create a store during a real dry run with a missing assessment', async () => {
