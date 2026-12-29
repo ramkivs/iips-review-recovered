@@ -3,7 +3,7 @@
   "recordId": "ST-MANAGED-RENORMALISED-FY2026",
   "engineId": "sector.hospitality",
   "engineVersion": "3.0.0",
-  "calibrationDigest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9",
+  "calibrationDigest": "59c24c09b68488cacfcc37f99b055353f50caa8f9ae887358c7a94945d9c5abb",
   "issuer": {
     "lei": "SYNTHETICFIXTURE0001",
     "issuerId": "FIXTURE-ONLY",
@@ -238,5 +238,5 @@
     "agreementPercent": null,
     "findings": []
   },
-  "digest": "be95d9a7b068f39e2a7c632f415b6ed04aef1b34d5cbedd910c8871c83cbd14e"
+  "digest": "b755b1d9423e819aab357f0bb2d43763bd72c22757083bd942926a64017b11ce"
 }
