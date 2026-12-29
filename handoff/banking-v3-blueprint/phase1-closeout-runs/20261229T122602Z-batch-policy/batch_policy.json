@@ -1,0 +1,26 @@
+{
+  "mismatch_class_policy": {
+    "POINTER_LETTER_NOT_DECK": "POINTER_ONLY_RESULTS_ANCHORED",
+    "TEXT_PARITY_EXTRA_COVER": "EQUIVALENT_EDITION",
+    "DIFFERENT_DOCUMENT_TYPE_LOCAL_BYTES_FOUND": "RESULTS_WINS",
+    "CANDIDATE_PDF_MISSING_OFFLINE": "OPERATOR_VERIFIED_EDITION"
+  },
+  "class_verdict_note": "Operator-directed policy for research only; hash match does not independently establish edition equivalence, and pointer letters do not by themselves prove metric anchoring.",
+  "locked_sessions": {
+    "Q3FY26": "2025-12-31",
+    "Q4FY26": "2026-03-30",
+    "Q1FY27": "2026-06-30",
+    "Q2FY27": "2026-09-30"
+  },
+  "session_basis": "OPERATOR_ATTESTED_AND_RECEIPT_LINKED",
+  "identity_and_corporate_actions": {
+    "AU_SFB": "OPERATOR_ATTESTED_PHASE1_EXCEPTION_ONLY",
+    "HDFC_Bank": "OPERATOR_ATTESTED_PHASE1_EXCEPTION_ONLY",
+    "ICICI_Bank": "OPERATOR_ATTESTED_PHASE1_EXCEPTION_ONLY",
+    "SBI": "OPERATOR_ATTESTED_PHASE1_EXCEPTION_ONLY"
+  },
+  "timing": "ACCEPT_BATCH_OPERATOR_CAPTURE_TIMESTAMPS_FOR_LOCAL_RESEARCH_ONLY",
+  "timing_note": "No capture timestamps are invented; this policy does not independently authenticate historical possession or publication and does not pin an EOD as-of.",
+  "hdfc_missing_9_rows": "CONFIRMED_IN_RESULTS_FILING",
+  "phase1_admission_ready": false
+}

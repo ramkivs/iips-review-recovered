@@ -1,0 +1,34 @@
+{
+  "source_refresh_manifest_sha256": "cb791e115533a889750aca0695268d2bb1791ebbe64df54a0f660b39bca90897",
+  "source_bse_review_manifest_sha256": "83618f83bf8ace8c61e20071c7e305144df0c2fd586e259d3b782a4762ebf948",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 907,
+      "sha256": "d2339ed1fdcba7f62add19de669b09902e63409fe6f9b69609468f8ab51586d5"
+    },
+    {
+      "path": "admission_decision.json",
+      "size_bytes": 2963,
+      "sha256": "5e56138c911f533943d81588ee5cf5b6fa9c8a2e257a381802f01df21838df3e"
+    },
+    {
+      "path": "batch_policy.json",
+      "size_bytes": 1300,
+      "sha256": "dfcb253df77904405b14e275b2300c662768d5355c244e3ef930ba0c85ee7915"
+    },
+    {
+      "path": "mismatch_batch_verdicts.csv",
+      "size_bytes": 7820,
+      "sha256": "d5d122dc165c1e5305ceaf1c0fe2034bb26a4a2e89ad65704ba1490f5c553f7f"
+    },
+    {
+      "path": "research_batch_rows.csv",
+      "size_bytes": 171328,
+      "sha256": "a17fcc9385762eb27bfcdbae7fc53defe777dcb25e64e913d88fb76eb6e3af8d"
+    }
+  ],
+  "clock_utc_claim": "2026-12-29T12:26:02.632337+00:00",
+  "phase1_admission_ready": false,
+  "note": "Does not hash itself; local clock not independently authenticated."
+}
