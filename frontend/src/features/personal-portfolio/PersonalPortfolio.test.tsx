@@ -218,6 +218,8 @@ describe('Personal Portfolio — listing and selection', () => {
     mockProvider([]);
     renderPage();
     expect(await screen.findByTestId('pp-list-empty')).toHaveTextContent('No personal portfolios yet');
+    expect(screen.getByText('Banking V3 shadow calculator')).toBeInTheDocument();
+    expect(screen.getByText('Banking V3 local calculation')).toBeInTheDocument();
     expect(screen.getByTestId('pp-no-selection')).toBeInTheDocument();
   });
 
