@@ -26,6 +26,7 @@ test('Banking is registered only as a waived V3 certification review record', ()
   assert.equal(entry.certified, false);
   assert.equal(entry.runtimeEngineRegistered, false);
   assert.equal(entry.routingEligible, false);
+  assert.equal(entry.shadowRoutingEligibility, 'SHADOW_ONLY');
   assert.equal(entry.liveQualificationAllowed, false);
   assert.ok(Object.isFrozen(entry) && Object.isFrozen(entry.waiver.maskedFields));
   assert.equal(getV3ProvisionalCertification('sector.unknown'), undefined);

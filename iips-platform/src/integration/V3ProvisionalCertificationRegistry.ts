@@ -1,7 +1,8 @@
 /**
  * Non-routable V3 certification-review records. This is a separate namespace
  * from CERTIFIED_ENGINES_V3: a research scorer is not a 3.0.0 engine factory.
- * Registration here does not change engine discovery, certification or routing.
+ * Registration here does not change engine discovery, certification or live routing.
+ * An explicit local shadow route is separately gated and never enters live discovery.
  */
 export interface V3ProvisionalCertificationRecord {
   readonly engineId: string;
@@ -31,6 +32,7 @@ export interface V3ProvisionalCertificationRecord {
   readonly certified: false;
   readonly runtimeEngineRegistered: false;
   readonly routingEligible: false;
+  readonly shadowRoutingEligibility: 'SHADOW_ONLY';
   readonly liveQualificationAllowed: false;
   readonly closeoutRecord: string;
   readonly scorerContract: string;
@@ -64,6 +66,7 @@ const banking: V3ProvisionalCertificationRecord = Object.freeze({
   certified: false,
   runtimeEngineRegistered: false,
   routingEligible: false,
+  shadowRoutingEligibility: 'SHADOW_ONLY',
   liveQualificationAllowed: false,
   closeoutRecord: 'handoff/banking-v3-blueprint/phase1-closeout-runs/v02-provisional-closeout/phase2_closeout_verdict.json',
   scorerContract: 'handoff/banking-v3-blueprint/phase1-closeout-runs/v02-provisional-locked-score/draft_contract.json',

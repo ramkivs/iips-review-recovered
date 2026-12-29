@@ -1,10 +1,11 @@
-/** Local-only manual Banking V3 candidate; never dispatches a platform engine route. */
-import { useState, type FormEvent } from 'react';
+/** Explicit local-only shadow request; live dispatch remains unavailable. */
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { executeBankingV3Shadow, type BankingV3ShadowView } from '../../api/bankingV3Shadow';
 import leads from './localBankingV3Leads.generated.json';
 import {
-  BANKING_V3_FIELDS, scoreBankingV3Local,
+  BANKING_V3_FIELDS,
   type BankingV3Field, type BankingV3Input, type BankingV3Issuer, type BankingV3Quarter,
-  type BankingV3Result, type BankingV3Values,
+  type BankingV3Values,
 } from '../../../../iips-platform/src/sector-engines/banking/v3/BankingV3Local';
 
 const LABELS: Record<BankingV3Field,string> = {
@@ -18,19 +19,26 @@ export function LocalBankingV3() {
   const [quarter,setQuarter]=useState<BankingV3Quarter>('Q2FY27');
   const [basis,setBasis]=useState<BankingV3Input['nimBasis']>(null);
   const [values,setValues]=useState(empty);
-  const [result,setResult]=useState<BankingV3Result|null>(null);
+  const [response,setResponse]=useState<BankingV3ShadowView|null>(null);
+  const [pending,setPending]=useState(false);
+  const sequence=useRef(0);
+  useEffect(()=>()=>{sequence.current++;},[]);
+  const clearResult=()=>{sequence.current++;setPending(false);setResponse(null);};
+  const result=response?.shadowV3.result ?? null;
   const [error,setError]=useState('');
-  function submit(event:FormEvent) {
-    event.preventDefault();setError('');setResult(null);
+  async function submit(event:FormEvent) {
+    event.preventDefault();setError('');clearResult();const current=sequence.current;setPending(true);
     try {
       const parsed=Object.fromEntries(BANKING_V3_FIELDS.map(f=>[f,values[f].trim()===''?null:Number(values[f])])) as unknown as BankingV3Values;
       const reasons=Object.fromEntries(BANKING_V3_FIELDS.filter(f=>parsed[f]===null).map(f=>[f,'Not reported or not supplied']));
-      setResult(scoreBankingV3Local({issuer,quarter,values:parsed,maskReasons:reasons,nimBasis:basis,sourceCaptures:[]}));
-    } catch(e) {setError(e instanceof Error?e.message:'Unable to calculate');}
+      const output=await executeBankingV3Shadow({issuer,quarter,values:parsed,maskReasons:reasons,nimBasis:basis,sourceCaptures:[]},`banking-shadow-${Date.now()}-${current}`);
+      if(sequence.current===current)setResponse(output);
+    } catch(e) {if(sequence.current===current)setError(e instanceof Error?e.message:'Unable to calculate');}
+    finally {if(sequence.current===current)setPending(false);}
   }
-  function changeIssuer(next:BankingV3Issuer){setIssuer(next);setBasis(null);setValues(empty());setResult(null);setError('');}
+  function changeIssuer(next:BankingV3Issuer){setIssuer(next);setBasis(null);setValues(empty());clearResult();setError('');}
   function loadLeads(){
-    setError('');setResult(null);const row=leads.rows.find(x=>x.issuer===issuer && x.quarter===quarter);
+    setError('');clearResult();const row=leads.rows.find(x=>x.issuer===issuer && x.quarter===quarter);
     if(!row){setValues(empty());setBasis(null);setError('No saved research leads for this bank and quarter.');return;}
     const source=row.values as Record<BankingV3Field,string|null>;
     setValues(Object.fromEntries(BANKING_V3_FIELDS.map(f=>[f,source[f] ?? ''])) as Record<BankingV3Field,string>);
@@ -38,29 +46,31 @@ export function LocalBankingV3() {
   }
   return <details>
     <summary>Banking V3 local calculation</summary>
-    <p>Research only. Draft unverified calibration; results are not investment signals. Shadow and live routing remain disabled. Inputs are entered locally and are not source-verified.</p>
+    <p>Research only. Draft unverified calibration; results are not investment signals. Shadow routing is enabled locally; live routing remains disabled. Inputs are not source-verified.</p>
     <form onSubmit={submit}>
       <label>Bank <select value={issuer} onChange={e=>changeIssuer(e.target.value as BankingV3Issuer)}>
         <option value="HDFC_Bank">HDFC Bank</option><option value="ICICI_Bank">ICICI Bank</option><option value="AU_SFB">AU Small Finance Bank</option><option value="SBI">SBI</option>
       </select></label>{' '}
-      <label>Quarter <select value={quarter} onChange={e=>{setQuarter(e.target.value as BankingV3Quarter);setValues(empty());setBasis(null);setError('');setResult(null);}}>
+      <label>Quarter <select value={quarter} onChange={e=>{setQuarter(e.target.value as BankingV3Quarter);setValues(empty());setBasis(null);setError('');clearResult();}}>
         <option value="Q3FY26">Q3 FY26</option><option value="Q4FY26">Q4 FY26</option><option value="Q1FY27">Q1 FY27</option><option value="Q2FY27">Q2 FY27</option>
       </select></label>{' '}
-      <label>NIM basis <select value={basis ?? ''} onChange={e=>{setBasis((e.target.value || null) as BankingV3Input['nimBasis']);setResult(null);}}>
+      <label>NIM basis <select value={basis ?? ''} onChange={e=>{setBasis((e.target.value || null) as BankingV3Input['nimBasis']);clearResult();}}>
         <option value="">Select a basis</option><option value="IEA">Interest-earning assets</option><option value="WHOLE_BANK">Whole bank</option><option value="ISSUER_REPORTED">Issuer-reported basis</option>
       </select></label>
       <p><button type="button" onClick={loadLeads}>Load saved research leads</button> Unverified, historical leads for AU, HDFC, ICICI and SBI; not certified inputs.</p>
       <p>Enter reported values. Leave unavailable fields blank; they remain masked, not zero. BVPS and close are not used for valuation in this draft.</p>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:'0.5rem'}}>
-        {BANKING_V3_FIELDS.map(f=><label key={f}>{LABELS[f]} <input type="number" step="any" value={values[f]} onChange={e=>{setValues({...values,[f]:e.target.value});setResult(null);}} /></label>)}
+        {BANKING_V3_FIELDS.map(f=><label key={f}>{LABELS[f]} <input type="number" step="any" value={values[f]} onChange={e=>{setValues({...values,[f]:e.target.value});clearResult();}} /></label>)}
       </div>
-      <button type="submit">Calculate Banking V3 locally</button>
+      <button type="submit" disabled={pending}>Run Banking V3 shadow</button>
     </form>
-    {error ? <p role="alert">{error}</p> : null}
+    {error ? <p role="alert">Shadow unavailable: {error}. V1 was not substituted.</p> : null}
     {result ? <div aria-live="polite">
-      <p><strong>{result.state==='COMPLETED' ? `Provisional V3 score: ${result.composite?.toFixed(2)} / 100` : 'V3 score withheld: required coverage is missing.'}</strong> · {result.metadata.calibration} · routing disabled</p>
-      <p>Valuation: withheld. No certified score, recommendation, automatic comparison or V1 fallback.</p>
+      <p>V1 baseline: {response?.baselineV1.state==='COMPLETED' && typeof response.baselineV1.composite==='number' ? `${response.baselineV1.composite.toFixed(2)} / 100` : 'Unavailable'} (V1 uses its own missing-input rules).</p>
+      <p><strong>{result.state==='COMPLETED' ? `Provisional V3 score: ${result.composite?.toFixed(2)} / 100` : 'V3 score withheld: required coverage is missing.'}</strong> · {result.metadata.calibration} · SHADOW ONLY · not saved in baseline or delta history</p>
+      <p>Valuation: withheld. No certified score, recommendation, live routing or V1 fallback.</p>
       <ul>{result.metadata.caveats.map(c=><li key={c}>{c}</li>)}</ul>
+      {result.metadata.sourceCaptures.length ? <ul aria-label="Source capture provenance">{result.metadata.sourceCaptures.map((c,i)=><li key={`${c.sourceRef}-${i}`}>{c.sourceRef} — retrieved later: {c.retrievedLater===null?'unknown':c.retrievedLater?'yes':'no'}; capture: {c.captureTimestamp ?? c.captureDate ?? 'unknown'}</li>)}</ul> : null}
       <p>Masked ({result.maskedCells.length}): {result.maskedCells.length ? result.maskedCells.map(x=>`${LABELS[x.field]} — ${x.reason}`).join('; ') : 'none'}</p>
       <table aria-label="Banking V3 local pillars"><thead><tr><th scope="col">Pillar</th><th scope="col">Score</th></tr></thead><tbody>
         {Object.entries(result.pillars).map(([name,value])=><tr key={name}><th scope="row">{name}</th><td>{value===null?'Not scored':value.toFixed(2)}</td></tr>)}

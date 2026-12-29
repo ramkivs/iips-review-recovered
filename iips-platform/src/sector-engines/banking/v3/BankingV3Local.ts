@@ -42,7 +42,7 @@ export interface BankingV3Result {
   readonly metadata: {
     readonly engineId: 'sector.banking'; readonly engineVersion: 'RESEARCH_V02_PROVISIONAL';
     readonly calibration: 'DRAFT_UNVERIFIED'; readonly certificationStatus: 'PROVISIONAL_WAIVED';
-    readonly routingEligibility: 'DISABLED'; readonly liveQualified: false; readonly phase2Admitted: false;
+    readonly routingEligibility: 'SHADOW_ONLY'; readonly liveQualified: false; readonly phase2Admitted: false;
     readonly valuation: 'WITHHELD'; readonly waiver: 'AU_Q3_COVERAGE_WAIVER' | null;
     readonly caveats: readonly string[]; readonly sourceCaptures: readonly BankingV3Capture[];
     readonly interpretation: 'ENGINEERING_ONLY_NOT_AN_INVESTMENT_SIGNAL';
@@ -106,5 +106,5 @@ export function scoreBankingV3Local(input: BankingV3Input): BankingV3Result {
   if (input.issuer==='SBI' && input.quarter==='Q3FY26' && v.nim!==null) caveats.push('SBI_Q3_NIM_1BP_FLAG: original Q3 whole-bank 2.99%; later comparative 2.98%.');
   if (waiver) caveats.push('AU_Q3_COVERAGE_WAIVER: CASA and growth remain masked; review-only.');
   if (!input.sourceCaptures.length) caveats.push('Source capture provenance was not supplied.');
-  return {state:standard||waiver?'COMPLETED':'WITHHELD',composite:standard||waiver?roundEven(composite):null,pillars,notApplicable:(Object.keys(pillars) as Pillar[]).filter(p=>pillars[p]===null),componentScores,effectiveWeights,maskedCells:masked,metadata:{engineId:'sector.banking',engineVersion:'RESEARCH_V02_PROVISIONAL',calibration:'DRAFT_UNVERIFIED',certificationStatus:'PROVISIONAL_WAIVED',routingEligibility:'DISABLED',liveQualified:false,phase2Admitted:false,valuation:'WITHHELD',waiver:waiver?'AU_Q3_COVERAGE_WAIVER':null,caveats,sourceCaptures:input.sourceCaptures.map(c=>({...c})),interpretation:'ENGINEERING_ONLY_NOT_AN_INVESTMENT_SIGNAL'}};
+  return {state:standard||waiver?'COMPLETED':'WITHHELD',composite:standard||waiver?roundEven(composite):null,pillars,notApplicable:(Object.keys(pillars) as Pillar[]).filter(p=>pillars[p]===null),componentScores,effectiveWeights,maskedCells:masked,metadata:{engineId:'sector.banking',engineVersion:'RESEARCH_V02_PROVISIONAL',calibration:'DRAFT_UNVERIFIED',certificationStatus:'PROVISIONAL_WAIVED',routingEligibility:'SHADOW_ONLY',liveQualified:false,phase2Admitted:false,valuation:'WITHHELD',waiver:waiver?'AU_Q3_COVERAGE_WAIVER':null,caveats,sourceCaptures:input.sourceCaptures.map(c=>({...c})),interpretation:'ENGINEERING_ONLY_NOT_AN_INVESTMENT_SIGNAL'}};
 }

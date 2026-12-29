@@ -11,7 +11,7 @@ const input: BankingV3Input = {issuer:'HDFC_Bank',quarter:'Q2FY27',values,maskRe
 
 test('candidate uses locked provisional transform and exposes caveats without routing', () => {
  const result=scoreBankingV3Local(input);
- assert.equal(result.state,'COMPLETED');assert.equal(result.metadata.calibration,'DRAFT_UNVERIFIED');assert.equal(result.metadata.routingEligibility,'DISABLED');assert.equal(result.metadata.liveQualified,false);assert.equal(result.pillars.valuation,null);assert.ok(result.metadata.caveats.some(x=>x.includes('HDFC_NIM_DENOMINATOR_NOTE')));
+ assert.equal(result.state,'COMPLETED');assert.equal(result.metadata.calibration,'DRAFT_UNVERIFIED');assert.equal(result.metadata.routingEligibility,'SHADOW_ONLY');assert.equal(result.metadata.liveQualified,false);assert.equal(result.pillars.valuation,null);assert.ok(result.metadata.caveats.some(x=>x.includes('HDFC_NIM_DENOMINATOR_NOTE')));
  assert.equal(getEngineEntryV3('sector.banking'),undefined);assert.throws(()=>makeRegisteredEngineV3('sector.banking'),/not registered/);
 });
 test('provisional TS engine matches the twelve locked Python fixture scores', () => {

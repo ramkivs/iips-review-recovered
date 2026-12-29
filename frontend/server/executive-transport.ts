@@ -1289,6 +1289,31 @@ const server = http.createServer(async (req, res) => {
     }
     return;
   }
+  // Explicitly local-only shadow route: response is ephemeral and never enters history.
+  if (req.method === 'POST' && req.url === '/api/engines/sector.banking/shadow') {
+    res.setHeader('Cache-Control', 'no-store');
+    const chunks: Buffer[] = []; let bytes = 0; let rejected = false;
+    req.on('data', (chunk: Buffer) => {
+      bytes += chunk.length;
+      if (bytes > 65536) {
+        if (!rejected) { rejected = true; res.writeHead(413); res.end(JSON.stringify({error:'shadow request too large'})); }
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      if (rejected) return;
+      try {
+        const body: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some(k => !['executionScope','requestId','input'].includes(k))) throw new Error('invalid shadow request');
+        const result = engineApi.executeBankingV3Shadow(body as import('../../iips-platform/src/integration/EngineApiAdapter').BankingV3ShadowRequest);
+        res.writeHead(200); res.end(JSON.stringify(result));
+      } catch (e) {
+        res.writeHead(422); res.end(JSON.stringify({error: e instanceof Error ? e.message : 'invalid shadow request'}));
+      }
+    });
+    return;
+  }
   if (req.method === 'POST' && req.url?.startsWith('/api/engines/') && req.url?.endsWith('/execute')) {
     const m = req.url.match(/^\/api\/engines\/([^/]+)\/execute$/);
     if (m) {

@@ -1,5 +1,5 @@
-/** Explicitly opted-in, client-only view of fixed local assessment snapshots.
- * No transport, portfolio mutation, W10/W11 execution or identity resolution.
+/** Explicitly opted-in local assessment view; V3 shadow uses a separate local transport.
+ * No portfolio mutation, W10/W11 execution or identity resolution.
  */
 import hdfc from './localHdfcAssessment.generated.json';
 import icici from './localIciciAssessment.generated.json';
