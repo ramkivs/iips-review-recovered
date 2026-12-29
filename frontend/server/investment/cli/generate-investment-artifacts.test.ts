@@ -309,8 +309,11 @@ describe('the sector comes from the dataset, not the identity roster', () => {
       // And the dataset carries no sector for it either.
       const datasetDir = join(scoped.root, 'dataset-no-sector');
       const dataset = readDataset(scoped.datasetV1Dir);
-      for (const issuer of dataset.content.issuers) issuer.sector = null;
-      writeM1Dataset(datasetDir, dataset.content, M1_NOW);
+      const content = {
+        ...dataset.content,
+        issuers: dataset.content.issuers.map((issuer) => ({ ...issuer, sector: null })),
+      };
+      writeM1Dataset(datasetDir, content, M1_NOW);
 
       const dbPath = join(scoped.root, 'absent.db');
       const { exitCode, summary } = await runCli([
@@ -333,6 +336,62 @@ describe('the sector comes from the dataset, not the identity roster', () => {
       expect(summary.failure?.message).toContain(M1_ISSUER_ID);
       expect(summary.artifact).toBeNull();
       // Nothing was written.
+      expect(existsSync(dbPath)).toBe(false);
+    } finally {
+      scoped.cleanup();
+    }
+  });
+});
+
+describe('financial data availability is checked before composition', () => {
+  it.each([
+    { caseName: 'missing issuer row', code: 'ISSUER_NOT_IN_DATASET', mutation: 'missingIssuer' },
+    { caseName: 'issuer without financial periods', code: 'ISSUER_FINANCIAL_PERIODS_UNAVAILABLE', mutation: 'noPeriods' },
+    { caseName: 'issuer without a usable financial period', code: 'ISSUER_FINANCIAL_PERIODS_UNAVAILABLE', mutation: 'noUsablePeriod' },
+  ] as const)('refuses a $caseName without creating a store', async ({ code, mutation }) => {
+    const scoped = prepareM1Environment(join(env.root, `financial-data-${code}-${mutation}`));
+    try {
+      const dataset = readDataset(scoped.datasetV1Dir);
+      let content = {
+        ...dataset.content,
+        ...(mutation === 'missingIssuer'
+          ? { issuers: dataset.content.issuers.filter((issuer) => issuer.issuerId !== M1_ISSUER_ID) }
+          : {
+              periods: dataset.content.periods.filter((period) => period.issuerId !== M1_ISSUER_ID),
+            }),
+      };
+      if (mutation === 'noUsablePeriod') {
+        // Keep actual synthetic quarter rows, but leave no annual row. With no consolidated annual row the
+        // selector chooses STANDALONE and excludes these CONSOLIDATED quarters, leaving no valuation basis.
+        // This exercises the empty-dataAsOf guard rather than the simpler zero-period guard above.
+        const quarters = dataset.content.periods.filter(
+          (period) => period.issuerId === M1_ISSUER_ID && period.period.periodType === 'QUARTER',
+        );
+        expect(quarters.length).toBeGreaterThan(0);
+        content = {
+          ...content,
+          periods: [
+            ...content.periods,
+            ...quarters.map((period) => ({
+              ...period,
+              period: { ...period.period, statementScope: 'CONSOLIDATED' as const },
+            })),
+          ],
+        };
+        expect(content.periods.some((period) => period.issuerId === M1_ISSUER_ID)).toBe(true);
+      }
+      const datasetDir = join(scoped.root, 'dataset-without-financial-data');
+      writeM1Dataset(datasetDir, content, M1_NOW);
+      const dbPath = join(scoped.root, 'must-not-exist.db');
+
+      const { exitCode, summary } = await runCli(baseArgs({ datasetDir, dbPath }));
+
+      expect(exitCode).toBe(1);
+      expect(summary.failure?.code).toBe(code);
+      expect(summary.failure?.message).toContain(M1_ISSUER_ID);
+      expect(summary.artifact).toBeNull();
+      expect(summary.assessment).toBeNull();
+      expect(steps(summary).compose).toBeUndefined();
       expect(existsSync(dbPath)).toBe(false);
     } finally {
       scoped.cleanup();
