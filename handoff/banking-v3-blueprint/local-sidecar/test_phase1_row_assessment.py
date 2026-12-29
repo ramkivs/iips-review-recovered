@@ -75,12 +75,18 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(data['counts']['operator_mismatch_comparison_row_links'], 17)
         self.assertEqual(data['counts']['windows_quarter_reference_row_links'], 16)
         self.assertEqual(data['counts']['annual_fy26_bvps_context_row_links'], 4)
+        self.assertEqual(data['counts']['bvps_quarterly_review_row_links'], 16)
         rows = {(r['issuer'],r['quarter'],r['field']):r for r in data['rows']}
         self.assertEqual(rows['SBI','Q1FY27','roe']['value_claim'], '17.87')
         for bank in ('SBI','ICICI_Bank','HDFC_Bank','AU_SFB'):
             bvps=rows[bank,'Q4FY26','bookValuePerShare']
             self.assertFalse(bvps['candidate_eligible'])
             self.assertEqual(bvps['annual_fy26_bvps_context_not_admitted']['decision'], 'WITHHELD')
+        for bank in ('AU_SFB','HDFC_Bank','ICICI_Bank','SBI'):
+            for quarter in ('Q3FY26','Q4FY26','Q1FY27','Q2FY27'):
+                r=rows[bank,quarter,'bookValuePerShare']
+                self.assertEqual(r['bvps_quarterly_source_review']['status'],'WITHHELD')
+                self.assertEqual(r['bvps_quarterly_source_review']['reported_value'],r['value_claim'])
         self.assertEqual(rows['SBI','Q4FY26','bookValuePerShare']['annual_fy26_bvps_context_not_admitted']['reported_context']['reported_value'],'512.31')
         self.assertIsNone(rows['SBI','Q4FY26','bookValuePerShare']['value_claim'])
         mismatch = rows['ICICI_Bank','Q1FY27','roe']['operator_mismatch_comparison_claim']

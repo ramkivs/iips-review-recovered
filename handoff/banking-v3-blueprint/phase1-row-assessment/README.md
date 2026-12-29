@@ -42,3 +42,5 @@ Three different-byte candidate comparisons are linked to 17 rows. The PDF bodies
 The HDFC Q4 artifact review is available in the explorer's top-level disposition panel and on HDFC Q4 rows. The presentation gap is resolved at the artifact-identification level only; neither PDF is admitted. Q4/Q2 BVPS comparison and fail-closed HDFC market-coverage flags are review-only; see `../PHASE-1-HDFC-Q4-ARTIFACT-REVIEW.md`.
 
 The FY26 annual reports on `evidence/banking-ar-intake-raw` have been indexed as unadmitted Q4 BVPS contexts for all four banks. SBI’s ₹512.31 is contextual evidence, not a populated candidate value. See `../PHASE-1-BANKING-FY26-ANNUAL-REVIEW.md`.
+
+All 16 BVPS rows have a separate source-check block; 12 have a cited local page and token check, while SBI's four joined values remain missing. See `../PHASE-1-QUARTERLY-BVPS-SOURCE-AUDIT.md`. Token matches are not column, scope or provenance proof.
