@@ -27,5 +27,13 @@
     "claimed_bse_files": 3,
     "claimed_bse_market_rows": 12,
     "independent_source_byte_verification": false
+  },
+  "operator_manifest_recheck": {
+    "receipt_file": "phase1_manifest_check_14_of_14.csv",
+    "receipt_sha256": "e8de4400e2369019573218d0e7e1826455960430bc651db1b27937bf0062b62e",
+    "reported_pass_count": 14,
+    "reported_pdf_count": 11,
+    "reported_bse_csv_count": 3,
+    "source_files_independently_read": false
   }
 }

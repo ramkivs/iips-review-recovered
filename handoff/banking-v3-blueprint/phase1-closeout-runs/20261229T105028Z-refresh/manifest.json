@@ -39,8 +39,8 @@
   "artifacts": [
     {
       "path": "README.md",
-      "size_bytes": 3101,
-      "sha256": "638d59181278250c9d4bf811869edcdbc0b1b3747dfcd4173dcb9add0b8fdf40"
+      "size_bytes": 3746,
+      "sha256": "44a800afc1842f773c7f4e0f58c7cf7d9639fc911023978d5b1f9f56f7e86dce"
     },
     {
       "path": "fetch_receipt_reconciliation.json",
@@ -58,19 +58,29 @@
       "sha256": "39218ec89dd39df956b048a112bd6d5d8f1f6b40d28b4003ae10c8d11daa122d"
     },
     {
+      "path": "manifest_check_reconciliation.json",
+      "size_bytes": 819,
+      "sha256": "d5422873f08211c317bccdde6dff7a6daa0e2b733112d34be5cbc5627c8c68e3"
+    },
+    {
       "path": "mismatch_classification.csv",
       "size_bytes": 6215,
       "sha256": "70c14d0e278fbaccc92e515924fbee4104685927ad46f224ace31dd6c549d89f"
     },
     {
       "path": "phase1_closeout_summary.json",
-      "size_bytes": 1181,
-      "sha256": "440ec7e140c65589908b5a45968d02bdf164d2e2ba9b99495ec6c8b22b4ac95d"
+      "size_bytes": 1506,
+      "sha256": "250d60c2ca24ff69a2d1b7dc17f9d2fdef121b517059ad4d74651596e4b29ffa"
     },
     {
       "path": "phase1_local_fetch_verification_receipt.csv",
       "size_bytes": 2353,
       "sha256": "133acb9318819a0413863e92bffcb673bcebbc4be58da70f1a3378e23656c795"
+    },
+    {
+      "path": "phase1_manifest_check_14_of_14.csv",
+      "size_bytes": 941,
+      "sha256": "e8de4400e2369019573218d0e7e1826455960430bc651db1b27937bf0062b62e"
     },
     {
       "path": "phase1_master_triage_closeout.csv",
@@ -80,5 +90,5 @@
   ],
   "phase1_admission_ready": false,
   "clock_note": "Run clock is a local claim, not a trusted timestamp; manifest does not hash itself.",
-  "receipt_note": "Operator receipt and claimed BSE sizes added; source bytes independently unavailable. Manifest does not hash itself."
+  "receipt_note": "Both operator receipts preserved; source files not independently read. Manifest does not hash itself."
 }

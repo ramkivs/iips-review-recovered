@@ -21,3 +21,9 @@ All nine HDFC rows, 92 mismatch rows and 16 market rows remain WITHHELD. The mis
 The attached `phase1_local_fetch_verification_receipt.csv` reports all 14 requested files exist on the operator's machine and match their expected hashes. It covers 11 PDFs (57 mismatch rows) and three BSE CSVs (12 market rows). The source files themselves were not supplied to this environment; these are receipt claims, not independently checked source bytes. The local-fetch manifest's three BSE sizes have been backfilled from the reported sizes, not independently verified.
 
 The receipt records `size_match=False` for the three BSE files; their previous expected-size fields were blank, so these are not successful size comparisons. That field remains unchanged in the archived receipt; the false values are not represented as successful size comparisons. The 11 PDF entries report `size_match=True`. Edition/doc-type, BSE calendar, corporate-action/security-continuity and authenticated timestamp gates remain open; all affected rows remain WITHHELD and admission remains false.
+
+## Follow-up 14-of-14 operator check
+
+`phase1_manifest_check_14_of_14.csv` reports `exists=True`, `size_match=True`, and `hash_match=True` for all 14 entries. The receipt's 14 unique type/filename pairs match this run's fetch manifest. This receipt contains pass/fail flags, not actual byte counts or hashes. It is an operator report; the 14 source files were not read in this environment. The prior receipt, including its three `size_match=False` entries, remains preserved unchanged.
+
+Calendar, corporate-action/security-continuity, authenticated timing and mismatch edition/document-type checks remain open. Phase 1 admission remains false.
