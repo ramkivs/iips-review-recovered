@@ -148,6 +148,14 @@ def verify_git_blob(repo, git_path, expected_hash, revision=':'):
         raise ValueError('Staged Git blob differs from source bytes: ' + git_path)
 
 
+def cleanup_after_push(scratch):
+    try:
+        shutil.rmtree(scratch)
+    except OSError as exc:
+        print('WARNING: push succeeded, but temporary cleanup failed:', exc, file=sys.stderr)
+        print('Temporary files retained for inspection:', scratch, file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reuse-clone', type=Path, help='reuse the previously retained temporary repo to avoid downloading it again')
@@ -236,7 +244,7 @@ def main():
         if reuse:
             print('Reused temporary clone retained, including any prior partial copy:', scratch)
         else:
-            shutil.rmtree(scratch)
+            cleanup_after_push(scratch)
         return 0
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print('STOP: no successful push was confirmed:', exc, file=sys.stderr)

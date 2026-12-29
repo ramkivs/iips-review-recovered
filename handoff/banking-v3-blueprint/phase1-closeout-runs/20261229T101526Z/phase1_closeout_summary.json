@@ -1,0 +1,29 @@
+{
+  "run_clock_utc_claim": "20261229T101526Z",
+  "source_snapshot": "evidence/real-issuer/W11-EV-BANKING-PHASE1-SIDECAR-SNAPSHOTS/20261229T101259Z-3019f9cf",
+  "source_commit": "fa99cb96ed8ba2c6e3d3f3165cd3bc1b08575586",
+  "total_rows": 192,
+  "historical_triage_buckets": {
+    "SHA256_MISMATCH_QUARANTINE": 92,
+    "HASH_MATCHED_HOLD": 71,
+    "MARKET_CLOSE_GATE_BLOCKED": 16,
+    "MISSING_EXCHANGE_COPY": 9,
+    "AU_CET1_VERIFIED_STILL_WITHHELD": 4
+  },
+  "hdfc_sidecar_status": {
+    "CONFIRMED_IN_RESULTS_FILING": 9,
+    "decision": "WITHHELD"
+  },
+  "note": "Historical triage bucket and original path are retained as provenance, not a claim the original standalone press-release file exists. The nine-row status is an additive filing review, not admission.",
+  "open_gates": {
+    "corporate_actions_coverage": "NOT_EVIDENCED",
+    "calendar_open_record": "NOT_EVIDENCED",
+    "bse_eod_close_captures": "MISSING"
+  },
+  "mismatch_review_conflict": {
+    "source_summary": "RESTAMPED_NSE_SAME_FILING",
+    "template_rows": "PENDING_MANUAL_CHECK",
+    "resolution": "NOT_ADJUDICATED"
+  },
+  "phase1_admission_ready": false
+}

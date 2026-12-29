@@ -62,6 +62,11 @@ class PushBankingTests(unittest.TestCase):
    for x in entries:m.verify_git_blob(repo,'evidence/snapshot/'+x['path'],x['sha256'])
    subprocess.run(['git','-C',str(repo),'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-q','-m','fixture','--','evidence/snapshot'],check=True,stderr=subprocess.PIPE)
    for x in entries:m.verify_git_blob(repo,'evidence/snapshot/'+x['path'],x['sha256'],'HEAD:')
+ def test_cleanup_error_after_push_is_nonfatal(self):
+  with patch.object(m.shutil,'rmtree',side_effect=PermissionError('denied')), patch('sys.stderr',new_callable=io.StringIO) as err:
+   m.cleanup_after_push(Path('temporary'))
+   self.assertIn('push succeeded',err.getvalue())
+   self.assertNotIn('no successful push',err.getvalue())
  def test_symlink_fails_closed(self):
   with tempfile.TemporaryDirectory() as t:
    a=Path(t)/'a';a.mkdir();(a/'one').write_text('x')
