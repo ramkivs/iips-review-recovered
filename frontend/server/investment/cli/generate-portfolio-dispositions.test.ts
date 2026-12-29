@@ -628,4 +628,44 @@ describe('the real mint and held-disposition producers in one batch', () => {
     expect(result.report.holdings[0]?.disposition.outcome).toBe('PENDING');
     expect(existsSync(dbPath)).toBe(false);
   }, 30_000);
+
+  it('reports missing financial evidence in a real dry run without creating an artifact or store', async () => {
+    const dataRoot = join(fixture.root, 'missing-financial-data-root');
+    const dbPath = join(fixture.root, 'missing-financial-data-dry-run.db');
+    writeM1IdentityDir(join(dataRoot, 'investment', 'identity'));
+    const dataset = m1Dataset();
+    writeM1Dataset(join(dataRoot, 'investment', 'dataset'), {
+      ...dataset,
+      issuers: dataset.issuers.filter((issuer) => issuer.issuerId !== M1_ISSUER_ID),
+    }, M1_NOW);
+    const view = viewWith([holdingOf(M1_ISIN, { symbol: M1_SYMBOL, companyId: M1_ISSUER_ID })]);
+    const result = await runPortfolioBatch(args([
+      '--dry-run',
+      '--data-root', dataRoot,
+      '--db', dbPath,
+      '--owner-carrier', fixture.carrierPath,
+    ]), {
+      env: { ...process.env, IIPS_DATA_DIR: dataRoot },
+      now: () => M1_NOW,
+      loadPortfolioView: async () => view,
+    });
+
+    expect(result.exitCode).toBe(2);
+    expect(result.report.status).toBe('FAILED');
+    expect(result.report.holdings[0]?.mint).toMatchObject({
+      attempted: true,
+      outcome: 'FAILED',
+      reportId: null,
+      artifactVersion: null,
+      failure: { code: 'ISSUER_NOT_IN_DATASET' },
+    });
+    expect(result.report.holdings[0]?.disposition).toMatchObject({
+      outcome: 'SKIPPED',
+      reportId: null,
+      failure: { code: 'ISSUER_NOT_IN_DATASET' },
+    });
+    expect(result.report.summary.assessmentsWritten).toBe(0);
+    expect(result.report.summary.dispositionsRecorded).toBe(0);
+    expect(existsSync(dbPath)).toBe(false);
+  }, 30_000);
 });

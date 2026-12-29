@@ -31,7 +31,6 @@ import { dirname, join, resolve } from 'node:path';
 import { assessCompany } from '../../../../iips-platform/src/investment/assessment/engine';
 import type { QuoteValuationEvidence } from '../../../../iips-platform/src/investment/assessment/types';
 import { PERSONAL_QUOTE_VALUATION_POLICY } from '../../../../iips-platform/src/investment/assessment/margin';
-import type { SectorName } from '../../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { isSectorName } from '../../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { loadIdentitySources, IDENTITY_FILE_NAMES } from '../../../../iips-platform/src/investment/identity/sources';
 import { buildBinding, resolveIdentity } from '../../../../iips-platform/src/investment/identity/resolver';
@@ -632,6 +631,24 @@ export async function runCli(
           'Classify the issuer in the dataset (a canonical sector) and re-run. Nothing was written.',
       );
     }
+    // A roster entry is identity evidence, not financial evidence. Refuse an absent issuer or an
+    // issuer with no periods here, rather than letting the engine produce an empty assessment and
+    // reporting a misleading composition error later. Keep this after the sector check: an undecided
+    // sector still needs the sector worklist, and this guard must not classify or invent a sector.
+    if (datasetIssuer === undefined) {
+      throw new CliFailure(
+        'ISSUER_NOT_IN_DATASET',
+        `Issuer ${args.issuer} is not present in the financial dataset, so there are no financial records to assess. Nothing was written.`,
+      );
+    }
+    const datasetPeriods = datasetRead.content.periods.filter((period) => period.issuerId === args.issuer);
+    if (datasetPeriods.length === 0) {
+      throw new CliFailure(
+        'ISSUER_FINANCIAL_PERIODS_UNAVAILABLE',
+        `Issuer ${args.issuer} has no financial periods in the dataset, so no assessment can be created. Nothing was written.`,
+      );
+    }
+
     const engineResult = assessCompany({
       issuerId: args.issuer,
       legalName: issuerRecord.legalName,
@@ -657,6 +674,21 @@ export async function runCli(
       }),
     });
     const payload = engineResult.payload;
+    if (engineResult.violations.length > 0) {
+      throw new CliFailure(
+        'ASSESSMENT_INVARIANTS_FAILED',
+        `${engineResult.violations.length} engine invariant violation(s); refusing to persist an invalid assessment`,
+      );
+    }
+    // Periods can exist but be excluded by the series-selection rules. If that leaves no valuation
+    // basis, stop before composition instead of publishing an empty dataAsOf or mislabelling the
+    // resulting validation error as a composition defect.
+    if (payload.asOf.dataAsOf.length === 0) {
+      throw new CliFailure(
+        'ISSUER_FINANCIAL_PERIODS_UNAVAILABLE',
+        `Issuer ${args.issuer} has no usable financial period in the dataset, so no assessment can be created. Nothing was written.`,
+      );
+    }
     assessment = {
       modelVersion: payload.artifact.modelVersion,
       policyVersion: payload.artifact.policyVersion,
@@ -671,12 +703,6 @@ export async function runCli(
       evidenceCount: payload.evidence.length,
       limitationCount: payload.limitations.length,
     };
-    if (engineResult.violations.length > 0) {
-      throw new CliFailure(
-        'ASSESSMENT_INVARIANTS_FAILED',
-        `${engineResult.violations.length} engine invariant violation(s); refusing to persist an invalid assessment`,
-      );
-    }
     steps.push({
       step: 'assessment',
       status: 'OK',
