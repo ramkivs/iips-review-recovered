@@ -86,6 +86,7 @@ import { isPersonalPortfolioId, newPersonalPortfolioId } from './personalPortfol
 import { W30SourcedValuation } from './W30SourcedValuation';
 import { AfterHoursCloseReference } from './AfterHoursCloseReference';
 import { PersonalLocalBankingAssessment } from './PersonalLocalBankingAssessment';
+import { LocalBankingV3 } from './LocalBankingV3';
 import './PersonalPortfolio.css';
 
 const PERSONAL_PORTFOLIO_NAME_MAX = 100;
@@ -578,11 +579,18 @@ export function PersonalPortfolio() {
     />
   );
 
+  const shadowCalculator = (
+    <BrokerPanel eyebrow="Research · shadow only" title="Banking V3 shadow calculator" hint="Independent of personal portfolios; not a registered or live engine." secondary tight>
+      <LocalBankingV3 />
+    </BrokerPanel>
+  );
+
   if (status.kind === 'loading' && portfolios.length === 0 && view === null && !creating) {
     return (
       <BrokerPage>
         <section aria-label="Personal portfolio" data-testid="personal-portfolio">
           {header}
+          {shadowCalculator}
           <BrokerPanel title="Portfolios" hint="Reading the durable portfolios from IPD.">
             <LoadingState />
           </BrokerPanel>
@@ -595,6 +603,7 @@ export function PersonalPortfolio() {
     <BrokerPage>
       <section aria-label="Personal portfolio" data-testid="personal-portfolio">
         {header}
+        {shadowCalculator}
 
         {status.kind === 'unavailable' ? (
           <BrokerNotice tone="critical" alert title="Local persistence unavailable">
