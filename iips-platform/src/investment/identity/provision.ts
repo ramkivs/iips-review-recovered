@@ -125,6 +125,8 @@ export type ProvisionRefusalCode =
   | 'TARGET_OUTSIDE_GOVERNED_IDENTITY_DIR'
   /** A target file changed on disk between planning and publication. */
   | 'TARGET_CHANGED_UNDERNEATH'
+  /** A prior interrupted attempt left recovery markers; preserve them for investigation. */
+  | 'RECOVERY_MARKER_PRESENT'
   /** Publication could not be completed; the previous set was restored. */
   | 'PUBLICATION_FAILED'
   /** The published set did not re-validate after the swap; the previous set was restored. */
@@ -939,6 +941,8 @@ export function planPublication(options: {
 export type ProvisionFaultPoint =
   /** While staged files are being written: staging exists and is incomplete, destination untouched. */
   | 'duringStaging'
+  /** After moving one existing file aside, before moving the remaining files. */
+  | 'afterFirstBackupRename'
   /** After the first file has been swapped in: the destination holds a MIXED set. This is the case rollback exists for. */
   | 'afterFirstRename';
 
@@ -1040,19 +1044,25 @@ export function publishIdentitySources(options: {
     return { published: false, targetDir, files: [], replacedExisting: false, rolledBack: false, rolledBackDetail: null, verification: null, refusals: options.plan.refusals };
   }
 
+  // Never destroy recovery material from a prior interrupted or concurrent attempt.
+  if (existsSync(staging) || existsSync(previous)) {
+    return { published: false, targetDir, files: [], replacedExisting: false, rolledBack: false, rolledBackDetail: null, verification: null,
+      refusals: [refusal('RECOVERY_MARKER_PRESENT', targetDir, 'Existing staging or previous marker requires investigation before publication')] };
+  }
   const hadExisting = PROVISION_FILE_KEYS.some((key) => existsSync(join(targetDir, FILE_NAME_OF_KEY[key])));
+  const movedAside = new Set<ProvisionFileKey>();
+  const installed = new Set<ProvisionFileKey>();
 
   const rollback = (detail: string, code: ProvisionRefusalCode): PublicationResult => {
     let restored = 'no previously published set existed, so the target was left empty';
     try {
-      if (hadExisting && existsSync(previous)) {
-        for (const key of PROVISION_FILE_KEYS) {
-          const name = FILE_NAME_OF_KEY[key];
-          rmSync(join(targetDir, name), { force: true });
-          if (existsSync(join(previous, name))) renameSync(join(previous, name), join(targetDir, name));
-        }
-        restored = `the previously published set was restored from ${previous}`;
+      // Only undo this attempt: never delete old files that were not moved aside.
+      for (const key of installed) rmSync(join(targetDir, FILE_NAME_OF_KEY[key]), { force: true });
+      for (const key of movedAside) {
+        const name = FILE_NAME_OF_KEY[key];
+        renameSync(join(previous, name), join(targetDir, name));
       }
+      if (hadExisting) restored = `the previously published set was restored from ${previous}`;
       rmSync(previous, { recursive: true, force: true });
     } catch (error) {
       restored = `ROLLBACK ITSELF FAILED (${error instanceof Error ? error.message : String(error)}); ${previous} was left in place for manual recovery`;
@@ -1075,8 +1085,6 @@ export function publishIdentitySources(options: {
   };
 
   try {
-    rmSync(staging, { recursive: true, force: true });
-    rmSync(previous, { recursive: true, force: true });
     mkdirSync(staging, { recursive: true });
     if (options.fault === 'duringStaging') {
       return rollback('publication was interrupted while staging; staging is incomplete and the target was never touched', 'PUBLICATION_FAILED');
@@ -1090,7 +1098,13 @@ export function publishIdentitySources(options: {
       mkdirSync(previous, { recursive: true });
       for (const key of PROVISION_FILE_KEYS) {
         const name = FILE_NAME_OF_KEY[key];
-        if (existsSync(join(targetDir, name))) renameSync(join(targetDir, name), join(previous, name));
+        if (existsSync(join(targetDir, name))) {
+          renameSync(join(targetDir, name), join(previous, name));
+          movedAside.add(key);
+          if (options.fault === 'afterFirstBackupRename') {
+            return rollback('publication was interrupted while moving the old files aside', 'PUBLICATION_FAILED');
+          }
+        }
       }
     }
 
@@ -1105,6 +1119,7 @@ export function publishIdentitySources(options: {
       }
       const name = FILE_NAME_OF_KEY[key];
       renameSync(join(staging, name), join(targetDir, name));
+      installed.add(key);
       const planned = options.plan.files.find((file) => file.key === key);
       published.push({
         key,

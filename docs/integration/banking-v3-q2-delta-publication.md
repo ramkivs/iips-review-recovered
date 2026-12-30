@@ -94,6 +94,30 @@ SBI's [September 2026 Pillar 3 disclosure](https://sbi.bank.in/documents/17826/3
 
 The supplied AU Q2 Pillar 3 PDF in the Phase 1 sidecar snapshot has physical p.2 listing CET I 16.81% and total capital adequacy 18.54%. The adjacent receipt **claims** a 2026-12-29 capture; it is later than the 2026-12-13 review date and the 2026-12-24 study ceiling. Treat it as a review lead, not proof of historical availability, an admissible capture, or authorization. The earlier row-assessment export's statement that no local bytes were available describes that export, not this subsequently supplied sidecar. No assessment rows or eligibility gates have been changed.
 
+### Repository consumer and rollback review
+
+The checked-in owner research handler reads the verified dataset afresh per request and calls
+`prepareEngineExecution` without an `expectedDatasetDigest`; it does not load the identity
+triple in that handler. This describes that specific repository route, not every deployed
+consumer. The execution APIs permit callers to supply an expected digest, and external processes,
+configuration, cached snapshots and deployed versions have not been inspected. Therefore it
+would be unsafe to conclude there is no external pin or no need for a coordinated update.
+
+The governed identity provisioner and dataset writer are separate publication operations, not
+one transaction. Identity publication swaps individual files; a live reader can observe an
+intermediate state. A safe eventual plan must quiesce all affected readers, verify backed-up
+identity and dataset bytes, perform both governed updates plus any proven consumer pin update,
+verify the complete readback, and restore the full prior set on failure before restarting readers.
+These are requirements, not an implemented or tested cross-resource transaction. No bank statuses
+or corporate-action coverage are inferred from the provisioner's schema validation.
+
+A repository review exposed identity-provisioner rollback gaps for an interruption while moving
+old files and for an interrupted first publication. The provisioner now tracks files actually
+moved or installed, with regression tests for both cases, and refuses to overwrite existing
+recovery markers. This improves in-process failure handling only: it is not crash-safe atomic
+coordination, a concurrency lock, an installed backup, or proof that all rollback paths work.
+The real Q2 publication gate remains closed.
+
 ## Read-only installed runtime inspection
 
 Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
