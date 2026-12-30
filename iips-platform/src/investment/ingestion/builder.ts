@@ -3,7 +3,8 @@
  *
  * Everything the operator supplies is validated here, once, into a `DatasetContent`. Rules that matter:
  *   - an unknown line item or metric is an error, never a silent drop;
- *   - a reported value for a derived item is an error (derived items are produced, not filed);
+ *   - a reported value for a derived item is an error, except legacy pre-normalisation NET_CASH_FLOW observations
+ *     retained for compatibility (new normalised input never files a derived item);
  *   - a sign-rule violation is an error and the value is withheld, not "fixed";
  *   - a cell may declare an item NIL (see `parseNilCell`); nil is a statement by the filer, never a zero, it must
  *     quote the wording that states the nil, and a row that both reports and declares nil for the same item is an
@@ -339,6 +340,9 @@ export function parsePeriodCsv(
       }
       const meta = LINE_ITEMS[column];
       const raw = record[column] ?? '';
+      // Pre-normalisation CSVs already carry NET_CASH_FLOW as a filed observation. Keep those
+      // legacy inputs readable without weakening the derived-only metadata for new normalised input.
+      const legacyFiledNetCashFlow = column === 'NET_CASH_FLOW' && (record.normalization_version ?? '') === '';
       if (raw === '') {
         values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
         continue;
@@ -377,7 +381,7 @@ export function parsePeriodCsv(
           values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
           continue;
         }
-        if (!meta.reported) {
+        if (!meta.reported && !legacyFiledNetCashFlow) {
           issues.push(issue('ERROR', 'NIL_ON_DERIVED_ITEM', subject, `"${column}" is derived and cannot be declared nil`));
           values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
           continue;
@@ -416,7 +420,7 @@ export function parsePeriodCsv(
         );
         continue;
       }
-      if (!meta.reported) {
+      if (!meta.reported && !legacyFiledNetCashFlow) {
         issues.push(
           issue('ERROR', 'DERIVED_ITEM_REPORTED', subject, `"${column}" is derived and may not be filed`),
         );

@@ -23,6 +23,8 @@ import type http from 'node:http';
 
 import { companyScopeToken } from '../../../iips-platform/src/investment/artifacts/scopeToken';
 import { parseIssuerId } from '../../../iips-platform/src/investment/contracts/ids';
+import { mergedValues, reviewDerivationWithholding } from '../../../iips-platform/src/investment/fundamentals/derive';
+import type { CompanyAssessmentPayload } from '../../../iips-platform/src/investment/assessment/types';
 import { respondOwnerContextUnavailableUncached, sendJson } from '../owner-scoped-http.js';
 import { resolveReportsOwnerContext, type ReportsOwnerContext } from '../reports-owner-resolver.js';
 import { acquireReadPort } from '../reports/persistence-port.js';
@@ -174,12 +176,37 @@ export function parseInvestmentRoute(url: string | undefined): ParsedRoute | { r
   return { kind: 'invalid' };
 }
 
+/**
+ * Review-only derivation details. The canonical assessment remains byte-for-byte the stored payload; this
+ * projection is derived from its observations and never writes a value or changes its digest.
+ */
+function assessmentReviewProjection(payload: CompanyAssessmentPayload): Record<string, unknown> {
+  const projectPeriod = (period: CompanyAssessmentPayload['fundamentals']['annual'][number]) => {
+    // Stored derived observations are inputs to the review recomputation too; otherwise an old payload with
+    // a derived value but no reported copy of that value would be incorrectly described as withheld.
+    const values = mergedValues(period.values ?? {}, period.derived ?? {});
+    const withheld = reviewDerivationWithholding(values, period.periodEnd ?? '');
+    return {
+      periodEnd: period.periodEnd ?? null,
+      withheld,
+    };
+  };
+  return {
+    annual: payload.fundamentals?.annual?.map(projectPeriod) ?? [],
+    quarterly: payload.fundamentals?.quarterly?.map(projectPeriod) ?? [],
+    marginOfSafety: {
+      refusal: payload.valuation?.marginOfSafety?.refusal ?? null,
+    },
+  };
+}
+
 /** The response envelope for one version, built from a validated chain. */
 export function buildAssessmentResponse(
   chain: InvestmentChainView,
   version: InvestmentVersionView,
   payload: string,
 ): Record<string, unknown> {
+  const assessment = JSON.parse(payload) as CompanyAssessmentPayload;
   return {
     status: 'OK',
     reportType: chain.reportType,
@@ -192,7 +219,9 @@ export function buildAssessmentResponse(
     version,
     versions: chain.versions,
     // The canonical payload of the requested version, verbatim: the transport is a projection, not an editor.
-    assessment: JSON.parse(payload) as unknown,
+    assessment,
+    // Review metadata is separate so adding it cannot change the canonical payload or its content identity.
+    review: assessmentReviewProjection(assessment),
     disclosures: INVESTMENT_RESPONSE_DISCLOSURES,
     limitations: INVESTMENT_RESPONSE_LIMITATIONS,
   };

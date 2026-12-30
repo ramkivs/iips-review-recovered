@@ -98,9 +98,16 @@ function VersionSelector({
 }
 
 /** The fundamentals the payload carries: reported values, derived values and trends, each with its period. */
-function FundamentalsSection({ assessment }: { readonly assessment: AssessmentEnvelope['assessment'] }): JSX.Element {
+function FundamentalsSection({
+  assessment,
+  review,
+}: {
+  readonly assessment: AssessmentEnvelope['assessment'];
+  readonly review?: AssessmentEnvelope['review'];
+}): JSX.Element {
   const fundamentals = assessment.fundamentals;
   const annual = fundamentals?.annual ?? [];
+  const reviewAnnual = review?.annual ?? [];
   if (annual.length === 0) {
     return (
       <SurfaceSection id="fundamentals" title="Fundamentals and periods">
@@ -123,11 +130,12 @@ function FundamentalsSection({ assessment }: { readonly assessment: AssessmentEn
       {annual.map((period, index) => {
         const values = Object.entries(period.values ?? {});
         const derived = Object.entries(period.derived ?? {});
+        const withheld = period.withheld ?? reviewAnnual[index]?.withheld ?? [];
         return (
           <details className="assessment-disclosure financial-period" key={`${period.periodEnd ?? index}`}>
             <summary>
               Period ending {period.periodEnd ?? notAvailable('period end not recorded')} · {period.basis ?? 'basis not recorded'} ·
-              {' '}{values.length} reported field(s), {derived.length} derived field(s)
+              {' '}{values.length} reported field(s), {derived.length} derived field(s), {withheld.length} withheld derivation(s)
             </summary>
             <table>
               <caption>Reported values, period ending {period.periodEnd ?? 'unknown'}</caption>
@@ -180,6 +188,30 @@ function FundamentalsSection({ assessment }: { readonly assessment: AssessmentEn
                       </td>
                     </tr>
                   ))}
+                </tbody>
+              </table>
+            )}
+            {withheld.length === 0 ? null : (
+              <table>
+                <caption>Withheld derivations, period ending {period.periodEnd ?? 'unknown'}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Derivation</th>
+                    <th scope="col">Missing inputs</th>
+                    <th scope="col">Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {withheld.map((entry) => {
+                    const missingInputs = entry.missingInputs ?? entry.missing ?? [];
+                    return (
+                      <tr key={entry.id}>
+                        <th scope="row"><code>{entry.id}</code></th>
+                        <td>{missingInputs.length === 0 ? notAvailable('no missing input recorded') : missingInputs.map((item) => <code key={item}>{item}</code>)}</td>
+                        <td className="muted">{entry.reason}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             )}
@@ -597,7 +629,7 @@ export default function CompanyAssessmentPage({
   }
 
   const { envelope } = state;
-  const { assessment, version, versions, scope } = envelope;
+  const { assessment, version, versions, scope, review } = envelope;
   // IID WI-1 (P4): the holding context this page was opened with, handed to the timeline so a comparison link
   // returns to the same holding. Absent members stay absent — nothing is defaulted or inferred.
   const workflowContext: InvestmentContext = {
@@ -746,7 +778,7 @@ export default function CompanyAssessmentPage({
         </details>
       </SurfaceSection>
 
-      <FundamentalsSection assessment={assessment} />
+      <FundamentalsSection assessment={assessment} review={review} />
 
       <SurfaceSection id="adequacy" title="Assessment adequacy">
         <ul>

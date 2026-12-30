@@ -703,10 +703,13 @@ export async function runCli(
       evidenceCount: payload.evidence.length,
       limitationCount: payload.limitations.length,
     };
+    const marginRefusal = payload.valuation.marginOfSafety?.refusal;
     steps.push({
       step: 'assessment',
       status: 'OK',
-      detail: `${payload.completeness.adequacy} / ${payload.quality.verdict} / confidence ${payload.confidence.combined.toFixed(4)}`,
+      detail: `${payload.completeness.adequacy} / ${payload.quality.verdict} / confidence ${payload.confidence.combined.toFixed(4)}${
+        marginRefusal === null || marginRefusal === undefined ? '' : ` / marginOfSafety ${marginRefusal}`
+      }`,
     });
 
     // ---- 4 compose --------------------------------------------------------------------------

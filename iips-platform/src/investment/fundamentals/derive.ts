@@ -1,13 +1,29 @@
 /**
  * IID-0 — line-item derivation.
  *
- * Derived items are *produced* from reported ones and never filed (the line-item table marks them
- * `reported: false`). A derivation is attempted only when every hard input is present; when one is
+ * Derived items are *produced* from reported ones and never filed in new normalised input (the line-item
+ * table marks them `reported: false`); legacy NET_CASH_FLOW observations remain compatibility-only. A
+ * derivation is attempted only when every hard input is present; when one is
  * absent the item is simply absent, with the reason recorded. There is no partial arithmetic and no
  * "treat the missing input as zero".
  */
 import type { LineItemId } from '../contracts/lineItems';
-import { missing, present, type NumericObservation } from '../contracts/observation';
+import { missing, present, type MissingReason, type NumericObservation } from '../contracts/observation';
+
+export interface DerivationWithholding {
+  readonly id: LineItemId;
+  /** Inputs that were not usable; their own observations remain in the period's `values`. */
+  readonly missing: readonly LineItemId[];
+  /** The first recorded missing-input reason, or NOT_REPORTED when no reason was recorded. */
+  readonly reason: MissingReason;
+}
+
+/** Review-facing spelling of a withheld derivation. This is deliberately separate from the canonical period view. */
+export interface ReviewDerivationWithholding {
+  readonly id: LineItemId;
+  readonly missingInputs: readonly LineItemId[];
+  readonly reason: MissingReason;
+}
 
 export interface Derivation {
   readonly id: LineItemId;
@@ -86,7 +102,7 @@ export const DERIVATIONS: readonly Derivation[] = Object.freeze([
 export interface DerivationResult {
   readonly values: Readonly<Partial<Record<LineItemId, NumericObservation>>>;
   readonly attempted: readonly LineItemId[];
-  readonly withheld: readonly { readonly id: LineItemId; readonly missing: readonly LineItemId[] }[];
+  readonly withheld: readonly DerivationWithholding[];
 }
 
 /**
@@ -94,26 +110,33 @@ export interface DerivationResult {
  * Reported values always win; a derived value never overwrites a filed one.
  */
 export function deriveLineItems(
-  values: Readonly<Partial<Record<LineItemId, NumericObservation>>>,
+  values: Readonly<Partial<Record<LineItemId, NumericObservation>>> = {},
   periodEnd: string,
 ): DerivationResult {
   const numeric = new Map<LineItemId, number>();
+  const reasons = new Map<LineItemId, MissingReason>();
   for (const [id, observation] of Object.entries(values) as [LineItemId, NumericObservation | undefined][]) {
-    if (observation !== undefined && observation.presence === 'PRESENT' && observation.value !== null) {
+    if (observation === undefined) continue;
+    if (observation.reason !== undefined) reasons.set(id, observation.reason);
+    if (observation.presence === 'PRESENT' && observation.value !== null) {
       numeric.set(id, observation.value);
     }
   }
 
   const derived: Partial<Record<LineItemId, NumericObservation>> = {};
   const attempted: LineItemId[] = [];
-  const withheld: { id: LineItemId; missing: LineItemId[] }[] = [];
+  const withheld: DerivationWithholding[] = [];
 
   for (const derivation of DERIVATIONS) {
     attempted.push(derivation.id);
     if (numeric.has(derivation.id)) continue; // filed value wins
     const absentInputs = derivation.requires.filter((id) => !numeric.has(id));
     if (absentInputs.length > 0) {
-      withheld.push({ id: derivation.id, missing: absentInputs });
+      const reason = absentInputs
+        .map((id) => reasons.get(id))
+        .find((candidate): candidate is MissingReason => candidate !== undefined) ?? 'NOT_REPORTED';
+      withheld.push({ id: derivation.id, missing: absentInputs, reason });
+      reasons.set(derivation.id, reason);
       continue;
     }
     const get = (id: LineItemId): number => {
@@ -124,7 +147,12 @@ export function deriveLineItems(
     const result = derivation.compute(get);
     if (!Number.isFinite(result)) {
       derived[derivation.id] = missing('DIVISION_BY_ZERO', { periodEnd });
-      withheld.push({ id: derivation.id, missing: derivation.requires.filter((id) => get(id) === 0) });
+      withheld.push({
+        id: derivation.id,
+        missing: derivation.requires.filter((id) => get(id) === 0),
+        reason: 'DIVISION_BY_ZERO',
+      });
+      reasons.set(derivation.id, 'DIVISION_BY_ZERO');
       continue;
     }
     numeric.set(derivation.id, result);
@@ -136,6 +164,21 @@ export function deriveLineItems(
   }
 
   return { values: derived, attempted, withheld };
+}
+
+/**
+ * Project derivation refusals for a review surface without adding them to the canonical period payload.
+ * The stored missing observations remain untouched: in particular, a blank input is never converted to zero.
+ */
+export function reviewDerivationWithholding(
+  values: Readonly<Partial<Record<LineItemId, NumericObservation>>> = {},
+  periodEnd: string,
+): readonly ReviewDerivationWithholding[] {
+  return deriveLineItems(values, periodEnd).withheld.map((entry) => ({
+    id: entry.id,
+    missingInputs: entry.missing,
+    reason: entry.reason,
+  }));
 }
 
 /** Every usable value for a period: filed first, derived second. */
