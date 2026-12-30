@@ -3,11 +3,21 @@ import type { BankingV3EvidenceRecord, DatasetContent, NormalizedPeriod } from '
 import { computeContentDigest } from '../fundamentals/manifest';
 import { assertBankingV3Evidence } from './bankingV3Evidence';
 
+export interface BankingV3Q2Definition {
+  readonly issuerId: string;
+  readonly gnpaGrossAdvancesSourceRef: string;
+  readonly nnpaNetAdvancesSourceRef: string;
+  readonly nimBasisSourceRef: string;
+  readonly coverageSourceRef: string;
+}
+
 export interface BankingV3Delta {
   readonly schema: 'IIPS_BANKING_V3_Q2FY27_DELTA_V1';
   readonly baseDatasetVersion: string;
   readonly periods: readonly NormalizedPeriod[];
   readonly evidence: readonly BankingV3EvidenceRecord[];
+  /** Operator declarations are included in the admitted delta bytes, not inferred from values. */
+  readonly definitions?: readonly BankingV3Q2Definition[];
 }
 
 /** Construct a candidate without modifying its base or blessing its provenance. */

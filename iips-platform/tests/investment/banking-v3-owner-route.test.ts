@@ -241,3 +241,17 @@ test('an existing authorization record cannot be stretched to admit a new delta'
     assert.equal(readDataset(dir).manifest.datasetVersion,actual.manifest.datasetVersion);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('publication preflight lists missing core fields and requires captured basis references', async () => {
+  const { bankingV3Q2PublicationGaps } = await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+  const row = content.bankingV3Evidence![0]!;
+  const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,baseDatasetVersion:'test',periods:content.periods,evidence:[row]};
+  const definitions = [{issuerId:ISSUER,gnpaGrossAdvancesSourceRef:'synthetic-filing',nnpaNetAdvancesSourceRef:'synthetic-filing',nimBasisSourceRef:'synthetic-filing',coverageSourceRef:'synthetic-filing'}];
+  assert.deepEqual(bankingV3Q2PublicationGaps({...delta,definitions}), []);
+  const missing = {...delta,evidence:[{...row,input:{...row.input,nimBasis:null,values:{...row.input.values,gnpa:null,car:null,cet1:null}}}]};
+  const gaps = bankingV3Q2PublicationGaps({...missing,definitions:[{...definitions[0]!,coverageSourceRef:'unseen'}]});
+  assert.ok(gaps.some(g=>g.endsWith('GNPA')));
+  assert.ok(gaps.some(g=>g.endsWith('CET1 or CAR')));
+  assert.ok(gaps.some(g=>g.endsWith('NIM basis')));
+  assert.ok(gaps.some(g=>g.includes('PCR/coverage source')));
+});
