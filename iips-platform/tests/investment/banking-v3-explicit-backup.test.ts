@@ -50,3 +50,23 @@ test('CLI requires explicit mode and exact nonrepeated options',()=>{
     assert.equal((createExplicitBackupFromArgs(['--execute',...paths]) as {state:string}).state,'BACKUP_CREATED_VERIFIED_POINT_IN_TIME');
   }finally{rmSync(p.root,{recursive:true,force:true});}
 });
+
+test('pair-only backup is explicitly incomplete and verifies independently protected receipt',async()=>{
+  const {createBankingV3PairBackup}=await import('../../src/investment/ingestion/bankingV3PairBackup');
+  const {verifyBankingV3SavedBackup}=await import('../../src/investment/ingestion/bankingV3BackupVerification');
+  const {createPairBackupFromArgs}=await import('../../src/investment/cli/create-banking-v3-pair-backup');
+  const p=setup();try{
+    const args=['--dataset',p.dataset,'--identity',p.identity,'--backup-dir',p.backupDir];
+    assert.throws(()=>createPairBackupFromArgs(args),/explicit/i);
+    assert.throws(()=>createPairBackupFromArgs(['--execute',...args.slice(0,4),'--dataset',p.dataset]),/duplicate/);
+    assert.throws(()=>createBankingV3PairBackup({...p,backupDir:join(p.dataset,'backup')}),/disjoint/);
+    assert.equal(existsSync(p.backupDir),false);
+    const out=createPairBackupFromArgs(['--execute',...args]) as ReturnType<typeof createBankingV3PairBackup>;
+    assert.equal(out.state,'PARTIAL_PAIR_BACKUP_CREATED_POINT_IN_TIME');assert.equal(out.pins,'NOT_BACKED_UP');assert.equal(out.completeRecovery,'NOT_ESTABLISHED');
+    assert.equal(verifyBankingV3SavedBackup(out).state,'MATCHES_SUPPLIED_RECEIPT');
+    assert.throws(()=>createBankingV3PairBackup(p));
+    writeFileSync(join(out.backupIdentity,'eligible-roster.json'),'broken');
+    assert.throws(()=>verifyBankingV3SavedBackup(out));
+    assert.equal(readFileSync(p.pinFile,'utf8'),'synthetic pin');
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+});

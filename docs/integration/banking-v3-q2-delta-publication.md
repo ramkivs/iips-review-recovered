@@ -506,3 +506,14 @@ A new review-only, reproducible 48-row staging ledger is at
 `handoff/banking-v3-blueprint/q2-review-stage/review-leads.json`. It preserves source leads,
 locators and open requirements but leaves every admitted value, unestablished capture date and
 `retrievedLater` flag null. It is intentionally not a delta or publisher input.
+
+### Dataset/identity pair backup when the pin is unknown
+
+`iips-platform/src/investment/cli/create-banking-v3-pair-backup.ts` can create a **partial**
+dataset/identity backup in a new, explicitly named directory and verify both complete trees
+against a point-in-time receipt. It requires `--execute`, `--dataset`, `--identity` and
+`--backup-dir`. It copies **no pins**, does not discover or stop consumers, and is not a
+restore or authorization. Receipt custody and reader/writer quiescence must be established
+separately. A matching pair is not a complete backup or permission to open the real-write gate.
+It is not a substitute for the immediate pre-write complete backup once the actual consumer
+configuration and recovery procedure have been established. It is not necessary to run it now.
