@@ -506,6 +506,16 @@ separate_direct_p1_paths = {
     "handoff/hdfc-bank-pilot-2026-12-13/P1-HOLDING-TO-SCREEN-TRACE.md",
     "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.json",
     "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.ts",
+    # Six P3B combined-refresh evidence files merged on main via PR #943
+    # (fc4ac036, 2026-12-26) trip the classifier on their P1P2 token; they are
+    # 52-issuer candidate-pack evidence, not P-1 governance records. Recorded
+    # exactly so the freshness guard stays fail-closed for every other new path.
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/README.md",
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/digests.json",
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/runs/candidate-coverage.json",
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/runs/candidate-issues.json",
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/runs/candidate-manifest.json",
+    "evidence/real-issuer/P3B-COMBINED-52-P1P2-REFRESH-2026-12-26/runs/verify-installed-dataset.json",
 }
 require(separate_direct_p1_paths.issubset(set(changed_pr_paths)),
         "Direct P1/P1-F reconciliation artifacts are missing from the reviewed main history")
