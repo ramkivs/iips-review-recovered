@@ -33,6 +33,14 @@ it('serves a persisted issuer evaluation over the owner-scoped HTTP endpoint',as
  try {
    const list=await fetch(base);expect(list.status).toBe(200);expect(await list.json()).toMatchObject({issuers:[{issuerId:ISSUER}]});
    const result=await fetch(`${base}?issuerId=${encodeURIComponent(ISSUER)}`);expect(result.status).toBe(200);expect(result.headers.get('cache-control')).toBe('no-store');expect(await result.json()).toMatchObject({state:'COMPLETED',engineVersion:'3.0.0'});
+   // Synthetic files only: the tested issuer endpoint re-reads the dataset each request.
+   // This does not establish the running deployment, other readers or external pins.
+   const oldVersion=readDataset(dir).manifest.datasetVersion;
+   writeDataset({dir,content:{...content,issuers:[issuer({issuerId:ISSUER,legalName:'Synthetic updated bank',sector:'Banking'})]},provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic-2',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+   const newVersion=readDataset(dir).manifest.datasetVersion;expect(newVersion).not.toBe(oldVersion);
+   const reloaded=await fetch(base);expect(reloaded.status).toBe(200);expect(await reloaded.json()).toMatchObject({datasetVersion:newVersion,issuers:[{issuerId:ISSUER,legalName:'Synthetic updated bank'}]});
+   writeFileSync(join(dir,'issuers.json'),'[]');
+   const corrupt=await fetch(base);expect(corrupt.status).toBe(503);expect(await corrupt.json()).toMatchObject({error:'banking-v3-dataset-unavailable'});
    owner.allowed=false;const denied=await fetch(base);expect(denied.status).toBe(503);
  } finally {owner.allowed=true;await new Promise<void>(r=>server.close(()=>r()));if(previous===undefined) delete process.env.IIPS_DATA_DIR;else process.env.IIPS_DATA_DIR=previous;rmSync(root,{recursive:true,force:true});}
 });

@@ -471,3 +471,19 @@ alternative to `--allow-incomplete`. The two flags are mutually exclusive: the f
 the narrow SBI exception while requiring all other strict source checks; the latter reports
 ordinary strict gaps for partial review. Neither flag changes the bytes, authorizes a proposal,
 proves identity/action coverage, or publishes a dataset.
+
+### Executive-transport observation and issuer endpoint boundary
+
+The operator reported a Node process listening on port 8787 whose command line matched both
+`executive-transport` and the expected repository name. This identifies a likely consumer; it
+does not establish its loaded code, current data root, environment, or other consumers and
+pins. A read-only GET to its Banking V3 issuer-list endpoint can compare its reported governed
+`datasetVersion` to the previously verified installed dataset; a match is useful evidence of
+which snapshot that request read, not proof of exclusive access or of no other pins.
+
+In the reviewed repository source, `frontend/server/investment/bankingV3Research.ts` reads the
+verified dataset on each request and does not pass an `expectedDatasetDigest` to its issuer-only
+execution preparation. A disposable synthetic HTTP test now verifies reload after a governed
+replacement and refusal after corruption. This is a narrow source/test observation; the running
+process, portfolio consumers, external configuration and their pinning remain unproven. It does
+not remove the unconditional publication gate or authorize writing.
