@@ -32,6 +32,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -72,6 +74,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -111,6 +115,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -182,6 +188,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -222,6 +230,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -262,6 +272,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -358,6 +370,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -398,6 +412,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -438,6 +454,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -478,6 +496,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:42",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -518,6 +538,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -558,6 +580,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -597,6 +621,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -637,6 +663,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -677,6 +705,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -717,6 +747,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -755,6 +787,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -851,6 +885,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -891,6 +927,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -929,6 +967,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -969,6 +1009,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1009,6 +1051,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1051,6 +1095,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1091,6 +1137,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1131,6 +1179,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1171,6 +1221,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1211,6 +1263,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1251,6 +1305,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1347,6 +1403,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1387,6 +1445,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1427,6 +1487,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1467,6 +1529,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1506,6 +1570,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1548,6 +1614,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1588,6 +1656,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1628,6 +1698,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1668,6 +1740,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1708,6 +1782,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1748,6 +1824,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1844,6 +1922,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1884,6 +1964,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1924,6 +2006,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },
@@ -1964,6 +2048,8 @@
         "operatorAttestedDownloadTime": "2026-12-24T18:36:41",
         "downloadTimeTimezone": "NOT_SPECIFIED",
         "downloadTimeEvidence": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+        "relativeToHistoricalPilot": "RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT",
+        "historicalPilotDate": "2026-12-13",
         "attestationScope": "Operator states manifest run time is when these PDFs were downloaded",
         "notADownloadReceipt": true
       },

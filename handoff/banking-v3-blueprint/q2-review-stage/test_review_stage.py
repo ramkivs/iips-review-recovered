@@ -24,6 +24,8 @@ class ReviewStageTest(unittest.TestCase):
                 self.assertEqual(claim['operatorAttestedDownloadTime'],claim['runAtClaim'])
                 self.assertEqual(claim['downloadTimeEvidence'],'OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED')
                 self.assertEqual(claim['downloadTimeTimezone'],'NOT_SPECIFIED')
+                self.assertEqual(claim['relativeToHistoricalPilot'],'RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT')
+                self.assertEqual(claim['historicalPilotDate'],'2026-12-13')
         for row in actual['rows']:
             if row['issuer']=='SBI' and row['field'] in ('gnpa','nnpa'):
                 self.assertIn('denominator unestablished', row['maskReason'])

@@ -77,6 +77,10 @@ def build():
                              'operatorAttestedDownloadTime':manifest_item['RunAt'],
                              'downloadTimeTimezone':'NOT_SPECIFIED',
                              'downloadTimeEvidence':'OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED',
+                             'relativeToHistoricalPilot':('RETRIEVED_LATER_IF_ATTESTATION_AND_CLOCK_ARE_CORRECT'
+                                                          if manifest_item['RunAt'][:10] > assessment['historical_pilot_date']
+                                                          else 'NOT_ESTABLISHED'),
+                             'historicalPilotDate':assessment['historical_pilot_date'],
                              'attestationScope':'Operator states manifest run time is when these PDFs were downloaded',
                              'notADownloadReceipt':True} if manifest_item else None)
             reason = ('No verified post-publication close; leave valuation masked.' if field == 'marketClose'
