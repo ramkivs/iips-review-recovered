@@ -465,3 +465,9 @@ uncaptured nonblank basis claims still fail, and other issuers' missing core fie
 Without the switch, preparation remains strict. The resulting JSON is an **unauthorized
 draft**; the switch must also be separately supplied to the later publication preflight and
 does not register a decision or open the real-write gate. No complete real review is supplied.
+
+The combined security/Q2 **read-only** preview also accepts `--allow-masked-sbi-npa` as an
+alternative to `--allow-incomplete`. The two flags are mutually exclusive: the former applies
+the narrow SBI exception while requiring all other strict source checks; the latter reports
+ordinary strict gaps for partial review. Neither flag changes the bytes, authorizes a proposal,
+proves identity/action coverage, or publishes a dataset.

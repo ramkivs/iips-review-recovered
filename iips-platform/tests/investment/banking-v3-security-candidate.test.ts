@@ -209,6 +209,10 @@ test('combined preview binds Q2 to the intermediate security candidate, without 
   assert.throws(()=>inspectCombinedCandidateFromArgs([...args,'--output',join(root,'output.json')]),/Eight named/);
   writeFileSync(reviewPath,JSON.stringify(partialReview));
   assert.throws(()=>inspectCombinedCandidateFromArgs(args),/GNPA/);
+  const cliMasked=inspectCombinedCandidateFromArgs([...args,'--allow-masked-sbi-npa']) as {state:string;maskedSbiNpaPolicy:string;q2Delta:{evidence:{input:{values:{gnpa:number|null}}}[]}};
+  assert.equal(cliMasked.state,'COMBINED_PREVIEW_NOT_AUTHORIZED_OR_PUBLISHED');assert.equal(cliMasked.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');assert.equal(cliMasked.q2Delta.evidence[2]!.input.values.gnpa,null);
+  assert.throws(()=>inspectCombinedCandidateFromArgs([...args,'--allow-masked-sbi-npa','--allow-incomplete']),/mutually exclusive/);
+  assert.throws(()=>inspectCombinedCandidateFromArgs([...args,'--allow-masked-sbi-npa','--allow-masked-sbi-npa']),/Repeated/);
   const cliPartial=inspectCombinedCandidateFromArgs([...args,'--allow-incomplete']) as {state:string;gaps:string[]};
   assert.equal(cliPartial.state,'COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED');assert.ok(cliPartial.gaps.some(g=>g.includes('NNPA')));
   assert.equal(readDataset(dataset).manifest.datasetVersion,version);assert.deepEqual(readdirSync(root),files);
