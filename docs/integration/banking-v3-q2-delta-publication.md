@@ -87,3 +87,21 @@ next to the September 2026 1.39%/0.36% ratios. This is meaningful prior-period c
 but the Q2 table does not itself label either denominator or confirm the basis stayed unchanged.
 No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
 existing annual-intake manifest hash; that match alone is not independent authentication of origin.
+
+## Read-only installed runtime inspection
+
+Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
+has dependencies installed, run from the repository root:
+
+```powershell
+.\scripts\inspect-banking-v3-runtime.ps1
+```
+
+The script reads the dataset through its manifest verifier and the three governed identity
+files through their loader. It reports both dataset digest types, identity source versions and
+counts, and only the four banks' issuer/security/period/evidence statuses. It does not load or
+print holdings, scan consumer configuration or processes, execute scoring, authorize inputs,
+write a report, or change any files. A zero process exit only means the inspection ran: the JSON
+`dataset.state` and `identity.state` must be read explicitly. `externalConsumerPin` is always
+`NOT_INSPECTED`; a valid identity source set and its versions do not prove the pin a running
+consumer uses or establish corporate-action coverage. Inspection does not enable publication.
