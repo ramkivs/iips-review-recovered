@@ -162,7 +162,7 @@ describe('Consumer reference surface scores on v3.0.0', () => {
     expect(consumer).toMatchObject({ composite: 81.6, verdict: 'Strong Buy' });
     const provenance = body.provenance as { dataSource: string };
     expect(provenance.dataSource).toContain('Materials & Metals, Industrials, Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile, Technology on v3.0.0');
-    expect(provenance.dataSource).toContain('Banking on v1.0.0');
+    expect(provenance.dataSource).toContain('Banking frozen reference on v1.0.0');
   }, 60000);
 });
 

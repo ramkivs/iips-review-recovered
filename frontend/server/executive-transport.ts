@@ -87,8 +87,7 @@ const ENGINE_FACTORY: Record<string, () => unknown> = {
   // switches: Materials & Metals, Industrials, Energy, Utilities, Telecom,
   // Consumer, Insurance, Capital Markets, Healthcare, Hospitality, Automobile
   // 2026-12-24; Technology 2026-12-28 IT-services reference subject per PA-W11-VER-01);
-  // Banking keeps v1.0.0 permanently (no v3 engine).
-  // Banking has no v3 engine.
+  // Banking reference remains V1: the owner-locked V3 needs separate issuer evidence.
   [MATERIALS_ENGINE_ID]: () => new MaterialsEngineV3(),
 };
 
@@ -446,7 +445,7 @@ function computeCertifiedExecutive(): unknown {
     })),
     // Data source & provenance (never fabricated).
     provenance: {
-      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking frozen reference on v1.0.0 (owner-locked V3 requires separate evidence); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -499,7 +498,7 @@ function computeCertifiedPortfolio(): unknown {
       compositeScore: o.composite,
     })),
     provenance: {
-      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking frozen reference on v1.0.0 (owner-locked V3 requires separate evidence); ${V3_MIGRATED_LABEL} + CSIP over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -545,7 +544,7 @@ function computeCertifiedDecisionMatrix(): unknown {
       holdings: pr.intelligence.holdings,
     },
     provenance: {
-      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking frozen reference on v1.0.0 (owner-locked V3 requires separate evidence); ${V3_MIGRATED_LABEL} + CSIP NormalizedHolding quality/valuation over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -663,7 +662,7 @@ function computeCertifiedCrossSector(): unknown {
       confidence: o.confidence,
     })),
     provenance: {
-      dataSource: `Banking on v1.0.0 (no v3 engine — permanent v1 control sector); ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
+      dataSource: `Banking frozen reference on v1.0.0 (owner-locked V3 requires separate evidence); ${V3_MIGRATED_LABEL} + CSIP cross-sector engine over frozen v1.1 Replay Baseline reference inputs`,
       freshness: 'SNAPSHOT',
       calibratedAt: '2026-08-09T00:00:00.000Z',
       transportSemantics: '1:1 mapping; transport transformation != decision transformation',
@@ -680,7 +679,7 @@ function computeCertifiedCompany(sectorId: string): unknown {
   const golden = GOLDEN_PILLARS[key];
   // Only a VERIFIED WITH LIMITATIONS v3 sector gains this field (Industrials, Energy,
   // Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality,
-  // Automobile); v1 sectors (Banking — no v3 engine) and plain-VERIFIED v3 (Materials,
+  // Automobile); v1 reference sectors (Banking) and plain-VERIFIED v3 (Materials,
   // Technology) bytes stay untouched.
   const verificationNote = d.engineVersion === '3.0.0' ? verificationNoteFor(ENGINE_ID_BY_SECTOR[d.sector]) : undefined;
   return {
@@ -923,6 +922,15 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
+  if (req.url?.split('?')[0] === '/api/investment/banking-v3') {
+    try {
+      const banking = await import('./investment/bankingV3Research');
+      banking.handleBankingV3Research(req, res);
+    } catch {
+      if (!res.headersSent) { res.writeHead(503, {'cache-control':'no-store'}); res.end(JSON.stringify({error:'banking-v3-unavailable'})); }
+    }
+    return;
+  }
   // DHAN-P4 — provider-side instrument search and identity evidence. The browser calls only
   // these IRR routes; the IPD bearer token and daemon URL are read by the server transport.
   if (req.url?.split('?')[0] && [

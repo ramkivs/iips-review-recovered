@@ -3,7 +3,7 @@
  * Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare, Hospitality,
  * Automobile, Technology) execute at '3.0' when the caller does not specify a version
  * (mirrors the server rule); an explicit version is always honoured and every other
- * engine keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0'.
+ * engine keeps the historic '1.0' reference default; Banking V3 needs explicit evidence.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { executeEngine, resolveExecuteApiVersion } from './engines';

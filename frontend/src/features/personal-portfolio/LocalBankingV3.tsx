@@ -1,4 +1,4 @@
-/** Explicit local-only shadow request; live dispatch remains unavailable. */
+/** Historical local-only shadow request, separate from the owner-locked live V3 route. */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { executeBankingV3Shadow, type BankingV3ShadowView } from '../../api/bankingV3Shadow';
 import leads from './localBankingV3Leads.generated.json';
@@ -48,7 +48,7 @@ export function LocalBankingV3() {
   }
   return <details>
     <summary>Banking V3 local calculation</summary>
-    <p>Research only. Draft unverified calibration; results are not investment signals. Shadow routing is enabled locally; live routing remains disabled. Inputs are not source-verified.</p>
+    <p>Research shadow only. Draft unverified calibration; results are not investment signals and inputs are not source-verified. The separate owner-locked V3 route requires issuer-bound evidence; this tool does not invoke it.</p>
     <form onSubmit={submit}>
       <label>Bank <select value={issuer} onChange={e=>changeIssuer(e.target.value as BankingV3Issuer)}>
         <option value="HDFC_Bank">HDFC Bank</option><option value="ICICI_Bank">ICICI Bank</option><option value="AU_SFB">AU Small Finance Bank</option><option value="SBI">SBI</option>
@@ -71,7 +71,7 @@ export function LocalBankingV3() {
     {result ? <div aria-live="polite">
       <p>V1 baseline: {response?.baselineV1.state==='COMPLETED' && typeof response.baselineV1.composite==='number' ? `${response.baselineV1.composite.toFixed(2)} / 100` : 'Unavailable'} (V1 uses its own missing-input rules).</p>
       <p><strong>{result.state==='COMPLETED' ? `Provisional V3 score: ${result.composite?.toFixed(2)} / 100` : 'V3 score withheld: required coverage is missing.'}</strong> · {result.metadata.calibration} · SHADOW ONLY · not saved in baseline or delta history</p>
-      <p>Valuation: withheld. No certified score, recommendation, live routing or V1 fallback.</p>
+      <p>Valuation: withheld in this shadow calculation. No certified score, recommendation or V1 fallback.</p>
       <ul>{result.metadata.caveats.map(c=><li key={c}>{c}</li>)}</ul>
       {result.metadata.sourceCaptures.length ? <ul aria-label="Source capture provenance">{result.metadata.sourceCaptures.map((c,i)=><li key={`${c.sourceRef}-${i}`}>{c.sourceRef} — retrieved later: {c.retrievedLater===null?'unknown':c.retrievedLater?'yes':'no'}; capture: {c.captureTimestamp ?? c.captureDate ?? 'unknown'}</li>)}</ul> : null}
       <p>Masked ({result.maskedCells.length}): {result.maskedCells.length ? result.maskedCells.map(x=>`${LABELS[x.field]} — ${x.reason}`).join('; ') : 'none'}</p>

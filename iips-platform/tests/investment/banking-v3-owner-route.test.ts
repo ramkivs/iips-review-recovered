@@ -5,7 +5,11 @@ import { EngineApiAdapter } from '../../src/integration/EngineApiAdapter';
 import { scoreBankingOwnerLocked, type BankingOwnerLockedInput } from '../../src/sector-engines/banking/v3/BankingV3OwnerLocked';
 import type { DatasetContent } from '../../src/investment/fundamentals/types';
 import { issuer, period } from './w10Fixtures';
-const ISSUER='synthetic-banking-issuer', SECURITY='synthetic-banking-security';
+import { writeDataset, readDataset } from '../../src/investment/ingestion/writer';
+import { mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const ISSUER='synthetic-banking-issuer', SECURITY='IN:ISIN:INE040A01034';
 const input: BankingOwnerLockedInput = {
   issuer:'HDFC_Bank',quarter:'Q2FY27',values:{roa:1.5,roe:15,nim:3,casa:30,gnpa:1,nnpa:0.5,cet1:15,car:20,growth:10,efficiency:40,bookValuePerShare:100,marketClose:200},
   maskReasons:{},nimBasis:'IEA',sourceCaptures:[{sourceRef:'synthetic-filing',retrievedLater:true,capturePrecision:'DATE',captureTimestamp:null,captureDate:'2026-10-20'}],
@@ -111,4 +115,59 @@ test('ambiguous issuer share classes mask valuation', () => {
   assert.equal(out.refusal,null,JSON.stringify(out.refusal));
   const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
   assert.equal(details.valuation.state,'MASKED');
+});
+
+
+test('persisted Banking V3 evidence reloads and executes with provenance intact', () => {
+  const root = mkdtempSync(join(tmpdir(), 'banking-v3-write-'));
+  const dir = join(root, 'dataset');
+  try {
+    writeDataset({dir, content, provider:'synthetic', licence:'synthetic', now:'2026-10-20T00:00:00Z', importRunId:'synthetic', sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const loaded = readDataset(dir);
+    assert.deepEqual(loaded.content.bankingV3Evidence, content.bankingV3Evidence);
+    const {record,refusal} = run(loaded.content); assert.equal(refusal,null,JSON.stringify(refusal));
+    const details = record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.pillars.valuation,75);
+    assert.ok(details.caveats.includes('HDFC_NIM_DENOMINATOR_NOTE'));
+    assert.equal(details.sourceCaptures[0]?.retrievedLater,true);
+    const withoutClose = run({...loaded.content,prices:[]});
+    const masked = withoutClose.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(masked.valuation.state,'MASKED'); assert.equal(masked.pillars.valuation,null);
+    assert.equal(run({...loaded.content,bankingV3Evidence:[]}).record,null);
+  } finally { rmSync(root, {recursive:true, force:true}); }
+});
+
+test('malformed Banking evidence is rejected before publication', () => {
+  const root = mkdtempSync(join(tmpdir(), 'banking-v3-write-')); const dir=join(root,'dataset');
+  try {
+    const row=content.bankingV3Evidence![0]!;
+    assert.throws(() => writeDataset({dir, content:{...content, bankingV3Evidence:[{...row,filingRef:'unbound'}]}, provider:'synthetic', licence:'synthetic', now:'2026-10-20T00:00:00Z', importRunId:'synthetic', sourceRights:{state:'SYNTHETIC',basis:'',note:''}}));
+    assert.equal(existsSync(dir),false);
+  } finally { rmSync(root, {recursive:true,force:true}); }
+});
+
+test('publication refuses missing rights, mismatched issuer identity, and undated captures', () => {
+  const root=mkdtempSync(join(tmpdir(),'bank-v3-validation-')); const dir=join(root,'dataset');
+  const common={dir,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic'};
+  const rights={state:'SYNTHETIC' as const,basis:'',note:''};
+  try {
+    assert.throws(()=>writeDataset({...common,content}),/source-rights/);
+    const row=content.bankingV3Evidence![0]!;
+    assert.throws(()=>writeDataset({...common,sourceRights:rights,content:{...content,bankingV3Evidence:[{...row,input:{...row.input,issuer:'SBI'}}]}}),/identity/);
+    assert.throws(()=>writeDataset({...common,sourceRights:rights,content:{...content,bankingV3Evidence:[{...row,input:{...row.input,sourceCaptures:[{sourceRef:'filing',retrievedLater:null,capturePrecision:'UNKNOWN',captureDate:null,captureTimestamp:null}]}}]}}),/source capture/);
+    assert.equal(existsSync(dir),false);
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('republishing cannot silently strip existing Banking evidence', () => {
+  const root=mkdtempSync(join(tmpdir(),'bank-v3-republish-')); const dir=join(root,'dataset');
+  const common={dir,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC' as const,basis:'',note:''}};
+  try {
+    writeDataset({...common,content});
+    const {bankingV3Evidence:_,...withoutEvidence}=content;
+    assert.throws(()=>writeDataset({...common,content:withoutEvidence}),/must be supplied explicitly/);
+    assert.deepEqual(readDataset(dir).content.bankingV3Evidence,content.bankingV3Evidence);
+    writeDataset({...common,content:{...content,bankingV3Evidence:[]}});
+    assert.deepEqual(readDataset(dir).content.bankingV3Evidence,[]);
+  } finally {rmSync(root,{recursive:true,force:true});}
 });
