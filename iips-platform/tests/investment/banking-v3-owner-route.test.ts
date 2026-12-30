@@ -171,3 +171,24 @@ test('republishing cannot silently strip existing Banking evidence', () => {
     assert.deepEqual(readDataset(dir).content.bankingV3Evidence,[]);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('Q2 delta preparation is read-only, base-bound and refuses conflicts or market closes', async () => {
+  const { prepareBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3Delta');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const base: DatasetContent = {...content, periods: [], bankingV3Evidence: []};
+  const evidence = {...content.bankingV3Evidence![0]!, input: {...input,
+    values: {...input.values, marketClose: null},
+    valuationProvenance: {...input.valuationProvenance, closeDate: null}}};
+  const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,
+    baseDatasetVersion:computeContentDigest(base), periods:content.periods, evidence:[evidence]};
+  const before = JSON.stringify(base);
+  const candidate = prepareBankingV3Delta(base, delta);
+  assert.equal(JSON.stringify(base), before);
+  assert.notEqual(candidate.baseDatasetVersion, candidate.candidateDatasetVersion);
+  assert.equal(candidate.content.bankingV3Evidence![0]!.input.values.marketClose, null);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, baseDatasetVersion:'sha256:wrong'}), /identity mismatch/);
+  assert.throws(()=>prepareBankingV3Delta(candidate.content, {...delta, baseDatasetVersion:candidate.candidateDatasetVersion}), /already exists/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,input:{...evidence.input,values:{...evidence.input.values,marketClose:1}}}]}), /market close/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!,period:{...content.periods[0]!.period,statementScope:'CONSOLIDATED'}}]}), /standalone/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,filingRef:'wrong'}]}), /bind uniquely/);
+});
