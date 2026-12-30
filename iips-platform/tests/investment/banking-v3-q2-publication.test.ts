@@ -101,6 +101,17 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
       assert.deepEqual(partialOut.evaluations[2]!.maskedCoreNpa,[{field:'gnpa',reason:'synthetic unresolved'},{field:'nnpa',reason:'synthetic unresolved'}]);
       assert.ok(partialOut.evaluations.filter((_,i)=>i!==2).every(e=>e.state==='COMPLETED'));
       assert.equal(readDataset(maskedDir).content.bankingV3Evidence![2]!.input.values.gnpa,null);
+      // Issuer-only evaluation does not promote staged securities. This is NOT a holding or
+      // portfolio resolution and does not replace identity coverage or security admission.
+      const stagedDir=join(root,'staged-dataset');
+      const stagedBase={...base,securities:base.securities.map(s=>({...s,status:'STAGED_NOT_ADMITTED',statusReason:'synthetic staged'}))} as unknown as DatasetContent;
+      writeDataset({dir:stagedDir,content:stagedBase,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:rights});
+      const stagedDelta={...maskedDelta,baseDatasetVersion:computeContentDigest(stagedBase)};
+      writeFileSync(deltaPath,JSON.stringify(stagedDelta));
+      const stagedOut=runBankingV3Q2Publication({datasetDir:stagedDir,deltaPath,recordPath,execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}) as {evaluations:{state:string;score?:number;valuation?:{state:string}}[]};
+      assert.deepEqual(stagedOut.evaluations.map(x=>x.state),['COMPLETED','COMPLETED','UNAVAILABLE','COMPLETED']);
+      for(const [index,row] of stagedOut.evaluations.entries()) if(index!==2) assert.equal(row.valuation?.state,'MASKED');
+      assert.ok(readDataset(stagedDir).content.securities.every(s=>String(s.status)==='STAGED_NOT_ADMITTED'));
       writeFileSync(deltaPath,JSON.stringify(delta));
       const out=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:true,asOf:'2026-12-01'}) as {state:string;backup:string;datasetVersion:string;executionDigest:string;evaluations:{state:string;verdict?:string;valuation?:{state:string};caveats?:string[]}[]};
       assert.equal(out.state,'PUBLISHED');assert.equal(out.datasetVersion,candidate.candidateDatasetVersion);

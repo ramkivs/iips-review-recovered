@@ -184,6 +184,17 @@ execution gate therefore refuses all writes until that is resolved; there is no 
 All four bank securities in the supplied base copy are `STAGED_NOT_ADMITTED`. Their status has
 not been changed and portfolio qualification may refuse them; no score is promised.
 
+A separate synthetic Q2 orchestration regression now exercises the **issuer-only** persisted V3
+route with all four dataset securities still `STAGED_NOT_ADMITTED`. It substitutes both the
+registered-decision check and the unconditional real-write gate in the test; the actual governed
+writer/reloader then leaves all four statuses unchanged. Three complete synthetic issuers return
+V3 results with valuation masked, while the synthetic SBI row with masked core NPAs is withheld.
+This proves that status promotion is not intrinsically required for that particular issuer-only
+synthetic evaluation. It is **not** proof that a staged holding can be resolved or assessed in a
+portfolio, does not establish identity/action coverage or an installed consumer pin, and does
+not authorize a write. The real source rows and exact decision remain unadmitted and no real
+score is implied.
+
 SBI's FY26 annual report is available on the separate `evidence/banking-ar-intake-raw` branch
 at `evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/SBIN_FY26_Annual_Report.pdf`.
 Physical p.243 explicitly labels FY26 “Gross NPA to Gross Advances” 1.49% and “Net NPA to Net
