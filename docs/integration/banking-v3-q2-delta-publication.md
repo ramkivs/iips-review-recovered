@@ -118,6 +118,14 @@ recovery markers. This improves in-process failure handling only: it is not cras
 coordination, a concurrency lock, an installed backup, or proof that all rollback paths work.
 The real Q2 publication gate remains closed.
 
+`bankingV3BackupVerification.ts` is a **read-only building block**, tested on synthetic
+fixtures, for comparing an existing dataset/identity pair with separately supplied copies.
+It checks both governed readers and complete file trees including auxiliary files, refuses
+links and overlapping directories, and repeats scans to detect some concurrent changes. It
+creates no copies, restores nothing, does not discover consumer pins, and cannot prove that
+consumers are stopped or that a backup will remain unchanged. It is not connected to the Q2
+publisher and is not permission to make or install a real backup.
+
 ## Read-only installed runtime inspection
 
 Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
