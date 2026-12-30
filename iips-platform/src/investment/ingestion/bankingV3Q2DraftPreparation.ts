@@ -1,0 +1,21 @@
+/** Read-only assembly of a four-bank Q2 delta draft from explicit operator-reviewed claims. */
+import type {ReadResult} from './writer';
+import {BANKING_V3_Q2_IDENTITIES} from './bankingV3IdentityReadiness';
+import {prepareBankingV3Delta,type BankingV3Delta} from './bankingV3Delta';
+import {bankingV3Q2PublicationGaps} from './bankingV3DeltaPublication';
+const keys=(x:unknown,allowed:readonly string[])=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===allowed.length&&Object.keys(x).every(k=>allowed.includes(k));
+/** Input contains period/evidence/definition claims, not a claimed base digest or decision. */
+export function prepareBankingV3Q2Draft(base:ReadResult,review:unknown){
+ if(!keys(review,['schema','periods','evidence','definitions']))throw new Error('Invalid Q2 review envelope');
+ const r=review as {schema:unknown;periods:BankingV3Delta['periods'];evidence:BankingV3Delta['evidence'];definitions:BankingV3Delta['definitions']};
+ if(r.schema!=='IIPS_BANKING_V3_Q2_SOURCE_REVIEW_V1'||!Array.isArray(r.periods)||!Array.isArray(r.evidence)||!Array.isArray(r.definitions))throw new Error('Invalid Q2 review envelope');
+ const definitionKeys=['issuerId','gnpaGrossAdvancesSourceRef','nnpaNetAdvancesSourceRef','nimBasisSourceRef','coverageSourceRef','coveragePercent','coverageBasis'];
+ if(r.definitions.some(d=>!keys(d,definitionKeys)))throw new Error('Invalid Q2 source-basis definition');
+ const delta:BankingV3Delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:base.manifest.datasetVersion,periods:r.periods,evidence:r.evidence,definitions:r.definitions};
+ const candidate=prepareBankingV3Delta(base.content,delta);
+ const expected=BANKING_V3_Q2_IDENTITIES.map(b=>b.issuerId),found=delta.evidence.map(row=>row.issuerId);
+ if(found.length!==expected.length||expected.some(id=>found.filter(value=>value===id).length!==1)||found.some(id=>!expected.includes(id as typeof expected[number])))throw new Error('Q2 review must contain exactly the four banking issuers');
+ const gaps=bankingV3Q2PublicationGaps(delta);if(gaps.length)throw new Error(`Q2 source review gaps:\n${gaps.join('\n')}`);
+ return {state:'DRAFT_NOT_AUTHORIZED_OR_PUBLISHED' as const,delta,candidateDatasetVersion:candidate.candidateDatasetVersion,
+  caveat:'Input values, scope, source captures and definitions are caller claims, not independently verified. This does not create an admission decision, change security statuses or publish a dataset.'};
+}

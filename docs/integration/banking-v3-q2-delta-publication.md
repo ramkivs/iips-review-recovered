@@ -33,6 +33,17 @@ computed by `bankingV3DeltaInput`; neither a hand-edited manifest nor an unrelat
 admits new inputs. Include real capture dates and `retrievedLater` flags, not guessed dates.
 The present SBI Q2 source review has not established both NPA denominators.
 
+`iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts` can assemble an
+**unauthorized draft** once reviewed claims exist. Its review JSON has exactly `schema`
+(`IIPS_BANKING_V3_Q2_SOURCE_REVIEW_V1`), `periods`, `evidence` and `definitions`; it derives
+the base identity from the verified dataset rather than accepting a hand-entered hash. It
+checks four issuer bindings, period and evidence structure, required core fields and captured
+basis references. By default it writes nothing; optional `--output` exclusively creates a new
+`banking-v3-q2fy27-delta.json` outside the dataset. This does not verify the actual source
+claims, create a decision, change staged security statuses or authorize publication. A real
+review file does not yet exist. Prepare the delta against the *resulting* governed dataset after
+security admission, not the earlier dataset: no silent rebasing is allowed.
+
 From the repository root on Windows, once those prerequisites exist and platform dependencies
 are installed:
 

@@ -6,6 +6,9 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
       - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
@@ -22,6 +25,9 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
       - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
@@ -57,6 +63,9 @@ jobs:
       - name: Synthetic backup and recovery CLI tests
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: Synthetic four-bank delta assembly fixtures
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts
       - name: Synthetic security proposal CLI fixture
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
