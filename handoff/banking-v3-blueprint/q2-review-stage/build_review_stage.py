@@ -50,11 +50,25 @@ def build():
                       else 'Reported source lead only; admission, capture chronology and applicable basis remain unestablished.')
             if bank == 'SBI' and field in ('gnpa','nnpa'):
                 reason = 'Standalone advances-based denominator unestablished; retain null with source reference.'
+            # Preserve the exported retrieval-tier assertions as claims only, without copying
+            # either an unverified close value or a purported historical possession fact.
+            retrieval_claims = []
+            for key in ('windows_quarter_date_reference_not_admitted','windows_ceiling_date_reference_not_admitted'):
+                claim = row.get(key)
+                if claim:
+                    metadata = claim.get('capture_metadata_claim') or {}
+                    retrieval_claims.append({'reference':key,'eventDateClaim':claim.get('event_date'),
+                                             'tierClaim':claim.get('tier_claim'),
+                                             'retrievedLaterClaim':claim.get('retrieved_later_claim'),
+                                             'retrievalDateClaim':claim.get('retrieval_date_claim'),
+                                             'captureTimestampClaim':metadata.get('captured_at_claim'),
+                                             'sourceFileClaim':metadata.get('original_name'),
+                                             'notAdmitted':True})
             rows.append({'issuer':bank,'quarter':'Q2FY27','periodEnd':'2026-09-30','field':field,
                          'reportedValueClaim':row['value_claim'],'admittedValue':None,'maskReason':reason,
                          'unitClaim':row['unit_claim'],'scopeClaim':row['scope_claim'],
                          'sourceRef':{'path':path,'physicalPage':row['physical_page'],'sha256':digest},
-                         'retrievedLater':None,'captureDate':None,
+                         'retrievedLater':None,'captureDate':None,'retrievalClaimsNotAdmitted':retrieval_claims,
                          'assessmentDecision':row['decision'],'openRequirements':row['open_requirements'],
                          'basisNote':NOTES.get((bank,field),row['source_basis_and_limitations'])})
     return {'schema':'IIPS_BANKING_Q2_REVIEW_LEADS_NOT_A_DELTA_V1',

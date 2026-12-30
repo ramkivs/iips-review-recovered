@@ -24,3 +24,8 @@ python -m unittest discover -s .\handoff\banking-v3-blueprint\q2-review-stage -p
 
 The first command prints JSON and writes no files. An actual publisher draft requires
 resolved source/capture and authorization evidence; this ledger cannot stand in for it.
+
+The market rows separately preserve exported `retrieved_later` tier and capture-date *claims*,
+labelled not admitted, without copying an unverified close into the ledger. Some dates are after
+the review date and cannot establish past capture. These claims are distinct from the still-null
+verified `retrievedLater` and capture date; see the original assessment for full custody context.

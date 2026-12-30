@@ -21,6 +21,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -49,6 +50,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -76,6 +78,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -104,6 +107,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "LOCAL_SOURCE_BYTES_NOT_MATCHED",
@@ -133,6 +137,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -161,6 +166,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -189,6 +195,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -217,6 +224,28 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [
+        {
+          "reference": "windows_quarter_date_reference_not_admitted",
+          "eventDateClaim": "2026-09-30",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T17:08:19Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV",
+          "notAdmitted": true
+        },
+        {
+          "reference": "windows_ceiling_date_reference_not_admitted",
+          "eventDateClaim": "2026-12-24",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T08:12:05Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+          "notAdmitted": true
+        }
+      ],
       "assessmentDecision": "UNADMITTED_CLOSE_REFERENCE_ONLY",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -250,6 +279,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -278,6 +308,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -306,6 +337,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -334,6 +366,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -362,6 +395,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -390,6 +424,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -417,6 +452,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -445,6 +481,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -473,6 +510,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -501,6 +539,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -527,6 +566,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -555,6 +595,28 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [
+        {
+          "reference": "windows_quarter_date_reference_not_admitted",
+          "eventDateClaim": "2026-09-30",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T17:08:19Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV",
+          "notAdmitted": true
+        },
+        {
+          "reference": "windows_ceiling_date_reference_not_admitted",
+          "eventDateClaim": "2026-12-24",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T08:12:05Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+          "notAdmitted": true
+        }
+      ],
       "assessmentDecision": "UNADMITTED_CLOSE_REFERENCE_ONLY",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -588,6 +650,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -616,6 +679,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "LOCAL_BYTES_TO_EXCHANGE_FILING_JOIN_NOT_VERIFIED",
@@ -642,6 +706,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -670,6 +735,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -698,6 +764,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "AMBIGUOUS_NOT_ADMITTED",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -728,6 +795,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -756,6 +824,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -784,6 +853,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -812,6 +882,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -840,6 +911,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -868,6 +940,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -896,6 +969,28 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [
+        {
+          "reference": "windows_quarter_date_reference_not_admitted",
+          "eventDateClaim": "2026-09-30",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T17:08:19Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV",
+          "notAdmitted": true
+        },
+        {
+          "reference": "windows_ceiling_date_reference_not_admitted",
+          "eventDateClaim": "2026-12-24",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T08:12:05Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+          "notAdmitted": true
+        }
+      ],
       "assessmentDecision": "UNADMITTED_CLOSE_REFERENCE_ONLY",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -929,6 +1024,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -957,6 +1053,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -985,6 +1082,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1013,6 +1111,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "BASIS_COMPARABILITY_NOT_ADJUDICATED",
@@ -1040,6 +1139,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "AMBIGUOUS_NOT_ADMITTED",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -1070,6 +1170,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1098,6 +1199,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1126,6 +1228,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1154,6 +1257,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1182,6 +1286,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1210,6 +1315,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1238,6 +1344,28 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [
+        {
+          "reference": "windows_quarter_date_reference_not_admitted",
+          "eventDateClaim": "2026-09-30",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T17:08:19Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20260930_F_0000.CSV",
+          "notAdmitted": true
+        },
+        {
+          "reference": "windows_ceiling_date_reference_not_admitted",
+          "eventDateClaim": "2026-12-24",
+          "tierClaim": "retrieved_later",
+          "retrievedLaterClaim": true,
+          "retrievalDateClaim": "2026-12-26",
+          "captureTimestampClaim": "2026-12-26T08:12:05Z",
+          "sourceFileClaim": "BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+          "notAdmitted": true
+        }
+      ],
       "assessmentDecision": "UNADMITTED_CLOSE_REFERENCE_ONLY",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",
@@ -1271,6 +1399,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1299,6 +1428,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1327,6 +1457,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "EVIDENCE_INCOMPLETE_NOT_ADMITTED",
       "openRequirements": [
         "SCOPE_NOT_VERIFIED",
@@ -1355,6 +1486,7 @@
       },
       "retrievedLater": null,
       "captureDate": null,
+      "retrievalClaimsNotAdmitted": [],
       "assessmentDecision": "AMBIGUOUS_NOT_ADMITTED",
       "openRequirements": [
         "VALUE_OR_PERIOD_AMBIGUOUS_OR_MISSING",

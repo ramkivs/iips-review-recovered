@@ -22,6 +22,8 @@ class ReviewStageTest(unittest.TestCase):
                 self.assertTrue(row['sourceRef']['path'])
             if row['field']=='marketClose':
                 self.assertIsNone(row['reportedValueClaim'])
+                self.assertTrue(row['retrievalClaimsNotAdmitted'])
+                self.assertTrue(all(c['notAdmitted'] and c['retrievedLaterClaim'] for c in row['retrievalClaimsNotAdmitted']))
 
     def test_changed_assessment_digest_is_refused(self):
         source=json.loads(review.ASSESSMENT.read_text(encoding='utf-8'))
