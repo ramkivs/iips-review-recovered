@@ -31,15 +31,51 @@ coverage when the original report has no separate population, reloads the datase
 the persisted owner-locked V3 route once per bank. Evaluation refusals remain refusals: V1 is
 never substituted. Valuation remains masked without an eligible post-publication close.
 
-The output identifies the backup. To roll back, stop dataset consumers and writers, preserve the
-current dataset directory under a different name, and restore the verified backup to the original
-`dataset` path. Verify the restored dataset with the existing dataset-verification tooling before
-restarting consumers. Do not copy files piecemeal or hand-edit digests.
+The current disabled publisher describes a **dataset-only** backup. Its rollback text is not a
+complete identity, dataset and consumer-pin recovery procedure. Do not use it as a production
+runbook or restart consumers based on dataset verification alone. A coordinated backup, trusted
+receipt, restore and verification process for every affected component remains to be established.
+Do not copy files piecemeal or hand-edit digests.
 
 The test suite exercises the actual writer, reader, backup, reload and V3 evaluations with synthetic
 fixtures while replacing both the admission boundary and the execution-disabled identity gate in that orchestration test. Separate authorization
 tests check the real closed registry and rejection of unadmitted bytes. This is not an end-to-end
 admission test of the real four-bank delta.
+
+## Remaining end-to-end blockers
+
+The earlier safety tooling and synthetic tests are preparation, not evidence that deployment is
+near completion. The work remaining includes:
+
+1. **Q2 source and admission:** assemble real four-bank evidence with verified period, scope,
+   definitions, publication and capture chronology, including SBI's standalone NPA denominator
+   basis. Construct and register a decision for the actual exact delta bytes; no such delta or
+   decision currently exists. The 48 review rows are withheld or otherwise not admitted, not a
+   finding that every lead is factually wrong.
+2. **Two distinct identity states:** establish admissible four-bank identity records and listing/
+   corporate-action evidence for the requested as-of. Separately establish whether and how the
+   installed dataset's four `STAGED_NOT_ADMITTED` securities can be governed into an assessable
+   state. The current evidence-only Q2 delta **cannot change security records**; it preserves
+   them and rejects a `securities` field. Successful identity-roster provisioning alone would
+   not change dataset security statuses. No status promotion is authorized by this document.
+3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
+   current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
+   `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or
+   treat a type annotation as an admission decision. Regression tests model the observed value;
+   a separately reviewed compatible lifecycle path is still required.
+4. **Consumer compatibility and recovery:** identify actual deployed consumers and any external
+   pins, and implement and test coordinated identity/dataset/pin update and restoration with
+   protected backup receipt custody. The current paired receipt verifier and rollback exercises
+   are read-only or synthetic; no production cross-resource transaction is established.
+5. **Real preflight and execution:** only after those prerequisites exist, run the governed dry
+   run against the installed dataset, verify an immediate backup, then use the approved writer
+   and report persisted V3 outcomes. A dry run currently requires the actual admitted delta and
+   decision; there is no ready-to-run package today.
+
+Missing post-publication closes remain masked, so valuation is not expected to be populated from
+this Q2 delta. A non-assessable dataset security also masks price-bound V3 valuation, even if a
+matching price were later present. An issuer-only V3 execution can still have non-valuation
+pillars; this is not a promise of a score or permission to bypass identity for portfolio execution.
 
 ## Source-review findings (not admitted)
 

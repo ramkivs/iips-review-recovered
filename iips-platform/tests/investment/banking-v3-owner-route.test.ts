@@ -194,6 +194,33 @@ test('Q2 delta preparation is read-only, base-bound and refuses conflicts or mar
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!, values:{NET_PROFIT:{presence:'PRESENT',value:1} as never}}]}), /cannot add statement/);
 });
 
+test('evidence-only Q2 delta preserves security status and cannot promote a security', async () => {
+  const { prepareBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3Delta');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const evidence={...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},
+    valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+  // The supplied runtime uses STAGED_NOT_ADMITTED even though InstrumentStatus does not list it.
+  // The cast models observed input for a regression; it does not endorse or normalize that schema mismatch.
+  for(const status of ['OUT_OF_SCOPE','STAGED_NOT_ADMITTED']) {
+    const staged={...content,periods:[],bankingV3Evidence:[],
+      securities:content.securities.map(s=>({...s,status,statusReason:'synthetic test'}))} as DatasetContent;
+    const delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,baseDatasetVersion:computeContentDigest(staged),periods:content.periods,evidence:[evidence]};
+    const candidate=prepareBankingV3Delta(staged,delta);
+    assert.deepEqual(candidate.content.securities,staged.securities);
+    assert.equal(candidate.content.securities[0]!.status,status);
+    assert.throws(()=>prepareBankingV3Delta(staged,{...delta,securities:content.securities}),/Unknown delta field/);
+  }
+});
+
+test('a non-assessable dataset security masks V3 valuation despite a matching synthetic close', () => {
+  for(const status of ['OUT_OF_SCOPE','STAGED_NOT_ADMITTED']) {
+    const staged={...content,securities:content.securities.map(s=>({...s,status,statusReason:'synthetic test'}))} as DatasetContent;
+    const out=run(staged);assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+    const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.valuation.state,'MASKED');assert.equal(details.pillars.valuation,null);
+  }
+});
+
 test('delta provenance is computed from exact bytes, not a filename or caller claim', async () => {
   const { bankingV3DeltaInput } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
   const a = bankingV3DeltaInput('/tmp/source/banking-v3-q2fy27-delta.json', Buffer.from('{"a":1}'), [ISSUER]);
