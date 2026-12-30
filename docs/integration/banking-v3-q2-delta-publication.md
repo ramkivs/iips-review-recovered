@@ -1,6 +1,24 @@
 # Banking V3 Q2 FY27 local delta publication
 
 This is an owner-asserted, local-personal-use path. It is not independent financial validation.
+
+## Owner's instruction and its scope
+
+The owner has instructed the agent to move forward for a **single-user application, with no
+production deployment or distribution**. Treat this as permission to continue preparing and,
+when the other prerequisites have actually been satisfied, carry out the requested local
+workflow. This statement does not claim redistribution rights, authenticate third-party data,
+verify issuer identity or action coverage, or supply missing financial facts. It is not itself a
+registered, exact-byte input decision and does not identify a security proposal or Q2 delta by
+content. Do not use it as an authorization registry entry or manufacture such a decision before
+the actual proposal and source-backed delta exist. The owner-locked result remains a previously
+unverified engineering calibration, not financial validation or certification.
+
+The owner has also specified a dry run, a backup immediately before any real write, the governed
+writer and compatible identity/pin handling, no manual hashes, no A13 or scoring changes and no
+V1 fallback. Single-user scope does not make the separate on-disk publications atomic or prove
+which consumer pins are installed. The execution-disabled gate remains in place until the actual
+identity, authorization, coordinated update and recovery prerequisites below are established.
 The old dataset and its authorization references remain intact. The delta must name the exact
 base dataset identity and bind four standalone discrete Q2 periods to four evidence rows.
 The delta may not contain statement observations or a market close. NPA and NIM definitions,
