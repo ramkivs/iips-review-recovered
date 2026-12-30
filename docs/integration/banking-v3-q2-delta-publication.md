@@ -495,3 +495,14 @@ a recognized route can return an owner/dataset/import error, but does not intent
 404. The listener, local proxy behavior and loaded process generation therefore require further
 inspection. Do not infer from this single result that the installed source is wrong, restart a
 service, or bypass the publication gate.
+
+The operator subsequently reported a service restart and HTTP 200 from the Banking V3
+issuer-list endpoint. The response reported four banking issuers and the same governed dataset
+version as the earlier Windows dataset inspection. This supports that the restarted endpoint
+read the inspected snapshot for that request; it does not prove other consumer pins, action
+coverage, admission, or a coordinated live update. No Q2 write or score was performed.
+
+A new review-only, reproducible 48-row staging ledger is at
+`handoff/banking-v3-blueprint/q2-review-stage/review-leads.json`. It preserves source leads,
+locators and open requirements but leaves every admitted value, unestablished capture date and
+`retrievedLater` flag null. It is intentionally not a delta or publisher input.
