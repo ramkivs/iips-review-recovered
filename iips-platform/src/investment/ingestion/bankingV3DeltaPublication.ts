@@ -101,6 +101,23 @@ export function prepareBankingV3Q2Publication(
 }
 
 
+/** Read-only timing disclosure, not independent publication or possession verification.
+ * `retrievedLater` is preserved as supplied; it is not recomputed for a different as-of. */
+export function inspectBankingV3CaptureTiming(delta:BankingV3Delta,asOf:string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || !Number.isFinite(Date.parse(asOf)) || new Date(asOf).toISOString().slice(0,10)!==asOf) throw new Error('asOf must be a real YYYY-MM-DD date');
+  const issuers=delta.evidence.map(row=>{
+    const period=delta.periods.find(p=>p.issuerId===row.issuerId);
+    const captures=row.input.sourceCaptures.map(c=>{
+      const date=c.capturePrecision==='TIMESTAMP'?c.captureTimestamp!.slice(0,10):c.captureDate;
+      return {sourceRef:c.sourceRef,capturePrecision:c.capturePrecision,captureDate:date,retrievedLater:c.retrievedLater,
+        relation:date===null?'UNKNOWN' as const:date>asOf?'CLAIMED_AFTER_AS_OF' as const:date===asOf?'CLAIMED_ON_AS_OF_DATE' as const:'CLAIMED_BEFORE_AS_OF' as const};
+    });
+    return {issuerId:row.issuerId,filingDateClaim:period?.filedAt??null,captures};
+  });
+  return {state:'TIMING_CLAIMS_NOT_INDEPENDENTLY_VERIFIED' as const,asOf,issuers,
+    caveat:'Capture and filing dates are claims, not authentication or proof of historical possession. Date-only comparisons do not establish time of day or timezone. Retrieved-later flags are preserved, not reinterpreted; a later capture cannot establish earlier possession.'};
+}
+
 export interface BankingV3Q2PublicationOptions {
   readonly datasetDir: string;
   readonly deltaPath: string;
@@ -162,6 +179,7 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
     : {state:'IDENTITY_UNAVAILABLE' as const,issueCodes:[...new Set(identity.issues.map(i=>i.code))].sort()};
   const preview = {baseDatasetVersion:base.manifest.datasetVersion,candidateDatasetVersion:candidate.candidateDatasetVersion,
     deltaInputDigest:candidate.deltaInput.inputDigest,periods:delta.periods,evidence:delta.evidence,definitions:delta.definitions,identityObservation,
+    captureTiming:inspectBankingV3CaptureTiming(delta,options.asOf),
     maskedSbiNpaPolicy:options.allowMaskedSbiNpa===true?'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED':'STRICT_REQUIRED'};
   if (!options.execute) return {state:'DRY_RUN',preview,backup:null};
 

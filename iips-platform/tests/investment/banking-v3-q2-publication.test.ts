@@ -61,7 +61,8 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
       assert.deepEqual(readdirSync(root).filter(s=>s.startsWith('dataset-backup-')),[]);
       assert.ok(before.equals(readFileSync(join(dir,'manifest.json'))));
       writeFileSync(deltaPath,JSON.stringify(delta));
-      const dry=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:false,asOf:'2026-12-01'}) as {state:string;backup:null;preview:{identityObservation:{state:string}}};
+      const dry=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:false,asOf:'2026-12-01'}) as {state:string;backup:null;preview:{identityObservation:{state:string};captureTiming:{state:string;issuers:unknown[]}}};
+      assert.equal(dry.preview.captureTiming.state,'TIMING_CLAIMS_NOT_INDEPENDENTLY_VERIFIED');assert.equal(dry.preview.captureTiming.issuers.length,4);
       assert.equal(dry.preview.identityObservation.state,'IDENTITY_UNAVAILABLE');
       assert.equal(dry.state,'DRY_RUN');assert.equal(dry.backup,null);assert.ok(before.equals(readFileSync(join(dir,'manifest.json'))));
       assert.deepEqual(readdirSync(root).filter(s=>s.startsWith('dataset-backup-')),[]);
@@ -158,4 +159,16 @@ test('real publication gate refuses execute before reading or writing any path',
     assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}), /execution disabled.*identity\/dataset-pin/);
     assert.deepEqual(readdirSync(root), []);
   } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+test('capture timing reports claims without changing retrieved-later or proving possession',async()=>{
+  const {inspectBankingV3CaptureTiming}=await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+  const make=(captureDate:string,retrievedLater:boolean)=>({sourceRef:`synthetic-${captureDate}`,capturePrecision:'DATE' as const,captureTimestamp:null,captureDate,retrievedLater});
+  const delta={periods:[{issuerId:'synthetic',filedAt:'2026-10-17'}],evidence:[{issuerId:'synthetic',input:{sourceCaptures:[make('2026-12-12',true),make('2026-12-13',false),make('2026-12-24',true)]}}]} as unknown as BankingV3Delta;
+  const result=inspectBankingV3CaptureTiming(delta,'2026-12-13');
+  assert.equal(result.state,'TIMING_CLAIMS_NOT_INDEPENDENTLY_VERIFIED');
+  assert.deepEqual(result.issuers[0]!.captures.map(c=>c.relation),['CLAIMED_BEFORE_AS_OF','CLAIMED_ON_AS_OF_DATE','CLAIMED_AFTER_AS_OF']);
+  assert.deepEqual(result.issuers[0]!.captures.map(c=>c.retrievedLater),[true,false,true]);
+  assert.match(result.caveat,/not authentication or proof of historical possession/);
+  assert.throws(()=>inspectBankingV3CaptureTiming(delta,'2026-02-30'),/real YYYY-MM-DD/);
 });

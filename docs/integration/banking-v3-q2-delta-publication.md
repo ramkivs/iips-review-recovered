@@ -549,3 +549,10 @@ resulting input set and states its dataset identity. The fixture's union is not 
 it does not register or authorize the Q2 delta. A real Q2 decision must name the exact bytes and
 comply with all existing citation, ordering and stated-dataset rules. No hash should be entered by
 hand or changed to evade a decision.
+
+Publication dry-run output also reports each issuer's filing-date claim and the relation of each
+capture-date claim to `asOf`, preserving the supplied `retrievedLater` flag. This is a timing
+**disclosure**, not a new publication, authenticity, timezone, or possession check; an
+as-of date is not an intraday timestamp. The existing qualification path checks the filing date
+against the evaluation date, but does not independently authenticate capture dates or prove that
+sources captured later were possessed earlier. This report does not open the real-write gate.
