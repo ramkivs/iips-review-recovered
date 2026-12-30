@@ -92,21 +92,21 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
     assert.equal(getEngineEntryByVersion(expected.engineId, '3.0.0')?.engineId, expected.engineId);
   }
-  assert.equal(CERTIFIED_ENGINES_V3.length, 12, 'three pre-existing v3 entries + four Wave-3 entries + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 13, 'three pre-existing v3 entries + four Wave-3 entries + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(
     CERTIFIED_ENGINES_V3.filter((e) => e.verificationStatus === 'CERTIFIED').length,
     0,
     'CERTIFIED needs a PA act — out of scope',
   );
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 4, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01)');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 5, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01)');
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 12);
-  assert.equal(list.provenance.certifiedCount, 12);
+  assert.equal(list.engines.length, 13);
+  assert.equal(list.provenance.certifiedCount, 13);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
   for (const expected of WAVE3) {
     const listed = list.engines.find((e) => e.engineId === expected.engineId);
@@ -308,15 +308,9 @@ test("execute '3.0': typed top-level guard fields merge into the v3 dispatch inp
   assert.deepEqual(res.omittedPillars, ['growth']);
 });
 
-test("execute '3.0' on a v1-only / non-v3 engine is 422 — no silent v3 routing for unregistered sectors", () => {
-  for (const engineId of ['sector.banking']) {
-    assert.throws(
-      () => adapter.execute({ apiVersion: '3.0', engineId, requestId: 'x', inputs: {} }),
-      (e: unknown) =>
-        e instanceof ApiValidationError && e.status === 422 && /unsupported-api-version: 3\.0/.test(e.message),
-      `${engineId} refuses apiVersion 3.0`,
-    );
-  }
+test('Banking V3 missing evidence fails without falling back', () => {
+  const r = adapter.execute({apiVersion:'3.0',engineId:'sector.banking',requestId:'x',inputs:{}});
+  assert.equal(r.state,'FAILED'); assert.equal(r.engineVersion,'3.0.0');
 });
 
 test('Wave-3 engines are factored: no factory-missing on the v3 route', () => {

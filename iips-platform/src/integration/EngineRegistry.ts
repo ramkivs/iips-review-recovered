@@ -535,7 +535,7 @@ export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
   readonly calibrationVersion: '3.0.0' | '3.1.0';
   readonly verificationStatus: EngineV2VerificationStatus;
-  readonly verificationGate: 'PA-W11-VER-01';
+  readonly verificationGate: 'PA-W11-VER-01' | 'OWNER_LOCKED_V3';
   readonly frozenBaseline: string;
   readonly liveQualificationAllowed: boolean;
   /** `W-R5` opt-in routing, gated per entry. False on the nine entries the lean v3.0.0 certification
@@ -545,6 +545,16 @@ export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
 }
 
 export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
+  {
+    engineId: 'sector.banking', ies: 'IES-006', iesTitle: 'Banking Sector Engine', sectorFamily: 'Banking',
+    engineVersion: '3.0.0', secVersion: '1.0', semcVersion: '1.0',
+    calibrationProfile: 'OWNER_LOCKED_V3', calibrationVersion: '3.0.0',
+    contractVersion: 'Banking V3 owner-locked composite', capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8, freezeManifest: 'Owner-authorized engineering calibration; not a formal freeze manifest',
+    readinessCertificate: 'Owner-locked, previously unverified engineering calibration; not independent validation or formal certification',
+    verificationStatus: 'VERIFIED', verificationGate: 'OWNER_LOCKED_V3',
+    frozenBaseline: 'Owner-locked V3; frozen V1 remains separate', liveQualificationAllowed: true, routingEligible: true,
+  },
   {
     engineId: 'sector.hospitality',
     ies: 'IES-010',

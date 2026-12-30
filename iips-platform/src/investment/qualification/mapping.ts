@@ -3860,7 +3860,26 @@ const NOT_ASSET_MANAGERS = [
 const HOSPITALS = ['hospitals', 'hospital', 'hospital-networks', 'acute-care', 'healthcare-providers', 'clinics', 'single-specialty-hospitals'];
 const NOT_HOSPITALS = ['pharma', 'pharmaceuticals', 'branded-pharma', 'pharma-branded', 'api', 'api-cdmo', 'cdmo', 'crams', 'diagnostics', 'diagnostic-labs'];
 
+// A single versioned envelope preserves the twelve cell masks and provenance through
+// the existing scalar-only execution-plan boundary. V1 declarations stay untouched.
+const BANKING_FIELDS_V3: readonly FieldDeclaration[] = [{
+  field: 'bankingV3Evidence', label: 'Banking V3 standalone quarter evidence', type: 'string',
+  optional: false, requirement: 'REQUIRED', status: 'MAPPED',
+  meaning: 'Issuer, quarter, twelve cells, mask reasons, NIM basis, captures and valuation provenance.',
+  engineUnit: 'JSON', currency: null, scale: 'unscaled owner-declared evidence', sourceUnit: 'JSON',
+  calibration: 'OWNER_LOCKED_V3: owner-locked, previously unverified engineering calibration; no independent validation or formal certification.',
+  source: {kind:'BANKING_V3_EVIDENCE'}, evidenceSource: 'DatasetContent.bankingV3Evidence, bound to issuer, standalone quarter and filing',
+  transformation: 'Validate and serialize the selected owner-declared evidence; no inferred values.',
+  period: 'Selected quarter at its standalone period end', scope: 'STANDALONE only',
+  basis: 'Issuer-reported standalone, caller-declared and not independently verified',
+  confidence: 'Caller declaration only; not independently validated.',
+  missing: 'Missing, ambiguous or invalid evidence blocks execution.',
+  zero: 'Values are interpreted by the owner-locked scorer; missing is never zero.',
+  invalid: 'Refuse malformed or mismatched records and do not fall back to V1.',
+}];
+
 const FIELDS_V3 = {
+  'sector.banking': BANKING_FIELDS_V3,
   'sector.insurance': fieldsV3(INSURANCE_FIELDS, {
     change: {
       'IM-001': { applicability: naFor(LIFE_INSURERS, NON_LIFE_INSURERS, 'A life insurer publishes no combined ratio. A published one still resolves.', true) },
@@ -3998,6 +4017,7 @@ export const TRACKED_ENGINE_PROFILES_V3: readonly EngineQualificationProfile[] =
       ies: entry.ies,
       engineVersion: entry.engineVersion,
       calibrationVersion: entry.calibrationProfile,
+      ...(entry.engineId === 'sector.banking' ? {declaredIn:'iips-platform/src/sector-engines/banking/v3/BankingV3OwnerLocked.ts'} : {}),
       fields: Object.freeze(fields.map((declaration) => materialize(entry.engineId, entry.engineVersion, declaration))),
     });
   }),
