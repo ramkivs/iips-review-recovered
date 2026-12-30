@@ -154,6 +154,21 @@ but the Q2 table does not itself label either denominator or confirm the basis s
 No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
 existing annual-intake manifest hash; that match alone is not independent authentication of origin.
 
+**Remediation:** obtain an issuer or exchange filing explicitly defining both September 2026
+standalone denominators, retain its real retrieval date and exact source reference, and review it
+against the same standalone quarter before filling either field. A November 3 [ETV Bharat
+report](https://www.etvbharat.com/en/business/sbi-second-quarter-profit-jumps-14-per-cent-to-rs-23038-crore-enn26110303859)
+independently describes GNPA as 1.39% of gross advances, but describes the NNPA denominator only
+as “advances”. A separate November 3 [Hindu BusinessLine report](https://www.thehindubusinessline.com/money-and-banking/sbi-reports-14-increase-in-q2fy27-standalone-net-profit-at-23038-cr/article71660139.ece)
+explicitly describes 1.39% of gross advances and 0.36% of net advances alongside standalone
+results. This is a stronger secondary corroboration, but its basis is not attributed to an
+identifiable primary filing page; it must not be represented as primary issuer evidence or
+admitted without the source and chronology review. If the basis cannot be established,
+leave the relevant cells explicitly masked: the locked scorer withholds the composite when GNPA
+or NNPA is absent, rather than fabricating a score. A synthetic regression tests that outcome.
+This does not itself authorize a partial Q2 publication: the current publication preflight
+requires those core fields and remains fail-closed.
+
 ### Additional Q2 source leads (review only)
 
 SBI's [September 2026 Pillar 3 disclosure](https://sbi.bank.in/documents/17826/34672/03112026_FINAL+P3D-DFs+SEPT+2026+DTD+03112026.pdf/9b5820ae-4ee2-ae35-71b3-38c7274a8ec4?download=true&t=1793704099625&version=1.0), printed p.22, explicitly labels 1.39% gross NPAs to gross advances and 0.36% net NPAs to net advances. However, it is **consolidated** regulatory scope, excluding insurance entities, joint ventures and non-financial entities, and reports gross NPAs of ₹74,049.42 crore and net NPAs of ₹18,790.11 crore. These differ from the supplied standalone results. Matching rounded ratios do not establish standalone denominators. This web-extracted lead is not a locally captured, authenticated filing attachment, and the standalone Q2 basis remains unresolved.

@@ -300,3 +300,20 @@ test('four-bank publication preflight reports missing issuers before any write',
     const {readdirSync}=await import('node:fs'); assert.deepEqual(readdirSync(root),['dataset']);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('SBI Q2 missing NPA denominator evidence is withheld rather than scored or replaced', () => {
+  // Synthetic values test the locked policy; these are not SBI financial evidence.
+  const sbi:BankingOwnerLockedInput={...input,issuer:'SBI',nimBasis:'WHOLE_BANK',
+    values:{...input.values,gnpa:null,nnpa:null,marketClose:null},
+    maskReasons:{gnpa:'standalone gross-advances basis not established',nnpa:'standalone net-advances basis not established'},
+    valuationProvenance:{...input.valuationProvenance,closeDate:null}};
+  const result=scoreBankingOwnerLocked(sbi);
+  assert.equal(result.state,'WITHHELD');
+  assert.equal(result.composite,null);
+  assert.equal(result.valuation.state,'MASKED');
+  assert.deepEqual(result.maskedCells.filter(c=>c.field==='gnpa'||c.field==='nnpa').map(c=>c.field).sort(),['gnpa','nnpa']);
+  assert.ok(!result.caveats.includes('SBI_Q3_NIM_1BP_FLAG'));
+  const complete=scoreBankingOwnerLocked({...sbi,values:{...sbi.values,gnpa:1,nnpa:0.5},maskReasons:{}});
+  assert.equal(complete.state,'COMPLETED');
+  assert.equal(complete.valuation.state,'MASKED');
+});
