@@ -5,6 +5,10 @@ import { EngineApiAdapter } from '../../src/integration/EngineApiAdapter';
 import { scoreBankingOwnerLocked, type BankingOwnerLockedInput } from '../../src/sector-engines/banking/v3/BankingV3OwnerLocked';
 import type { DatasetContent } from '../../src/investment/fundamentals/types';
 import { issuer, period } from './w10Fixtures';
+import { writeDataset } from '../../src/investment/ingestion/writer';
+import { mkdtempSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 const ISSUER='synthetic-banking-issuer', SECURITY='synthetic-banking-security';
 const input: BankingOwnerLockedInput = {
   issuer:'HDFC_Bank',quarter:'Q2FY27',values:{roa:1.5,roe:15,nim:3,casa:30,gnpa:1,nnpa:0.5,cet1:15,car:20,growth:10,efficiency:40,bookValuePerShare:100,marketClose:200},
@@ -111,4 +115,16 @@ test('ambiguous issuer share classes mask valuation', () => {
   assert.equal(out.refusal,null,JSON.stringify(out.refusal));
   const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
   assert.equal(details.valuation.state,'MASKED');
+});
+
+
+test('dataset publisher refuses Banking V3 evidence instead of silently dropping it', () => {
+  const root = mkdtempSync(join(tmpdir(), 'banking-v3-write-'));
+  const dir = join(root, 'dataset');
+  try {
+    for (const data of [content, {...content, bankingV3Evidence: []}]) {
+      assert.throws(() => writeDataset({dir, content:data, provider:'synthetic', licence:'synthetic', now:'2026-10-20T00:00:00Z', importRunId:'synthetic'}), /Banking V3 evidence cannot be published/);
+      assert.equal(existsSync(dir), false);
+    }
+  } finally { rmSync(root, {recursive:true, force:true}); }
 });

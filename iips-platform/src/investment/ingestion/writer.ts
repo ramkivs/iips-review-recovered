@@ -419,6 +419,12 @@ function publishStagedDataset(
 }
 
 export function writeDataset(options: WriteOptions): WriteResult {
+  // The current on-disk schema has no governed Banking V3 evidence member.
+  // Reject it before staging rather than silently publishing a dataset that
+  // drops issuer-bound evidence and cannot reproduce the caller's evaluation.
+  if (options.content.bankingV3Evidence !== undefined) {
+    throw new Error('Banking V3 evidence cannot be published by this dataset schema');
+  }
   const dir = resolve(options.dir);
   const fault = options.faultInjection;
 
