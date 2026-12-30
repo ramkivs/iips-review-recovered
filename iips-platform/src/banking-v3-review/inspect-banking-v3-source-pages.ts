@@ -2,9 +2,9 @@
 /** Read-only physical PDF page locator check, never an authorization. */
 import {lstatSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {readDataset} from '../ingestion/writer';
-import {prepareBankingV3Delta,type BankingV3Delta} from '../ingestion/bankingV3Delta';
-import {inspectBankingV3SourcePages} from '../ingestion/bankingV3SourcePages';
+import {readDataset} from '../investment/ingestion/writer';
+import {prepareBankingV3Delta,type BankingV3Delta} from '../investment/ingestion/bankingV3Delta';
+import {inspectBankingV3SourcePages} from './bankingV3SourcePages';
 export async function inspectSourcePagesFromArgs(argv:readonly string[]){
  const keys=['--dataset','--delta','--source-root','--as-of'];
  if(argv.length!==keys.length*2)throw new Error('Four named arguments are required');

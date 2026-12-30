@@ -575,7 +575,7 @@ write or run a score. A change in JSON whitespace changes the input digest, even
 content is unchanged. These outputs must not be copied into configuration manually: any eventual
 admission and compatible pin update must use their governed paths and the actual current bytes.
 
-`iips-platform/src/investment/cli/inspect-banking-v3-source-pages.ts` adds a separate physical
+`iips-platform/src/banking-v3-review/inspect-banking-v3-source-pages.ts` adds a separate physical
 page-existence check using the existing `pdf-lib` dependency after the source-byte checks. It
 rechecks the bytes before parsing each distinct PDF. Page existence is not field, row, column,
 scope, unit, publication, capture-time or publisher verification; neither this inspector nor

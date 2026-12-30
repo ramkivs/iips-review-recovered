@@ -3,8 +3,8 @@ import {createHash} from 'node:crypto';
 import {lstatSync,readFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {PDFDocument} from 'pdf-lib';
-import type {BankingV3Delta} from './bankingV3Delta';
-import {inspectBankingV3SourceCustody} from './bankingV3SourceCustody';
+import type {BankingV3Delta} from '../investment/ingestion/bankingV3Delta';
+import {inspectBankingV3SourceCustody} from '../investment/ingestion/bankingV3SourceCustody';
 
 /** Validate file bytes, parse each unique PDF once and check each physical page locator. */
 export async function inspectBankingV3SourcePages(delta:BankingV3Delta,sourceRoot:string,asOf:string){

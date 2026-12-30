@@ -5,7 +5,7 @@ import {mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {PDFDocument} from 'pdf-lib';
-import {inspectBankingV3SourcePages} from '../../src/investment/ingestion/bankingV3SourcePages';
+import {inspectBankingV3SourcePages} from '../../src/banking-v3-review/bankingV3SourcePages';
 import type {BankingV3Delta} from '../../src/investment/ingestion/bankingV3Delta';
 
 async function fixture(){
