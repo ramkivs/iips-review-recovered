@@ -124,14 +124,22 @@ It checks both governed readers and complete file trees including auxiliary file
 links and overlapping directories, and repeats scans to detect some concurrent changes. It
 creates no copies, restores nothing, does not discover consumer pins, and cannot prove that
 consumers are stopped or that a backup will remain unchanged. It is not connected to the Q2
-publisher and is not permission to make or install a real backup.
+publisher and is not permission to make or install a real backup. A matching comparison now
+returns a machine-generated receipt of the two complete trees. A second read-only function can
+compare the saved trees with that receipt after the live trees have changed; tests include valid
+but substituted governed files and changed auxiliary files. No digest needs manual entry. **The
+receipt is not signed or self-authenticating:** a substituted receipt and backup can match.
+Independent receipt custody and verification, retention of pin configuration, stopped consumers,
+Windows deployment and restore orchestration remain unimplemented. Neither function is connected
+to real Q2 publication.
 
 A separate **synthetic-only** test rehearses identity publication, dataset publication and a
 made-up consumer pin in a disposable temporary directory, followed by restoration after a
 simulated failure at each step. It checks that invalid dataset or identity backups are refused
 before its test-only restore touches the simulated runtime. It also demonstrates that a valid
 but substituted identity backup can pass the governed loader: byte integrity against an
-independently protected prior receipt remains necessary. The mock pin is not evidence about the
+independently protected prior receipt remains necessary. The synthetic rehearsal now tests the
+receipt comparison, but keeps the receipt only in test memory. The mock pin is not evidence about the
 installed consumer. The test assumes stopped consumers and uses destructive test scaffolding;
 it is neither a production coordinator nor a safe restore procedure. Real coordination,
 crash recovery, pin discovery, independent receipt custody and Windows behavior remain open.

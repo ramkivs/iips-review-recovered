@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {cpSync,linkSync,mkdirSync,mkdtempSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {verifyBankingV3BackupPair} from '../../src/investment/ingestion/bankingV3BackupVerification';
+import {verifyBankingV3BackupPair,verifyBankingV3SavedBackup} from '../../src/investment/ingestion/bankingV3BackupVerification';
 import {writeDataset} from '../../src/investment/ingestion/writer';
 import {identitySourceTexts} from './identityFixture';
 import type {DatasetContent} from '../../src/investment/fundamentals/types';
@@ -60,5 +60,46 @@ test('refuses hard links that could change the source and backup together',()=>{
     rmSync(join(p.backupIdentity,'eligible-roster.json'));
     linkSync(join(p.identity,'eligible-roster.json'),join(p.backupIdentity,'eligible-roster.json'));
     assert.throws(()=>verifyBankingV3BackupPair(p),/hard-linked/);
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('saved backup matches the original receipt after the live pair changes',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3BackupPair(p);
+    // Changes to the original no longer need to be compared against its old backup.
+    writeFileSync(join(p.dataset,'aux','view.json'),'changed live view');
+    writeFileSync(join(p.identity,'eligible-roster.json'),'changed live roster');
+    const out=verifyBankingV3SavedBackup({...p,receipt});
+    assert.deepEqual(out,{state:'MATCHES_SUPPLIED_RECEIPT',writes:false,receiptTrust:'NOT_ESTABLISHED',consumerPins:'NOT_INSPECTED'});
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('saved backup receipt detects changed auxiliary files and a valid substituted roster',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3BackupPair(p);
+    const aux=join(p.backupDataset,'aux','view.json');writeFileSync(aux,'changed auxiliary');
+    assert.throws(()=>verifyBankingV3SavedBackup({...p,receipt}),/does not match/);
+    writeFileSync(aux,'original auxiliary bytes');
+    const path=join(p.backupIdentity,'eligible-roster.json');
+    const roster=JSON.parse(readFileSync(path,'utf8'));roster.rosterLabel='SYNTHETIC_FIXTURE substituted';writeFileSync(path,JSON.stringify(roster));
+    assert.throws(()=>verifyBankingV3SavedBackup({...p,receipt}),/does not match/);
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('saved backup verification rejects malformed receipts and overlapping paths',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3BackupPair(p);
+    assert.throws(()=>verifyBankingV3SavedBackup({...p,receipt:{...receipt,datasetTreeDigest:'not-a-digest'}}),/Invalid backup receipt/);
+    assert.throws(()=>verifyBankingV3SavedBackup({...p,backupIdentity:p.backupDataset,receipt}),/disjoint/);
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('saved receipt detects a substituted, valid dataset',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3BackupPair(p);
+    const other:DatasetContent={issuers:[],securities:[],listings:[],periods:[],prices:[],corporateActions:[],operatingMetrics:[],issues:[]};
+    // A new valid manifest with different metadata has the same content version but different bytes.
+    writeDataset({dir:p.backupDataset,content:other,provider:'different synthetic metadata',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'other',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    assert.throws(()=>verifyBankingV3SavedBackup({...p,receipt}),/does not match/);
   } finally {rmSync(p.root,{recursive:true,force:true});}
 });
