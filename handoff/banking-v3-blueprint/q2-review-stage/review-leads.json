@@ -3,6 +3,11 @@
   "state": "REVIEW_ONLY_ALL_VALUES_UNADMITTED",
   "caveat": "Claims and locally matching bytes do not prove origin, capture, scope, authorization or financial validity. Unknown dates and retrievedLater remain null. Not publisher input.",
   "assessment": "handoff/banking-v3-blueprint/phase1-row-assessment/assessment.json",
+  "intakeSummary": {
+    "q2PdfEntries": 11,
+    "locallyMatchingPdfBytes": 11,
+    "scope": "File consistency only; no verified capture time or origin."
+  },
   "rows": [
     {
       "issuer": "AU_SFB",
@@ -18,6 +23,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
         "physicalPage": 10,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -48,6 +60,13 @@
         "physicalPage": 2,
         "sha256": "894f3251bafa9d60781c06ddb2ced762ee61c320a0a640608af7f6a28ad67b4e"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -75,6 +94,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
         "physicalPage": 6,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -105,6 +131,7 @@
         "physicalPage": null,
         "sha256": null
       },
+      "intakeManifestClaim": null,
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -135,6 +162,13 @@
         "physicalPage": 14,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -163,6 +197,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
         "physicalPage": 6,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -193,6 +234,13 @@
         "physicalPage": 9,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -222,6 +270,7 @@
         "physicalPage": null,
         "sha256": null
       },
+      "intakeManifestClaim": null,
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [
@@ -277,6 +326,13 @@
         "physicalPage": 10,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -305,6 +361,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
         "physicalPage": 6,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -335,6 +398,13 @@
         "physicalPage": 10,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -363,6 +433,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/AU_SFB/Q2FY27_2026-09-30/AU_SFB_Q2FY27_Presentation.pdf",
         "physicalPage": 10,
         "sha256": "db2152a53a5221df7576c2924a40878ce58a48de7856cbd96dd4e4a9c298a188"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:42",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -393,6 +470,13 @@
         "physicalPage": 31,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -422,6 +506,13 @@
         "physicalPage": 3,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -449,6 +540,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_PressRelease.pdf",
         "physicalPage": 2,
         "sha256": "f98c9279d2f5d991005b76546c0494b0421cf7d4c22328f3ed55afaf3abe0539"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -479,6 +577,13 @@
         "physicalPage": 3,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -507,6 +612,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 3,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -537,6 +649,13 @@
         "physicalPage": 3,
         "sha256": "f98c9279d2f5d991005b76546c0494b0421cf7d4c22328f3ed55afaf3abe0539"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -563,6 +682,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 2,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -593,6 +719,7 @@
         "physicalPage": null,
         "sha256": null
       },
+      "intakeManifestClaim": null,
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [
@@ -648,6 +775,13 @@
         "physicalPage": 3,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -677,6 +811,13 @@
         "physicalPage": 3,
         "sha256": "f98c9279d2f5d991005b76546c0494b0421cf7d4c22328f3ed55afaf3abe0539"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -703,6 +844,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q2FY27_2026-09-30/HDFC_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 2,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -733,6 +881,13 @@
         "physicalPage": 2,
         "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -761,6 +916,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 9,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -793,6 +955,13 @@
         "physicalPage": 35,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -821,6 +990,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 12,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -851,6 +1027,13 @@
         "physicalPage": 35,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -879,6 +1062,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 9,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -909,6 +1099,13 @@
         "physicalPage": 2,
         "sha256": "c48d0ba657986097242f02d7d185d4255ebfe4e6864c7a96ce611a1a24573c02"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -937,6 +1134,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Presentation.pdf",
         "physicalPage": 14,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -967,6 +1171,7 @@
         "physicalPage": null,
         "sha256": null
       },
+      "intakeManifestClaim": null,
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [
@@ -1022,6 +1227,13 @@
         "physicalPage": 9,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1050,6 +1262,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Results.pdf",
         "physicalPage": 2,
         "sha256": "c48d0ba657986097242f02d7d185d4255ebfe4e6864c7a96ce611a1a24573c02"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1080,6 +1299,13 @@
         "physicalPage": 9,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1109,6 +1335,13 @@
         "physicalPage": 9,
         "sha256": "fc6e59886a9999c8cf635173282d8a9c88167d0699f2a5a5dae88285d015254a"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1136,6 +1369,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Results.pdf",
         "physicalPage": 8,
         "sha256": "1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1168,6 +1408,13 @@
         "physicalPage": 27,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1196,6 +1443,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
         "physicalPage": 14,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1226,6 +1480,13 @@
         "physicalPage": 27,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1254,6 +1515,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
         "physicalPage": 20,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1284,6 +1552,13 @@
         "physicalPage": 9,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1312,6 +1587,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
         "physicalPage": 9,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1342,6 +1624,7 @@
         "physicalPage": null,
         "sha256": null
       },
+      "intakeManifestClaim": null,
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [
@@ -1397,6 +1680,13 @@
         "physicalPage": 9,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1425,6 +1715,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
         "physicalPage": 9,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,
@@ -1455,6 +1752,13 @@
         "physicalPage": 25,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
       },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
+      },
       "retrievedLater": null,
       "captureDate": null,
       "retrievalClaimsNotAdmitted": [],
@@ -1483,6 +1787,13 @@
         "path": "evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/SBI/Q2FY27_2026-09-30/SBI_Q2FY27_Presentation.pdf",
         "physicalPage": 25,
         "sha256": "4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2"
+      },
+      "intakeManifestClaim": {
+        "statusClaim": "ALREADY_PRESENT",
+        "runAtClaim": "2026-12-24T18:36:41",
+        "sourceUrlClaimPresent": false,
+        "candidateUrlsClaimPresent": true,
+        "notADownloadReceipt": true
       },
       "retrievedLater": null,
       "captureDate": null,

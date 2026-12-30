@@ -29,3 +29,12 @@ The market rows separately preserve exported `retrieved_later` tier and capture-
 labelled not admitted, without copying an unverified close into the ledger. Some dates are after
 the review date and cannot establish past capture. These claims are distinct from the still-null
 verified `retrievedLater` and capture date; see the original assessment for full custody context.
+
+The separately supplied `manifest_20261224_183642.csv` was compared on upload: its 43
+parsed records match the existing `raw/intake-manifest.csv` records (the files are not
+byte-identical). All 11 Q2 PDFs match their claimed SHA-256 values. The generator now
+rechecks those bytes and preserves the manifest's status and run-time *claims*. The Q2
+entries say `ALREADY_PRESENT`, have blank `SourceUrl`, and list candidate URLs; `RunAt`
+is a claimed manifest-run time, not a demonstrated download time. The claimed run date
+is after the historical review date, and neither possession at that date nor origin is
+independently authenticated by this comparison.

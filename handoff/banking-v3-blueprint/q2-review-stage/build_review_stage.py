@@ -4,12 +4,14 @@
 This deliberately does not produce the publisher's source-review schema, a delta,
 an admission record, or a score. Values are leads; every admitted value remains null.
 """
+import csv
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[3]
 ASSESSMENT = ROOT / 'handoff/banking-v3-blueprint/phase1-row-assessment/assessment.json'
+INTAKE = ROOT / 'evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/intake-manifest.csv'
 BANKS = ('AU_SFB', 'HDFC_Bank', 'ICICI_Bank', 'SBI')
 FIELDS = ('bookValuePerShare','car','casa','cet1','efficiency','gnpa','growth','marketClose','nim','nnpa','roa','roe')
 NOTES = {
@@ -25,6 +27,25 @@ NOTES = {
 
 def build():
     assessment = json.loads(ASSESSMENT.read_text(encoding='utf-8'))
+    # The manifest is an operator claim, not an authenticated download receipt. Match
+    # bytes only; ALREADY_PRESENT and RunAt do not establish when or where a PDF was obtained.
+    with INTAKE.open(encoding='utf-8-sig', newline='') as f:
+        intake = [r for r in csv.DictReader(f) if r['Period'] == 'Q2FY27']
+    if len(intake) != 11:
+        raise ValueError('Expected 11 Q2 intake PDF entries')
+    manifest_by_key = {}
+    for item in intake:
+        issuer = item['Issuer']
+        name = PureWindowsPath(item['File']).name
+        if issuer not in BANKS or not name or name in ('.','..'):
+            raise ValueError('Invalid Q2 intake path')
+        key = (issuer,name)
+        path = (ROOT / 'evidence/real-issuer/W11-EV-BANKING-INTAKE/raw' / issuer / 'Q2FY27_2026-09-30' / name).resolve()
+        if key in manifest_by_key or not path.is_relative_to(ROOT) or not path.is_file():
+            raise ValueError('Duplicate or unavailable Q2 intake PDF')
+        if hashlib.sha256(path.read_bytes()).hexdigest().lower() != item['SHA256'].lower():
+            raise ValueError('Q2 intake PDF bytes differ from manifest claim')
+        manifest_by_key[key] = item
     selected = [r for r in assessment['rows'] if r['quarter'] == 'Q2FY27']
     by_key = {(r['issuer'], r['field']): r for r in selected}
     expected = {(bank, field) for bank in BANKS for field in FIELDS}
@@ -46,6 +67,13 @@ def build():
                     raise ValueError(f'Source bytes differ from assessment for {bank}/{field}')
             else:
                 digest = None
+            manifest_item = manifest_by_key.get((bank,Path(path).name)) if path else None
+            if path and manifest_item is None:
+                raise ValueError(f'Q2 source is absent from intake manifest for {bank}/{field}')
+            intake_claim = ({'statusClaim':manifest_item['Status'],'runAtClaim':manifest_item['RunAt'],
+                             'sourceUrlClaimPresent':bool(manifest_item['SourceUrl']),
+                             'candidateUrlsClaimPresent':bool(manifest_item['CandidateUrls']),
+                             'notADownloadReceipt':True} if manifest_item else None)
             reason = ('No verified post-publication close; leave valuation masked.' if field == 'marketClose'
                       else 'Reported source lead only; admission, capture chronology and applicable basis remain unestablished.')
             if bank == 'SBI' and field in ('gnpa','nnpa'):
@@ -67,7 +95,7 @@ def build():
             rows.append({'issuer':bank,'quarter':'Q2FY27','periodEnd':'2026-09-30','field':field,
                          'reportedValueClaim':row['value_claim'],'admittedValue':None,'maskReason':reason,
                          'unitClaim':row['unit_claim'],'scopeClaim':row['scope_claim'],
-                         'sourceRef':{'path':path,'physicalPage':row['physical_page'],'sha256':digest},
+                         'sourceRef':{'path':path,'physicalPage':row['physical_page'],'sha256':digest},'intakeManifestClaim':intake_claim,
                          'retrievedLater':None,'captureDate':None,'retrievalClaimsNotAdmitted':retrieval_claims,
                          'assessmentDecision':row['decision'],'openRequirements':row['open_requirements'],
                          'basisNote':NOTES.get((bank,field),row['source_basis_and_limitations'])})
@@ -75,6 +103,8 @@ def build():
             'state':'REVIEW_ONLY_ALL_VALUES_UNADMITTED',
             'caveat':'Claims and locally matching bytes do not prove origin, capture, scope, authorization or financial validity. Unknown dates and retrievedLater remain null. Not publisher input.',
             'assessment':'handoff/banking-v3-blueprint/phase1-row-assessment/assessment.json',
+            'intakeSummary':{'q2PdfEntries':len(intake),'locallyMatchingPdfBytes':len(manifest_by_key),
+                             'scope':'File consistency only; no verified capture time or origin.'},
             'rows':rows}
 
 if __name__ == '__main__':

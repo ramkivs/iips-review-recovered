@@ -1,3 +1,4 @@
+import csv
 import json
 import tempfile
 import unittest
@@ -11,6 +12,8 @@ class ReviewStageTest(unittest.TestCase):
         expected = json.loads(Path(__file__).with_name('review-leads.json').read_text(encoding='utf-8'))
         self.assertEqual(actual, expected)
         self.assertEqual(len(actual['rows']),48)
+        self.assertEqual(actual['intakeSummary']['q2PdfEntries'],11)
+        self.assertEqual(actual['intakeSummary']['locallyMatchingPdfBytes'],11)
         for row in actual['rows']:
             self.assertIsNone(row['admittedValue'])
             self.assertIsNone(row['retrievedLater'])
@@ -33,6 +36,22 @@ class ReviewStageTest(unittest.TestCase):
             path=Path(folder)/'assessment.json'
             path.write_text(json.dumps(source),encoding='utf-8')
             with patch.object(review,'ASSESSMENT',path), self.assertRaisesRegex(ValueError,'differ from assessment'):
+                review.build()
+
+    def test_manifest_hash_mismatch_is_refused(self):
+        with review.INTAKE.open(encoding='utf-8-sig',newline='') as f:
+            reader=csv.DictReader(f)
+            names=reader.fieldnames
+            rows=list(reader)
+        row=next(r for r in rows if r['Period']=='Q2FY27')
+        row['SHA256']='0'*64
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'intake.csv'
+            with path.open('w',encoding='utf-8',newline='') as f:
+                writer=csv.DictWriter(f,fieldnames=names)
+                writer.writeheader()
+                writer.writerows(rows)
+            with patch.object(review,'INTAKE',path), self.assertRaisesRegex(ValueError,'differ from manifest'):
                 review.build()
 
     def test_duplicate_or_missing_field_is_refused(self):
