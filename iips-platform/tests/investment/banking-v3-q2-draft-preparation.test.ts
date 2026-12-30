@@ -31,6 +31,16 @@ test('requires all four banks, explicit source basis and never fabricates missin
  const bad=p.review.definitions.map((d,i)=>i===0?{...d,gnpaGrossAdvancesSourceRef:'not-captured'}:d);
  assert.throws(()=>prepareBankingV3Q2Draft(base,{...p.review,definitions:bad}),/captured source/);
 }finally{rmSync(p.root,{recursive:true,force:true});}});
+test('refuses hidden unreviewed nested claims instead of copying them into a draft',()=>{const p=setup();try{
+ const base=readDataset(p.dataset),first=p.review.evidence[0]!;
+ const withCapture={...first,input:{...first.input,sourceCaptures:[{...first.input.sourceCaptures[0]!,extra:'unreviewed'}]}};
+ assert.throws(()=>prepareBankingV3Q2Draft(base,{...p.review,evidence:[withCapture,...p.review.evidence.slice(1)]}),/source or valuation envelope/);
+ const withValuation={...first,input:{...first.input,valuationProvenance:{...first.input.valuationProvenance,extra:'unreviewed'}}};
+ assert.throws(()=>prepareBankingV3Q2Draft(base,{...p.review,evidence:[withValuation,...p.review.evidence.slice(1)]}),/source or valuation envelope/);
+ const period=p.review.periods[0]!;
+ assert.throws(()=>prepareBankingV3Q2Draft(base,{...p.review,periods:[{...period,scaleApplied:{...period.scaleApplied,extra:'unreviewed'}},...p.review.periods.slice(1)]}),/scale metadata envelope/);
+ assert.equal(readDataset(p.dataset).manifest.datasetVersion,base.manifest.datasetVersion);
+}finally{rmSync(p.root,{recursive:true,force:true});}});
 test('CLI writes only a new unauthorized delta artifact outside the dataset',()=>{const p=setup();try{
  const review=join(p.root,'review.json');writeFileSync(review,JSON.stringify(p.review));const before=readDataset(p.dataset).manifest.datasetVersion;
  const args=['--dataset',p.dataset,'--review',review],out=prepareQ2DraftFromArgs(args) as {state:string;delta:object};assert.equal(out.state,'DRAFT_NOT_AUTHORIZED_OR_PUBLISHED');

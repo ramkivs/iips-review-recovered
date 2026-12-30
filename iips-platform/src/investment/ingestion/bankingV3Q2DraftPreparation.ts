@@ -11,6 +11,17 @@ export function prepareBankingV3Q2Draft(base:ReadResult,review:unknown){
  if(r.schema!=='IIPS_BANKING_V3_Q2_SOURCE_REVIEW_V1'||!Array.isArray(r.periods)||!Array.isArray(r.evidence)||!Array.isArray(r.definitions))throw new Error('Invalid Q2 review envelope');
  const definitionKeys=['issuerId','gnpaGrossAdvancesSourceRef','nnpaNetAdvancesSourceRef','nimBasisSourceRef','coverageSourceRef','coveragePercent','coverageBasis'];
  if(r.definitions.some(d=>!keys(d,definitionKeys)))throw new Error('Invalid Q2 source-basis definition');
+ // Do not carry unreviewed nested attributes into an artifact that might later be admitted.
+ // This is a draft-only structural guard, not an assessment of source authenticity.
+ for(const period of r.periods) {
+  if(!period || !keys(period.scaleApplied,['from','to','factor']))throw new Error('Invalid Q2 scale metadata envelope');
+ }
+ for(const row of r.evidence) {
+  if(!row || !row.input || !Array.isArray(row.input.sourceCaptures) ||
+     !keys(row.input.valuationProvenance,['bvpsBasis','financialPublicationDate','closeDate']) ||
+     row.input.sourceCaptures.some((c:unknown)=>!keys(c,['sourceRef','retrievedLater','capturePrecision','captureTimestamp','captureDate'])))
+   throw new Error('Invalid Q2 source or valuation envelope');
+ }
  const delta:BankingV3Delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:base.manifest.datasetVersion,periods:r.periods,evidence:r.evidence,definitions:r.definitions};
  const candidate=prepareBankingV3Delta(base.content,delta);
  const expected=BANKING_V3_Q2_IDENTITIES.map(b=>b.issuerId),found=delta.evidence.map(row=>row.issuerId);
