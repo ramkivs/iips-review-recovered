@@ -487,3 +487,11 @@ execution preparation. A disposable synthetic HTTP test now verifies reload afte
 replacement and refusal after corruption. This is a narrow source/test observation; the running
 process, portfolio consumers, external configuration and their pinning remain unproven. It does
 not remove the unconditional publication gate or authorize writing.
+
+A subsequent operator request to `http://127.0.0.1:8787/api/investment/banking-v3`
+reported HTTP 404, so it did **not** establish the live dataset version. In the reviewed
+`1c8c13cfef5970f6a2b19522b6bdd0713eb46e23` source the route is explicitly registered;
+a recognized route can return an owner/dataset/import error, but does not intentionally return
+404. The listener, local proxy behavior and loaded process generation therefore require further
+inspection. Do not infer from this single result that the installed source is wrong, restart a
+service, or bypass the publication gate.
