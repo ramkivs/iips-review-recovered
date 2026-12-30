@@ -82,6 +82,9 @@ jobs:
       - name: Synthetic backup and recovery CLI tests
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: Synthetic paired recovery and explicit pin candidate
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-paired-recovery-rehearsal.test.ts
       - name: Synthetic four-bank delta assembly fixtures
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts

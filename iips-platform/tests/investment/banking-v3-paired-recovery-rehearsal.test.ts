@@ -150,3 +150,28 @@ test('receipt-verified recovery copy can be rehearsed without touching changed l
     assert.equal(readFileSync(p.pin,'utf8'),'synthetic-old-pin');
   }finally{rmSync(p.root,{recursive:true,force:true});}
 });
+
+test('explicit singleton pin candidate is prepared outside live trees, never installed, and is not active-pin proof',async()=>{
+  const {prepareSinglePinCandidateFromArgs}=await import('../../src/investment/cli/prepare-banking-v3-single-pin-candidate');
+  const {datasetContentDigest}=await import('../../src/investment/execution');
+  const p=setup();try {
+    const candidateDir=join(p.root,'candidate','investment','dataset');writeSynthetic(candidateDir,true);
+    const oldDigest=datasetContentDigest(readDataset(p.dataset).content);
+    const original=JSON.stringify({expectedDatasetDigest:oldDigest});writeFileSync(p.pin,original);
+    const args=['--dataset',p.dataset,'--candidate-dataset',candidateDir,'--pin-file',p.pin];
+    const preview=prepareSinglePinCandidateFromArgs(args) as {state:string;newExecutionDigest:string};
+    assert.equal(preview.state,'SINGLE_KEY_PIN_CANDIDATE_NOT_APPLIED');
+    const output=join(p.root,'banking-v3-proposed-pin.json');
+    prepareSinglePinCandidateFromArgs([...args,'--output',output]);
+    assert.equal(JSON.parse(readFileSync(output,'utf8')).expectedDatasetDigest,preview.newExecutionDigest);
+    assert.equal(readFileSync(p.pin,'utf8'),original);
+    assert.throws(()=>prepareSinglePinCandidateFromArgs([...args,'--output',output]));
+    assert.throws(()=>prepareSinglePinCandidateFromArgs([...args,'--output',join(p.root,'runtime','investment','banking-v3-proposed-pin.json')]),/outside/);
+    writeFileSync(p.pin,JSON.stringify({expectedDatasetDigest:oldDigest,another:'unknown'}));
+    assert.throws(()=>prepareSinglePinCandidateFromArgs(args),/singleton/);
+    writeFileSync(p.pin,`{"expectedDatasetDigest":"${oldDigest}","expectedDatasetDigest":"${oldDigest}"}`);
+    assert.throws(()=>prepareSinglePinCandidateFromArgs(args),/singleton/);
+    writeFileSync(p.pin,JSON.stringify({expectedDatasetDigest:'sha256:'+'0'.repeat(64)}));
+    assert.throws(()=>prepareSinglePinCandidateFromArgs(args),/does not match/);
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+});

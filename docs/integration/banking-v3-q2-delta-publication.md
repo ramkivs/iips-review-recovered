@@ -427,3 +427,24 @@ is labelled `SIMULATED_NOT_INSTALLABLE`: it is neither authority to publish nor 
 coverage, pin-update or historical-listing proof. No files are written. The installed source
 might change while it is being read; any eventual publication must independently revalidate
 and enforce a current-source match with its own rollback protections.
+
+### Explicit singleton pin candidate (not installation)
+
+`iips-platform/src/investment/cli/prepare-banking-v3-single-pin-candidate.ts` is a
+limited preview for an explicitly identified, independent regular configuration file whose
+entire content is the singleton JSON object `expectedDatasetDigest`. It reads and verifies
+two datasets with the governed reader, requires the old execution digest to match, computes
+the new **execution** digest, and optionally writes a new, exclusively-created candidate named
+`banking-v3-proposed-pin.json` outside both dataset parent trees. It never alters the supplied
+pin. It rejects extra or duplicate keys and all other formats. No existing consumer has been
+shown to use this format; the user's active pin remains unknown. A matching value does not
+prove a file is used, and this utility cannot discover environment variables, other processes,
+or other pins. It does not authorize or install anything or make multi-resource updates atomic.
+The paired recovery test uses disposable synthetic trees, not a live restore.
+
+Usage requires three **existing** paths supplied by the operator after verification: from
+`iips-platform`, invoke `npx tsx src/investment/cli/prepare-banking-v3-single-pin-candidate.ts`
+with `--dataset`, `--candidate-dataset`, and `--pin-file`; optionally add `--output` with the
+exact filename above in an existing, separate output directory. No real paths for an admitted
+candidate dataset or active singleton pin are currently known, so this is not a runnable live
+update or a reason to enable publication.
