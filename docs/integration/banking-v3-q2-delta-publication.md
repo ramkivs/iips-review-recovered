@@ -91,8 +91,8 @@ The earlier safety tooling and synthetic tests are preparation, not evidence tha
 near completion. The work remaining includes:
 
 1. **Q2 source and admission:** assemble real four-bank evidence with verified period, scope,
-   definitions, publication and capture chronology, including SBI's standalone NPA denominator
-   basis. Construct and register a decision for the actual exact delta bytes; no such delta or
+   definitions, publication and capture chronology. Establish SBI's standalone NPA denominator
+   basis or retain both cells masked under the explicit policy above. Construct and register a decision for the actual exact delta bytes; no such delta or
    decision currently exists. The 48 review rows are withheld or otherwise not admitted, not a
    finding that every lead is factually wrong.
 2. **Two distinct identity states:** establish admissible four-bank identity records and listing/
@@ -123,6 +123,10 @@ near completion. The work remaining includes:
    command cannot turn the excluded review-only sources into eligible records or prove their
    action coverage. The required real identity sources and separate registered decision still
    do not exist, so the output option is not yet an instruction for the installed dataset.
+   `iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts` can
+   later check a supplied proposal and decision against the existing registry and verified base
+   without writing either input. The required exact record and admissible identity sources do
+   not currently exist; this CLI does not create them or install the candidate.
 3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
    current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
    `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or

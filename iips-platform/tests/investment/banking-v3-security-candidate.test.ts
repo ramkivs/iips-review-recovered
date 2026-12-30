@@ -215,3 +215,25 @@ test('combined preview binds Q2 to the intermediate security candidate, without 
 
  } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+
+test('security authorization CLI cannot turn a synthetic base or invented record into an admission',async()=>{
+ const {base,texts,proposal}=setup();
+ const {mkdtempSync,mkdirSync,writeFileSync,rmSync,readdirSync}=await import('node:fs');
+ const {tmpdir}=await import('node:os');
+ const {writeDataset,readDataset}=await import('../../src/investment/ingestion/writer');
+ const {inspectSecurityAuthorizationFromArgs}=await import('../../src/investment/cli/inspect-banking-v3-security-authorization');
+ const root=mkdtempSync(join(tmpdir(),'bank-security-decision-'));
+ try {
+  const dataset=join(root,'dataset'),identity=join(root,'identity'),candidate=join(root,'banking-v3-security-admission.json'),record=join(root,'record.md');mkdirSync(identity);
+  writeFileSync(join(identity,'eligible-roster.json'),texts.roster);writeFileSync(join(identity,'listing-map.json'),texts.listingMap);writeFileSync(join(identity,'corporate-actions.json'),texts.corporateActions);
+  writeDataset({dir:dataset,content:base,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+  writeFileSync(candidate,JSON.stringify(proposal));writeFileSync(record,'not a registered decision');
+  const version=readDataset(dataset).manifest.datasetVersion,files=readdirSync(root);
+  const args=['--dataset',dataset,'--identity-source',identity,'--proposal',candidate,'--authorization-record',record];
+  assert.throws(()=>inspectSecurityAuthorizationFromArgs(args),/verified base with recorded input provenance/);
+  assert.throws(()=>inspectSecurityAuthorizationFromArgs([...args,'--execute']),/Four named/);
+  assert.throws(()=>inspectSecurityAuthorizationFromArgs([...args.slice(0,-2),'--proposal',record]),/duplicate/);
+  assert.equal(readDataset(dataset).manifest.datasetVersion,version);assert.deepEqual(readdirSync(root),files);
+ } finally {rmSync(root,{recursive:true,force:true});}
+});

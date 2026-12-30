@@ -19,6 +19,7 @@ on:
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts'
       - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
       - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
       - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
@@ -46,6 +47,7 @@ on:
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts'
       - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
       - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
       - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
@@ -92,6 +94,9 @@ jobs:
       - name: Synthetic security proposal CLI fixture
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
+      - name: Synthetic security authorization refusal
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "security authorization CLI cannot" tests/investment/banking-v3-security-candidate.test.ts
       - name: Synthetic combined candidate preview
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "combined preview binds" tests/investment/banking-v3-security-candidate.test.ts
