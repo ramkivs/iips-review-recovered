@@ -517,3 +517,11 @@ restore or authorization. Receipt custody and reader/writer quiescence must be e
 separately. A matching pair is not a complete backup or permission to open the real-write gate.
 It is not a substitute for the immediate pre-write complete backup once the actual consumer
 configuration and recovery procedure have been established. It is not necessary to run it now.
+
+The owner subsequently stated that the `RunAt` values in the supplied Q2 intake manifest
+are the times the PDFs were downloaded. The review ledger preserves these as **operator-attested
+download times**, separately from verified capture metadata. The manifest also says
+`ALREADY_PRESENT`, its source-URL fields are blank and no timezone was specified. Its attested
+December 24 timestamps are after the December 13 historical pilot date; they cannot establish
+possession by that earlier date, and the manifest alone does not independently authenticate the
+origin. These limitations do not erase the owner's attestation or imply the reported time is false.

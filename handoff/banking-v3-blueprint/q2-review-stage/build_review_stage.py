@@ -27,8 +27,9 @@ NOTES = {
 
 def build():
     assessment = json.loads(ASSESSMENT.read_text(encoding='utf-8'))
-    # The manifest is an operator claim, not an authenticated download receipt. Match
-    # bytes only; ALREADY_PRESENT and RunAt do not establish when or where a PDF was obtained.
+    # The operator subsequently stated that RunAt is the download time. Preserve that
+    # attestation separately; the manifest itself says ALREADY_PRESENT and no timezone
+    # or confirmed download URL is provided. Byte matches do not independently authenticate it.
     with INTAKE.open(encoding='utf-8-sig', newline='') as f:
         intake = [r for r in csv.DictReader(f) if r['Period'] == 'Q2FY27']
     if len(intake) != 11:
@@ -73,6 +74,10 @@ def build():
             intake_claim = ({'statusClaim':manifest_item['Status'],'runAtClaim':manifest_item['RunAt'],
                              'sourceUrlClaimPresent':bool(manifest_item['SourceUrl']),
                              'candidateUrlsClaimPresent':bool(manifest_item['CandidateUrls']),
+                             'operatorAttestedDownloadTime':manifest_item['RunAt'],
+                             'downloadTimeTimezone':'NOT_SPECIFIED',
+                             'downloadTimeEvidence':'OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED',
+                             'attestationScope':'Operator states manifest run time is when these PDFs were downloaded',
                              'notADownloadReceipt':True} if manifest_item else None)
             reason = ('No verified post-publication close; leave valuation masked.' if field == 'marketClose'
                       else 'Reported source lead only; admission, capture chronology and applicable basis remain unestablished.')
@@ -104,7 +109,7 @@ def build():
             'caveat':'Claims and locally matching bytes do not prove origin, capture, scope, authorization or financial validity. Unknown dates and retrievedLater remain null. Not publisher input.',
             'assessment':'handoff/banking-v3-blueprint/phase1-row-assessment/assessment.json',
             'intakeSummary':{'q2PdfEntries':len(intake),'locallyMatchingPdfBytes':len(manifest_by_key),
-                             'scope':'File consistency only; no verified capture time or origin.'},
+                             'scope':'File consistency and operator-attested download times; capture chronology and origin are not independently verified.'},
             'rows':rows}
 
 if __name__ == '__main__':

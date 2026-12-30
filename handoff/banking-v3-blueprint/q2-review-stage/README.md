@@ -34,7 +34,8 @@ The separately supplied `manifest_20261224_183642.csv` was compared on upload: i
 parsed records match the existing `raw/intake-manifest.csv` records (the files are not
 byte-identical). All 11 Q2 PDFs match their claimed SHA-256 values. The generator now
 rechecks those bytes and preserves the manifest's status and run-time *claims*. The Q2
-entries say `ALREADY_PRESENT`, have blank `SourceUrl`, and list candidate URLs; `RunAt`
-is a claimed manifest-run time, not a demonstrated download time. The claimed run date
-is after the historical review date, and neither possession at that date nor origin is
-independently authenticated by this comparison.
+entries say `ALREADY_PRESENT`, have blank `SourceUrl`, and list candidate URLs. The owner
+subsequently stated that `RunAt` is the time these PDFs were downloaded; this is retained per
+row as an operator-attested download time, not silently discarded. The timezone was not
+specified. The attested dates are after the historical review date; the attachment alone does
+not independently authenticate capture, origin, historical possession, or any as-of claim.

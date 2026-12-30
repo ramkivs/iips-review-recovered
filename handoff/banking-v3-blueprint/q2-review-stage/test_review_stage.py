@@ -19,6 +19,11 @@ class ReviewStageTest(unittest.TestCase):
             self.assertIsNone(row['retrievedLater'])
             self.assertIsNone(row['captureDate'])
             self.assertTrue(row['maskReason'])
+            claim=row['intakeManifestClaim']
+            if claim:
+                self.assertEqual(claim['operatorAttestedDownloadTime'],claim['runAtClaim'])
+                self.assertEqual(claim['downloadTimeEvidence'],'OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED')
+                self.assertEqual(claim['downloadTimeTimezone'],'NOT_SPECIFIED')
         for row in actual['rows']:
             if row['issuer']=='SBI' and row['field'] in ('gnpa','nnpa'):
                 self.assertIn('denominator unestablished', row['maskReason'])
