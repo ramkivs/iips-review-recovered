@@ -3,7 +3,7 @@ import type {ReadResult} from './writer';
 import type {IdentitySourceTexts} from '../identity/sources';
 import {deriveBankingV3SecurityProposal,type BankingV3SecurityReasons} from './bankingV3SecurityProposalPreparation';
 import {prepareBankingV3SecurityAdmissionCandidate} from './bankingV3SecurityAdmissionCandidate';
-import {prepareBankingV3Q2Draft} from './bankingV3Q2DraftPreparation';
+import {prepareBankingV3Q2Draft,inspectBankingV3Q2PartialDraft} from './bankingV3Q2DraftPreparation';
 
 /**
  * Build both candidates in memory, in order. The second candidate is bound to the first
@@ -11,12 +11,16 @@ import {prepareBankingV3Q2Draft} from './bankingV3Q2DraftPreparation';
  * digest. Identity claims, financial claims and reasons remain unverified caller declarations.
  * Neither candidate has passed the closed decision registry or the real publication gate.
  */
-export function prepareBankingV3CombinedCandidate(base:ReadResult,texts:IdentitySourceTexts,asOf:string,reasons:BankingV3SecurityReasons,review:unknown) {
+export function prepareBankingV3CombinedCandidate(base:ReadResult,texts:IdentitySourceTexts,asOf:string,reasons:BankingV3SecurityReasons,review:unknown,allowIncomplete=false) {
+  if(typeof allowIncomplete!=='boolean')throw new Error('allowIncomplete must be boolean');
   const security=deriveBankingV3SecurityProposal(base,texts,asOf,reasons);
   const intermediate=prepareBankingV3SecurityAdmissionCandidate(base.content,texts,security.proposal);
   if(intermediate.candidateDatasetVersion!==security.candidateDatasetVersion)throw new Error('Security candidate identity disagreement');
-  const q2=prepareBankingV3Q2Draft({content:intermediate.content,manifest:{datasetVersion:intermediate.candidateDatasetVersion}},review);
-  return {state:'COMBINED_PREVIEW_NOT_AUTHORIZED_OR_PUBLISHED' as const,
+  const proposedBase={content:intermediate.content,manifest:{datasetVersion:intermediate.candidateDatasetVersion}};
+  const q2=allowIncomplete?inspectBankingV3Q2PartialDraft(proposedBase,review):prepareBankingV3Q2Draft(proposedBase,review);
+  const gaps='gaps' in q2?q2.gaps:[];
+  return {state:allowIncomplete?'COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED' as const:'COMBINED_PREVIEW_NOT_AUTHORIZED_OR_PUBLISHED' as const,
+    gaps,
     baseDatasetVersion:base.manifest.datasetVersion,securityProposal:security.proposal,
     intermediateDatasetVersion:intermediate.candidateDatasetVersion,q2Delta:q2.delta,
     candidateDatasetVersion:q2.candidateDatasetVersion,

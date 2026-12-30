@@ -177,6 +177,20 @@ test('combined preview binds Q2 to the intermediate security candidate, without 
  assert.throws(()=>prepareBankingV3CombinedCandidate(read,source(),proposal.asOf,reasons,review),/eligible exact identity declarations/);
  const missing={...evidence[2]!,input:{...evidence[2]!.input,values:{...evidence[2]!.input.values,gnpa:null},maskReasons:{gnpa:'unverified'}}};
  assert.throws(()=>prepareBankingV3CombinedCandidate(read,texts,proposal.asOf,reasons,{...review,evidence:[...evidence.slice(0,2),missing,evidence[3]]}),/GNPA/);
+ const masked={...evidence[2]!,input:{...evidence[2]!.input,values:{...evidence[2]!.input.values,gnpa:null,nnpa:null},maskReasons:{gnpa:'SYNTHETIC unresolved basis',nnpa:'SYNTHETIC unresolved basis'}}};
+ const partialReview={...review,evidence:[...evidence.slice(0,2),masked,evidence[3]],definitions:definitions.map((d,i)=>i===2?{...d,gnpaGrossAdvancesSourceRef:'',nnpaNetAdvancesSourceRef:''}:d)};
+ const partial=prepareBankingV3CombinedCandidate(read,texts,proposal.asOf,reasons,partialReview,true);
+ assert.equal(partial.state,'COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED');
+ assert.ok(partial.gaps.some(g=>g.includes('GNPA')));assert.ok(partial.gaps.some(g=>g.includes('NNPA')));
+ assert.ok(partial.gaps.some(g=>g.includes('GNPA gross-advances source')));assert.ok(partial.gaps.some(g=>g.includes('NNPA net-advances source')));
+ assert.equal(partial.q2Delta.evidence[2]!.input.values.gnpa,null);assert.equal(partial.q2Delta.evidence[2]!.input.values.nnpa,null);
+ assert.equal(partial.q2Delta.evidence[2]!.input.maskReasons.gnpa,'SYNTHETIC unresolved basis');
+ const intermediate=prepareBankingV3SecurityAdmissionCandidate(base,texts,partial.securityProposal);
+ const {prepareBankingV3Q2Publication}=await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+ const partialBase={...read,content:intermediate.content,manifest:{...manifest,datasetVersion:intermediate.candidateDatasetVersion}};
+ assert.throws(()=>prepareBankingV3Q2Publication(partialBase,'/synthetic/banking-v3-q2fy27-delta.json',Buffer.from(JSON.stringify(partial.q2Delta)),'/synthetic/record',Buffer.from('not a decision')),/Q2 core evidence gaps/);
+ assert.equal(JSON.stringify({read,texts,review}),before);
+
  const {mkdtempSync,mkdirSync,writeFileSync,rmSync,readdirSync}=await import('node:fs');
  const {tmpdir}=await import('node:os');
  const {writeDataset,readDataset}=await import('../../src/investment/ingestion/writer');
@@ -192,5 +206,11 @@ test('combined preview binds Q2 to the intermediate security candidate, without 
   assert.equal(cli.state,'COMBINED_PREVIEW_NOT_AUTHORIZED_OR_PUBLISHED');assert.equal(cli.q2Delta.baseDatasetVersion,cli.intermediateDatasetVersion);
   assert.equal(readDataset(dataset).manifest.datasetVersion,version);assert.deepEqual(readdirSync(root),files);
   assert.throws(()=>inspectCombinedCandidateFromArgs([...args,'--output',join(root,'output.json')]),/Eight named/);
+  writeFileSync(reviewPath,JSON.stringify(partialReview));
+  assert.throws(()=>inspectCombinedCandidateFromArgs(args),/GNPA/);
+  const cliPartial=inspectCombinedCandidateFromArgs([...args,'--allow-incomplete']) as {state:string;gaps:string[]};
+  assert.equal(cliPartial.state,'COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED');assert.ok(cliPartial.gaps.some(g=>g.includes('NNPA')));
+  assert.equal(readDataset(dataset).manifest.datasetVersion,version);assert.deepEqual(readdirSync(root),files);
+
  } finally {rmSync(root,{recursive:true,force:true});}
 });

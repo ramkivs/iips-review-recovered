@@ -51,6 +51,13 @@ identity installation, pin change or dataset write. The preview cannot establish
 authorization, a compatible pin update, or operational safety. No complete real source-review
 JSON or admissible identity source set is currently available. A later real operation must prove
 the installed intermediate content exactly matches the preview and must pass all existing gates.
+For an explicitly incomplete review, the same read-only CLI accepts `--allow-incomplete`
+as its final argument. It preserves null values and their mask reasons, reports the unresolved
+publication gaps, and labels the entire output `COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED`.
+Blank unresolved basis references are reported as gaps; they are not invented. This mode is
+not publication dry-run, does not score or write, and does not relax the strict publication
+preflight. All four issuer rows and the normal structural bindings are still required; reviewed
+source claims and an eligible identity source are not supplied by the tool.
 
 From the repository root on Windows, once those prerequisites exist and platform dependencies
 are installed:
