@@ -34,3 +34,38 @@ test('a second record cannot bypass an old decision that covers the whole exact 
  const refs=citeAuthorizationRecords([file(base),file(other)],baseInputs.map(unbuilt));
  assert.match(authorizationReferenceFindings(refs,{datasetVersion:differentVersion,inputs:baseInputs.map(inputDigest=>({inputDigest}))}).join(' '),/states that exactly these inputs produce dataset/);
 });
+
+test('Q2 decision citation includes every admitted prior input in order, but must also admit the delta',async()=>{
+ const {citeBankingV3DeltaDecision}=await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+ // Use the older 55-input decision as a synthetic base, with a different historical input
+ // standing in for a delta. This does not admit, use or publish any Banking V3 Q2 bytes.
+ const old=other.admittedInputs.map(i=>({inputDir:'synthetic-prior',inputDigest:i.inputDigest}));
+ const newDigest=base.admittedInputs.find(i=>!old.some(v=>v.inputDigest===i.inputDigest));
+ assert.ok(newDigest);
+ const proposed={inputDir:'synthetic-delta',inputDigest:newDigest.inputDigest};
+ const refs=citeBankingV3DeltaDecision(old,proposed,base.record,file(base).bytes);
+ const expected=[...old.filter(i=>base.admittedInputs.some(a=>a.inputDigest===i.inputDigest)).map(i=>i.inputDigest),newDigest.inputDigest];
+ assert.deepEqual(refs[0]!.inputDigests,expected);
+ assert.ok(expected.length>1);
+ assert.throws(()=>citeBankingV3DeltaDecision(old,{...proposed,inputDigest:'sha256:'+'f'.repeat(64)},base.record,file(base).bytes),/not an input/);
+ assert.throws(()=>citeBankingV3DeltaDecision(old,proposed,'synthetic-unknown',Buffer.from('not a registered decision')),/not an authorization record/);
+});
+
+test('Q2 citation refuses a prior input requiring an unverified stand-alone dataset',async()=>{
+ const {citeBankingV3DeltaDecision}=await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+ const record=AUTHORIZATION_RECORDS[0]!;
+ const pinned=record.admittedInputs.find(i=>i.datasetVersionsAlone.length>0)!;
+ const another=record.admittedInputs.find(i=>i.inputDigest!==pinned.inputDigest)!;
+ assert.throws(()=>citeBankingV3DeltaDecision([{inputDir:'synthetic-prior',inputDigest:pinned.inputDigest}],{inputDir:'synthetic-delta',inputDigest:another.inputDigest},record.record,file(record).bytes),/not independently rebuilt/);
+});
+
+test('a decision that admits the whole enlarged input set enforces its stated candidate identity',async()=>{
+ const {citeBankingV3DeltaDecision}=await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+ const prior=base.admittedInputs.slice(0,-1).map(i=>({inputDir:'synthetic-prior',inputDigest:i.inputDigest}));
+ const delta=base.admittedInputs.at(-1)!;
+ const refs=citeBankingV3DeltaDecision(prior,{inputDir:'synthetic-delta',inputDigest:delta.inputDigest},base.record,file(base).bytes);
+ const inputs=[...prior,{inputDir:'synthetic-delta',inputDigest:delta.inputDigest}];
+ const stated=base.admittedDatasets.find(d=>d.inputDigests.length===inputs.length)!.datasetVersion;
+ assert.deepEqual(authorizationReferenceFindings(refs,{datasetVersion:stated,inputs}),[]);
+ assert.match(authorizationReferenceFindings(refs,{datasetVersion:differentVersion,inputs}).join(' '),/states that exactly these inputs produce dataset/);
+});

@@ -556,3 +556,10 @@ capture-date claim to `asOf`, preserving the supplied `retrievedLater` flag. Thi
 as-of date is not an intraday timestamp. The existing qualification path checks the filing date
 against the evaluation date, but does not independently authenticate capture dates or prove that
 sources captured later were possessed earlier. This report does not open the real-write gate.
+
+The Q2 citation preflight now includes, in manifest order, **all** previous inputs admitted by a
+new registered decision as well as the delta itself. This allows an exact new decision to state the
+whole resulting candidate identity without silently omitting overlapping inputs. It still refuses an
+unknown decision, an unadmitted delta, or a prior input whose required stand-alone dataset was not
+independently rebuilt; the manifest continues to enforce every applicable stated dataset identity.
+The test uses historical records as fixtures, not a new Q2 decision.
