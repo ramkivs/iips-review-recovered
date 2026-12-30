@@ -184,6 +184,16 @@ consumer. The execution APIs permit callers to supply an expected digest, and ex
 configuration, cached snapshots and deployed versions have not been inspected. Therefore it
 would be unsafe to conclude there is no external pin or no need for a coordinated update.
 
+For a bounded local investigation, `scripts/inspect-banking-v3-pin-mentions.ps1 -SearchRoot
+<directory>` looks for the literal `expectedDatasetDigest` in selected configuration and code
+file extensions. It reports relative paths only, not matching lines or pin values. It is read-only
+and skips dataset, identity, backup, `.git` and dependency directories, links, oversized files,
+and other extensions, with limits on entries, files and depth. Review `excludedEntries`,
+`readErrors` and `truncated`. This is a lead finder, not proof that a found configuration is used;
+absence of matches cannot prove absence of a pin. It does not inspect running processes,
+environment variables, code outside the selected tree or other pin names. Windows execution has
+not been tested here.
+
 The governed identity provisioner and dataset writer are separate publication operations, not
 one transaction. Identity publication swaps individual files; a live reader can observe an
 intermediate state. A safe eventual plan must quiesce all affected readers, verify backed-up
