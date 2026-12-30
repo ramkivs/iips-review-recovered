@@ -58,6 +58,18 @@ near completion. The work remaining includes:
    state. The current evidence-only Q2 delta **cannot change security records**; it preserves
    them and rejects a `securities` field. Successful identity-roster provisioning alone would
    not change dataset security statuses. No status promotion is authorized by this document.
+   A new read-only candidate builder and exact-byte authorization preflight now provide a
+   possible *future* path for this specific status transition. The builder requires the four
+   exact staged securities, a base-version match, matching identity-source versions, eligible
+   identity declarations, active listings and declared action coverage; it changes no other
+   dataset records. These checks do not authenticate the declarations, prove action coverage or
+   install anything. The authorization preflight retains the old inputs and rights references
+   and asks the existing closed registry to admit the proposal's actual bytes; it creates no
+   decision and does not override constraints from earlier records. No qualifying real proposal,
+   registered security decision or identity source is supplied. Neither module is connected to a
+   real writer, so this is not an instruction to use the candidate. The security candidate changes
+   the dataset version: the later Q2 delta must bind to that resulting version and have its own
+   proper admission. It must never be silently rebased.
 3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
    current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
    `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or

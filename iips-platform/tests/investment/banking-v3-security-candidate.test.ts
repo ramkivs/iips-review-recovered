@@ -1,0 +1,110 @@
+/** Synthetic in-memory status proposals; no real identity is admitted or dataset written. */
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {prepareBankingV3SecurityAdmissionCandidate,type BankingV3SecurityAdmissionProposal} from '../../src/investment/ingestion/bankingV3SecurityAdmissionCandidate';
+import {BANKING_V3_Q2_IDENTITIES as banks} from '../../src/investment/ingestion/bankingV3IdentityReadiness';
+import {computeContentDigest} from '../../src/investment/fundamentals/manifest';
+import {loadIdentitySources,type IdentitySourceTexts} from '../../src/investment/identity/sources';
+import {issuer} from './w10Fixtures';
+import type {DatasetContent} from '../../src/investment/fundamentals/types';
+
+const review=join(__dirname,'../../../handoff/banking-v3-blueprint/q2-identity-review-only');
+const source=():IdentitySourceTexts=>({roster:readFileSync(join(review,'eligible-roster.json'),'utf8'),listingMap:readFileSync(join(review,'listing-map.json'),'utf8'),corporateActions:readFileSync(join(review,'corporate-actions.json'),'utf8')});
+function setup() {
+  const r=JSON.parse(source().roster);
+  r.rosterLabel='TEST ONLY operator supplied declarations';
+  for(const i of r.issuers){i.status='ELIGIBLE';i.statusReason='synthetic test';}
+  for(const s of r.securities){s.status='ASSESSABLE';s.statusReason='synthetic test';}
+  const actions={schemaVersion:'IIPS_INVESTMENT_IDENTITY_V1',actions:[],coverage:banks.map(b=>({issuerId:b.issuerId,securityId:b.securityId,coveredFrom:'2026-09-30',coveredThrough:'2026-12-24',checkedAt:'2026-12-24T23:59:59Z',sourceRef:'SYNTHETIC_TEST_ONLY',status:'COMPLETE'}))};
+  const texts={...source(),roster:JSON.stringify(r),corporateActions:JSON.stringify(actions)};
+  const loaded=loadIdentitySources(texts);assert.ok(loaded.available,JSON.stringify(loaded.available?[]:loaded.issues));
+  if(!loaded.available)throw new Error('fixture invalid');
+  const base={issuers:banks.map(b=>issuer({issuerId:b.issuerId,sector:'Banking'})),securities:banks.map(b=>({issuerId:b.issuerId,securityId:b.securityId,instrumentType:'EQUITY',status:'STAGED_NOT_ADMITTED',statusReason:'synthetic staged'})),listings:[],periods:[],prices:[],corporateActions:[],operatingMetrics:[],issues:[]} as unknown as DatasetContent;
+  const {rosterVersion,listingMapVersion,corporateActionTableVersion}=loaded.sources.versions;
+  const proposal:BankingV3SecurityAdmissionProposal={schema:'IIPS_BANKING_V3_SECURITY_ADMISSION_PROPOSAL_V1',baseDatasetVersion:computeContentDigest(base),asOf:'2026-12-24',identityVersions:{rosterVersion,listingMapVersion,corporateActionTableVersion},updates:banks.map(b=>({issuerId:b.issuerId,securityId:b.securityId,statusReason:'SYNTHETIC TEST ONLY'}))};
+  return {base,texts,proposal};
+}
+
+test('only a synthetic candidate is constructed, preserving all other records',()=>{
+  const {base,texts,proposal}=setup();const before=JSON.stringify({base,texts,proposal});
+  const out=prepareBankingV3SecurityAdmissionCandidate(base,texts,proposal);
+  assert.equal(out.state,'CANDIDATE_NOT_AUTHORIZED');assert.notEqual(out.candidateDatasetVersion,out.baseDatasetVersion);
+  assert.ok(out.content.securities.every(s=>s.status==='ASSESSABLE'));
+  assert.deepEqual(out.content.issuers,base.issuers);assert.deepEqual(out.content.periods,base.periods);
+  assert.deepEqual(out.content.prices,base.prices);assert.deepEqual(out.content.corporateActions,base.corporateActions);
+  assert.equal(JSON.stringify({base,texts,proposal}),before);assert.match(out.caveat,/not established/);
+});
+
+test('refuses incorrect base, identity versions, unknown fields and partial updates',()=>{
+  const {base,texts,proposal}=setup();
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,baseDatasetVersion:'sha256:wrong'}),/base dataset changed/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,identityVersions:{...proposal.identityVersions,rosterVersion:'wrong'}}),/version changed/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,updates:proposal.updates.slice(0,3)}),/exactly the four/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,extra:true} as BankingV3SecurityAdmissionProposal),/Invalid four-bank/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,asOf:'2026-02-30'}),/Invalid four-bank/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,{...proposal,asOf:'2026-12-13'}),/active listing/);
+});
+
+test('refuses the actual excluded review-only identities and missing action declarations',()=>{
+  const {base,texts,proposal}=setup();
+  const original=loadIdentitySources(source());assert.ok(original.available);if(!original.available)return;
+  const originalVersions=original.sources.versions;
+  const aligned={...proposal,identityVersions:{rosterVersion:originalVersions.rosterVersion,listingMapVersion:originalVersions.listingMapVersion,corporateActionTableVersion:originalVersions.corporateActionTableVersion}};
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,source(),aligned),/eligible exact identity declarations/);
+  const parsed=JSON.parse(texts.corporateActions);parsed.coverage=[];const noCoverage={...texts,corporateActions:JSON.stringify(parsed)};
+  const loaded=loadIdentitySources(noCoverage);assert.ok(loaded.available);if(!loaded.available)return;
+  const revised={...proposal,identityVersions:{...proposal.identityVersions,corporateActionTableVersion:loaded.sources.versions.corporateActionTableVersion}};
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,noCoverage,revised),/declared action coverage/);
+});
+
+test('refuses non-staged, mismatched, additional or duplicate securities',()=>{
+  const {base,texts,proposal}=setup();
+  const already={...base,securities:base.securities.map((s,i)=>i===0?{...s,status:'ASSESSABLE' as const}:s)};
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(already,texts,{...proposal,baseDatasetVersion:computeContentDigest(already)}),/staged dataset security/);
+  const extra={...base,securities:[...base.securities,{...base.securities[0]!,securityId:'IN:ISIN:INE090A01021'}]};
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(extra,texts,{...proposal,baseDatasetVersion:computeContentDigest(extra)}),/staged dataset security/);
+  const bad={...proposal,updates:proposal.updates.map((u,i)=>i===0?{...u,securityId:'IN:ISIN:INE090A01021'}:u)};
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,texts,bad),/exactly one/);
+});
+
+test('the exact-byte security proposal cannot reuse an unrelated decision',async()=>{
+  const {base,texts,proposal}=setup();
+  const {bankingV3SecurityProposalInput,authorizeBankingV3SecurityProposal}=await import('../../src/investment/ingestion/bankingV3SecurityAdmissionAuthorization');
+  const {AUTHORIZATION_RECORDS,authorizationBasisOf,citeAuthorizationRecords}=await import('../../src/investment/fundamentals/authorizationRecords');
+  const {buildManifest}=await import('../../src/investment/fundamentals/manifest');
+  const bytes=Buffer.from(JSON.stringify(proposal));const path='/synthetic/banking-v3-security-admission.json';
+  const input=bankingV3SecurityProposalInput(path,bytes);
+  assert.notEqual(input.inputDigest,bankingV3SecurityProposalInput(path,Buffer.concat([bytes,Buffer.from(' ')])).inputDigest);
+  assert.throws(()=>bankingV3SecurityProposalInput('/synthetic/other.json',bytes),/Unexpected/);
+  const record=AUTHORIZATION_RECORDS.find(r=>r.admittedInputs.some(i=>i.datasetVersionsAlone.length===0 && !r.admittedDatasets.some(d=>d.inputDigests.length===1 && d.inputDigests[0]===i.inputDigest)))!;
+  const admitted=record.admittedInputs.find(i=>i.datasetVersionsAlone.length===0 && !record.admittedDatasets.some(d=>d.inputDigests.length===1 && d.inputDigests[0]===i.inputDigest))!;
+  const recordBytes=readFileSync(join(__dirname,'../../../',record.record));
+  const refs=citeAuthorizationRecords([{suppliedPath:record.record,bytes:recordBytes}],[{inputDir:'synthetic',inputDigest:admitted.inputDigest,datasetVersion:()=>''}]);
+  const synthetic=buildManifest(base,{provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',files:{},sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+  // Manifest is test-only and fabricated in memory; it is not an installed or admitted dataset.
+  const manifest={...synthetic,sourceRights:{state:'OPERATOR_ASSERTED' as const,basis:authorizationBasisOf(refs),note:'',authorizationReferences:refs},inputs:[{inputDir:'synthetic',inputDigest:admitted.inputDigest,files:[],issuerIds:[],sectors:[]}]};
+  const read={dir:'/synthetic',content:base,manifest};
+  assert.throws(()=>authorizeBankingV3SecurityProposal(read,texts,path,bytes,record.record,recordBytes),/not an input/);
+  assert.throws(()=>authorizeBankingV3SecurityProposal(read,texts,path,bytes,'fake',Buffer.from('unregistered')),/not an authorization record/);
+});
+
+test('the old evidence delta cannot be rebased silently after a security candidate changes the dataset',async()=>{
+  const {base,texts,proposal}=setup();
+  const candidate=prepareBankingV3SecurityAdmissionCandidate(base,texts,proposal);
+  const {prepareBankingV3Delta}=await import('../../src/investment/ingestion/bankingV3Delta');
+  assert.throws(()=>prepareBankingV3Delta(candidate.content,{schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:computeContentDigest(base),periods:[],evidence:[]}),/base identity mismatch/);
+});
+
+test('synthetic-labelled identities are refused and unrelated dataset security is untouched',()=>{
+  const {base,texts,proposal}=setup();
+  const syntheticRoster=JSON.parse(texts.roster);syntheticRoster.rosterLabel='SYNTHETIC_FIXTURE';
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,{...texts,roster:JSON.stringify(syntheticRoster),dataClass:'OPERATOR_SUPPLIED'},proposal),/Synthetic identity/);
+  assert.throws(()=>prepareBankingV3SecurityAdmissionCandidate(base,{...texts,dataClass:'SYNTHETIC_FIXTURE'},proposal),/Synthetic identity/);
+  const otherIssuer=issuer({issuerId:'synthetic-unrelated',sector:'Technology'});
+  const otherSecurity={issuerId:otherIssuer.issuerId,securityId:'synthetic-other',instrumentType:'EQUITY' as const,status:'OUT_OF_SCOPE' as const,statusReason:'unchanged'};
+  const extended={...base,issuers:[...base.issuers,otherIssuer],securities:[...base.securities,otherSecurity]};
+  const out=prepareBankingV3SecurityAdmissionCandidate(extended,texts,{...proposal,baseDatasetVersion:computeContentDigest(extended)});
+  assert.deepEqual(out.content.securities.at(-1),otherSecurity);
+});
