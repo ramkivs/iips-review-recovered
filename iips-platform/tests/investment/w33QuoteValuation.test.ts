@@ -111,6 +111,27 @@ describe('W-33 personal quote valuation policy', () => {
     assert.equal(select(quote({ exchange: 'BSE' })).refusal, 'QUOTE_IDENTITY_MISMATCH');
   });
 
+  test('blank and invalid filing dates refuse the personal quote explicitly', () => {
+    for (const knownAsOf of ['', 'not-a-date', '2026-02-30']) {
+      const selected = select(quote(), { knownAsOf });
+      assert.equal(selected.refusal, 'FILING_DATE_UNKNOWN');
+      assert.equal(selected.observation.presence, 'MISSING');
+      assert.equal(selected.observation.reason, 'PRICE_UNAVAILABLE');
+      assert.match(selected.observation.note ?? '', /unknown or invalid/);
+      assert.equal(selected.quoteEvidence?.eligibility.refusal, 'FILING_DATE_UNKNOWN');
+    }
+  });
+
+  test('earlier and later valid filing dates retain their personal-quote cutoff outcomes', () => {
+    const earlier = select(quote(), { knownAsOf: '2026-07-23' });
+    assert.equal(earlier.refusal, null);
+    assert.equal(earlier.observation.presence, 'PRESENT');
+
+    const later = select(quote(), { knownAsOf: '2026-07-26' });
+    assert.equal(later.refusal, 'PRICE_PREDATES_KNOWLEDGE_CUTOFF');
+    assert.equal(later.observation.presence, 'MISSING');
+  });
+
   test('rejects a stale quote even when upstream still says CURRENT, using the valuation-specific 15 minute limit', () => {
     const selected = select(quote(), { generatedAt: '2026-07-25T00:26:00.000Z' });
     assert.equal(selected.refusal, 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT');

@@ -28,6 +28,7 @@
  */
 import { fiscalYearLabel } from '../contracts/period';
 import type { FinancialPeriodView, SeriesSelection } from './types';
+import { filingDateDay } from './filingDate';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -66,8 +67,11 @@ export interface FreshnessPeriod {
   readonly quarterForm: 'YTD' | 'DISCRETE' | null;
   /** Age of the *period*, in days, at the assessment clock. This is what the policy window measures. */
   readonly daysSincePeriodEnd: number;
-  /** Age of the *publication*, in days. Published so the two dates are never conflated; never used as the age. */
-  readonly daysSinceFiling: number;
+  /**
+   * Age of the *publication*, in calendar days. Null when the filing date is blank, invalid, or after the
+   * assessment clock; it is never inferred or represented by a zero age. Never used as the period-end age.
+   */
+  readonly daysSinceFiling: number | null;
   readonly withinPnlWindow: boolean;
   readonly withinBalanceSheetWindow: boolean;
   /**
@@ -126,6 +130,11 @@ function measure(
 ): FreshnessPeriod {
   const daysSincePeriodEnd = daysBetween(view.periodEnd, clock);
   const filedAt = view.filedAt ?? '';
+  const filedAtDay = filingDateDay(filedAt);
+  const clockDay = filingDateDay(clock);
+  const daysSinceFiling = filedAtDay === null || clockDay === null || filedAtDay > clockDay
+    ? null
+    : daysBetween(filedAtDay, clockDay);
   const futurePeriodEnd = view.periodEnd > clock;
   return {
     periodType,
@@ -137,7 +146,7 @@ function measure(
     basis: view.basis,
     quarterForm: (view.quarterForm ?? null) as 'YTD' | 'DISCRETE' | null,
     daysSincePeriodEnd,
-    daysSinceFiling: filedAt === '' ? 0 : daysBetween(filedAt, clock),
+    daysSinceFiling,
     withinPnlWindow: daysSincePeriodEnd <= windows.pnlDays,
     withinBalanceSheetWindow: daysSincePeriodEnd <= windows.balanceSheetDays,
     futurePeriodEnd,

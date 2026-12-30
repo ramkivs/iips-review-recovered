@@ -5,7 +5,7 @@ import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { assessCompany } from '../../src/investment/assessment/engine';
-import { selectPrice } from '../../src/investment/assessment/margin';
+import { buildMarginOfSafety, selectPrice } from '../../src/investment/assessment/margin';
 import { renderAssessmentHtml } from '../../src/investment/assessment/view';
 import type { CorporateActionRecord, PriceRecord } from '../../src/investment/fundamentals/types';
 import { techAssessmentInput, techDataset, TECH_ISSUER } from './assessmentFixtures';
@@ -57,6 +57,46 @@ describe('AC-2.10 — a margin of safety requires a price inside the policy wind
     const selection = alignment({ prices: [price({ asOf: '2026-07-20' })] });
     assert.equal(selection.refusal, 'PRICE_PREDATES_KNOWLEDGE_CUTOFF');
     assert.equal(selection.observation.reason, 'PRICE_STALE');
+  });
+
+  test('blank and invalid filing dates refuse explicitly instead of disabling the cutoff', () => {
+    for (const knownAsOf of ['', 'not-a-date', '2026-02-30']) {
+      const selection = alignment({ knownAsOf, prices: [price({ asOf: '2026-07-20' })] });
+      assert.equal(selection.refusal, 'FILING_DATE_UNKNOWN');
+      assert.equal(selection.observation.presence, 'MISSING');
+      assert.equal(selection.observation.reason, 'PRICE_UNAVAILABLE');
+      assert.match(selection.observation.note ?? '', /unknown or invalid/);
+    }
+  });
+
+  test('the margin block keeps FILING_DATE_UNKNOWN when the intrinsic range is also withheld', () => {
+    const margin = buildMarginOfSafety(alignment({ knownAsOf: '' }), null);
+    assert.equal(margin.refusal, 'FILING_DATE_UNKNOWN');
+    assert.equal(margin.price.presence, 'MISSING');
+    assert.equal(margin.price.reason, 'PRICE_UNAVAILABLE');
+    assert.equal(margin.price.value, null);
+  });
+
+  test('the engine review output names FILING_DATE_UNKNOWN and keeps the price missing', () => {
+    const { payload, narrative, violations } = assessCompany(techAssessmentInput({ knownAsOf: '' }));
+    assert.equal(payload.valuation.marginOfSafety?.refusal, 'FILING_DATE_UNKNOWN');
+    assert.equal(payload.valuation.marginOfSafety?.price.presence, 'MISSING');
+    assert.equal(payload.valuation.marginOfSafety?.price.value, null);
+    assert.deepEqual(violations, []);
+    assert.ok(narrative.some((line) => line.includes('Margin of safety is withheld: FILING_DATE_UNKNOWN')));
+    const html = renderAssessmentHtml(payload, narrative);
+    assert.ok(html.includes('withheld — FILING_DATE_UNKNOWN'));
+    assert.ok(html.includes('filing date is unknown or invalid'));
+  });
+
+  test('earlier and later valid filing dates retain their distinct cutoff outcomes', () => {
+    const earlier = alignment({ knownAsOf: '2026-07-19', prices: [price({ asOf: '2026-07-20' })] });
+    assert.equal(earlier.refusal, null);
+    assert.equal(earlier.observation.presence, 'PRESENT');
+
+    const later = alignment({ knownAsOf: '2026-07-23', prices: [price({ asOf: '2026-07-20' })] });
+    assert.equal(later.refusal, 'PRICE_PREDATES_KNOWLEDGE_CUTOFF');
+    assert.equal(later.observation.presence, 'MISSING');
   });
 
   test('an unadjusted price across a split is refused, never silently adjusted by the reader', () => {

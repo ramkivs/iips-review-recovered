@@ -309,6 +309,32 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.queryByText(/fcf coverage 0\b/)).toBeNull();
   });
 
+  it('shows withheld derivations with their missing inputs and reason', async () => {
+    const withWithheld = JSON.parse(JSON.stringify(ENVELOPE));
+    withWithheld.assessment.fundamentals = {
+      annual: [{
+        periodEnd: '2026-03-31',
+        basis: 'AS_FILED',
+        values: { FINANCING_CASH_FLOW: observation(null, 'NOT_REPORTED') },
+        derived: {},
+      }],
+    };
+    withWithheld.review = {
+      annual: [{
+        periodEnd: '2026-03-31',
+        withheld: [{ id: 'NET_CASH_FLOW', missingInputs: ['FINANCING_CASH_FLOW'], reason: 'NOT_REPORTED' }],
+      }],
+    };
+    stubFetch(() => new Response(JSON.stringify(withWithheld), { status: 200 }));
+    const { container } = renderPage();
+    await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
+    await expandDetailsWithin(container.querySelector('.company-assessment') as HTMLElement);
+    const fundamentals = container.querySelector('#fundamentals') as HTMLElement;
+    expect(within(fundamentals).getByText('NET_CASH_FLOW')).toBeInTheDocument();
+    expect(within(fundamentals).getAllByText('FINANCING_CASH_FLOW').length).toBeGreaterThan(1);
+    expect(within(fundamentals).getAllByText('NOT_REPORTED').length).toBeGreaterThan(0);
+  });
+
   it('shows the valuation, sensitivity, risk, dividend and moat blocks and the evidence list', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
     const { container } = renderPage();

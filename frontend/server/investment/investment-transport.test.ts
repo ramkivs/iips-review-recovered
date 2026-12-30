@@ -384,4 +384,44 @@ describe('the response envelope is a projection, not an editor', () => {
     );
     expect(JSON.stringify(envelope.assessment)).toBe(JSON.stringify(JSON.parse(payload)));
   });
+
+  it('keeps review withholding details and FILING_DATE_UNKNOWN outside the canonical payload', () => {
+    const payload = JSON.parse(v1.composed.content.canonicalPayload) as any;
+    const period = payload.fundamentals.annual[0];
+    period.values = {
+      OPERATING_CASH_FLOW: { value: 10, presence: 'PRESENT' },
+      INVESTING_CASH_FLOW: { value: 20, presence: 'PRESENT' },
+      FINANCING_CASH_FLOW: { value: null, presence: 'MISSING', reason: 'NOT_REPORTED' },
+    };
+    period.derived = {};
+    payload.valuation.marginOfSafety = { refusal: 'FILING_DATE_UNKNOWN' };
+    const envelope = buildAssessmentResponse(
+      {
+        scopeToken: SCOPE,
+        reportType: 'investment.company-assessment',
+        reportKey: 'review-projection',
+        chainRootReportId: firstReportId,
+        versionCount: 1,
+        versions: [],
+        head: {},
+      } as any,
+      {} as any,
+      JSON.stringify(payload),
+    ) as any;
+
+    expect(JSON.stringify(envelope.assessment)).toBe(JSON.stringify(payload));
+    expect(envelope.assessment.fundamentals.annual[0].withheld).toBeUndefined();
+    expect(envelope.assessment.fundamentals.annual[0].values.FINANCING_CASH_FLOW).toMatchObject({
+      value: null,
+      presence: 'MISSING',
+      reason: 'NOT_REPORTED',
+    });
+    expect(envelope.review.annual[0].withheld).toContainEqual({
+      id: 'NET_CASH_FLOW',
+      missingInputs: ['FINANCING_CASH_FLOW'],
+      reason: 'NOT_REPORTED',
+    });
+    expect(envelope.assessment.valuation.marginOfSafety.refusal).toBe('FILING_DATE_UNKNOWN');
+    expect(envelope.review.marginOfSafety.refusal).toBe('FILING_DATE_UNKNOWN');
+  });
 });

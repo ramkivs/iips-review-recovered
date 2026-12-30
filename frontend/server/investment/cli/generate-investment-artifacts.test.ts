@@ -12,7 +12,7 @@
  * @vitest-environment node
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { runCli, writeSummary, type CliSummary } from './generate-investment-artifacts';
@@ -136,6 +136,50 @@ describe('the documented sequence runs end to end', () => {
     } finally {
       delete process.env['IIPS_NP04_DATABASE_PATH'];
     }
+  });
+});
+
+describe('the CLI review output exposes an unknown filing date', () => {
+  it('reports FILING_DATE_UNKNOWN without writing an artifact', async () => {
+    const datasetDir = join(env.root, 'dataset-unknown-knowledge-date');
+    cpSync(env.datasetV1Dir, datasetDir, { recursive: true });
+    const manifestPath = join(datasetDir, 'manifest.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { knownAsOf: string | null };
+    manifest.knownAsOf = '';
+    writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    const dbPath = join(env.root, 'unknown-knowledge-date.db');
+
+    const { exitCode, summary } = await runCli([
+      ...baseArgs({ datasetDir, dbPath }),
+      '--dry-run',
+    ]);
+
+    // The engine exposes the refusal, but the canonical composer still rejects an empty knownAsOf.
+    // That fail-closed composition contract must not be weakened to make this review case publish.
+    expect(exitCode).toBe(1);
+    expect(summary.status).toBe('FAILED');
+    expect(summary.dataset?.knownAsOf).toBe('');
+    expect(summary.steps.find((step) => step.step === 'assessment')?.detail).toContain(
+      'marginOfSafety FILING_DATE_UNKNOWN',
+    );
+    expect(summary.failure?.code).toBe('COMPOSITION_FAILED');
+    expect(existsSync(dbPath)).toBe(false);
+
+    // A non-empty malformed date reaches the same refusal through a successful dry-run, proving the
+    // actual CLI review output is not merely a unit-level assertion.
+    manifest.knownAsOf = 'not-a-date';
+    writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    const invalidDateDbPath = join(env.root, 'invalid-knowledge-date.db');
+    const invalidDateRun = await runCli([
+      ...baseArgs({ datasetDir, dbPath: invalidDateDbPath }),
+      '--dry-run',
+    ]);
+    expect(invalidDateRun.exitCode).toBe(0);
+    expect(invalidDateRun.summary.dataset?.knownAsOf).toBe('not-a-date');
+    expect(invalidDateRun.summary.steps.find((step) => step.step === 'assessment')?.detail).toContain(
+      'marginOfSafety FILING_DATE_UNKNOWN',
+    );
+    expect(existsSync(invalidDateDbPath)).toBe(false);
   });
 });
 

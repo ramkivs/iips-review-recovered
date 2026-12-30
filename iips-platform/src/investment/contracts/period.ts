@@ -21,6 +21,15 @@ export const SCALE_FACTOR: Readonly<Record<Scale, number>> = Object.freeze({
   CRORE: 10_000_000,
 });
 
+/** Decimal exponents for the same scales, used without floating-point multiplication. */
+export const SCALE_EXPONENT: Readonly<Record<Scale, number>> = Object.freeze({
+  UNIT: 0,
+  THOUSAND: 3,
+  LAKH: 5,
+  MILLION: 6,
+  CRORE: 7,
+});
+
 export interface ScaleApplied {
   readonly from: Scale;
   readonly to: Scale;
@@ -50,6 +59,50 @@ export function periodKey(issuerId: string, period: PeriodIdentity): string {
   return `${issuerId}|${period.statementScope}|${period.periodStart}|${period.periodEnd}|${form}`;
 }
 
+/**
+ * Scale a filed decimal by shifting its decimal point, rather than multiplying two binary floats.
+ *
+ * The CSV parser has already removed thousands separators. This parser accepts ordinary decimal
+ * notation (including a sign, a leading decimal point, and an optional exponent), shifts the digits
+ * by the scale exponent, and only then converts the resulting decimal string to the numeric observation
+ * type. Invalid or non-finite results are NaN so the caller can fail closed.
+ */
+export function scaleDecimalToInr(raw: string, from: Scale): { value: number; scaleApplied: ScaleApplied } {
+  const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(raw.trim());
+  let value = Number.NaN;
+  if (match !== null) {
+    const integer = match[2] ?? '';
+    const fraction = match[3] ?? match[4] ?? '';
+    const explicitExponent = match[5] === undefined ? 0 : Number(match[5]);
+    const shift = SCALE_EXPONENT[from] + explicitExponent - fraction.length;
+    if (Number.isSafeInteger(explicitExponent) && Number.isSafeInteger(shift) && Math.abs(shift) <= 10_000) {
+      // Removing leading zeroes keeps the shift bounded while preserving every significant digit.
+      const digits = `${integer}${fraction}`.replace(/^0+(?=\d)/, '');
+      if (digits.length > 0 && !/^0+$/.test(digits)) {
+        const sign = match[1] === '-' ? '-' : '';
+        let shifted: string;
+        if (shift >= 0) {
+          shifted = `${digits}${'0'.repeat(shift)}`;
+        } else {
+          const places = -shift;
+          shifted = digits.length <= places
+            ? `0.${'0'.repeat(places - digits.length)}${digits}`
+            : `${digits.slice(0, digits.length - places)}.${digits.slice(digits.length - places)}`;
+        }
+        value = Number(`${sign}${shifted}`);
+      } else {
+        value = 0;
+      }
+    }
+  }
+  const factor = SCALE_FACTOR[from];
+  return { value, scaleApplied: { from, to: 'UNIT', factor } };
+}
+
+/**
+ * Legacy numeric scaling retained for existing admitted inputs and callers.
+ * New filing ingestion must opt into scaleDecimalToInr for exact decimal parsing.
+ */
 export function scaleToInr(value: number, from: Scale): { value: number; scaleApplied: ScaleApplied } {
   const factor = SCALE_FACTOR[from];
   return { value: value * factor, scaleApplied: { from, to: 'UNIT', factor } };

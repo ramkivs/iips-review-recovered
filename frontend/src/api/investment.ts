@@ -30,6 +30,16 @@ export interface NumericObservationView {
   readonly source?: { readonly kind: string; readonly ref: string; readonly filedAt?: string };
 }
 
+/** A derivation refused because its required observations were not usable. */
+export interface DerivationWithholdingView {
+  readonly id: string;
+  /** Review-facing name for the missing inputs. */
+  readonly missingInputs?: readonly string[];
+  /** @deprecated Older review producers used `missing`; new projections use `missingInputs`. */
+  readonly missing?: readonly string[];
+  readonly reason: string;
+}
+
 /**
  * `L-036` — the enterprise-to-equity bridge as the payload publishes it.
  *
@@ -361,10 +371,12 @@ export interface CompanyAssessmentView {
       readonly basis?: string;
       readonly values?: Readonly<Record<string, NumericObservationView>>;
       readonly derived?: Readonly<Record<string, NumericObservationView>>;
+      readonly withheld?: readonly DerivationWithholdingView[];
     }[];
     readonly quarterly?: readonly {
       readonly periodEnd?: string;
       readonly values?: Readonly<Record<string, NumericObservationView>>;
+      readonly withheld?: readonly DerivationWithholdingView[];
     }[];
     readonly ttm?: { readonly periodEnd?: string; readonly values?: Readonly<Record<string, NumericObservationView>> } | null;
     readonly trends?: Readonly<Record<string, NumericObservationView | string | number | null>>;
@@ -397,6 +409,19 @@ export interface CompanyAssessmentView {
   };
 }
 
+/** Non-canonical review metadata; the stored assessment payload is never rewritten to carry it. */
+export interface AssessmentReviewView {
+  readonly annual?: readonly {
+    readonly periodEnd?: string | null;
+    readonly withheld?: readonly DerivationWithholdingView[];
+  }[];
+  readonly quarterly?: readonly {
+    readonly periodEnd?: string | null;
+    readonly withheld?: readonly DerivationWithholdingView[];
+  }[];
+  readonly marginOfSafety?: { readonly refusal: string | null };
+}
+
 export interface AssessmentEnvelope {
   readonly status: 'OK';
   readonly reportType: string;
@@ -409,6 +434,7 @@ export interface AssessmentEnvelope {
   readonly version: AssessmentVersionView;
   readonly versions: readonly AssessmentVersionView[];
   readonly assessment: CompanyAssessmentView;
+  readonly review?: AssessmentReviewView;
   readonly disclosures: {
     readonly decisionSupportOnly: boolean;
     readonly noTradeExecution: boolean;

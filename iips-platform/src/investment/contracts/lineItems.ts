@@ -101,13 +101,13 @@ export type LineItemId =
   | 'OCF_BEFORE_WORKING_CAPITAL'
   /** Dataset schema **V6** only. Lease principal repaid, Ind AS 7 financing section (PA-PH-A-04). */
   | 'LEASE_PRINCIPAL_PAID'
-  | 'NET_CASH_FLOW'
   /**
    * Dataset schema **V5** only. Development expenditure capitalised during the period (Technology PA `047`,
    * Auto PA `056`).
    */
   | 'RD_DEVELOPMENT_CAPITALISED'
-  // Derived (never reported; produced only by a declared derivation)
+  // Derived (produced by a declared derivation; legacy filed observations are compatibility-only)
+  | 'NET_CASH_FLOW'
   | 'EBITDA'
   | 'EBIT'
   | 'FREE_CASH_FLOW'
@@ -121,7 +121,7 @@ export interface LineItemMeta {
   readonly duration: DurationType;
   readonly sign: SignRule;
   readonly unit: 'INR' | 'INR_PER_SHARE' | 'COUNT' | 'RATIO';
-  /** false ⇒ derived only; a filing value for a derived item is rejected. */
+  /** false ⇒ derived only for normalised input; legacy NET_CASH_FLOW observations are compatibility-only. */
   readonly reported: boolean;
 }
 
@@ -210,7 +210,8 @@ export const LINE_ITEMS: Readonly<Record<LineItemId, LineItemMeta>> = Object.fre
   OCF_BEFORE_WORKING_CAPITAL: item('OCF_BEFORE_WORKING_CAPITAL', CF, DURATION, 'INR', SIGNED),
   // V6 (PA-PH-A-04) — Ind AS 7 financing outflow; a repayment is a positive magnitude.
   LEASE_PRINCIPAL_PAID: item('LEASE_PRINCIPAL_PAID', CF, DURATION, 'INR'),
-  NET_CASH_FLOW: item('NET_CASH_FLOW', CF, DURATION, 'INR', SIGNED),
+  // Derived for normalised input; the parser separately preserves pre-normalisation filed observations.
+  NET_CASH_FLOW: item('NET_CASH_FLOW', CF, DURATION, 'INR', SIGNED, false),
   RD_DEVELOPMENT_CAPITALISED: item('RD_DEVELOPMENT_CAPITALISED', CF, DURATION, 'INR'),
   EBITDA: item('EBITDA', PNL, DURATION, 'INR', SIGNED, false),
   EBIT: item('EBIT', PNL, DURATION, 'INR', SIGNED, false),

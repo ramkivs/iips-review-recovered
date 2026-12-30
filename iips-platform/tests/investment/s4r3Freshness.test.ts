@@ -180,6 +180,24 @@ describe('S4-R3 — the freshness rules are period algebra', () => {
     assert.equal(lateFiling.valuationBasis?.periodEnd, '2023-03-31');
   });
 
+  test('unknown and future filing dates have no zero filing age', () => {
+    const old = { periodType: 'ANNUAL' as const, periodStart: '2022-04-01', periodEnd: '2023-03-31' };
+    for (const filedAt of ['', 'not-a-date', '2026-02-30']) {
+      const block = fresh(seriesOf({ annual: [{ ...old, filedAt }] }));
+      assert.equal(block.valuationBasis?.filedAt, filedAt);
+      assert.equal(block.valuationBasis?.daysSinceFiling, null);
+    }
+
+    const earlier = fresh(seriesOf({ annual: [{ ...old, filedAt: '2023-05-01' }] }));
+    assert.equal(earlier.valuationBasis?.daysSinceFiling, 1293);
+
+    const later = fresh(seriesOf({ annual: [{ ...old, filedAt: '2026-11-15' }] }));
+    assert.equal(later.valuationBasis?.daysSinceFiling, null);
+
+    const timestamp = fresh(seriesOf({ annual: [{ ...old, filedAt: '2026-11-01T18:00:00Z' }] }));
+    assert.equal(timestamp.valuationBasis?.daysSinceFiling, 13);
+  });
+
   test('a period that ends after the clock is contradictory data, not freshness', () => {
     /*
      * The age of a future-dated period clamps at zero days, so without this rule a row dated a year ahead read as
