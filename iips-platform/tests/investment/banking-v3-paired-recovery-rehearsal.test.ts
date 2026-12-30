@@ -205,3 +205,22 @@ for(const failure of ['identity','dataset','pin'] as const) {
   }finally{rmSync(p.root,{recursive:true,force:true});}
  });
 }
+
+for(const failAfter of ['identity','dataset'] as const){
+ test(`pair-only stopped synthetic rehearsal restores dataset and identity after ${failAfter} without claiming pin recovery`,async()=>{
+  const {createBankingV3PairBackup}=await import('../../src/investment/ingestion/bankingV3PairBackup');
+  const {verifyBankingV3SavedBackup}=await import('../../src/investment/ingestion/bankingV3BackupVerification');
+  const p=setup();try{
+   const created=createBankingV3PairBackup({dataset:p.dataset,identity:p.identity,backupDir:join(p.root,'partial-pair')});
+   const oldVersion=readDataset(p.dataset).manifest.datasetVersion;
+   updateIdentity(p);if(failAfter==='dataset')writeSynthetic(p.dataset,true);
+   verifyBankingV3SavedBackup(created);
+   // Disposable test directories only. This is not a live restore operation.
+   rmSync(p.dataset,{recursive:true});rmSync(p.identity,{recursive:true});
+   cpSync(created.backupDataset,p.dataset,{recursive:true});cpSync(created.backupIdentity,p.identity,{recursive:true});
+   assert.equal(readDataset(p.dataset).manifest.datasetVersion,oldVersion);
+   assert.equal(readFileSync(join(p.identity,'eligible-roster.json'),'utf8'),p.original.roster);
+   assert.equal(created.pins,'NOT_BACKED_UP');assert.equal(created.completeRecovery,'NOT_ESTABLISHED');
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+ });
+}
