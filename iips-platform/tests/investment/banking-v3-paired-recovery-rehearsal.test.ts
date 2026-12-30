@@ -123,3 +123,16 @@ test('rehearsal refuses a substituted mock pin backup before touching changed te
     assert.equal(readFileSync(p.pin,'utf8'),'synthetic-new-pin');
   } finally {rmSync(p.root,{recursive:true,force:true});}
 });
+
+test('backup creator supplies verified synthetic material for a stopped-consumer recovery rehearsal',async()=>{
+  const p=setup();try {
+    const {createBankingV3ExplicitBackup}=await import('../../src/investment/ingestion/bankingV3ExplicitBackup');
+    const backup=createBankingV3ExplicitBackup({dataset:p.dataset,identity:p.identity,pinFile:p.pin,backupDir:join(p.root,'created-backup')});
+    const recovered={...p,backupDataset:backup.backupDataset,backupIdentity:backup.backupIdentity,backupPin:backup.backupPinFile};
+    const before=verifyBankingV3BackupPair(recovered);
+    updateIdentity(p);writeSynthetic(p.dataset,true);writeFileSync(p.pin,'synthetic-new-pin');
+    restoreLab(recovered,backup.receipt);
+    assert.equal(verifyBankingV3BackupPair(recovered).datasetVersion,before.datasetVersion);
+    assert.equal(readFileSync(p.pin,'utf8'),'synthetic-old-pin');
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+});

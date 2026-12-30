@@ -227,8 +227,23 @@ second reads that object (not the enclosing result) from an independently retain
 its custody and origin are not verified. This CLI is useful only after identifying an actual
 file-backed consumer pin and making the backups; it cannot establish either prerequisite.
 
-Independent receipt custody and verification, retention of pin configuration, stopped consumers,
-Windows deployment and restore orchestration remain unimplemented. Neither function is connected
+An explicit backup creator now exists at
+`iips-platform/src/investment/cli/create-banking-v3-backup.ts`. It requires `--execute`,
+`--dataset`, `--identity`, `--pin-file` and `--backup-dir`; the last path must be a new folder
+under an existing parent. It copies the dataset, identity and one identified file-backed pin,
+then verifies them together and prints a sensitive receipt for independent safekeeping. The
+backup itself may contain private data or credentials; ensure the destination and receipt have
+appropriate access controls. Requested POSIX permissions do not establish Windows ACLs. It never
+replaces an existing backup. A failed copy leaves the new folder for inspection rather than
+removing it. Synthetic tests exercise it with a test-only stopped-consumer restore. This is a
+**component, not an end-to-end production procedure**: it does not find pins, stop consumers,
+ensure exclusive access, protect the receipt, update anything, or restore files. The exact
+installed configuration, multiple or non-file pins and Windows behavior remain unverified.
+Do not run it for a real write until the missing publication and recovery prerequisites are
+satisfied and reviewed. The creator is not connected to the disabled Q2 publisher.
+
+Independent receipt custody and verification, pin discovery, stopped consumers, Windows
+operation and restore orchestration remain unimplemented. None of these helpers is connected
 to real Q2 publication.
 
 A separate **synthetic-only** test rehearses identity publication, dataset publication and a
