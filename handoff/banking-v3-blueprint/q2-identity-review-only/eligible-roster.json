@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "P3A-BANKING-Q2-EXCLUDED-REVIEW-ONLY",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "legalName": "HDFC Bank Limited",
+      "cin": "L65920MH1994PLC080618",
+      "equityIsin": "INE040A01034",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank. Flag: Q2FY27_Results.pdf p.1 extracts as L66920MH1994PLC080618 vs Q4FY26_Results.pdf p.1 L65920MH1994PLC080618.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "legalName": "ICICI Bank Limited",
+      "cin": "L65190GJ1994PLC021012",
+      "equityIsin": "INE090A01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "legalName": "State Bank of India",
+      "cin": null,
+      "equityIsin": "INE062A01020",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Banking",
+      "subSegment": "psu-bank",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports or press releases in custody; ContentChecked blank. Statutory banking corporation (SBI Act, 1955) with no MCA CIN.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "legalName": "AU Small Finance Bank Limited",
+      "cin": "L36911RJ1996PLC011381",
+      "equityIsin": "INE949L01017",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "sfb",
+      "status": "EXCLUDED",
+      "statusReason": "QUARTERLY_PREFLIGHT_ONLY: Q3FY26-Q2FY27 quarterly PDFs only; no annual reports in custody; ContentChecked blank.",
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "isin": "INE040A01034",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "isin": "INE090A01021",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "isin": "INE062A01020",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    },
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "isin": "INE949L01017",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Banking quarterly preflight track only; not eligible for annual V5 ingestion yet."
+    }
+  ]
+}

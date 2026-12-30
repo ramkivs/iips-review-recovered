@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:HDFCBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "exchange": "NSE",
+      "symbol": "HDFCBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "W11-EV-BANKING-INTAKE/raw/HDFC_Bank/Q4FY26_2026-03-31/HDFC_Bank_Q4FY26_Results.pdf p.1; NSE EQ verified on 2026-12-24 close=859.8 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:ICICIBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "exchange": "NSE",
+      "symbol": "ICICIBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "W11-EV-BANKING-INTAKE/raw/ICICI_Bank/Q2FY27_2026-09-30/ICICI_Bank_Q2FY27_Results.pdf p.1; NSE EQ verified on 2026-12-24 close=1630.0 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:SBIN:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "exchange": "NSE",
+      "symbol": "SBIN",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "W11-EV-BANKING-INTAKE/raw/SBI/ (no MCA CIN); NSE EQ verified on 2026-12-24 close=1092.0 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:AUBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "exchange": "NSE",
+      "symbol": "AUBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "W11-EV-BANKING-INTAKE/raw/AU_SFB/Q4FY26_2026-03-31/AU_SFB_Q4FY26_Results.pdf p.5; NSE EQ verified on 2026-12-24 close=952.0 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    }
+  ]
+}

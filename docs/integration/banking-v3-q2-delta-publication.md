@@ -105,3 +105,23 @@ write a report, or change any files. A zero process exit only means the inspecti
 `dataset.state` and `identity.state` must be read explicitly. `externalConsumerPin` is always
 `NOT_INSPECTED`; a valid identity source set and its versions do not prove the pin a running
 consumer uses or establish corporate-action coverage. Inspection does not enable publication.
+
+### Owner-reported inspection and next review-only check
+
+The operator's Windows JSON reports verified dataset readback matching the supplied base, and
+an available identity set with 65 issuers, 65 securities, 66 listings and zero recorded actions.
+It reports zero **exact** bank issuer/security matches. The reported canonical listing-map
+version matches `outputs/iid-s6-3-broad-preserving-composite/source-inputs/arena-coding-uploads`;
+the matching source map has no listing entries for the four bank security IDs. Its roster
+version differs, so that source roster is **not** a copy of the installed roster. Neither this
+comparison nor zero exact matches excludes an alternate-key security with no listing.
+
+The diagnostic now additionally counts same-ISIN/same-security records under any issuer key
+and reports possible alternate-key matches. It also simulates the governed identity merger in
+memory against the **actual installed identity files**, using the mechanical four-bank subset
+at `handoff/banking-v3-blueprint/q2-identity-review-only`. This subset retains the original
+`EXCLUDED` / `OUT_OF_SCOPE` statuses and 2026-12-24 staging anchors. A successful simulation
+is labelled `SIMULATED_NOT_INSTALLABLE`: it is neither authority to publish nor an admission,
+coverage, pin-update or historical-listing proof. No files are written. The installed source
+might change while it is being read; any eventual publication must independently revalidate
+and enforce a current-source match with its own rollback protections.
