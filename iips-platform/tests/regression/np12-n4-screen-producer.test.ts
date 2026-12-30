@@ -1412,6 +1412,13 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json': '0ec382b8d2bf2381ba95e7f50c31ccf0e596d3cf',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
+// Owner-approved PR #984 additions only. No directory exemptions or baseline changes.
+const A13_BANKING_OWNER_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/banking/v3/BankingV3Local.ts': '9181a26887dd9d2602e404d25c05f631f324b7fb',
+  'iips-platform/src/sector-engines/banking/v3/BankingV3OwnerLocked.ts': '8200b2040b0c52210c789be067654a0435a5eb4d',
+  'iips-platform/src/sector-engines/banking/v3/BankingV3Valuation.ts': 'd6d056dd6130b9c0800c7caa8eb7e9628845ac19',
+});
+
 interface A13Policy {
   readonly baseline: string;
   readonly paths: readonly string[];
@@ -1503,6 +1510,11 @@ function pinnedFileViolations(repoRoot: string, path: string, approvedBlob: stri
 function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string | null): string[] {
   const violations: string[] = [];
   for (const { status, path } of changes) {
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_BANKING_OWNER_PINS, path)) {
+      const actual = blobIdOf(path);
+      if (actual !== A13_BANKING_OWNER_PINS[path]) violations.push(`unapproved Banking owner addition "${path}"`);
+      continue;
+    }
     if (status === 'A' && path === A13_ADAPTER_PATH) {
       const blob = blobIdOf(path);
       if (blob !== A13_ADAPTER_APPROVED_BLOB) {
@@ -1563,6 +1575,9 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
       `A13 v3.0.0 addition ${addPath} must not exist at A13_BASELINE`,
     );
   }
+  for (const path of Object.keys(A13_BANKING_OWNER_PINS)) {
+    assert.equal(a13Git(repoRoot, ['ls-tree', policy.baseline, '--', path]).trim(), '', `Banking owner addition existed in A13 baseline: ${path}`);
+  }
   const changes = [...listProtectedChanges(repoRoot, policy), ...listProtectedChanges(repoRoot, policy, true)];
   for (const path of a13Git(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z', '--', ...policy.paths]).split('\0').filter(Boolean)) changes.push({ status: 'A', path });
   const unique = [...new Map(changes.map(c => [`${c.status}\0${c.path}`, c])).values()];
@@ -1574,6 +1589,7 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...hidden,
     ...pinnedFileViolations(repoRoot, A13_RELEASE_NOTES_PATH, A13_RELEASE_NOTES_APPROVED_BLOB),
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
+    ...Object.entries(A13_BANKING_OWNER_PINS).flatMap(([path, blob]) => pinnedFileViolations(repoRoot, path, blob)),
     ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
     ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
     ...A13_W11_A13_V3_MANIFEST.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_A13_V3_MANIFEST_PINS[addPath])),
@@ -1581,6 +1597,15 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
   ];
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
 }
+
+test('A13 Banking owner additions are exact-content and addition-only', () => {
+  for (const [path, blob] of Object.entries(A13_BANKING_OWNER_PINS)) {
+    assert.deepEqual(a13Violations([{status:'A',path}], () => blob), []);
+    assert.equal(a13Violations([{status:'A',path}], () => 'tampered').length, 1);
+    assert.equal(a13Violations([{status:'D',path}], () => blob).length, 1);
+    assert.equal(a13Violations([{status:'M',path}], () => blob).length, 1);
+  }
+});
 
 test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) + W11 manifest (9 A, Revision 2) surface', () => {
   assertA13ProtectedSurface(resolve(__dirname, '../../../'));
@@ -1633,6 +1658,7 @@ function withA13Repository(run: (repoRoot: string) => void): void {
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
       ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
       ...A13_W11_A13_V3_MANIFEST.map((p) => [p, A13_W11_A13_V3_MANIFEST_PINS[p]] as const),
+      ...Object.entries(A13_BANKING_OWNER_PINS),
     ];
     for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
@@ -1658,6 +1684,7 @@ test('A13 Git control: exact approved release-note transition, adapter addition,
       { status: 'A', path: A13_ADAPTER_PATH },
       ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
       ...A13_W11_A13_V3_MANIFEST.map((p) => ({ status: 'A', path: p })),
+      ...Object.keys(A13_BANKING_OWNER_PINS).map((path) => ({ status: 'A', path })),
       { status: 'M', path: A13_RELEASE_NOTES_PATH },
     ].sort((a, b) => a.path.localeCompare(b.path));
     assert.deepEqual(
