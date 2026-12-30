@@ -538,3 +538,14 @@ have no timezone. In particular, `retrievedLater` remains an operator claim; it 
 It does not discover active consumers, update identity or pins, or create a recovery backup.
 The command requires an already verified dataset, draft delta, local source root, and as-of date;
 it produces JSON on standard output and writes none of those inputs.
+
+### Exact-input decision composition (tested, not a Q2 admission)
+
+A read-only test now exercises the closed registry with two **existing** decisions. It demonstrates
+that adding a separately admitted input can preserve an old decision's exact-input dataset pin:
+the old decision does not cover the enlarged union. Omitting a decision for the added input still
+fails. Conversely, citing a second decision cannot bypass a decision that admits the **entire**
+resulting input set and states its dataset identity. The fixture's union is not the Q2 candidate;
+it does not register or authorize the Q2 delta. A real Q2 decision must name the exact bytes and
+comply with all existing citation, ordering and stated-dataset rules. No hash should be entered by
+hand or changed to evade a decision.
