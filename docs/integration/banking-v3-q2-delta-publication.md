@@ -210,6 +210,16 @@ returns a machine-generated receipt of the two complete trees. A second read-onl
 compare the saved trees with that receipt after the live trees have changed; tests include valid
 but substituted governed files and changed auxiliary files. No digest needs manual entry. **The
 receipt is not signed or self-authenticating:** a substituted receipt and backup can match.
+A separate read-only explicit-file verifier can compare one operator-specified configuration file
+with its independent backup alongside the dataset/identity pair, and later compare all three
+against a retained receipt. It rejects symlinks, hard links, overlapping trees, file mismatch and
+configuration files larger than 1 MiB. Synthetic tests exercise pin substitution before the
+mock restore touches live test files. It neither finds consumers nor establishes that the chosen
+file is their active pin; it does not parse or update configuration, lock readers, create a backup,
+restore files, or establish receipt custody. Its receipt contains a file digest and must be treated
+as sensitive. Multiple pin files or non-file pin stores are not covered. This is not yet wired to
+publication and is not a Windows-tested transaction or a replacement for a complete recovery plan.
+
 Independent receipt custody and verification, retention of pin configuration, stopped consumers,
 Windows deployment and restore orchestration remain unimplemented. Neither function is connected
 to real Q2 publication.
