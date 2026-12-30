@@ -66,6 +66,10 @@ test('explicit SBI NPA masking can form an unauthorized draft without weakening 
  const preview=prepareQ2DraftFromArgs([...args,'--allow-masked-sbi-npa']) as {state:string;maskedSbiNpaPolicy:string};
  assert.equal(preview.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');
  assert.throws(()=>prepareQ2DraftFromArgs([...args,'--allow-masked-sbi-npa','--allow-masked-sbi-npa']),/Repeated/);
+ const partial=prepareQ2DraftFromArgs([...args,'--allow-incomplete']) as {state:string;gaps:string[]};
+ assert.equal(partial.state,'PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED');assert.ok(partial.gaps.some(g=>g.endsWith('GNPA')));
+ assert.throws(()=>prepareQ2DraftFromArgs([...args,'--allow-incomplete','--allow-masked-sbi-npa']),/mutually exclusive/);
+ assert.throws(()=>prepareQ2DraftFromArgs([...args,'--allow-incomplete','--output',join(p.root,'banking-v3-q2fy27-delta.json')]),/cannot write/);
  const artifact=join(p.root,'banking-v3-q2fy27-delta.json');
  prepareQ2DraftFromArgs([...args,'--output',artifact,'--allow-masked-sbi-npa']);
  assert.equal(JSON.parse(readFileSync(artifact,'utf8')).evidence[2].input.values.gnpa,null);
