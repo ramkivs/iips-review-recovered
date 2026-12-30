@@ -191,6 +191,7 @@ test('Q2 delta preparation is read-only, base-bound and refuses conflicts or mar
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,input:{...evidence.input,values:{...evidence.input.values,marketClose:1}}}]}), /market close/);
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!,period:{...content.periods[0]!.period,statementScope:'CONSOLIDATED'}}]}), /standalone/);
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,filingRef:'wrong'}]}), /bind uniquely/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!, values:{NET_PROFIT:{presence:'PRESENT',value:1} as never}}]}), /cannot add statement/);
 });
 
 test('delta provenance is computed from exact bytes, not a filename or caller claim', async () => {
@@ -246,7 +247,7 @@ test('publication preflight lists missing core fields and requires captured basi
   const { bankingV3Q2PublicationGaps } = await import('../../src/investment/ingestion/bankingV3DeltaPublication');
   const row = content.bankingV3Evidence![0]!;
   const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,baseDatasetVersion:'test',periods:content.periods,evidence:[row]};
-  const definitions = [{issuerId:ISSUER,gnpaGrossAdvancesSourceRef:'synthetic-filing',nnpaNetAdvancesSourceRef:'synthetic-filing',nimBasisSourceRef:'synthetic-filing',coverageSourceRef:'synthetic-filing'}];
+  const definitions = [{issuerId:ISSUER,gnpaGrossAdvancesSourceRef:'synthetic-filing',nnpaNetAdvancesSourceRef:'synthetic-filing',nimBasisSourceRef:'synthetic-filing',coverageSourceRef:'synthetic-filing',coveragePercent:75,coverageBasis:'synthetic basis'}];
   assert.deepEqual(bankingV3Q2PublicationGaps({...delta,definitions}), []);
   const missing = {...delta,evidence:[{...row,input:{...row.input,nimBasis:null,values:{...row.input.values,gnpa:null,car:null,cet1:null}}}]};
   const gaps = bankingV3Q2PublicationGaps({...missing,definitions:[{...definitions[0]!,coverageSourceRef:'unseen'}]});
@@ -254,4 +255,21 @@ test('publication preflight lists missing core fields and requires captured basi
   assert.ok(gaps.some(g=>g.endsWith('CET1 or CAR')));
   assert.ok(gaps.some(g=>g.endsWith('NIM basis')));
   assert.ok(gaps.some(g=>g.includes('PCR/coverage source')));
+});
+
+test('four-bank publication preflight reports missing issuers before any write', async () => {
+  const { prepareBankingV3Q2Publication } = await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-preflight-'));
+  try {
+    const dir = join(root, 'dataset');
+    const baseContent: DatasetContent = {...content,periods:[],bankingV3Evidence:[]};
+    writeDataset({dir,content:baseContent,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const base=readDataset(dir);
+    const evidence={...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+    const delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:computeContentDigest(baseContent),periods:content.periods,evidence:[evidence],definitions:[]};
+    assert.throws(()=>prepareBankingV3Q2Publication(base,join(root,'banking-v3-q2fy27-delta.json'),Buffer.from(JSON.stringify(delta)),'unused',Buffer.from('unused')), /Q2 core evidence gaps:[\s\S]*IN:CIN:L65920MH1994PLC080618/);
+    assert.equal(readDataset(dir).manifest.datasetVersion,base.manifest.datasetVersion);
+    const {readdirSync}=await import('node:fs'); assert.deepEqual(readdirSync(root),['dataset']);
+  } finally {rmSync(root,{recursive:true,force:true});}
 });
