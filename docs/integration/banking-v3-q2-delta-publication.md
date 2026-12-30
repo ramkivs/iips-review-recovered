@@ -183,6 +183,26 @@ but the Q2 table does not itself label either denominator or confirm the basis s
 No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
 existing annual-intake manifest hash; that match alone is not independent authentication of origin.
 
+#### Recheck of the banking raw evidence branch
+
+At `evidence/banking-ar-intake-raw` commit `df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252`,
+the SBI-named raw PDFs comprise FY24–FY26 annual reports and Q3FY26–Q2FY27 quarterly
+results/presentations. The Q2 folder contains `SBI_Q2FY27_Results.pdf` and
+`SBI_Q2FY27_Presentation.pdf`, and their Git blobs are identical to the copies in this checkout.
+Their local SHA-256 hashes are respectively
+`1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e` and
+`4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2`. A hash or Git blob
+match identifies bytes, not the issuer origin or capture date. The supplied presentation has 47
+physical pages. An extraction search found the relevant NPA material on pp.6, 9, 13, 29, 30,
+and 45; the five textless pages were visually checked and are section/closing slides. The
+results have 32 physical pages; p.2 was visually checked because its extracted text is garbled.
+That page labels the Q2 values simply as “% of gross NPAs” and “% of net NPAs,” without
+explicitly identifying the denominators. The presentation labels them gross/net NPA ratios,
+also without explicit Q2 denominator definitions in the located passages. This is a bounded
+review of the available files and located text, not a claim that no other source exists. The
+FY26 annual report's definition and matching prior-period comparative remain corroboration,
+not direct confirmation of the Q2 definition. No Q2 admission follows from this recheck.
+
 **Remediation:** obtain an issuer or exchange filing explicitly defining both September 2026
 standalone denominators, retain its real retrieval date and exact source reference, and review it
 against the same standalone quarter before filling either field. A November 3 [ETV Bharat
