@@ -4,7 +4,7 @@
  *
  *   tsx src/investment/cli/ingest.ts --input <dir> --dataset-dir <dir> [--now <iso>] [--allow-errors] \
  *     [--dataset-schema <IIPS_INVESTMENT_FUNDAMENTALS_V1|...|IIPS_INVESTMENT_FUNDAMENTALS_V5>] \
- *     [--authorization-record <file>]...
+ *     [--exact-decimal-scaling] [--authorization-record <file>]...
  *
  * `--input` may be REPEATED, once per bundle, to assemble several bundles into one dataset in a single run
  * (`S3-D2`):
@@ -102,6 +102,8 @@ interface Args {
   readonly datasetDir: string;
   readonly now: string;
   readonly allowErrors: boolean;
+  /** Explicit opt-in for exact filed-decimal scaling; absent preserves the legacy digest contract. */
+  readonly exactDecimalScaling: boolean;
   /** The declared dataset grammar. Absent means the legacy V1 grammar, exactly as before the flag existed. */
   readonly datasetSchema: DatasetSchema;
   /**
@@ -114,7 +116,7 @@ interface Args {
 
 const USAGE =
   'usage: ingest.ts --input <dir> [--input <dir> ...] --dataset-dir <dir> [--now <iso>] [--allow-errors] ' +
-  '[--dataset-schema <schema>] [--authorization-record <file> ...]';
+  '[--dataset-schema <schema>] [--exact-decimal-scaling] [--authorization-record <file> ...]';
 
 function parseArgs(argv: readonly string[]): Args {
   const get = (flag: string): string | undefined => {
@@ -163,6 +165,7 @@ function parseArgs(argv: readonly string[]): Args {
     datasetDir: resolve(datasetDir),
     now: get('--now') ?? new Date().toISOString(),
     allowErrors: argv.includes('--allow-errors'),
+    exactDecimalScaling: argv.includes('--exact-decimal-scaling'),
     // Fail closed on a grammar this build does not know, before anything is read: `assertSupportedDatasetSchema`
     // is the single authority on which schemas exist, so the CLI cannot invent one.
     datasetSchema: assertSupportedDatasetSchema(get('--dataset-schema')),
@@ -331,6 +334,7 @@ function citeRecordsFor(
   recordPaths: readonly string[],
   bundles: readonly InputBundle[],
   merged: MergedInputSet,
+  exactDecimalScaling = false,
 ): readonly AuthorizationReference[] {
   const cited: CitedRecordFile[] = recordPaths.map((path) => {
     try {
@@ -348,7 +352,7 @@ function citeRecordsFor(
       inputDir: bundle.dir,
       inputDigest: merged.provenance[index]!.inputDigest,
       datasetVersion: (): string => {
-        alone ??= computeContentDigest(buildDatasetContent(bundle.inputs));
+        alone ??= computeContentDigest(buildDatasetContent(bundle.inputs, { exactDecimalScaling }));
         return alone;
       },
     };
@@ -362,7 +366,9 @@ function citeRecordsFor(
    * which changes nothing: the build is a pure function of the inputs.
    */
   const produced =
-    bundles.length === 1 ? inputs[0]!.datasetVersion() : computeContentDigest(buildDatasetContent(merged.inputs));
+    bundles.length === 1
+      ? inputs[0]!.datasetVersion()
+      : computeContentDigest(buildDatasetContent(merged.inputs, { exactDecimalScaling }));
   const recorded = manifestProvenance(merged.provenance);
   const findings = authorizationReferenceFindings(references, {
     datasetVersion: produced,
@@ -417,7 +423,7 @@ export function run(argv: readonly string[]): number {
   const authorizationReferences =
     args.authorizationRecords.length === 0
       ? null
-      : citeRecordsFor(args.authorizationRecords, bundles, merged);
+      : citeRecordsFor(args.authorizationRecords, bundles, merged, args.exactDecimalScaling);
 
   /**
    * Resolve an interrupted publication BEFORE reading the destination (`S3-D2`, publication safety).
@@ -442,7 +448,7 @@ export function run(argv: readonly string[]): number {
     merged.inputs.issuers.map((issuer) => issuer.issuerId),
   );
 
-  const content = buildDatasetContent(merged.inputs);
+  const content = buildDatasetContent(merged.inputs, { exactDecimalScaling: args.exactDecimalScaling });
 
   const errors = content.issues.filter((issue) => issue.severity === 'ERROR');
   for (const issue of content.issues) {

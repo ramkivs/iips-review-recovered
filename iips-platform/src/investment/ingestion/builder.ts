@@ -43,6 +43,8 @@ import { missing, nilByDisclosure, notComputable, present, type NumericObservati
 import {
   SCALE_FACTOR,
   fiscalYearLabel,
+  scaleDecimalToInr,
+  scaleToInr,
   type PeriodIdentity,
   type QuarterForm,
   type Scale,
@@ -111,6 +113,15 @@ export interface DatasetInputs {
   readonly periodCsvs?: readonly TextFile[];
   /** Further operating-metric CSVs, parsed under their own headers. Same contract as `periodCsvs`. */
   readonly operatingMetricsCsvs?: readonly TextFile[];
+}
+
+/** Run-level ingestion options. Exact scaling applies to every CSV in the run, never to only one bundle. */
+export interface DatasetBuildOptions {
+  /**
+   * Opt into exact decimal-point scaling for filed CSV decimals. The default remains the legacy numeric
+   * scaling contract so existing admitted inputs and their pinned dataset digests do not change silently.
+   */
+  readonly exactDecimalScaling?: boolean;
 }
 
 /**
@@ -215,6 +226,7 @@ export function hasQuotedWording(cell: { readonly isNil: boolean; readonly note?
 export function parsePeriodCsv(
   file: TextFile,
   datasetSchema: DatasetSchema = LEGACY_DATASET_SCHEMA,
+  exactDecimalScaling = false,
 ): { periods: NormalizedPeriod[]; issues: IngestionIssue[] } {
   const table = parseCsv(file.text);
   requireColumns(table, PERIOD_REQUIRED_COLUMNS, file.name);
@@ -411,7 +423,8 @@ export function parsePeriodCsv(
         values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
         continue;
       }
-      const numeric = Number(raw.replace(/,/g, ''));
+      const numericText = raw.replace(/,/g, '').trim();
+      const numeric = Number(numericText);
       if (!Number.isFinite(numeric)) {
         issues.push(issue('ERROR', 'NON_NUMERIC_VALUE', subject, `"${column}" value "${raw}" is not numeric`));
         values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
@@ -438,7 +451,18 @@ export function parsePeriodCsv(
         );
       }
       // Only INR-denominated items are scaled: EPS, ratios and share counts are never scaled.
-      const scaled = meta.unit === 'INR' ? numeric * SCALE_FACTOR[sourceScale] : numeric;
+      // Exact mode shifts the filed decimal by the source scale exponent; legacy mode retains the
+      // existing numeric contract for admitted-input compatibility and is never silently selected.
+      const scaled = meta.unit !== 'INR'
+        ? numeric
+        : exactDecimalScaling
+          ? scaleDecimalToInr(numericText, sourceScale).value
+          : scaleToInr(numeric, sourceScale).value;
+      if (!Number.isFinite(scaled)) {
+        issues.push(issue('ERROR', 'NON_NUMERIC_VALUE', subject, `"${column}" value "${raw}" is not a supported finite decimal`));
+        values[column] = missing('NOT_REPORTED', { periodEnd: identity.periodEnd });
+        continue;
+      }
       values[column] = present(
         scaled,
         { kind: 'FILING', ref: record.filing_ref, filedAt: record.filed_at },
@@ -663,7 +687,7 @@ export function listingConflicts(listings: readonly ListingRecord[]): IngestionI
   return issues;
 }
 
-export function buildDatasetContent(inputs: DatasetInputs): DatasetContent {
+export function buildDatasetContent(inputs: DatasetInputs, options: DatasetBuildOptions = {}): DatasetContent {
   const issues: IngestionIssue[] = [];
   const datasetSchema = assertSupportedDatasetSchema(inputs.datasetSchema);
   const issuerIds = new Set(inputs.issuers.map((issuer) => issuer.issuerId));
@@ -692,7 +716,7 @@ export function buildDatasetContent(inputs: DatasetInputs): DatasetContent {
   // bundle, no two files can hold rows for the same (issuer, period, scope, item), so there is no cross-file
   // contradiction to miss.
   for (const file of periodCsvFiles(inputs)) {
-    const parsed = parsePeriodCsv(file, datasetSchema);
+    const parsed = parsePeriodCsv(file, datasetSchema, options.exactDecimalScaling === true);
     periods.push(...parsed.periods);
     issues.push(...parsed.issues);
   }
