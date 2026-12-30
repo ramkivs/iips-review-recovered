@@ -94,3 +94,13 @@ test('AU Q3 waiver is scoped to Q3FY26 with CASA and growth masked', () => {
   assert.equal(details.pillars.funding,null);assert.equal(details.pillars.growth,null);
   assert.equal(scoreBankingOwnerLocked({...au,quarter:'Q3FY27'}).state,'WITHHELD');
 });
+
+test('invalid valuation inputs are masked rather than blocking qualified core pillars', () => {
+  for (const values of [{...input.values,marketClose:0},{...input.values,marketClose:NaN},{...input.values,bookValuePerShare:-1}]) {
+    const out=run({...content,bankingV3Evidence:[{...content.bankingV3Evidence![0]!,input:{...input,values}}]});
+    assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+    const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.valuation.state,'MASKED');assert.equal(details.pillars.valuation,null);
+    assert.ok(details.maskedCells.some(cell=>cell.field==='bookValuePerShare'||cell.field==='marketClose'));
+  }
+});

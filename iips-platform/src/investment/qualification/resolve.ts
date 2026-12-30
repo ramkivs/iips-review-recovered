@@ -309,7 +309,16 @@ export class FieldResolver {
     const matchingCloses = this.content.prices.filter(price => securityIds.has(price.securityId) && price.kind === 'CLOSE' && price.currency === 'INR' && price.adjustment === null &&
       price.value === row.input.values?.marketClose && typeof price.sourceRef === 'string' && !!price.sourceRef.trim() &&
       typeof vp?.closeDate === 'string' && price.asOf.slice(0, 10) === vp.closeDate);
-    const safeInput = {...row.input, valuationProvenance: {
+    const values = {...row.input.values};
+    const maskReasons = {...row.input.maskReasons};
+    for (const field of ['bookValuePerShare', 'marketClose'] as const) {
+      const value = values[field];
+      if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+        values[field] = null;
+        maskReasons[field] = maskReasons[field] || 'MISSING_OR_NON_POSITIVE';
+      }
+    }
+    const safeInput = {...row.input, values, maskReasons, valuationProvenance: {
       bvpsBasis: vp?.bvpsBasis ?? null,
       financialPublicationDate: vp?.financialPublicationDate === publication ? publication : null,
       closeDate: typeof vp?.closeDate === 'string' && vp.closeDate <= asOf && matchingCloses.length === 1 ? vp.closeDate : null,
