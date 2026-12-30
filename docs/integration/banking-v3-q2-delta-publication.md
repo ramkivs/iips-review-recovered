@@ -205,6 +205,23 @@ consumer. The execution APIs permit callers to supply an expected digest, and ex
 configuration, cached snapshots and deployed versions have not been inspected. Therefore it
 would be unsafe to conclude there is no external pin or no need for a coordinated update.
 
+#### Operator observations from the installed Windows environment (not an attestation)
+
+The operator reported a bounded literal search under `H:\IIPS\runtime` with no matches
+(1,055 files examined, 42 exclusions, no read errors, not truncated). The same search of
+the launcher-specified application checkout found only the execution API files and an execution
+test (3,562 examined, 4,744 exclusions), while the market-data checkout found no matches
+(2,628 examined, 1,734 exclusions); neither search had read errors or truncation. These are
+operator-reported observations, not a complete consumer inventory. They exclude dependencies,
+other naming, process arguments and environment values, and do not establish an active pin or
+its absence. The reported application commit was `1c8c13cfef5970f6a2b19522b6bdd0713eb46e23`.
+The operator also compared the on-disk banking research route and execution `execute.ts`,
+`inputs.ts` and `types.ts` against the PR review checkout: all four matched when ignoring line
+endings. This does not establish the code loaded by running processes or rule out another caller.
+The launcher is reported to use the managed `-StartServices` path; **do not rerun it as an
+inspection**: it stops and starts services. No live pin-update or coordinated restore has been
+established by these observations, so the real-publication gate remains closed.
+
 For a bounded local investigation, `scripts/inspect-banking-v3-pin-mentions.ps1 -SearchRoot
 <directory>` looks for the literal `expectedDatasetDigest` in selected configuration and code
 file extensions. It reports relative paths only, not matching lines or pin values. It is read-only
