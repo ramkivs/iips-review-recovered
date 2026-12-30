@@ -61,6 +61,7 @@ import {
   type PriceRecord,
   type SecurityRecord,
 } from '../fundamentals/types';
+import { filingDateDay } from '../assessment/filingDate';
 import { validateCorporateActionRecords } from '../identity/sources';
 import { deriveLineItems } from '../fundamentals/derive';
 import { parseCsv, rowAsRecord } from './csv';
@@ -241,6 +242,17 @@ export function parsePeriodCsv(
   for (const [index, row] of table.rows.entries()) {
     const record = rowAsRecord(table.header, row);
     const subject = `${record.issuer_id || '<blank>'}#${index + 2}`;
+    // A filing without a real filing date cannot support freshness, cutoff, or provenance decisions.
+    // Quarantine the whole row before creating any observation or deriving anything from its values.
+    if (filingDateDay(record.filed_at) === null) {
+      issues.push(issue(
+        'ERROR',
+        'FILING_DATE_UNKNOWN',
+        subject,
+        `filed_at ${JSON.stringify(record.filed_at ?? '')} is blank, null, or malformed; the row is quarantined`,
+      ));
+      continue;
+    }
     const periodType = record.period_type;
     if (periodType !== 'ANNUAL' && periodType !== 'QUARTER' && periodType !== 'TTM') {
       issues.push(issue('ERROR', 'INVALID_PERIOD_TYPE', subject, `"${periodType}" is not ANNUAL|QUARTER|TTM`));
@@ -725,6 +737,18 @@ export function buildDatasetContent(inputs: DatasetInputs, options: DatasetBuild
     issues.push(...parsed.issues);
   }
   for (const file of inputs.xbrlFiles) {
+    // Do not let an undated declaration reach extraction or become a period. The CLI records this
+    // as an ERROR and refuses publication unless an operator explicitly opts into a partial dataset;
+    // Banking V3 keeps its independent, stricter publication checks.
+    if (filingDateDay(file.filedAt) === null) {
+      issues.push(issue(
+        'ERROR',
+        'FILING_DATE_UNKNOWN',
+        `${file.issuerId}/${file.name}`,
+        `filedAt ${JSON.stringify(file.filedAt ?? '')} is blank, null, or malformed; the XBRL filing is quarantined`,
+      ));
+      continue;
+    }
     const periodStart = file.periodStart ?? `${Number(file.periodEnd.slice(0, 4)) - 1}-04-01`;
     const instance = parseXbrlInstance(file.text);
     const extraction = extractPeriodValues(instance, {
