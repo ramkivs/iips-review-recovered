@@ -176,10 +176,10 @@ check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
 const registry = read(REGISTRY);
 /* W11-DL / PA-W11-DK-01 D-2: the registry carries twelve v3.0.0 entries (three original + Wave-3 four + materials + auto + telecom + industrials + technology).
- * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and none is certified or routable. */
+ * The absence assertion is replaced by a stronger presence-and-posture assertion: they exist, and their posture is asserted explicitly below (no v3 entry CERTIFIED; three lean-certified routable+live, technology routing-eligible but live-disabled, eight fully non-routable). */
 check('registry carries exactly twelve v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12);
 check('the twelve v3.0.0 entries exist on the EngineRegistryEntryV3 type', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 12 && /EngineRegistryEntryV3/.test(registry));
-check('nine of the twelve v3.0.0 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 9);
+check('eight of the twelve v3.0.0 entries stay fully non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer to routingEligible+live; technology is routing-eligible per the Phase 0 PA decision 2026-12-28 with liveQualificationAllowed still false)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 8);
 /* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. VERIFIED so far:
  * hospitality (VR v4), consumer (VR v2), healthcare (VR healthcare-2026-12-21), capital-markets
  * (VR capital-markets-2026-12-22, Rev 8) — eight entries remain PENDING (the 8 v2 engines;

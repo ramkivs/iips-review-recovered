@@ -335,8 +335,8 @@ for (const path of CALIBRATIONS) {
 /*
  * STRONGER, not weaker. `W11-DL` / D-2 adds the v3 registry entries, so the old
  * `!/V3/.test(registry)` absence assertion can no longer hold. It is replaced by a
- * positive posture assertion: the entries must EXIST, all be PENDING_VERIFICATION, and
- * all be non-routable. Deleting the check instead would be a regression dressed as a
+ * positive posture assertion: the entries must EXIST, be on the PA-W11-VER-01 gate, and
+ * match the shipped routing posture asserted below. Deleting the check instead would be a regression dressed as a
  * ratification; this replacement proves strictly more than the original did.
  */
 const registry = read(REGISTRY);
@@ -346,7 +346,7 @@ check('the registry holds exactly twelve v3 entries', (registry.match(/engineVer
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
 check('five registry entries are PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24; technology VERIFIED via VR technology-2026-12-23 SS16.680; eleven v3 entries VERIFIED via their VRs)', pendingFieldCount === 5, String(pendingFieldCount));
-check('nine of twelve v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/routingEligible: false,/g) ?? []).length === 9);
+check('eight of twelve v3 entries stay fully non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer to routingEligible+live; technology is routing-eligible per the Phase 0 PA decision 2026-12-28 with liveQualificationAllowed still false)', (registry.match(/routingEligible: false,/g) ?? []).length === 8);
 check('exactly the three lean-certified v3 entries permit live qualification', (registry.slice(registry.indexOf('export const CERTIFIED_ENGINES_V3')).match(/liveQualificationAllowed: true,/g) ?? []).length === 3);
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED and zero v3 entries are', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
 check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 12);
