@@ -126,6 +126,16 @@ creates no copies, restores nothing, does not discover consumer pins, and cannot
 consumers are stopped or that a backup will remain unchanged. It is not connected to the Q2
 publisher and is not permission to make or install a real backup.
 
+A separate **synthetic-only** test rehearses identity publication, dataset publication and a
+made-up consumer pin in a disposable temporary directory, followed by restoration after a
+simulated failure at each step. It checks that invalid dataset or identity backups are refused
+before its test-only restore touches the simulated runtime. It also demonstrates that a valid
+but substituted identity backup can pass the governed loader: byte integrity against an
+independently protected prior receipt remains necessary. The mock pin is not evidence about the
+installed consumer. The test assumes stopped consumers and uses destructive test scaffolding;
+it is neither a production coordinator nor a safe restore procedure. Real coordination,
+crash recovery, pin discovery, independent receipt custody and Windows behavior remain open.
+
 ## Read-only installed runtime inspection
 
 Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
