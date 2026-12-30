@@ -38,7 +38,7 @@ import { selectPrice } from '../assessment/margin';
 import type { CapitalStructure, FinancialPeriodView, SeriesSelection } from '../assessment/types';
 import { ADJUSTING_ACTION_TYPES } from '../identity/corporateActions';
 import type { DatasetContent, IssuerRecord } from '../fundamentals/types';
-import { DERIVATIONS } from './mapping';
+import { DERIVATIONS, canonicalJson } from './mapping';
 import type {
   DerivationId,
   FieldEvidence,
@@ -261,6 +261,7 @@ export class FieldResolver {
       }
     }
 
+    if (mapping.source.kind === 'BANKING_V3_EVIDENCE') return this.resolveBankingV3Evidence();
     if (mapping.source.kind === 'OPERATING_METRIC') {
       const { metricId, scaleTo } = mapping.source;
       const resolution = this.resolveMetric(mapping, metricId);
@@ -282,6 +283,57 @@ export class FieldResolver {
     if (mapping.source.kind === 'ISSUER_HYBRID_DOMINANT') return this.resolveHybridDominant(mapping);
     if (mapping.source.kind === 'DERIVATION') return this.resolveDerivation(mapping, mapping.source.derivationId);
     return refuse('UNSUPPORTED', 'FIELD_SOURCE_UNSUPPORTED', 'No governed source exists for this required input.');
+  }
+
+  /** Resolve only an explicitly bound, standalone quarterly evidence envelope. */
+  private resolveBankingV3Evidence(): Resolution {
+    const period = this.context.period;
+    if (!period || period.period.statementScope !== 'STANDALONE' || period.period.periodType !== 'QUARTER' || !period.period.quarterIndex) {
+      return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', 'Banking V3 requires a selected standalone quarter, never a consolidated or annual substitute.');
+    }
+    const rows = (this.content.bankingV3Evidence ?? []).filter(row => row.issuerId === this.context.issuerId && row.periodEnd === period.period.periodEnd);
+    if (rows.length !== 1) return refuse('MISSING', 'FIELD_OBSERVATION_MISSING', 'Exactly one issuer-bound Banking V3 evidence record is required.');
+    const row = rows[0]!;
+    const quarter = `Q${period.period.quarterIndex}FY${String(period.period.fiscalYear).slice(-2)}`;
+    if (!row.input || row.filingRef !== period.filingRef || !row.filingRef || row.input.quarter !== quarter || !Array.isArray(row.input.sourceCaptures) || row.input.sourceCaptures.length === 0) {
+      return refuse('INVALID', 'FIELD_PERIOD_MISMATCH', 'The Banking V3 quarter, filing or capture does not bind to the selected issuer period.');
+    }
+    const publication = period.filedAt.slice(0, 10);
+    const asOf = this.context.asOf.slice(0, 10);
+    if (!Number.isFinite(Date.parse(period.filedAt)) || publication < period.period.periodEnd || publication > asOf) {
+      return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', 'The selected filing must be published after the quarter and by the evaluation date.');
+    }
+    // An unbound or future valuation date is masked, not a fabricated price or neutral score.
+    const vp = row.input.valuationProvenance;
+    const securityIds = new Set(this.content.securities.filter(security => security.issuerId === this.context.issuerId).map(security => security.securityId));
+    const matchingCloses = this.content.prices.filter(price => securityIds.has(price.securityId) && price.kind === 'CLOSE' && price.currency === 'INR' && price.adjustment === null &&
+      price.value === row.input.values?.marketClose && typeof price.sourceRef === 'string' && !!price.sourceRef.trim() &&
+      typeof vp?.closeDate === 'string' && price.asOf.slice(0, 10) === vp.closeDate);
+    const safeInput = {...row.input, valuationProvenance: {
+      bvpsBasis: vp?.bvpsBasis ?? null,
+      financialPublicationDate: vp?.financialPublicationDate === publication ? publication : null,
+      closeDate: typeof vp?.closeDate === 'string' && vp.closeDate <= asOf && matchingCloses.length === 1 ? vp.closeDate : null,
+    }};
+    try {
+      // Qualification validates the envelope and provenance without importing or
+      // executing a sector engine. The V3 host applies the complete scorer gates.
+      const fields = ['roa','roe','nim','casa','gnpa','nnpa','cet1','car','growth','efficiency','bookValuePerShare','marketClose'];
+      if (!safeInput.values || !safeInput.maskReasons || Object.keys(safeInput.values).length !== fields.length || fields.some(f => !(f in safeInput.values))) throw new Error('Twelve explicit values are required');
+      for (const field of fields) {
+        const val = safeInput.values[field as keyof typeof safeInput.values];
+        if (val !== null && (typeof val !== 'number' || !Number.isFinite(val))) throw new Error(`Invalid value: ${field}`);
+        if (val === null && !['bookValuePerShare','marketClose'].includes(field) && !safeInput.maskReasons[field as keyof typeof safeInput.maskReasons]?.trim()) throw new Error(`Missing mask reason: ${field}`);
+      }
+      if (safeInput.sourceCaptures.some(c => !c || typeof c.sourceRef !== 'string' || !c.sourceRef.trim())) throw new Error('Source captures require references');
+      const value = canonicalJson(safeInput);
+      return {outcome:'RESOLVED', value, unit:'JSON', codes:[], note:'Owner-declared evidence; no independent validation or formal certification.', evidence:{
+        ...EMPTY_EVIDENCE, periodEnd:period.period.periodEnd, periodStart:period.period.periodStart,
+        statementScope:'STANDALONE', basis:period.basis, presence:'PRESENT', source:{kind:'BANKING_V3_EVIDENCE',ref:row.filingRef},
+        filingRef:row.filingRef, filedAt:period.filedAt, sourceClass:'OWNER_DECLARED', sourceValue:value,
+      }};
+    } catch (error) {
+      return refuse('INVALID', 'FIELD_OUT_OF_RANGE', `Banking V3 evidence refused: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   /**

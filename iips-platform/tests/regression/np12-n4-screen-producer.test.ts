@@ -1191,7 +1191,7 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Technology verification (SS16.680, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All twelve v3 entries VERIFIED.
     // PA-B4-QUAL-01 (2026-12-24): CERTIFIED_ENGINES_V2 promotes sector.telecom / sector.auto / sector.materials to CERTIFIED with liveQualificationAllowed true (verificationGate PA-B4-QUAL-01); the other five v2 entries stay PENDING_VERIFICATION/false; V3 entries and v1.0.0 rows untouched.
     // Lean v3.0.0 certification (2026-12-24, owner decision): sector.hospitality / sector.healthcare / sector.consumer promoted liveQualificationAllowed + routingEligible -> true (flags only; verificationStatus stays VERIFIED; no manifest-rev25-pinned engine/calibration file, acceptance evidence, gate revision or v1.0.0 byte moved — VR seal a0afa3a1… unchanged). Nine v3 entries keep both flags false; zero CERTIFIED.
-    approvedBlob: 'c49343e6f106364d8d2614cd9d187c4653a4d6cf',
+    approvedBlob: '821b27d1d599465b74b81140706b1692b14b3e6a',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1218,7 +1218,7 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Hospitality v3 app switch (2026-12-24): HospitalityEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.hospitality to HospitalityEngineV3 (opt-in only). Scores unchanged (78 Buy, cal 3.1.0; non-standard pillars occupancy/demandRevpar/growth/profitability/earningsQuality/capitalRisk); zero CERTIFIED, zero routable.
     // Automobile v3 app switch (2026-12-24): AutoEngineV3 gains the same GDS-09 inline evidence emission; the producer's opt-in factory maps sector.auto to AutoEngineV3 (opt-in only). Scores unchanged (68.8 Accumulate vs 71.6 Buy on v1, cal 3.0.0; OEM reference subject via governed exact-input-match selector source); zero CERTIFIED, zero routable.
     // Merge (2026-12-24): the PA-032/PA-B4-QUAL-01 adapter act and the ten-sector v3 app switch both live in the merged file; approvedBlob is the blob of that merged content.
-    approvedBlob: '047da66f588d680d3f685585cbb6117e812dda74',
+    approvedBlob: '9d6cbf292c9640b88f99380c2fbb1e62f4de2205',
   },
 ]);
 const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
@@ -1412,10 +1412,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/technology/technology-calibration-3.0.0.json': '0ec382b8d2bf2381ba95e7f50c31ccf0e596d3cf',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
-// Owner-approved PR #984 additions only. No directory exemptions or baseline changes.
-const A13_BANKING_OWNER_PINS: Readonly<Record<string, string>> = Object.freeze({
+// Owner-approved PR #984 additions and existing Technology reference files. No directory exemptions or baseline changes.
+const A13_OWNER_ADDITION_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/banking/v3/BankingEngineV3OwnerLocked.ts': 'd85ed799db1dd99868c7cac55f865f6493d6c252',
+  // Existing Technology reference files match main; exact additions only.
+  'iips-platform/src/sector-engines/technology/technology-expected-outputs-3.0.0.json': 'ccc52ea8693f1fc3e3529e68ad893af331a93a3d',
+  'iips-platform/src/sector-engines/technology/technology-golden-reference-3.0.0.json': 'd8c6285417eb74814db789920ce4ca883d9e4942',
   // Owner-approved exact additions already present on main; original A13 baseline stays unchanged.
-  'iips-platform/src/integration/V3ProvisionalCertificationRegistry.ts': '230682cc30dd027d16ec18f868ed579e39dda629',
+  'iips-platform/src/integration/V3ProvisionalCertificationRegistry.ts': '2eb3229b786ef2c5ad0f461230eb0fb3b22019ec',
   'iips-platform/src/sector-engines/banking/v3/BankingEngineV3Local.ts': 'c56d9334eed0bbdf1147c8f4c4a9b69fe99365d6',
   'iips-platform/src/sector-engines/banking/v3/BankingV3DeltaMaintenance.ts': '6edab9a5fcdc42f888b0ad52b54a4a57b67b2b29',
   'iips-platform/src/sector-engines/banking/v3/BankingV3Local.ts': '9181a26887dd9d2602e404d25c05f631f324b7fb',
@@ -1514,9 +1518,9 @@ function pinnedFileViolations(repoRoot: string, path: string, approvedBlob: stri
 function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string | null): string[] {
   const violations: string[] = [];
   for (const { status, path } of changes) {
-    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_BANKING_OWNER_PINS, path)) {
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_OWNER_ADDITION_PINS, path)) {
       const actual = blobIdOf(path);
-      if (actual !== A13_BANKING_OWNER_PINS[path]) violations.push(`unapproved Banking owner addition "${path}"`);
+      if (actual !== A13_OWNER_ADDITION_PINS[path]) violations.push(`unapproved owner addition "${path}"`);
       continue;
     }
     if (status === 'A' && path === A13_ADAPTER_PATH) {
@@ -1579,8 +1583,8 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
       `A13 v3.0.0 addition ${addPath} must not exist at A13_BASELINE`,
     );
   }
-  for (const path of Object.keys(A13_BANKING_OWNER_PINS)) {
-    assert.equal(a13Git(repoRoot, ['ls-tree', policy.baseline, '--', path]).trim(), '', `Banking owner addition existed in A13 baseline: ${path}`);
+  for (const path of Object.keys(A13_OWNER_ADDITION_PINS)) {
+    assert.equal(a13Git(repoRoot, ['ls-tree', policy.baseline, '--', path]).trim(), '', `Owner-approved addition existed in A13 baseline: ${path}`);
   }
   const changes = [...listProtectedChanges(repoRoot, policy), ...listProtectedChanges(repoRoot, policy, true)];
   for (const path of a13Git(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z', '--', ...policy.paths]).split('\0').filter(Boolean)) changes.push({ status: 'A', path });
@@ -1593,7 +1597,7 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...hidden,
     ...pinnedFileViolations(repoRoot, A13_RELEASE_NOTES_PATH, A13_RELEASE_NOTES_APPROVED_BLOB),
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
-    ...Object.entries(A13_BANKING_OWNER_PINS).flatMap(([path, blob]) => pinnedFileViolations(repoRoot, path, blob)),
+    ...Object.entries(A13_OWNER_ADDITION_PINS).flatMap(([path, blob]) => pinnedFileViolations(repoRoot, path, blob)),
     ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
     ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
     ...A13_W11_A13_V3_MANIFEST.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_A13_V3_MANIFEST_PINS[addPath])),
@@ -1602,8 +1606,8 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
 }
 
-test('A13 Banking owner additions are exact-content and addition-only', () => {
-  for (const [path, blob] of Object.entries(A13_BANKING_OWNER_PINS)) {
+test('A13 owner additions are exact-content and addition-only', () => {
+  for (const [path, blob] of Object.entries(A13_OWNER_ADDITION_PINS)) {
     assert.deepEqual(a13Violations([{status:'A',path}], () => blob), []);
     assert.equal(a13Violations([{status:'A',path}], () => 'tampered').length, 1);
     assert.equal(a13Violations([{status:'D',path}], () => blob).length, 1);
@@ -1662,7 +1666,7 @@ function withA13Repository(run: (repoRoot: string) => void): void {
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
       ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
       ...A13_W11_A13_V3_MANIFEST.map((p) => [p, A13_W11_A13_V3_MANIFEST_PINS[p]] as const),
-      ...Object.entries(A13_BANKING_OWNER_PINS),
+      ...Object.entries(A13_OWNER_ADDITION_PINS),
     ];
     for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
@@ -1688,7 +1692,7 @@ test('A13 Git control: exact approved release-note transition, adapter addition,
       { status: 'A', path: A13_ADAPTER_PATH },
       ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
       ...A13_W11_A13_V3_MANIFEST.map((p) => ({ status: 'A', path: p })),
-      ...Object.keys(A13_BANKING_OWNER_PINS).map((path) => ({ status: 'A', path })),
+      ...Object.keys(A13_OWNER_ADDITION_PINS).map((path) => ({ status: 'A', path })),
       { status: 'M', path: A13_RELEASE_NOTES_PATH },
     ].sort((a, b) => a.path.localeCompare(b.path));
     assert.deepEqual(

@@ -160,7 +160,9 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
   // (scoring) remains annual-target-only; this change is qualification's.
   const targetRank: Record<string, number> = { ANNUAL: 0, TTM: 1, QUARTER: 2 };
   const inPolicyScope = (view: FinancialPeriodView) => view.statementScope === policy.requiredStatementScope;
+  const bankingV3Only = profiles.length === 1 && profiles[0]?.engineId === 'sector.banking' && profiles[0]?.engineVersion === '3.0.0';
   const eligible = (view: FinancialPeriodView) =>
+    (!bankingV3Only || view.periodType === 'QUARTER') &&
     inPolicyScope(view) &&
     (pinned === null || view.periodEnd === pinned) &&
     (view.periodType === 'ANNUAL' || view.periodEnd <= asOf);

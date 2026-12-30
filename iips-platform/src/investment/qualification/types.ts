@@ -267,6 +267,7 @@ export type FieldApplicability =
 
 /** How the field's value is obtained from the dataset, if at all. */
 export type FieldSource =
+  | { readonly kind: 'BANKING_V3_EVIDENCE' }
   | {
       readonly kind: 'OPERATING_METRIC';
       readonly metricId: MetricId;

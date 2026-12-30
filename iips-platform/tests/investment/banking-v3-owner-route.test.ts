@@ -1,0 +1,96 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { executeIssuerEngine, routeEngine } from '../../src/investment/execution';
+import { EngineApiAdapter } from '../../src/integration/EngineApiAdapter';
+import { scoreBankingOwnerLocked, type BankingOwnerLockedInput } from '../../src/sector-engines/banking/v3/BankingV3OwnerLocked';
+import type { DatasetContent } from '../../src/investment/fundamentals/types';
+import { issuer, period } from './w10Fixtures';
+const ISSUER='synthetic-banking-issuer', SECURITY='synthetic-banking-security';
+const input: BankingOwnerLockedInput = {
+  issuer:'HDFC_Bank',quarter:'Q2FY27',values:{roa:1.5,roe:15,nim:3,casa:30,gnpa:1,nnpa:0.5,cet1:15,car:20,growth:10,efficiency:40,bookValuePerShare:100,marketClose:200},
+  maskReasons:{},nimBasis:'IEA',sourceCaptures:[{sourceRef:'synthetic-filing',retrievedLater:true,capturePrecision:'DATE',captureTimestamp:null,captureDate:'2026-10-20'}],
+  valuationProvenance:{bvpsBasis:'ISSUER_REPORTED_STANDALONE_ORDINARY',financialPublicationDate:'2026-10-17',closeDate:'2026-10-19'},
+};
+const q = period({issuerId:ISSUER,scope:'STANDALONE',fiscal:{periodStart:'2026-07-01',periodEnd:'2026-09-30',fiscalYear:2027},filedAt:'2026-10-17'});
+const content: DatasetContent = {
+  issuers:[issuer({issuerId:ISSUER,legalName:'Synthetic bank',sector:'Banking'})],
+  securities:[{securityId:SECURITY,issuerId:ISSUER,instrumentType:'EQUITY',status:'ASSESSABLE',statusReason:null}],
+  listings:[],periods:[{...q,period:{...q.period,periodType:'QUARTER',quarterIndex:2,quarterForm:'DISCRETE'}}],prices:[{securityId:SECURITY,value:200,currency:'INR',asOf:'2026-10-19',kind:'CLOSE',source:'DATASET_EOD',sourceRef:'synthetic-close',adjustment:null}],corporateActions:[],operatingMetrics:[],issues:[],
+  bankingV3Evidence:[{issuerId:ISSUER,periodEnd:'2026-09-30',filingRef:q.filingRef,input}],
+};
+const holding={holdingIndex:0,securityId:SECURITY,isin:'synthetic',series:'EQ',issuerId:ISSUER,identityState:'RESOLVED',resolutionBasis:'ISIN',assessable:true,reason:null,weightPercentage:100} as const;
+const portfolio={portfolioId:'synthetic',revision:1,readSource:'synthetic',observedAt:'2026-10-20T00:00:00Z'} as const;
+function run(data:DatasetContent=content, asOf='2026-10-20') {return executeIssuerEngine({content:data,issuerId:ISSUER,asOf,portfolio,holding,engineVersions:{'sector.banking':'3.0.0'}});}
+test('Banking V3 live qualification routes to owner composite with valuation and provenance; V1 remains separate', () => {
+  assert.equal(routeEngine('sector.banking',{'sector.banking':'3.0.0'}).ok,true);
+  assert.deepEqual(routeEngine('sector.banking'),{ok:true,engineVersion:'1.0.0'});
+  const {record,refusal}=run(); assert.equal(refusal,null,JSON.stringify(refusal)); assert.ok(record);
+  assert.equal(record.engineVersion,'3.0.0'); assert.equal(record.statementScope,'STANDALONE');
+  assert.equal(record.output.composite,scoreBankingOwnerLocked(input).composite);
+  assert.equal(record.output.verdict,'OWNER_LOCKED_V3');
+  const provenance=record.output.provenance!; assert.equal(provenance.engineVersion,'3.0.0'); assert.equal(provenance.calibrationProfile,'OWNER_LOCKED_V3');
+  const details=provenance.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+  assert.equal(details.pillars.valuation,75); assert.equal(details.effectiveWeights.valuation,0.15);
+  assert.ok(details.caveats.includes('owner-locked, previously unverified engineering calibration'));
+  assert.ok(details.caveats.includes('HDFC_NIM_DENOMINATOR_NOTE')); assert.equal(details.sourceCaptures[0]?.retrievedLater,true);
+});
+test('missing or invalid V3 evidence refuses without invoking a V1 fallback', () => {
+  const missing=run({...content,bankingV3Evidence:[]}); assert.equal(missing.record,null); assert.equal(missing.refusal?.code,'QUALIFICATION_NOT_QUALIFIED');
+  const invalid=run({...content,bankingV3Evidence:[{...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,nnpa:9}}}]});
+  assert.equal(invalid.record,null); assert.equal(invalid.refusal?.code,'ENGINE_EXECUTION_FAILED');
+  const direct=new EngineApiAdapter().execute({apiVersion:'3.0',engineId:'sector.banking',requestId:'no-v1',inputs:{'BM-001':1.5}});
+  assert.equal(direct.state,'FAILED'); assert.equal(direct.engineVersion,'3.0.0');
+});
+test('valuation with a future close or unbound publication is masked and other pillars renormalize', () => {
+  for(const valuationProvenance of [{...input.valuationProvenance,closeDate:'2026-10-21'},{...input.valuationProvenance,financialPublicationDate:'2026-10-16'}]) {
+    const out=run({...content,bankingV3Evidence:[{...content.bankingV3Evidence![0]!,input:{...input,valuationProvenance}}]});
+    assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+    const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.valuation.state,'MASKED'); assert.equal(details.pillars.valuation,null);
+    assert.ok(Math.abs(Object.values(details.effectiveWeights).reduce((a,b)=>a+b,0)-1)<1e-12);
+  }
+});
+
+test('missing or mismatched close evidence masks valuation without inventing a price', () => {
+  for (const prices of [[],[{...content.prices[0]!,value:201}],[{...content.prices[0]!,securityId:'other'}],[{...content.prices[0]!,adjustment:{factor:2,corporateActionId:'synthetic'}}]]) {
+    const out=run({...content,prices}); assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+    const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.valuation.state,'MASKED'); assert.equal(details.pillars.valuation,null);
+  }
+});
+
+test('SBI Q3 keeps the 1bp caveat and masked references without deriving BVPS or ROE', () => {
+  const sbi:BankingOwnerLockedInput={...input,issuer:'SBI',quarter:'Q3FY26',nimBasis:'WHOLE_BANK',
+    values:{...input.values,roe:null,nim:2.99,bookValuePerShare:null},maskReasons:{roe:'not reported',bookValuePerShare:'not reported'}};
+  const p={...content.periods[0]!,period:{...content.periods[0]!.period,periodStart:'2025-10-01',periodEnd:'2025-12-31',fiscalYear:2026,quarterIndex:3},filedAt:'2026-01-20'};
+  const out=run({...content,periods:[p],bankingV3Evidence:[{issuerId:ISSUER,periodEnd:'2025-12-31',filingRef:p.filingRef,input:sbi}]},'2026-02-10');
+  assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+  const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+  assert.ok(details.caveats.includes('SBI_Q3_NIM_1BP_FLAG'));
+  assert.deepEqual(details.maskedCells.map(c=>c.field).sort(),['bookValuePerShare','roe']);
+  assert.equal(details.valuation.state,'MASKED');
+});
+
+test('standalone scope, issuer binding, filing time, duplicate evidence and unsupported generation fail closed', () => {
+  const original=content.bankingV3Evidence![0]!;
+  for(const data of [
+    {...content,bankingV3Evidence:[{...original,issuerId:'another-issuer'}]},
+    {...content,bankingV3Evidence:[original,original]},
+    {...content,periods:[{...content.periods[0]!,filedAt:'2026-10-21'}]},
+    {...content,periods:[{...content.periods[0]!,period:{...content.periods[0]!.period,statementScope:'CONSOLIDATED' as const}}]},
+  ]) {const result=run(data);assert.equal(result.record,null);assert.ok(result.refusal);}
+  const wrong=routeEngine('sector.banking',{'sector.banking':'2.0.0'});assert.equal(wrong.ok,false);
+});
+
+test('AU Q3 waiver is scoped to Q3FY26 with CASA and growth masked', () => {
+  const au:BankingOwnerLockedInput={...input,issuer:'AU_SFB',quarter:'Q3FY26',nimBasis:'ISSUER_REPORTED',
+    values:{...input.values,casa:null,growth:null},maskReasons:{casa:'not reported',growth:'not reported'}};
+  const p={...content.periods[0]!,period:{...content.periods[0]!.period,periodStart:'2025-10-01',periodEnd:'2025-12-31',fiscalYear:2026,quarterIndex:3},filedAt:'2026-01-20'};
+  const out=run({...content,periods:[p],bankingV3Evidence:[{issuerId:ISSUER,periodEnd:'2025-12-31',filingRef:p.filingRef,input:au}]},'2026-02-10');
+  assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+  const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+  assert.ok(details.caveats.includes('AU_Q3_COVERAGE_WAIVER'));
+  assert.deepEqual(details.maskedCells.map(c=>c.field).sort(),['casa','growth']);
+  assert.equal(details.pillars.funding,null);assert.equal(details.pillars.growth,null);
+  assert.equal(scoreBankingOwnerLocked({...au,quarter:'Q3FY27'}).state,'WITHHELD');
+});
