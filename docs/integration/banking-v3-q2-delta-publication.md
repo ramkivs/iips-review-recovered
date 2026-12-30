@@ -88,6 +88,12 @@ but the Q2 table does not itself label either denominator or confirm the basis s
 No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
 existing annual-intake manifest hash; that match alone is not independent authentication of origin.
 
+### Additional Q2 source leads (review only)
+
+SBI's [September 2026 Pillar 3 disclosure](https://sbi.bank.in/documents/17826/34672/03112026_FINAL+P3D-DFs+SEPT+2026+DTD+03112026.pdf/9b5820ae-4ee2-ae35-71b3-38c7274a8ec4?download=true&t=1793704099625&version=1.0), printed p.22, explicitly labels 1.39% gross NPAs to gross advances and 0.36% net NPAs to net advances. However, it is **consolidated** regulatory scope, excluding insurance entities, joint ventures and non-financial entities, and reports gross NPAs of ₹74,049.42 crore and net NPAs of ₹18,790.11 crore. These differ from the supplied standalone results. Matching rounded ratios do not establish standalone denominators. This web-extracted lead is not a locally captured, authenticated filing attachment, and the standalone Q2 basis remains unresolved.
+
+The supplied AU Q2 Pillar 3 PDF in the Phase 1 sidecar snapshot has physical p.2 listing CET I 16.81% and total capital adequacy 18.54%. The adjacent receipt **claims** a 2026-12-29 capture; it is later than the 2026-12-13 review date and the 2026-12-24 study ceiling. Treat it as a review lead, not proof of historical availability, an admissible capture, or authorization. The earlier row-assessment export's statement that no local bytes were available describes that export, not this subsequently supplied sidecar. No assessment rows or eligibility gates have been changed.
+
 ## Read-only installed runtime inspection
 
 Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
