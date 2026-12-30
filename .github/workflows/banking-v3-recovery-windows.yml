@@ -88,6 +88,9 @@ jobs:
       - name: Synthetic paired recovery and explicit pin candidate
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-paired-recovery-rehearsal.test.ts
+      - name: Synthetic source custody checks
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-source-custody.test.ts
       - name: Synthetic four-bank delta assembly fixtures
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts

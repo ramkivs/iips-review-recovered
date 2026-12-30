@@ -525,3 +525,16 @@ download times**, separately from verified capture metadata. The manifest also s
 December 24 timestamps are after the December 13 historical pilot date; they cannot establish
 possession by that earlier date, and the manifest alone does not independently authenticate the
 origin. These limitations do not erase the owner's attestation or imply the reported time is false.
+
+### Read-only PDF custody inspection
+
+The source-custody inspector checks candidate capture references against the exact local PDF
+bytes and reports capture dates after the requested as-of. It checks the issuer's filing
+reference is captured and rejects traversal, symlinks, malformed references and digest changes.
+Its `SOURCE_BYTES_INSPECTED_NOT_ADMITTED` result is **not** a decision, financial review or
+publisher dry run. It does not inspect the content or verify the page exists, authenticate the
+publisher, prove publication time, or prove possession on an earlier date. Date-only captures
+have no timezone. In particular, `retrievedLater` remains an operator claim; it is not proof.
+It does not discover active consumers, update identity or pins, or create a recovery backup.
+The command requires an already verified dataset, draft delta, local source root, and as-of date;
+it produces JSON on standard output and writes none of those inputs.
