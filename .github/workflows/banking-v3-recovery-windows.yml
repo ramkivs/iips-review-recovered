@@ -75,9 +75,11 @@ jobs:
         with:
           sparse-checkout: |
             iips-platform
+            .gitattributes
             handoff/banking-v3-blueprint/q2-identity-review-only
             scripts/inspect-banking-v3-pin-mentions.ps1
             scripts/publish-banking-v3-q2.ps1
+            docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md
             docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md
             docs/integration/IID-O3-P3B-COMBINED-55-CA-VEDL-PA-DECISION-2026-12-27.md
           sparse-checkout-cone-mode: false
