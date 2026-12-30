@@ -189,6 +189,7 @@ test('combined preview binds Q2 to the intermediate security candidate, without 
  const {prepareBankingV3Q2Publication}=await import('../../src/investment/ingestion/bankingV3DeltaPublication');
  const partialBase={...read,content:intermediate.content,manifest:{...manifest,datasetVersion:intermediate.candidateDatasetVersion}};
  assert.throws(()=>prepareBankingV3Q2Publication(partialBase,'/synthetic/banking-v3-q2fy27-delta.json',Buffer.from(JSON.stringify(partial.q2Delta)),'/synthetic/record',Buffer.from('not a decision')),/Q2 core evidence gaps/);
+ assert.throws(()=>prepareBankingV3Q2Publication(partialBase,'/synthetic/banking-v3-q2fy27-delta.json',Buffer.from(JSON.stringify(partial.q2Delta)),'/synthetic/record',Buffer.from('not a decision'),{allowMaskedSbiNpa:true}),/verified base with recorded input provenance/);
  assert.equal(JSON.stringify({read,texts,review}),before);
 
  const {mkdtempSync,mkdirSync,writeFileSync,rmSync,readdirSync}=await import('node:fs');

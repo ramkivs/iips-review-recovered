@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory = $true)] [string] $AsOf,
     [string] $Dataset = 'H:\IIPS\runtime\iips-data\investment\dataset',
     [switch] $DryRun,
+    [switch] $AllowMaskedSbiNpa,
     [switch] $Execute
 )
 $ErrorActionPreference = 'Stop'
@@ -37,6 +38,7 @@ $tsx = Join-Path $platform 'node_modules\tsx\dist\cli.mjs'
 if (-not (Test-Path -LiteralPath $tsx -PathType Leaf)) { throw 'Install iips-platform dependencies before running.' }
 $argsList = @($tsx, 'src/investment/cli/publish-banking-v3-q2.ts', '--dataset-dir', $datasetPath,
     '--delta', $deltaPath, '--authorization-record', $recordPath, '--as-of', $AsOf)
+if ($AllowMaskedSbiNpa) { $argsList += '--allow-masked-sbi-npa' }
 if ($Execute) { $argsList += '--execute' } else { $argsList += '--dry-run' }
 Push-Location $platform
 try {

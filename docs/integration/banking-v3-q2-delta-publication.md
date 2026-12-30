@@ -55,8 +55,7 @@ For an explicitly incomplete review, the same read-only CLI accepts `--allow-inc
 as its final argument. It preserves null values and their mask reasons, reports the unresolved
 publication gaps, and labels the entire output `COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED`.
 Blank unresolved basis references are reported as gaps; they are not invented. This mode is
-not publication dry-run, does not score or write, and does not relax the strict publication
-preflight. All four issuer rows and the normal structural bindings are still required; reviewed
+not publication dry-run, does not score or write, and does not alter publication policy. All four issuer rows and the normal structural bindings are still required; reviewed
 source claims and an eligible identity source are not supplied by the tool.
 
 From the repository root on Windows, once those prerequisites exist and platform dependencies
@@ -222,8 +221,19 @@ identifiable primary filing page; it must not be represented as primary issuer e
 admitted without the source and chronology review. If the basis cannot be established,
 leave the relevant cells explicitly masked: the locked scorer withholds the composite when GNPA
 or NNPA is absent, rather than fabricating a score. A synthetic regression tests that outcome.
-This does not itself authorize a partial Q2 publication: the current publication preflight
-requires those core fields and remains fail-closed.
+This does not itself authorize a partial Q2 publication. The publication preflight remains strict
+by default. An explicit `--allow-masked-sbi-npa` CLI option (`-AllowMaskedSbiNpa` in the
+PowerShell wrapper) permits **only** SBI GNPA and/or NNPA to remain null with nonblank mask
+reasons; blank source references for those masked fields are reported as unavailable rather
+than synthesized. A nonblank reference that does not match a capture remains a refusal. All
+other required fields and issuer/source bindings remain subject to the normal checks. The exact
+partial delta still requires its own registered admission decision; an unrelated decision cannot
+be reused. The dry-run and any future published result explicitly report the chosen policy. When
+such persisted SBI inputs reach the locked scorer, its composite is withheld and no V1 fallback
+is used. The real execute gate remains unconditionally closed; no real decision, eligible identity,
+source-complete delta, compatible pin update or coordinated restore is created by this option.
+Synthetic tests substitute authorization and the live gate solely to exercise the real writer,
+reload, and four V3 evaluations, with SBI unavailable and no synthetic score exposed.
 
 ### Additional Q2 source leads (review only)
 

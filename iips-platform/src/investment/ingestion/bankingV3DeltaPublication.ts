@@ -15,7 +15,8 @@ import { loadIdentitySourcesFromDir } from '../identity/sources';
 import { observeBankingV3IdentityReadiness } from './bankingV3IdentityReadiness';
 
 /** Refuse missing core inputs or source-basis attestations; never synthesize a score. */
-export function bankingV3Q2PublicationGaps(delta: BankingV3Delta): readonly string[] {
+export function bankingV3Q2PublicationGaps(delta: BankingV3Delta, options: {readonly allowMaskedSbiNpa?: boolean} = {}): readonly string[] {
+  if (options.allowMaskedSbiNpa !== undefined && typeof options.allowMaskedSbiNpa !== 'boolean') throw new Error('Invalid masked SBI NPA policy');
   const gaps: string[] = [];
   const definitions = delta.definitions ?? [];
   if (!Array.isArray(definitions) || definitions.some(d => !d || typeof d !== 'object')) return ['Source-basis attestations must be an array of records'];
@@ -47,7 +48,25 @@ export function bankingV3Q2PublicationGaps(delta: BankingV3Delta): readonly stri
   for (const d of definitions) {
     if (!delta.evidence.some(row => row.issuerId === d.issuerId)) gaps.push(`${d.issuerId}: source-basis attestation has no evidence row`);
   }
-  return gaps;
+  if (!options.allowMaskedSbiNpa) return gaps;
+  // An explicit opt-in can preserve genuinely masked SBI NPA cells; it must never turn
+  // a present, uncaptured or mismatched source claim into an admitted one. Structural
+  // validation and exact-byte authorization remain mandatory, as does the real write gate.
+  const sbi='IN:EQISIN:INE062A01020';
+  const row=delta.evidence.find(e=>e.issuerId===sbi && e.input.issuer==='SBI');
+  const defs=definitions.filter(d=>d.issuerId===sbi);
+  if (!row || defs.length!==1) return gaps;
+  const remove=new Set<string>();
+  for (const [field,label,refLabel,ref] of [
+    ['gnpa','GNPA','GNPA gross-advances source',defs[0]!.gnpaGrossAdvancesSourceRef],
+    ['nnpa','NNPA','NNPA net-advances source',defs[0]!.nnpaNetAdvancesSourceRef],
+  ] as const) {
+    const reason=row.input.maskReasons[field];
+    if (row.input.values[field]!==null || typeof reason!=='string' || !reason.trim()) continue;
+    remove.add(`${sbi}: ${label}`);
+    if (typeof ref==='string' && !ref.trim()) remove.add(`${sbi}: ${refLabel} must match a captured source`);
+  }
+  return gaps.filter(gap=>!remove.has(gap));
 }
 
 
@@ -65,11 +84,12 @@ export function prepareBankingV3Q2Publication(
   deltaBytes: Uint8Array,
   recordPath: string,
   recordBytes: Uint8Array,
+  options: {readonly allowMaskedSbiNpa?: boolean} = {},
 ): AuthorizedBankingV3Candidate {
   const delta = JSON.parse(Buffer.from(deltaBytes).toString('utf8')) as BankingV3Delta;
   prepareBankingV3Delta(base.content, delta);
   const found = delta.evidence.map(e => e.issuerId);
-  const gaps = [...bankingV3Q2PublicationGaps(delta)];
+  const gaps = [...bankingV3Q2PublicationGaps(delta, options)];
   for (const issuerId of Q2_BANKS) {
     if (!found.includes(issuerId)) gaps.push(`${issuerId}: Q2 evidence and period`);
   }
@@ -87,19 +107,24 @@ export interface BankingV3Q2PublicationOptions {
   readonly recordPath: string;
   readonly execute: boolean;
   readonly asOf: string;
+  readonly allowMaskedSbiNpa?: boolean;
 }
 
 /** Evaluate only the persisted V3 route. A refusal is reported, never retried with V1. */
 function evaluatePersisted(content: ReadResult['content'], issuerId: string, asOf: string, datasetVersion: string, executionDigest: string): object {
+  // Carry persisted mask reasons into a refusal report, without exposing a synthetic score.
+  const evidence=content.bankingV3Evidence?.find(row=>row.issuerId===issuerId && row.periodEnd==='2026-09-30');
+  const maskedCoreNpa=(['gnpa','nnpa'] as const).flatMap(field=>evidence?.input.values[field]===null
+    ? [{field,reason:evidence.input.maskReasons[field] ?? 'not available'}] : []);
   const route = routeEngine('sector.banking', {'sector.banking':'3.0.0'});
-  if (!route.ok || !route.profiles) return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'V3_NOT_ROUTABLE'};
+  if (!route.ok || !route.profiles) return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'V3_NOT_ROUTABLE',valuation:{state:'NOT_REPORTED'},maskedCoreNpa};
   const plan = prepareEngineExecution({content,issuerId,asOf,profiles:route.profiles,expectedDatasetDigest:executionDigest});
   if (plan.kind !== 'PREPARED' || plan.engineId !== 'sector.banking' || plan.engineVersion !== '3.0.0' || plan.statementScope !== 'STANDALONE') {
-    return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'QUALIFICATION_REFUSED',detail:plan.kind === 'PREPARED' ? 'Unexpected route' : plan.refusal.detail};
+    return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'QUALIFICATION_REFUSED',detail:plan.kind === 'PREPARED' ? 'Unexpected route' : plan.refusal.detail,valuation:{state:'NOT_REPORTED'},maskedCoreNpa};
   }
   const output = versionAwareEngineExecutor().execute({engineId:plan.engineId,requestId:plan.requestId,inputs:plan.inputs,engineVersion:'3.0.0',apiVersion:'3.0',waivedFields:plan.waivedFields,notApplicableFields:plan.notApplicableFields});
   if (output.state !== 'COMPLETED' || unpublishableV3Result(output) !== null || output.verdict !== 'OWNER_LOCKED_V3' || typeof output.composite !== 'number') {
-    return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'EXECUTION_REFUSED'};
+    return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'EXECUTION_REFUSED',valuation:{state:'NOT_REPORTED'},maskedCoreNpa};
   }
   const details = output.provenance?.bankingV3 as {valuation?:unknown;caveats?:unknown;maskedCells?:unknown} | undefined;
   return {issuerId,datasetVersion,state:'COMPLETED',score:output.composite,verdict:output.verdict,valuation:details?.valuation ?? null,caveats:details?.caveats ?? [],maskedCells:details?.maskedCells ?? [],provenance:output.provenance};
@@ -111,6 +136,7 @@ function evaluatePersisted(content: ReadResult['content'], issuerId: string, asO
  */
 export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions): object {
   if (typeof options.execute !== 'boolean') throw new Error('execute must be explicitly true or false');
+  if (options.allowMaskedSbiNpa !== undefined && typeof options.allowMaskedSbiNpa !== 'boolean') throw new Error('allowMaskedSbiNpa must be boolean');
   if (options.execute) assertBankingV3IdentityPublicationReady();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(options.asOf) || !Number.isFinite(Date.parse(options.asOf)) || new Date(options.asOf).toISOString().slice(0,10) !== options.asOf) throw new Error('asOf must be a real YYYY-MM-DD date');
   const dir = resolve(options.datasetDir);
@@ -118,7 +144,7 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
   const base = readDataset(dir);
   const deltaBytes = readFileSync(resolve(options.deltaPath));
   const recordBytes = readFileSync(resolve(options.recordPath));
-  const candidate = prepareBankingV3Q2Publication(base, options.deltaPath, deltaBytes, options.recordPath, recordBytes);
+  const candidate = prepareBankingV3Q2Publication(base, options.deltaPath, deltaBytes, options.recordPath, recordBytes, {allowMaskedSbiNpa:options.allowMaskedSbiNpa});
   const delta = JSON.parse(deltaBytes.toString('utf8')) as BankingV3Delta;
   const now = new Date().toISOString();
   const coveragePath = join(dir, COVERAGE_FILE_NAME);
@@ -135,7 +161,8 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
     ? observeBankingV3IdentityReadiness(candidate.content,identity.sources,options.asOf)
     : {state:'IDENTITY_UNAVAILABLE' as const,issueCodes:[...new Set(identity.issues.map(i=>i.code))].sort()};
   const preview = {baseDatasetVersion:base.manifest.datasetVersion,candidateDatasetVersion:candidate.candidateDatasetVersion,
-    deltaInputDigest:candidate.deltaInput.inputDigest,periods:delta.periods,evidence:delta.evidence,definitions:delta.definitions,identityObservation};
+    deltaInputDigest:candidate.deltaInput.inputDigest,periods:delta.periods,evidence:delta.evidence,definitions:delta.definitions,identityObservation,
+    maskedSbiNpaPolicy:options.allowMaskedSbiNpa===true?'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED':'STRICT_REQUIRED'};
   if (!options.execute) return {state:'DRY_RUN',preview,backup:null};
 
   // Reserve a unique timestamped sibling, and verify the complete copy before publication.
@@ -164,6 +191,7 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
       catch (error) { return {issuerId,datasetVersion:persisted.manifest.datasetVersion,state:'UNAVAILABLE',reason:'EVALUATION_ERROR',detail:error instanceof Error ? error.message : String(error)}; }
     });
     return {state:'PUBLISHED',datasetVersion:persisted.manifest.datasetVersion,executionDigest,backup,evaluations,
+      maskedSbiNpaPolicy:options.allowMaskedSbiNpa===true?'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED':'STRICT_REQUIRED',
       rollback:`Stop consumers, preserve the current dataset, then restore the verified backup ${backup} to ${dir}.`};
   } catch (error) {
     throw new Error(`Publication or readback failed; verified backup: ${backup}. ${error instanceof Error ? error.message : String(error)}`);

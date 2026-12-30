@@ -22,7 +22,7 @@ const banks = [
   ['IN:CIN:L36911RJ1996PLC011381','IN:ISIN:INE949L01017','AU_SFB','ISSUER_REPORTED'],
 ] as const;
 
-test('synthetic dry-run and simulated future execute back up, publish, reload and evaluate V3 once', () => {
+test('synthetic dry-run and simulated future execute back up, publish, reload and evaluate V3 once', async () => {
   const root=mkdtempSync(join(tmpdir(),'bank-v3-q2-publish-'));
   try {
     const dir=join(root,'dataset');
@@ -47,7 +47,7 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
     const localRequire=createRequire(sourcePath);
     const exportsObject:Record<string,unknown>={};
     const testRequire=(name:string):unknown => name === './bankingV3DeltaAuthorization'
-      ? {authorizeBankingV3Delta:()=>({...candidate,deltaInput:{inputDir:root,inputDigest:'synthetic',files:[],issuerIds:[],sectors:[]},inputProvenance:[],sourceRights:rights})}
+      ? {authorizeBankingV3Delta:(read:{content:DatasetContent},_path:string,bytes:Uint8Array)=>({...prepareBankingV3Delta(read.content,JSON.parse(Buffer.from(bytes).toString('utf8'))),deltaInput:{inputDir:root,inputDigest:'synthetic',files:[],issuerIds:[],sectors:[]},inputProvenance:[],sourceRights:rights})}
       : name === './bankingV3IdentityPublicationGate'
         ? {assertBankingV3IdentityPublicationReady:()=>undefined} // Test-only simulation: the real gate blocks all execution.
         : localRequire(name);
@@ -74,6 +74,34 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
       assert.equal(observed.preview.identityObservation.identityDataClass,'SYNTHETIC_FIXTURE');
       assert.equal(observed.preview.identityObservation.banks.length,4);
       assert.ok(before.equals(readFileSync(join(dir,'manifest.json'))));
+      // Separate synthetic path: explicit opt-in preserves missing SBI NPAs. This substitutes
+      // the decision and live gate only in this test; it is not a real authorization or readiness.
+      const maskedDir=join(root,'masked-dataset');
+      writeDataset({dir:maskedDir,content:base,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:rights});
+      const sbi=evidence[2]!,masked={...sbi,input:{...sbi.input,values:{...sbi.input.values,gnpa:null,nnpa:null},maskReasons:{gnpa:'synthetic unresolved',nnpa:'synthetic unresolved'}}};
+      const maskedDelta={...delta,evidence:[...evidence.slice(0,2),masked,evidence[3]!],definitions:definitions.map((d,i)=>i===2?{...d,gnpaGrossAdvancesSourceRef:'',nnpaNetAdvancesSourceRef:''}:d)};
+      const {bankingV3Q2PublicationGaps}=await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+      assert.ok(bankingV3Q2PublicationGaps(maskedDelta).some(g=>g.endsWith('GNPA')));
+      assert.deepEqual(bankingV3Q2PublicationGaps(maskedDelta,{allowMaskedSbiNpa:true}),[]);
+      const noReason={...maskedDelta,evidence:maskedDelta.evidence.map((r,i)=>i===2?{...r,input:{...r.input,maskReasons:{...r.input.maskReasons,gnpa:''}}}:r)};
+      assert.ok(bankingV3Q2PublicationGaps(noReason,{allowMaskedSbiNpa:true}).some(g=>g.endsWith('GNPA')));
+      const unbound={...maskedDelta,definitions:maskedDelta.definitions.map((d,i)=>i===2?{...d,gnpaGrossAdvancesSourceRef:'uncaptured'}:d)};
+      assert.ok(bankingV3Q2PublicationGaps(unbound,{allowMaskedSbiNpa:true}).some(g=>g.includes('GNPA gross-advances source')));
+      const other={...maskedDelta,evidence:maskedDelta.evidence.map((r,i)=>i===0?{...r,input:{...r.input,values:{...r.input.values,gnpa:null},maskReasons:{gnpa:'synthetic missing'}}}:r)};
+      assert.ok(bankingV3Q2PublicationGaps(other,{allowMaskedSbiNpa:true}).some(g=>g.startsWith(banks[0][0])&&g.endsWith('GNPA')));
+      writeFileSync(deltaPath,JSON.stringify(maskedDelta));
+      assert.throws(()=>runBankingV3Q2Publication({datasetDir:maskedDir,deltaPath,recordPath,execute:false,asOf:'2026-12-01'}),/GNPA/);
+      const partialDry=runBankingV3Q2Publication({datasetDir:maskedDir,deltaPath,recordPath,execute:false,asOf:'2026-12-01',allowMaskedSbiNpa:true}) as {state:string;preview:{maskedSbiNpaPolicy:string}};
+      assert.equal(partialDry.state,'DRY_RUN');assert.equal(partialDry.preview.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');
+      const partialOut=runBankingV3Q2Publication({datasetDir:maskedDir,deltaPath,recordPath,execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}) as {state:string;maskedSbiNpaPolicy:string;evaluations:{state:string;reason?:string;score?:number;valuation?:{state:string};maskedCoreNpa?:{field:string;reason:string}[]}[]};
+      assert.equal(partialOut.state,'PUBLISHED');assert.equal(partialOut.evaluations.length,4);
+      assert.equal(partialOut.evaluations[2]!.state,'UNAVAILABLE');assert.equal(partialOut.evaluations[2]!.reason,'EXECUTION_REFUSED');assert.equal(partialOut.evaluations[2]!.score,undefined);
+      assert.equal(partialOut.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');
+      assert.equal(partialOut.evaluations[2]!.valuation?.state,'NOT_REPORTED');
+      assert.deepEqual(partialOut.evaluations[2]!.maskedCoreNpa,[{field:'gnpa',reason:'synthetic unresolved'},{field:'nnpa',reason:'synthetic unresolved'}]);
+      assert.ok(partialOut.evaluations.filter((_,i)=>i!==2).every(e=>e.state==='COMPLETED'));
+      assert.equal(readDataset(maskedDir).content.bankingV3Evidence![2]!.input.values.gnpa,null);
+      writeFileSync(deltaPath,JSON.stringify(delta));
       const out=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:true,asOf:'2026-12-01'}) as {state:string;backup:string;datasetVersion:string;executionDigest:string;evaluations:{state:string;verdict?:string;valuation?:{state:string};caveats?:string[]}[]};
       assert.equal(out.state,'PUBLISHED');assert.equal(out.datasetVersion,candidate.candidateDatasetVersion);
       assert.equal(readDataset(out.backup).manifest.datasetVersion,computeContentDigest(base));
@@ -94,7 +122,7 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
 test('real publication gate refuses execute before reading or writing any path', () => {
   const root = mkdtempSync(join(tmpdir(),'bank-v3-q2-gate-'));
   try {
-    assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01'}), /execution disabled.*identity\/dataset-pin/);
+    assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}), /execution disabled.*identity\/dataset-pin/);
     assert.deepEqual(readdirSync(root), []);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });

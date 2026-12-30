@@ -5,8 +5,13 @@ import { runBankingV3Q2Publication, type BankingV3Q2PublicationOptions } from '.
 export function parseBankingV3Q2Args(argv: readonly string[]): BankingV3Q2PublicationOptions {
   const fields: Record<string,string> = {};
   let mode: 'dry' | 'execute' | undefined;
+  let allowMaskedSbiNpa=false;
   for (let i=0;i<argv.length;i++) {
     const token=argv[i]!;
+    if (token === '--allow-masked-sbi-npa') {
+      if (allowMaskedSbiNpa) throw new Error('Repeated masked SBI NPA option');
+      allowMaskedSbiNpa=true; continue;
+    }
     if (token === '--dry-run' || token === '--execute') {
       if (mode) throw new Error('Specify at most one mode');
       mode=token === '--execute' ? 'execute' : 'dry';
@@ -18,7 +23,7 @@ export function parseBankingV3Q2Args(argv: readonly string[]): BankingV3Q2Public
     fields[token]=value;
   }
   for (const name of ['--dataset-dir','--delta','--authorization-record','--as-of']) if (!fields[name]) throw new Error(`${name} is required`);
-  return {datasetDir:fields['--dataset-dir']!,deltaPath:fields['--delta']!,recordPath:fields['--authorization-record']!,asOf:fields['--as-of']!,execute:mode === 'execute'};
+  return {datasetDir:fields['--dataset-dir']!,deltaPath:fields['--delta']!,recordPath:fields['--authorization-record']!,asOf:fields['--as-of']!,execute:mode === 'execute',...(allowMaskedSbiNpa?{allowMaskedSbiNpa:true}:{})};
 }
 
 export function run(argv: readonly string[]): number {

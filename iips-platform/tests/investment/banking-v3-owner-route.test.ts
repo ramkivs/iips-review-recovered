@@ -317,3 +317,28 @@ test('SBI Q2 missing NPA denominator evidence is withheld rather than scored or 
   assert.equal(complete.state,'COMPLETED');
   assert.equal(complete.valuation.state,'MASKED');
 });
+
+test('persisted synthetic SBI Q2 with masked NPAs never falls back to V1', () => {
+  const root=mkdtempSync(join(tmpdir(),'banking-v3-sbi-partial-'));
+  const dir=join(root,'dataset'),sbiId='synthetic-sbi-issuer',sbiSecurity='IN:ISIN:INE062A01020';
+  const sbiPeriod=period({issuerId:sbiId,scope:'STANDALONE',fiscal:{periodStart:'2026-07-01',periodEnd:'2026-09-30',fiscalYear:2027},filedAt:'2026-10-17'});
+  const sbiInput:BankingOwnerLockedInput={...input,issuer:'SBI',nimBasis:'WHOLE_BANK',
+    values:{...input.values,gnpa:null,nnpa:null,marketClose:null},
+    maskReasons:{gnpa:'synthetic unverified basis',nnpa:'synthetic unverified basis'},
+    valuationProvenance:{...input.valuationProvenance,closeDate:null}};
+  const data:DatasetContent={issuers:[issuer({issuerId:sbiId,legalName:'Synthetic SBI',sector:'Banking'})],
+    securities:[{securityId:sbiSecurity,issuerId:sbiId,instrumentType:'EQUITY',status:'ASSESSABLE',statusReason:null}],
+    listings:[],periods:[{...sbiPeriod,period:{...sbiPeriod.period,periodType:'QUARTER',quarterIndex:2,quarterForm:'DISCRETE'}}],
+    prices:[],corporateActions:[],operatingMetrics:[],issues:[],bankingV3Evidence:[{issuerId:sbiId,periodEnd:'2026-09-30',filingRef:sbiPeriod.filingRef,input:sbiInput}]};
+  try {
+    writeDataset({dir,content:data,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const persisted=readDataset(dir);
+    assert.deepEqual(persisted.content.bankingV3Evidence![0]!.input.values,sbiInput.values);
+    assert.deepEqual(persisted.content.bankingV3Evidence![0]!.input.maskReasons,sbiInput.maskReasons);
+    const out=executeIssuerEngine({content:persisted.content,issuerId:sbiId,asOf:'2026-10-20',portfolio,
+      holding:{...holding,issuerId:sbiId,securityId:sbiSecurity},engineVersions:{'sector.banking':'3.0.0'}});
+    assert.equal(out.record,null);
+    assert.ok(out.refusal, 'a withheld V3 result must not be published as a score');
+    assert.equal(out.refusal?.code,'ENGINE_EXECUTION_FAILED');
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
