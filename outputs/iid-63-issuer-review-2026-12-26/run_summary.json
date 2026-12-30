@@ -1,0 +1,86 @@
+{
+  "canonical_values_accepted": 0,
+  "counts": {
+    "conflicts_with_published": 1,
+    "field_rows": 3050,
+    "field_statuses": {
+      "CONFLICTS_WITH_PUBLISHED": 1,
+      "NOT_REPORTED": 70,
+      "NO_TAG_MAPPING": 713,
+      "REPORTED": 2254,
+      "ZERO_PLACEHOLDER": 12
+    },
+    "governed_sector_required": 58,
+    "new_missing_input_issuers": 6,
+    "no_tag_mapping": 713,
+    "not_reported": 70,
+    "pdf_only_issuers": 2,
+    "rendered_conflict_issuers": 7,
+    "rendered_extra_non_request_symbols": [
+      "INFY",
+      "RATEGAIN"
+    ],
+    "request_nonpreferred_rendered_pack_references": 61,
+    "request_rows": 63,
+    "row_sector_present": 5,
+    "scale_mismatch_issuers": 27,
+    "sign_rule_violation_fields": 6,
+    "status_rows": {
+      "EXTRACTED": 61,
+      "NO_XBRL_URL": 2
+    },
+    "technical_candidate_issuers": 5,
+    "technical_candidate_values": 167,
+    "xml_issuers": 61,
+    "zero_placeholder": 12
+  },
+  "dataset_write": false,
+  "input_sha256": {
+    "63issuersrawxml.zip.txt": "fd0e21ae0916118d4778098ffb0aebed024279aa55d8cf059168b38fcbef3789",
+    "anomaly-reconciliation.json": "ec7e6e0d9dcc5e358223bf4371ef72fecd02262071bac0bd403dedfccead8e20",
+    "extract-validation.json": "a20603566665b0f1c6774fbd8fa7c68c80f84c7699ed3c6a7c995ca9f417e592",
+    "facts_all.csv": "c3fe3ca687f709e7b1ab6469be8d06df6a5ba98e5fb67ef5e94168847ff7d5fb",
+    "iid-63-issuers-data-request-2026-12-26.csv": "991c3660e2144183b42b8b26f5b119c2a9eab88f8ca312291b13655443e05792",
+    "rendered-extracts-2.json": "faf80b8e86f363ed48bda569ab946ea283671dd5b09808c0b983080def225af3",
+    "rendered-extracts.json": "eeb8118fc6a8424d70ab8e8070ee76511715af50a61fdc08edb50bba566b4c98",
+    "status_all.csv": "6bd7fa95f8f7243606ef566d18733c8a5c60ea91fe72811fa3462538a8c5f808"
+  },
+  "network_used": false,
+  "outputs": {
+    "all_value_review_normalization.csv": {
+      "bytes": 1417352,
+      "sha256": "43da929d25a0740e36ad5f086245a9785d2db59598977fb15cc538581763f15c"
+    },
+    "field_dispositions_3050.csv": {
+      "bytes": 4547696,
+      "sha256": "f4efd762d50f77df6932029ffb6123692c10c3c8aadcf7ec3219b2f5abbe576f"
+    },
+    "installation_checklist.md": {
+      "bytes": 4724,
+      "sha256": "d1fa75c5506d50b564372e7968d997682434b7e622718f1f2f88c10423db20e8"
+    },
+    "issuer_dispositions_63.csv": {
+      "bytes": 138790,
+      "sha256": "f3ac0f729c72f62de4c37e064bdc2d28fb57bc711295a9f99f96f739d891cbb8"
+    },
+    "raw_xml_manifest.csv": {
+      "bytes": 19146,
+      "sha256": "a3524df6c92dd451be4481e20e451ffac7c988428c33f744682544bedcdaa139"
+    },
+    "scoped_diff_3050.csv": {
+      "bytes": 1150187,
+      "sha256": "1a3c08bf546d9ce7549a5ac4d8308a63cd7850079da50d7ba5fcdb3bf5965700"
+    },
+    "scoped_technical_candidate.csv": {
+      "bytes": 3251,
+      "sha256": "5c59b6c9f88cb18b5ab23320ad3e55919d398e7d3bb8b2b5984dcba9e4e0cbab"
+    }
+  },
+  "portfolio_write": false,
+  "review_date": "2026-12-26",
+  "schema": "IID-63-ISSUER-REVIEW/1",
+  "scope_note": "The scoped diff compares supplied facts with the technical review candidate, not a live or Windows dataset. PDF-only issuers have issuer-level rows but no fabricated XML field rows.",
+  "sector_population_file_found": false,
+  "status": "REVIEW_ONLY_NOT_ADMITTED_NOT_INSTALLED",
+  "windows_write": false
+}
