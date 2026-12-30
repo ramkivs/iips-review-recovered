@@ -1,11 +1,11 @@
 /** Read-only assembly of a four-bank Q2 delta draft from explicit operator-reviewed claims. */
-import type {ReadResult} from './writer';
+import type {DatasetContent} from '../fundamentals/types';
 import {BANKING_V3_Q2_IDENTITIES} from './bankingV3IdentityReadiness';
 import {prepareBankingV3Delta,type BankingV3Delta} from './bankingV3Delta';
 import {bankingV3Q2PublicationGaps} from './bankingV3DeltaPublication';
 const keys=(x:unknown,allowed:readonly string[])=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===allowed.length&&Object.keys(x).every(k=>allowed.includes(k));
 /** Input contains period/evidence/definition claims, not a claimed base digest or decision. */
-export function prepareBankingV3Q2Draft(base:ReadResult,review:unknown){
+export function prepareBankingV3Q2Draft(base:{readonly content:DatasetContent;readonly manifest:{readonly datasetVersion:string}},review:unknown){
  if(!keys(review,['schema','periods','evidence','definitions']))throw new Error('Invalid Q2 review envelope');
  const r=review as {schema:unknown;periods:BankingV3Delta['periods'];evidence:BankingV3Delta['evidence'];definitions:BankingV3Delta['definitions']};
  if(r.schema!=='IIPS_BANKING_V3_Q2_SOURCE_REVIEW_V1'||!Array.isArray(r.periods)||!Array.isArray(r.evidence)||!Array.isArray(r.definitions))throw new Error('Invalid Q2 review envelope');

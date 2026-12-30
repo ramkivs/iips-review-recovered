@@ -42,7 +42,15 @@ basis references. By default it writes nothing; optional `--output` exclusively 
 `banking-v3-q2fy27-delta.json` outside the dataset. This does not verify the actual source
 claims, create a decision, change staged security statuses or authorize publication. A real
 review file does not yet exist. Prepare the delta against the *resulting* governed dataset after
-security admission, not the earlier dataset: no silent rebasing is allowed.
+security admission, not the earlier dataset: no silent rebasing is allowed. For advance review,
+`iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts` accepts a verified
+base dataset, explicit operator-supplied identity source, four reasons, date and Q2 source-review
+JSON. It computes the proposed security candidate in memory and binds the Q2 draft to that
+intermediate content identity. It only prints a preview: it creates no artifact, decision, backup,
+identity installation, pin change or dataset write. The preview cannot establish source truth,
+authorization, a compatible pin update, or operational safety. No complete real source-review
+JSON or admissible identity source set is currently available. A later real operation must prove
+the installed intermediate content exactly matches the preview and must pass all existing gates.
 
 From the repository root on Windows, once those prerequisites exist and platform dependencies
 are installed:

@@ -1,0 +1,24 @@
+/** Read-only pre-admission sequencing: no identity install, decision, or dataset write. */
+import type {ReadResult} from './writer';
+import type {IdentitySourceTexts} from '../identity/sources';
+import {deriveBankingV3SecurityProposal,type BankingV3SecurityReasons} from './bankingV3SecurityProposalPreparation';
+import {prepareBankingV3SecurityAdmissionCandidate} from './bankingV3SecurityAdmissionCandidate';
+import {prepareBankingV3Q2Draft} from './bankingV3Q2DraftPreparation';
+
+/**
+ * Build both candidates in memory, in order. The second candidate is bound to the first
+ * candidate's computed content identity, not to the installed dataset and not to a hand-entered
+ * digest. Identity claims, financial claims and reasons remain unverified caller declarations.
+ * Neither candidate has passed the closed decision registry or the real publication gate.
+ */
+export function prepareBankingV3CombinedCandidate(base:ReadResult,texts:IdentitySourceTexts,asOf:string,reasons:BankingV3SecurityReasons,review:unknown) {
+  const security=deriveBankingV3SecurityProposal(base,texts,asOf,reasons);
+  const intermediate=prepareBankingV3SecurityAdmissionCandidate(base.content,texts,security.proposal);
+  if(intermediate.candidateDatasetVersion!==security.candidateDatasetVersion)throw new Error('Security candidate identity disagreement');
+  const q2=prepareBankingV3Q2Draft({content:intermediate.content,manifest:{datasetVersion:intermediate.candidateDatasetVersion}},review);
+  return {state:'COMBINED_PREVIEW_NOT_AUTHORIZED_OR_PUBLISHED' as const,
+    baseDatasetVersion:base.manifest.datasetVersion,securityProposal:security.proposal,
+    intermediateDatasetVersion:intermediate.candidateDatasetVersion,q2Delta:q2.delta,
+    candidateDatasetVersion:q2.candidateDatasetVersion,
+    caveat:'In-memory preview only. Identity and source claims are not verified; no decision, security admission, identity installation, pin update, backup or publication was performed. A later write requires all separate gates and an unchanged base.'};
+}

@@ -6,6 +6,8 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -25,6 +27,8 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -69,6 +73,9 @@ jobs:
       - name: Synthetic security proposal CLI fixture
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
+      - name: Synthetic combined candidate preview
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "combined preview binds" tests/investment/banking-v3-security-candidate.test.ts
       - name: PowerShell 5.1 read-only pin mention wrapper
         shell: powershell
         run: |
