@@ -49,3 +49,25 @@ test('CLI writes only a new unauthorized delta artifact outside the dataset',()=
  assert.equal(saved.artifact,'NEW_UNAUTHORIZED_DELTA');assert.deepEqual(JSON.parse(readFileSync(path,'utf8')),out.delta);assert.throws(()=>prepareQ2DraftFromArgs([...args,'--output',path]));
  assert.equal(readDataset(p.dataset).manifest.datasetVersion,before);
 }finally{rmSync(p.root,{recursive:true,force:true});}});
+
+test('explicit SBI NPA masking can form an unauthorized draft without weakening other fields',()=>{const p=setup();try{
+ const base=readDataset(p.dataset),sbi=p.review.evidence[2]!;
+ const masked={...sbi,input:{...sbi.input,values:{...sbi.input.values,gnpa:null,nnpa:null},maskReasons:{gnpa:'basis not established',nnpa:'basis not established'}}};
+ const review={...p.review,evidence:p.review.evidence.map((e,i)=>i===2?masked:e),definitions:p.review.definitions.map((d,i)=>i===2?{...d,gnpaGrossAdvancesSourceRef:'',nnpaNetAdvancesSourceRef:''}:d)};
+ assert.throws(()=>prepareBankingV3Q2Draft(base,review),/GNPA/);
+ const out=prepareBankingV3Q2Draft(base,review,{allowMaskedSbiNpa:true});
+ assert.equal(out.state,'DRAFT_NOT_AUTHORIZED_OR_PUBLISHED');assert.equal(out.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');
+ assert.equal(out.delta.evidence[2]!.input.values.gnpa,null);assert.equal(out.delta.evidence[2]!.input.values.nnpa,null);
+ const bad={...review,definitions:review.definitions.map((d,i)=>i===2?{...d,gnpaGrossAdvancesSourceRef:'unverified'}:d)};
+ assert.throws(()=>prepareBankingV3Q2Draft(base,bad,{allowMaskedSbiNpa:true}),/captured source/);
+ const reviewPath=join(p.root,'masked-review.json');writeFileSync(reviewPath,JSON.stringify(review));
+ const args=['--dataset',p.dataset,'--review',reviewPath];
+ assert.throws(()=>prepareQ2DraftFromArgs(args),/GNPA/);
+ const preview=prepareQ2DraftFromArgs([...args,'--allow-masked-sbi-npa']) as {state:string;maskedSbiNpaPolicy:string};
+ assert.equal(preview.maskedSbiNpaPolicy,'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED');
+ assert.throws(()=>prepareQ2DraftFromArgs([...args,'--allow-masked-sbi-npa','--allow-masked-sbi-npa']),/Repeated/);
+ const artifact=join(p.root,'banking-v3-q2fy27-delta.json');
+ prepareQ2DraftFromArgs([...args,'--output',artifact,'--allow-masked-sbi-npa']);
+ assert.equal(JSON.parse(readFileSync(artifact,'utf8')).evidence[2].input.values.gnpa,null);
+ assert.equal(readDataset(p.dataset).manifest.datasetVersion,base.manifest.datasetVersion);
+}finally{rmSync(p.root,{recursive:true,force:true});}});

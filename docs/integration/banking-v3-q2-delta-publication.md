@@ -458,3 +458,10 @@ identity, dataset and pin stages. This is not atomic, does not test process inte
 live services, and provides no operator restore command. Notably, candidate digest calculation
 must start from the verified reader's content (including its dataset schema): a hand-assembled
 object can have a different execution digest even where the governed content identity agrees.
+
+The Q2 draft-preparation CLI also accepts the explicit `--allow-masked-sbi-npa` switch. It
+uses the same narrow publication-gap policy: both masked cells remain null with reasons,
+uncaptured nonblank basis claims still fail, and other issuers' missing core fields still fail.
+Without the switch, preparation remains strict. The resulting JSON is an **unauthorized
+draft**; the switch must also be separately supplied to the later publication preflight and
+does not register a decision or open the real-write gate. No complete real review is supplied.
