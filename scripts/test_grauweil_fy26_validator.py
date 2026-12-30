@@ -126,6 +126,25 @@ class GrauweilValidatorTests(unittest.TestCase):
             normalized, csv_path, source_root=self.root, **kwargs
         ).run()
 
+    def _patched_fixture(self) -> tuple[Path, Path]:
+        normalized, csv_path = self._fixture()
+        changed = json.loads(normalized.read_text())
+        changed["schema_version"] = validator.PATCHED_SCHEMA_VERSION
+        evidence = {
+            "note": "Note 30 — Adjusted Net Debt",
+            "source_file": "source.pdf",
+            "page": 1,
+            "original_source_file": "source.pdf",
+            "original_page": 1,
+            "ratio_decimal_places": validator.ADJUSTED_DEBT_RATIO_DECIMAL_PLACES,
+        }
+        changed["financial_metrics"][validator.ADJUSTED_DEBT_EVIDENCE_FIELD] = {
+            scope: {fiscal_year: dict(evidence) for fiscal_year in validator.FISCAL_YEARS}
+            for scope in validator.SCOPES
+        }
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        return normalized, csv_path
+
     @staticmethod
     def _codes(report: dict, code: str) -> list[dict]:
         return [item for item in report["findings"] if item["code"] == code]
@@ -200,6 +219,101 @@ class GrauweilValidatorTests(unittest.TestCase):
         self.assertIsNone(values["avg_equity"])
         self.assertIsNone(values["avg_roe"])
         self.assertIsNone(values["adjusted_net_debt"])
+
+    def test_patched_adjusted_debt_evidence_is_valid_and_uses_printed_ratio_precision(self) -> None:
+        normalized, csv_path = self._patched_fixture()
+        report = self._run(normalized, csv_path)
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["input_schema_version"], validator.PATCHED_SCHEMA_VERSION)
+        self.assertFalse(self._codes(report, "SCHEMA_ERROR"))
+        self.assertFalse(self._codes(report, "RECONCILIATION_MISMATCH"))
+        evidence = report["adjusted_net_debt_evidence"]["standalone"]["FY26"]
+        self.assertEqual(evidence["note"], "Note 30 — Adjusted Net Debt")
+        self.assertEqual(evidence["page"], 1)
+        values = report["financial_bridges"]["scopes"]["standalone"]["FY26"]["values"]
+        self.assertEqual(values["adjusted_net_debt"], "-20")
+        self.assertEqual(values["adjusted_net_debt_to_equity_recomputed"], "-0.200000")
+
+    def test_note_30_printed_ratio_rounding_is_not_a_mismatch(self) -> None:
+        normalized, csv_path = self._patched_fixture()
+        changed = json.loads(normalized.read_text())
+        metric = changed["financial_metrics"]["standalone"]["FY26"]
+        metric["adjusted_net_debt"] = -25021.69
+        metric["equity"] = 108152.04
+        metric["net_debt_to_equity_adj"] = -0.23
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        report = self._run(normalized, csv_path)
+        self.assertFalse(self._codes(report, "RECONCILIATION_MISMATCH"))
+        values = report["financial_bridges"]["scopes"]["standalone"]["FY26"]["values"]
+        self.assertEqual(values["adjusted_net_debt_to_equity_recomputed"], "-0.231357")
+        self.assertEqual(values["adjusted_net_debt_to_equity"], "-0.230000")
+
+    def test_v1_1_does_not_round_unsupported_supplied_ratio_precision_away(self) -> None:
+        normalized, csv_path = self._patched_fixture()
+        changed = json.loads(normalized.read_text())
+        metric = changed["financial_metrics"]["standalone"]["FY26"]
+        metric["adjusted_net_debt"] = -25021.69
+        metric["equity"] = 108152.04
+        metric["net_debt_to_equity_adj"] = -0.234
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        report = self._run(normalized, csv_path)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertTrue(
+            any(
+                item["code"] == "RECONCILIATION_MISMATCH"
+                and item.get("field") == "net_debt_to_equity_adj"
+                for item in report["findings"]
+            )
+        )
+
+    def test_v1_1_adjusted_debt_requires_evidence(self) -> None:
+        normalized, csv_path = self._patched_fixture()
+        changed = json.loads(normalized.read_text())
+        del changed["financial_metrics"][validator.ADJUSTED_DEBT_EVIDENCE_FIELD]["standalone"]["FY26"]
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        report = self._run(normalized, csv_path)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertTrue(
+            any(
+                item["code"] == "SCHEMA_ERROR"
+                and item["path"].endswith("adjusted_net_debt_evidence.standalone.FY26")
+                for item in report["findings"]
+            )
+        )
+
+    def test_patched_evidence_rejects_bad_pages_and_looser_ratio_precision(self) -> None:
+        normalized, csv_path = self._patched_fixture()
+        changed = json.loads(normalized.read_text())
+        evidence = changed["financial_metrics"][validator.ADJUSTED_DEBT_EVIDENCE_FIELD]
+        evidence["standalone"]["FY26"]["page"] = 2
+        evidence["standalone"]["FY26"]["ratio_decimal_places"] = 1
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        report = self._run(normalized, csv_path)
+        self.assertEqual(report["status"], "FAIL")
+        paths = {item["path"] for item in self._codes(report, "SCHEMA_ERROR")}
+        self.assertIn(
+            "financial_metrics.adjusted_net_debt_evidence.standalone.FY26.page", paths
+        )
+        self.assertIn(
+            "financial_metrics.adjusted_net_debt_evidence.standalone.FY26.ratio_decimal_places",
+            paths,
+        )
+
+    def test_v1_0_does_not_accept_unknown_provenance_fields(self) -> None:
+        normalized, csv_path = self._fixture()
+        changed = json.loads(normalized.read_text())
+        changed["financial_metrics"][validator.ADJUSTED_DEBT_EVIDENCE_FIELD] = {}
+        normalized.write_text(json.dumps(changed), encoding="utf-8")
+        report = self._run(normalized, csv_path)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertTrue(
+            any(
+                item["code"] == "SCHEMA_ERROR"
+                and item["path"] == "financial_metrics"
+                and "adjusted_net_debt_evidence" in item["message"]
+                for item in report["findings"]
+            )
+        )
 
     def test_known_filing_quirks_are_non_blocking_warnings(self) -> None:
         quirks = [

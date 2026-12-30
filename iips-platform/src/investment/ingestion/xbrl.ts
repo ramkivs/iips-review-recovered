@@ -20,6 +20,7 @@ import {
   type LineItemId,
 } from '../contracts/lineItems';
 import { missing, present, type NumericObservation } from '../contracts/observation';
+import { filingDateDay } from '../assessment/filingDate';
 import type { IngestionIssue } from '../fundamentals/types';
 import { findAll, localName, parseXml, type XmlElement } from './xml';
 
@@ -177,6 +178,11 @@ export function extractPeriodValues(
   instance: XbrlInstance,
   options: XbrlExtractionOptions,
 ): XbrlExtraction {
+  // This function is also a public extraction boundary. Never allow a caller to bypass the
+  // builder's quarantine and attach an unknown filing date to otherwise valid facts.
+  if (filingDateDay(options.filedAt) === null) {
+    throw new Error(`FILING_DATE_UNKNOWN: filedAt ${JSON.stringify(options.filedAt ?? '')} is blank, null, or malformed`);
+  }
   const datasetSchema = options.datasetSchema ?? LEGACY_DATASET_SCHEMA;
   const permittedItems = new Set<LineItemId>(itemsPermittedBy(datasetSchema));
   const issues: IngestionIssue[] = [];

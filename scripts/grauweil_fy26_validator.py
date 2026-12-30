@@ -42,6 +42,8 @@ EXPECTED_IDENTITY = {
     "cin": "L74999MH1957PLC010975",
 }
 SCHEMA_VERSION = "1.0.0"
+PATCHED_SCHEMA_VERSION = "1.1"
+SUPPORTED_SCHEMA_VERSIONS = {SCHEMA_VERSION, PATCHED_SCHEMA_VERSION}
 UNIT = "INR_Lacs"
 SCOPES = ("standalone", "consolidated")
 FISCAL_YEARS = ("FY26", "FY25")
@@ -65,6 +67,19 @@ OPTIONAL_NUMERIC_FIELDS = (
 )
 RATIO_FIELDS = {"avg_roe", "end_roe", "adjusted_net_debt_to_equity"}
 RATIO_QUANTUM = Decimal("0.000001")
+# Note 30 prints adjusted net debt / equity to two decimal places.  A v1.1
+# evidence record may not declare a looser precision to hide a mismatch.
+ADJUSTED_DEBT_RATIO_QUANTUM = Decimal("0.01")
+ADJUSTED_DEBT_RATIO_DECIMAL_PLACES = 2
+ADJUSTED_DEBT_EVIDENCE_FIELD = "adjusted_net_debt_evidence"
+ADJUSTED_DEBT_EVIDENCE_FIELDS = {
+    "note",
+    "source_file",
+    "page",
+    "original_source_file",
+    "original_page",
+    "ratio_decimal_places",
+}
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 INTEGER_RE = re.compile(r"^(0|[1-9][0-9]*)$")
 ROOT_FIELDS = {"schema_version", "documents", "financial_metrics"}
@@ -162,9 +177,11 @@ def ratio_text(value: Decimal | None) -> str | None:
     return format(value.quantize(RATIO_QUANTUM, rounding=ROUND_HALF_UP), "f")
 
 
-def ratio_equal(left: Decimal, right: Decimal) -> bool:
-    return left.quantize(RATIO_QUANTUM, rounding=ROUND_HALF_UP) == right.quantize(
-        RATIO_QUANTUM, rounding=ROUND_HALF_UP
+def ratio_equal(
+    left: Decimal, right: Decimal, quantum: Decimal = RATIO_QUANTUM
+) -> bool:
+    return left.quantize(quantum, rounding=ROUND_HALF_UP) == right.quantize(
+        quantum, rounding=ROUND_HALF_UP
     )
 
 
@@ -292,6 +309,10 @@ class GrauweilValidator:
         self.override_reason = override_reason
         self.findings = Findings()
         self.normalized: dict[str, Any] = {}
+        self.schema_version = SCHEMA_VERSION
+        self.adjusted_debt_evidence: dict[str, dict[str, dict[str, Any]]] = {
+            scope: {} for scope in SCOPES
+        }
         self.documents: list[dict[str, Any]] = []
         self.doc_by_name: dict[str, dict[str, Any]] = {}
         self.metrics: dict[str, Any] = {}
@@ -365,13 +386,16 @@ class GrauweilValidator:
         for field in ROOT_FIELDS:
             if field not in self.normalized:
                 self.findings.error("SCHEMA_ERROR", field, "required root field is missing")
-        if self.normalized.get("schema_version") != SCHEMA_VERSION:
+        input_schema = self.normalized.get("schema_version")
+        if input_schema not in SUPPORTED_SCHEMA_VERSIONS:
             self.findings.error(
                 "SCHEMA_ERROR",
                 "schema_version",
-                f"expected {SCHEMA_VERSION}",
-                actual=self.normalized.get("schema_version"),
+                f"expected {SCHEMA_VERSION} or {PATCHED_SCHEMA_VERSION}",
+                actual=input_schema,
             )
+        else:
+            self.schema_version = input_schema
         if not isinstance(self.normalized.get("documents"), list):
             self.findings.error("SCHEMA_ERROR", "documents", "must be an array")
         if not self.normalized.get("documents"):
@@ -598,7 +622,10 @@ class GrauweilValidator:
 
     def _validate_metrics_schema(self) -> None:
         metrics = self.metrics
-        unknown = set(metrics) - METRICS_ROOT_FIELDS
+        allowed_root_fields = set(METRICS_ROOT_FIELDS)
+        if self.schema_version == PATCHED_SCHEMA_VERSION:
+            allowed_root_fields.add(ADJUSTED_DEBT_EVIDENCE_FIELD)
+        unknown = set(metrics) - allowed_root_fields
         if unknown:
             self.findings.error(
                 "SCHEMA_ERROR", "financial_metrics", f"unknown fields: {sorted(unknown)}"
@@ -676,6 +703,132 @@ class GrauweilValidator:
                         )
                         values[field] = None
                 self.metric_values[scope][fiscal_year] = values
+
+        self._validate_adjusted_debt_evidence()
+
+    def _validate_adjusted_debt_evidence(self) -> None:
+        """Validate the optional v1.1 Note 30 evidence without admitting other mappings.
+
+        The source PDFs are verified independently by `_validate_provenance`.  Here we
+        bind each adjusted-debt amount to both the revised and original page references
+        and require the source's printed ratio precision.  No owner/equity/JPL field is
+        made valid by this evidence.
+        """
+        if self.schema_version != PATCHED_SCHEMA_VERSION:
+            return
+        if ADJUSTED_DEBT_EVIDENCE_FIELD not in self.metrics:
+            evidence_root: Any = {}
+        else:
+            evidence_root = self.metrics[ADJUSTED_DEBT_EVIDENCE_FIELD]
+        if not isinstance(evidence_root, dict):
+            self.findings.error(
+                "SCHEMA_ERROR",
+                f"financial_metrics.{ADJUSTED_DEBT_EVIDENCE_FIELD}",
+                "must be an object keyed by scope and fiscal year",
+            )
+            return
+        unknown_scopes = set(evidence_root) - set(SCOPES)
+        if unknown_scopes:
+            self.findings.error(
+                "SCHEMA_ERROR",
+                f"financial_metrics.{ADJUSTED_DEBT_EVIDENCE_FIELD}",
+                f"unknown scopes: {sorted(unknown_scopes)}",
+            )
+        for scope in SCOPES:
+            scope_evidence = evidence_root.get(scope, {})
+            scope_path = f"financial_metrics.{ADJUSTED_DEBT_EVIDENCE_FIELD}.{scope}"
+            if not isinstance(scope_evidence, dict):
+                self.findings.error("SCHEMA_ERROR", scope_path, "must be an object")
+                continue
+            unknown_years = set(scope_evidence) - set(FISCAL_YEARS)
+            if unknown_years:
+                self.findings.error(
+                    "SCHEMA_ERROR", scope_path, f"unknown fiscal years: {sorted(unknown_years)}"
+                )
+            scope_metrics = self.metrics.get(scope, {})
+            for fiscal_year in FISCAL_YEARS:
+                year_metrics = scope_metrics.get(fiscal_year, {}) if isinstance(scope_metrics, dict) else {}
+                adjusted_debt = (
+                    year_metrics.get("adjusted_net_debt")
+                    if isinstance(year_metrics, dict)
+                    else None
+                )
+                path = f"{scope_path}.{fiscal_year}"
+                if fiscal_year not in scope_evidence:
+                    if adjusted_debt is not None:
+                        self.findings.error(
+                            "SCHEMA_ERROR",
+                            path,
+                            "v1.1 adjusted_net_debt requires Note 30 source evidence",
+                        )
+                    continue
+                item = scope_evidence[fiscal_year]
+                if not isinstance(item, dict):
+                    self.findings.error("SCHEMA_ERROR", path, "evidence must be an object")
+                    continue
+                if adjusted_debt is None:
+                    self.findings.error(
+                        "SCHEMA_ERROR",
+                        path,
+                        "adjusted-net-debt evidence requires a numeric adjusted_net_debt input",
+                    )
+                    continue
+                before = len(self.findings.items)
+                unknown_fields = set(item) - ADJUSTED_DEBT_EVIDENCE_FIELDS
+                if unknown_fields:
+                    self.findings.error(
+                        "SCHEMA_ERROR", path, f"unknown evidence fields: {sorted(unknown_fields)}"
+                    )
+                for field in sorted(ADJUSTED_DEBT_EVIDENCE_FIELDS - set(item)):
+                    self.findings.error("SCHEMA_ERROR", f"{path}.{field}", "required evidence field is missing")
+                note = item.get("note")
+                if not _is_nonempty_string(note) or "note 30" not in note.lower():
+                    self.findings.error(
+                        "SCHEMA_ERROR", f"{path}.note", "must identify Note 30 source evidence"
+                    )
+
+                def check_source(source_field: str, page_field: str) -> None:
+                    source_file = item.get(source_field)
+                    document = self.doc_by_name.get(source_file) if _is_nonempty_string(source_file) else None
+                    if (
+                        not _is_nonempty_string(source_file)
+                        or Path(source_file).name != source_file
+                        or document is None
+                    ):
+                        self.findings.error(
+                            "SCHEMA_ERROR",
+                            f"{path}.{source_field}",
+                            "must name a document in the normalized manifest",
+                            actual=source_file,
+                        )
+                        return
+                    page = item.get(page_field)
+                    page_count = document.get("page_count")
+                    if not _is_int(page) or page <= 0:
+                        self.findings.error(
+                            "SCHEMA_ERROR", f"{path}.{page_field}", "must be a positive integer page"
+                        )
+                    elif not _is_int(page_count) or page > page_count:
+                        self.findings.error(
+                            "SCHEMA_ERROR",
+                            f"{path}.{page_field}",
+                            "page exceeds the manifest document page count",
+                            actual=page,
+                            page_count=page_count,
+                        )
+
+                check_source("source_file", "page")
+                check_source("original_source_file", "original_page")
+                ratio_places = item.get("ratio_decimal_places")
+                if not _is_int(ratio_places) or ratio_places != ADJUSTED_DEBT_RATIO_DECIMAL_PLACES:
+                    self.findings.error(
+                        "SCHEMA_ERROR",
+                        f"{path}.ratio_decimal_places",
+                        f"Note 30 prints this ratio to {ADJUSTED_DEBT_RATIO_DECIMAL_PLACES} decimal places; no looser precision is accepted",
+                        actual=ratio_places,
+                    )
+                if len(self.findings.items) == before:
+                    self.adjusted_debt_evidence[scope][fiscal_year] = item
 
     def _validate_csv(self) -> None:
         result: dict[str, Any] = {"status": "FAIL", "rows": 0, "mismatches": []}
@@ -1186,7 +1339,21 @@ class GrauweilValidator:
                         computed_ratio = adjusted_debt / ending
                         values["adjusted_net_debt_to_equity_recomputed"] = computed_ratio
                         raw["adjusted_net_debt_to_equity_recomputed"] = computed_ratio
-                        if supplied_ratio is not None and not ratio_equal(computed_ratio, supplied_ratio):
+                        evidence = self.adjusted_debt_evidence.get(scope, {}).get(fiscal_year)
+                        if supplied_ratio is None:
+                            ratio_matches = False
+                        elif evidence is not None:
+                            # Round only the recomputation to the printed precision.  An
+                            # over-precise supplied ratio must not be rounded into agreement.
+                            ratio_matches = (
+                                computed_ratio.quantize(
+                                    ADJUSTED_DEBT_RATIO_QUANTUM, rounding=ROUND_HALF_UP
+                                )
+                                == supplied_ratio
+                            )
+                        else:
+                            ratio_matches = ratio_equal(computed_ratio, supplied_ratio)
+                        if supplied_ratio is not None and not ratio_matches:
                             self.findings.mismatch(
                                 f"{path}.net_debt_to_equity_adj",
                                 "net_debt_to_equity_adj",
@@ -1317,6 +1484,7 @@ class GrauweilValidator:
         warnings = [item for item in self.findings.items if item["severity"] == "WARNING"]
         report = {
             "schema_version": SCHEMA_VERSION,
+            "input_schema_version": self.schema_version,
             "status": self.findings.status,
             "identity": EXPECTED_IDENTITY,
             "inputs": {
@@ -1335,13 +1503,14 @@ class GrauweilValidator:
                 "reason": self.override_reason or None,
             },
             "provenance": self.provenance,
+            "adjusted_net_debt_evidence": self.adjusted_debt_evidence,
             "csv_reconciliation": self.csv_reconciliation,
             "financial_bridges": {
                 "unit": self.metrics.get("unit") if isinstance(self.metrics, dict) else None,
                 "yoy_direction": "FY26 - FY25",
                 "scope_delta_direction": "CONSOLIDATED - STANDALONE",
                 "ratio_display_precision": str(RATIO_QUANTUM),
-                "ratio_comparison": "supplied ratios compared after ROUND_HALF_UP to 0.000001; source values unchanged",
+                "ratio_comparison": "supplied ratios compared after ROUND_HALF_UP to 0.000001; v1.1 Note 30 adjusted-debt/equity ratios use the source's explicit 0.01 precision; source values unchanged",
                 "derived_values_policy": "Recomputed values are diagnostics only; normalized inputs are never rewritten. Missing source inputs remain missing.",
                 "yoy_delta_basis": "FY26 - FY25; base metrics use supplied values and avg/end ROE use recomputed values when available",
                 "scope_delta_basis": "CONSOLIDATED - STANDALONE; base metrics use supplied values and avg/end ROE use recomputed values when available",
@@ -1359,6 +1528,9 @@ class GrauweilValidator:
                 "input_files_modified": False,
                 "historical_fixtures_modified": False,
                 "financial_values_admitted": False,
+                "canonical_financial_values_admitted": False,
+                "adjusted_net_debt_source_patch_applied": bool(self.adjusted_debt_evidence),
+                "unapproved_owner_mapping_or_jpl_items_admitted": False,
                 "change": "Isolated validator/report only; no historical fixture was edited",
             },
         }
