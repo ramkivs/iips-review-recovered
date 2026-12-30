@@ -83,9 +83,12 @@ jobs:
       - name: Synthetic four-bank delta assembly fixtures
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts
-      - name: Synthetic masked SBI publication boundary and persisted route
+      - name: Synthetic masked SBI publication boundary
         working-directory: iips-platform
-        run: npx tsx --test tests/investment/banking-v3-q2-publication.test.ts tests/investment/banking-v3-q2-cli.test.ts tests/investment/banking-v3-owner-route.test.ts
+        run: npx tsx --test tests/investment/banking-v3-q2-publication.test.ts tests/investment/banking-v3-q2-cli.test.ts
+      - name: Synthetic persisted SBI route
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "persisted synthetic SBI" tests/investment/banking-v3-owner-route.test.ts
       - name: Synthetic security proposal CLI fixture
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
