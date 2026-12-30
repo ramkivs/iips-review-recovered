@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { issuer, period } from './w10Fixtures';
@@ -108,10 +108,32 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
       writeDataset({dir:stagedDir,content:stagedBase,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:rights});
       const stagedDelta={...maskedDelta,baseDatasetVersion:computeContentDigest(stagedBase)};
       writeFileSync(deltaPath,JSON.stringify(stagedDelta));
+      // End-to-end test-only coordination: independently verify the backup pair and
+      // compute a singleton execution pin for the exact Q2 candidate before writing.
+      const {createBankingV3ExplicitBackup}=await import('../../src/investment/ingestion/bankingV3ExplicitBackup');
+      const {verifyBankingV3SavedExplicitPinBackup}=await import('../../src/investment/ingestion/bankingV3ExplicitPinBackup');
+      const {prepareBankingV3SingleKeyPinCandidate}=await import('../../src/investment/ingestion/bankingV3SingleKeyPinCandidate');
+      const stagedPin=join(root,'staged-synthetic-pin.json');
+      const oldPin=Buffer.from(JSON.stringify({expectedDatasetDigest:datasetContentDigest(readDataset(stagedDir).content)}));
+      writeFileSync(stagedPin,oldPin);
+      const recovery=createBankingV3ExplicitBackup({dataset:stagedDir,identity:identityDir,pinFile:stagedPin,backupDir:join(root,'staged-synthetic-recovery')});
+      const future=prepareBankingV3Delta(readDataset(stagedDir).content,stagedDelta);
+      const proposedPin=prepareBankingV3SingleKeyPinCandidate(readDataset(stagedDir).content,future.content,oldPin);
       const stagedOut=runBankingV3Q2Publication({datasetDir:stagedDir,deltaPath,recordPath,execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}) as {evaluations:{state:string;score?:number;valuation?:{state:string}}[]};
       assert.deepEqual(stagedOut.evaluations.map(x=>x.state),['COMPLETED','COMPLETED','UNAVAILABLE','COMPLETED']);
       for(const [index,row] of stagedOut.evaluations.entries()) if(index!==2) assert.equal(row.valuation?.state,'MASKED');
       assert.ok(readDataset(stagedDir).content.securities.every(s=>String(s.status)==='STAGED_NOT_ADMITTED'));
+      // The following overwrite/restore is disposable test scaffolding, not a live
+      // update or restore tool. It demonstrates why pin and dataset must travel together.
+      assert.equal(datasetContentDigest(readDataset(stagedDir).content),proposedPin.newExecutionDigest);
+      writeFileSync(stagedPin,proposedPin.candidateBytes);
+      verifyBankingV3SavedExplicitPinBackup({dataset:stagedDir,identity:identityDir,backupDataset:recovery.backupDataset,backupIdentity:recovery.backupIdentity,backupPinFile:recovery.backupPinFile,receipt:recovery.receipt});
+      rmSync(stagedDir,{recursive:true});rmSync(identityDir,{recursive:true});
+      cpSync(recovery.backupDataset,stagedDir,{recursive:true});cpSync(recovery.backupIdentity,identityDir,{recursive:true});cpSync(recovery.backupPinFile,stagedPin);
+      assert.deepEqual(readFileSync(stagedPin),oldPin);
+      assert.equal(datasetContentDigest(readDataset(stagedDir).content),proposedPin.oldExecutionDigest);
+      assert.equal(readDataset(stagedDir).content.bankingV3Evidence,undefined);
+      assert.equal(readFileSync(join(identityDir,'eligible-roster.json'),'utf8'),identity.roster);
       writeFileSync(deltaPath,JSON.stringify(delta));
       const out=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:true,asOf:'2026-12-01'}) as {state:string;backup:string;datasetVersion:string;executionDigest:string;evaluations:{state:string;verdict?:string;valuation?:{state:string};caveats?:string[]}[]};
       assert.equal(out.state,'PUBLISHED');assert.equal(out.datasetVersion,candidate.candidateDatasetVersion);

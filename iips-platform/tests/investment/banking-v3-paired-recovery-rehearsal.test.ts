@@ -175,3 +175,33 @@ test('explicit singleton pin candidate is prepared outside live trees, never ins
     assert.throws(()=>prepareSinglePinCandidateFromArgs(args),/does not match/);
   }finally{rmSync(p.root,{recursive:true,force:true});}
 });
+
+for(const failure of ['identity','dataset','pin'] as const) {
+ test(`computed execution pin and verified backup restore in stopped synthetic rehearsal after ${failure}`,async()=>{
+  const {prepareBankingV3SingleKeyPinCandidate}=await import('../../src/investment/ingestion/bankingV3SingleKeyPinCandidate');
+  const {datasetContentDigest}=await import('../../src/investment/execution');
+  const {createBankingV3ExplicitBackup}=await import('../../src/investment/ingestion/bankingV3ExplicitBackup');
+  const p=setup();try {
+   const oldContent=readDataset(p.dataset).content;
+   writeFileSync(p.pin,JSON.stringify({expectedDatasetDigest:datasetContentDigest(oldContent)}));
+   const backup=createBankingV3ExplicitBackup({dataset:p.dataset,identity:p.identity,pinFile:p.pin,backupDir:join(p.root,'computed-pin-backup')});
+   const backedUpPin=readFileSync(p.pin);
+   const candidateDir=join(p.root,'disposable-candidate','dataset');writeSynthetic(candidateDir,true);
+   const candidate=readDataset(candidateDir).content;
+   const proposal=prepareBankingV3SingleKeyPinCandidate(oldContent,candidate,backedUpPin);
+   assert.notEqual(proposal.oldExecutionDigest,proposal.newExecutionDigest);
+   updateIdentity(p);
+   if(failure!=='identity')writeSynthetic(p.dataset,true);
+   if(failure==='pin') {
+    // Disposable test files only. This deliberately does not provide a live pin updater.
+    writeFileSync(p.pin,proposal.candidateBytes);
+    assert.equal(JSON.parse(readFileSync(p.pin,'utf8')).expectedDatasetDigest,datasetContentDigest(readDataset(p.dataset).content));
+   }
+   restoreLab({...p,backupDataset:backup.backupDataset,backupIdentity:backup.backupIdentity,backupPin:backup.backupPinFile},backup.receipt);
+   assert.equal(datasetContentDigest(readDataset(p.dataset).content),proposal.oldExecutionDigest);
+   assert.deepEqual(readFileSync(p.pin),backedUpPin);
+   assert.equal(JSON.parse(readFileSync(p.pin,'utf8')).expectedDatasetDigest,datasetContentDigest(readDataset(p.dataset).content));
+   assert.equal(readFileSync(join(p.identity,'eligible-roster.json'),'utf8'),p.original.roster);
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+ });
+}

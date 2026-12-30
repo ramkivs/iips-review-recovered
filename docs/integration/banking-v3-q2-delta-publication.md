@@ -448,3 +448,13 @@ with `--dataset`, `--candidate-dataset`, and `--pin-file`; optionally add `--out
 exact filename above in an existing, separate output directory. No real paths for an admitted
 candidate dataset or active singleton pin are currently known, so this is not a runnable live
 update or a reason to enable publication.
+
+The Windows-covered synthetic Q2 test now joins the pieces in one disposable rehearsal: it
+creates a verified dataset/identity/pin backup, prepares a computed execution pin from the
+verified base and Q2 candidate, exercises the governed Q2 write with **test-only substituted**
+authorization and publication gate, checks the pin against persisted bytes, and restores the
+backup in test scaffolding. Additional fault-point tests restore the old pin and dataset after
+identity, dataset and pin stages. This is not atomic, does not test process interruption or
+live services, and provides no operator restore command. Notably, candidate digest calculation
+must start from the verified reader's content (including its dataset schema): a hand-assembled
+object can have a different execution digest even where the governed content identity agrees.
