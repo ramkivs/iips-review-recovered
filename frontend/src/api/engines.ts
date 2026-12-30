@@ -87,10 +87,8 @@ const BASE = '/api/engines';
  * consolidation — every baseline engine id has an explicit entry). Migrated sectors
  * default to '3.0' on their VERIFIED v3.0.0 hosts (Materials & Metals through
  * Automobile — all eleven approved sectors, owner-ordered per-sector switches,
- * 2026-12-24); Banking stays '1.0' permanently (no v3 engine); Technology stays
- * '1.0' by recorded deferral (v3 calibration scores only it-services and refuses
- * software-saas — the frozen reference subject TE-001 is software-saas; a
- * governance decision, never a selector injection). An explicit version is always
+ * 2026-12-24). Banking's frozen reference defaults to '1.0'; owner-locked V3
+ * is selected explicitly with its own evidence and is never a V1 fallback. An explicit version is always
  * honoured — the server applies the same rule, so client and server agree for raw
  * API callers.
  */
@@ -105,7 +103,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, '1.0' | '2.0' |
   'sector.capital-markets': '3.0',
   'sector.healthcare': '3.0',
   'sector.hospitality': '3.0',
-  'sector.banking': '1.0', // no v3 engine — permanent v1 control sector
+  'sector.banking': '1.0', // frozen reference default; owner-locked V3 requires explicit selection and evidence
   'sector.technology': '3.0', // Technology v3 app switch (2026-12-28, PA-W11-VER-01): scores the verified IT-services reference subject (INFY-FY25); v3.0.0 calibration refuses software-saas (V-06 fail-closed, no silent fallback); explicit apiVersion still honoured
   'sector.auto': '3.0', // Automobile app switch (2026-12-24) — Auto now scores on the v3.0.0 host by default (OEM reference subject); explicit apiVersion still honoured
 };

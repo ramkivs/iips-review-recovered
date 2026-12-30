@@ -37,6 +37,7 @@ interface SectorSurfaceData {
   readonly matrix: DecisionMatrixData;
   readonly matrixRow: MatrixCompany | null;
   readonly engines: EngineListData;
+  readonly bankingV3: EngineRegistryEntry | null;
 }
 
 /**
@@ -68,11 +69,25 @@ async function fetchAllSectorData(sector: string): Promise<SectorSurfaceData> {
     engine = enginesData.engines.find(e => e.engineId === currentEngine.engineId) ?? currentEngine;
   }
 
+  // The sector page is a frozen reference, not a Banking V3 evaluation. Check
+  // V3 registration separately; never relabel the V1 reference as a V3 result.
+  let bankingV3: EngineRegistryEntry | null = null;
+  if (currentEngine.engineId === 'sector.banking') {
+    try {
+      const v3 = await fetchEngines('', '3.0');
+      bankingV3 = v3.apiVersion === '3.0'
+        ? v3.engines.find(e => e.engineId === currentEngine.engineId && e.engineVersion === '3.0.0' && e.calibrationProfile === 'OWNER_LOCKED_V3') ?? null
+        : null;
+    } catch {
+      // Keep the separately identified V1 reference visible without implying V3 availability.
+    }
+  }
+
   const matrixRow = matrix.companies.find(
     c => c.sector.toLowerCase() === sector.toLowerCase(),
   ) ?? null;
 
-  return { sector, engine, company, evidence, replay, matrix, matrixRow, engines: enginesData };
+  return { sector, engine, company, evidence, replay, matrix, matrixRow, engines: enginesData, bankingV3 };
 }
 
 /**
@@ -144,6 +159,18 @@ export function SectorIntelligence() {
           ? `${company.resolvedSubsegment}${company.resolvedArchetype ? ` · ${company.resolvedArchetype}` : ''}`
           : null}
       />
+
+      {engine.engineId === 'sector.banking' && (
+        <aside data-testid="banking-v3-availability" aria-label="Banking V3 availability" style={{ marginTop: 16, padding: 16, border: '1px solid var(--color-border)', borderRadius: 6 }}>
+          <h2 style={{ fontSize: 16, marginTop: 0 }}>Banking V3 owner-locked engine</h2>
+          {data.bankingV3 ? (
+            <p>Banking V3 is registered as OWNER_LOCKED_V3. Its engineering calibration was previously unverified; this is not independent financial validation or formal certification.</p>
+          ) : (
+            <p>Banking V3 registration could not be confirmed from the V3 registry.</p>
+          )}
+          <p>The result on this page is the frozen V1 sector reference, not a Banking V3 score. A V3 evaluation requires issuer-bound standalone-quarter evidence and is not available from this reference snapshot; the V1 score is not a fallback for a V3 request.</p>
+        </aside>
+      )}
 
       {/* Engine identity section */}
       <h2 style={{ fontSize: 18, marginTop: 24 }}>Certified Engine</h2>

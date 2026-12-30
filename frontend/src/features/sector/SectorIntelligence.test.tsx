@@ -145,6 +145,38 @@ describe('Sector Intelligence', () => {
     expect(screen.getByText('Confidence unavailable')).toBeInTheDocument();
   });
 
+  it('separates the registered owner-locked V3 from the V1 reference result', async () => {
+    const v3Entry = {...ENGINES_DATA.engines[0], engineVersion:'3.0.0', calibrationProfile:'OWNER_LOCKED_V3', calibrationVersion:'3.0.0', verificationStatus:'VERIFIED'};
+    globalThis.fetch = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      const body = url.startsWith('/api/company/') ? BANKING_COMPANY
+        : url.startsWith('/api/evidence/') ? BANKING_EVIDENCE
+        : url.startsWith('/api/replay/') ? BANKING_REPLAY
+        : url.startsWith('/api/decision-matrix') ? MATRIX_DATA
+        : url.includes('apiVersion=3.0') ? {...ENGINES_DATA,apiVersion:'3.0',engines:[v3Entry]}
+        : ENGINES_DATA;
+      return Promise.resolve({ok:true,json:async()=>body} as Response);
+    }) as typeof fetch;
+    renderSector();
+    const panel = await screen.findByTestId('banking-v3-availability');
+    expect(panel).toHaveTextContent('registered as OWNER_LOCKED_V3');
+    expect(panel).toHaveTextContent('not independent financial validation or formal certification');
+    expect(panel).toHaveTextContent('not a Banking V3 score');
+    expect(screen.getByTestId('sector-engine-identity')).toHaveTextContent('1.0.0');
+    expect(screen.getByTestId('company-composite')).toHaveTextContent('47.1');
+    expect(screen.getAllByTestId('badge-certified').every(el=>el.textContent?.includes('v1.0.0'))).toBe(true);
+  });
+
+  it('does not claim V3 is available if the V3 registry lookup fails', async () => {
+    mockFetchFor({});
+    const baseFetch = globalThis.fetch;
+    globalThis.fetch = vi.fn((input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).includes('apiVersion=3.0') ? Promise.reject(new Error('registry offline')) : baseFetch(input, init)) as typeof fetch;
+    renderSector();
+    expect(await screen.findByTestId('banking-v3-availability')).toHaveTextContent('could not be confirmed');
+    expect(screen.getByTestId('company-composite')).toHaveTextContent('47.1');
+  });
+
   it('shows pillars-unavailable (no fabrication) when the engine does not expose pillars', async () => {
     mockFetchFor({});
     renderSector();

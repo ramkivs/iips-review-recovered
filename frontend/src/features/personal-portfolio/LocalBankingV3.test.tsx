@@ -12,6 +12,11 @@ vi.mock('../../api/bankingV3Shadow',()=>({
 afterEach(()=>vi.clearAllMocks());
 async function run(){fireEvent.click(screen.getByRole('button',{name:'Run Banking V3 shadow'}));}
 describe('local Banking V3 shadow integration',()=>{
+ it('distinguishes this shadow tool from the separate owner-locked route',()=>{
+  render(<LocalBankingV3/>);fireEvent.click(screen.getByText('Banking V3 local calculation'));
+  expect(screen.getByText(/separate owner-locked V3 route/)).toHaveTextContent('this tool does not invoke it');
+  expect(screen.queryByText(/live routing remains disabled/)).not.toBeInTheDocument();
+ });
  it('shows V1 alongside a tagged HDFC shadow result with basis and calibration',async()=>{
   render(<LocalBankingV3/>);fireEvent.click(screen.getByText('Banking V3 local calculation'));
   fireEvent.click(screen.getByRole('button',{name:'Load saved research leads'}));await run();
