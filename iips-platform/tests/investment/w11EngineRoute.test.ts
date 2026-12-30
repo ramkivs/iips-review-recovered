@@ -282,13 +282,13 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engin
   });
 
   test('the eight fully-off 3.0.0 engines and the one routing-eligible-but-live-disabled engine are refused by name; the three lean-certified answer', () => {
-    assert.equal(V3_IDS.length, 12);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer']);
+    assert.equal(V3_IDS.length, 13);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking']);
     const ROUTING_ELIGIBLE_LIVE_DISABLED = new Set(['sector.technology']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {
-        assert.equal(route.ok, true, `${engineId} was promoted by the lean v3.0.0 certification (2026-12-24)`);
+        assert.equal(route.ok, true, `${engineId} is routable under its declared owner or certification gate`);
         continue;
       }
       assert.equal(route.ok, false, engineId);
@@ -314,7 +314,7 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engin
   });
 
   test('a version or engine that does not exist is refused, not run on 1.0.0', () => {
-    for (const engineId of ['sector.banking', 'sector.unknown']) {
+    for (const engineId of ['sector.unknown']) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       assert.equal(route.ok ? null : route.code, 'ENGINE_VERSION_UNKNOWN');
     }

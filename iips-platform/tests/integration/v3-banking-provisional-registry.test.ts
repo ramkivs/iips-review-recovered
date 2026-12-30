@@ -32,16 +32,16 @@ test('Banking is registered only as a waived V3 certification review record', ()
   assert.equal(getV3ProvisionalCertification('sector.unknown'), undefined);
 });
 
-test('review record does not alter V1 or V3 runtime discovery and routing', () => {
+test('historical review remains separate from the owner-locked runtime generation', () => {
   assert.equal(CERTIFIED_ENGINES.length, 13);
   assert.equal(getEngineEntry('sector.banking')?.engineVersion, '1.0.0');
-  assert.equal(CERTIFIED_ENGINES_V3.some((entry) => entry.engineId === 'sector.banking'), false);
-  assert.equal(getEngineEntryV3('sector.banking'), undefined);
-  assert.equal(isRegisteredEngineV3('sector.banking'), false);
+  assert.equal(CERTIFIED_ENGINES_V3.some((entry) => entry.engineId === 'sector.banking'), true);
+  assert.equal(getEngineEntryV3('sector.banking')?.verificationGate, 'OWNER_LOCKED_V3');
+  assert.equal(isRegisteredEngineV3('sector.banking'), true);
   assert.equal(isCertifiedV3Engine('sector.banking'), false);
-  assert.throws(() => makeRegisteredEngineV3('sector.banking'), /not registered/);
+  assert.equal(makeRegisteredEngineV3('sector.banking').identity.engineVersion, '3.0.0');
   const adapter = new EngineApiAdapter();
   const discovered = adapter.listEngines('3.0').engines;
   assert.deepEqual(discovered.map((entry) => entry.engineId), CERTIFIED_ENGINES_V3.map((entry) => entry.engineId));
-  assert.equal(discovered.some((entry) => entry.engineId === 'sector.banking'), false);
+  assert.equal(discovered.some((entry) => entry.engineId === 'sector.banking'), true);
 });

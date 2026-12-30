@@ -203,6 +203,23 @@ export interface IngestionIssue {
 }
 
 /** The dataset content. `manifest` is computed from this and is not part of it. */
+/** Owner-supplied Banking V3 input, explicitly bound to one issuer and standalone quarter.
+ * Source assertions are not independent financial validation. */
+export interface BankingV3EvidenceRecord {
+  readonly issuerId: string;
+  readonly periodEnd: string;
+  readonly filingRef: string;
+  readonly input: {
+    readonly issuer: 'AU_SFB' | 'HDFC_Bank' | 'ICICI_Bank' | 'SBI';
+    readonly quarter: string;
+    readonly values: Readonly<Record<'roa' | 'roe' | 'nim' | 'casa' | 'gnpa' | 'nnpa' | 'cet1' | 'car' | 'growth' | 'efficiency' | 'bookValuePerShare' | 'marketClose', number | null>>;
+    readonly maskReasons: Readonly<Partial<Record<'roa' | 'roe' | 'nim' | 'casa' | 'gnpa' | 'nnpa' | 'cet1' | 'car' | 'growth' | 'efficiency' | 'bookValuePerShare' | 'marketClose', string>>>;
+    readonly nimBasis: 'IEA' | 'WHOLE_BANK' | 'ISSUER_REPORTED' | null;
+    readonly sourceCaptures: readonly {readonly sourceRef: string; readonly retrievedLater: boolean | null; readonly capturePrecision: 'TIMESTAMP' | 'DATE' | 'UNKNOWN'; readonly captureTimestamp: string | null; readonly captureDate: string | null}[];
+    readonly valuationProvenance: {readonly bvpsBasis: 'ISSUER_REPORTED_STANDALONE_ORDINARY' | null; readonly financialPublicationDate: string | null; readonly closeDate: string | null};
+  };
+}
+
 export interface DatasetContent {
   /**
    * The schema the dataset declares. Optional so hand-built fixtures keep compiling; an absent value means V1,
@@ -216,5 +233,6 @@ export interface DatasetContent {
   readonly prices: readonly PriceRecord[];
   readonly corporateActions: readonly CorporateActionRecord[];
   readonly operatingMetrics: readonly OperatingMetricRecord[];
+  readonly bankingV3Evidence?: readonly BankingV3EvidenceRecord[];
   readonly issues: readonly IngestionIssue[];
 }

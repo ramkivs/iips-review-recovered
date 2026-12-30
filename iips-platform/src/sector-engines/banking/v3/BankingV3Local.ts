@@ -60,7 +60,7 @@ function validDate(day: string): boolean {
   const ms=Date.parse(`${day}T00:00:00Z`);
   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0,10)===day;
 }
-function validateCapture(c: BankingV3Capture): void {
+export function validateCapture(c: BankingV3Capture): void {
   if (!c || typeof c.sourceRef !== 'string' || !c.sourceRef.trim() || ![true,false,null].includes(c.retrievedLater)) throw new Error('Invalid source capture');
   if (c.capturePrecision === 'TIMESTAMP') {
     if (typeof c.captureTimestamp !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(c.captureTimestamp) || !Number.isFinite(Date.parse(c.captureTimestamp)) || !validDate(c.captureTimestamp.slice(0,10))) throw new Error('Capture timestamp requires a valid explicit offset');

@@ -8,8 +8,8 @@ const DECLARATIONS = ['subSegment', 'archetype', 'notApplicableFields', 'waivedF
  * Energy, Utilities, Telecom, Consumer, Insurance, Capital Markets, Healthcare,
  * Automobile — owner-ordered per-sector switches, 2026-12-24; Technology — 2026-12-28
  * IT-services reference subject per PA-W11-VER-01, routingEligible); every other engine
- * keeps the historic '1.0' default — Banking has no v3 engine and stays '1.0'
- * permanently. The Technology v3.0.0 engine scores it-services ONLY (V-06) and refuses
+ * keeps the historic '1.0' reference default — Banking V3 is owner-locked and
+ * requires explicit selection with its own evidence. The Technology v3.0.0 engine scores it-services ONLY (V-06) and refuses
  * every other subsegment; the certified surface injects the verified IT-services
  * reference subject (technology-golden-reference-3.0.0) via withReferenceSelectors.
  * Every baseline engine id has an explicit entry (Phase 3 cleanup): explicit apiVersion
@@ -26,7 +26,7 @@ export const ENGINE_DEFAULT_API_VERSION: Readonly<Record<string, string>> = {
   'sector.capital-markets': '3.0',
   'sector.healthcare': '3.0',
   'sector.hospitality': '3.0',
-  'sector.banking': '1.0', // no v3 engine — permanent v1 control sector
+  'sector.banking': '1.0', // frozen reference default; owner-locked V3 requires explicit selection and evidence
   'sector.technology': '3.0', // Technology v3 app switch (2026-12-28, PA-W11-VER-01): scores the verified IT-services reference subject; explicit apiVersion still honoured
   'sector.auto': '3.0', // Automobile app switch (2026-12-24) — Auto now scores on the v3.0.0 host by default (OEM reference subject); explicit apiVersion still honoured
 };
