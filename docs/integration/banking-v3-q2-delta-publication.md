@@ -144,6 +144,20 @@ installed consumer. The test assumes stopped consumers and uses destructive test
 it is neither a production coordinator nor a safe restore procedure. Real coordination,
 crash recovery, pin discovery, independent receipt custody and Windows behavior remain open.
 
+### Four-bank identity observations during a future dry run
+
+Once a delta and its authorization exist, the dry-run preview reads the sibling governed identity
+triple and reports the four banks' dataset and roster status declarations, instrument types,
+foreign-issuer flags, alternate-key matches, date-active listing counts, and declared action
+coverage counts for the requested as-of date. Coverage checked on a later UTC calendar date is
+counted separately. If the triple is unavailable, the preview says so with issue codes. These
+are observations, not a resolution, admission or publication gate. In particular, a listing
+whose date is a staging anchor does not become proven by being counted, and a coverage
+attestation is a declaration rather than independently verified completeness. The report does
+not discover consumer pins, check every conflict, or change the unconditional write refusal.
+No real four-bank authorization or delta currently exists, so this is not an instruction to run
+it now.
+
 ## Read-only installed runtime inspection
 
 Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform

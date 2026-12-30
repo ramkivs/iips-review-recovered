@@ -11,6 +11,8 @@ import { measureCoverage } from '../coverage/measure';
 import { datasetContentDigest, prepareEngineExecution, routeEngine, versionAwareEngineExecutor } from '../execution';
 import { unpublishableV3Result } from '../execution/route';
 import { assertBankingV3IdentityPublicationReady } from './bankingV3IdentityPublicationGate';
+import { loadIdentitySourcesFromDir } from '../identity/sources';
+import { observeBankingV3IdentityReadiness } from './bankingV3IdentityReadiness';
 
 /** Refuse missing core inputs or source-basis attestations; never synthesize a score. */
 export function bankingV3Q2PublicationGaps(delta: BankingV3Delta): readonly string[] {
@@ -127,8 +129,13 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
     }
   }
   const report = measureCoverage(candidate.content, {datasetVersion:candidate.candidateDatasetVersion,generatedAt:now,population:null});
+  // Observations are not a gate or admission. Load only the sibling governed identity files.
+  const identity = loadIdentitySourcesFromDir(join(dirname(dir),'identity'));
+  const identityObservation = identity.available
+    ? observeBankingV3IdentityReadiness(candidate.content,identity.sources,options.asOf)
+    : {state:'IDENTITY_UNAVAILABLE' as const,issueCodes:[...new Set(identity.issues.map(i=>i.code))].sort()};
   const preview = {baseDatasetVersion:base.manifest.datasetVersion,candidateDatasetVersion:candidate.candidateDatasetVersion,
-    deltaInputDigest:candidate.deltaInput.inputDigest,periods:delta.periods,evidence:delta.evidence,definitions:delta.definitions};
+    deltaInputDigest:candidate.deltaInput.inputDigest,periods:delta.periods,evidence:delta.evidence,definitions:delta.definitions,identityObservation};
   if (!options.execute) return {state:'DRY_RUN',preview,backup:null};
 
   // Reserve a unique timestamped sibling, and verify the complete copy before publication.
