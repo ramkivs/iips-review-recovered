@@ -136,3 +136,17 @@ test('backup creator supplies verified synthetic material for a stopped-consumer
     assert.equal(readFileSync(p.pin,'utf8'),'synthetic-old-pin');
   }finally{rmSync(p.root,{recursive:true,force:true});}
 });
+
+test('receipt-verified recovery copy can be rehearsed without touching changed live files during preparation',async()=>{
+  const p=setup();try {
+    const {materializeBankingV3RecoveryCopy}=await import('../../src/investment/ingestion/bankingV3RecoveryCopy');
+    const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});
+    updateIdentity(p);writeSynthetic(p.dataset,true);writeFileSync(p.pin,'synthetic-new-pin');
+    const changed=readDataset(p.dataset).manifest.datasetVersion;
+    const copy=materializeBankingV3RecoveryCopy({...p,pinFile:p.pin,backupPinFile:p.backupPin,recoveryDir:join(p.root,'recovery-copy'),receipt});
+    assert.equal(readDataset(p.dataset).manifest.datasetVersion,changed);assert.equal(readFileSync(p.pin,'utf8'),'synthetic-new-pin');
+    // This destructive swap remains isolated test scaffolding, not a provided restore command.
+    restoreLab({...p,backupDataset:copy.dataset,backupIdentity:copy.identity,backupPin:copy.pinFile},receipt);
+    assert.equal(readFileSync(p.pin,'utf8'),'synthetic-old-pin');
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+});

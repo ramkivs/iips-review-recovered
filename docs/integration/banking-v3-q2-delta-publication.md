@@ -242,6 +242,16 @@ installed configuration, multiple or non-file pins and Windows behavior remain u
 Do not run it for a real write until the missing publication and recovery prerequisites are
 satisfied and reviewed. The creator is not connected to the disabled Q2 publisher.
 
+`iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts` can materialize a
+receipt-verified dataset/identity/pin backup into a **new, separate** recovery directory. It
+checks that the backup, recovery and supplied live paths are disjoint and does not alter live
+files. It checks the recovery copy against the retained receipt before returning. It takes
+`--execute`, `--dataset`, `--identity`, `--pin-file`, `--backup-dataset`, `--backup-identity`,
+`--backup-pin-file`, `--recovery-dir` and `--receipt`. This is not a restore operation: replacing
+live files still needs a separately reviewed, tested coordinator. A valid copy plus a substituted
+receipt can pass; the receipt must be independently protected. Synthetic tests use disposable
+folders and do not establish Windows behavior or active consumer pins.
+
 Independent receipt custody and verification, pin discovery, stopped consumers, Windows
 operation and restore orchestration remain unimplemented. None of these helpers is connected
 to real Q2 publication.
