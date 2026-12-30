@@ -188,6 +188,13 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     );
   }
 
+  // Banking V3 is standalone-only; an explicit conflicting policy is refused.
+  const bankingV3 = profile.engineId === 'sector.banking' && profile.engineVersion === '3.0.0';
+  if (bankingV3 && input.policy?.requiredStatementScope !== undefined && input.policy.requiredStatementScope !== 'STANDALONE') {
+    return refused('ENGINE_INPUT_UNAUTHORIZED', 'Banking V3 requires standalone scope; consolidated substitution is refused.', {issuerId, engineId:profile.engineId});
+  }
+  const qualificationPolicy = bankingV3 ? {...input.policy, requiredStatementScope:'STANDALONE' as const} : input.policy;
+
   let engine: EngineQualification;
   let report: ReturnType<typeof qualifyIssuerToEngines>;
   try {
@@ -197,7 +204,7 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
       asOf,
       engineIds: [profile.engineId],
       ...(customProfiles === undefined ? {} : { profiles: customProfiles }),
-      ...(input.policy === undefined ? {} : { policy: input.policy }),
+      ...(qualificationPolicy === undefined ? {} : { policy: qualificationPolicy }),
     });
     const found = report.engines.find((candidate) => candidate.engineId === profile.engineId);
     if (found === undefined) {

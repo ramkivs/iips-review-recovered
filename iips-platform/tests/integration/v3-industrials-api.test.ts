@@ -67,7 +67,7 @@ const KEC_SHAPED: Record<string, unknown> = {
 };
 
 test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; twelve v3 entries', () => {
-  assert.equal(CERTIFIED_ENGINES_V3.length, 12);
+  assert.equal(CERTIFIED_ENGINES_V3.length, 13);
   const entry = getEngineEntryV3('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
   assert.equal(entry.engineVersion, '3.0.0');
@@ -80,7 +80,7 @@ test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W1
   assert.equal(entry.routingEligible, false);
 
   const listed = adapter.listEngines('3.0');
-  assert.equal(listed.engines.length, 12);
+  assert.equal(listed.engines.length, 13);
   const listedInd = listed.engines.find((e) => e.engineId === 'sector.industrials')!;
   assert.equal(listedInd.engineVersion, '3.0.0');
   assert.equal(listedInd.verificationStatus, 'VERIFIED');
@@ -226,16 +226,9 @@ test('decision flag caps apply on v3 (governance -> Avoid), mirroring the v2 hos
   assert.equal(r.composite, 73.8, 'caps move the verdict, never the composite');
 });
 
-test("apiVersion '3.0' on a v1-only engine stays 422 (Choice 1a, zero fallback)", () => {
-  assert.throws(
-    () => adapter.execute({
-      apiVersion: '3.0',
-      engineId: 'sector.banking',
-      requestId: 'wave4-ind-3on-banking',
-      inputs: {},
-    }),
-    (e: unknown) => e instanceof ApiValidationError && /unsupported-api-version/.test((e as Error).message),
-  );
+test('Banking V3 missing evidence fails without falling back', () => {
+  const r = adapter.execute({apiVersion:'3.0',engineId:'sector.banking',requestId:'wave4-ind-3on-banking',inputs:{}});
+  assert.equal(r.state,'FAILED'); assert.equal(r.engineVersion,'3.0.0');
 });
 
 test('off-enum subsegment is refused on 3.0 (closed 6-enum, fail closed)', () => {

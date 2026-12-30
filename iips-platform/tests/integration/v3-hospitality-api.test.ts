@@ -66,15 +66,15 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certi
   assert.equal(healthcare.liveQualificationAllowed, true, 'lean v3.0.0 certification (2026-12-24) promoted live qualification for IES-009');
   assert.equal(healthcare.routingEligible, true, 'lean certification promoted W-R5 routing for IES-009');
 
-  assert.equal(CERTIFIED_ENGINES_V3.length, 12, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
+  assert.equal(CERTIFIED_ENGINES_V3.length, 13, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 4, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01); eight are not');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 5, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01); eight are not');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
   const list = adapter.listEngines('3.0');
   assert.equal(list.apiVersion, '3.0');
-  assert.equal(list.engines.length, 12);
+  assert.equal(list.engines.length, 13);
   const hospitality = list.engines.find((e) => e.engineId === 'sector.hospitality');
   assert.ok(hospitality);
   assert.equal(hospitality.engineVersion, '3.0.0');
@@ -82,7 +82,7 @@ test("listEngines('3.0') returns the twelve registered v3 entries with registry 
   assert.equal(hospitality.verificationStatus, 'VERIFIED');
   const consumer = list.engines.find((e) => e.engineId === 'sector.consumer');
   assert.equal(consumer?.verificationStatus, 'VERIFIED');
-  assert.equal(list.provenance.certifiedCount, 12);
+  assert.equal(list.provenance.certifiedCount, 13);
   assert.equal(list.provenance.freshness, 'PENDING_VERIFICATION', 'nothing is CERTIFIED, so the list is not FROZEN');
 });
 
@@ -170,13 +170,9 @@ test("execute '3.0' rejects a businessModel outside the calibration with FAILED,
   assert.equal(res.engineVersion, '3.0.0', 'even the failure is attributed to v3, never downgraded');
 });
 
-test("execute '3.0' on a v1-only engine is 422 — no silent v3→v1 routing", () => {
-  assert.throws(
-    () => adapter.execute({ apiVersion: '3.0', engineId: 'sector.banking', requestId: 'x', inputs: {} }),
-    (e: unknown) =>
-      e instanceof ApiValidationError && e.status === 422 && /unsupported-api-version: 3\.0/.test(e.message),
-    'v1-certified engines refuse apiVersion 3.0',
-  );
+test('Banking V3 without evidence fails rather than falling back to V1', () => {
+  const r = adapter.execute({ apiVersion:'3.0', engineId:'sector.banking', requestId:'x', inputs:{} });
+  assert.equal(r.state,'FAILED'); assert.equal(r.engineVersion,'3.0.0');
 });
 
 test("execute '3.0' on an unknown engine is DENIED with reason uncertified-capability", () => {

@@ -341,15 +341,15 @@ for (const path of CALIBRATIONS) {
  */
 const registry = read(REGISTRY);
 check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
-check('the registry holds exactly twelve v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 12,
+check('the registry holds exactly thirteen v3 entries (twelve on PA-W11-VER-01 plus sector.banking on OWNER_LOCKED_V3, PR #984)', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 13,
   String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
 check('five registry entries are PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24; technology VERIFIED via VR technology-2026-12-23 SS16.680; eleven v3 entries VERIFIED via their VRs)', pendingFieldCount === 5, String(pendingFieldCount));
-check('nine of twelve v3 entries stay non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer)', (registry.match(/routingEligible: false,/g) ?? []).length === 9);
-check('exactly the three lean-certified v3 entries permit live qualification', (registry.slice(registry.indexOf('export const CERTIFIED_ENGINES_V3')).match(/liveQualificationAllowed: true,/g) ?? []).length === 3);
+check('eight of thirteen v3 entries stay fully non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer to routingEligible+live; technology routing-eligible/live-disabled; sector.banking routing-eligible under OWNER_LOCKED_V3)', (registry.match(/routingEligible: false,/g) ?? []).length === 8);
+check('exactly four v3 entries permit live qualification (the three lean-certified entries plus sector.banking OWNER_LOCKED_V3, PR #984)', (registry.slice(registry.indexOf('export const CERTIFIED_ENGINES_V3')).match(/liveQualificationAllowed: true,/g) ?? []).length === 4);
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED and zero v3 entries are', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
-check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 12);
+check('the twelve PA-W11-VER-01 v3 entries are on the PA-W11-VER-01 gate, not a Batch 4 gate (the thirteenth, sector.banking, is on OWNER_LOCKED_V3)', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 12);
 check('D-1 is applied: an unrecognised version throws rather than falling through',
   /unrecognised engine version/.test(registry));
 check('no certification constant was added', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

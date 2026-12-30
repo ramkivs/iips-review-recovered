@@ -34,6 +34,17 @@ export interface V3ProvisionalCertificationRecord {
   readonly routingEligible: false;
   readonly shadowRoutingEligibility: 'SHADOW_ONLY';
   readonly liveQualificationAllowed: false;
+  /** Separate owner-authorized live generation; historical research posture above is unchanged. */
+  readonly ownerLockedLive: Readonly<{
+    verificationGate: 'OWNER_LOCKED_V3';
+    calibration: 'owner-locked, previously unverified engineering calibration';
+    formalCertification: false;
+    independentlyValidated: false;
+    routingEligible: true;
+    liveQualificationAllowed: true;
+    scorer: 'BankingV3OwnerLocked';
+    valuation: 'BankingV3Valuation';
+  }>;
   readonly closeoutRecord: string;
   readonly scorerContract: string;
 }
@@ -68,6 +79,11 @@ const banking: V3ProvisionalCertificationRecord = Object.freeze({
   routingEligible: false,
   shadowRoutingEligibility: 'SHADOW_ONLY',
   liveQualificationAllowed: false,
+  ownerLockedLive: Object.freeze({
+    verificationGate:'OWNER_LOCKED_V3', calibration:'owner-locked, previously unverified engineering calibration',
+    formalCertification:false, independentlyValidated:false, routingEligible:true, liveQualificationAllowed:true,
+    scorer:'BankingV3OwnerLocked', valuation:'BankingV3Valuation',
+  }),
   closeoutRecord: 'handoff/banking-v3-blueprint/phase1-closeout-runs/v02-provisional-closeout/phase2_closeout_verdict.json',
   scorerContract: 'handoff/banking-v3-blueprint/phase1-closeout-runs/v02-provisional-locked-score/draft_contract.json',
 });

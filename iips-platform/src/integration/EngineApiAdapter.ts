@@ -26,6 +26,7 @@ import { Transport } from '../framework/transport/Transport';
 import type { SectorPlugin, ExecutionRequest, ExecutionResult, PluginManifest, PluginIdentity } from '../plugin-loader/PluginContract';
 
 import { BankingEngine } from '../sector-engines/banking/BankingEngine';
+import { BankingEngineV3OwnerLocked } from '../sector-engines/banking/v3/BankingEngineV3OwnerLocked';
 import { scoreBankingV3Local, type BankingV3Input, type BankingV3Result } from '../sector-engines/banking/v3/BankingV3Local';
 import { InsuranceEngine } from '../sector-engines/insurance/InsuranceEngine';
 import { CapitalMarketsEngine } from '../sector-engines/capital-markets/CapitalMarketsEngine';
@@ -1552,6 +1553,7 @@ export class TechnologyEngineV3 implements SectorPlugin {
 }
 
 const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
+  'sector.banking': () => new BankingEngineV3OwnerLocked(),
   'sector.hospitality': () => new HospitalityEngineV3(),
   'sector.consumer': () => new ConsumerEngineV3(),
   'sector.healthcare': () => new HealthcareEngineV3(),
@@ -1664,6 +1666,7 @@ export interface EngineApiResponse {
     readonly calibrationProfile: string;
     readonly calibrationVersion: string;
     readonly verificationStatus?: EngineV2VerificationStatus | 'CERTIFIED';
+    readonly bankingV3?: Readonly<Record<string, unknown>>;
     readonly snapshotId?: string;
     readonly evidenceId?: string;
     readonly deterministic: true;
@@ -2167,7 +2170,7 @@ export class EngineApiAdapter {
         provenance: {
           certifiedCount: CERTIFIED_ENGINES_V3.length,
           source:
-            'W11 / PA-W11-VER-01 — registered v3.0.0 sector engines (gate → W-R2 registry → W-R5 opt-in routing)',
+            'W11 / PA-W11-VER-01 registered v3 engines plus Banking OWNER_LOCKED_V3 (owner-locked engineering calibration; not independent validation or formal certification)',
           freshness: allCertified ? 'FROZEN' : 'PENDING_VERIFICATION',
           runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' },
         },
@@ -2472,6 +2475,7 @@ export class EngineApiAdapter {
         calibrationProfile: entry.calibrationProfile,
         calibrationVersion: entry.calibrationVersion,
         ...(apiVersion !== '1.0' ? { verificationStatus: resultStatus } : {}),
+        ...(req.engineId === 'sector.banking' && apiVersion === '3.0' && md.bankingV3 && typeof md.bankingV3 === 'object' ? {bankingV3: md.bankingV3 as Readonly<Record<string, unknown>>} : {}),
         snapshotId: execResult.snapshotRef,
         evidenceId: execResult.evidenceRef,
         deterministic: true,

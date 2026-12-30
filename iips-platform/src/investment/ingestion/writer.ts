@@ -22,12 +22,15 @@ import { canonicalize } from '../fundamentals/canonical';
 import {
   buildManifest,
   verifyManifest,
+  assertSourceRights,
+  sourceRightsOf,
   type DatasetInputProvenance,
   type DatasetManifest,
   type SourceRightsDeclaration,
 } from '../fundamentals/manifest';
 import { DatasetIntegrityError, DatasetMissingError, DatasetPublicationError } from '../fundamentals/errors';
 import type { DatasetContent } from '../fundamentals/types';
+import { assertBankingV3Evidence } from './bankingV3Evidence';
 
 /** The file holding the roster. Named so readers can find it without hard-coding the string. */
 export const ISSUERS_FILE_NAME = 'issuers.json';
@@ -231,7 +234,7 @@ export interface PublicationFault {
 }
 
 /** Every file the writer itself owns in a dataset directory. Anything else is the operator's and is carried over. */
-const MANAGED_FILE_NAMES: ReadonlySet<string> = new Set<string>([...DATASET_FILE_NAMES, MANIFEST_FILE_NAME]);
+const MANAGED_FILE_NAMES: ReadonlySet<string> = new Set<string>([...DATASET_FILE_NAMES, 'bankingV3Evidence.json', MANIFEST_FILE_NAME]);
 
 /**
  * Dataset files the writer does not produce from content itself but which belong to a dataset all the same: the
@@ -419,7 +422,14 @@ function publishStagedDataset(
 }
 
 export function writeDataset(options: WriteOptions): WriteResult {
+  assertBankingV3Evidence(options.content);
+  if ((options.content.bankingV3Evidence?.length ?? 0) > 0 && assertSourceRights(options.sourceRights).state === 'UNKNOWN') throw new Error('Banking V3 evidence requires a declared dataset source-rights basis');
   const dir = resolve(options.dir);
+  // Absence is not permission to erase a previously published evidence member.
+  // An explicit empty array is the deliberate, auditable removal operation.
+  if (options.content.bankingV3Evidence === undefined && existsSync(join(dir, 'bankingV3Evidence.json'))) {
+    throw new Error('Banking V3 evidence must be supplied explicitly when replacing this dataset');
+  }
   const fault = options.faultInjection;
 
   /**
@@ -435,6 +445,12 @@ export function writeDataset(options: WriteOptions): WriteResult {
     const text = serialize(options.content[key]);
     texts[fileName] = text;
     files[fileName] = sha256(text);
+  }
+
+  if (options.content.bankingV3Evidence !== undefined) {
+    const text = serialize(options.content.bankingV3Evidence);
+    texts['bankingV3Evidence.json'] = text;
+    files['bankingV3Evidence.json'] = sha256(text);
   }
 
   const manifest = buildManifest(options.content, {
@@ -481,6 +497,10 @@ export function writeDataset(options: WriteOptions): WriteResult {
       if (fault?.point === 'duringStaging' && (fault.afterStagedFile ?? ISSUERS_FILE_NAME) === fileName) {
         faultAt(fault, 'duringStaging', dir);
       }
+    }
+    if (texts['bankingV3Evidence.json'] !== undefined) {
+      writeFileSync(join(staging, 'bankingV3Evidence.json'), texts['bankingV3Evidence.json'], 'utf8');
+      if (fault?.point === 'duringStaging' && fault.afterStagedFile === 'bankingV3Evidence.json') faultAt(fault, 'duringStaging', dir);
     }
     /**
      * MANIFEST LAST within the staged set, though ordering no longer carries the safety property it used to:
@@ -630,6 +650,10 @@ export function readDataset(dir: string): ReadResult {
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as DatasetManifest;
 
+  if (existsSync(join(root, 'bankingV3Evidence.json')) && !Object.prototype.hasOwnProperty.call(manifest.files, 'bankingV3Evidence.json')) {
+    throw new DatasetIntegrityError('Banking V3 evidence file is not declared by the dataset manifest', {file:'bankingV3Evidence.json'});
+  }
+
   const actual: Record<string, string> = {};
   const parsed: Record<string, unknown> = {};
   for (const fileName of Object.keys(manifest.files)) {
@@ -654,6 +678,7 @@ export function readDataset(dir: string): ReadResult {
     corporateActions: parsed['corporateActions.json'],
     operatingMetrics: parsed['operatingMetrics.json'],
     issues: parsed['issues.json'],
+    ...(Object.prototype.hasOwnProperty.call(parsed, 'bankingV3Evidence.json') ? { bankingV3Evidence: parsed['bankingV3Evidence.json'] } : {}),
   } as unknown as DatasetContent;
 
   const integrity = verifyManifest(manifest, actual, content);
@@ -669,6 +694,11 @@ export function readDataset(dir: string): ReadResult {
       },
     );
   }
+
+  try {
+    assertBankingV3Evidence(content);
+    if ((content.bankingV3Evidence?.length ?? 0) > 0 && sourceRightsOf(manifest).state === 'UNKNOWN') throw new Error('Missing source-rights declaration');
+  } catch { throw new DatasetIntegrityError('Banking V3 evidence failed schema, source-rights or binding validation', {file:'bankingV3Evidence.json'}); }
 
   return { dir: root, manifest, content };
 }
