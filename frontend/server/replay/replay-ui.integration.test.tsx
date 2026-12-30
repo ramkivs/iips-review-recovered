@@ -97,10 +97,13 @@ describe('Stage A actual UI/client HTTP composition', () => {
     expect(traffic[1]).toMatchObject({ path: '/api/replay/Banking', status: 200 });
     expect(execute).not.toHaveBeenCalled(); expect(produce).not.toHaveBeenCalled();
   });
-  it('preserves the actual Sector Intelligence five-read composition without fabricated replay evidence', async () => {
+  it('preserves Sector Intelligence reference reads without fabricated replay or Banking V3 evidence', async () => {
     mount('/research/sector/Banking');
     await screen.findByTestId('sector-intelligence');
-    expect(traffic.map(t => t.path).sort()).toEqual(['/api/company/Banking', '/api/decision-matrix', '/api/engines', '/api/evidence/Banking', '/api/replay/Banking']);
+    await waitFor(() => expect(traffic.some(t => t.path === '/api/investment/banking-v3')).toBe(true));
+    expect(traffic.map(t => t.path).sort()).toEqual(['/api/company/Banking', '/api/decision-matrix', '/api/engines', '/api/engines', '/api/evidence/Banking', '/api/investment/banking-v3', '/api/replay/Banking']);
+    expect(traffic.find(t => t.path === '/api/investment/banking-v3')?.status).toBe(503);
+    expect(await screen.findByText('Issuer dataset unavailable.')).toBeInTheDocument();
     expect(screen.getByTestId('sector-evidence-detail')).toHaveTextContent('47.1');
     expect(screen.getByTestId('sector-replay')).toHaveTextContent('NOT_PERFORMED');
     expect(screen.getByTestId('sector-evidence-detail')).toHaveTextContent('ev_Banking');
