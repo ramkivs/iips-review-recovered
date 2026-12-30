@@ -104,3 +104,11 @@ test('invalid valuation inputs are masked rather than blocking qualified core pi
     assert.ok(details.maskedCells.some(cell=>cell.field==='bookValuePerShare'||cell.field==='marketClose'));
   }
 });
+
+test('ambiguous issuer share classes mask valuation', () => {
+  const other={...content.securities[0]!,securityId:'second-share-class'};
+  const out=run({...content,securities:[...content.securities,other]});
+  assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+  const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+  assert.equal(details.valuation.state,'MASKED');
+});

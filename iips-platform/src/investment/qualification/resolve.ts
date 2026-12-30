@@ -305,7 +305,12 @@ export class FieldResolver {
     }
     // An unbound or future valuation date is masked, not a fabricated price or neutral score.
     const vp = row.input.valuationProvenance;
-    const securityIds = new Set(this.content.securities.filter(security => security.issuerId === this.context.issuerId).map(security => security.securityId));
+    // The scalar qualification envelope carries no holding identifier. A price
+    // is attributable only when the issuer has one unambiguous eligible equity;
+    // otherwise valuation is masked rather than borrowing another share class.
+    const issuerSecurities = this.content.securities.filter(security => security.issuerId === this.context.issuerId);
+    const onlySecurity = issuerSecurities.length === 1 ? issuerSecurities[0] : undefined;
+    const securityIds = new Set(onlySecurity?.instrumentType === 'EQUITY' && onlySecurity.status === 'ASSESSABLE' ? [onlySecurity.securityId] : []);
     const matchingCloses = this.content.prices.filter(price => securityIds.has(price.securityId) && price.kind === 'CLOSE' && price.currency === 'INR' && price.adjustment === null &&
       price.value === row.input.values?.marketClose && typeof price.sourceRef === 'string' && !!price.sourceRef.trim() &&
       typeof vp?.closeDate === 'string' && price.asOf.slice(0, 10) === vp.closeDate);
