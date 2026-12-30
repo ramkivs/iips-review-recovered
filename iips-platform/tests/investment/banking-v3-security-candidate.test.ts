@@ -108,3 +108,44 @@ test('synthetic-labelled identities are refused and unrelated dataset security i
   const out=prepareBankingV3SecurityAdmissionCandidate(extended,texts,{...proposal,baseDatasetVersion:computeContentDigest(extended)});
   assert.deepEqual(out.content.securities.at(-1),otherSecurity);
 });
+
+test('proposal preparation derives identities but never manufactures authorization or claims coverage',async()=>{
+ const {base,texts,proposal}=setup();
+ const {buildManifest}=await import('../../src/investment/fundamentals/manifest');
+ const {deriveBankingV3SecurityProposal}=await import('../../src/investment/ingestion/bankingV3SecurityProposalPreparation');
+ const manifest=buildManifest(base,{provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',files:{},sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+ const read={dir:'/synthetic',content:base,manifest},before=JSON.stringify(read);
+ const reasons={'HDFC Bank':'test HDFC','ICICI Bank':'test ICICI',SBI:'test SBI','AU SFB':'test AU'};
+ const out=deriveBankingV3SecurityProposal(read,texts,proposal.asOf,reasons);
+ assert.equal(out.state,'PROPOSAL_NOT_AUTHORIZED_OR_PUBLISHED');assert.equal(out.proposal.baseDatasetVersion,manifest.datasetVersion);
+ assert.deepEqual(out.proposal.identityVersions,proposal.identityVersions);assert.equal(JSON.stringify(read),before);
+ assert.throws(()=>deriveBankingV3SecurityProposal(read,texts,proposal.asOf,{...reasons,'AU SFB':''}),/bounded status reason/);
+ assert.throws(()=>deriveBankingV3SecurityProposal(read,source(),proposal.asOf,reasons),/eligible exact identity/);
+ assert.throws(()=>deriveBankingV3SecurityProposal({...read,manifest:{...manifest,datasetVersion:'sha256:changed'}},texts,proposal.asOf,reasons),/base dataset changed/);
+});
+
+test('security proposal CLI reads the verified test dataset and source without writing either',async()=>{
+ const {mkdtempSync,mkdirSync,writeFileSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');
+ const {writeDataset,readDataset}=await import('../../src/investment/ingestion/writer');
+ const {prepareSecurityProposalFromArgs}=await import('../../src/investment/cli/prepare-banking-v3-security-proposal');
+ const {base,texts,proposal}=setup(),root=mkdtempSync(join(tmpdir(),'security-proposal-test-'));
+ try{
+  const dataset=join(root,'dataset'),identity=join(root,'identity');mkdirSync(identity);
+  writeFileSync(join(identity,'eligible-roster.json'),texts.roster);writeFileSync(join(identity,'listing-map.json'),texts.listingMap);writeFileSync(join(identity,'corporate-actions.json'),texts.corporateActions);
+  writeDataset({dir:dataset,content:base,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+  const before=readDataset(dataset).manifest.datasetVersion;
+  const args=['--dataset',dataset,'--identity-source',identity,'--as-of',proposal.asOf,'--reason-hdfc','test HDFC','--reason-icici','test ICICI','--reason-sbi','test SBI','--reason-au','test AU'];
+  const out=prepareSecurityProposalFromArgs(args) as {state:string;proposal:BankingV3SecurityAdmissionProposal};
+  assert.equal(out.state,'PROPOSAL_NOT_AUTHORIZED_OR_PUBLISHED');assert.equal(out.proposal.baseDatasetVersion,before);assert.equal(readDataset(dataset).manifest.datasetVersion,before);
+  assert.throws(()=>prepareSecurityProposalFromArgs(args.slice(0,-2)),/Seven named/);
+  const output=join(root,'banking-v3-security-admission.json');
+  assert.throws(()=>prepareSecurityProposalFromArgs([...args,'--output',join(dataset,'banking-v3-security-admission.json')]),/outside dataset/);
+  assert.throws(()=>prepareSecurityProposalFromArgs([...args,'--output',join(root,'wrong.json')]),/Unexpected/);
+  const saved=prepareSecurityProposalFromArgs([...args,'--output',output]) as {artifact:string};
+  assert.equal(saved.artifact,'NEW_UNAUTHORIZED_PROPOSAL');assert.deepEqual(JSON.parse(readFileSync(output,'utf8')),out.proposal);
+  assert.throws(()=>prepareSecurityProposalFromArgs([...args,'--output',output]));
+  assert.equal(readDataset(dataset).manifest.datasetVersion,before);
+  const actions=JSON.parse(texts.corporateActions);actions.unread=[{id:'hidden'}];writeFileSync(join(identity,'corporate-actions.json'),JSON.stringify(actions));
+  assert.throws(()=>prepareSecurityProposalFromArgs(args),/Identity source cannot be read|unread identity records/);assert.equal(readDataset(dataset).manifest.datasetVersion,before);
+ }finally{rmSync(root,{recursive:true,force:true});}
+});

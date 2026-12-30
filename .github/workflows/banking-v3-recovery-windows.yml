@@ -6,6 +6,10 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
+      - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
       - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
@@ -18,6 +22,10 @@ on:
       - '.github/workflows/banking-v3-recovery-windows.yml'
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
+      - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
       - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
@@ -35,6 +43,7 @@ jobs:
         with:
           sparse-checkout: |
             iips-platform
+            handoff/banking-v3-blueprint/q2-identity-review-only
             scripts/inspect-banking-v3-pin-mentions.ps1
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -48,6 +57,9 @@ jobs:
       - name: Synthetic backup and recovery CLI tests
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: Synthetic security proposal CLI fixture
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
       - name: PowerShell 5.1 read-only pin mention wrapper
         shell: powershell
         run: |

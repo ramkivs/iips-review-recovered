@@ -88,6 +88,16 @@ near completion. The work remaining includes:
    real writer, so this is not an instruction to use the candidate. The security candidate changes
    the dataset version: the later Q2 delta must bind to that resulting version and have its own
    proper admission. It must never be silently rebased.
+
+   `iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts` can derive
+   proposal versions from a verified dataset and an explicitly supplied identity source, with
+   four separately supplied operator reasons. It refuses missing or ineligible declarations,
+   unread records and stale base identities. By default it writes nothing; optional `--output`
+   creates a new `banking-v3-security-admission.json` outside both input trees without
+   overwriting an existing file. That artifact is **not an admission or a decision**. This
+   command cannot turn the excluded review-only sources into eligible records or prove their
+   action coverage. The required real identity sources and separate registered decision still
+   do not exist, so the output option is not yet an instruction for the installed dataset.
 3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
    current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
    `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or
