@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {writeDataset} from '../../src/investment/ingestion/writer';
 import {identitySourceTexts} from './identityFixture';
 import {verifyBankingV3ExplicitPinBackup,verifyBankingV3SavedExplicitPinBackup} from '../../src/investment/ingestion/bankingV3ExplicitPinBackup';
+import {inspectExplicitPinBackup} from '../../src/investment/cli/inspect-banking-v3-pin-backup';
 function setup() {
   const root=mkdtempSync(join(tmpdir(),'explicit-pin-lab-'));
   const dataset=join(root,'dataset'),identity=join(root,'identity'),backupDataset=join(root,'backup-dataset'),backupIdentity=join(root,'backup-identity');
@@ -53,5 +54,21 @@ test('refuses oversized or non-file configuration without changing it',()=>{
     writeFileSync(p.pinFile,Buffer.alloc(1024*1024+1));
     assert.throws(()=>verifyBankingV3ExplicitPinBackup(p),/exceeds 1 MiB/);
     assert.throws(()=>verifyBankingV3ExplicitPinBackup({...p,pinFile:p.root}),/regular files/);
+  }finally{rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('read-only CLI compares and rechecks an explicit synthetic configuration',()=>{
+  const p=setup();try {
+    const pair=['--dataset',p.dataset,'--identity',p.identity,'--backup-dataset',p.backupDataset,'--backup-identity',p.backupIdentity,'--pin-file',p.pinFile,'--backup-pin-file',p.backupPinFile];
+    const compared=inspectExplicitPinBackup(['compare',...pair]) as ReturnType<typeof verifyBankingV3ExplicitPinBackup>;
+    assert.equal(compared.state,'VERIFIED_EXPLICIT_FILE_ONLY');
+    const receiptPath=join(p.root,'sensitive-receipt.json');writeFileSync(receiptPath,JSON.stringify(compared.receipt));
+    const args=['saved','--backup-dataset',p.backupDataset,'--backup-identity',p.backupIdentity,'--backup-pin-file',p.backupPinFile,'--receipt',receiptPath];
+    assert.equal((inspectExplicitPinBackup(args) as {state:string}).state,'MATCHES_SUPPLIED_RECEIPT');
+    assert.throws(()=>inspectExplicitPinBackup(['compare',...pair.slice(0,-2),'--pin-file',p.pinFile]),/duplicate/);
+    assert.throws(()=>inspectExplicitPinBackup(['compare',...pair,'--extra','x']),/Invalid/);
+    writeFileSync(receiptPath,'not-json');assert.throws(()=>inspectExplicitPinBackup(args));
+    writeFileSync(receiptPath,Buffer.alloc(65537));assert.throws(()=>inspectExplicitPinBackup(args),/64 KiB/);
+    assert.equal(readFileSync(p.pinFile,'utf8'),'synthetic secret; do not print');
   }finally{rmSync(p.root,{recursive:true,force:true});}
 });

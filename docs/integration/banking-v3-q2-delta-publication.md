@@ -219,6 +219,13 @@ file is their active pin; it does not parse or update configuration, lock reader
 restore files, or establish receipt custody. Its receipt contains a file digest and must be treated
 as sensitive. Multiple pin files or non-file pin stores are not covered. This is not yet wired to
 publication and is not a Windows-tested transaction or a replacement for a complete recovery plan.
+The read-only `iips-platform/src/investment/cli/inspect-banking-v3-pin-backup.ts` exposes
+`compare` (explicit `--dataset`, `--identity`, `--backup-dataset`, `--backup-identity`,
+`--pin-file`, `--backup-pin-file`) and `saved` (`--backup-dataset`, `--backup-identity`,
+`--backup-pin-file`, `--receipt`) modes. The first prints a result containing a `receipt` object; it never writes it. The
+second reads that object (not the enclosing result) from an independently retained JSON file. Choose and protect the receipt path yourself;
+its custody and origin are not verified. This CLI is useful only after identifying an actual
+file-backed consumer pin and making the backups; it cannot establish either prerequisite.
 
 Independent receipt custody and verification, retention of pin configuration, stopped consumers,
 Windows deployment and restore orchestration remain unimplemented. Neither function is connected
