@@ -20,6 +20,7 @@ import { fetchEvidenceData, type EvidenceData } from '../../api/evidence';
 import { fetchReplayData, type ReplayData } from '../../api/replay';
 import { fetchDecisionMatrixData, type DecisionMatrixData, type MatrixCompany } from '../../api/decisionMatrix';
 import { fetchEngines, defaultApiVersionForEngine, type EngineListData, type EngineRegistryEntry } from '../../api/engines';
+import { BankingV3Research } from './BankingV3Research';
 import { CompanyHeader } from '../../components/company/CompanyHeader';
 import { MetricGroup, MetricCard, DataTable } from '../../components/data/DataComponents';
 import { EvidenceCard } from '../../components/evidence/EvidenceComponents';
@@ -169,6 +170,7 @@ export function SectorIntelligence() {
             <p>Banking V3 registration could not be confirmed from the V3 registry.</p>
           )}
           <p>The result on this page is the frozen V1 sector reference, not a Banking V3 score. A V3 evaluation requires issuer-bound standalone-quarter evidence and is not available from this reference snapshot; the V1 score is not a fallback for a V3 request.</p>
+          <BankingV3Research />
         </aside>
       )}
 

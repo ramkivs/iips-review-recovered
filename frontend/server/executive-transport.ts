@@ -922,6 +922,15 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
   }
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
+  if (req.url?.split('?')[0] === '/api/investment/banking-v3') {
+    try {
+      const banking = await import('./investment/bankingV3Research');
+      banking.handleBankingV3Research(req, res);
+    } catch {
+      if (!res.headersSent) { res.writeHead(503, {'cache-control':'no-store'}); res.end(JSON.stringify({error:'banking-v3-unavailable'})); }
+    }
+    return;
+  }
   // DHAN-P4 — provider-side instrument search and identity evidence. The browser calls only
   // these IRR routes; the IPD bearer token and daemon URL are read by the server transport.
   if (req.url?.split('?')[0] && [

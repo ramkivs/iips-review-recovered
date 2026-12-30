@@ -169,7 +169,8 @@ export interface DatasetManifest {
   readonly quality: 'good' | 'stale' | 'partial' | 'unavailable';
   readonly completenessPct: number;
   readonly coverage: DatasetCoverage;
-  readonly digestScope: typeof DIGEST_SCOPE;
+  readonly digestScope: { readonly included: readonly string[]; readonly excluded: readonly string[] };
+  readonly bankingV3EvidenceSchema?: 'iips.banking-v3-evidence/v1';
   /** Relative path → sha256 of the exact bytes written, for tamper detection. */
   readonly files: Readonly<Record<string, string>>;
 }
@@ -183,6 +184,7 @@ export interface DigestableContent {
   readonly corporateActions: readonly unknown[];
   readonly operatingMetrics: readonly unknown[];
   readonly issues: readonly unknown[];
+  readonly bankingV3Evidence?: readonly unknown[];
 }
 
 /**
@@ -264,6 +266,7 @@ export function computeContentDigest(content: DigestableContent): string {
     const value = (content as unknown as Record<string, unknown>)[key];
     scoped[key] = Array.isArray(value) ? sortForDigest(value) : value;
   }
+  if (content.bankingV3Evidence !== undefined) scoped.bankingV3Evidence = sortForDigest(content.bankingV3Evidence);
   return digestOf(scoped);
 }
 
@@ -348,7 +351,8 @@ export function buildManifest(
     quality: options.quality ?? (errorCount > 0 ? 'partial' : 'good'),
     completenessPct: completenessOf(content),
     coverage,
-    digestScope: DIGEST_SCOPE,
+    digestScope: content.bankingV3Evidence === undefined ? DIGEST_SCOPE : { included: [...DIGEST_SCOPE.included, 'bankingV3Evidence'], excluded: DIGEST_SCOPE.excluded },
+    ...(content.bankingV3Evidence === undefined ? {} : {bankingV3EvidenceSchema: 'iips.banking-v3-evidence/v1' as const}),
     files: options.files,
   };
 }
@@ -472,6 +476,11 @@ export function verifyManifest(
     }
     if (actual !== expected) mismatches.push({ file, expected, actual });
   }
+  const hasEvidence = content.bankingV3Evidence !== undefined;
+  const evidenceSchemaValid = hasEvidence
+    ? manifest.bankingV3EvidenceSchema === 'iips.banking-v3-evidence/v1' && typeof manifest.files['bankingV3Evidence.json'] === 'string' && JSON.stringify(manifest.digestScope?.included) === JSON.stringify([...DIGEST_SCOPE.included, 'bankingV3Evidence']) && JSON.stringify(manifest.digestScope?.excluded) === JSON.stringify(DIGEST_SCOPE.excluded)
+    : manifest.bankingV3EvidenceSchema === undefined && manifest.files['bankingV3Evidence.json'] === undefined && !manifest.digestScope?.included?.includes('bankingV3Evidence');
+  if (!evidenceSchemaValid) mismatches.push({file:'bankingV3Evidence.json', expected:'valid evidence schema and digest scope', actual:'invalid evidence declaration'});
   const recomputedDigest = computeContentDigest(content);
   return {
     ok: mismatches.length === 0 && recomputedDigest === manifest.contentDigest,
