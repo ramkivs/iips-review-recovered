@@ -59,6 +59,26 @@ describe('AC-2.10 — a margin of safety requires a price inside the policy wind
     assert.equal(selection.observation.reason, 'PRICE_STALE');
   });
 
+  test('blank and invalid filing dates refuse explicitly instead of disabling the cutoff', () => {
+    for (const knownAsOf of ['', 'not-a-date', '2026-02-30']) {
+      const selection = alignment({ knownAsOf, prices: [price({ asOf: '2026-07-20' })] });
+      assert.equal(selection.refusal, 'FILING_DATE_UNKNOWN');
+      assert.equal(selection.observation.presence, 'MISSING');
+      assert.equal(selection.observation.reason, 'PRICE_UNAVAILABLE');
+      assert.match(selection.observation.note ?? '', /unknown or invalid/);
+    }
+  });
+
+  test('earlier and later valid filing dates retain their distinct cutoff outcomes', () => {
+    const earlier = alignment({ knownAsOf: '2026-07-19', prices: [price({ asOf: '2026-07-20' })] });
+    assert.equal(earlier.refusal, null);
+    assert.equal(earlier.observation.presence, 'PRESENT');
+
+    const later = alignment({ knownAsOf: '2026-07-23', prices: [price({ asOf: '2026-07-20' })] });
+    assert.equal(later.refusal, 'PRICE_PREDATES_KNOWLEDGE_CUTOFF');
+    assert.equal(later.observation.presence, 'MISSING');
+  });
+
   test('an unadjusted price across a split is refused, never silently adjusted by the reader', () => {
     const selection = alignment({ prices: [price({ adjustment: null })] });
     assert.equal(selection.refusal, 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION');

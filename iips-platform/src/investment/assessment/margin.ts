@@ -1,9 +1,10 @@
 /**
  * IID-2 — price alignment and margin of safety (R-6, `mos-policy/1.0.0`).
  *
- * A margin of safety is only an answer if the price is the right price on the right day. Four refusals are
+ * A margin of safety is only an answer if the price is the right price on the right day. Refusals are
  * enforced here, and each names itself in `refusal` so the surface can say why rather than showing a dash:
  *
+ *   0. an empty/invalid filing or knowledge date                      → `FILING_DATE_UNKNOWN`
  *   1. no price for the security at or before `generatedAt`           → `PRICE_UNAVAILABLE`
  *   2. price older than the policy window (default 7 calendar days)    → `PRICE_STALE`
  *   3. price dated before `knownAsOf` (look-ahead)                     → `PRICE_STALE`
@@ -20,6 +21,7 @@ import type { QuoteValuationEvidence } from './types';
 import { MOS_POLICY_VERSION } from './types';
 import { VALUATION_POLICY, mosBandFor } from './policy';
 import type { IntrinsicRange, MarginOfSafetyBlock } from './types';
+import { filingDateDay } from './filingDate';
 
 export interface PriceAlignmentInput {
   readonly issuerId?: string;
@@ -64,6 +66,17 @@ function daysBetween(earlier: string, later: string): number {
 
 /** Choose the price the assessment is allowed to use, or refuse and say why. */
 export function selectPrice(input: PriceAlignmentInput): PriceSelection {
+  const knownAsOfDay = filingDateDay(input.knownAsOf);
+  if (knownAsOfDay === null) {
+    return {
+      observation: missing('PRICE_UNAVAILABLE', {
+        note: 'filing date is unknown or invalid; the knowledge cutoff cannot be established',
+      }),
+      asOf: null,
+      refusal: 'FILING_DATE_UNKNOWN',
+    };
+  }
+
   const generatedDate = input.generatedAt.slice(0, 10);
   const candidates = input.prices
     .filter((price) => price.securityId === input.securityId)
@@ -98,7 +111,7 @@ export function selectPrice(input: PriceAlignmentInput): PriceSelection {
     };
   }
 
-  if (price.asOf < input.knownAsOf.slice(0, 10)) {
+  if (price.asOf < knownAsOfDay) {
     return {
       observation: { ...asObservation('price predates the knowledge cutoff'), presence: 'MISSING', value: null, reason: 'PRICE_STALE' },
       asOf: price.asOf,
@@ -178,6 +191,7 @@ export function selectPersonalQuotePrice(input: {
   readonly corporateActions: readonly CorporateActionRecord[];
 }): PriceSelection {
   const quote = input.quote;
+  const knownAsOfDay = filingDateDay(input.knownAsOf);
   const generatedMs = isIsoInstant(input.generatedAt) ? Date.parse(input.generatedAt) : Number.NaN;
   const quoteMs = isIsoInstant(quote.asOf) ? Date.parse(quote.asOf) : Number.NaN;
   const ageSeconds = Number.isFinite(generatedMs) && Number.isFinite(quoteMs) ? Math.floor((generatedMs - quoteMs) / 1000) : null;
@@ -186,7 +200,10 @@ export function selectPersonalQuotePrice(input: {
     action.subjectSecurityId === input.securityId || (action.subjectSecurityId === null && action.subjectIssuerId === input.issuerId),
   );
   let refusal: string | null = null;
-  if (quote.identityMatch === 'MISMATCHED' || quote.issuerId !== input.issuerId || quote.securityId !== input.securityId ||
+  if (knownAsOfDay === null) {
+    // An unknown filing date cannot establish a point-in-time cutoff; never pass it through as an empty bound.
+    refusal = 'FILING_DATE_UNKNOWN';
+  } else if (quote.identityMatch === 'MISMATCHED' || quote.issuerId !== input.issuerId || quote.securityId !== input.securityId ||
     quote.listingId.trim() === '' || segment === null || quote.exchangeSegment !== segment ||
     (quote.value !== null && (quote.companyId.trim() === '' || quote.providerSecurityId.trim() === '' ||
       quote.returnedCompanyId !== quote.companyId || quote.returnedExchange !== quote.exchange))) refusal = 'QUOTE_IDENTITY_MISMATCH';
@@ -224,7 +241,7 @@ export function selectPersonalQuotePrice(input: {
     Math.abs((Date.parse(quote.freshnessStatus.evaluatedAt!) - quoteMs) / 1000 - quote.freshnessStatus.ageSeconds) > 2) refusal = 'QUOTE_FRESHNESS_AGE_INCONSISTENT';
   else if (ageSeconds > quote.freshnessStatus.thresholdSeconds) refusal = 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT';
   else if (ageSeconds > PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds) refusal = 'QUOTE_OUTSIDE_VALUATION_AGE_LIMIT';
-  else if (quote.asOf.slice(0, 10) < input.knownAsOf.slice(0, 10)) refusal = 'PRICE_PREDATES_KNOWLEDGE_CUTOFF';
+  else if (quote.asOf.slice(0, 10) < knownAsOfDay!) refusal = 'PRICE_PREDATES_KNOWLEDGE_CUTOFF';
   else if (!Number.isFinite(quote.value) || quote.value <= 0 || quote.currency !== 'INR') refusal = 'QUOTE_VALUE_INVALID';
   else if (input.coverageRequiredFrom === null || input.corporateActionCoverage === null || input.corporateActionCoverage.status !== 'COMPLETE' ||
     input.corporateActionCoverage.issuerId !== input.issuerId || input.corporateActionCoverage.securityId !== input.securityId ||
@@ -277,7 +294,9 @@ export function selectPersonalQuotePrice(input: {
         reason: refusal === 'PRICE_OUTSIDE_VALUATION_AGE_LIMIT' || refusal === 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT' || refusal === 'QUOTE_FRESHNESS_AGE_INCONSISTENT' || refusal === 'PRICE_PREDATES_KNOWLEDGE_CUTOFF' || refusal === 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION'
           ? 'PRICE_STALE'
           : 'PRICE_UNAVAILABLE',
-        note: refusal ?? 'QUOTE_UNAVAILABLE',
+        note: refusal === 'FILING_DATE_UNKNOWN'
+          ? 'filing date is unknown or invalid; the knowledge cutoff cannot be established'
+          : refusal ?? 'QUOTE_UNAVAILABLE',
       };
   return {
     observation,
