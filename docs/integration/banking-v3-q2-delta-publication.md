@@ -23,9 +23,10 @@ are installed:
 ```
 
 Dry-run is the default and writes nothing. It prints the candidate payload and both identities.
-After reviewing the output, use `-Execute` instead of `-DryRun` with the same paths and as-of
-date. Stop other writers for the operation: this tool does not provide a cross-process lock.
-A real run verifies a timestamped sibling backup, uses the existing atomic writer, recomputes
+**`-Execute` is currently disabled in the implementation**, even if preflight passes. The identity/pin
+update and rollback must first be established and tested; do not run a real publication. After a
+future reviewed change enables it, stop other writers: this tool has no cross-process lock.
+The existing execution implementation is designed to verify a timestamped sibling backup, uses the existing atomic writer, recomputes
 coverage when the original report has no separate population, reloads the dataset, and evaluates
 the persisted owner-locked V3 route once per bank. Evaluation refusals remain refusals: V1 is
 never substituted. Valuation remains masked without an eligible post-publication close.
@@ -36,7 +37,7 @@ current dataset directory under a different name, and restore the verified backu
 restarting consumers. Do not copy files piecemeal or hand-edit digests.
 
 The test suite exercises the actual writer, reader, backup, reload and V3 evaluations with synthetic
-fixtures while replacing the admission boundary in that orchestration test. Separate authorization
+fixtures while replacing both the admission boundary and the execution-disabled identity gate in that orchestration test. Separate authorization
 tests check the real closed registry and rejection of unadmitted bytes. This is not an end-to-end
 admission test of the real four-bank delta.
 
@@ -52,3 +53,37 @@ They do not establish capture time, source rights, or admission.
 | ICICI Bank | `ICICI_Bank_Q2FY27_Results.pdf` p.2, footnote 1: 1.23% gross non-performing advances (net of write-off)/gross advances and 0.31% net non-performing advances/net advances. These are not the presentation's customer-assets ratios. | `ICICI_Bank_Q2FY27_PressRelease.pdf` p.3: 75.0% on non-performing loans. |
 | SBI | `SBI_Q2FY27_Results.pdf` p.2 reports 1.39% gross and 0.36% net ratios but the displayed labels do not establish their denominators. Keep both advances-basis attestations unresolved. | `SBI_Q2FY27_Results.pdf` p.6: 74.43%; 91.83% including AUCA. |
 | AU SFB | `AU_SFB_Q2FY27_Results.pdf` p.2: 1.99% gross NPAs/gross advances and 0.81% net NPAs/net advances. | `AU_SFB_Q2FY27_Presentation.pdf` p.9: 60% excluding technical write-offs; 83% including them. |
+
+## Identity distinction discovered during review
+
+There are two different dataset digests in this repository, and they are **not interchangeable**:
+
+- `computeContentDigest` is the governed, order-insensitive manifest dataset identity.
+- `datasetContentDigest` hashes the exact execution content using another canonicalization;
+  `expectedDatasetDigest` in the W11 execution API expects this second digest, not the manifest identity.
+
+The verified supplied base copy has manifest identity
+`sha256:4ec0741e2a1683c9ed4b2b062071f6a03ae779aed5dc37f82c517b785bd30b9f`
+and execution identity
+`sha256:1cb08f3bfae90739135e954c2f512ceeca3c9d6bcb54a79bf53522e9b0864cfb`.
+The user's confirmation that H: has not changed is an operator statement, not an independent
+verification of the installed files. Do not paste either digest into runtime files. The three
+issuer/listing/corporate-action roster files under `investment/identity` are a third, separate
+identity concern: their pinning and sources cannot be inferred from either dataset digest.
+
+The simulated publisher now computes the execution digest from the verified readback and passes
+it into execution qualification. This is an in-process consistency check, **not** an update of
+any installed consumer pin. A consumer may hold its expected digest elsewhere, and the correct
+installed pin target, compatibility and transactional rollback remain unknown. The real
+execution gate therefore refuses all writes until that is resolved; there is no override flag.
+All four bank securities in the supplied base copy are `STAGED_NOT_ADMITTED`. Their status has
+not been changed and portfolio qualification may refuse them; no score is promised.
+
+SBI's FY26 annual report is available on the separate `evidence/banking-ar-intake-raw` branch
+at `evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/SBIN_FY26_Annual_Report.pdf`.
+Physical p.243 explicitly labels FY26 “Gross NPA to Gross Advances” 1.49% and “Net NPA to Net
+Advances” 0.39%. The supplied Q2 FY27 results p.2 repeats those same 31 March 2026 comparatives
+next to the September 2026 1.39%/0.36% ratios. This is meaningful prior-period corroboration,
+but the Q2 table does not itself label either denominator or confirm the basis stayed unchanged.
+No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
+existing annual-intake manifest hash; that match alone is not independent authentication of origin.

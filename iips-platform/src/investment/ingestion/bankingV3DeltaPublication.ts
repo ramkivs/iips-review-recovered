@@ -8,8 +8,9 @@ import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { COVERAGE_FILE_NAME, readDataset, serializeDatasetFile, writeDataset } from './writer';
 import { measureCoverage } from '../coverage/measure';
-import { prepareEngineExecution, routeEngine, versionAwareEngineExecutor } from '../execution';
+import { datasetContentDigest, prepareEngineExecution, routeEngine, versionAwareEngineExecutor } from '../execution';
 import { unpublishableV3Result } from '../execution/route';
+import { assertBankingV3IdentityPublicationReady } from './bankingV3IdentityPublicationGate';
 
 /** Refuse missing core inputs or source-basis attestations; never synthesize a score. */
 export function bankingV3Q2PublicationGaps(delta: BankingV3Delta): readonly string[] {
@@ -87,10 +88,10 @@ export interface BankingV3Q2PublicationOptions {
 }
 
 /** Evaluate only the persisted V3 route. A refusal is reported, never retried with V1. */
-function evaluatePersisted(content: ReadResult['content'], issuerId: string, asOf: string, datasetVersion: string): object {
+function evaluatePersisted(content: ReadResult['content'], issuerId: string, asOf: string, datasetVersion: string, executionDigest: string): object {
   const route = routeEngine('sector.banking', {'sector.banking':'3.0.0'});
   if (!route.ok || !route.profiles) return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'V3_NOT_ROUTABLE'};
-  const plan = prepareEngineExecution({content,issuerId,asOf,profiles:route.profiles});
+  const plan = prepareEngineExecution({content,issuerId,asOf,profiles:route.profiles,expectedDatasetDigest:executionDigest});
   if (plan.kind !== 'PREPARED' || plan.engineId !== 'sector.banking' || plan.engineVersion !== '3.0.0' || plan.statementScope !== 'STANDALONE') {
     return {issuerId,datasetVersion,state:'UNAVAILABLE',reason:'QUALIFICATION_REFUSED',detail:plan.kind === 'PREPARED' ? 'Unexpected route' : plan.refusal.detail};
   }
@@ -108,6 +109,7 @@ function evaluatePersisted(content: ReadResult['content'], issuerId: string, asO
  */
 export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions): object {
   if (typeof options.execute !== 'boolean') throw new Error('execute must be explicitly true or false');
+  if (options.execute) assertBankingV3IdentityPublicationReady();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(options.asOf) || !Number.isFinite(Date.parse(options.asOf)) || new Date(options.asOf).toISOString().slice(0,10) !== options.asOf) throw new Error('asOf must be a real YYYY-MM-DD date');
   const dir = resolve(options.datasetDir);
   const baseManifestBytes = readFileSync(join(dir, 'manifest.json'));
@@ -148,11 +150,13 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
     if (written.manifest.datasetVersion !== candidate.candidateDatasetVersion || persisted.manifest.datasetVersion !== candidate.candidateDatasetVersion) {
       throw new Error('Persisted dataset identity mismatch');
     }
+    // Execution's content digest is a different canonicalization from the manifest digest.
+    const executionDigest = datasetContentDigest(persisted.content);
     const evaluations = Q2_BANKS.map(issuerId => {
-      try { return evaluatePersisted(persisted.content,issuerId,options.asOf,persisted.manifest.datasetVersion); }
+      try { return evaluatePersisted(persisted.content,issuerId,options.asOf,persisted.manifest.datasetVersion,executionDigest); }
       catch (error) { return {issuerId,datasetVersion:persisted.manifest.datasetVersion,state:'UNAVAILABLE',reason:'EVALUATION_ERROR',detail:error instanceof Error ? error.message : String(error)}; }
     });
-    return {state:'PUBLISHED',datasetVersion:persisted.manifest.datasetVersion,backup,evaluations,
+    return {state:'PUBLISHED',datasetVersion:persisted.manifest.datasetVersion,executionDigest,backup,evaluations,
       rollback:`Stop consumers, preserve the current dataset, then restore the verified backup ${backup} to ${dir}.`};
   } catch (error) {
     throw new Error(`Publication or readback failed; verified backup: ${backup}. ${error instanceof Error ? error.message : String(error)}`);

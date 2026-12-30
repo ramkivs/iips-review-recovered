@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { issuer, period } from './w10Fixtures';
 import { writeDataset, readDataset } from '../../src/investment/ingestion/writer';
 import { computeContentDigest } from '../../src/investment/fundamentals/manifest';
+import { datasetContentDigest, prepareEngineExecution } from '../../src/investment/execution';
+import { runBankingV3Q2Publication as realPublication } from '../../src/investment/ingestion/bankingV3DeltaPublication';
 import { prepareBankingV3Delta, type BankingV3Delta } from '../../src/investment/ingestion/bankingV3Delta';
 import type { DatasetContent } from '../../src/investment/fundamentals/types';
 
@@ -19,7 +21,7 @@ const banks = [
   ['IN:CIN:L36911RJ1996PLC011381','IN:ISIN:INE949L01017','AU_SFB','ISSUER_REPORTED'],
 ] as const;
 
-test('synthetic dry-run is read-only and execute backs up, publishes, reloads and evaluates V3 once', () => {
+test('synthetic dry-run and simulated future execute back up, publish, reload and evaluate V3 once', () => {
   const root=mkdtempSync(join(tmpdir(),'bank-v3-q2-publish-'));
   try {
     const dir=join(root,'dataset');
@@ -45,7 +47,9 @@ test('synthetic dry-run is read-only and execute backs up, publishes, reloads an
     const exportsObject:Record<string,unknown>={};
     const testRequire=(name:string):unknown => name === './bankingV3DeltaAuthorization'
       ? {authorizeBankingV3Delta:()=>({...candidate,deltaInput:{inputDir:root,inputDigest:'synthetic',files:[],issuerIds:[],sectors:[]},inputProvenance:[],sourceRights:rights})}
-      : localRequire(name);
+      : name === './bankingV3IdentityPublicationGate'
+        ? {assertBankingV3IdentityPublicationReady:()=>undefined} // Test-only simulation: the real gate blocks all execution.
+        : localRequire(name);
     const moduleObject={exports:exportsObject};
     new Function('require','module','exports','__filename','__dirname',compiled)(testRequire,moduleObject,exportsObject,sourcePath,join(__dirname,'../../src/investment/ingestion'));
     const runBankingV3Q2Publication=moduleObject.exports.runBankingV3Q2Publication as (options:unknown)=>unknown;
@@ -59,13 +63,27 @@ test('synthetic dry-run is read-only and execute backs up, publishes, reloads an
       const dry=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:false,asOf:'2026-12-01'}) as {state:string;backup:null};
       assert.equal(dry.state,'DRY_RUN');assert.equal(dry.backup,null);assert.ok(before.equals(readFileSync(join(dir,'manifest.json'))));
       assert.deepEqual(readdirSync(root).filter(s=>s.startsWith('dataset-backup-')),[]);
-      const out=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:true,asOf:'2026-12-01'}) as {state:string;backup:string;datasetVersion:string;evaluations:{state:string;verdict?:string;valuation?:{state:string};caveats?:string[]}[]};
+      const out=runBankingV3Q2Publication({datasetDir:dir,deltaPath,recordPath,execute:true,asOf:'2026-12-01'}) as {state:string;backup:string;datasetVersion:string;executionDigest:string;evaluations:{state:string;verdict?:string;valuation?:{state:string};caveats?:string[]}[]};
       assert.equal(out.state,'PUBLISHED');assert.equal(out.datasetVersion,candidate.candidateDatasetVersion);
       assert.equal(readDataset(out.backup).manifest.datasetVersion,computeContentDigest(base));
-      assert.equal(readDataset(dir).manifest.datasetVersion,out.datasetVersion);
+      const persisted = readDataset(dir);
+      assert.equal(persisted.manifest.datasetVersion,out.datasetVersion);
+      assert.equal(out.executionDigest,datasetContentDigest(persisted.content));
+      assert.notEqual(out.executionDigest,out.datasetVersion, 'execution and manifest identities have different scopes');
+      const mismatch = prepareEngineExecution({content:persisted.content,issuerId:banks[0][0],asOf:'2026-12-01',expectedDatasetDigest:out.datasetVersion});
+      assert.equal(mismatch.kind, 'REFUSED');
+      if (mismatch.kind === 'REFUSED') assert.equal(mismatch.refusal.code, 'DATASET_DIGEST_MISMATCH');
       assert.equal(JSON.parse(readFileSync(join(dir,'coverage-report.json'),'utf8')).datasetVersion,out.datasetVersion);
       assert.equal(out.evaluations.length,4);
       for(const evaluation of out.evaluations) {assert.equal(evaluation.state,'COMPLETED');assert.equal(evaluation.verdict,'OWNER_LOCKED_V3');assert.equal(evaluation.valuation?.state,'MASKED');assert.ok(!(evaluation.caveats ?? []).includes('AU_Q3_COVERAGE_WAIVER'));assert.ok(!(evaluation.caveats ?? []).includes('SBI_Q3_NIM_1BP_FLAG'));}
     }
   } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('real publication gate refuses execute before reading or writing any path', () => {
+  const root = mkdtempSync(join(tmpdir(),'bank-v3-q2-gate-'));
+  try {
+    assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01'}), /execution disabled.*identity\/dataset-pin/);
+    assert.deepEqual(readdirSync(root), []);
+  } finally { rmSync(root,{recursive:true,force:true}); }
 });
