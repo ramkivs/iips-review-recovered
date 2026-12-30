@@ -192,3 +192,52 @@ test('Q2 delta preparation is read-only, base-bound and refuses conflicts or mar
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!,period:{...content.periods[0]!.period,statementScope:'CONSOLIDATED'}}]}), /standalone/);
   assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,filingRef:'wrong'}]}), /bind uniquely/);
 });
+
+test('delta provenance is computed from exact bytes, not a filename or caller claim', async () => {
+  const { bankingV3DeltaInput } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const a = bankingV3DeltaInput('/tmp/source/banking-v3-q2fy27-delta.json', Buffer.from('{"a":1}'), [ISSUER]);
+  const b = bankingV3DeltaInput('/tmp/other/banking-v3-q2fy27-delta.json', Buffer.from('{"a":1}'), [ISSUER]);
+  const changed = bankingV3DeltaInput('/tmp/source/banking-v3-q2fy27-delta.json', Buffer.from('{"a":2}'), [ISSUER]);
+  assert.equal(a.inputDigest, b.inputDigest);
+  assert.notEqual(a.inputDigest, changed.inputDigest);
+  assert.deepEqual(a.issuerIds, [ISSUER]);
+  assert.deepEqual(a.sectors, ['Banking']);
+});
+
+test('delta authorization refuses a base without recorded authorization and inputs', async () => {
+  const { authorizeBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-auth-'));
+  try {
+    const dir = join(root, 'dataset');
+    writeDataset({dir, content, provider:'synthetic', licence:'synthetic', now:'2026-10-20T00:00:00Z', importRunId:'synthetic', sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const before = readDataset(dir);
+    assert.throws(() => authorizeBankingV3Delta(before, join(root,'delta.json'), Buffer.from('{}'), join(root,'record.md'), Buffer.from('fake')), /recorded input provenance/);
+    assert.equal(readDataset(dir).manifest.datasetVersion, before.manifest.datasetVersion);
+  } finally { rmSync(root, {recursive:true, force:true}); }
+});
+
+test('an existing authorization record cannot be stretched to admit a new delta', async () => {
+  const { authorizeBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const { AUTHORIZATION_RECORDS, authorizationBasisOf, citeAuthorizationRecords } = await import('../../src/investment/fundamentals/authorizationRecords');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const { readFileSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-admission-'));
+  try {
+    const record = AUTHORIZATION_RECORDS.find(r => r.admittedInputs.some(i => i.datasetVersionsAlone.length === 0 && !r.admittedDatasets.some(d => d.inputDigests.length === 1 && d.inputDigests[0] === i.inputDigest)))!;
+    const recordBytes = readFileSync(join(__dirname, '../../../', record.record));
+    const admitted = record.admittedInputs.find(i => i.datasetVersionsAlone.length === 0 && !record.admittedDatasets.some(d => d.inputDigests.length === 1 && d.inputDigests[0] === i.inputDigest))!;
+    const refs = citeAuthorizationRecords([{suppliedPath: record.record,bytes:recordBytes}], [{
+      inputDir:'synthetic',inputDigest:admitted.inputDigest,datasetVersion:()=>admitted.datasetVersionsAlone[0]!,
+    }]);
+    const dir = join(root, 'dataset');
+    const baseContent: DatasetContent = {...content,periods:[],bankingV3Evidence:[]};
+    writeDataset({dir,content:baseContent,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const actual = readDataset(dir);
+    // Only the in-memory manifest is fabricated for this authorization unit test.
+    const base = {...actual,manifest:{...actual.manifest,sourceRights:{state:'OPERATOR_ASSERTED' as const,basis:authorizationBasisOf(refs),note:'',authorizationReferences:refs},inputs:[{inputDir:'synthetic',inputDigest:admitted.inputDigest,files:[],issuerIds:[],sectors:[]}]}};
+    const evidence = {...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+    const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:computeContentDigest(baseContent),periods:content.periods,evidence:[evidence]};
+    assert.throws(() => authorizeBankingV3Delta(base,join(root,'banking-v3-q2fy27-delta.json'),Buffer.from(JSON.stringify(delta)),record.record,recordBytes), /not an input/);
+    assert.equal(readDataset(dir).manifest.datasetVersion,actual.manifest.datasetVersion);
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
