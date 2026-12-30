@@ -1,0 +1,125 @@
+/**
+ * Synthetic laboratory only. This is not a production coordinator or Windows runbook.
+ * All paths below live in an isolated temporary directory. The simulated pin is not a
+ * claim about any installed consumer. No authorization or Q2 execution gate is bypassed.
+ */
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {writeDataset,readDataset} from '../../src/investment/ingestion/writer';
+import {verifyBankingV3BackupPair} from '../../src/investment/ingestion/bankingV3BackupVerification';
+import {verifyBankingV3ExplicitPinBackup,verifyBankingV3SavedExplicitPinBackup,type ExplicitPinBackupReceipt} from '../../src/investment/ingestion/bankingV3ExplicitPinBackup';
+import {planPublication,publishIdentitySources} from '../../src/investment/identity/provision';
+import {loadIdentitySourcesFromDir} from '../../src/investment/identity/sources';
+import type {DatasetContent} from '../../src/investment/fundamentals/types';
+import {identitySourceTexts} from './identityFixture';
+import {issuer} from './w10Fixtures';
+
+const now='2026-10-20T00:00:00Z';
+const content=(withIssuer:boolean):DatasetContent=>({issuers:withIssuer?[issuer({issuerId:'TEST:ISSUER:ONE',legalName:'Synthetic',sector:'Banking'})]:[],
+  securities:[],listings:[],periods:[],prices:[],corporateActions:[],operatingMetrics:[],issues:[]});
+const writeSynthetic=(dir:string,withIssuer:boolean)=>writeDataset({dir,content:content(withIssuer),provider:'synthetic',licence:'synthetic',now,importRunId:'test',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
+
+function setup() {
+  const root=mkdtempSync(join(tmpdir(),'bank-coordination-lab-'));
+  const dataset=join(root,'runtime','investment','dataset'),identity=join(root,'runtime','investment','identity');
+  const backupDataset=join(root,'backup','dataset'),backupIdentity=join(root,'backup','identity');
+  const pin=join(root,'runtime','synthetic-pin.txt'),backupPin=join(root,'backup','synthetic-pin.txt');
+  writeSynthetic(dataset,false);mkdirSync(identity,{recursive:true});
+  const original=identitySourceTexts();
+  writeFileSync(join(identity,'eligible-roster.json'),original.roster);writeFileSync(join(identity,'listing-map.json'),original.listingMap);writeFileSync(join(identity,'corporate-actions.json'),original.corporateActions);
+  writeFileSync(pin,'synthetic-old-pin');
+  mkdirSync(join(root,'backup'));cpSync(dataset,backupDataset,{recursive:true});cpSync(identity,backupIdentity,{recursive:true});cpSync(pin,backupPin);
+  return {root,dataset,identity,backupDataset,backupIdentity,pin,backupPin,original};
+}
+
+function updateIdentity(p:ReturnType<typeof setup>) {
+  const candidate={...p.original,roster:JSON.stringify({...JSON.parse(p.original.roster),rosterLabel:'SYNTHETIC_FIXTURE rehearsal updated'})};
+  const candidateSha256={roster:digest(candidate.roster),listingMap:digest(candidate.listingMap),corporateActions:digest(candidate.corporateActions)};
+  const candidateBytes={roster:Buffer.byteLength(candidate.roster),listingMap:Buffer.byteLength(candidate.listingMap),corporateActions:Buffer.byteLength(candidate.corporateActions)};
+  const plan=planPublication({targetDir:p.identity,candidate,candidateSha256,candidateBytes});
+  const outcome=publishIdentitySources({targetDir:p.identity,candidate,candidateSha256,plan});
+  assert.equal(outcome.published,true,JSON.stringify(outcome.refusals));
+}
+
+/** Only test scaffolding: destructive copy is safe here solely because paths are disposable. */
+function restoreLab(p:ReturnType<typeof setup>,receipt:ExplicitPinBackupReceipt) {
+  verifyBankingV3SavedExplicitPinBackup({...p,backupPinFile:p.backupPin,receipt});
+  rmSync(p.dataset,{recursive:true});rmSync(p.identity,{recursive:true});
+  cpSync(p.backupDataset,p.dataset,{recursive:true});cpSync(p.backupIdentity,p.identity,{recursive:true});cpSync(p.backupPin,p.pin);
+}
+
+for (const failAfter of ['identity','dataset','pin'] as const) {
+  test(`synthetic stopped-consumer rehearsal restores both trees and a mock pin after ${failAfter}`,()=>{
+    const p=setup();try {
+      const initial=verifyBankingV3BackupPair(p);
+      const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});
+      const oldPin=readFileSync(p.pin,'utf8');
+      updateIdentity(p);
+      if (failAfter !== 'identity') writeSynthetic(p.dataset,true);
+      if (failAfter === 'pin') writeFileSync(p.pin,'synthetic-new-pin');
+      // Deliberately model a failure and operator-controlled rollback, not a live service.
+      restoreLab(p,receipt);
+      const restored=verifyBankingV3BackupPair(p);
+      assert.equal(restored.datasetVersion,initial.datasetVersion);
+      assert.deepEqual(restored.identityVersions,initial.identityVersions);
+      assert.equal(readFileSync(p.pin,'utf8'),oldPin);
+    } finally {rmSync(p.root,{recursive:true,force:true});}
+  });
+}
+
+test('rehearsal refuses a corrupt dataset backup before it touches changed live test files',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});updateIdentity(p);writeSynthetic(p.dataset,true);
+    const changedVersion=readDataset(p.dataset).manifest.datasetVersion;
+    const changedRoster=readFileSync(join(p.identity,'eligible-roster.json'),'utf8');
+    writeFileSync(join(p.backupDataset,'issuers.json'),'corrupt');
+    assert.throws(()=>restoreLab(p,receipt));
+    assert.equal(readDataset(p.dataset).manifest.datasetVersion,changedVersion);
+    assert.equal(readFileSync(join(p.identity,'eligible-roster.json'),'utf8'),changedRoster);
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('rehearsal refuses an invalid identity backup before touching changed test files',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});updateIdentity(p);writeSynthetic(p.dataset,true);
+    const changedVersion=readDataset(p.dataset).manifest.datasetVersion;
+    const changedRoster=readFileSync(join(p.identity,'eligible-roster.json'),'utf8');
+    writeFileSync(join(p.backupIdentity,'eligible-roster.json'),'invalid');
+    assert.throws(()=>restoreLab(p,receipt),/Identity source verification failed/);
+    assert.equal(readDataset(p.dataset).manifest.datasetVersion,changedVersion);
+    assert.equal(readFileSync(join(p.identity,'eligible-roster.json'),'utf8'),changedRoster);
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+test('governed identity validation alone does not detect a valid but substituted backup',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});
+    updateIdentity(p);
+    const path=join(p.backupIdentity,'eligible-roster.json');
+    const altered={...JSON.parse(readFileSync(path,'utf8')),rosterLabel:'SYNTHETIC_FIXTURE substituted'};
+    writeFileSync(path,JSON.stringify(altered));
+    assert.equal(loadIdentitySourcesFromDir(p.backupIdentity).available,true);
+    assert.throws(()=>verifyBankingV3SavedExplicitPinBackup({...p,backupPinFile:p.backupPin,receipt}),/does not match supplied receipt/);
+    // Matching an untrusted receipt cannot establish receipt custody or origin.
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});
+
+
+test('rehearsal refuses a substituted mock pin backup before touching changed test files',()=>{
+  const p=setup();try {
+    const {receipt}=verifyBankingV3ExplicitPinBackup({...p,pinFile:p.pin,backupPinFile:p.backupPin});
+    updateIdentity(p);writeSynthetic(p.dataset,true);writeFileSync(p.pin,'synthetic-new-pin');
+    const changedVersion=readDataset(p.dataset).manifest.datasetVersion;
+    const changedRoster=readFileSync(join(p.identity,'eligible-roster.json'),'utf8');
+    writeFileSync(p.backupPin,'substituted-pin');
+    assert.throws(()=>restoreLab(p,receipt),/does not match supplied receipt/);
+    assert.equal(readDataset(p.dataset).manifest.datasetVersion,changedVersion);
+    assert.equal(readFileSync(join(p.identity,'eligible-roster.json'),'utf8'),changedRoster);
+    assert.equal(readFileSync(p.pin,'utf8'),'synthetic-new-pin');
+  } finally {rmSync(p.root,{recursive:true,force:true});}
+});

@@ -428,6 +428,40 @@ describe('IID Stage 2 — execution publishes and protects', () => {
     assert.equal(existsSync(`${target}.iips-previous`), false, 'the marker must be cleaned up after a rollback');
   });
 
+  test('a partial backup failure preserves moved and untouched existing files', () => {
+    assert.equal(executeAdmitted(), 0);
+    const before = publishedTexts();
+    const merged = mergeIdentitySourceSets(readSets([OTHER_VALID_SOURCE]));
+    const plan = planPublication({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, candidateBytes: merged.candidateBytes!});
+    const outcome = publishIdentitySources({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, plan, fault: 'afterFirstBackupRename'});
+    assert.equal(outcome.published, false);
+    assert.deepEqual(publishedTexts(), before);
+    assert.equal(loadIdentitySourcesFromDir(target).available, true);
+  });
+
+  test('an interrupted first publication leaves no partial identity files', () => {
+    const merged = mergeIdentitySourceSets(readSets([OTHER_VALID_SOURCE]));
+    const plan = planPublication({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, candidateBytes: merged.candidateBytes!});
+    const outcome = publishIdentitySources({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, plan, fault: 'afterFirstRename'});
+    assert.equal(outcome.published, false);
+    for (const name of FILE_NAMES) assert.equal(existsSync(join(target, name)), false);
+  });
+
+  test('a prior recovery marker is preserved rather than overwritten', () => {
+    assert.equal(executeAdmitted(), 0);
+    const before = publishedTexts();
+    const marker = `${target}.iips-previous`;
+    mkdirSync(marker, {recursive:true});
+    writeFileSync(join(marker, 'recovery'), 'preserve');
+    const merged = mergeIdentitySourceSets(readSets([OTHER_VALID_SOURCE]));
+    const plan = planPublication({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, candidateBytes: merged.candidateBytes!});
+    const outcome = publishIdentitySources({targetDir: target, candidate: merged.candidate!, candidateSha256: merged.candidateSha256!, plan});
+    assert.equal(outcome.published, false);
+    assert.equal(outcome.refusals[0]?.code, 'RECOVERY_MARKER_PRESENT');
+    assert.equal(readFileSync(join(marker, 'recovery'), 'utf8'), 'preserve');
+    assert.deepEqual(publishedTexts(), before);
+  });
+
   test('a publication interrupted during staging never touches the destination', () => {
     assert.equal(executeAdmitted(), 0);
     const good = publishedTexts();

@@ -1,0 +1,295 @@
+# Banking V3 Q2 FY27 local delta publication
+
+This is an owner-asserted, local-personal-use path. It is not independent financial validation.
+
+## Owner's instruction and its scope
+
+The owner has instructed the agent to move forward for a **single-user application, with no
+production deployment or distribution**. Treat this as permission to continue preparing and,
+when the other prerequisites have actually been satisfied, carry out the requested local
+workflow. This statement does not claim redistribution rights, authenticate third-party data,
+verify issuer identity or action coverage, or supply missing financial facts. It is not itself a
+registered, exact-byte input decision and does not identify a security proposal or Q2 delta by
+content. Do not use it as an authorization registry entry or manufacture such a decision before
+the actual proposal and source-backed delta exist. The owner-locked result remains a previously
+unverified engineering calibration, not financial validation or certification.
+
+The owner has also specified a dry run, a backup immediately before any real write, the governed
+writer and compatible identity/pin handling, no manual hashes, no A13 or scoring changes and no
+V1 fallback. Single-user scope does not make the separate on-disk publications atomic or prove
+which consumer pins are installed. The execution-disabled gate remains in place until the actual
+identity, authorization, coordinated update and recovery prerequisites below are established.
+The old dataset and its authorization references remain intact. The delta must name the exact
+base dataset identity and bind four standalone discrete Q2 periods to four evidence rows.
+The delta may not contain statement observations or a market close. NPA and NIM definitions,
+and PCR/coverage percentage and basis, must cite source captures in the delta. Missing core
+inputs or attestations are reported before publication; an issuer's customer-assets NPA ratio
+must not be represented as advances-based. Q3-only caveats do not apply to Q2.
+
+**Not ready to run on the real dataset:** this change does not supply a completed delta or a
+registered admission record for one. A new exact-byte operator decision must be recorded and
+registered in `authorizationRecords.ts` for the actual delta. The record must admit the digest
+computed by `bankingV3DeltaInput`; neither a hand-edited manifest nor an unrelated prior decision
+admits new inputs. Include real capture dates and `retrievedLater` flags, not guessed dates.
+The present SBI Q2 source review has not established both NPA denominators.
+
+From the repository root on Windows, once those prerequisites exist and platform dependencies
+are installed:
+
+```powershell
+.\scripts\publish-banking-v3-q2.ps1 -DryRun -Delta <path-to-banking-v3-q2fy27-delta.json> -AuthorizationRecord <path-to-registered-record> -AsOf <YYYY-MM-DD>
+```
+
+Dry-run is the default and writes nothing. It prints the candidate payload and both identities.
+**`-Execute` is currently disabled in the implementation**, even if preflight passes. The identity/pin
+update and rollback must first be established and tested; do not run a real publication. After a
+future reviewed change enables it, stop other writers: this tool has no cross-process lock.
+The existing execution implementation is designed to verify a timestamped sibling backup, uses the existing atomic writer, recomputes
+coverage when the original report has no separate population, reloads the dataset, and evaluates
+the persisted owner-locked V3 route once per bank. Evaluation refusals remain refusals: V1 is
+never substituted. Valuation remains masked without an eligible post-publication close.
+
+The current disabled publisher describes a **dataset-only** backup. Its rollback text is not a
+complete identity, dataset and consumer-pin recovery procedure. Do not use it as a production
+runbook or restart consumers based on dataset verification alone. A coordinated backup, trusted
+receipt, restore and verification process for every affected component remains to be established.
+Do not copy files piecemeal or hand-edit digests.
+
+The test suite exercises the actual writer, reader, backup, reload and V3 evaluations with synthetic
+fixtures while replacing both the admission boundary and the execution-disabled identity gate in that orchestration test. Separate authorization
+tests check the real closed registry and rejection of unadmitted bytes. This is not an end-to-end
+admission test of the real four-bank delta.
+
+## Remaining end-to-end blockers
+
+The earlier safety tooling and synthetic tests are preparation, not evidence that deployment is
+near completion. The work remaining includes:
+
+1. **Q2 source and admission:** assemble real four-bank evidence with verified period, scope,
+   definitions, publication and capture chronology, including SBI's standalone NPA denominator
+   basis. Construct and register a decision for the actual exact delta bytes; no such delta or
+   decision currently exists. The 48 review rows are withheld or otherwise not admitted, not a
+   finding that every lead is factually wrong.
+2. **Two distinct identity states:** establish admissible four-bank identity records and listing/
+   corporate-action evidence for the requested as-of. Separately establish whether and how the
+   installed dataset's four `STAGED_NOT_ADMITTED` securities can be governed into an assessable
+   state. The current evidence-only Q2 delta **cannot change security records**; it preserves
+   them and rejects a `securities` field. Successful identity-roster provisioning alone would
+   not change dataset security statuses. No status promotion is authorized by this document.
+   A new read-only candidate builder and exact-byte authorization preflight now provide a
+   possible *future* path for this specific status transition. The builder requires the four
+   exact staged securities, a base-version match, matching identity-source versions, eligible
+   identity declarations, active listings and declared action coverage; it changes no other
+   dataset records. These checks do not authenticate the declarations, prove action coverage or
+   install anything. The authorization preflight retains the old inputs and rights references
+   and asks the existing closed registry to admit the proposal's actual bytes; it creates no
+   decision and does not override constraints from earlier records. No qualifying real proposal,
+   registered security decision or identity source is supplied. Neither module is connected to a
+   real writer, so this is not an instruction to use the candidate. The security candidate changes
+   the dataset version: the later Q2 delta must bind to that resulting version and have its own
+   proper admission. It must never be silently rebased.
+3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
+   current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
+   `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or
+   treat a type annotation as an admission decision. Regression tests model the observed value;
+   a separately reviewed compatible lifecycle path is still required.
+4. **Consumer compatibility and recovery:** identify actual deployed consumers and any external
+   pins, and implement and test coordinated identity/dataset/pin update and restoration with
+   protected backup receipt custody. The current paired receipt verifier and rollback exercises
+   are read-only or synthetic; no production cross-resource transaction is established.
+5. **Real preflight and execution:** only after those prerequisites exist, run the governed dry
+   run against the installed dataset, verify an immediate backup, then use the approved writer
+   and report persisted V3 outcomes. A dry run currently requires the actual admitted delta and
+   decision; there is no ready-to-run package today.
+
+Missing post-publication closes remain masked, so valuation is not expected to be populated from
+this Q2 delta. A non-assessable dataset security also masks price-bound V3 valuation, even if a
+matching price were later present. An issuer-only V3 execution can still have non-valuation
+pillars; this is not a promise of a score or permission to bypass identity for portfolio execution.
+
+## Source-review findings (not admitted)
+
+Physical PDF page numbers below are for the supplied intake under
+`evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/<issuer>/Q2FY27_2026-09-30/`.
+They do not establish capture time, source rights, or admission.
+
+| Issuer | Advances-based NPA review | Coverage review |
+| --- | --- | --- |
+| HDFC Bank | `HDFC_Bank_Q2FY27_Results.pdf` p.1: 1.11% gross NPAs/gross advances and 0.37% net NPAs/net advances. | `HDFC_Bank_Q2FY27_Presentation.pdf` p.20: specific PCR 67%; ex-agriculture 70%. |
+| ICICI Bank | `ICICI_Bank_Q2FY27_Results.pdf` p.2, footnote 1: 1.23% gross non-performing advances (net of write-off)/gross advances and 0.31% net non-performing advances/net advances. These are not the presentation's customer-assets ratios. | `ICICI_Bank_Q2FY27_PressRelease.pdf` p.3: 75.0% on non-performing loans. |
+| SBI | `SBI_Q2FY27_Results.pdf` p.2 reports 1.39% gross and 0.36% net ratios but the displayed labels do not establish their denominators. Keep both advances-basis attestations unresolved. | `SBI_Q2FY27_Results.pdf` p.6: 74.43%; 91.83% including AUCA. |
+| AU SFB | `AU_SFB_Q2FY27_Results.pdf` p.2: 1.99% gross NPAs/gross advances and 0.81% net NPAs/net advances. | `AU_SFB_Q2FY27_Presentation.pdf` p.9: 60% excluding technical write-offs; 83% including them. |
+
+## Identity distinction discovered during review
+
+There are two different dataset digests in this repository, and they are **not interchangeable**:
+
+- `computeContentDigest` is the governed, order-insensitive manifest dataset identity.
+- `datasetContentDigest` hashes the exact execution content using another canonicalization;
+  `expectedDatasetDigest` in the W11 execution API expects this second digest, not the manifest identity.
+
+The verified supplied base copy has manifest identity
+`sha256:4ec0741e2a1683c9ed4b2b062071f6a03ae779aed5dc37f82c517b785bd30b9f`
+and execution identity
+`sha256:1cb08f3bfae90739135e954c2f512ceeca3c9d6bcb54a79bf53522e9b0864cfb`.
+The user's confirmation that H: has not changed is an operator statement, not an independent
+verification of the installed files. Do not paste either digest into runtime files. The three
+issuer/listing/corporate-action roster files under `investment/identity` are a third, separate
+identity concern: their pinning and sources cannot be inferred from either dataset digest.
+
+The simulated publisher now computes the execution digest from the verified readback and passes
+it into execution qualification. This is an in-process consistency check, **not** an update of
+any installed consumer pin. A consumer may hold its expected digest elsewhere, and the correct
+installed pin target, compatibility and transactional rollback remain unknown. The real
+execution gate therefore refuses all writes until that is resolved; there is no override flag.
+All four bank securities in the supplied base copy are `STAGED_NOT_ADMITTED`. Their status has
+not been changed and portfolio qualification may refuse them; no score is promised.
+
+SBI's FY26 annual report is available on the separate `evidence/banking-ar-intake-raw` branch
+at `evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/SBIN_FY26_Annual_Report.pdf`.
+Physical p.243 explicitly labels FY26 “Gross NPA to Gross Advances” 1.49% and “Net NPA to Net
+Advances” 0.39%. The supplied Q2 FY27 results p.2 repeats those same 31 March 2026 comparatives
+next to the September 2026 1.39%/0.36% ratios. This is meaningful prior-period corroboration,
+but the Q2 table does not itself label either denominator or confirm the basis stayed unchanged.
+No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
+existing annual-intake manifest hash; that match alone is not independent authentication of origin.
+
+**Remediation:** obtain an issuer or exchange filing explicitly defining both September 2026
+standalone denominators, retain its real retrieval date and exact source reference, and review it
+against the same standalone quarter before filling either field. A November 3 [ETV Bharat
+report](https://www.etvbharat.com/en/business/sbi-second-quarter-profit-jumps-14-per-cent-to-rs-23038-crore-enn26110303859)
+independently describes GNPA as 1.39% of gross advances, but describes the NNPA denominator only
+as “advances”. A separate November 3 [Hindu BusinessLine report](https://www.thehindubusinessline.com/money-and-banking/sbi-reports-14-increase-in-q2fy27-standalone-net-profit-at-23038-cr/article71660139.ece)
+explicitly describes 1.39% of gross advances and 0.36% of net advances alongside standalone
+results. This is a stronger secondary corroboration, but its basis is not attributed to an
+identifiable primary filing page; it must not be represented as primary issuer evidence or
+admitted without the source and chronology review. If the basis cannot be established,
+leave the relevant cells explicitly masked: the locked scorer withholds the composite when GNPA
+or NNPA is absent, rather than fabricating a score. A synthetic regression tests that outcome.
+This does not itself authorize a partial Q2 publication: the current publication preflight
+requires those core fields and remains fail-closed.
+
+### Additional Q2 source leads (review only)
+
+SBI's [September 2026 Pillar 3 disclosure](https://sbi.bank.in/documents/17826/34672/03112026_FINAL+P3D-DFs+SEPT+2026+DTD+03112026.pdf/9b5820ae-4ee2-ae35-71b3-38c7274a8ec4?download=true&t=1793704099625&version=1.0), printed p.22, explicitly labels 1.39% gross NPAs to gross advances and 0.36% net NPAs to net advances. However, it is **consolidated** regulatory scope, excluding insurance entities, joint ventures and non-financial entities, and reports gross NPAs of ₹74,049.42 crore and net NPAs of ₹18,790.11 crore. These differ from the supplied standalone results. Matching rounded ratios do not establish standalone denominators. This web-extracted lead is not a locally captured, authenticated filing attachment, and the standalone Q2 basis remains unresolved.
+
+The supplied AU Q2 Pillar 3 PDF in the Phase 1 sidecar snapshot has physical p.2 listing CET I 16.81% and total capital adequacy 18.54%. The adjacent receipt **claims** a 2026-12-29 capture; it is later than the 2026-12-13 review date and the 2026-12-24 study ceiling. Treat it as a review lead, not proof of historical availability, an admissible capture, or authorization. The earlier row-assessment export's statement that no local bytes were available describes that export, not this subsequently supplied sidecar. No assessment rows or eligibility gates have been changed.
+
+### Repository consumer and rollback review
+
+The checked-in owner research handler reads the verified dataset afresh per request and calls
+`prepareEngineExecution` without an `expectedDatasetDigest`; it does not load the identity
+triple in that handler. This describes that specific repository route, not every deployed
+consumer. The execution APIs permit callers to supply an expected digest, and external processes,
+configuration, cached snapshots and deployed versions have not been inspected. Therefore it
+would be unsafe to conclude there is no external pin or no need for a coordinated update.
+
+The governed identity provisioner and dataset writer are separate publication operations, not
+one transaction. Identity publication swaps individual files; a live reader can observe an
+intermediate state. A safe eventual plan must quiesce all affected readers, verify backed-up
+identity and dataset bytes, perform both governed updates plus any proven consumer pin update,
+verify the complete readback, and restore the full prior set on failure before restarting readers.
+These are requirements, not an implemented or tested cross-resource transaction. No bank statuses
+or corporate-action coverage are inferred from the provisioner's schema validation.
+
+A repository review exposed identity-provisioner rollback gaps for an interruption while moving
+old files and for an interrupted first publication. The provisioner now tracks files actually
+moved or installed, with regression tests for both cases, and refuses to overwrite existing
+recovery markers. This improves in-process failure handling only: it is not crash-safe atomic
+coordination, a concurrency lock, an installed backup, or proof that all rollback paths work.
+The real Q2 publication gate remains closed.
+
+`bankingV3BackupVerification.ts` is a **read-only building block**, tested on synthetic
+fixtures, for comparing an existing dataset/identity pair with separately supplied copies.
+It checks both governed readers and complete file trees including auxiliary files, refuses
+links and overlapping directories, and repeats scans to detect some concurrent changes. It
+creates no copies, restores nothing, does not discover consumer pins, and cannot prove that
+consumers are stopped or that a backup will remain unchanged. It is not connected to the Q2
+publisher and is not permission to make or install a real backup. A matching comparison now
+returns a machine-generated receipt of the two complete trees. A second read-only function can
+compare the saved trees with that receipt after the live trees have changed; tests include valid
+but substituted governed files and changed auxiliary files. No digest needs manual entry. **The
+receipt is not signed or self-authenticating:** a substituted receipt and backup can match.
+A separate read-only explicit-file verifier can compare one operator-specified configuration file
+with its independent backup alongside the dataset/identity pair, and later compare all three
+against a retained receipt. It rejects symlinks, hard links, overlapping trees, file mismatch and
+configuration files larger than 1 MiB. Synthetic tests exercise pin substitution before the
+mock restore touches live test files. It neither finds consumers nor establishes that the chosen
+file is their active pin; it does not parse or update configuration, lock readers, create a backup,
+restore files, or establish receipt custody. Its receipt contains a file digest and must be treated
+as sensitive. Multiple pin files or non-file pin stores are not covered. This is not yet wired to
+publication and is not a Windows-tested transaction or a replacement for a complete recovery plan.
+The read-only `iips-platform/src/investment/cli/inspect-banking-v3-pin-backup.ts` exposes
+`compare` (explicit `--dataset`, `--identity`, `--backup-dataset`, `--backup-identity`,
+`--pin-file`, `--backup-pin-file`) and `saved` (`--backup-dataset`, `--backup-identity`,
+`--backup-pin-file`, `--receipt`) modes. The first prints a result containing a `receipt` object; it never writes it. The
+second reads that object (not the enclosing result) from an independently retained JSON file. Choose and protect the receipt path yourself;
+its custody and origin are not verified. This CLI is useful only after identifying an actual
+file-backed consumer pin and making the backups; it cannot establish either prerequisite.
+
+Independent receipt custody and verification, retention of pin configuration, stopped consumers,
+Windows deployment and restore orchestration remain unimplemented. Neither function is connected
+to real Q2 publication.
+
+A separate **synthetic-only** test rehearses identity publication, dataset publication and a
+made-up consumer pin in a disposable temporary directory, followed by restoration after a
+simulated failure at each step. It checks that invalid dataset or identity backups are refused
+before its test-only restore touches the simulated runtime. It also demonstrates that a valid
+but substituted identity backup can pass the governed loader: byte integrity against an
+independently protected prior receipt remains necessary. The synthetic rehearsal now tests the
+receipt comparison, but keeps the receipt only in test memory. The mock pin is not evidence about the
+installed consumer. The test assumes stopped consumers and uses destructive test scaffolding;
+it is neither a production coordinator nor a safe restore procedure. Real coordination,
+crash recovery, pin discovery, independent receipt custody and Windows behavior remain open.
+
+### Four-bank identity observations during a future dry run
+
+Once a delta and its authorization exist, the dry-run preview reads the sibling governed identity
+triple and reports the four banks' dataset and roster status declarations, instrument types,
+foreign-issuer flags, alternate-key matches, date-active listing counts, and declared action
+coverage counts for the requested as-of date. Coverage checked on a later UTC calendar date is
+counted separately. If the triple is unavailable, the preview says so with issue codes. These
+are observations, not a resolution, admission or publication gate. In particular, a listing
+whose date is a staging anchor does not become proven by being counted, and a coverage
+attestation is a declaration rather than independently verified completeness. The report does
+not discover consumer pins, check every conflict, or change the unconditional write refusal.
+No real four-bank authorization or delta currently exists, so this is not an instruction to run
+it now.
+
+## Read-only installed runtime inspection
+
+Once the PR review clone contains `scripts/inspect-banking-v3-runtime.ps1` and the platform
+has dependencies installed, run from the repository root:
+
+```powershell
+.\scripts\inspect-banking-v3-runtime.ps1
+```
+
+The script reads the dataset through its manifest verifier and the three governed identity
+files through their loader. It reports both dataset digest types, identity source versions and
+counts, and only the four banks' issuer/security/period/evidence statuses. It does not load or
+print holdings, scan consumer configuration or processes, execute scoring, authorize inputs,
+write a report, or change any files. A zero process exit only means the inspection ran: the JSON
+`dataset.state` and `identity.state` must be read explicitly. `externalConsumerPin` is always
+`NOT_INSPECTED`; a valid identity source set and its versions do not prove the pin a running
+consumer uses or establish corporate-action coverage. Inspection does not enable publication.
+
+### Owner-reported inspection and next review-only check
+
+The operator's Windows JSON reports verified dataset readback matching the supplied base, and
+an available identity set with 65 issuers, 65 securities, 66 listings and zero recorded actions.
+It reports zero **exact** bank issuer/security matches. The reported canonical listing-map
+version matches `outputs/iid-s6-3-broad-preserving-composite/source-inputs/arena-coding-uploads`;
+the matching source map has no listing entries for the four bank security IDs. Its roster
+version differs, so that source roster is **not** a copy of the installed roster. Neither this
+comparison nor zero exact matches excludes an alternate-key security with no listing.
+
+The diagnostic now additionally counts same-ISIN/same-security records under any issuer key
+and reports possible alternate-key matches. It also simulates the governed identity merger in
+memory against the **actual installed identity files**, using the mechanical four-bank subset
+at `handoff/banking-v3-blueprint/q2-identity-review-only`. This subset retains the original
+`EXCLUDED` / `OUT_OF_SCOPE` statuses and 2026-12-24 staging anchors. A successful simulation
+is labelled `SIMULATED_NOT_INSTALLABLE`: it is neither authority to publish nor an admission,
+coverage, pin-update or historical-listing proof. No files are written. The installed source
+might change while it is being read; any eventual publication must independently revalidate
+and enforce a current-source match with its own rollback protections.

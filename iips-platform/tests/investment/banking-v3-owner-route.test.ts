@@ -171,3 +171,149 @@ test('republishing cannot silently strip existing Banking evidence', () => {
     assert.deepEqual(readDataset(dir).content.bankingV3Evidence,[]);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('Q2 delta preparation is read-only, base-bound and refuses conflicts or market closes', async () => {
+  const { prepareBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3Delta');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const base: DatasetContent = {...content, periods: [], bankingV3Evidence: []};
+  const evidence = {...content.bankingV3Evidence![0]!, input: {...input,
+    values: {...input.values, marketClose: null},
+    valuationProvenance: {...input.valuationProvenance, closeDate: null}}};
+  const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,
+    baseDatasetVersion:computeContentDigest(base), periods:content.periods, evidence:[evidence]};
+  const before = JSON.stringify(base);
+  const candidate = prepareBankingV3Delta(base, delta);
+  assert.equal(JSON.stringify(base), before);
+  assert.notEqual(candidate.baseDatasetVersion, candidate.candidateDatasetVersion);
+  assert.equal(candidate.content.bankingV3Evidence![0]!.input.values.marketClose, null);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, baseDatasetVersion:'sha256:wrong'}), /identity mismatch/);
+  assert.throws(()=>prepareBankingV3Delta(candidate.content, {...delta, baseDatasetVersion:candidate.candidateDatasetVersion}), /already exists/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,input:{...evidence.input,values:{...evidence.input.values,marketClose:1}}}]}), /market close/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!,period:{...content.periods[0]!.period,statementScope:'CONSOLIDATED'}}]}), /standalone/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, evidence:[{...evidence,filingRef:'wrong'}]}), /bind uniquely/);
+  assert.throws(()=>prepareBankingV3Delta(base, {...delta, periods:[{...content.periods[0]!, values:{NET_PROFIT:{presence:'PRESENT',value:1} as never}}]}), /cannot add statement/);
+});
+
+test('evidence-only Q2 delta preserves security status and cannot promote a security', async () => {
+  const { prepareBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3Delta');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const evidence={...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},
+    valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+  // The supplied runtime uses STAGED_NOT_ADMITTED even though InstrumentStatus does not list it.
+  // The cast models observed input for a regression; it does not endorse or normalize that schema mismatch.
+  for(const status of ['OUT_OF_SCOPE','STAGED_NOT_ADMITTED']) {
+    const staged={...content,periods:[],bankingV3Evidence:[],
+      securities:content.securities.map(s=>({...s,status,statusReason:'synthetic test'}))} as DatasetContent;
+    const delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,baseDatasetVersion:computeContentDigest(staged),periods:content.periods,evidence:[evidence]};
+    const candidate=prepareBankingV3Delta(staged,delta);
+    assert.deepEqual(candidate.content.securities,staged.securities);
+    assert.equal(candidate.content.securities[0]!.status,status);
+    assert.throws(()=>prepareBankingV3Delta(staged,{...delta,securities:content.securities}),/Unknown delta field/);
+  }
+});
+
+test('a non-assessable dataset security masks V3 valuation despite a matching synthetic close', () => {
+  for(const status of ['OUT_OF_SCOPE','STAGED_NOT_ADMITTED']) {
+    const staged={...content,securities:content.securities.map(s=>({...s,status,statusReason:'synthetic test'}))} as DatasetContent;
+    const out=run(staged);assert.equal(out.refusal,null,JSON.stringify(out.refusal));
+    const details=out.record!.output.provenance!.bankingV3 as ReturnType<typeof scoreBankingOwnerLocked>;
+    assert.equal(details.valuation.state,'MASKED');assert.equal(details.pillars.valuation,null);
+  }
+});
+
+test('delta provenance is computed from exact bytes, not a filename or caller claim', async () => {
+  const { bankingV3DeltaInput } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const a = bankingV3DeltaInput('/tmp/source/banking-v3-q2fy27-delta.json', Buffer.from('{"a":1}'), [ISSUER]);
+  const b = bankingV3DeltaInput('/tmp/other/banking-v3-q2fy27-delta.json', Buffer.from('{"a":1}'), [ISSUER]);
+  const changed = bankingV3DeltaInput('/tmp/source/banking-v3-q2fy27-delta.json', Buffer.from('{"a":2}'), [ISSUER]);
+  assert.equal(a.inputDigest, b.inputDigest);
+  assert.notEqual(a.inputDigest, changed.inputDigest);
+  assert.deepEqual(a.issuerIds, [ISSUER]);
+  assert.deepEqual(a.sectors, ['Banking']);
+});
+
+test('delta authorization refuses a base without recorded authorization and inputs', async () => {
+  const { authorizeBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-auth-'));
+  try {
+    const dir = join(root, 'dataset');
+    writeDataset({dir, content, provider:'synthetic', licence:'synthetic', now:'2026-10-20T00:00:00Z', importRunId:'synthetic', sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const before = readDataset(dir);
+    assert.throws(() => authorizeBankingV3Delta(before, join(root,'delta.json'), Buffer.from('{}'), join(root,'record.md'), Buffer.from('fake')), /recorded input provenance/);
+    assert.equal(readDataset(dir).manifest.datasetVersion, before.manifest.datasetVersion);
+  } finally { rmSync(root, {recursive:true, force:true}); }
+});
+
+test('an existing authorization record cannot be stretched to admit a new delta', async () => {
+  const { authorizeBankingV3Delta } = await import('../../src/investment/ingestion/bankingV3DeltaAuthorization');
+  const { AUTHORIZATION_RECORDS, authorizationBasisOf, citeAuthorizationRecords } = await import('../../src/investment/fundamentals/authorizationRecords');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const { readFileSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-admission-'));
+  try {
+    const record = AUTHORIZATION_RECORDS.find(r => r.admittedInputs.some(i => i.datasetVersionsAlone.length === 0 && !r.admittedDatasets.some(d => d.inputDigests.length === 1 && d.inputDigests[0] === i.inputDigest)))!;
+    const recordBytes = readFileSync(join(__dirname, '../../../', record.record));
+    const admitted = record.admittedInputs.find(i => i.datasetVersionsAlone.length === 0 && !record.admittedDatasets.some(d => d.inputDigests.length === 1 && d.inputDigests[0] === i.inputDigest))!;
+    const refs = citeAuthorizationRecords([{suppliedPath: record.record,bytes:recordBytes}], [{
+      inputDir:'synthetic',inputDigest:admitted.inputDigest,datasetVersion:()=>admitted.datasetVersionsAlone[0]!,
+    }]);
+    const dir = join(root, 'dataset');
+    const baseContent: DatasetContent = {...content,periods:[],bankingV3Evidence:[]};
+    writeDataset({dir,content:baseContent,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const actual = readDataset(dir);
+    // Only the in-memory manifest is fabricated for this authorization unit test.
+    const base = {...actual,manifest:{...actual.manifest,sourceRights:{state:'OPERATOR_ASSERTED' as const,basis:authorizationBasisOf(refs),note:'',authorizationReferences:refs},inputs:[{inputDir:'synthetic',inputDigest:admitted.inputDigest,files:[],issuerIds:[],sectors:[]}]}};
+    const evidence = {...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+    const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:computeContentDigest(baseContent),periods:content.periods,evidence:[evidence]};
+    assert.throws(() => authorizeBankingV3Delta(base,join(root,'banking-v3-q2fy27-delta.json'),Buffer.from(JSON.stringify(delta)),record.record,recordBytes), /not an input/);
+    assert.equal(readDataset(dir).manifest.datasetVersion,actual.manifest.datasetVersion);
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('publication preflight lists missing core fields and requires captured basis references', async () => {
+  const { bankingV3Q2PublicationGaps } = await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+  const row = content.bankingV3Evidence![0]!;
+  const delta = {schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1' as const,baseDatasetVersion:'test',periods:content.periods,evidence:[row]};
+  const definitions = [{issuerId:ISSUER,gnpaGrossAdvancesSourceRef:'synthetic-filing',nnpaNetAdvancesSourceRef:'synthetic-filing',nimBasisSourceRef:'synthetic-filing',coverageSourceRef:'synthetic-filing',coveragePercent:75,coverageBasis:'synthetic basis'}];
+  assert.deepEqual(bankingV3Q2PublicationGaps({...delta,definitions}), []);
+  const missing = {...delta,evidence:[{...row,input:{...row.input,nimBasis:null,values:{...row.input.values,gnpa:null,car:null,cet1:null}}}]};
+  const gaps = bankingV3Q2PublicationGaps({...missing,definitions:[{...definitions[0]!,coverageSourceRef:'unseen'}]});
+  assert.ok(gaps.some(g=>g.endsWith('GNPA')));
+  assert.ok(gaps.some(g=>g.endsWith('CET1 or CAR')));
+  assert.ok(gaps.some(g=>g.endsWith('NIM basis')));
+  assert.ok(gaps.some(g=>g.includes('PCR/coverage source')));
+});
+
+test('four-bank publication preflight reports missing issuers before any write', async () => {
+  const { prepareBankingV3Q2Publication } = await import('../../src/investment/ingestion/bankingV3DeltaPublication');
+  const { computeContentDigest } = await import('../../src/investment/fundamentals/manifest');
+  const root = mkdtempSync(join(tmpdir(), 'bank-v3-preflight-'));
+  try {
+    const dir = join(root, 'dataset');
+    const baseContent: DatasetContent = {...content,periods:[],bankingV3Evidence:[]};
+    writeDataset({dir,content:baseContent,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:{state:'SYNTHETIC',basis:'',note:''}});
+    const base=readDataset(dir);
+    const evidence={...content.bankingV3Evidence![0]!,input:{...input,values:{...input.values,marketClose:null},valuationProvenance:{...input.valuationProvenance,closeDate:null}}};
+    const delta={schema:'IIPS_BANKING_V3_Q2FY27_DELTA_V1',baseDatasetVersion:computeContentDigest(baseContent),periods:content.periods,evidence:[evidence],definitions:[]};
+    assert.throws(()=>prepareBankingV3Q2Publication(base,join(root,'banking-v3-q2fy27-delta.json'),Buffer.from(JSON.stringify(delta)),'unused',Buffer.from('unused')), /Q2 core evidence gaps:[\s\S]*IN:CIN:L65920MH1994PLC080618/);
+    assert.equal(readDataset(dir).manifest.datasetVersion,base.manifest.datasetVersion);
+    const {readdirSync}=await import('node:fs'); assert.deepEqual(readdirSync(root),['dataset']);
+  } finally {rmSync(root,{recursive:true,force:true});}
+});
+
+test('SBI Q2 missing NPA denominator evidence is withheld rather than scored or replaced', () => {
+  // Synthetic values test the locked policy; these are not SBI financial evidence.
+  const sbi:BankingOwnerLockedInput={...input,issuer:'SBI',nimBasis:'WHOLE_BANK',
+    values:{...input.values,gnpa:null,nnpa:null,marketClose:null},
+    maskReasons:{gnpa:'standalone gross-advances basis not established',nnpa:'standalone net-advances basis not established'},
+    valuationProvenance:{...input.valuationProvenance,closeDate:null}};
+  const result=scoreBankingOwnerLocked(sbi);
+  assert.equal(result.state,'WITHHELD');
+  assert.equal(result.composite,null);
+  assert.equal(result.valuation.state,'MASKED');
+  assert.deepEqual(result.maskedCells.filter(c=>c.field==='gnpa'||c.field==='nnpa').map(c=>c.field).sort(),['gnpa','nnpa']);
+  assert.ok(!result.caveats.includes('SBI_Q3_NIM_1BP_FLAG'));
+  const complete=scoreBankingOwnerLocked({...sbi,values:{...sbi.values,gnpa:1,nnpa:0.5},maskReasons:{}});
+  assert.equal(complete.state,'COMPLETED');
+  assert.equal(complete.valuation.state,'MASKED');
+});
