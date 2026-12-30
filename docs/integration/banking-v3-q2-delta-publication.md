@@ -563,3 +563,14 @@ whole resulting candidate identity without silently omitting overlapping inputs.
 unknown decision, an unadmitted delta, or a prior input whose required stand-alone dataset was not
 independently rebuilt; the manifest continues to enforce every applicable stated dataset identity.
 The test uses historical records as fixtures, not a new Q2 decision.
+
+### Exact-input decision design aid
+
+`iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts` reads a verified base
+and an existing exact-byte delta, applies the four-issuer source-basis checks and computes the
+base/target manifest identities, distinct base/target execution digests, delta input digest and
+ordered whole-input scope. It reports source date claims and existing provenance status. It does
+not create or register a decision, admit values, discover a pin, validate a source, authorize a
+write or run a score. A change in JSON whitespace changes the input digest, even when candidate
+content is unchanged. These outputs must not be copied into configuration manually: any eventual
+admission and compatible pin update must use their governed paths and the actual current bytes.

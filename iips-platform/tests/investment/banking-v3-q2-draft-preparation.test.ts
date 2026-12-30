@@ -75,3 +75,26 @@ test('explicit SBI NPA masking can form an unauthorized draft without weakening 
  assert.equal(JSON.parse(readFileSync(artifact,'utf8')).evidence[2].input.values.gnpa,null);
  assert.equal(readDataset(p.dataset).manifest.datasetVersion,base.manifest.datasetVersion);
 }finally{rmSync(p.root,{recursive:true,force:true});}});
+
+test('decision design derives both identities and exact input bytes, without a decision or write',async()=>{const p=setup();try{
+ const {inspectDecisionProposalFromArgs}=await import('../../src/investment/cli/inspect-banking-v3-decision-proposal');
+ const base=readDataset(p.dataset),before=readFileSync(join(p.dataset,'manifest.json'));
+ const delta=prepareBankingV3Q2Draft(base,p.review).delta,path=join(p.root,'banking-v3-q2fy27-delta.json');
+ writeFileSync(path,JSON.stringify(delta));
+ const args=['--dataset',p.dataset,'--delta',path,'--as-of','2026-10-19'];
+ const inspect=()=>inspectDecisionProposalFromArgs(args);
+ const first=inspect();
+ assert.equal(first.state,'DECISION_DESIGN_AID_NOT_REGISTERED_OR_AUTHORIZED');
+ assert.equal(first.baseDatasetVersion,base.manifest.datasetVersion);assert.equal(first.baseRightsState,'SYNTHETIC');assert.equal(first.baseProvenanceAvailable,false);
+ assert.equal(first.captureTiming.issuers.length,4);assert.ok(first.captureTiming.issuers.every(i=>i.captures[0]!.relation==='CLAIMED_AFTER_AS_OF'));
+ assert.notEqual(first.baseExecutionDigest,first.candidateExecutionDigest);
+ assert.notEqual(first.candidateDatasetVersion,first.candidateExecutionDigest);
+ assert.ok(before.equals(readFileSync(join(p.dataset,'manifest.json'))));
+ // Whitespace changes the exact input while leaving the parsed candidate identity intact.
+ writeFileSync(path,JSON.stringify(delta,null,2));const second=inspect();
+ assert.notEqual(first.deltaInput.inputDigest,second.deltaInput.inputDigest);assert.equal(first.candidateDatasetVersion,second.candidateDatasetVersion);
+ assert.throws(()=>inspectDecisionProposalFromArgs([...args,'--allow-masked-sbi-npa','--allow-masked-sbi-npa']),/Repeated/);
+ assert.throws(()=>inspectDecisionProposalFromArgs(['--dataset',p.dataset,'--delta',path,'--as-of','2026-02-30']),/real YYYY-MM-DD/);
+ const changed={...delta,baseDatasetVersion:'sha256:'+'0'.repeat(64)};writeFileSync(path,JSON.stringify(changed));
+ assert.throws(inspect,/base identity mismatch/);assert.ok(before.equals(readFileSync(join(p.dataset,'manifest.json'))));
+}finally{rmSync(p.root,{recursive:true,force:true});}});
