@@ -1,0 +1,58 @@
+name: Banking V3 recovery components Windows fixtures
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/banking-v3-recovery-windows.yml'
+      - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
+      - 'iips-platform/tests/investment/banking-v3-recovery-copy.test.ts'
+      - 'scripts/inspect-banking-v3-pin-mentions.ps1'
+      - 'iips-platform/package*.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/banking-v3-recovery-windows.yml'
+      - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
+      - 'iips-platform/tests/investment/banking-v3-recovery-copy.test.ts'
+      - 'scripts/inspect-banking-v3-pin-mentions.ps1'
+      - 'iips-platform/package*.json'
+permissions:
+  contents: read
+jobs:
+  windows-fixtures:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: iips-platform/package-lock.json
+      - name: Install platform dependencies
+        working-directory: iips-platform
+        run: npm ci
+      - name: Synthetic backup and recovery CLI tests
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: PowerShell 5.1 read-only pin mention wrapper
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('bank-pin-fixture-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $root | Out-Null
+          try {
+            Set-Content -LiteralPath (Join-Path $root 'fixture.json') -Value '{"expectedDatasetDigest":"synthetic-private-value"}' -Encoding UTF8
+            $raw = & .\scripts\inspect-banking-v3-pin-mentions.ps1 -SearchRoot $root | Out-String
+            $out = $raw | ConvertFrom-Json
+            if ($out.state -ne 'READ_ONLY_MENTIONS_NOT_ACTIVE_PINS' -or $out.activePinEstablished -ne $false -or @($out.matches).Count -ne 1 -or $out.matches[0] -ne 'fixture.json') { throw 'Unexpected inspection result' }
+            if ($raw.Contains('synthetic-private-value')) { throw 'Inspection exposed a configuration value' }
+          } finally { Remove-Item -LiteralPath $root -Recurse -Force }

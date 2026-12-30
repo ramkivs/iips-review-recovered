@@ -191,8 +191,9 @@ and skips dataset, identity, backup, `.git` and dependency directories, links, o
 and other extensions, with limits on entries, files and depth. Review `excludedEntries`,
 `readErrors` and `truncated`. This is a lead finder, not proof that a found configuration is used;
 absence of matches cannot prove absence of a pin. It does not inspect running processes,
-environment variables, code outside the selected tree or other pin names. Windows execution has
-not been tested here.
+environment variables, code outside the selected tree or other pin names. A narrowly scoped
+Windows CI fixture is configured for the PowerShell wrapper and synthetic backup/recovery CLI;
+it is not a test of the installed Windows runtime or of coordinated publication.
 
 The governed identity provisioner and dataset writer are separate publication operations, not
 one transaction. Identity publication swaps individual files; a live reader can observe an
