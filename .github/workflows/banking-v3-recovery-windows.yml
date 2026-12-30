@@ -10,6 +10,9 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
       - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SourcePages.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-source-pages.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-pages.test.ts'
       - 'iips-platform/tests/investment/banking-v3-rights-composition.test.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
@@ -45,6 +48,9 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
       - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SourcePages.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-source-pages.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-pages.test.ts'
       - 'iips-platform/tests/investment/banking-v3-rights-composition.test.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
@@ -111,7 +117,7 @@ jobs:
         run: npx tsx --test tests/investment/banking-v3-rights-composition.test.ts
       - name: Synthetic source custody checks
         working-directory: iips-platform
-        run: npx tsx --test tests/investment/banking-v3-source-custody.test.ts
+        run: npx tsx --test tests/investment/banking-v3-source-custody.test.ts tests/investment/banking-v3-source-pages.test.ts
       - name: Synthetic four-bank delta assembly fixtures
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts
