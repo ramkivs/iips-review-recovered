@@ -39,3 +39,16 @@ The test suite exercises the actual writer, reader, backup, reload and V3 evalua
 fixtures while replacing the admission boundary in that orchestration test. Separate authorization
 tests check the real closed registry and rejection of unadmitted bytes. This is not an end-to-end
 admission test of the real four-bank delta.
+
+## Source-review findings (not admitted)
+
+Physical PDF page numbers below are for the supplied intake under
+`evidence/real-issuer/W11-EV-BANKING-INTAKE/raw/<issuer>/Q2FY27_2026-09-30/`.
+They do not establish capture time, source rights, or admission.
+
+| Issuer | Advances-based NPA review | Coverage review |
+| --- | --- | --- |
+| HDFC Bank | `HDFC_Bank_Q2FY27_Results.pdf` p.1: 1.11% gross NPAs/gross advances and 0.37% net NPAs/net advances. | `HDFC_Bank_Q2FY27_Presentation.pdf` p.20: specific PCR 67%; ex-agriculture 70%. |
+| ICICI Bank | `ICICI_Bank_Q2FY27_Results.pdf` p.2, footnote 1: 1.23% gross non-performing advances (net of write-off)/gross advances and 0.31% net non-performing advances/net advances. These are not the presentation's customer-assets ratios. | `ICICI_Bank_Q2FY27_PressRelease.pdf` p.3: 75.0% on non-performing loans. |
+| SBI | `SBI_Q2FY27_Results.pdf` p.2 reports 1.39% gross and 0.36% net ratios but the displayed labels do not establish their denominators. Keep both advances-basis attestations unresolved. | `SBI_Q2FY27_Results.pdf` p.6: 74.43%; 91.83% including AUCA. |
+| AU SFB | `AU_SFB_Q2FY27_Results.pdf` p.2: 1.99% gross NPAs/gross advances and 0.81% net NPAs/net advances. | `AU_SFB_Q2FY27_Presentation.pdf` p.9: 60% excluding technical write-offs; 83% including them. |
