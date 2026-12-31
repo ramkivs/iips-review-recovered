@@ -190,7 +190,19 @@ jobs:
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
       - name: Synthetic read-only runtime identity export
         working-directory: iips-platform
-        run: npx tsx --test tests/investment/banking-v3-identity-review-export.test.ts tests/investment/banking-v3-identity-merge-review.test.ts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $output = (& npx tsx --test tests/investment/banking-v3-identity-review-export.test.ts tests/investment/banking-v3-identity-merge-review.test.ts 2>&1 | Out-String)
+          $code = $LASTEXITCODE
+          Write-Host $output
+          if ($code -ne 0) {
+            $at = $output.IndexOf('not ok')
+            if ($at -lt 0) { $at = 0 }
+            $detail = $output.Substring($at, [Math]::Min(5000, $output.Length - $at)).Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error::$detail"
+            exit $code
+          }
       - name: Synthetic partial dataset and identity backup
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "pair-only backup" tests/investment/banking-v3-explicit-backup.test.ts
