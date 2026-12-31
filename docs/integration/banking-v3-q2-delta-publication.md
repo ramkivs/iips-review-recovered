@@ -620,7 +620,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the fetched commit.' }
   & git merge-base --is-ancestor b41f4d8e53454cc9504ca2c0c65542f01115e47d $ref
   if ($LASTEXITCODE -ne 0) { throw 'Fetched commit does not contain the tested exporter.' }
-  & node -e 'const {execFileSync}=require("node:child_process");const fs=require("node:fs");const r=process.argv[2]+":iips-platform/operator-tools/export-banking-v3-identity-review.cjs";fs.writeFileSync(process.argv[1],execFileSync("git",["cat-file","blob",r]),{flag:"wx"});' $exporter $ref
+  $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');const r=process.argv[2]+':iips-platform/operator-tools/export-banking-v3-identity-review.cjs';fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',r]),{flag:'wx'});"
+  & node -e $js $exporter $ref
   if ($LASTEXITCODE -ne 0) { throw 'Exporter extraction failed.' }
   $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
   if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the exporter blob.' }

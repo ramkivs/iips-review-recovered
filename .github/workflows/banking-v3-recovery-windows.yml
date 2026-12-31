@@ -124,7 +124,8 @@ jobs:
           $file = Join-Path $env:RUNNER_TEMP ('identity-export-' + [guid]::NewGuid().ToString('N') + '.cjs')
           try {
             $ref = (& git rev-parse HEAD).Trim()
-            & node -e 'const {execFileSync}=require("node:child_process");const fs=require("node:fs");const r=process.argv[2]+":iips-platform/operator-tools/export-banking-v3-identity-review.cjs";fs.writeFileSync(process.argv[1],execFileSync("git",["cat-file","blob",r]),{flag:"wx"});' $file $ref
+            $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');const r=process.argv[2]+':iips-platform/operator-tools/export-banking-v3-identity-review.cjs';fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',r]),{flag:'wx'});"
+            & node -e $js $file $ref
             if ($LASTEXITCODE -ne 0) { throw 'Blob extraction failed.' }
             $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
             $actual = (& git hash-object --no-filters -- $file).Trim()
