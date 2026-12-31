@@ -18,8 +18,23 @@ test('standalone publisher bundle is reproducible and fails safely without requi
   const {readFileSync,mkdtempSync,readdirSync,rmSync}=await import('node:fs');
   const {join}=await import('node:path');const {tmpdir}=await import('node:os');const {spawnSync}=await import('node:child_process');
   const platform=join(__dirname,'../..'),bundle=join(platform,'operator-tools','publish-banking-v3-q2.cjs');
-  const out=await build({absWorkingDir:platform,entryPoints:['src/investment/cli/publish-banking-v3-q2.ts'],outfile:'operator-tools/publish-banking-v3-q2.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
-  assert.equal(Buffer.from(out.outputFiles[0]!.contents).toString('utf8'),readFileSync(bundle,'utf8').replace(/\r\n/g,'\n'));
+  // GitHub PR jobs check out a synthetic merge. The shipped executable is explicitly pinned
+  // to the session branch commit, so verify the branch source (second parent) on PR jobs.
+  // A push to main still tests the actual checked-out source and must rebuild after a merge.
+  const ref=process.env.IIPS_BUNDLE_SOURCE_REF ?? (process.env.GITHUB_EVENT_NAME==='pull_request'?'HEAD^2':null);
+  let verifyDir:string|undefined;
+  try {
+    let source=platform;
+    if(ref){
+      verifyDir=mkdtempSync(join(platform,'.bundle-verify-'));
+      const archive=spawnSync('git',['archive','--format=tar',ref,'iips-platform/src','iips-platform/tsconfig.json','iips-platform/package.json'],{cwd:join(platform,'..'),maxBuffer:100*1024*1024});
+      assert.equal(archive.status,0,archive.stderr?.toString());
+      const unpack=spawnSync('tar',['-xf','-','-C',verifyDir],{input:archive.stdout,maxBuffer:100*1024*1024});
+      assert.equal(unpack.status,0,unpack.stderr?.toString());source=join(verifyDir,'iips-platform');
+    }
+    const out=await build({absWorkingDir:source,entryPoints:['src/investment/cli/publish-banking-v3-q2.ts'],outfile:'operator-tools/publish-banking-v3-q2.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
+    assert.equal(Buffer.from(out.outputFiles[0]!.contents).toString('utf8'),readFileSync(bundle,'utf8').replace(/\r\n/g,'\n'));
+  } finally {if(verifyDir)rmSync(verifyDir,{recursive:true,force:true});}
   const dir=mkdtempSync(join(tmpdir(),'bank-publisher-bundle-'));try{
     const child=spawnSync(process.execPath,[bundle,'--execute'],{cwd:dir,encoding:'utf8'});
     assert.equal(child.status,1);assert.match(child.stderr,/--dataset-dir is required/);assert.deepEqual(readdirSync(dir),[]);
