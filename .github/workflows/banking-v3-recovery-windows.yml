@@ -174,7 +174,7 @@ jobs:
               @('scripts/run-banking-v3-local-test.ps1','run-banking-v3-local-test.ps1'),
               @('scripts/restore-banking-v3-local-test.ps1','restore-banking-v3-local-test.ps1')
             )
-            foreach ($f in $files) { & node -e $js (Join-Path $package $f[1]) $ref $f[0]; if ($LASTEXITCODE -ne 0) { throw 'Blob extraction failed.' } }
+            foreach ($f in $files) { & node -e $js (Join-Path $package $f[1]) $ref $f[0]; if ($LASTEXITCODE -ne 0) { throw "Blob extraction failed for $($f[0]) to $($f[1]) at $ref (exit $LASTEXITCODE)." } }
             [IO.File]::WriteAllText((Join-Path $package 'commit.txt'),$ref)
             [IO.File]::WriteAllText((Join-Path $package 'banking-v3-q2fy27-delta.json'),'{}')
             $old = $ErrorActionPreference
