@@ -580,3 +580,15 @@ page-existence check using the existing `pdf-lib` dependency after the source-by
 rechecks the bytes before parsing each distinct PDF. Page existence is not field, row, column,
 scope, unit, publication, capture-time or publisher verification; neither this inspector nor
 its output constitutes a decision or an authorization. No dataset or source file is written.
+
+### Explicit identity review copy (not backup or admission)
+
+`iips-platform/src/investment/cli/export-banking-v3-identity-review.ts` can copy only the three
+validated `investment/identity` JSON files into a new, explicitly selected directory outside the
+runtime. It verifies them through the governed identity reader, compares source and output bytes,
+and writes a review receipt. It refuses invalid sources, linked files, an existing target and an
+output inside the runtime. It does not read holdings, prices, credentials, process command lines or
+consumer configuration; does not stop services; and never writes into the runtime. The output may
+still contain personal or confidential information, so inspect it before sharing and share only
+with the intended reviewer. It is a point-in-time copy, not a lock, complete backup, active-pin
+proof, identity admission or authorization to write.

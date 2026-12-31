@@ -24,6 +24,9 @@ on:
       - 'scripts/publish-banking-v3-q2.ps1'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
+      - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -62,6 +65,9 @@ on:
       - 'scripts/publish-banking-v3-q2.ps1'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
+      - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -106,6 +112,9 @@ jobs:
       - name: Synthetic backup and recovery CLI tests
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: Synthetic read-only runtime identity export
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-identity-review-export.test.ts
       - name: Synthetic partial dataset and identity backup
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "pair-only backup" tests/investment/banking-v3-explicit-backup.test.ts

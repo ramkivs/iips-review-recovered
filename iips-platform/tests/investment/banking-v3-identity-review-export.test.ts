@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {identitySourceTexts} from './identityFixture';
+import {exportBankingV3IdentityReview} from '../../src/investment/ingestion/bankingV3IdentityReviewExport';
+import {exportIdentityReviewFromArgs} from '../../src/investment/cli/export-banking-v3-identity-review';
+function fixture(){
+ const root=mkdtempSync(join(tmpdir(),'bank-identity-review-')),dataRoot=join(root,'runtime');
+ const source=join(dataRoot,'investment','identity');mkdirSync(source,{recursive:true});
+ const texts=identitySourceTexts();const files={'eligible-roster.json':texts.roster,'listing-map.json':texts.listingMap,'corporate-actions.json':texts.corporateActions};
+ for(const [name,text] of Object.entries(files))writeFileSync(join(source,name),text);
+ return {root,dataRoot,source,files};
+}
+test('explicit review export copies only validated identity bytes and leaves the runtime unchanged',()=>{
+ const f=fixture();try{
+  const output=join(f.root,'review'),before=Object.fromEntries(Object.keys(f.files).map(n=>[n,readFileSync(join(f.source,n))]));
+  const result=exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',output]);
+  assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);assert.equal(result.activePin,'NOT_INSPECTED');
+  assert.deepEqual(readdirSync(output).sort(),['corporate-actions.json','eligible-roster.json','listing-map.json','review-receipt.json']);
+  for(const [name,bytes] of Object.entries(before)){assert.deepEqual(readFileSync(join(output,name)),bytes);assert.deepEqual(readFileSync(join(f.source,name)),bytes);}
+  const receipt=JSON.parse(readFileSync(join(output,'review-receipt.json'),'utf8'));assert.equal(receipt.state,'IDENTITY_COPY_NOT_A_BACKUP_OR_ADMISSION');assert.equal(receipt.consumerDiscovery,'NOT_PERFORMED');
+  assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',output]));
+  assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',join(f.dataRoot,'review')]),/disjoint/);
+  assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',join(f.root,'other'),'--extra','x']),/Exactly/);
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
+test('invalid and linked identity inputs are refused before creating an output',()=>{
+ const f=fixture();try{
+  const name='eligible-roster.json',source=join(f.source,name),original=readFileSync(source),out=join(f.root,'review');
+  writeFileSync(source,'{}');assert.throws(()=>exportBankingV3IdentityReview({dataRoot:f.dataRoot,outputDir:out}),/governed validation/);assert.throws(()=>readdirSync(out));
+  writeFileSync(source,original);const external=join(f.root,'external.json');writeFileSync(external,original);rmSync(source);
+  try{symlinkSync(external,source);}catch(e){if(process.platform==='win32'&&(e as NodeJS.ErrnoException).code==='EPERM')return;throw e;}
+  assert.throws(()=>exportBankingV3IdentityReview({dataRoot:f.dataRoot,outputDir:out}),/independent regular/);assert.throws(()=>readdirSync(out));
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
