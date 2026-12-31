@@ -161,6 +161,7 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
+          trap { Write-Host ('::error::' + $_.Exception.Message.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')); exit 1 }
           $package = Join-Path $env:RUNNER_TEMP ('bank-local-package-' + [guid]::NewGuid().ToString('N'))
           New-Item -ItemType Directory -Path $package | Out-Null
           try {
