@@ -416,7 +416,6 @@ lines.push(
   '',
   'Per-record outcomes, deltas, refusal reasons and input notes are in `shadow-parity-report.json`.',
   'A refusal is recorded verbatim — no input was defaulted, estimated or renormalised to force a score.',
-  '',
 );
 writeFileSync(resolvePath(OUT_DIR, 'README.md'), `${lines.join('\n')}\n`);
 console.log(`shadow-parity: ${records.length} records → ${OUT_DIR}`);

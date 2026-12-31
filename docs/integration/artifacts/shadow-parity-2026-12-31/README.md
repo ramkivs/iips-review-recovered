@@ -33,4 +33,3 @@ Auto: governed adapter with explicit apiVersion. Consumer: NOT_RUNNABLE on E06 i
 
 Per-record outcomes, deltas, refusal reasons and input notes are in `shadow-parity-report.json`.
 A refusal is recorded verbatim — no input was defaulted, estimated or renormalised to force a score.
-
