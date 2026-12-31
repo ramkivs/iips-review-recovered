@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';import {join} from 'node:path';
 import {writeDataset,readDataset} from '../../src/investment/ingestion/writer';
 import {datasetContentDigest} from '../../src/investment/execution';
@@ -50,5 +50,18 @@ test('refuses an unchanged dataset without replacing the pin',()=>{
   write(f.dataset,false);const before=readFileSync(f.pinFile);
   assert.throws(()=>updateBankingV3SingleKeyPin(f),/does not change/);
   assert.ok(readFileSync(f.pinFile).equals(before));
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
+
+test('the updated synthetic pin can be recovered with the verified original pair',()=>{
+ const f=setup();try{
+  const old=readFileSync(f.backupPinFile),oldVersion=readDataset(f.backupDataset).manifest.datasetVersion;
+  updateBankingV3SingleKeyPin(f);
+  // Disposable fixture paths only: this is not an operational restore implementation.
+  rmSync(f.dataset,{recursive:true});rmSync(f.identity,{recursive:true});
+  cpSync(f.backupDataset,f.dataset,{recursive:true});cpSync(f.backupIdentity,f.identity,{recursive:true});cpSync(f.backupPinFile,f.pinFile);
+  assert.equal(readDataset(f.dataset).manifest.datasetVersion,oldVersion);
+  assert.ok(readFileSync(f.pinFile).equals(old));
+  assert.equal(JSON.parse(readFileSync(f.pinFile,'utf8')).expectedDatasetDigest,datasetContentDigest(readDataset(f.dataset).content));
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });

@@ -44,6 +44,7 @@ export function updateBankingV3SingleKeyPin(options:{readonly dataset:string;rea
  let created=false,installed=false;
  try {
   writeFileSync(temporary,next.candidateBytes,{flag:'wx',mode:0o600});created=true;
+  verifyBankingV3SavedExplicitPinBackup(options);
   if(!readFileSync(regular(options.pinFile)).equals(oldPin)||datasetContentDigest(readDataset(options.dataset).content)!==next.newExecutionDigest)throw new Error('Live pin or dataset changed before replacement');
   renameSync(temporary,pin);created=false;installed=true;
   if(!readFileSync(regular(options.pinFile)).equals(next.candidateBytes)||datasetContentDigest(readDataset(options.dataset).content)!==next.newExecutionDigest||!loadIdentitySourcesFromDir(options.identity).available)throw new Error('Pin or governed readback failed');
