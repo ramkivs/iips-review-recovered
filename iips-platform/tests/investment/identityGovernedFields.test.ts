@@ -115,10 +115,14 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
       for (const entry of sources.listingMap.entries.filter((row) => row.exchange === 'BSE')) {
         assert.equal(entry.bseScripCode, entry.symbol, `${entry.listingId} scrip must equal symbol`);
       }
-      // The industry gap is asserted, not hidden: no pack security carries a classification yet.
+      // Industry coverage: operator mapping applied (classificationAsOf vintage 2026-12-31).
+      // Every ASSESSABLE security carries a classification; non-assessable rows may stay null.
+      const classified = sources.roster.securities.filter((sec) => sec.industryClassification != null).length;
+      const expectedClassified = { consumer: 8, technology: 4, materials: 6, auto: 2 }[sector]!;
+      assert.equal(classified, expectedClassified, `${sector}: classified security count`);
       assert.ok(
-        sources.roster.securities.every((security) => security.industryClassification == null),
-        `${sector}: industry coverage must be reported as unverified until an operator classification file is pinned`,
+        sources.roster.securities.every((sec) => sec.status !== 'ASSESSABLE' || sec.industryClassification != null),
+        `${sector}: every ASSESSABLE security must carry an industry classification`,
       );
     });
   }
@@ -152,16 +156,16 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
 /* -------------------------------------------------------------------------------- resolver gates */
 
 describe('Phase 1 governed gates at resolve time', () => {
-  test('consumer Dabur: identity established, assessability refused for unverified industry', () => {
+  test('consumer Dabur: identity established and assessable with verified industry classification', () => {
     const sources = loadPack('consumer');
     const resolution = resolveIdentity(
       probe({ isin: 'INE016A01026', symbol: 'DABUR', exchange: 'NSE', series: 'EQ' }),
       { sources, asOf: '2026-12-24' },
     );
-    assert.equal(resolution.state, 'INELIGIBLE');
-    assert.equal(resolution.failure?.reason, 'INDUSTRY_CLASSIFICATION_UNVERIFIED');
+    assert.equal(resolution.state, 'RESOLVED', JSON.stringify(resolution.failure));
+    assert.equal(resolution.failure, null);
     assert.equal(resolution.issuerId, 'IN:CIN:L24230DL1975PLC007908');
-    assert.equal(resolution.listingId, 'IN:NSE:DABUR:EQ:EQUITY', 'the listing is still identified — only assessability is refused');
+    assert.equal(resolution.listingId, 'IN:NSE:DABUR:EQ:EQUITY');
     assert.equal(resolution.resolutionBasis, 'ISIN');
   });
 
@@ -188,15 +192,15 @@ describe('Phase 1 governed gates at resolve time', () => {
     assert.equal(withoutScrip.failure?.reason, 'BSE_SCRIP_UNVERIFIED');
   });
 
-  test('auto: successor ISIN refuses as excluded issuer; Hyundai refuses at the industry gate', () => {
+  test('auto: successor ISIN refuses as excluded issuer; Hyundai assessable with verified industry classification', () => {
     const sources = loadPack('auto');
     const successor = resolveIdentity(probe({ isin: 'INE155A01022' }), { sources, asOf: '2026-12-24' });
     assert.equal(successor.state, 'INELIGIBLE');
     assert.equal(successor.failure?.reason, 'ISSUER_NOT_ELIGIBLE');
 
     const hyundai = resolveIdentity(probe({ isin: 'INE0V6F01027' }), { sources, asOf: '2026-12-24' });
-    assert.equal(hyundai.state, 'INELIGIBLE');
-    assert.equal(hyundai.failure?.reason, 'INDUSTRY_CLASSIFICATION_UNVERIFIED');
+    assert.equal(hyundai.state, 'RESOLVED', JSON.stringify(hyundai.failure));
+    assert.equal(hyundai.failure, null);
     assert.equal(hyundai.issuerId, 'IN:CIN:L29309TN1996PLC035377');
   });
 });
