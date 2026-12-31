@@ -43,10 +43,10 @@ import {
 const adapter = new EngineApiAdapter();
 
 const WAVE3 = [
-  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'VERIFIED' as const },
-  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'VERIFIED' as const },
-  { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const },
-  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'VERIFIED' as const },
+  { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: null },
+  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: null },
+  { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: 'SS16.689' },
+  { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: null },
 ] as const;
 
 const INS_LIFE: Record<string, unknown> = {
@@ -87,8 +87,8 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
         : `${expected.engineId} is not verified — E-06 corpus outstanding`,
     );
     assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-    assert.equal(entry.liveQualificationAllowed, false, 'live qualification stays false through VERIFIED');
-    assert.equal(entry.routingEligible, false, 'registry entries never route; W-R5 is adapter-level opt-in');
+    assert.equal(entry.liveQualificationAllowed, expected.flipSection !== null, expected.flipSection !== null ? `live+routing flipped ${expected.flipSection}` : 'live qualification stays false through VERIFIED');
+    assert.equal(entry.routingEligible, expected.flipSection !== null, expected.flipSection !== null ? `live+routing flipped ${expected.flipSection}` : 'registry entries never route; W-R5 is adapter-level opt-in');
     assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
     assert.equal(getEngineEntryByVersion(expected.engineId, '3.0.0')?.engineId, expected.engineId);
   }
@@ -98,7 +98,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     0,
     'CERTIFIED needs a PA act — out of scope',
   );
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 7, 'the seven routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Banking OWNER_LOCKED_V3)');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 8, 'the eight routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Banking OWNER_LOCKED_V3)');
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
