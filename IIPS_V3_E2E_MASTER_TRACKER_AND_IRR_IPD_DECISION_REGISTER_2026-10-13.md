@@ -30295,4 +30295,11 @@ Next free line: §16.676.
 - Verified by text search: the document contains the Macro Economic Sector → Sector → Industry → Basic Industry code structure and definitions only — zero company names occur in it. It pins the tier vocabulary for the Phase 1 `industryClassification` fields (e.g. `IN010203001` Cement & Cement Products, `IN010301004` Iron & Steel, `IN020101001` Passenger Cars & Utility Vehicles); it does not assign any company to a tier.
 - Consequence, unchanged and by design: pack securities still carry `industryClassification: null` and the resolver refuses assessability (`INDUSTRY_CLASSIFICATION_UNVERIFIED`). The remaining admission step is an operator-supplied, checksum-pinned company→Basic_Ind_Code mapping (e.g. NSE scrip-master extract) against this pinned taxonomy. No tier is inferred from names, sectors or business descriptions.
 
-Next free line: §16.685.
+## 16.685 — Technology (IES-015) liveQualificationAllowed flipped on (2026-12-31)
+
+- `sector.technology` in `CERTIFIED_ENGINES_V3` (`EngineRegistry.ts`): `liveQualificationAllowed: false → true`; `routingEligible` was already true (Phase 0 PA decision 2026-12-28). Flags only — verificationStatus/gate (`VERIFIED` / `PA-W11-VER-01`), frozenBaseline and calibration (`technology-calibration-3.0.0`) unchanged; no calibration JSON touched (per §16.683 its governance fields are frozen records, not routing signals).
+- Evidence: shadow parity 2026-12-31 (`docs/integration/artifacts/shadow-parity-2026-12-31/`) technology v3 = frozen v1 on 12/12 E06 company-years; Phase 1 governed identity admission completed (#996 industry classifications, #998 BSE scrip listings). Verification record remains VR technology-2026-12-23 (§16.680).
+- Route posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology; fully off = Materials, Auto, Capital Markets, Industrials, Energy, Insurance, Telecom, Utilities. The `route.ts` header baseline is updated to match; the A13 approved blob for `EngineRegistry.ts` is re-pinned exactly (reference blob untouched; guard constants unchanged).
+- Wave 1 continues one sector per PR; Materials/Auto flips follow their own evidence review. Rollback: flip the flag back — the route refuses `3.0.0` by name and never falls back to `1.0.0`.
+
+Next free line: §16.686.

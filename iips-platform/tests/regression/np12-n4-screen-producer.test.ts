@@ -1191,7 +1191,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Technology verification (SS16.680, 2026-12-23, PA-W11-VER-01 Rev 21): sector.technology flipped PENDING_VERIFICATION -> VERIFIED under VR technology-2026-12-23; liveQualificationAllowed/routingEligible stay false. All twelve v3 entries VERIFIED.
     // PA-B4-QUAL-01 (2026-12-24): CERTIFIED_ENGINES_V2 promotes sector.telecom / sector.auto / sector.materials to CERTIFIED with liveQualificationAllowed true (verificationGate PA-B4-QUAL-01); the other five v2 entries stay PENDING_VERIFICATION/false; V3 entries and v1.0.0 rows untouched.
     // Lean v3.0.0 certification (2026-12-24, owner decision): sector.hospitality / sector.healthcare / sector.consumer promoted liveQualificationAllowed + routingEligible -> true (flags only; verificationStatus stays VERIFIED; no manifest-rev25-pinned engine/calibration file, acceptance evidence, gate revision or v1.0.0 byte moved — VR seal a0afa3a1… unchanged). Nine v3 entries keep both flags false; zero CERTIFIED.
-    approvedBlob: '821b27d1d599465b74b81140706b1692b14b3e6a',
+    // Technology live flip (2026-12-31, SS16.685): sector.technology liveQualificationAllowed -> true (routingEligible already true since the Phase 0 PA decision 2026-12-28; flags only — verificationStatus/gate/calibration unchanged; evidence: shadow-parity-2026-12-31 technology v3 = frozen v1 12/12). Eight v3 entries keep both flags false.
+    approvedBlob: '50f3e3d156699a424f5906253b66e8bee7c783f0',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',

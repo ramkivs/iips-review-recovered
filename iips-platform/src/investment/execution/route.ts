@@ -7,9 +7,10 @@
  * JSON `governance.liveQualificationAllowed` fields are frozen certification records and are not read here.
  *
  * Baseline (2026-12-31): 13 VERIFIED entries — the 12 PA-W11-VER-01 sectors plus Banking under
- * `OWNER_LOCKED_V3`. Promoted (both flags true): Banking, Hospitality, Healthcare, Consumer. Routing-only
- * (`routingEligible` true, `liveQualificationAllowed` false): Technology. Fully off (both false, refused):
- * Materials, Auto, Capital Markets, Industrials, Energy, Insurance, Telecom, Utilities.
+ * `OWNER_LOCKED_V3`. Promoted (both flags true): Banking, Hospitality, Healthcare, Consumer, Technology
+ * (Technology live-flipped §16.685, 2026-12-31; routing-only between the 2026-12-28 routing switch and
+ * the flip). Fully off (both false, refused): Materials, Auto, Capital Markets, Industrials, Energy,
+ * Insurance, Telecom, Utilities.
  *
  * A refused `3.0.0` request stays refused. It is never answered by `1.0.0`, because that would hand back a
  * different score than the one asked for. To roll back, stop asking for `3.0.0` or turn the flags off.

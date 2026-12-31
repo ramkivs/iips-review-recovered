@@ -1,8 +1,9 @@
 /**
  * W-R5 — engine version route (`src/investment/execution/route.ts`) and the v3.0.0 qualification profiles.
  *
- * 1. As shipped: `1.0.0` answers by default. Nine engines still refuse `3.0.0` (never answered by `1.0.0`);
- *    hospitality, healthcare and consumer were promoted by the lean v3.0.0 certification (2026-12-24).
+ * 1. As shipped: `1.0.0` answers by default. Eight engines still refuse `3.0.0` (never answered by `1.0.0`);
+ *    hospitality, healthcare and consumer were promoted by the lean v3.0.0 certification (2026-12-24),
+ *    technology live-flipped 2026-12-31 (§16.685); banking runs under OWNER_LOCKED_V3.
  * 2. Profiles: filed figures from the frozen Technology and Materials sets go through v3 qualification and
  *    dispatch and must give the frozen scores. The other nine use synthetic issuers, which prove wiring only.
  * 3. On: the registry lookup is replaced in this process only. The product has no switch that does this.
@@ -272,7 +273,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engines off, one routing-eligible-but-live-disabled, three lean-certified', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engines off, five promoted (Banking, Hospitality, Healthcare, Consumer, Technology)', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -281,10 +282,9 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engin
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the eight fully-off 3.0.0 engines and the one routing-eligible-but-live-disabled engine are refused by name; the three lean-certified answer', () => {
+  test('the eight fully-off 3.0.0 engines are refused by name; the five promoted engines answer', () => {
     assert.equal(V3_IDS.length, 13);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking']);
-    const ROUTING_ELIGIBLE_LIVE_DISABLED = new Set(['sector.technology']);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {
@@ -294,23 +294,16 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engin
       assert.equal(route.ok, false, engineId);
       if (route.ok) continue;
       assert.equal(route.code, 'ENGINE_VERSION_NOT_ROUTABLE');
-      if (ROUTING_ELIGIBLE_LIVE_DISABLED.has(engineId)) {
-        // Technology was switched on for routing (routingEligible: true) but live qualification
-        // is still off: refused on the liveQualificationAllowed flag alone, never on routingEligible.
-        assert.match(route.detail, /liveQualificationAllowed is false/);
-        assert.doesNotMatch(route.detail, /routingEligible is false/);
-        continue;
-      }
       assert.match(route.detail, /liveQualificationAllowed is false; routingEligible is false/);
     }
   });
 
   test('a refused 3.0.0 request runs no engine at all', () => {
     let calls = 0;
-    const report = run(TECH, { 'sector.technology': '3.0.0' }, { execute: () => { calls += 1; throw new Error('must not run'); } });
+    const report = run(MANAGER, { 'sector.capital-markets': '3.0.0' }, { execute: () => { calls += 1; throw new Error('must not run'); } });
     assert.equal(calls, 0);
     assert.equal(report.executions.length, 0);
-    assert.deepEqual(report.refusals.map((refusal) => [refusal.code, refusal.engineId]), [['ENGINE_VERSION_NOT_ROUTABLE', 'sector.technology']]);
+    assert.deepEqual(report.refusals.map((refusal) => [refusal.code, refusal.engineId]), [['ENGINE_VERSION_NOT_ROUTABLE', 'sector.capital-markets']]);
   });
 
   test('a version or engine that does not exist is refused, not run on 1.0.0', () => {
