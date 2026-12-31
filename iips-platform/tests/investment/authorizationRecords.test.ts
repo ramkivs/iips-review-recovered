@@ -180,8 +180,8 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('twenty records are listed, all decision O3, in the order they were decided', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 20);
+  test('twenty-one records are listed, all decision O3', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 21);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
@@ -203,6 +203,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       ['O3', '2026-12-27'],
       ['O3', '2026-12-27'],
       ['O3', '2026-12-27'],
+      ['O3', '2026-12-13'],
     ]);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => record.record), [
       'docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md',
@@ -225,6 +226,7 @@ describe('W05 — the record list transcribes the committed records, and nothing
       'docs/integration/IID-O3-P3B-COMBINED-55-INS-LIFE-PA-DECISION-2026-12-27.md',
       'docs/integration/IID-O3-P3B-COMBINED-55-CA-VEDL-PA-DECISION-2026-12-27.md',
       'docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md',
+      'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md',
     ]);
   });
 
@@ -1370,4 +1372,13 @@ describe('W05 — naming a record does not change the dataset class', () => {
     assert.equal('authorizationReferences' in read, false, 'a basis that names a record carries no reference and is checked as none');
     assert.equal(classifyDataset({ sourceRights: basisOnly }), 'OPERATOR_SUPPLIED');
   });
+});
+
+test('delegated Banking V3 Q2 local record is exact-input only and records its restrictions',()=>{
+  const record=AUTHORIZATION_RECORDS.find(r=>r.record.endsWith('IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'))!;
+  assert.ok(record);assert.equal(record.admittedInputs.length,1);assert.deepEqual(record.admittedDatasets,[]);
+  const text=textOf(record.record),input=record.admittedInputs[0]!;
+  assert.equal(input.establishedBy,'STATED');assert.ok(text.includes(input.label));assert.ok(text.includes(input.inputDigest));
+  assert.ok(text.includes('does not resolve that clock conflict'));assert.ok(text.includes('No redistribution'));
+  assert.deepEqual(input.datasetVersionsAlone,[]);
 });

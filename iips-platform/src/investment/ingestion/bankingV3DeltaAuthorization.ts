@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { resolve, dirname, basename } from 'node:path';
 import { buildManifest, sourceRightsOf, type DatasetInputProvenance, type SourceRightsDeclaration } from '../fundamentals/manifest';
-import { authorizationBasisOf, citeAuthorizationRecords } from '../fundamentals/authorizationRecords';
+import { authorizationBasisOf, authorizationRecordSha256, citeAuthorizationRecords, findAuthorizationRecord } from '../fundamentals/authorizationRecords';
 import { computeInputDigest } from './multiInput';
 import type { ReadResult } from './writer';
 import { prepareBankingV3Delta, type BankingV3Delta } from './bankingV3Delta';
@@ -24,6 +24,24 @@ export function bankingV3DeltaInput(deltaPath: string, bytes: Uint8Array, issuer
   if (basename(absolute) !== 'banking-v3-q2fy27-delta.json') throw new Error('Unexpected delta filename');
   const files = [{name: 'banking-v3-q2fy27-delta.json', sha256: createHash('sha256').update(bytes).digest('hex')}];
   return {inputDir: dirname(absolute), files, inputDigest: computeInputDigest(files), issuerIds: [...issuerIds], sectors: ['Banking']};
+}
+
+/** Cite the new exact-byte decision for every resulting input it admits, in manifest order.
+ * The decision must admit the delta itself. We never invent stand-alone dataset identities for
+ * old bundles; if a record requires one, the closed citation checker refuses this operation.
+ * This function only prepares references and never registers or authorizes a new decision. */
+export function citeBankingV3DeltaDecision(
+  baseInputs:readonly {readonly inputDir:string;readonly inputDigest:string}[],
+  deltaInput:{readonly inputDir:string;readonly inputDigest:string},
+  recordPath:string,recordBytes:Uint8Array,
+) {
+  const record=findAuthorizationRecord(authorizationRecordSha256(recordBytes));
+  const file={suppliedPath:recordPath,bytes:recordBytes};
+  const notBuilt=(input:{readonly inputDir:string;readonly inputDigest:string})=>({...input,datasetVersion:()=>{throw new Error('A pre-existing bundle or delta is not independently rebuilt by Q2 preflight');}});
+  // Use the closed citation checker for unknown records and non-admitted delta errors.
+  if(!record || !record.admittedInputs.some(i=>i.inputDigest===deltaInput.inputDigest)) return citeAuthorizationRecords([file],[notBuilt(deltaInput)]);
+  const admitted=new Set(record.admittedInputs.map(i=>i.inputDigest));
+  return citeAuthorizationRecords([file],[...baseInputs.filter(i=>admitted.has(i.inputDigest)),deltaInput].map(notBuilt));
 }
 
 /**
@@ -47,10 +65,7 @@ export function authorizeBankingV3Delta(
   if (candidate.baseDatasetVersion !== base.manifest.datasetVersion) throw new Error('Verified base identity changed');
   const deltaInput = bankingV3DeltaInput(deltaPath, deltaBytes, delta.periods.map(p => p.issuerId));
   if (base.manifest.inputs.some(input => input.inputDigest === deltaInput.inputDigest)) throw new Error('Delta input is already recorded');
-  const references = citeAuthorizationRecords([{suppliedPath: recordPath, bytes: recordBytes}], [{
-    inputDir: deltaInput.inputDir, inputDigest: deltaInput.inputDigest,
-    datasetVersion: () => { throw new Error('A delta alone is not a standalone dataset'); },
-  }]);
+  const references = citeBankingV3DeltaDecision(base.manifest.inputs,deltaInput,recordPath,recordBytes);
   if (references.some(ref => rights.authorizationReferences!.some(old => old.recordSha256 === ref.recordSha256))) {
     throw new Error('The delta authorization record is already cited by the base');
   }

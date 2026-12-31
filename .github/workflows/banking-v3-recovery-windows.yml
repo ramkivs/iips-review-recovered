@@ -1,0 +1,260 @@
+name: Banking V3 recovery components Windows fixtures
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/banking-v3-recovery-windows.yml'
+      - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SingleKeyPinUpdate.ts'
+      - 'iips-platform/tests/investment/banking-v3-single-pin-update.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
+      - 'iips-platform/src/banking-v3-review/bankingV3SourcePages.ts'
+      - 'iips-platform/src/banking-v3-review/inspect-banking-v3-source-pages.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-pages.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-rights-composition.test.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DeltaAuthorization.ts'
+      - 'iips-platform/src/investment/cli/publish-banking-v3-q2.ts'
+      - 'iips-platform/operator-tools/publish-banking-v3-q2.cjs'
+      - 'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'
+      - 'docs/integration/.gitattributes'
+      - 'iips-platform/tests/investment/banking-v3-q2-publication.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-cli.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-owner-route.test.ts'
+      - 'scripts/publish-banking-v3-q2.ps1'
+      - 'scripts/run-banking-v3-local-test.ps1'
+      - 'scripts/restore-banking-v3-local-test.ps1'
+      - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
+      - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
+      - 'iips-platform/operator-tools/export-banking-v3-identity-review.cjs'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-identity-review-copy.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityMergeReview.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-identity-merge-review.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-merge-review.test.ts'
+      - 'scripts/export-banking-v3-identity-review.ps1'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityAdmissionAuthorization.ts'
+      - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
+      - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
+      - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
+      - 'iips-platform/tests/investment/banking-v3-recovery-copy.test.ts'
+      - 'scripts/inspect-banking-v3-pin-mentions.ps1'
+      - 'iips-platform/package*.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/banking-v3-recovery-windows.yml'
+      - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SingleKeyPinUpdate.ts'
+      - 'iips-platform/tests/investment/banking-v3-single-pin-update.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
+      - 'iips-platform/src/banking-v3-review/bankingV3SourcePages.ts'
+      - 'iips-platform/src/banking-v3-review/inspect-banking-v3-source-pages.ts'
+      - 'iips-platform/tests/investment/banking-v3-source-pages.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-rights-composition.test.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DeltaAuthorization.ts'
+      - 'iips-platform/src/investment/cli/publish-banking-v3-q2.ts'
+      - 'iips-platform/operator-tools/publish-banking-v3-q2.cjs'
+      - 'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'
+      - 'docs/integration/.gitattributes'
+      - 'iips-platform/tests/investment/banking-v3-q2-publication.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-cli.test.ts'
+      - 'iips-platform/tests/investment/banking-v3-owner-route.test.ts'
+      - 'scripts/publish-banking-v3-q2.ps1'
+      - 'scripts/run-banking-v3-local-test.ps1'
+      - 'scripts/restore-banking-v3-local-test.ps1'
+      - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
+      - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
+      - 'iips-platform/operator-tools/export-banking-v3-identity-review.cjs'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-identity-review-copy.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3IdentityMergeReview.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-identity-merge-review.ts'
+      - 'iips-platform/tests/investment/banking-v3-identity-merge-review.test.ts'
+      - 'scripts/export-banking-v3-identity-review.ps1'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
+      - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityProposalPreparation.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SecurityAdmissionAuthorization.ts'
+      - 'iips-platform/tests/investment/banking-v3-security-candidate.test.ts'
+      - 'handoff/banking-v3-blueprint/q2-identity-review-only/**'
+      - 'iips-platform/src/investment/cli/*banking-v3*backup*.ts'
+      - 'iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts'
+      - 'iips-platform/src/investment/cli/inspect-banking-v3-pin-mentions.ts'
+      - 'iips-platform/tests/investment/banking-v3-recovery-copy.test.ts'
+      - 'scripts/inspect-banking-v3-pin-mentions.ps1'
+      - 'iips-platform/package*.json'
+permissions:
+  contents: read
+jobs:
+  windows-fixtures:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            iips-platform
+            .gitattributes
+            handoff/banking-v3-blueprint/q2-identity-review-only
+            scripts/inspect-banking-v3-pin-mentions.ps1
+            scripts/export-banking-v3-identity-review.ps1
+            scripts/publish-banking-v3-q2.ps1
+            scripts/run-banking-v3-local-test.ps1
+            scripts/restore-banking-v3-local-test.ps1
+            docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md
+            docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md
+            docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md
+            docs/integration/IID-O3-P3B-COMBINED-55-CA-VEDL-PA-DECISION-2026-12-27.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: iips-platform/package-lock.json
+      - name: Install platform dependencies
+        working-directory: iips-platform
+        run: npm ci
+      - name: Verify branch-independent exporter extraction
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP ('identity-export-' + [guid]::NewGuid().ToString('N') + '.cjs')
+          try {
+            $ref = (& git rev-parse HEAD).Trim()
+            $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');const r=process.argv[2]+':iips-platform/operator-tools/export-banking-v3-identity-review.cjs';fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',r]),{flag:'wx'});"
+            & node -e $js $file $ref
+            if ($LASTEXITCODE -ne 0) { throw 'Blob extraction failed.' }
+            $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
+            $actual = (& git hash-object --no-filters -- $file).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Extracted blob differs.' }
+          } finally { if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file } }
+      - name: PowerShell 5.1 local package script syntax and safe refusal
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          trap { Write-Host ('::error::' + $_.Exception.Message.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')); exit 1 }
+          $package = Join-Path $env:RUNNER_TEMP ('bank-local-package-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $package | Out-Null
+          try {
+            foreach ($name in @('run-banking-v3-local-test.ps1','restore-banking-v3-local-test.ps1')) {
+              $file = Join-Path (Join-Path (Get-Location).Path 'scripts') $name
+              $tokens = $null; $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($file,[ref]$tokens,[ref]$errors)
+              if ($errors.Count -ne 0) { throw "PowerShell syntax failure: $name" }
+            }
+            Copy-Item -LiteralPath '.\scripts\run-banking-v3-local-test.ps1' -Destination $package
+            [IO.File]::WriteAllText((Join-Path $package 'commit.txt'),'not-a-commit')
+            $old = $ErrorActionPreference
+            try {
+              $ErrorActionPreference = 'Continue'
+              $out = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $package 'run-banking-v3-local-test.ps1') -DryRun 2>&1 | Out-String)
+              $code = $LASTEXITCODE
+              $global:LASTEXITCODE = 0
+            } finally { $ErrorActionPreference = $old }
+            if ($code -eq 0 -or $out -notmatch 'Invalid package commit') { throw "Expected invalid-commit refusal: $out" }
+            if (Test-Path (Join-Path $package 'banking-v3-q2-result.json')) { throw 'A result was unexpectedly written.' }
+          } finally { Remove-Item -LiteralPath $package -Recurse -Force }
+      - name: Synthetic backup and recovery CLI tests
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts
+      - name: Synthetic read-only runtime identity export
+        working-directory: iips-platform
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $output = (& npx tsx --test tests/investment/banking-v3-identity-review-export.test.ts tests/investment/banking-v3-identity-merge-review.test.ts 2>&1 | Out-String)
+          $code = $LASTEXITCODE
+          Write-Host $output
+          if ($code -ne 0) {
+            $at = $output.IndexOf('not ok')
+            if ($at -lt 0) { $at = 0 }
+            $detail = $output.Substring($at, [Math]::Min(5000, $output.Length - $at)).Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error::$detail"
+            exit $code
+          }
+      - name: Synthetic partial dataset and identity backup
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "pair-only backup" tests/investment/banking-v3-explicit-backup.test.ts
+      - name: Synthetic singleton pin update
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-single-pin-update.test.ts
+      - name: Synthetic paired recovery and explicit pin candidate
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-paired-recovery-rehearsal.test.ts
+      - name: Read-only exact-input decision composition
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-rights-composition.test.ts
+      - name: Synthetic source custody checks
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-source-custody.test.ts tests/investment/banking-v3-source-pages.test.ts
+      - name: Synthetic four-bank delta assembly fixtures
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts
+      - name: Synthetic masked SBI publication boundary
+        working-directory: iips-platform
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $output = (& npx tsx --test tests/investment/banking-v3-q2-publication.test.ts tests/investment/banking-v3-q2-cli.test.ts 2>&1 | Out-String)
+          $code = $LASTEXITCODE
+          Write-Host $output
+          if ($code -ne 0) {
+            $at = $output.IndexOf('not ok')
+            if ($at -lt 0) { $at = 0 }
+            $detail = $output.Substring($at, [Math]::Min(5000, $output.Length - $at)).Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error::$detail"
+            exit $code
+          }
+      - name: Synthetic persisted SBI route
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "persisted synthetic SBI" tests/investment/banking-v3-owner-route.test.ts
+      - name: Synthetic security proposal CLI fixture
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "security proposal CLI reads" tests/investment/banking-v3-security-candidate.test.ts
+      - name: Synthetic security authorization refusal
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "security authorization CLI cannot" tests/investment/banking-v3-security-candidate.test.ts
+      - name: Synthetic combined candidate preview
+        working-directory: iips-platform
+        run: npx tsx --test --test-name-pattern "combined preview binds" tests/investment/banking-v3-security-candidate.test.ts
+      - name: PowerShell 5.1 read-only pin mention wrapper
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP ('bank-pin-fixture-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $root | Out-Null
+          try {
+            Set-Content -LiteralPath (Join-Path $root 'fixture.json') -Value '{"expectedDatasetDigest":"synthetic-private-value"}' -Encoding UTF8
+            $raw = & .\scripts\inspect-banking-v3-pin-mentions.ps1 -SearchRoot $root | Out-String
+            $out = $raw | ConvertFrom-Json
+            if ($out.state -ne 'READ_ONLY_MENTIONS_NOT_ACTIVE_PINS' -or $out.activePinEstablished -ne $false -or @($out.matches).Count -ne 1 -or $out.matches[0] -ne 'fixture.json') { throw 'Unexpected inspection result' }
+            if ($raw.Contains('synthetic-private-value')) { throw 'Inspection exposed a configuration value' }
+          } finally { Remove-Item -LiteralPath $root -Recurse -Force }

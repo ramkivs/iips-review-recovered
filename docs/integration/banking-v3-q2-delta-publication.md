@@ -1,5 +1,14 @@
 # Banking V3 Q2 FY27 local delta publication
 
+> **Current local-test path:** The older status notes below are historical and references to an
+> unconditional execute gate are superseded. The delegated exact-input decision is registered.
+> The current publisher performs a dry run, verifies a dataset/identity backup immediately before
+> a dataset-only write, and evaluates persisted issuer-only V3. It does not change identity,
+> promote securities, update external pins, or establish corporate-action coverage. The local
+> owner route in the reviewed source does not use an externally configured execution pin.
+> Other consumers, if any, are outside this path. Stop readers and writers before execution.
+> Use the delivered local-test package and its verified run/restore scripts; no manual hash edits.
+
 This is an owner-asserted, local-personal-use path. It is not independent financial validation.
 
 ## Owner's instruction and its scope
@@ -32,6 +41,31 @@ registered in `authorizationRecords.ts` for the actual delta. The record must ad
 computed by `bankingV3DeltaInput`; neither a hand-edited manifest nor an unrelated prior decision
 admits new inputs. Include real capture dates and `retrievedLater` flags, not guessed dates.
 The present SBI Q2 source review has not established both NPA denominators.
+
+`iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts` can assemble an
+**unauthorized draft** once reviewed claims exist. Its review JSON has exactly `schema`
+(`IIPS_BANKING_V3_Q2_SOURCE_REVIEW_V1`), `periods`, `evidence` and `definitions`; it derives
+the base identity from the verified dataset rather than accepting a hand-entered hash. It
+checks four issuer bindings, period and evidence structure, required core fields and captured
+basis references. By default it writes nothing; optional `--output` exclusively creates a new
+`banking-v3-q2fy27-delta.json` outside the dataset. This does not verify the actual source
+claims, create a decision, change staged security statuses or authorize publication. A real
+review file does not yet exist. Prepare the delta against the *resulting* governed dataset after
+security admission, not the earlier dataset: no silent rebasing is allowed. For advance review,
+`iips-platform/src/investment/cli/inspect-banking-v3-combined-candidate.ts` accepts a verified
+base dataset, explicit operator-supplied identity source, four reasons, date and Q2 source-review
+JSON. It computes the proposed security candidate in memory and binds the Q2 draft to that
+intermediate content identity. It only prints a preview: it creates no artifact, decision, backup,
+identity installation, pin change or dataset write. The preview cannot establish source truth,
+authorization, a compatible pin update, or operational safety. No complete real source-review
+JSON or admissible identity source set is currently available. A later real operation must prove
+the installed intermediate content exactly matches the preview and must pass all existing gates.
+For an explicitly incomplete review, the same read-only CLI accepts `--allow-incomplete`
+as its final argument. It preserves null values and their mask reasons, reports the unresolved
+publication gaps, and labels the entire output `COMBINED_PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED`.
+Blank unresolved basis references are reported as gaps; they are not invented. This mode is
+not publication dry-run, does not score or write, and does not alter publication policy. All four issuer rows and the normal structural bindings are still required; reviewed
+source claims and an eligible identity source are not supplied by the tool.
 
 From the repository root on Windows, once those prerequisites exist and platform dependencies
 are installed:
@@ -66,8 +100,8 @@ The earlier safety tooling and synthetic tests are preparation, not evidence tha
 near completion. The work remaining includes:
 
 1. **Q2 source and admission:** assemble real four-bank evidence with verified period, scope,
-   definitions, publication and capture chronology, including SBI's standalone NPA denominator
-   basis. Construct and register a decision for the actual exact delta bytes; no such delta or
+   definitions, publication and capture chronology. Establish SBI's standalone NPA denominator
+   basis or retain both cells masked under the explicit policy above. Construct and register a decision for the actual exact delta bytes; no such delta or
    decision currently exists. The 48 review rows are withheld or otherwise not admitted, not a
    finding that every lead is factually wrong.
 2. **Two distinct identity states:** establish admissible four-bank identity records and listing/
@@ -88,6 +122,20 @@ near completion. The work remaining includes:
    real writer, so this is not an instruction to use the candidate. The security candidate changes
    the dataset version: the later Q2 delta must bind to that resulting version and have its own
    proper admission. It must never be silently rebased.
+
+   `iips-platform/src/investment/cli/prepare-banking-v3-security-proposal.ts` can derive
+   proposal versions from a verified dataset and an explicitly supplied identity source, with
+   four separately supplied operator reasons. It refuses missing or ineligible declarations,
+   unread records and stale base identities. By default it writes nothing; optional `--output`
+   creates a new `banking-v3-security-admission.json` outside both input trees without
+   overwriting an existing file. That artifact is **not an admission or a decision**. This
+   command cannot turn the excluded review-only sources into eligible records or prove their
+   action coverage. The required real identity sources and separate registered decision still
+   do not exist, so the output option is not yet an instruction for the installed dataset.
+   `iips-platform/src/investment/cli/inspect-banking-v3-security-authorization.ts` can
+   later check a supplied proposal and decision against the existing registry and verified base
+   without writing either input. The required exact record and admissible identity sources do
+   not currently exist; this CLI does not create them or install the candidate.
 3. **Schema mismatch to review:** the supplied dataset contains `STAGED_NOT_ADMITTED`, while the
    current `InstrumentStatus` TypeScript union lists only `ASSESSABLE`, `OUT_OF_SCOPE` and
    `INELIGIBLE`. The verified reader returns the supplied value; do not silently coerce it or
@@ -145,6 +193,17 @@ execution gate therefore refuses all writes until that is resolved; there is no 
 All four bank securities in the supplied base copy are `STAGED_NOT_ADMITTED`. Their status has
 not been changed and portfolio qualification may refuse them; no score is promised.
 
+A separate synthetic Q2 orchestration regression now exercises the **issuer-only** persisted V3
+route with all four dataset securities still `STAGED_NOT_ADMITTED`. It substitutes both the
+registered-decision check and the unconditional real-write gate in the test; the actual governed
+writer/reloader then leaves all four statuses unchanged. Three complete synthetic issuers return
+V3 results with valuation masked, while the synthetic SBI row with masked core NPAs is withheld.
+This proves that status promotion is not intrinsically required for that particular issuer-only
+synthetic evaluation. It is **not** proof that a staged holding can be resolved or assessed in a
+portfolio, does not establish identity/action coverage or an installed consumer pin, and does
+not authorize a write. The real source rows and exact decision remain unadmitted and no real
+score is implied.
+
 SBI's FY26 annual report is available on the separate `evidence/banking-ar-intake-raw` branch
 at `evidence/real-issuer/W11-EV-BANKING-AR-INTAKE/raw/SBIN_FY26_Annual_Report.pdf`.
 Physical p.243 explicitly labels FY26 “Gross NPA to Gross Advances” 1.49% and “Net NPA to Net
@@ -153,6 +212,26 @@ next to the September 2026 1.39%/0.36% ratios. This is meaningful prior-period c
 but the Q2 table does not itself label either denominator or confirm the basis stayed unchanged.
 No Q2 SBI denominator has been admitted by inference. The retrieved annual report matches the
 existing annual-intake manifest hash; that match alone is not independent authentication of origin.
+
+#### Recheck of the banking raw evidence branch
+
+At `evidence/banking-ar-intake-raw` commit `df7e2bc5f76cb6b696af4f7d92cbb7a16b55d252`,
+the SBI-named raw PDFs comprise FY24–FY26 annual reports and Q3FY26–Q2FY27 quarterly
+results/presentations. The Q2 folder contains `SBI_Q2FY27_Results.pdf` and
+`SBI_Q2FY27_Presentation.pdf`, and their Git blobs are identical to the copies in this checkout.
+Their local SHA-256 hashes are respectively
+`1e8201a5ebb4ad3fbbb84aa7e4f4018f2ac0d1e3333092214aef7cec063c637e` and
+`4826c3bb8364d46a06398fe45f8c7609f35288fd337737b5bd56e5e9b0a946a2`. A hash or Git blob
+match identifies bytes, not the issuer origin or capture date. The supplied presentation has 47
+physical pages. An extraction search found the relevant NPA material on pp.6, 9, 13, 29, 30,
+and 45; the five textless pages were visually checked and are section/closing slides. The
+results have 32 physical pages; p.2 was visually checked because its extracted text is garbled.
+That page labels the Q2 values simply as “% of gross NPAs” and “% of net NPAs,” without
+explicitly identifying the denominators. The presentation labels them gross/net NPA ratios,
+also without explicit Q2 denominator definitions in the located passages. This is a bounded
+review of the available files and located text, not a claim that no other source exists. The
+FY26 annual report's definition and matching prior-period comparative remain corroboration,
+not direct confirmation of the Q2 definition. No Q2 admission follows from this recheck.
 
 **Remediation:** obtain an issuer or exchange filing explicitly defining both September 2026
 standalone denominators, retain its real retrieval date and exact source reference, and review it
@@ -166,8 +245,19 @@ identifiable primary filing page; it must not be represented as primary issuer e
 admitted without the source and chronology review. If the basis cannot be established,
 leave the relevant cells explicitly masked: the locked scorer withholds the composite when GNPA
 or NNPA is absent, rather than fabricating a score. A synthetic regression tests that outcome.
-This does not itself authorize a partial Q2 publication: the current publication preflight
-requires those core fields and remains fail-closed.
+This does not itself authorize a partial Q2 publication. The publication preflight remains strict
+by default. An explicit `--allow-masked-sbi-npa` CLI option (`-AllowMaskedSbiNpa` in the
+PowerShell wrapper) permits **only** SBI GNPA and/or NNPA to remain null with nonblank mask
+reasons; blank source references for those masked fields are reported as unavailable rather
+than synthesized. A nonblank reference that does not match a capture remains a refusal. All
+other required fields and issuer/source bindings remain subject to the normal checks. The exact
+partial delta still requires its own registered admission decision; an unrelated decision cannot
+be reused. The dry-run and any future published result explicitly report the chosen policy. When
+such persisted SBI inputs reach the locked scorer, its composite is withheld and no V1 fallback
+is used. The real execute gate remains unconditionally closed; no real decision, eligible identity,
+source-complete delta, compatible pin update or coordinated restore is created by this option.
+Synthetic tests substitute authorization and the live gate solely to exercise the real writer,
+reload, and four V3 evaluations, with SBI unavailable and no synthetic score exposed.
 
 ### Additional Q2 source leads (review only)
 
@@ -183,6 +273,34 @@ triple in that handler. This describes that specific repository route, not every
 consumer. The execution APIs permit callers to supply an expected digest, and external processes,
 configuration, cached snapshots and deployed versions have not been inspected. Therefore it
 would be unsafe to conclude there is no external pin or no need for a coordinated update.
+
+#### Operator observations from the installed Windows environment (not an attestation)
+
+The operator reported a bounded literal search under `H:\IIPS\runtime` with no matches
+(1,055 files examined, 42 exclusions, no read errors, not truncated). The same search of
+the launcher-specified application checkout found only the execution API files and an execution
+test (3,562 examined, 4,744 exclusions), while the market-data checkout found no matches
+(2,628 examined, 1,734 exclusions); neither search had read errors or truncation. These are
+operator-reported observations, not a complete consumer inventory. They exclude dependencies,
+other naming, process arguments and environment values, and do not establish an active pin or
+its absence. The reported application commit was `1c8c13cfef5970f6a2b19522b6bdd0713eb46e23`.
+The operator also compared the on-disk banking research route and execution `execute.ts`,
+`inputs.ts` and `types.ts` against the PR review checkout: all four matched when ignoring line
+endings. This does not establish the code loaded by running processes or rule out another caller.
+The launcher is reported to use the managed `-StartServices` path; **do not rerun it as an
+inspection**: it stops and starts services. No live pin-update or coordinated restore has been
+established by these observations, so the real-publication gate remains closed.
+
+For a bounded local investigation, `scripts/inspect-banking-v3-pin-mentions.ps1 -SearchRoot
+<directory>` looks for the literal `expectedDatasetDigest` in selected configuration and code
+file extensions. It reports relative paths only, not matching lines or pin values. It is read-only
+and skips dataset, identity, backup, `.git` and dependency directories, links, oversized files,
+and other extensions, with limits on entries, files and depth. Review `excludedEntries`,
+`readErrors` and `truncated`. This is a lead finder, not proof that a found configuration is used;
+absence of matches cannot prove absence of a pin. It does not inspect running processes,
+environment variables, code outside the selected tree or other pin names. A narrowly scoped
+Windows CI fixture is configured for the PowerShell wrapper and synthetic backup/recovery CLI;
+it is not a test of the installed Windows runtime or of coordinated publication.
 
 The governed identity provisioner and dataset writer are separate publication operations, not
 one transaction. Identity publication swaps individual files; a live reader can observe an
@@ -227,8 +345,33 @@ second reads that object (not the enclosing result) from an independently retain
 its custody and origin are not verified. This CLI is useful only after identifying an actual
 file-backed consumer pin and making the backups; it cannot establish either prerequisite.
 
-Independent receipt custody and verification, retention of pin configuration, stopped consumers,
-Windows deployment and restore orchestration remain unimplemented. Neither function is connected
+An explicit backup creator now exists at
+`iips-platform/src/investment/cli/create-banking-v3-backup.ts`. It requires `--execute`,
+`--dataset`, `--identity`, `--pin-file` and `--backup-dir`; the last path must be a new folder
+under an existing parent. It copies the dataset, identity and one identified file-backed pin,
+then verifies them together and prints a sensitive receipt for independent safekeeping. The
+backup itself may contain private data or credentials; ensure the destination and receipt have
+appropriate access controls. Requested POSIX permissions do not establish Windows ACLs. It never
+replaces an existing backup. A failed copy leaves the new folder for inspection rather than
+removing it. Synthetic tests exercise it with a test-only stopped-consumer restore. This is a
+**component, not an end-to-end production procedure**: it does not find pins, stop consumers,
+ensure exclusive access, protect the receipt, update anything, or restore files. The exact
+installed configuration, multiple or non-file pins and Windows behavior remain unverified.
+Do not run it for a real write until the missing publication and recovery prerequisites are
+satisfied and reviewed. The creator is not connected to the disabled Q2 publisher.
+
+`iips-platform/src/investment/cli/prepare-banking-v3-recovery-copy.ts` can materialize a
+receipt-verified dataset/identity/pin backup into a **new, separate** recovery directory. It
+checks that the backup, recovery and supplied live paths are disjoint and does not alter live
+files. It checks the recovery copy against the retained receipt before returning. It takes
+`--execute`, `--dataset`, `--identity`, `--pin-file`, `--backup-dataset`, `--backup-identity`,
+`--backup-pin-file`, `--recovery-dir` and `--receipt`. This is not a restore operation: replacing
+live files still needs a separately reviewed, tested coordinator. A valid copy plus a substituted
+receipt can pass; the receipt must be independently protected. Synthetic tests use disposable
+folders and do not establish Windows behavior or active consumer pins.
+
+Independent receipt custody and verification, pin discovery, stopped consumers, Windows
+operation and restore orchestration remain unimplemented. None of these helpers is connected
 to real Q2 publication.
 
 A separate **synthetic-only** test rehearses identity publication, dataset publication and a
@@ -293,3 +436,243 @@ is labelled `SIMULATED_NOT_INSTALLABLE`: it is neither authority to publish nor 
 coverage, pin-update or historical-listing proof. No files are written. The installed source
 might change while it is being read; any eventual publication must independently revalidate
 and enforce a current-source match with its own rollback protections.
+
+### Explicit singleton pin candidate (not installation)
+
+`iips-platform/src/investment/cli/prepare-banking-v3-single-pin-candidate.ts` is a
+limited preview for an explicitly identified, independent regular configuration file whose
+entire content is the singleton JSON object `expectedDatasetDigest`. It reads and verifies
+two datasets with the governed reader, requires the old execution digest to match, computes
+the new **execution** digest, and optionally writes a new, exclusively-created candidate named
+`banking-v3-proposed-pin.json` outside both dataset parent trees. It never alters the supplied
+pin. It rejects extra or duplicate keys and all other formats. No existing consumer has been
+shown to use this format; the user's active pin remains unknown. A matching value does not
+prove a file is used, and this utility cannot discover environment variables, other processes,
+or other pins. It does not authorize or install anything or make multi-resource updates atomic.
+The paired recovery test uses disposable synthetic trees, not a live restore.
+
+Usage requires three **existing** paths supplied by the operator after verification: from
+`iips-platform`, invoke `npx tsx src/investment/cli/prepare-banking-v3-single-pin-candidate.ts`
+with `--dataset`, `--candidate-dataset`, and `--pin-file`; optionally add `--output` with the
+exact filename above in an existing, separate output directory. No real paths for an admitted
+candidate dataset or active singleton pin are currently known, so this is not a runnable live
+update or a reason to enable publication.
+
+The Windows-covered synthetic Q2 test now joins the pieces in one disposable rehearsal: it
+creates a verified dataset/identity/pin backup, prepares a computed execution pin from the
+verified base and Q2 candidate, exercises the governed Q2 write with **test-only substituted**
+authorization and publication gate, checks the pin against persisted bytes, and restores the
+backup in test scaffolding. Additional fault-point tests restore the old pin and dataset after
+identity, dataset and pin stages. This is not atomic, does not test process interruption or
+live services, and provides no operator restore command. Notably, candidate digest calculation
+must start from the verified reader's content (including its dataset schema): a hand-assembled
+object can have a different execution digest even where the governed content identity agrees.
+
+The Q2 draft-preparation CLI also accepts the explicit `--allow-masked-sbi-npa` switch. It
+uses the same narrow publication-gap policy: both masked cells remain null with reasons,
+uncaptured nonblank basis claims still fail, and other issuers' missing core fields still fail.
+Without the switch, preparation remains strict. The resulting JSON is an **unauthorized
+draft**; the switch must also be separately supplied to the later publication preflight and
+does not register a decision or open the real-write gate. No complete real review is supplied.
+
+The combined security/Q2 **read-only** preview also accepts `--allow-masked-sbi-npa` as an
+alternative to `--allow-incomplete`. The two flags are mutually exclusive: the former applies
+the narrow SBI exception while requiring all other strict source checks; the latter reports
+ordinary strict gaps for partial review. Neither flag changes the bytes, authorizes a proposal,
+proves identity/action coverage, or publishes a dataset.
+
+### Executive-transport observation and issuer endpoint boundary
+
+The operator reported a Node process listening on port 8787 whose command line matched both
+`executive-transport` and the expected repository name. This identifies a likely consumer; it
+does not establish its loaded code, current data root, environment, or other consumers and
+pins. A read-only GET to its Banking V3 issuer-list endpoint can compare its reported governed
+`datasetVersion` to the previously verified installed dataset; a match is useful evidence of
+which snapshot that request read, not proof of exclusive access or of no other pins.
+
+In the reviewed repository source, `frontend/server/investment/bankingV3Research.ts` reads the
+verified dataset on each request and does not pass an `expectedDatasetDigest` to its issuer-only
+execution preparation. A disposable synthetic HTTP test now verifies reload after a governed
+replacement and refusal after corruption. This is a narrow source/test observation; the running
+process, portfolio consumers, external configuration and their pinning remain unproven. It does
+not remove the unconditional publication gate or authorize writing.
+
+A subsequent operator request to `http://127.0.0.1:8787/api/investment/banking-v3`
+reported HTTP 404, so it did **not** establish the live dataset version. In the reviewed
+`1c8c13cfef5970f6a2b19522b6bdd0713eb46e23` source the route is explicitly registered;
+a recognized route can return an owner/dataset/import error, but does not intentionally return
+404. The listener, local proxy behavior and loaded process generation therefore require further
+inspection. Do not infer from this single result that the installed source is wrong, restart a
+service, or bypass the publication gate.
+
+The operator subsequently reported a service restart and HTTP 200 from the Banking V3
+issuer-list endpoint. The response reported four banking issuers and the same governed dataset
+version as the earlier Windows dataset inspection. This supports that the restarted endpoint
+read the inspected snapshot for that request; it does not prove other consumer pins, action
+coverage, admission, or a coordinated live update. No Q2 write or score was performed.
+
+A new review-only, reproducible 48-row staging ledger is at
+`handoff/banking-v3-blueprint/q2-review-stage/review-leads.json`. It preserves source leads,
+locators and open requirements but leaves every admitted value, unestablished capture date and
+`retrievedLater` flag null. It is intentionally not a delta or publisher input.
+
+### Dataset/identity pair backup when the pin is unknown
+
+`iips-platform/src/investment/cli/create-banking-v3-pair-backup.ts` can create a **partial**
+dataset/identity backup in a new, explicitly named directory and verify both complete trees
+against a point-in-time receipt. It requires `--execute`, `--dataset`, `--identity` and
+`--backup-dir`. It copies **no pins**, does not discover or stop consumers, and is not a
+restore or authorization. Receipt custody and reader/writer quiescence must be established
+separately. A matching pair is not a complete backup or permission to open the real-write gate.
+It is not a substitute for the immediate pre-write complete backup once the actual consumer
+configuration and recovery procedure have been established. It is not necessary to run it now.
+
+The owner subsequently stated that the `RunAt` values in the supplied Q2 intake manifest
+are the times the PDFs were downloaded. The review ledger preserves these as **operator-attested
+download times**, separately from verified capture metadata. The manifest also says
+`ALREADY_PRESENT`, its source-URL fields are blank and no timezone was specified. Its attested
+December 24 timestamps are after the December 13 historical pilot date; they cannot establish
+possession by that earlier date, and the manifest alone does not independently authenticate the
+origin. These limitations do not erase the owner's attestation or imply the reported time is false.
+
+### Read-only PDF custody inspection
+
+The source-custody inspector checks candidate capture references against the exact local PDF
+bytes and reports capture dates after the requested as-of. It checks the issuer's filing
+reference is captured and rejects traversal, symlinks, malformed references and digest changes.
+Its `SOURCE_BYTES_INSPECTED_NOT_ADMITTED` result is **not** a decision, financial review or
+publisher dry run. It does not inspect the content or verify the page exists, authenticate the
+publisher, prove publication time, or prove possession on an earlier date. Date-only captures
+have no timezone. In particular, `retrievedLater` remains an operator claim; it is not proof.
+It does not discover active consumers, update identity or pins, or create a recovery backup.
+The command requires an already verified dataset, draft delta, local source root, and as-of date;
+it produces JSON on standard output and writes none of those inputs.
+
+### Exact-input decision composition (tested, not a Q2 admission)
+
+A read-only test now exercises the closed registry with two **existing** decisions. It demonstrates
+that adding a separately admitted input can preserve an old decision's exact-input dataset pin:
+the old decision does not cover the enlarged union. Omitting a decision for the added input still
+fails. Conversely, citing a second decision cannot bypass a decision that admits the **entire**
+resulting input set and states its dataset identity. The fixture's union is not the Q2 candidate;
+it does not register or authorize the Q2 delta. A real Q2 decision must name the exact bytes and
+comply with all existing citation, ordering and stated-dataset rules. No hash should be entered by
+hand or changed to evade a decision.
+
+Publication dry-run output also reports each issuer's filing-date claim and the relation of each
+capture-date claim to `asOf`, preserving the supplied `retrievedLater` flag. This is a timing
+**disclosure**, not a new publication, authenticity, timezone, or possession check; an
+as-of date is not an intraday timestamp. The existing qualification path checks the filing date
+against the evaluation date, but does not independently authenticate capture dates or prove that
+sources captured later were possessed earlier. This report does not open the real-write gate.
+
+The Q2 citation preflight now includes, in manifest order, **all** previous inputs admitted by a
+new registered decision as well as the delta itself. This allows an exact new decision to state the
+whole resulting candidate identity without silently omitting overlapping inputs. It still refuses an
+unknown decision, an unadmitted delta, or a prior input whose required stand-alone dataset was not
+independently rebuilt; the manifest continues to enforce every applicable stated dataset identity.
+The test uses historical records as fixtures, not a new Q2 decision.
+
+### Exact-input decision design aid
+
+`iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts` reads a verified base
+and an existing exact-byte delta, applies the four-issuer source-basis checks and computes the
+base/target manifest identities, distinct base/target execution digests, delta input digest and
+ordered whole-input scope. It reports source date claims and existing provenance status. It does
+not create or register a decision, admit values, discover a pin, validate a source, authorize a
+write or run a score. A change in JSON whitespace changes the input digest, even when candidate
+content is unchanged. These outputs must not be copied into configuration manually: any eventual
+admission and compatible pin update must use their governed paths and the actual current bytes.
+
+`iips-platform/src/banking-v3-review/inspect-banking-v3-source-pages.ts` adds a separate physical
+page-existence check using the existing `pdf-lib` dependency after the source-byte checks. It
+rechecks the bytes before parsing each distinct PDF. Page existence is not field, row, column,
+scope, unit, publication, capture-time or publisher verification; neither this inspector nor
+its output constitutes a decision or an authorization. No dataset or source file is written.
+
+### Explicit identity review copy (not backup or admission)
+
+`iips-platform/src/investment/cli/export-banking-v3-identity-review.ts` can copy only the three
+validated `investment/identity` JSON files into a new, explicitly selected directory outside the
+runtime. It verifies them through the governed identity reader, compares source and output bytes,
+and writes a review receipt. It refuses invalid sources, linked files, an existing target and an
+output inside the runtime. It does not read holdings, prices, credentials, process command lines or
+consumer configuration; does not stop services; and never writes into the runtime. The output may
+still contain personal or confidential information, so inspect it before sharing and share only
+with the intended reviewer. It is a point-in-time copy, not a lock, complete backup, active-pin
+proof, identity admission or authorization to write.
+
+For the existing Windows review checkout, the following command fetches the session branch but
+does **not** change the checked-out branch, switch branches, clone a repository, overwrite files,
+restart services or change the `H:` runtime. It extracts a tested, standalone Node exporter from
+the verified Git commit, verifies that extracted file against its Git blob, and creates a new
+review archive. It works whether the review checkout is on a branch or detached. The archive
+contains the complete installed identity roster, listing map and corporate-action file, which
+may be sensitive. Inspect it before sharing. It does not include holdings, credentials, dataset
+files or process configuration.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+Set-Location 'C:\Users\USER\iips-pr988-review'
+$exporter = 'C:\Users\USER\Downloads\iips-banking-v3-identity-export.cjs'
+$out = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review'
+$zip = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review.zip'
+if ((Test-Path $exporter) -or (Test-Path $out) -or (Test-Path $zip)) {
+  throw 'An output already exists; no files were overwritten.'
+}
+$old = $ErrorActionPreference
+try {
+  $ErrorActionPreference = 'Continue'
+  & git fetch origin arena/d1a83251-iips-review-recovered
+  if ($LASTEXITCODE -ne 0) { throw 'Git fetch failed.' }
+  $ref = (& git rev-parse FETCH_HEAD).Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the fetched commit.' }
+  & git merge-base --is-ancestor b41f4d8e53454cc9504ca2c0c65542f01115e47d $ref
+  if ($LASTEXITCODE -ne 0) { throw 'Fetched commit does not contain the tested exporter.' }
+  $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');const r=process.argv[2]+':iips-platform/operator-tools/export-banking-v3-identity-review.cjs';fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',r]),{flag:'wx'});"
+  & node -e $js $exporter $ref
+  if ($LASTEXITCODE -ne 0) { throw 'Exporter extraction failed.' }
+  $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the exporter blob.' }
+  $actual = (& git hash-object --no-filters -- $exporter).Trim()
+  if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Exporter bytes did not match the fetched blob.' }
+  & node $exporter --data-root 'H:\IIPS\runtime\iips-data' --output $out
+  if ($LASTEXITCODE -ne 0) { throw 'Identity review export failed.' }
+} finally { $ErrorActionPreference = $old }
+Compress-Archive -LiteralPath @(
+  (Join-Path $out 'eligible-roster.json'),
+  (Join-Path $out 'listing-map.json'),
+  (Join-Path $out 'corporate-actions.json'),
+  (Join-Path $out 'review-receipt.json')
+) -DestinationPath $zip
+Write-Host "Created $zip"
+```
+
+The archive is a review input, not a backup or authorization. Its receipt proves only the
+bytes reported during that copy; it does not prove consumer inventory, trusted custody or
+corporate-action completeness. If an archive is shared, the next engineering step is to
+validate it and simulate the existing identity merge without publishing anything.
+
+An extracted review folder can be checked without installation using
+`iips-platform/src/investment/cli/inspect-banking-v3-identity-review-copy.ts`. It checks the
+four-file envelope, the accompanying receipt, source bytes and governed identity schema. A
+receipt travelling with a copy can itself be replaced: a match does not authenticate origin,
+prove current installation, establish corporate-action completeness, discover active pins or
+permit publication.
+
+The separate `inspect-banking-v3-identity-merge-review.ts` command consumes a verified dataset,
+an explicitly provided identity-review copy and the excluded-only four-bank review subset.
+It checks the copy against its supplied receipt, simulates the governed merge in memory and
+checks semantic preservation of all previous identity rows and the existing action and coverage
+arrays. It refuses any promoted bank in the review subset. The output is not installable, does
+not return the merged files, and does not establish source origin, active pins, the current
+Windows state or complete corporate-action coverage. No identity or dataset is written.
+
+`bankingV3SingleKeyPinUpdate.ts` is a tested building block for one **explicitly identified**
+singleton JSON execution pin. With consumers stopped, it verifies a saved dataset/identity/pin
+backup receipt, derives the replacement from the verified persisted dataset, rechecks the old
+pin and dataset, then replaces the pin with a same-directory rename and verifies readback. It
+does not discover active consumers, verify receipt custody, lock other processes, restore on
+post-replacement failure, or coordinate a dataset and identity transaction. It is not exposed
+as a Windows runbook or connected to the disabled Q2 publisher. No live configuration format
+or active pin has been established; do not assume this helper applies to the installation.

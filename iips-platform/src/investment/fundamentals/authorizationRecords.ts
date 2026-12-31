@@ -2492,6 +2492,16 @@ export const AUTHORIZATION_RECORDS: readonly AuthorizationRecord[] = Object.free
       'No re-licensing or transfer',
     ]),
   }),
+  Object.freeze({
+    decision: 'O3',
+    decisionDate: '2026-12-13',
+    record: 'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md',
+    recordSha256: '1fe5ed079c332266e262deb4a6cac53e7c1a6622def9827faadd6ba6330925a4',
+    operativeText: 'ADMITTED AS CANDIDATE INPUT FOR LOCAL PERSONAL USE',
+    admittedInputs: Object.freeze([Object.freeze({label: 'banking-v3-q2fy27-delta.json', inputDigest: 'sha256:923b1de42596e8a303196f21d2d8e90f18c509989e536de3ef8395daad36d58b', establishedBy: 'STATED' as const, datasetVersionsAlone: Object.freeze([])})]),
+    admittedDatasets: Object.freeze([]),
+    restrictions: Object.freeze(['Local personal use only', 'Single user; local host only.', 'No commercial or production deployment.', 'No SaaS, multi-user, hosted or service-bureau use.', 'No redistribution', 'No re-licensing or transfer']),
+  }),
 ]);
 
 /**
