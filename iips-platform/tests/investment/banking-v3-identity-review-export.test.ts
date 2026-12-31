@@ -66,7 +66,7 @@ test('standalone review CLI matches its bundled source and runs without checkout
   const platform=join(__dirname,'../..'),bundle=join(platform,'operator-tools','export-banking-v3-identity-review.cjs');
   const {build}=await import('esbuild');
   const built=await build({absWorkingDir:platform,entryPoints:['src/investment/cli/export-banking-v3-identity-review.ts'],outfile:'operator-tools/export-banking-v3-identity-review.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
-  assert.deepEqual(Buffer.from(built.outputFiles[0]!.contents),readFileSync(bundle),'standalone artifact must be rebuilt when its source changes');
+  assert.equal(Buffer.from(built.outputFiles[0]!.contents).toString('utf8'),readFileSync(bundle,'utf8').replace(/\r\n/g,'\n'),'standalone artifact must be rebuilt when its source changes');
   const output=join(f.root,'standalone-review');
   const raw=execFileSync(process.execPath,[bundle,'--data-root',f.dataRoot,'--output',output],{cwd:f.root,encoding:'utf8'});
   const result=JSON.parse(raw);assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);

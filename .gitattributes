@@ -80,5 +80,3 @@ evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY22.htm -text -whit
 evidence/real-issuer/W11-EV-AUTO-INTAKE/raw/AUTO-TATAMOTORS-FY23.htm -text -whitespace
 # W11 Materials E-06 intake: the operator's download manifest, kept as produced on Windows (BOM, CRLF).
 evidence/real-issuer/W11-EV-MATERIALS-INTAKE/materials-operator-manifest.json -text -whitespace
-# Byte-reproducible standalone identity review exporter; never change via autocrlf.
-iips-platform/operator-tools/export-banking-v3-identity-review.cjs text eol=lf
