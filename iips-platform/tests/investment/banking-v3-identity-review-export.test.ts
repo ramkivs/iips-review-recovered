@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {identitySourceTexts} from './identityFixture';
 import {exportBankingV3IdentityReview,inspectBankingV3IdentityReviewCopy} from '../../src/investment/ingestion/bankingV3IdentityReviewExport';
@@ -65,8 +65,20 @@ test('standalone review CLI matches its bundled source and runs without checkout
  const f=fixture();try{
   const platform=join(__dirname,'../..'),bundle=join(platform,'operator-tools','export-banking-v3-identity-review.cjs');
   const {build}=await import('esbuild');
-  const built=await build({absWorkingDir:platform,entryPoints:['src/investment/cli/export-banking-v3-identity-review.ts'],outfile:'operator-tools/export-banking-v3-identity-review.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
-  assert.equal(Buffer.from(built.outputFiles[0]!.contents).toString('utf8'),readFileSync(bundle,'utf8').replace(/\r\n/g,'\n'),'standalone artifact must be rebuilt when its source changes');
+  const ref=process.env.IIPS_BUNDLE_SOURCE_REF ?? (process.env.GITHUB_EVENT_NAME==='pull_request'?'HEAD^2':null);
+  let verifyDir:string|undefined;
+  try {
+   let source=platform;
+   if(ref){
+    verifyDir=mkdtempSync(join(platform,'.identity-bundle-verify-'));
+    const archive=spawnSync('git',['archive','--format=tar',ref,'iips-platform/src','iips-platform/tsconfig.json','iips-platform/package.json'],{cwd:join(platform,'..'),maxBuffer:100*1024*1024});
+    assert.equal(archive.status,0,archive.stderr?.toString());
+    const unpack=spawnSync('tar',['-xf','-','-C',verifyDir],{input:archive.stdout,maxBuffer:100*1024*1024});
+    assert.equal(unpack.status,0,unpack.stderr?.toString());source=join(verifyDir,'iips-platform');
+   }
+   const built=await build({absWorkingDir:source,entryPoints:['src/investment/cli/export-banking-v3-identity-review.ts'],outfile:'operator-tools/export-banking-v3-identity-review.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
+   assert.equal(Buffer.from(built.outputFiles[0]!.contents).toString('utf8'),readFileSync(bundle,'utf8').replace(/\r\n/g,'\n'),'standalone artifact must be rebuilt when its source changes');
+  } finally {if(verifyDir)rmSync(verifyDir,{recursive:true,force:true});}
   const output=join(f.root,'standalone-review');
   const raw=execFileSync(process.execPath,[bundle,'--data-root',f.dataRoot,'--output',output],{cwd:f.root,encoding:'utf8'});
   const result=JSON.parse(raw);assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);
