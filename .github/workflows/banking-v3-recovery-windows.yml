@@ -182,7 +182,19 @@ jobs:
         run: npx tsx --test tests/investment/banking-v3-q2-draft-preparation.test.ts
       - name: Synthetic masked SBI publication boundary
         working-directory: iips-platform
-        run: npx tsx --test tests/investment/banking-v3-q2-publication.test.ts tests/investment/banking-v3-q2-cli.test.ts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $output = (& npx tsx --test tests/investment/banking-v3-q2-publication.test.ts tests/investment/banking-v3-q2-cli.test.ts 2>&1 | Out-String)
+          $code = $LASTEXITCODE
+          Write-Host $output
+          if ($code -ne 0) {
+            $at = $output.IndexOf('not ok')
+            if ($at -lt 0) { $at = 0 }
+            $detail = $output.Substring($at, [Math]::Min(5000, $output.Length - $at)).Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error::$detail"
+            exit $code
+          }
       - name: Synthetic persisted SBI route
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "persisted synthetic SBI" tests/investment/banking-v3-owner-route.test.ts
