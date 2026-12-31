@@ -2,7 +2,7 @@
  * `G-3.Auto` — the opt-in `apiVersion '3.0'` route for `sector.auto` (IES-017 v3.0.0).
  *
  * Verifies, through the governed adapter:
- *   - registry posture: enrolled `PENDING_VERIFICATION`, not certified, routable or live-qualifiable;
+ *   - registry posture: VERIFIED (VR auto-2026-12-23), live-qualifiable and routable (live+routing flip §16.687);
  *   - `PA-W11-SCORE-09`: profitability is the `AU-004` band, a supplied `AU-007` has no effect, the
  *     segment is required, and a supplier omits valuation;
  *   - a missing field is refused, never renormalised, and never answered by another generation.
@@ -37,7 +37,7 @@ function assertRefused(response: Response, reason: RegExp, label = ''): void {
   assert.equal(response.engineVersion, '3.0.0', 'a refusal is attributed to v3, never answered by another generation');
 }
 
-test('registry: sector.auto v3.0.0 is VERIFIED, and neither live-qualified nor routable', () => {
+test('registry: sector.auto v3.0.0 is VERIFIED, live-qualified and routable (SS16.687)', () => {
   const entry = getEngineEntryV3('sector.auto');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-017');
@@ -45,8 +45,8 @@ test('registry: sector.auto v3.0.0 is VERIFIED, and neither live-qualified nor r
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.match(entry.readinessCertificate, /carmakers only/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
   assert.equal(getEngineEntryByVersion('sector.auto', '3.0.0'), entry);
   assert.equal(getEngineEntry('sector.auto')?.engineVersion, '1.0.0');
   assert.equal(getEngineEntryV2('sector.auto')?.engineVersion, '2.0.0');
