@@ -177,6 +177,7 @@ jobs:
               $ErrorActionPreference = 'Continue'
               $out = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $package 'run-banking-v3-local-test.ps1') -DryRun 2>&1 | Out-String)
               $code = $LASTEXITCODE
+              $global:LASTEXITCODE = 0
             } finally { $ErrorActionPreference = $old }
             if ($code -eq 0 -or $out -notmatch 'Invalid package commit') { throw "Expected invalid-commit refusal: $out" }
             if (Test-Path (Join-Path $package 'banking-v3-q2-result.json')) { throw 'A result was unexpectedly written.' }
