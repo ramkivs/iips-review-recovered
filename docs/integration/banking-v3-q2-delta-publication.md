@@ -650,3 +650,11 @@ four-file envelope, the accompanying receipt, source bytes and governed identity
 receipt travelling with a copy can itself be replaced: a match does not authenticate origin,
 prove current installation, establish corporate-action completeness, discover active pins or
 permit publication.
+
+The separate `inspect-banking-v3-identity-merge-review.ts` command consumes a verified dataset,
+an explicitly provided identity-review copy and the excluded-only four-bank review subset.
+It checks the copy against its supplied receipt, simulates the governed merge in memory and
+checks semantic preservation of all previous identity rows and the existing action and coverage
+arrays. It refuses any promoted bank in the review subset. The output is not installable, does
+not return the merged files, and does not establish source origin, active pins, the current
+Windows state or complete corporate-action coverage. No identity or dataset is written.
