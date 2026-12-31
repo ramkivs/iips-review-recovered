@@ -105,7 +105,7 @@ function codesOf(report: PortfolioExecutionReport): string[] {
 /* ------------------------------------------------------------------ ACTUAL EVIDENCE */
 
 describe('W11 — actual issuer evidence (Infosys dataset and identity files)', () => {
-  test('the governed resolver resolves the actual holding, and the actual issuer is refused by W10 rather than executed', () => {
+  test('the governed resolver establishes the actual holding but refuses assessability at the industry gate, and no engine runs', () => {
     const content = contentFromDir(INFOSYS_DATASET);
     const loaded = loadIdentitySourcesFromDir(INFOSYS_IDENTITY);
     assert.equal(loaded.available, true, 'the real identity files must load');
@@ -114,7 +114,11 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
       { observationId: 'holding-0', source: 'HOLDING', isin: INFOSYS_ISIN, symbol: 'INFY', exchange: 'NSE', series: 'EQ', cin: null, companyIdHint: null },
       { sources: (loaded as { sources: IdentitySources }).sources, asOf: '2024-06-30' },
     );
-    assert.equal(resolution.state, 'RESOLVED');
+    // Phase 1 governed-field gate (2026-12-31): the legacy REL-1 identity files carry no verified
+    // NSE 4-tier industry classification, so identity is established (issuer, ISIN basis, listing)
+    // but assessability is refused by name before any engine path is reached.
+    assert.equal(resolution.state, 'INELIGIBLE');
+    assert.equal(resolution.failure?.reason, 'INDUSTRY_CLASSIFICATION_UNVERIFIED');
     assert.equal(resolution.issuerId, INFOSYS_ISSUER);
     assert.equal(resolution.resolutionBasis, 'ISIN');
     assert.equal(resolution.listingId, 'IN:NSE:INFY:EQ:EQUITY');
@@ -141,52 +145,13 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     });
 
     assert.equal(report.executions.length, 0, 'no engine may execute on evidence that does not qualify');
-    assert.deepEqual(codesOf(report), ['QUALIFICATION_NOT_QUALIFIED']);
+    assert.deepEqual(codesOf(report), ['HOLDING_IDENTITY_UNRESOLVED']);
     const refusal = report.refusals[0]!;
     assert.equal(refusal.issuerId, INFOSYS_ISSUER);
-    assert.equal(refusal.engineId, 'sector.technology');
-    assert.equal(refusal.qualificationState, 'NOT_QUALIFIED');
-
-    // The exact structural blockers and unresolved inputs W10 published, on actual data.
-    const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    // PA 049 Option A contract flip (executed 2026-12-22): usageGrowth is OPTIONAL, so it never
-    // appears among the blocking field refusals. It is still UNSUPPORTED — there is no canonical
-    // usage-growth source — and the growth pillar renorms over its absence, so the refusal above
-    // is unchanged in kind; what changed is that this input no longer contributes a blocker.
-    assert.ok(!blockers.has('usageGrowth'), 'usageGrowth is OPTIONAL after the PA 049 flip and must not block');
-    // W11-DB (PA 044) wires evRevenue to EV_TO_TRAILING_EBITDA_X, gated by a closed subsegment selector so
-    // that only it-services is scored on an EBITDA multiple. This V1 Infosys dataset declares no governed
-    // subsegment (`subsegment` is SELECTOR_UNRESOLVED below), so the row refuses at the selector instead of
-    // at the source. The refusal is unchanged in kind: nothing is populated, scored or defaulted.
-    assert.equal(blockers.get('evRevenue')?.outcome, 'SELECTOR_UNRESOLVED', 'evRevenue needs the governed subsegment before its multiple can be chosen');
-    assert.ok((blockers.get('evRevenue')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
-    // PA-PH-A-03 (G-2a) wires technology fcfYield to the closed FCF_YIELD_MCAP_PCT derivation, so the field is
-    // no longer UNMAPPED: on this real V1 dataset the derivation runs and blocks because the V5 closing
-    // SHARES_OUTSTANDING / price inputs it requires are absent. It still contributes nothing to a score and is
-    // never defaulted; the outcome that changed is the mechanism of the refusal, not the refusal.
-    assert.equal(blockers.get('fcfYield')?.outcome, 'DERIVATION_BLOCKED', 'fcfYield is a closed derivation whose inputs are absent from the V1 dataset');
-    assert.ok((blockers.get('fcfYield')?.codes ?? []).includes('FIELD_DERIVATION_INPUT_MISSING'));
-    assert.equal(blockers.get('archetype')?.outcome, 'SELECTOR_UNRESOLVED', 'V1 Infosys dataset lacks V5 archetype governance attribute');
-    // PA 046 Option A (operator ruling 2026-12-22): grossMargin carries the METRIC_ABSENT rule, so
-    // this real by-nature filer with no disclosed TM_GROSS_MARGIN_PCT resolves NOT_APPLICABLE
-    // (FIELD_METRIC_NOT_REPORTED) instead of MISSING — NA does not block, so the field must be
-    // absent from the refusals entirely. The rule's unit/provenance/range guards are proven in
-    // w10-pa046-grossmargin.test.ts; no value, zero or Schedule III substitute is ever produced.
-    assert.ok(!blockers.has('grossMargin'), 'PA 046 Option A: absent disclosed gross margin is NOT_APPLICABLE, not a blocker');
-    assert.equal(blockers.get('rdIntensity')?.outcome, 'DERIVATION_BLOCKED', 'PA 047 derives rdIntensity from V5 R&D line items; absent in real Infosys V1 dataset');
-    assert.equal(blockers.get('customerConcentration')?.outcome, 'MISSING', 'PA 048 maps customerConcentration to TM_TOP10_CUSTOMER_PCT; real Infosys dataset lacks top-10 disclosure');
-    assert.deepEqual(blockers.get('customerConcentration')?.codes, ['FIELD_METRIC_ABSENT']);
-    assert.equal(blockers.get('subsegment')?.outcome, 'SELECTOR_UNRESOLVED');
-    // B1 (PA-W11-D3, 2026-12-21): recurringRevenuePct/nrr carry the closed it-services-family
-    // applicability rule. On this V1 dataset the roster declares no subSegment, so the rule fails
-    // closed at the selector BEFORE the source is probed (identity first) — the outcome moves from
-    // MISSING to SELECTOR_UNRESOLVED, still blocking, still with no value fabricated. With a
-    // governed it-services subSegment the same fields resolve to NOT_APPLICABLE instead.
-    assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'SELECTOR_UNRESOLVED');
-    assert.ok((blockers.get('recurringRevenuePct')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
-    // 11 -> 10: PA 049 Option A removed usageGrowth (OPTIONAL) from the blocking set.
-    // 10 -> 9: PA 046 Option A moved the absent disclosed gross margin to NOT_APPLICABLE (non-blocking).
-    assert.equal(refusal.fieldRefusals.length, 9);
+    // The refusal lands at the identity stage, before W10 qualification is reached: the holding
+    // never becomes a qualification candidate, so no field blockers are produced. (The W10
+    // field-level blockers for this dataset shape are covered by the synthetic contract tests.)
+    assert.equal((refusal.fieldRefusals ?? []).length, 0);
 
     // The actual dataset provenance is preserved in the report.
     assert.match(report.contentDigest, /^sha256:[0-9a-f]{64}$/);

@@ -291,7 +291,9 @@ var REASON_TEXT = Object.freeze({
   EXCHANGE_NOT_SUPPORTED: "The exchange is not NSE or BSE.",
   ISSUER_KEY_CONFLICT: "A CIN and an equity ISIN disagree about the same issuer or security. This is never resolved by picking one.",
   ISSUER_NOT_ELIGIBLE: "The issuer exists but is excluded from the eligible roster.",
-  SECURITY_IDENTITY_MALFORMED: "The nested D114 securityIdentity envelope is incomplete or malformed, so no fallback symbol resolution is attempted."
+  SECURITY_IDENTITY_MALFORMED: "The nested D114 securityIdentity envelope is incomplete or malformed, so no fallback symbol resolution is attempted.",
+  INDUSTRY_CLASSIFICATION_UNVERIFIED: "The security carries no verified NSE 4-tier industry classification, so it is not assessable. An operator-supplied, checksum-pinned classification record is required; none is inferred.",
+  BSE_SCRIP_UNVERIFIED: "The BSE listing carries no governed BSE scrip code, so it is not assessable. A BSE listing must declare the scrip code that equals its governed symbol."
 });
 var IDENTITY_SCHEMA = "IIPS_INVESTMENT_IDENTITY_V1";
 
@@ -625,13 +627,44 @@ function validateRoster(text) {
       );
       continue;
     }
+    const industryRaw = record.industryClassification;
+    let industryClassification = null;
+    if (industryRaw !== void 0 && industryRaw !== null) {
+      const tier = (value) => typeof value === "string" && value.trim() !== "" && value.trim().length <= 128 ? value.trim() : null;
+      const ic = isPlainObject(industryRaw) ? industryRaw : null;
+      const macroEconomy = ic === null ? null : tier(ic.macroEconomy);
+      const icSector = ic === null ? null : tier(ic.sector);
+      const icIndustry = ic === null ? null : tier(ic.industry);
+      const icBasic = ic === null ? null : tier(ic.basicIndustry);
+      const icAsOf = ic === null ? null : readString(ic, "classificationAsOf");
+      if (ic === null || ic.taxonomy !== "NSE_INDUSTRY_CLASSIFICATION" || icAsOf === null || !isIsoCalendarDate(icAsOf) || macroEconomy === null || icSector === null || icIndustry === null || icBasic === null) {
+        issues.push(
+          issue(
+            file,
+            "INDUSTRY_CLASSIFICATION_INVALID",
+            subject,
+            'industryClassification must be {taxonomy:"NSE_INDUSTRY_CLASSIFICATION", classificationAsOf:YYYY-MM-DD, macroEconomy, sector, industry, basicIndustry} with all four tiers non-empty'
+          )
+        );
+        continue;
+      }
+      industryClassification = {
+        taxonomy: "NSE_INDUSTRY_CLASSIFICATION",
+        classificationAsOf: icAsOf,
+        macroEconomy,
+        sector: icSector,
+        industry: icIndustry,
+        basicIndustry: icBasic
+      };
+    }
     securities.push({
       securityId,
       issuerId: issuerIdRaw,
       isin: isinRaw.toUpperCase(),
       instrumentType,
       status,
-      statusReason: readString(record, "statusReason")
+      statusReason: readString(record, "statusReason"),
+      industryClassification
     });
   }
   for (const issuer of issuers) {
@@ -892,6 +925,23 @@ function validateListingMap(text, roster) {
       if (!ok) continue;
       symbolVariants = cleanedSymbols;
     }
+    const bseScripRaw = record.bseScripCode;
+    let bseScripCode;
+    if (bseScripRaw !== void 0 && bseScripRaw !== null) {
+      if (typeof bseScripRaw !== "string" || !/^\d{6}$/.test(bseScripRaw)) {
+        issues.push(issue(file, "BSE_SCRIP_INVALID", subject, `bseScripCode "${String(bseScripRaw)}" is not a six-digit BSE scrip code`));
+        continue;
+      }
+      if (exchange !== "BSE") {
+        issues.push(issue(file, "BSE_SCRIP_ON_NON_BSE", subject, "bseScripCode is a BSE venue identifier and must not appear on a non-BSE listing"));
+        continue;
+      }
+      if (bseScripRaw !== symbol) {
+        issues.push(issue(file, "BSE_SCRIP_SYMBOL_MISMATCH", subject, `bseScripCode ${bseScripRaw} does not equal the governed BSE symbol ${symbol}`));
+        continue;
+      }
+      bseScripCode = bseScripRaw;
+    }
     const entry = {
       listingId: listingId2,
       securityId: security.securityId,
@@ -905,7 +955,8 @@ function validateListingMap(text, roster) {
       sourceRef: readString(record, "sourceRef") ?? "listing-map",
       ...rawSeries === void 0 ? {} : { rawSeries },
       ...seriesVariants === void 0 ? {} : { seriesVariants },
-      ...symbolVariants === void 0 ? {} : { symbolVariants }
+      ...symbolVariants === void 0 ? {} : { symbolVariants },
+      ...bseScripCode === void 0 ? {} : { bseScripCode }
     };
     entries.push(entry);
     const bucket = byKey.get(listingId2) ?? [];

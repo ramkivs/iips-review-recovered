@@ -56,6 +56,7 @@ function listing(spec: ListingSpec): ListingMapEntry {
     effectiveFrom: '2020-01-01',
     effectiveTo: null,
     sourceRef: 'venue-selection test source',
+    ...(spec.exchange === 'BSE' ? { bseScripCode: spec.symbol } : {}),
     ...(spec.seriesVariants === undefined ? {} : { seriesVariants: spec.seriesVariants }),
   } as ListingMapEntry;
 }
@@ -72,6 +73,7 @@ const SECURITIES = [ASK_ISIN, DUAL_ISIN, SOLO_ISIN].map((isin) => ({
   isin,
   instrumentType: 'EQUITY',
   status: 'ASSESSABLE',
+  industryClassification: { taxonomy: 'NSE_INDUSTRY_CLASSIFICATION', classificationAsOf: '2026-01-01', macroEconomy: 'SYNTHETIC', sector: 'SYNTHETIC', industry: 'SYNTHETIC', basicIndustry: 'SYNTHETIC' },
 }));
 
 function sourcesWith(entries: readonly ListingSpec[]): ResolveContext['sources'] {

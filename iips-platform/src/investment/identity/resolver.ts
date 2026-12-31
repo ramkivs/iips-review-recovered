@@ -155,6 +155,18 @@ function assess(issuer: RosterIssuer, security: RosterSecurity): AssessabilityDe
         `a ${security.instrumentType} security is out of scope in v1; only listed equity is assessable`,
     };
   }
+  // Governed-field gate (Phase 1): an otherwise-assessable security without a verified NSE 4-tier
+  // industry classification is NOT assessable. The classification is never inferred from the issuer
+  // name, roster sector, sub-segment or any description text — only an operator-supplied,
+  // checksum-pinned classification record satisfies this. Identity itself stays established; the
+  // refusal carries the named reason so the missing record is visible, never silently defaulted.
+  if (security.industryClassification === null || security.industryClassification === undefined) {
+    return {
+      state: 'INELIGIBLE',
+      reason: 'INDUSTRY_CLASSIFICATION_UNVERIFIED',
+      detail: `security ${security.securityId} carries no verified NSE 4-tier industry classification (industryClassification is absent); supply the checksum-pinned classification record to assess`,
+    };
+  }
   return { state: RESOLVED, reason: null, detail: 'identity established' };
 }
 
@@ -218,7 +230,21 @@ function resolvedWith(
   seriesVariantUsed: string | null = null,
   symbolVariantUsed: string | null = null,
 ): IdentityResolution {
-  const decision = assess(issuer, security);
+  const baseDecision = assess(issuer, security);
+  // Governed-field gate (Phase 1): a BSE listing without its governed scrip code is not assessable,
+  // even when the security itself passes every scope rule. The scrip is never inferred from the
+  // symbol by convention at resolve time — it must be declared (and loader-validated) on the listing.
+  const decision: AssessabilityDecision =
+    baseDecision.state === 'RESOLVED' &&
+    listing !== null &&
+    listing.exchange === 'BSE' &&
+    (listing.bseScripCode === null || listing.bseScripCode === undefined)
+      ? {
+          state: 'INELIGIBLE',
+          reason: 'BSE_SCRIP_UNVERIFIED',
+          detail: `BSE listing ${listing.listingId} carries no governed bseScripCode; declare the six-digit scrip code equal to its governed symbol to assess`,
+        }
+      : baseDecision;
   return {
     observationId: '',
     state: decision.state,

@@ -53,6 +53,8 @@ export const UNRESOLVED_REASONS = [
   'ISSUER_KEY_CONFLICT',
   'ISSUER_NOT_ELIGIBLE',
   'SECURITY_IDENTITY_MALFORMED',
+  'INDUSTRY_CLASSIFICATION_UNVERIFIED',
+  'BSE_SCRIP_UNVERIFIED',
 ] as const;
 export type UnresolvedReason = (typeof UNRESOLVED_REASONS)[number];
 
@@ -81,6 +83,10 @@ export const REASON_TEXT: Readonly<Record<UnresolvedReason, string>> = Object.fr
   ISSUER_NOT_ELIGIBLE: 'The issuer exists but is excluded from the eligible roster.',
   SECURITY_IDENTITY_MALFORMED:
     'The nested D114 securityIdentity envelope is incomplete or malformed, so no fallback symbol resolution is attempted.',
+  INDUSTRY_CLASSIFICATION_UNVERIFIED:
+    'The security carries no verified NSE 4-tier industry classification, so it is not assessable. An operator-supplied, checksum-pinned classification record is required; none is inferred.',
+  BSE_SCRIP_UNVERIFIED:
+    'The BSE listing carries no governed BSE scrip code, so it is not assessable. A BSE listing must declare the scrip code that equals its governed symbol.',
 });
 
 /** Identity-bearing fields only. Nothing here can express a company name (AC-1.10). */
@@ -197,6 +203,25 @@ export interface RosterIssuer {
   readonly foreignIssuer: boolean;
 }
 
+/**
+ * Governed NSE industry classification (four tiers below the taxonomy name): as published in the
+ * exchange's industry-classification master — Macro-Economy, Sector, Industry, Basic Industry.
+ * `classificationAsOf` pins the master vintage the values were taken from; the supplying file is
+ * checksum-pinned by the operator pack that carries it (see pack `digests.json`).
+ *
+ * Absent (`null`) means UNVERIFIED, never "unknown tier": the resolver refuses assessability with
+ * `INDUSTRY_CLASSIFICATION_UNVERIFIED` rather than inferring a tier from a name, a sector label or a
+ * business description. A present-but-malformed value is refused at load (fail-closed file rejection).
+ */
+export interface IndustryClassification {
+  readonly taxonomy: 'NSE_INDUSTRY_CLASSIFICATION';
+  readonly classificationAsOf: string;
+  readonly macroEconomy: string;
+  readonly sector: string;
+  readonly industry: string;
+  readonly basicIndustry: string;
+}
+
 export interface RosterSecurity {
   readonly securityId: string;
   readonly issuerId: string;
@@ -204,6 +229,11 @@ export interface RosterSecurity {
   readonly instrumentType: string;
   readonly status: 'ASSESSABLE' | 'OUT_OF_SCOPE' | 'INELIGIBLE';
   readonly statusReason: string | null;
+  /**
+   * Verified NSE 4-tier industry classification, or `null` when unverified. Optional at the type
+   * level only so pre-governance snapshots still load; runtime assessability requires it.
+   */
+  readonly industryClassification?: IndustryClassification | null;
 }
 
 export interface EligibleRoster {
@@ -260,6 +290,17 @@ export interface ListingMapEntry {
    * always wins; an undeclared symbol still fails closed.
    */
   readonly symbolVariants?: readonly string[];
+  /**
+   * Governed BSE scrip code for a BSE listing — the numeric venue identifier (six digits) that MUST
+   * equal the listing's governed `symbol` (e.g. `IN:BSE:500209:EQ:EQUITY` carries `500209`). Declaring
+   * it makes the scrip an explicit, validated field instead of a convention read off the symbol.
+   *
+   * Rules (enforced at load): present only on BSE listings; six digits; equal to `symbol`. Absent on
+   * a BSE listing loads (legacy snapshots) but the resolver refuses assessability with
+   * `BSE_SCRIP_UNVERIFIED`. Never present on an NSE listing — a scrip code is a BSE venue identifier
+   * and its presence on an NSE row is a file-level error, not a tolerated annotation.
+   */
+  readonly bseScripCode?: string | null;
 }
 
 export interface ListingMap {

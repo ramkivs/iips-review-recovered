@@ -800,16 +800,19 @@ describe('IID Stage 2 — refusal is total, and nothing is written when anything
 });
 
 describe('IID Stage 2 — holding-to-issuer resolution against the published set', () => {
-  test('every declared identifier resolves to its issuer, on both resolution paths', () => {
+  test('every declared identifier is refused at the governed industry gate, on both resolution paths', () => {
     executeAdmitted();
     const probe = probeDeclaredIdentifierResolution({ identityDir: target, asOf: AS_OF });
     assert.equal(probe.sourcesAvailable, true);
     assert.equal(probe.probeClass, 'DECLARED_IDENTIFIER_SELF_CONSISTENCY');
     // 3 roster securities on the ISIN path + 5 listing-map entries on the exchange/symbol path.
+    // Phase 1 governed-field gate (2026-12-31): the legacy admitted bundles carry no verified NSE
+    // 4-tier industry classification, so every probe item establishes identity (issuer identified,
+    // path exercised) but refuses assessability by name. Nothing is inferred to rescue them.
     assert.equal(probe.observed, 8);
-    assert.equal(probe.resolved, 8);
-    assert.equal(probe.assessable, 8);
-    assert.equal(probe.unresolved, 0);
+    assert.equal(probe.resolved, 0);
+    assert.equal(probe.assessable, 0);
+    assert.equal(probe.unresolved, 8);
     assert.equal(probe.resolved + probe.unresolved, probe.observed, 'observed, assessable and unresolved must reconcile');
     assert.deepEqual(probe.issuerKeyConflicts, [], 'no ISSUER_KEY_CONFLICT may remain');
 
@@ -817,7 +820,7 @@ describe('IID Stage 2 — holding-to-issuer resolution against the published set
       const items = probe.items.filter((item) => item.issuerId === issuer);
       assert.ok(items.length >= 2, `${issuer} must be reachable by ISIN and by listing`);
       assert.ok(
-        items.every((item) => item.state === 'RESOLVED'),
+        items.every((item) => item.state === 'INELIGIBLE'),
         `${issuer}: ${items.map((item) => item.state).join(', ')}`,
       );
     }
@@ -827,8 +830,13 @@ describe('IID Stage 2 — holding-to-issuer resolution against the published set
     const listingItems = probe.items.filter((item) => item.kind === 'DECLARED_LISTING');
     assert.equal(listingItems.length, 5);
     assert.deepEqual([...new Set(listingItems.map((item) => item.resolutionBasis))], ['EXCHANGE_SYMBOL']);
-    // Each resolved item carries the issuer key basis the roster declared.
+    // Each item still carries the issuer key basis the roster declared, and the single refusal reason.
     assert.deepEqual([...new Set(probe.items.map((item) => item.issuerKeyBasis))], ['CIN']);
+    assert.deepEqual(
+      [...new Set(probe.items.map((item) => item.reason))],
+      ['INDUSTRY_CLASSIFICATION_UNVERIFIED'],
+      'every refusal must name the unverified governed field, never a bare unresolved',
+    );
   });
 
   test('the probe is labelled as self-consistency, so it can never be quoted as a portfolio reading', () => {
@@ -839,7 +847,7 @@ describe('IID Stage 2 — holding-to-issuer resolution against the published set
     const rendered = renderReport(planRun(parseArgs(['--verify-only', '--probe', '--data-root', dataRoot])));
     assert.equal(rendered.includes('DECLARED_IDENTIFIER_SELF_CONSISTENCY'), true);
     assert.equal(rendered.includes('ISSUER_KEY_CONFLICT  none observed'), true);
-    assert.equal(rendered.includes('reconciliation  8 + 0 = 8 observed'), true);
+    assert.equal(rendered.includes('reconciliation  0 + 8 = 8 observed'), true);
   });
 
   test('a probe against an unpublished directory reports no sources rather than zero coverage', () => {
@@ -867,7 +875,7 @@ describe('IID Stage 2 — holding-to-issuer resolution against the published set
     assert.equal(report.publication, null, 'verify-only publishes nothing');
     assert.equal(report.verification!.available, true);
     assert.equal(report.verification!.issuers, 3);
-    assert.equal(report.probe!.resolved, 8);
+    assert.equal(report.probe!.resolved, 0);
     assert.equal(existsSync(`${target}.iips-staging`), false);
   });
 });
@@ -992,7 +1000,7 @@ describe('IID Stage 2 — CLI contract', () => {
     assert.equal(value('refusal.count'), '0');
     assert.equal(value('attestation'), 'READ_ONLY');
     assert.equal(value('verification.available'), 'true');
-    assert.equal(value('probe.resolved'), '8');
+    assert.equal(value('probe.resolved'), '0');
     assert.equal(value('probe.issuerKeyConflicts'), '0');
     assert.equal(value('merge.issuers'), '0', 'verify-only merges nothing, so it reports no merged issuer');
     assert.deepEqual(
@@ -1027,7 +1035,7 @@ describe('IID Stage 2 — CLI contract', () => {
     assert.equal(report.publication!.rolledBack, false);
     assert.equal(report.publication!.files.length, 3);
     assert.equal(report.verification!.available, true);
-    assert.equal(report.probe!.resolved, 8);
+    assert.equal(report.probe!.resolved, 0);
     assert.deepEqual(report.probe!.issuerKeyConflicts, []);
     assert.equal(report.attestationClass, 'WRITES_PERFORMED');
     assert.ok(report.readOnlyAttestation.includes('the three identity files'));
