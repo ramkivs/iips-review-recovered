@@ -23,6 +23,7 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(out['rowsOutsideRequestedWindow'], 1)
         self.assertEqual(out['matchingEquityRowCounts']['SBIN'], 0)
         self.assertEqual(out['observedMaximumExDate'], '2025-05-16')
+        self.assertEqual(out['targetSymbolDiagnostics']['SBIN']['outsideWindowRows'], 1)
         self.assertFalse(out['writes'])
         self.assertIn('not coverage', out['caveat'])
 
@@ -35,6 +36,9 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(out['matchingEquityRows']['HDFCBANK'][0]['purpose'], 'Split, proposed')
         self.assertEqual(out['matchingEquityRowCounts']['SBIN'], 0)
         self.assertEqual(out['rowsWithInvalidExDate'], 1)
+        self.assertEqual(out['targetSymbolDiagnostics']['AUBANK']['invalidExDateRows'], 1)
+        self.assertEqual(out['targetSymbolDiagnostics']['SBIN']['insideWindowNonEquityRows'], 1)
+        self.assertEqual(out['targetSymbolDiagnostics']['HDFCBANK']['allRows'], 1)
 
     def test_bad_headers_and_backwards_dates_rejected(self):
         self.path.write_text('SYMBOL,SYMBOL\nX,Y\n')

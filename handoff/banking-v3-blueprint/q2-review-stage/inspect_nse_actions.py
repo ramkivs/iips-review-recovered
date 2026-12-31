@@ -25,19 +25,28 @@ def inspect(path, start, end):
     rows, invalid, outside = [], 0, 0
     counts = {bank: 0 for bank in BANKS}
     examples = {bank: [] for bank in BANKS}
+    observed = {bank: {'allRows': 0, 'invalidExDateRows': 0, 'outsideWindowRows': 0, 'insideWindowNonEquityRows': 0} for bank in BANKS}
     for row in reader:
         if None in row or any(value is None for value in row.values()):
             raise ValueError('Malformed CSV row')
+        symbol = row['SYMBOL'].strip().upper()
+        if symbol in observed:
+            observed[symbol]['allRows'] += 1
         try:
             day = dt.datetime.strptime(row['EX-DATE'].strip(), '%d-%b-%Y').date()
         except ValueError:
             invalid += 1
+            if symbol in observed:
+                observed[symbol]['invalidExDateRows'] += 1
             continue
         rows.append(day)
         if not start <= day <= end:
             outside += 1
+            if symbol in observed:
+                observed[symbol]['outsideWindowRows'] += 1
             continue
-        symbol = row['SYMBOL'].strip().upper()
+        if symbol in observed and row['SERIES'].strip().upper() != 'EQ':
+            observed[symbol]['insideWindowNonEquityRows'] += 1
         if symbol in counts and row['SERIES'].strip().upper() == 'EQ':
             counts[symbol] += 1
             examples[symbol].append({'exDate': day.isoformat(), 'purpose': row['PURPOSE'].strip()})
@@ -46,7 +55,7 @@ def inspect(path, start, end):
             'rowsWithValidExDate': len(rows), 'rowsWithInvalidExDate': invalid, 'rowsOutsideRequestedWindow': outside,
             'observedMinimumExDate': min(rows).isoformat() if rows else None,
             'observedMaximumExDate': max(rows).isoformat() if rows else None,
-            'matchingEquityRowCounts': counts, 'matchingEquityRows': examples,
+            'matchingEquityRowCounts': counts, 'matchingEquityRows': examples, 'targetSymbolDiagnostics': observed,
             'writes': False,
             'caveat': 'CSV bytes do not establish query filters, capture time, source authenticity, full action coverage, or absence of an action. Empty results are not coverage.'}
 
