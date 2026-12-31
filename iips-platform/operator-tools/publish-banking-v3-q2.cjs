@@ -150,7 +150,8 @@ var LINE_ITEMS = Object.freeze({
   OCF_BEFORE_WORKING_CAPITAL: item("OCF_BEFORE_WORKING_CAPITAL", CF, DURATION, "INR", SIGNED),
   // V6 (PA-PH-A-04) — Ind AS 7 financing outflow; a repayment is a positive magnitude.
   LEASE_PRINCIPAL_PAID: item("LEASE_PRINCIPAL_PAID", CF, DURATION, "INR"),
-  NET_CASH_FLOW: item("NET_CASH_FLOW", CF, DURATION, "INR", SIGNED),
+  // Derived for normalised input; the parser separately preserves pre-normalisation filed observations.
+  NET_CASH_FLOW: item("NET_CASH_FLOW", CF, DURATION, "INR", SIGNED, false),
   RD_DEVELOPMENT_CAPITALISED: item("RD_DEVELOPMENT_CAPITALISED", CF, DURATION, "INR"),
   EBITDA: item("EBITDA", PNL, DURATION, "INR", SIGNED, false),
   EBIT: item("EBIT", PNL, DURATION, "INR", SIGNED, false),
@@ -3171,6 +3172,13 @@ var SCALE_FACTOR = Object.freeze({
   MILLION: 1e6,
   CRORE: 1e7
 });
+var SCALE_EXPONENT = Object.freeze({
+  UNIT: 0,
+  THOUSAND: 3,
+  LAKH: 5,
+  MILLION: 6,
+  CRORE: 7
+});
 function fiscalYearLabel(periodEnd) {
   return Number(periodEnd.slice(0, 4));
 }
@@ -3857,6 +3865,23 @@ var ISSUER_ATTRIBUTES_INTRODUCED_BY_V5 = Object.freeze([
   "revenueMixPct",
   "commodityBasketWeights"
 ]);
+
+// src/investment/assessment/filingDate.ts
+var DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+var ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+function filingDateDay(value) {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (text === "") return null;
+  const isDateOnly = DATE_ONLY.test(text);
+  const isInstant = ISO_INSTANT.test(text);
+  if (!isDateOnly && !isInstant) return null;
+  const day2 = text.slice(0, 10);
+  const parsedDay = /* @__PURE__ */ new Date(`${day2}T00:00:00.000Z`);
+  if (Number.isNaN(parsedDay.getTime()) || parsedDay.toISOString().slice(0, 10) !== day2) return null;
+  if (isInstant && !Number.isFinite(Date.parse(text))) return null;
+  return day2;
+}
 
 // src/investment/identity/sources.ts
 var import_node_fs2 = require("node:fs");
@@ -18459,6 +18484,16 @@ function daysBetween2(earlier, later) {
   return Math.round(((/* @__PURE__ */ new Date(`${later}T00:00:00Z`)).getTime() - (/* @__PURE__ */ new Date(`${earlier}T00:00:00Z`)).getTime()) / DAY_MS3);
 }
 function selectPrice(input) {
+  const knownAsOfDay = filingDateDay(input.knownAsOf);
+  if (knownAsOfDay === null) {
+    return {
+      observation: missing("PRICE_UNAVAILABLE", {
+        note: "filing date is unknown or invalid; the knowledge cutoff cannot be established"
+      }),
+      asOf: null,
+      refusal: "FILING_DATE_UNKNOWN"
+    };
+  }
   const generatedDate = input.generatedAt.slice(0, 10);
   const candidates = input.prices.filter((price2) => price2.securityId === input.securityId).filter((price2) => price2.asOf <= generatedDate).sort((a, b) => a.asOf < b.asOf ? 1 : a.asOf > b.asOf ? -1 : 0);
   if (candidates.length === 0) {
@@ -18483,7 +18518,7 @@ function selectPrice(input) {
       refusal: "INADMISSIBLE_PRICE_SOURCE"
     };
   }
-  if (price.asOf < input.knownAsOf.slice(0, 10)) {
+  if (price.asOf < knownAsOfDay) {
     return {
       observation: { ...asObservation("price predates the knowledge cutoff"), presence: "MISSING", value: null, reason: "PRICE_STALE" },
       asOf: price.asOf,

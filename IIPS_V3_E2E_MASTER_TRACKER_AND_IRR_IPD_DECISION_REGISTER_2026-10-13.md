@@ -30269,4 +30269,24 @@ Next free line: §16.676.
 - The Technology record is resealed against Revision 21 on candidate `38904fbc`, the merge commit, re-run from a fresh clone; digest `d729a3fe3a9c0e11e72607e119ef1a0c01248b1318d205a9acb2ab5ec29f9f37`. Scorer, calibration and dataset are the same bytes as at `02cdf46d`.
 - The app scores Materials on `v3.0.0` (user instruction, 2026-12-24), so its data-source labels now say so instead of naming 1.0.0 for every sector.
 
-Next free line: §16.683.
+## 16.683 — Routing-flag authority declared: registry is sole runtime authority; calibration governance fields are frozen records; UI default is a separate switch (2026-12-31)
+
+- **`CERTIFIED_ENGINES_V3` (`src/integration/EngineRegistry.ts`) is the sole runtime authority** for
+  investment-execution routing (`liveQualificationAllowed`, `routingEligible`). The execution route
+  (`src/investment/execution/route.ts`, W-R5) refuses a `3.0.0` request unless the entry is `VERIFIED`
+  with both flags true; a refusal is never answered by `1.0.0`.
+- **Calibration JSON `governance.liveQualificationAllowed` fields are frozen certification-record
+  artifacts only.** They are not read for any routing decision. All 13 calibration records currently
+  carry `liveQualificationAllowed: false`, including for the four registry-promoted sectors; that is a
+  record-vs-runtime distinction, not a routing signal, and the frozen JSONs are not altered to match.
+- **`frontend/server/engine-request.ts` is a separate UI default switch**, independent of the routing
+  flags: 11 sectors default to `3.0`; Banking remains `1.0` pending security-master admission reaching
+  AUTHORIZED and closure of the open AU/SBI/HDFC caveats. Flipping a routing flag does not change the
+  UI default, and vice versa.
+- Verified baseline at declaration: 13 VERIFIED entries (12 `PA-W11-VER-01` sectors + Banking under
+  `OWNER_LOCKED_V3`); promoted (`live=true, routing=true`): Banking, Hospitality, Healthcare, Consumer;
+  routing-only (`routing=true, live=false`): Technology; fully off (`false/false`): Materials, Auto,
+  Capital Markets, Industrials, Energy, Insurance, Telecom, Utilities. Declaration only — no flag,
+  calibration, registry-byte, or A13-pin changes.
+
+Next free line: §16.684.
