@@ -235,7 +235,7 @@ const STATUSES = ['COVERED', 'NO_FINANCIALS', 'SECTOR_NOT_MEASURED', 'ISSUED_DAT
  * The Stages 2–3 obstacle is gone. What remains is the minted chain, which needs D2.
  * -------------------------------------------------------------------------------------------------- */
 describe('§23 scenario 1 — (R) normal equity holding, valid identity, complete history', () => {
-  it('resolves the real admitted Infosys ISIN through the real published identity set', () => {
+  it('refuses the real admitted Infosys ISIN at the governed industry gate (Phase 1)', () => {
     assert.ok(published !== null);
     const security = published.roster.securities.find((entry) => entry.securityId === 'IN:ISIN:INE009A01021')!;
     const listing = published.listingMap.entries.find((entry) => entry.securityId === security.securityId)!;
@@ -259,10 +259,14 @@ describe('§23 scenario 1 — (R) normal equity holding, valid identity, complet
       observedAt: AS_OF,
     } as unknown as IdentityObservation;
     const resolution = resolveIdentity(identityInputOf(observation), { sources: published, asOf: AS_OF });
-    assert.equal(resolution.state, 'RESOLVED');
+    // Phase 1 governed-field gate (2026-12-31): the legacy admitted bundles carry no verified NSE
+    // 4-tier industry classification, so the resolver establishes identity (ISIN basis, admitted
+    // issuer, listing identified) but refuses assessability by name. Nothing is inferred to rescue it.
+    assert.equal(resolution.state, 'INELIGIBLE');
+    assert.equal(resolution.failure?.reason, 'INDUSTRY_CLASSIFICATION_UNVERIFIED');
     assert.equal(resolution.resolutionBasis, 'ISIN');
-    assert.equal(resolution.issuerId, ADMITTED_CINS[0], 'it resolves to the admitted Infosys issuer');
-    assert.equal(buildBinding(observation, resolution, { sources: published, asOf: AS_OF }).assessable, true);
+    assert.equal(resolution.issuerId, ADMITTED_CINS[0], 'identity still resolves to the admitted Infosys issuer');
+    assert.equal(buildBinding(observation, resolution, { sources: published, asOf: AS_OF }).assessable, false);
   });
 
   it('reports that issuer COVERED on the admitted dataset, with its sector measured', () => {

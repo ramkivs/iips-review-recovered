@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:TATASTEEL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE081A01020",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
+      "exchange": "NSE",
+      "symbol": "TATASTEEL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/tatasteel/roster.json (sha256:a529c05eed6d1fb459f5abf805fe30862dd4b40f2b74f3e8033b1795cfbd87a6) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:SAIL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE114A01011",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
+      "exchange": "NSE",
+      "symbol": "SAIL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/sail/roster.json (sha256:9c24662fc958f816febd9bd5e89a96c4f61150b22b0a0310696e5d6acb7231a2) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:ULTRACEMCO:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE481G01011",
+      "issuerId": "IN:CIN:L26940MH2000PLC128420",
+      "exchange": "NSE",
+      "symbol": "ULTRACEMCO",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/ultracemco/roster.json (sha256:2b9b071e36a401d37f455b00795887f9428f5bd5c75fcabb709d66eee2c9175e) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:SHREECEM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE070A01015",
+      "issuerId": "IN:CIN:L26943RJ1979PLC001935",
+      "exchange": "NSE",
+      "symbol": "SHREECEM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/shreecem/roster.json (sha256:5f9b166b840cbfe74d0b3fbc28207a31cc569673dc0c2db28859781f9f93dd78) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:NATIONALUM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE139A01034",
+      "issuerId": "IN:CIN:L27203OR1981GOI000920",
+      "exchange": "NSE",
+      "symbol": "NATIONALUM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/materials/nationalum/roster.json (sha256:a70d746873f193cd022f1f235819efbeb25e2f3e081676306f7bb4a0b89665ad) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:VEDL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE205A01025",
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "exchange": "NSE",
+      "symbol": "VEDL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-COMBINED-55-CA-VEDL-2026-12-27/ingest-input/vedl/roster.json (sha256:5f0ae7673bbdfcb745c4b616ddd5699dda1dd4b8488fa77ff96a46c6559f3466) listings[] verbatim: no sourceRef in source"
+    }
+  ]
+}

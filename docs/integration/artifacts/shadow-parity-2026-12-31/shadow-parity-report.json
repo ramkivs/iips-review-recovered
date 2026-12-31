@@ -1,0 +1,1127 @@
+{
+  "tool": "shadow-parity (Phase 1, 2026-12-31)",
+  "baseCommit": "fd91c1ba (merge PR #992)",
+  "routingFlagsChanged": false,
+  "a13PinsChanged": false,
+  "note": "Report-only shadow run. Technology/Materials v3 executed via process-local lookup patch (discarded on exit); Auto via explicit adapter apiVersion; Consumer not runnable on E06 inputs (see per-record notes). No history written, no defaults invented.",
+  "inputs": {
+    "technology": "docs/integration/artifacts/w11-de-2026-12-04/technology-e06-frozen-dataset.json",
+    "materials": "docs/integration/artifacts/w11-de-2026-12-04/materials-e06-frozen-dataset.json",
+    "auto": "docs/integration/artifacts/w11-de-2026-12-04/auto-e06-frozen-dataset.json",
+    "consumer": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json (candidate.observations)"
+  },
+  "summary": {
+    "Auto": {
+      "records": 12,
+      "bothCompleted": 12,
+      "v1Only": 0,
+      "v3Only": 0,
+      "bothRefused": 0,
+      "meanDelta": -2.175,
+      "maxAbsDelta": 4.5,
+      "v3MatchesFrozen": 12,
+      "v3MismatchesFrozen": 0
+    },
+    "Consumer": {
+      "records": 14,
+      "bothCompleted": 0,
+      "v1Only": 0,
+      "v3Only": 0,
+      "bothRefused": 14,
+      "meanDelta": null,
+      "maxAbsDelta": null,
+      "v3MatchesFrozen": 0,
+      "v3MismatchesFrozen": 0
+    },
+    "Materials": {
+      "records": 17,
+      "bothCompleted": 0,
+      "v1Only": 0,
+      "v3Only": 16,
+      "bothRefused": 1,
+      "meanDelta": null,
+      "maxAbsDelta": null,
+      "v3MatchesFrozen": 16,
+      "v3MismatchesFrozen": 0
+    },
+    "Technology": {
+      "records": 12,
+      "bothCompleted": 0,
+      "v1Only": 0,
+      "v3Only": 12,
+      "bothRefused": 0,
+      "meanDelta": null,
+      "maxAbsDelta": null,
+      "v3MatchesFrozen": 12,
+      "v3MismatchesFrozen": 0
+    }
+  },
+  "records": [
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "ATUL-FY18",
+      "issuer": "Atul Auto",
+      "fiscalYear": "FY18",
+      "frozenComposite": 56.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 58.8,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 56.1,
+        "verdict": "Hold"
+      },
+      "delta": -2.7,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR lakh; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "ATUL-FY19",
+      "issuer": "Atul Auto",
+      "fiscalYear": "FY19",
+      "frozenComposite": 61.7,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 63,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.7,
+        "verdict": "Accumulate"
+      },
+      "delta": -1.3,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR lakh; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "ATUL-FY20",
+      "issuer": "Atul Auto",
+      "fiscalYear": "FY20",
+      "frozenComposite": 54.3,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 57,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 54.3,
+        "verdict": "Hold"
+      },
+      "delta": -2.7,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR lakh; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "HYUNDAI-FY23",
+      "issuer": "Hyundai Motor India",
+      "fiscalYear": "FY23",
+      "frozenComposite": 69.5,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 69.5,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 69.5,
+        "verdict": "Accumulate"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "HYUNDAI-FY24",
+      "issuer": "Hyundai Motor India",
+      "fiscalYear": "FY24",
+      "frozenComposite": 69.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 69.1,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 69.1,
+        "verdict": "Accumulate"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "HYUNDAI-FY25",
+      "issuer": "Hyundai Motor India",
+      "fiscalYear": "FY25",
+      "frozenComposite": 65,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 65,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 65,
+        "verdict": "Accumulate"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "HYUNDAI-FY26",
+      "issuer": "Hyundai Motor India",
+      "fiscalYear": "FY26",
+      "frozenComposite": 63.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 65,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63.6,
+        "verdict": "Accumulate"
+      },
+      "delta": -1.4,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "MARUTI-FY24",
+      "issuer": "Maruti Suzuki",
+      "fiscalYear": "FY24",
+      "frozenComposite": 73.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 73.6,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 73.6,
+        "verdict": "Buy"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "TATA-FY20",
+      "issuer": "Tata Motors",
+      "fiscalYear": "FY20",
+      "frozenComposite": 55.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 59.6,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 55.1,
+        "verdict": "Hold"
+      },
+      "delta": -4.5,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "TATA-FY21",
+      "issuer": "Tata Motors",
+      "fiscalYear": "FY21",
+      "frozenComposite": 55.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 59.6,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 55.1,
+        "verdict": "Hold"
+      },
+      "delta": -4.5,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "TATA-FY22",
+      "issuer": "Tata Motors",
+      "fiscalYear": "FY22",
+      "frozenComposite": 53.4,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 57.9,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 53.4,
+        "verdict": "Hold"
+      },
+      "delta": -4.5,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Auto",
+      "engineId": "sector.auto",
+      "method": "adapter explicit apiVersion (E06 AU-* inputs as-recorded; moneyUnit in source record)",
+      "recordId": "TATA-FY23",
+      "issuer": "Tata Motors",
+      "fiscalYear": "FY23",
+      "frozenComposite": 63.8,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 68.3,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63.8,
+        "verdict": "Accumulate"
+      },
+      "delta": -4.5,
+      "v3MatchesFrozen": true,
+      "note": "source moneyUnit=INR million; segmentDeclared=oem"
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 72.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, peRatio. marginResilience in E06 is a fraction (0.883093197042714) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 78.5,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, peRatio. marginResilience in E06 is a fraction (0.8944732965232541) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 40,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: revenueGrowth, priceContribution, marginResilience, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (undefined) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 84.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, peRatio. marginResilience in E06 is a fraction (0.9240661130564832) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 84.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, peRatio. marginResilience in E06 is a fraction (0.9320744410103654) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 75,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (0.9848629091953279) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 82.5,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (0.986435187561667) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 76.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, debtEbitda, roic. marginResilience in E06 is a fraction (0.9749557776230517) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 52.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: revenueGrowth, marginResilience, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (undefined) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 75,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: revenueGrowth, priceContribution, marginResilience, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (undefined) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 85.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (0.9296294570531461) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 85.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (0.9234779422900268) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2024-25",
+      "frozenComposite": 75,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: revenueGrowth, priceContribution, marginResilience, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (undefined) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Consumer",
+      "engineId": "sector.consumer",
+      "method": "NOT_RUNNABLE — E06 observation does not carry the adapter input set",
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2025-26",
+      "frozenComposite": 81.4,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "NOT_RUNNABLE"
+      },
+      "note": "missing adapter inputs: priceContribution, marginResilience, debtEbitda, peRatio, roic. marginResilience in E06 is a fraction (undefined) while the adapter example scale is percent; unit equivalence is not evidenced, so no rescaling is assumed. No input is invented or defaulted."
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "NATIONALUM-FY24",
+      "issuer": "NATIONALUM-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 75.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 75.3,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "NATIONALUM-FY25",
+      "issuer": "NATIONALUM-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 84.1,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 84.1,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "NATIONALUM-FY26",
+      "issuer": "NATIONALUM-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 83.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 83.6,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SAIL-FY24",
+      "issuer": "SAIL-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 68.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 68.6,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SAIL-FY25",
+      "issuer": "SAIL-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 63.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING, MM-008:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-008:DERIVATION_BLOCKED]"
+      },
+      "v3MatchesFrozen": false
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SAIL-FY26",
+      "issuer": "SAIL-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 67.5,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 67.5,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SHREECEM-FY24",
+      "issuer": "SHREECEM-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 81,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 81,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SHREECEM-FY25",
+      "issuer": "SHREECEM-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 67.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 67.8,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "SHREECEM-FY26",
+      "issuer": "SHREECEM-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 72.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 72.8,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TATASTEEL-FY24",
+      "issuer": "TATASTEEL-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 53.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 53.2,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TATASTEEL-FY25",
+      "issuer": "TATASTEEL-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 61.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.6,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TATASTEEL-FY26",
+      "issuer": "TATASTEEL-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 70.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 70.6,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "ULTRACEMCO-FY24",
+      "issuer": "ULTRACEMCO-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 81.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 81.8,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "ULTRACEMCO-FY25",
+      "issuer": "ULTRACEMCO-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 71.4,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 71.4,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "ULTRACEMCO-FY26",
+      "issuer": "ULTRACEMCO-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 71.4,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 71.4,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "VEDL-FY24",
+      "issuer": "VEDL-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 82.4,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-002:SELECTOR_UNRESOLVED, MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 82.4,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Materials",
+      "engineId": "sector.materials",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "VEDL-FY25",
+      "issuer": "VEDL-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 84.5,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [MM-002:SELECTOR_UNRESOLVED, MM-006:MISSING]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 84.5,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "HCLTECH-FY24",
+      "issuer": "HCLTECH-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 68.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 68.3,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "HCLTECH-FY25",
+      "issuer": "HCLTECH-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 68.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 68.3,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "HCLTECH-FY26",
+      "issuer": "HCLTECH-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 68.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 68.3,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "INFY-FY24",
+      "issuer": "INFY-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 63.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63.8,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "INFY-FY25",
+      "issuer": "INFY-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 68.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 68.3,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "INFY-FY26",
+      "issuer": "INFY-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 69.1,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 69.1,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "PERSISTENT-FY24",
+      "issuer": "PERSISTENT-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 63.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63.2,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "PERSISTENT-FY25",
+      "issuer": "PERSISTENT-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 63.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63.2,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "PERSISTENT-FY26",
+      "issuer": "PERSISTENT-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 65.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 65.2,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TECHM-FY24",
+      "issuer": "TECHM-FY24",
+      "fiscalYear": "FY24",
+      "frozenComposite": 53.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 53.9,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TECHM-FY25",
+      "issuer": "TECHM-FY25",
+      "fiscalYear": "FY25",
+      "frozenComposite": 56,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 56,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Technology",
+      "engineId": "sector.technology",
+      "method": "qualification-path shadow (process-local v3 lookup patch; persisted flags untouched)",
+      "recordId": "TECHM-FY26",
+      "issuer": "TECHM-FY26",
+      "fiscalYear": "FY26",
+      "frozenComposite": 59,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "QUALIFICATION_NOT_QUALIFIED [archetype:SELECTOR_UNRESOLVED, rdIntensity:DERIVATION_BLOCKED]"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 59,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true
+    }
+  ]
+}

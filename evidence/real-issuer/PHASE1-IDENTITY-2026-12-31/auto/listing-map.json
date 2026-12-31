@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:HYUNDAI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "exchange": "NSE",
+      "symbol": "HYUNDAI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "AUTO-HYUNDAI-FY26.pdf (evidence/auto-intake-raw@4fcd5e27578272eee65a8f19b2c6a64f861d2421); NSE EQ verified on 2026-12-24 close=1825.9 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:MARUTI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "exchange": "NSE",
+      "symbol": "MARUTI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "auto-e06-frozen-dataset.json (CIN L34103DL1981PLC011375); NSE EQ verified on 2026-12-24 close=13231.0 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:ATULAUTO:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE951D01028",
+      "issuerId": "IN:CIN:L54100GJ1986PLC016999",
+      "exchange": "NSE",
+      "symbol": "ATULAUTO",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "auto-e06-frozen-dataset.json; NSE EQ verified on 2026-12-24 close=381.35 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:SMLMAH:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE294B01019",
+      "issuerId": "IN:EQISIN:INE294B01019",
+      "exchange": "NSE",
+      "symbol": "SMLMAH",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "evidence/auto-intake-raw@4fcd5e27578272eee65a8f19b2c6a64f861d2421:AUTO-SML-FY25.pdf; NSE EQ verified on 2026-12-24 close=4240.6 via evidence/prices-bhavcopy-2026-12-25-raw@d7ad255c73ee8d8ee4cc00a756cc40e912834507:evidence/real-issuer/P2-BHAVCOPY-2026-12-25/raw/BhavCopy_NSE_CM_0_0_0_20261224_F_0000.csv (sha256:abc68f0f3cab901a24839d5c9532c01d7a85016669e417ec4d79969eb748079a). effectiveFrom=2026-12-24 is staging anchor date, not historical IPO/listing date."
+    },
+    {
+      "listingId": "IN:NSE:TMPV:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE155A01022",
+      "issuerId": "IN:EQISIN:INE155A01022",
+      "exchange": "NSE",
+      "symbol": "TMPV",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "evidence/real-issuer/P3A-CUSTODY-2026-12-25/ (eligible-roster.json + listing-map.json, digests.json pinned): TATAMOTORS absent 2026-12-24 Bhavcopy; successor ISIN INE155A01022 recorded there. effectiveFrom is the 2026-12-24 staging anchor (evidence-verified active), not a claimed listing date; demerger effective date and split ratio are not evidenced in-repo, so no corporate-action record is asserted."
+    },
+    {
+      "listingId": "IN:NSE:TMCV:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE1TAE01010",
+      "issuerId": "IN:EQISIN:INE1TAE01010",
+      "exchange": "NSE",
+      "symbol": "TMCV",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "evidence/real-issuer/P3A-CUSTODY-2026-12-25/ (eligible-roster.json + listing-map.json, digests.json pinned): TATAMOTORS absent 2026-12-24 Bhavcopy; successor ISIN INE1TAE01010 recorded there. effectiveFrom is the 2026-12-24 staging anchor (evidence-verified active), not a claimed listing date; demerger effective date and split ratio are not evidenced in-repo, so no corporate-action record is asserted."
+    }
+  ]
+}

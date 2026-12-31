@@ -30,6 +30,7 @@ import { isListingSeriesForExchange } from '../../src/investment/contracts/ids';
 import type { IdentityObservation, ListingMapEntry } from '../../src/investment/identity/types';
 import { identitySourceTexts, loadFixtureSources, FIXTURE_AS_OF } from './identityFixture';
 
+const SYNTHETIC_INDUSTRY = { taxonomy: 'NSE_INDUSTRY_CLASSIFICATION', classificationAsOf: '2026-01-01', macroEconomy: 'SYNTHETIC', sector: 'SYNTHETIC', industry: 'SYNTHETIC', basicIndustry: 'SYNTHETIC' };
 const FIXTURE_ISIN = 'IN0000000029'; // BODHI fixture security (NSE EQ + NSE BE listings)
 const EQ_LISTING = 'IN:NSE:BODHI:EQ:EQUITY';
 const BE_LISTING = 'IN:NSE:BODHI:BE:EQUITY';
@@ -258,6 +259,7 @@ describe('ASK Automotive (sealed identity) — the declared `B` variant resolves
       instrumentType: 'EQUITY',
       status: 'ASSESSABLE',
       statusReason: null,
+      industryClassification: SYNTHETIC_INDUSTRY,
     });
 
     const map = JSON.parse(texts.listingMap) as { entries: Record<string, unknown>[] };
@@ -426,6 +428,7 @@ describe('declared SYMBOL variants — the accepted BSE scrip listing for ASKAUT
       instrumentType: 'EQUITY',
       status: 'ASSESSABLE',
       statusReason: null,
+      industryClassification: SYNTHETIC_INDUSTRY,
     });
 
     const map = JSON.parse(texts.listingMap) as { entries: Entry[] };
@@ -447,6 +450,7 @@ describe('declared SYMBOL variants — the accepted BSE scrip listing for ASKAUT
       securityId: ASK_SECURITY,
       exchange: 'BSE',
       symbol: ASK_SCRIP_SYMBOL,
+      bseScripCode: ASK_SCRIP_SYMBOL,
       series: 'B',
       instrumentType: 'EQUITY',
       effectiveFrom: '2023-11-15',

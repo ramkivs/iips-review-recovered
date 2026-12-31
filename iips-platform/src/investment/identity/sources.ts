@@ -37,6 +37,7 @@ import {
   type CorporateActionTable,
   type EligibleRoster,
   type IdentitySources,
+  type IndustryClassification,
   type ListingMap,
   type ListingMapEntry,
   type RosterIssuer,
@@ -429,6 +430,49 @@ export function validateRoster(text: string): { roster: EligibleRoster | null; i
       );
       continue;
     }
+    // Governed NSE 4-tier industry classification. Absent/null loads as UNVERIFIED (the resolver
+    // refuses assessability); present-but-malformed refuses the whole file — a half-stated
+    // classification is worse than none, because a tier can never be repaired by inference.
+    const industryRaw = record.industryClassification;
+    let industryClassification: IndustryClassification | null = null;
+    if (industryRaw !== undefined && industryRaw !== null) {
+      const tier = (value: unknown): string | null =>
+        typeof value === 'string' && value.trim() !== '' && value.trim().length <= 128 ? value.trim() : null;
+      const ic = isPlainObject(industryRaw) ? industryRaw : null;
+      const macroEconomy = ic === null ? null : tier(ic.macroEconomy);
+      const icSector = ic === null ? null : tier(ic.sector);
+      const icIndustry = ic === null ? null : tier(ic.industry);
+      const icBasic = ic === null ? null : tier(ic.basicIndustry);
+      const icAsOf = ic === null ? null : readString(ic, 'classificationAsOf');
+      if (
+        ic === null ||
+        ic.taxonomy !== 'NSE_INDUSTRY_CLASSIFICATION' ||
+        icAsOf === null ||
+        !isIsoCalendarDate(icAsOf) ||
+        macroEconomy === null ||
+        icSector === null ||
+        icIndustry === null ||
+        icBasic === null
+      ) {
+        issues.push(
+          issue(
+            file,
+            'INDUSTRY_CLASSIFICATION_INVALID',
+            subject,
+            'industryClassification must be {taxonomy:"NSE_INDUSTRY_CLASSIFICATION", classificationAsOf:YYYY-MM-DD, macroEconomy, sector, industry, basicIndustry} with all four tiers non-empty',
+          ),
+        );
+        continue;
+      }
+      industryClassification = {
+        taxonomy: 'NSE_INDUSTRY_CLASSIFICATION',
+        classificationAsOf: icAsOf,
+        macroEconomy,
+        sector: icSector,
+        industry: icIndustry,
+        basicIndustry: icBasic,
+      };
+    }
     securities.push({
       securityId,
       issuerId: issuerIdRaw,
@@ -436,6 +480,7 @@ export function validateRoster(text: string): { roster: EligibleRoster | null; i
       instrumentType,
       status,
       statusReason: readString(record, 'statusReason'),
+      industryClassification,
     });
   }
 
@@ -759,6 +804,27 @@ export function validateListingMap(
       symbolVariants = cleanedSymbols;
     }
 
+    // Governed BSE scrip code: BSE-venue only, six digits, and equal to the governed symbol (the
+    // symbol of a BSE listing IS the scrip code). Absent loads as UNVERIFIED (resolver refuses
+    // assessability); a malformed or misplaced value refuses the file.
+    const bseScripRaw = record.bseScripCode;
+    let bseScripCode: string | undefined;
+    if (bseScripRaw !== undefined && bseScripRaw !== null) {
+      if (typeof bseScripRaw !== 'string' || !/^\d{6}$/.test(bseScripRaw)) {
+        issues.push(issue(file, 'BSE_SCRIP_INVALID', subject, `bseScripCode "${String(bseScripRaw)}" is not a six-digit BSE scrip code`));
+        continue;
+      }
+      if (exchange !== 'BSE') {
+        issues.push(issue(file, 'BSE_SCRIP_ON_NON_BSE', subject, 'bseScripCode is a BSE venue identifier and must not appear on a non-BSE listing'));
+        continue;
+      }
+      if (bseScripRaw !== symbol) {
+        issues.push(issue(file, 'BSE_SCRIP_SYMBOL_MISMATCH', subject, `bseScripCode ${bseScripRaw} does not equal the governed BSE symbol ${symbol}`));
+        continue;
+      }
+      bseScripCode = bseScripRaw;
+    }
+
     const entry: ListingMapEntry = {
       listingId,
       securityId: security.securityId,
@@ -773,6 +839,7 @@ export function validateListingMap(
       ...(rawSeries === undefined ? {} : { rawSeries }),
       ...(seriesVariants === undefined ? {} : { seriesVariants }),
       ...(symbolVariants === undefined ? {} : { symbolVariants }),
+      ...(bseScripCode === undefined ? {} : { bseScripCode }),
     };
     entries.push(entry);
     const bucket = byKey.get(listingId) ?? [];

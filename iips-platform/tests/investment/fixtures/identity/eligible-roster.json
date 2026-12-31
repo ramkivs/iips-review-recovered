@@ -100,16 +100,181 @@
     }
   ],
   "securities": [
-    { "securityId": "IN:ISIN:IN0000000011", "issuerId": "IN:CIN:L72200KA1981PLC013115", "isin": "IN0000000011", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000029", "issuerId": "IN:CIN:U72200TN2001PLC000005", "isin": "IN0000000029", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000037", "issuerId": "IN:CIN:L65110MH1995PLC000002", "isin": "IN0000000037", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000045", "issuerId": "IN:EQISIN:IN0000000045", "isin": "IN0000000045", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000052", "issuerId": "IN:CIN:U66010MH2000PLC000004", "isin": "IN0000000052", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000060", "issuerId": "IN:CIN:U66010MH2000PLC000004", "isin": "IN0000000060", "instrumentType": "PREFERENCE", "status": "OUT_OF_SCOPE", "statusReason": "Preference capital is out of scope in v1." },
-    { "securityId": "IN:ISIN:IN0000000078", "issuerId": "IN:CIN:U45200GJ2010PLC000006", "isin": "IN0000000078", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000086", "issuerId": "IN:CIN:U99999MH2015PLC000007", "isin": "IN0000000086", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000094", "issuerId": "IN:CIN:U27100MH2012PLC000008", "isin": "IN0000000094", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null },
-    { "securityId": "IN:ISIN:IN0000000102", "issuerId": "IN:CIN:U27100MH2012PLC000008", "isin": "IN0000000102", "instrumentType": "EQUITY", "status": "INELIGIBLE", "statusReason": "Not listed on NSE or BSE." },
-    { "securityId": "IN:ISIN:IN0000000110", "issuerId": "IN:CIN:U72200TN2001PLC000005", "isin": "IN0000000110", "instrumentType": "EQUITY", "status": "ASSESSABLE", "statusReason": null }
+    {
+      "securityId": "IN:ISIN:IN0000000011",
+      "issuerId": "IN:CIN:L72200KA1981PLC013115",
+      "isin": "IN0000000011",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-TECHNOLOGY",
+        "sector": "Technology",
+        "industry": "IT services",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000029",
+      "issuerId": "IN:CIN:U72200TN2001PLC000005",
+      "isin": "IN0000000029",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-TECHNOLOGY",
+        "sector": "Technology",
+        "industry": "SaaS",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000037",
+      "issuerId": "IN:CIN:L65110MH1995PLC000002",
+      "isin": "IN0000000037",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-BANKING",
+        "sector": "Banking",
+        "industry": "Private bank",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000045",
+      "issuerId": "IN:EQISIN:IN0000000045",
+      "isin": "IN0000000045",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-HOSPITALITY",
+        "sector": "Hospitality",
+        "industry": "Hotels",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000052",
+      "issuerId": "IN:CIN:U66010MH2000PLC000004",
+      "isin": "IN0000000052",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-INSURANCE",
+        "sector": "Insurance",
+        "industry": "Life",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000060",
+      "issuerId": "IN:CIN:U66010MH2000PLC000004",
+      "isin": "IN0000000060",
+      "instrumentType": "PREFERENCE",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Preference capital is out of scope in v1.",
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-INSURANCE",
+        "sector": "Insurance",
+        "industry": "Life",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000078",
+      "issuerId": "IN:CIN:U45200GJ2010PLC000006",
+      "isin": "IN0000000078",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-INDUSTRIALS",
+        "sector": "Industrials",
+        "industry": "Construction",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000086",
+      "issuerId": "IN:CIN:U99999MH2015PLC000007",
+      "isin": "IN0000000086",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-MATERIALS",
+        "sector": "Materials",
+        "industry": "Diversified",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000094",
+      "issuerId": "IN:CIN:U27100MH2012PLC000008",
+      "isin": "IN0000000094",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-MATERIALS",
+        "sector": "Materials",
+        "industry": "Metals",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000102",
+      "issuerId": "IN:CIN:U27100MH2012PLC000008",
+      "isin": "IN0000000102",
+      "instrumentType": "EQUITY",
+      "status": "INELIGIBLE",
+      "statusReason": "Not listed on NSE or BSE.",
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-MATERIALS",
+        "sector": "Materials",
+        "industry": "Metals",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:IN0000000110",
+      "issuerId": "IN:CIN:U72200TN2001PLC000005",
+      "isin": "IN0000000110",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-01-01",
+        "macroEconomy": "SYNTHETIC-TECHNOLOGY",
+        "sector": "Technology",
+        "industry": "SaaS",
+        "basicIndustry": "SYNTHETIC-IN0000"
+      }
+    }
   ]
 }
