@@ -20,10 +20,15 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaAuthorization.ts'
       - 'iips-platform/src/investment/cli/publish-banking-v3-q2.ts'
+      - 'iips-platform/operator-tools/publish-banking-v3-q2.cjs'
+      - 'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'
+      - 'docs/integration/.gitattributes'
       - 'iips-platform/tests/investment/banking-v3-q2-publication.test.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-cli.test.ts'
       - 'iips-platform/tests/investment/banking-v3-owner-route.test.ts'
       - 'scripts/publish-banking-v3-q2.ps1'
+      - 'scripts/run-banking-v3-local-test.ps1'
+      - 'scripts/restore-banking-v3-local-test.ps1'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
@@ -70,10 +75,15 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaPublication.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DeltaAuthorization.ts'
       - 'iips-platform/src/investment/cli/publish-banking-v3-q2.ts'
+      - 'iips-platform/operator-tools/publish-banking-v3-q2.cjs'
+      - 'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'
+      - 'docs/integration/.gitattributes'
       - 'iips-platform/tests/investment/banking-v3-q2-publication.test.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-cli.test.ts'
       - 'iips-platform/tests/investment/banking-v3-owner-route.test.ts'
       - 'scripts/publish-banking-v3-q2.ps1'
+      - 'scripts/run-banking-v3-local-test.ps1'
+      - 'scripts/restore-banking-v3-local-test.ps1'
       - 'iips-platform/src/investment/ingestion/bankingV3Q2DraftPreparation.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3DecisionProposal.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
@@ -117,7 +127,10 @@ jobs:
             scripts/inspect-banking-v3-pin-mentions.ps1
             scripts/export-banking-v3-identity-review.ps1
             scripts/publish-banking-v3-q2.ps1
+            scripts/run-banking-v3-local-test.ps1
+            scripts/restore-banking-v3-local-test.ps1
             docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md
+            docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md
             docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md
             docs/integration/IID-O3-P3B-COMBINED-55-CA-VEDL-PA-DECISION-2026-12-27.md
           sparse-checkout-cone-mode: false

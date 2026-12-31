@@ -40,5 +40,5 @@ export function prepareBankingV3Q2Draft(base:{readonly content:DatasetContent;re
 export function inspectBankingV3Q2PartialDraft(base:{readonly content:DatasetContent;readonly manifest:{readonly datasetVersion:string}},review:unknown){
  const {delta,candidateDatasetVersion,gaps}=assembleQ2Draft(base,review);
  return {state:'PARTIAL_REVIEW_NOT_AUTHORIZED_OR_PUBLISHED' as const,delta,candidateDatasetVersion,gaps,
-  caveat:'Review claims are unverified and may be incomplete. Null fields remain masked. No decision, security admission, score, identity installation, pin change, backup or publication is performed. Publication preflight remains strict and real execution remains disabled.'};
+  caveat:'Review claims are unverified and may be incomplete. Null fields remain masked. No decision, security admission, score, identity installation, pin change, backup or publication is performed. A separate exact-byte decision and publication preflight are required.'};
 }

@@ -1,6 +1,9 @@
 #!/usr/bin/env tsx
 /** Local governed Q2 publication; default mode is read-only. */
 import { runBankingV3Q2Publication, type BankingV3Q2PublicationOptions } from '../ingestion/bankingV3DeltaPublication';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { verifyBankingV3SavedBackup, verifyBankingV3BackupPair, type BankingV3BackupReceipt } from '../ingestion/bankingV3BackupVerification';
 
 export function parseBankingV3Q2Args(argv: readonly string[]): BankingV3Q2PublicationOptions {
   const fields: Record<string,string> = {};
@@ -28,6 +31,19 @@ export function parseBankingV3Q2Args(argv: readonly string[]): BankingV3Q2Public
 
 export function run(argv: readonly string[]): number {
   try {
+    if (argv[0] === '--verify-backup' || argv[0] === '--verify-restored') {
+      const restored=argv[0] === '--verify-restored';
+      if ((!restored && argv.length!==2) || (restored && (argv.length!==4 || argv[2]!=='--dataset-dir')) || !argv[1] || (restored && !argv[3])) throw new Error('Usage: --verify-backup <backup-root> OR --verify-restored <backup-root> --dataset-dir <dataset>');
+      const root=resolve(argv[1]),backupDataset=join(root,'dataset'),backupIdentity=join(root,'identity');
+      const receipt=JSON.parse(readFileSync(join(root,'receipt.json'),'utf8')) as BankingV3BackupReceipt;
+      verifyBankingV3SavedBackup({backupDataset,backupIdentity,receipt});
+      if (restored) {
+        const dataset=resolve(argv[3]!);
+        const pair=verifyBankingV3BackupPair({dataset,identity:join(dirname(dataset),'identity'),backupDataset,backupIdentity});
+        console.log(JSON.stringify({state:'RESTORED_PAIR_MATCHES_BACKUP',datasetVersion:pair.datasetVersion,writes:false},null,2));
+      } else console.log(JSON.stringify({state:'BACKUP_MATCHES_RECEIPT',datasetVersion:receipt.datasetVersion,writes:false},null,2));
+      return 0;
+    }
     console.log(JSON.stringify(runBankingV3Q2Publication(parseBankingV3Q2Args(argv)),null,2));
     return 0;
   } catch (error) {

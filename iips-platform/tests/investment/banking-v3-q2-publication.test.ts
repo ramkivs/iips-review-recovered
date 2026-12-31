@@ -22,7 +22,7 @@ const banks = [
   ['IN:CIN:L36911RJ1996PLC011381','IN:ISIN:INE949L01017','AU_SFB','ISSUER_REPORTED'],
 ] as const;
 
-test('synthetic dry-run and simulated future execute back up, publish, reload and evaluate V3 once', async () => {
+test('synthetic dry-run and synthetic execute backs up, publish, reload and evaluate V3 once', async () => {
   const root=mkdtempSync(join(tmpdir(),'bank-v3-q2-publish-'));
   try {
     const dir=join(root,'dataset');
@@ -48,9 +48,7 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
     const exportsObject:Record<string,unknown>={};
     const testRequire=(name:string):unknown => name === './bankingV3DeltaAuthorization'
       ? {authorizeBankingV3Delta:(read:{content:DatasetContent},_path:string,bytes:Uint8Array)=>({...prepareBankingV3Delta(read.content,JSON.parse(Buffer.from(bytes).toString('utf8'))),deltaInput:{inputDir:root,inputDigest:'synthetic',files:[],issuerIds:[],sectors:[]},inputProvenance:[],sourceRights:rights})}
-      : name === './bankingV3IdentityPublicationGate'
-        ? {assertBankingV3IdentityPublicationReady:()=>undefined} // Test-only simulation: the real gate blocks all execution.
-        : localRequire(name);
+      : localRequire(name);
     const moduleObject={exports:exportsObject};
     new Function('require','module','exports','__filename','__dirname',compiled)(testRequire,moduleObject,exportsObject,sourcePath,join(__dirname,'../../src/investment/ingestion'));
     const runBankingV3Q2Publication=moduleObject.exports.runBankingV3Q2Publication as (options:unknown)=>unknown;
@@ -76,7 +74,7 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
       assert.equal(observed.preview.identityObservation.banks.length,4);
       assert.ok(before.equals(readFileSync(join(dir,'manifest.json'))));
       // Separate synthetic path: explicit opt-in preserves missing SBI NPAs. This substitutes
-      // the decision and live gate only in this test; it is not a real authorization or readiness.
+      // the decision only in this test; it is not a real authorization or readiness.
       const maskedDir=join(root,'masked-dataset');
       writeDataset({dir:maskedDir,content:base,provider:'synthetic',licence:'synthetic',now:'2026-10-20T00:00:00Z',importRunId:'synthetic',sourceRights:rights});
       const sbi=evidence[2]!,masked={...sbi,input:{...sbi.input,values:{...sbi.input.values,gnpa:null,nnpa:null},maskReasons:{gnpa:'synthetic unresolved',nnpa:'synthetic unresolved'}}};
@@ -153,10 +151,10 @@ test('synthetic dry-run and simulated future execute back up, publish, reload an
   } finally {rmSync(root,{recursive:true,force:true});}
 });
 
-test('real publication gate refuses execute before reading or writing any path', () => {
+test('real publication refuses execute when the dataset does not exist', () => {
   const root = mkdtempSync(join(tmpdir(),'bank-v3-q2-gate-'));
   try {
-    assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}), /execution disabled.*identity\/dataset-pin/);
+    assert.throws(() => realPublication({datasetDir:join(root,'nonexistent-dataset'),deltaPath:join(root,'none'),recordPath:join(root,'none'),execute:true,asOf:'2026-12-01',allowMaskedSbiNpa:true}), /ENOENT/);
     assert.deepEqual(readdirSync(root), []);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });

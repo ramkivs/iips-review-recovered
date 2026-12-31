@@ -4,13 +4,13 @@ import type { BankingV3Delta } from './bankingV3Delta';
 import type { ReadResult } from './writer';
 import { prepareBankingV3Delta } from './bankingV3Delta';
 import { authorizeBankingV3Delta, type AuthorizedBankingV3Candidate } from './bankingV3DeltaAuthorization';
-import { cpSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { COVERAGE_FILE_NAME, readDataset, serializeDatasetFile, writeDataset } from './writer';
 import { measureCoverage } from '../coverage/measure';
 import { datasetContentDigest, prepareEngineExecution, routeEngine, versionAwareEngineExecutor } from '../execution';
 import { unpublishableV3Result } from '../execution/route';
-import { assertBankingV3IdentityPublicationReady } from './bankingV3IdentityPublicationGate';
+import { createBankingV3PairBackup } from './bankingV3PairBackup';
 import { loadIdentitySourcesFromDir } from '../identity/sources';
 import { observeBankingV3IdentityReadiness } from './bankingV3IdentityReadiness';
 
@@ -51,7 +51,7 @@ export function bankingV3Q2PublicationGaps(delta: BankingV3Delta, options: {read
   if (!options.allowMaskedSbiNpa) return gaps;
   // An explicit opt-in can preserve genuinely masked SBI NPA cells; it must never turn
   // a present, uncaptured or mismatched source claim into an admitted one. Structural
-  // validation and exact-byte authorization remain mandatory, as does the real write gate.
+  // validation and exact-byte authorization remain mandatory.
   const sbi='IN:EQISIN:INE062A01020';
   const row=delta.evidence.find(e=>e.issuerId===sbi && e.input.issuer==='SBI');
   const defs=definitions.filter(d=>d.issuerId===sbi);
@@ -149,12 +149,11 @@ function evaluatePersisted(content: ReadResult['content'], issuerId: string, asO
 
 /**
  * Reads and checks the installed dataset, exact delta bytes, and a registered decision before any write.
- * Dry-run never creates a backup. Execute copies and verifies a sibling backup before using writeDataset.
+ * Dry-run never creates a backup. Execute verifies a sibling dataset and identity backup before using writeDataset; it changes neither identity nor any external pin.
  */
 export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions): object {
   if (typeof options.execute !== 'boolean') throw new Error('execute must be explicitly true or false');
   if (options.allowMaskedSbiNpa !== undefined && typeof options.allowMaskedSbiNpa !== 'boolean') throw new Error('allowMaskedSbiNpa must be boolean');
-  if (options.execute) assertBankingV3IdentityPublicationReady();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(options.asOf) || !Number.isFinite(Date.parse(options.asOf)) || new Date(options.asOf).toISOString().slice(0,10) !== options.asOf) throw new Error('asOf must be a real YYYY-MM-DD date');
   const dir = resolve(options.datasetDir);
   const baseManifestBytes = readFileSync(join(dir, 'manifest.json'));
@@ -185,12 +184,12 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
 
   // Reserve a unique timestamped sibling, and verify the complete copy before publication.
   const backup = join(dirname(dir), `${basename(dir)}-backup-${now.replace(/[:.]/g,'-')}`);
-  mkdirSync(backup);
-  cpSync(dir,backup,{recursive:true,errorOnExist:true,force:false});
-  const verifiedBackup = readDataset(backup);
+  const saved = createBankingV3PairBackup({dataset:dir,identity:join(dirname(dir),'identity'),backupDir:backup});
+  writeFileSync(join(backup,'receipt.json'),`${JSON.stringify(saved.receipt,null,2)}\n`,{flag:'wx',mode:0o600});
+  const verifiedBackup = readDataset(saved.backupDataset);
   const rechecked = readDataset(dir);
   if (verifiedBackup.manifest.datasetVersion !== base.manifest.datasetVersion || rechecked.manifest.datasetVersion !== base.manifest.datasetVersion ||
-      !readFileSync(join(backup,'manifest.json')).equals(baseManifestBytes) ||
+      !readFileSync(join(saved.backupDataset,'manifest.json')).equals(baseManifestBytes) ||
       !readFileSync(join(dir,'manifest.json')).equals(baseManifestBytes)) {
     throw new Error(`Dataset changed during backup; no publication attempted. Backup: ${backup}`);
   }
@@ -208,9 +207,9 @@ export function runBankingV3Q2Publication(options: BankingV3Q2PublicationOptions
       try { return evaluatePersisted(persisted.content,issuerId,options.asOf,persisted.manifest.datasetVersion,executionDigest); }
       catch (error) { return {issuerId,datasetVersion:persisted.manifest.datasetVersion,state:'UNAVAILABLE',reason:'EVALUATION_ERROR',detail:error instanceof Error ? error.message : String(error)}; }
     });
-    return {state:'PUBLISHED',datasetVersion:persisted.manifest.datasetVersion,executionDigest,backup,evaluations,
+    return {state:'PUBLISHED',datasetVersion:persisted.manifest.datasetVersion,executionDigest,backup:saved.backupDataset,backupRoot:backup,identityBackup:saved.backupIdentity,backupReceipt:join(backup,'receipt.json'),identityChanged:false,pinUpdated:false,evaluations,
       maskedSbiNpaPolicy:options.allowMaskedSbiNpa===true?'EXPLICIT_OPT_IN_WITHHOLD_IF_MASKED':'STRICT_REQUIRED',
-      rollback:`Stop consumers, preserve the current dataset, then restore the verified backup ${backup} to ${dir}.`};
+      rollback:`Stop consumers, preserve the current dataset, then restore the verified dataset backup ${saved.backupDataset} to ${dir}. The identity was not changed; its backup is ${saved.backupIdentity}.`};
   } catch (error) {
     throw new Error(`Publication or readback failed; verified backup: ${backup}. ${error instanceof Error ? error.message : String(error)}`);
   }

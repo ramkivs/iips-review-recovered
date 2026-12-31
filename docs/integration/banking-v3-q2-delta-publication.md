@@ -1,5 +1,14 @@
 # Banking V3 Q2 FY27 local delta publication
 
+> **Current local-test path:** The older status notes below are historical and references to an
+> unconditional execute gate are superseded. The delegated exact-input decision is registered.
+> The current publisher performs a dry run, verifies a dataset/identity backup immediately before
+> a dataset-only write, and evaluates persisted issuer-only V3. It does not change identity,
+> promote securities, update external pins, or establish corporate-action coverage. The local
+> owner route in the reviewed source does not use an externally configured execution pin.
+> Other consumers, if any, are outside this path. Stop readers and writers before execution.
+> Use the delivered local-test package and its verified run/restore scripts; no manual hash edits.
+
 This is an owner-asserted, local-personal-use path. It is not independent financial validation.
 
 ## Owner's instruction and its scope
