@@ -5,7 +5,8 @@
  */
 import {createHash} from 'node:crypto';
 import {basename,dirname,resolve} from 'node:path';
-import {authorizationBasisOf,citeAuthorizationRecords} from '../fundamentals/authorizationRecords';
+import {authorizationBasisOf} from '../fundamentals/authorizationRecords';
+import {citeBankingV3DeltaDecision} from './bankingV3DeltaAuthorization';
 import {buildManifest,sourceRightsOf,type DatasetInputProvenance} from '../fundamentals/manifest';
 import type {IdentitySourceTexts} from '../identity/sources';
 import {BANKING_V3_Q2_IDENTITIES} from './bankingV3IdentityReadiness';
@@ -21,6 +22,16 @@ export function bankingV3SecurityProposalInput(path:string,bytes:Uint8Array):Dat
   return {inputDir:dirname(absolute),files,inputDigest:computeInputDigest(files),issuerIds:BANKING_V3_Q2_IDENTITIES.map(b=>b.issuerId),sectors:['Banking']};
 }
 
+/** Cite every admitted prior input as well as the exact new proposal, in manifest order.
+ * This reuses the closed registry checker; it cannot create or approve a decision. */
+export function citeBankingV3SecurityDecision(
+  baseInputs:readonly {readonly inputDir:string;readonly inputDigest:string}[],
+  proposalInput:{readonly inputDir:string;readonly inputDigest:string},
+  recordPath:string,recordBytes:Uint8Array,
+) {
+  return citeBankingV3DeltaDecision(baseInputs,proposalInput,recordPath,recordBytes);
+}
+
 /** Requires a verified base, the literal proposal bytes and a separate registered decision. */
 export function authorizeBankingV3SecurityProposal(base:ReadResult,identityTexts:IdentitySourceTexts,proposalPath:string,proposalBytes:Uint8Array,recordPath:string,recordBytes:Uint8Array) {
   const rights=sourceRightsOf(base.manifest);
@@ -32,10 +43,7 @@ export function authorizeBankingV3SecurityProposal(base:ReadResult,identityTexts
   if(candidate.baseDatasetVersion!==base.manifest.datasetVersion) throw new Error('Verified base identity changed');
   const input=bankingV3SecurityProposalInput(proposalPath,proposalBytes);
   if(base.manifest.inputs.some(old=>old.inputDigest===input.inputDigest)) throw new Error('Security proposal input is already recorded');
-  const references=citeAuthorizationRecords([{suppliedPath:recordPath,bytes:recordBytes}],[{
-    inputDir:input.inputDir,inputDigest:input.inputDigest,
-    datasetVersion:()=>{throw new Error('A security proposal alone is not a standalone dataset');},
-  }]);
+  const references=citeBankingV3SecurityDecision(base.manifest.inputs,input,recordPath,recordBytes);
   if(references.some(ref=>rights.authorizationReferences!.some(old=>old.recordSha256===ref.recordSha256))) throw new Error('Security proposal authorization record already cited');
   const combined=[...rights.authorizationReferences,...references];
   const sourceRights={...rights,basis:authorizationBasisOf(combined),authorizationReferences:combined};

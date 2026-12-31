@@ -69,3 +69,17 @@ test('a decision that admits the whole enlarged input set enforces its stated ca
  assert.deepEqual(authorizationReferenceFindings(refs,{datasetVersion:stated,inputs}),[]);
  assert.match(authorizationReferenceFindings(refs,{datasetVersion:differentVersion,inputs}).join(' '),/states that exactly these inputs produce dataset/);
 });
+
+test('security proposal citation includes all prior inputs admitted by the decision, without bypassing whole-set pins',async()=>{
+ const {citeBankingV3SecurityDecision}=await import('../../src/investment/ingestion/bankingV3SecurityAdmissionAuthorization');
+ const prior=base.admittedInputs.slice(0,-1).map(i=>({inputDir:'synthetic-prior',inputDigest:i.inputDigest}));
+ const proposal={inputDir:'synthetic-proposal',inputDigest:base.admittedInputs.at(-1)!.inputDigest};
+ const refs=citeBankingV3SecurityDecision(prior,proposal,base.record,file(base).bytes);
+ const inputs=[...prior,proposal];
+ assert.deepEqual(refs[0]!.inputDigests,inputs.map(i=>i.inputDigest));
+ const stated=base.admittedDatasets.find(d=>d.inputDigests.length===inputs.length)!.datasetVersion;
+ assert.deepEqual(authorizationReferenceFindings(refs,{datasetVersion:stated,inputs}),[]);
+ assert.match(authorizationReferenceFindings(refs,{datasetVersion:differentVersion,inputs}).join(' '),/states that exactly these inputs produce dataset/);
+ assert.throws(()=>citeBankingV3SecurityDecision(prior,{...proposal,inputDigest:'sha256:'+'f'.repeat(64)},base.record,file(base).bytes),/not an input/);
+ assert.throws(()=>citeBankingV3SecurityDecision(prior,proposal,'unregistered',Buffer.from('unknown')),/not an authorization record/);
+});
