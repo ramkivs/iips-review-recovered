@@ -452,8 +452,8 @@ const registry = read(REGISTRY);
  * instead it is replaced by assertions that prove MORE than the original did: the v3
  * entries must exist AND all be non-certified AND on the v3 gate — and, since the lean
  * v3.0.0 certification (2026-12-24) promoted hospitality/healthcare/consumer flags only,
- * four of the thirteen must remain fully non-routable (the three lean-promoted entries
- * are routable+live (technology SS16.685, materials SS16.686, auto SS16.687, capital-markets SS16.689 and energy SS16.690 live-flipped 2026-12-31),
+ * three of the thirteen must remain fully non-routable (the three lean-promoted entries
+ * are routable+live (technology SS16.685, materials SS16.686, auto SS16.687, capital-markets SS16.689, energy SS16.690 and insurance SS16.691 live-flipped 2026-12-31),
  * and sector.banking is routing-eligible under OWNER_LOCKED_V3 (PR #984); those entries
  * are asserted by name in w11EngineRoute.test.ts, not here).
  */
@@ -462,7 +462,7 @@ check('the registry holds exactly thirteen v3 entries (twelve on PA-W11-VER-01 p
 const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
 check('five registry entries remain PENDING_VERIFICATION (PA-B4-QUAL-01 certified telecom/auto/materials 2026-12-24; technology VERIFIED via VR technology-2026-12-23 SS16.680; eleven v3 entries VERIFIED via their VRs)', pendingFields === 5, String(pendingFields));
 check('exactly the three PA-B4-QUAL-01 v2 entries are CERTIFIED (telecom/auto/materials); no v3 entry is', (registry.match(/verificationStatus: 'CERTIFIED',/g) ?? []).length === 3);
-check('four of the thirteen v3 entries are fully non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer to routingEligible+live; technology live-flipped 2026-12-31 SS16.685; materials live+routing flipped 2026-12-31 SS16.686; auto live+routing flipped 2026-12-31 SS16.687; capital-markets live+routing flipped 2026-12-31 SS16.689; energy live+routing flipped 2026-12-31 SS16.690; sector.banking routing-eligible under OWNER_LOCKED_V3)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 4);
+check('three of the thirteen v3 entries are fully non-routable (lean certification 2026-12-24 promoted hospitality/healthcare/consumer to routingEligible+live; technology live-flipped 2026-12-31 SS16.685; materials live+routing flipped 2026-12-31 SS16.686; auto live+routing flipped 2026-12-31 SS16.687; capital-markets live+routing flipped 2026-12-31 SS16.689; energy live+routing flipped 2026-12-31 SS16.690; insurance live+routing flipped 2026-12-31 SS16.691; sector.banking routing-eligible under OWNER_LOCKED_V3)', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 3);
 check('the twelve PA-W11-VER-01 v3 entries are on the PA-W11-VER-01 gate (sector.banking is on OWNER_LOCKED_V3)', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 12);
 check('the v3 entries are named by getEngineEntryByVersion and getEngineEntryV3', /function getEngineEntryV3\b/.test(registry) && /engineVersion === '3\.0\.0'/.test(registry));
 check('D-1 holds: an unrecognised version refuses rather than downgrading', /unrecognised engine version/.test(registry));
