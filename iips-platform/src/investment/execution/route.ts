@@ -3,9 +3,13 @@
  *
  * `1.0.0` answers unless the caller asks for `3.0.0` by engine. Asking is not enough: the registry entry must
  * also be VERIFIED with `liveQualificationAllowed` and `routingEligible` both true. All three are data in
- * `CERTIFIED_ENGINES_V3`. Nine entries keep both flags false and are refused; `sector.hospitality`,
- * `sector.healthcare` and `sector.consumer` were promoted by the lean v3.0.0 certification (2026-12-24)
- * and now answer a `3.0.0` request.
+ * `CERTIFIED_ENGINES_V3` (`EngineRegistry.ts`), the sole runtime authority for these flags — calibration
+ * JSON `governance.liveQualificationAllowed` fields are frozen certification records and are not read here.
+ *
+ * Baseline (2026-12-31): 13 VERIFIED entries — the 12 PA-W11-VER-01 sectors plus Banking under
+ * `OWNER_LOCKED_V3`. Promoted (both flags true): Banking, Hospitality, Healthcare, Consumer. Routing-only
+ * (`routingEligible` true, `liveQualificationAllowed` false): Technology. Fully off (both false, refused):
+ * Materials, Auto, Capital Markets, Industrials, Energy, Insurance, Telecom, Utilities.
  *
  * A refused `3.0.0` request stays refused. It is never answered by `1.0.0`, because that would hand back a
  * different score than the one asked for. To roll back, stop asking for `3.0.0` or turn the flags off.
