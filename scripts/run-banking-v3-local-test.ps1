@@ -2,12 +2,13 @@
 param(
   [switch]$DryRun,
   [switch]$Execute,
-  [string]$Dataset = 'H:\IIPS\runtime\iips-data\investment\dataset'
+  [string]$Dataset = 'H:\IIPS\runtime\iips-data\investment\dataset',
+  [string]$ReviewCheckout = 'C:\Users\USER\iips-pr988-review'
 )
 $ErrorActionPreference = 'Stop'
 if ($DryRun -and $Execute) { throw 'Choose -DryRun or -Execute.' }
 $package = $PSScriptRoot
-$repo = 'C:\Users\USER\iips-pr988-review'
+$repo = $ReviewCheckout
 $bundle = Join-Path $package 'publish-banking-v3-q2.cjs'
 $delta = Join-Path $package 'banking-v3-q2fy27-delta.json'
 $decision = Join-Path $package 'IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'
