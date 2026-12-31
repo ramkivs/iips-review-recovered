@@ -282,9 +282,9 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; seven 3.0.0 engin
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the seven fully-off 3.0.0 engines are refused by name; the six promoted engines answer', () => {
+  test('the six fully-off 3.0.0 engines are refused by name; the seven promoted engines answer', () => {
     assert.equal(V3_IDS.length, 13);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials']);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials', 'sector.auto']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {
