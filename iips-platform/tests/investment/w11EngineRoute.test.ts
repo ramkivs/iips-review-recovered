@@ -273,7 +273,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, 1.0.0 answers by default; three 3.0.0 engines off, ten promoted (Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance)', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; two 3.0.0 engines off, eleven promoted (Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance, Utilities)', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -282,9 +282,9 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; three 3.0.0 engin
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the three fully-off 3.0.0 engines are refused by name; the ten promoted engines answer', () => {
+  test('the two fully-off 3.0.0 engines are refused by name; the eleven promoted engines answer', () => {
     assert.equal(V3_IDS.length, 13);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials', 'sector.auto', 'sector.capital-markets', 'sector.energy', 'sector.insurance']);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials', 'sector.auto', 'sector.capital-markets', 'sector.energy', 'sector.insurance', 'sector.utilities']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {

@@ -44,7 +44,7 @@ const adapter = new EngineApiAdapter();
 
 const WAVE3 = [
   { engineId: 'sector.insurance', ies: 'IES-007', calibrationProfile: 'insurance-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: 'SS16.691' },
-  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: null },
+  { engineId: 'sector.utilities', ies: 'IES-012', calibrationProfile: 'utilities-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: 'SS16.692' },
   { engineId: 'sector.capital-markets', ies: 'IES-008', calibrationProfile: 'capital-markets-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: 'SS16.689' },
   { engineId: 'sector.energy', ies: 'IES-011', calibrationProfile: 'energy-calibration-3.0.0', status: 'VERIFIED' as const, flipSection: 'SS16.690' },
 ] as const;
@@ -98,7 +98,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     0,
     'CERTIFIED needs a PA act — out of scope',
   );
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 10, 'the ten routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Energy live+routing flipped SS16.690; Insurance live+routing flipped SS16.691; Banking OWNER_LOCKED_V3)');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 11, 'the eleven routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Energy live+routing flipped SS16.690; Insurance live+routing flipped SS16.691; Utilities live+routing flipped SS16.692; Banking OWNER_LOCKED_V3)');
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
