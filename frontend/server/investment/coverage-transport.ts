@@ -39,9 +39,12 @@ import {
   type InvestmentCoverageDependencies,
 } from '../../../iips-platform/src/investment/coverage/investmentCoverageEndpoint';
 import {
+  financialCoverageFromReadPort,
   investmentCoverageFromLocalDataset,
+  investmentCoverageFromReadPort,
   loadRuntimeIdentitySources,
 } from '../../../iips-platform/src/investment/identity/runtime';
+import type { FundamentalsReadPort } from '../../../iips-platform/src/investment/port/fundamentalsReadPort';
 import type { FinancialCoverageDisclosure } from '../../../iips-platform/src/investment/identity/coverage';
 import type { InvestmentCoverageReport } from '../../../iips-platform/src/investment/coverage/investmentCoverage';
 import type { SourceLoadResult } from '../../../iips-platform/src/investment/identity/sources';
@@ -63,6 +66,11 @@ export interface CoverageTransportProviders {
   readonly today?: () => string;
   /** Overrides the data-domain root for the default loader (tests / local overrides). */
   readonly dataRoot?: string;
+  /**
+   * Optional read-only in-memory fundamentals snapshot for a personal non-production review.
+   * Supplying it opts into that snapshot; omitting it leaves the normal local-dataset route unchanged.
+   */
+  readonly fundamentalsPort?: FundamentalsReadPort;
   /** Bounds the preview body read. */
   readonly maxPreviewBytes?: number;
   /**
@@ -83,6 +91,7 @@ export function defaultToday(): string {
 
 /** Build the handler's dependencies from injected providers. No I/O happens until a request arrives. */
 export function coverageDependencies(providers: CoverageTransportProviders): CoverageDependencies {
+  const fundamentalsPort = providers.fundamentalsPort;
   return {
     loadSources: providers.loadSources ?? (() => loadRuntimeIdentitySources(providers.dataRoot)),
     observations: async (asOf: string, portfolioId: string | null = null) => {
@@ -107,7 +116,11 @@ export function coverageDependencies(providers: CoverageTransportProviders): Cov
       }
       return collected;
     },
-    financialCoverage: providers.financialCoverage,
+    financialCoverage:
+      providers.financialCoverage ??
+      (fundamentalsPort === undefined
+        ? undefined
+        : () => financialCoverageFromReadPort(fundamentalsPort)),
     // Resolution never reads the wall clock itself; the transport supplies the date once per request.
     today: providers.today ?? defaultToday,
   };
@@ -152,8 +165,16 @@ export async function handleInvestmentCoverageRequest(
     url.startsWith(`${INVESTMENT_COVERAGE_ROUTES.html}?`)
   ) {
     const investmentDependencies: InvestmentCoverageDependencies = {
-      readInvestmentCoverage: (asOf) =>
-        providers.readInvestmentCoverage?.(asOf) ?? investmentCoverageFromLocalDataset(asOf, providers.dataRoot),
+      readInvestmentCoverage: async (asOf) => {
+        if (providers.readInvestmentCoverage !== undefined) return providers.readInvestmentCoverage(asOf);
+        if (providers.fundamentalsPort !== undefined) {
+          const identitySources = providers.loadSources === undefined
+            ? undefined
+            : await dependencies.loadSources();
+          return investmentCoverageFromReadPort(asOf, providers.fundamentalsPort, identitySources);
+        }
+        return investmentCoverageFromLocalDataset(asOf, providers.dataRoot);
+      },
       today: providers.today ?? defaultToday,
     };
     const result = await handleInvestmentCoverageEndpoint(

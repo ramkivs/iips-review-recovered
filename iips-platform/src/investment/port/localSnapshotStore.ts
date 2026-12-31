@@ -10,9 +10,20 @@
  */
 import { resolve } from 'node:path';
 
-import { readDataset } from '../ingestion/writer';
+import { sha256Hex } from '../fundamentals/canonical';
 import { DatasetIntegrityError, DatasetMissingError } from '../fundamentals/errors';
-import type { DatasetManifest } from '../fundamentals/manifest';
+import {
+  DATASET_SCHEMA,
+  sourceRightsOf,
+  verifyManifest,
+  type DatasetManifest,
+} from '../fundamentals/manifest';
+import type { DatasetContent } from '../fundamentals/types';
+import {
+  DATASET_FILE_NAMES,
+  readDataset,
+  serializeDatasetFile,
+} from '../ingestion/writer';
 import type {
   CorporateActionRecord,
   IngestionIssue,
@@ -60,6 +71,49 @@ interface Snapshot {
   readonly byIssuerMetrics: Map<string, OperatingMetricRecord[]>;
   readonly byIssuerActions: Map<string, CorporateActionRecord[]>;
   readonly bySecurityPrices: Map<string, PriceRecord[]>;
+}
+
+/*
+ * The writer's serializer is used only as a pure function here. `snapshotFromContent` never calls a
+ * writer or touches a filesystem path; these hashes let an in-memory manifest receive the same
+ * integrity check as a published dataset.
+ */
+const SNAPSHOT_CONTENT_KEYS = {
+  'issuers.json': 'issuers',
+  'securities.json': 'securities',
+  'listings.json': 'listings',
+  'periods.json': 'periods',
+  'prices.json': 'prices',
+  'corporateActions.json': 'corporateActions',
+  'operatingMetrics.json': 'operatingMetrics',
+  'issues.json': 'issues',
+} as const satisfies Readonly<Record<(typeof DATASET_FILE_NAMES)[number], keyof DatasetContent>>;
+
+/** Pure, deterministic file hashes for an in-memory dataset snapshot. */
+export function snapshotFileHashes(content: DatasetContent): Readonly<Record<string, string>> {
+  const files: Record<string, string> = {};
+  for (const fileName of DATASET_FILE_NAMES) {
+    const key = SNAPSHOT_CONTENT_KEYS[fileName];
+    files[fileName] = sha256Hex(serializeDatasetFile(content[key]));
+  }
+  if (content.bankingV3Evidence !== undefined) {
+    files['bankingV3Evidence.json'] = sha256Hex(serializeDatasetFile(content.bankingV3Evidence));
+  }
+  return files;
+}
+
+function makeSnapshot(content: DatasetContent, manifest: DatasetManifest): FundamentalsReadPort {
+  return new LocalSnapshotStore({
+    manifest,
+    issuers: content.issuers,
+    securities: content.securities,
+    listings: content.listings,
+    periods: content.periods,
+    prices: content.prices,
+    corporateActions: content.corporateActions,
+    operatingMetrics: content.operatingMetrics,
+    ingestionIssues: content.issues,
+  });
 }
 
 /**
@@ -119,23 +173,48 @@ function push<T>(map: Map<string, T[]>, key: string, value: T): void {
   else bucket.push(value);
 }
 
+/**
+ * Serve an already-built content object without publishing it. This is the in-memory counterpart of
+ * `openLocalSnapshot`: it verifies the same content and file digests, but performs no dataset write,
+ * installer call, or filesystem read. A mismatched manifest fails closed.
+ */
+export function snapshotFromContent(
+  content: DatasetContent,
+  manifest: DatasetManifest,
+): FundamentalsReadPort {
+  const contentSchema = content.datasetSchema ?? DATASET_SCHEMA;
+  if (contentSchema !== manifest.datasetSchema) {
+    throw new DatasetIntegrityError('in-memory content schema does not match the manifest', {
+      file: 'manifest.json',
+      expected: manifest.datasetSchema,
+      actual: contentSchema,
+    });
+  }
+  const integrity = verifyManifest(manifest, snapshotFileHashes(content), content);
+  if (!integrity.ok) {
+    const first = integrity.mismatches[0];
+    throw new DatasetIntegrityError(
+      integrity.digestOk
+        ? `in-memory snapshot file digest mismatch${first === undefined ? '' : ` (${first.file})`}`
+        : 'recomputed in-memory content digest does not match the manifest',
+      {
+        ...(first === undefined ? {} : { file: first.file, expected: first.expected, actual: first.actual }),
+        recomputedDigest: integrity.recomputedDigest,
+      },
+    );
+  }
+  // Validate rights references as the filesystem reader does before any coverage adapter sees the
+  // manifest. UNKNOWN remains UNKNOWN; this does not assert permission or canonical admission.
+  sourceRightsOf(manifest);
+  return makeSnapshot(content, manifest);
+}
+
 /** Open a verified local snapshot, or throw a precise boundary error. */
 export function openLocalSnapshot(options: LocalStoreOptions = {}): FundamentalsReadPort {
   const dir = resolveDatasetDir(options);
   try {
     const dataset = readDataset(dir);
-    const { content, manifest } = dataset;
-    return new LocalSnapshotStore({
-      manifest,
-      issuers: content.issuers,
-      securities: content.securities,
-      listings: content.listings,
-      periods: content.periods,
-      prices: content.prices,
-      corporateActions: content.corporateActions,
-      operatingMetrics: content.operatingMetrics,
-      ingestionIssues: content.issues,
-    });
+    return makeSnapshot(dataset.content, dataset.manifest);
   } catch (cause) {
     if (cause instanceof DatasetMissingError || cause instanceof DatasetIntegrityError) {
       throw new FundamentalsBoundaryError(FUNDAMENTALS_BOUNDARY.blocker, { dataDir: dir, reason: cause.name }, { cause });
