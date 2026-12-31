@@ -1,0 +1,198 @@
+basicIndCode,macroEconomy,sector,industry,basicIndustry
+IN010101001,Commodities,Chemicals,Chemicals & Petrochemicals,Commodity Chemicals
+IN010101002,Commodities,Chemicals,Chemicals & Petrochemicals,Specialty Chemicals
+IN010101003,Commodities,Chemicals,Chemicals & Petrochemicals,Carbon Black
+IN010101004,Commodities,Chemicals,Chemicals & Petrochemicals,Dyes And Pigments
+IN010101005,Commodities,Chemicals,Chemicals & Petrochemicals,Explosives
+IN010101006,Commodities,Chemicals,Chemicals & Petrochemicals,Petrochemicals
+IN010101007,Commodities,Chemicals,Chemicals & Petrochemicals,Printing Inks
+IN010101008,Commodities,Chemicals,Chemicals & Petrochemicals,Trading-Chemicals
+IN010101009,Commodities,Chemicals,Chemicals & Petrochemicals,Industrial Gases
+IN010102001,Commodities,Chemicals,Fertilizers & Agrochemicals,Fertilizers
+IN010102002,Commodities,Chemicals,Fertilizers & Agrochemicals,Pesticides & Agrochemicals
+IN010203001,Commodities,Construction Materials,Cement & Cement Products,Cement & Cement Products
+IN010204001,Commodities,Construction Materials,Other Construction Materials,Other Construction Materials
+IN010301001,Commodities,Metals & Mining,Ferrous Metals,Ferro & Silica Manganese
+IN010301002,Commodities,Metals & Mining,Ferrous Metals,Pig Iron
+IN010301003,Commodities,Metals & Mining,Ferrous Metals,Sponge Iron
+IN010301004,Commodities,Metals & Mining,Ferrous Metals,Iron & Steel
+IN010302001,Commodities,Metals & Mining,Non-Ferrous Metals,Aluminium
+IN010302002,Commodities,Metals & Mining,Non-Ferrous Metals,Copper
+IN010302003,Commodities,Metals & Mining,Non-Ferrous Metals,Zinc
+IN010302004,Commodities,Metals & Mining,Non-Ferrous Metals,Precious Metals
+IN010303001,Commodities,Metals & Mining,Diversified Metals,Diversified Metals
+IN010304001,Commodities,Metals & Mining,Minerals & Mining,Industrial Minerals
+IN010305001,Commodities,Metals & Mining,Metals & Minerals Trading,Trading-Metals
+IN010305002,Commodities,Metals & Mining,Metals & Minerals Trading,Trading-Minerals
+IN010401001,Commodities,Forest Materials,"Paper, Forest & Jute Products",Paper & Paper Products
+IN010401002,Commodities,Forest Materials,"Paper, Forest & Jute Products",Forest Products
+IN010401003,Commodities,Forest Materials,"Paper, Forest & Jute Products",Jute & Jute Products
+IN020101001,Consumer Discretionary,Automobile and Auto Components,Automobiles,Passenger Cars & Utility Vehicles
+IN020101002,Consumer Discretionary,Automobile and Auto Components,Automobiles,2/3 Wheelers
+IN020101004,Consumer Discretionary,Automobile and Auto Components,Automobiles,Auto Dealer
+IN020102001,Consumer Discretionary,Automobile and Auto Components,Auto Components,Auto Components & Equipments
+IN020102006,Consumer Discretionary,Automobile and Auto Components,Auto Components,Tyres & Rubber Products
+IN020102007,Consumer Discretionary,Automobile and Auto Components,Auto Components,Trading-Auto Components
+IN020201002,Consumer Discretionary,Consumer Durables,Consumer Durables,Cycles
+IN020201003,Consumer Discretionary,Consumer Durables,Consumer Durables,Consumer Electronics
+IN020201018,Consumer Discretionary,Consumer Durables,Consumer Durables,"Furniture, Home Furnishing"
+IN020201019,Consumer Discretionary,Consumer Durables,Consumer Durables,Ceramics
+IN020201020,Consumer Discretionary,Consumer Durables,Consumer Durables,Granites & Marbles
+IN020201005,Consumer Discretionary,Consumer Durables,Consumer Durables,"Gems, Jewellery And Watches"
+IN020201006,Consumer Discretionary,Consumer Durables,Consumer Durables,Glass-Consumer
+IN020201007,Consumer Discretionary,Consumer Durables,Consumer Durables,Household Appliances
+IN020201008,Consumer Discretionary,Consumer Durables,Consumer Durables,Houseware
+IN020201009,Consumer Discretionary,Consumer Durables,Consumer Durables,Leather And Leather Products
+IN020201010,Consumer Discretionary,Consumer Durables,Consumer Durables,Leisure Products
+IN020201011,Consumer Discretionary,Consumer Durables,Consumer Durables,Plastic Products-Consumer
+IN020201012,Consumer Discretionary,Consumer Durables,Consumer Durables,Plywood Boards/ Laminates
+IN020201013,Consumer Discretionary,Consumer Durables,Consumer Durables,Sanitary Ware
+IN020201015,Consumer Discretionary,Consumer Durables,Consumer Durables,Paints
+IN020201016,Consumer Discretionary,Consumer Durables,Consumer Durables,Diversified consumer products
+IN020201017,Consumer Discretionary,Consumer Durables,Consumer Durables,Footwear
+IN020301001,Consumer Discretionary,Textiles,Textiles & Apparels,Garments & Apparels
+IN020301002,Consumer Discretionary,Textiles,Textiles & Apparels,Other Textile Products
+IN020301003,Consumer Discretionary,Textiles,Textiles & Apparels,Trading-Textile Products
+IN020401001,Consumer Discretionary,"Media, Entertainment & Publication",Media,Advertising & Media Agencies
+IN020401002,Consumer Discretionary,"Media, Entertainment & Publication",Media,Electronic Media
+IN020401003,Consumer Discretionary,"Media, Entertainment & Publication",Media,Web based media and service
+IN020401004,Consumer Discretionary,"Media, Entertainment & Publication",Media,Print Media
+IN020402001,Consumer Discretionary,"Media, Entertainment & Publication",Entertainment,"Film Production, Distribution & Exhibition"
+IN020402002,Consumer Discretionary,"Media, Entertainment & Publication",Entertainment,Digital Entertainment
+IN020402003,Consumer Discretionary,"Media, Entertainment & Publication",Entertainment,Media & Entertainment
+IN020402004,Consumer Discretionary,"Media, Entertainment & Publication",Entertainment,TV Broadcasting & Software Production
+IN020403001,Consumer Discretionary,"Media, Entertainment & Publication",Printing & Publication,Printing & Publication
+IN020501001,Consumer Discretionary,Realty,Realty,"Residential, Commercial Projects"
+IN020501002,Consumer Discretionary,Realty,Realty,Real Estate related services
+IN020501003,Consumer Discretionary,Realty,Realty,Real Estate Investment Trusts (REITs)
+IN020601001,Consumer Discretionary,Consumer Services,Leisure Services,Hotels & Resorts
+IN020601002,Consumer Discretionary,Consumer Services,Leisure Services,Restaurants
+IN020601003,Consumer Discretionary,Consumer Services,Leisure Services,Amusement Parks/ Other Recreation
+IN020601004,Consumer Discretionary,Consumer Services,Leisure Services,Wellness
+IN020601005,Consumer Discretionary,Consumer Services,Leisure Services,"Tour, Travel Related Services"
+IN020602001,Consumer Discretionary,Consumer Services,Other Consumer Services,Education
+IN020602002,Consumer Discretionary,Consumer Services,Other Consumer Services,E-Learning
+IN020602003,Consumer Discretionary,Consumer Services,Other Consumer Services,Food Storage Facilities
+IN020602004,Consumer Discretionary,Consumer Services,Other Consumer Services,Other Consumer Services
+IN020603001,Consumer Discretionary,Consumer Services,Retailing,Speciality Retail
+IN020603002,Consumer Discretionary,Consumer Services,Retailing,Pharmacy Retail
+IN020603003,Consumer Discretionary,Consumer Services,Retailing,Diversified Retail
+IN020603004,Consumer Discretionary,Consumer Services,Retailing,E-Retail/ E-Commerce
+IN020603005,Consumer Discretionary,Consumer Services,Retailing,Internet & Catalogue Retail
+IN020603006,Consumer Discretionary,Consumer Services,Retailing,Distributors
+IN030101001,Energy,"Oil, Gas & Consumable Fuels",Gas,Gas Transmission/Mark eting
+IN030101003,Energy,"Oil, Gas & Consumable Fuels",Gas,LPG/CNG/PNG/LN G Supplier
+IN030101004,Energy,"Oil, Gas & Consumable Fuels",Gas,Trading-Gas
+IN030102001,Energy,"Oil, Gas & Consumable Fuels",Oil,Oil Exploration & Production
+IN030102002,Energy,"Oil, Gas & Consumable Fuels",Oil,Offshore Support Solution Drilling
+IN030102003,Energy,"Oil, Gas & Consumable Fuels",Oil,Oil Storage & Transportation
+IN030102004,Energy,"Oil, Gas & Consumable Fuels",Oil,Oil Equipment & Services
+IN030103001,Energy,"Oil, Gas & Consumable Fuels",Petroleum Products,Refineries & Marketing
+IN030103002,Energy,"Oil, Gas & Consumable Fuels",Petroleum Products,Lubricants
+IN030104001,Energy,"Oil, Gas & Consumable Fuels",Consumable Fuels,Coal
+IN030104002,Energy,"Oil, Gas & Consumable Fuels",Consumable Fuels,Trading-Coal
+IN040101001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Agricultural Food & other Products,Edible Oil
+IN040101002,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Agricultural Food & other Products,Sugar
+IN040101003,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Agricultural Food & other Products,Tea & Coffee
+IN040101004,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Agricultural Food & other Products,Other Agricultural Products
+IN040102001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Beverages,Breweries & Distilleries
+IN040102002,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Beverages,Other Beverages
+IN040103001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Cigarettes & Tobacco Products,Cigarettes & Tobacco Products
+IN040104001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Animal Feed
+IN040104002,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Dairy Products
+IN040104003,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Other Food Products
+IN040104004,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Packaged Foods
+IN040104005,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Seafood
+IN040104006,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Food Products,Meat Products including Poultry
+IN040105001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Personal Products,Personal Care
+IN040106001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Household Products,Household Products
+IN040106004,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Household Products,Stationary
+IN040107001,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Diversified FMCG,Diversified FMCG
+IN050101001,Financial Services,Financial Services,Finance,Financial Institution
+IN050101002,Financial Services,Financial Services,Finance,Housing Finance Company
+IN050101003,Financial Services,Financial Services,Finance,Investment Company
+IN050101004,Financial Services,Financial Services,Finance,Non Banking Financial Company (NBFC)
+IN050101005,Financial Services,Financial Services,Finance,Other Financial Services
+IN050101006,Financial Services,Financial Services,Finance,Holding Company
+IN050101007,Financial Services,Financial Services,Finance,Microfinance Institutions
+IN050101008,Financial Services,Financial Services,Finance,Securitisation
+IN050102001,Financial Services,Financial Services,Banks,Public Sector Bank
+IN050102002,Financial Services,Financial Services,Banks,Private Sector Bank
+IN050102003,Financial Services,Financial Services,Banks,Other Bank
+IN050103001,Financial Services,Financial Services,Capital Markets,Asset Management Company
+IN050103002,Financial Services,Financial Services,Capital Markets,"Depositories, Clearing Houses and Other Intermediaries"
+IN050103003,Financial Services,Financial Services,Capital Markets,Financial Products Distributor
+IN050103004,Financial Services,Financial Services,Capital Markets,Ratings
+IN050103005,Financial Services,Financial Services,Capital Markets,Exchange and Data Platform
+IN050103006,Financial Services,Financial Services,Capital Markets,Stockbroking & Allied
+IN050103007,Financial Services,Financial Services,Capital Markets,Other Capital Market related Services
+IN050104001,Financial Services,Financial Services,Insurance,General Insurance
+IN050104002,Financial Services,Financial Services,Insurance,Life Insurance
+IN050104003,Financial Services,Financial Services,Insurance,Other Insurance Companies
+IN050104004,Financial Services,Financial Services,Insurance,Insurance Distributors
+IN050105001,Financial Services,Financial Services,Financial Technology (Fintech),Financial Technology (Fintech)
+IN060101001,Healthcare,Healthcare,Pharmaceuticals & Biotechnology,Pharmaceuticals
+IN060101002,Healthcare,Healthcare,Pharmaceuticals & Biotechnology,Biotechnology
+IN060102001,Healthcare,Healthcare,Healthcare Equipment & Supplies,Medical Equipment & Supplies
+IN060103001,Healthcare,Healthcare,Healthcare Services,Hospital
+IN060103002,Healthcare,Healthcare,Healthcare Services,Healthcare Service Provider
+IN060103003,Healthcare,Healthcare,Healthcare Services,"Healthcare Research, Analytics & Technology"
+IN070101001,Industrials,Construction,Construction,Civil Construction
+IN070201001,Industrials,Capital Goods,Aerospace & Defense,Aerospace & Defense
+IN070202001,Industrials,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Tractors
+IN070202002,Industrials,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Commercial Vehicles
+IN070202003,Industrials,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Construction Vehicles
+IN070202004,Industrials,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Dealers– Commercial Vehicles
+IN070203001,Industrials,Capital Goods,Electrical Equipment,Heavy Electrical Equipment
+IN070203002,Industrials,Capital Goods,Electrical Equipment,Other Electrical Equipment
+IN070204005,Industrials,Capital Goods,Industrial Manufacturing,Railway Wagons
+IN070204006,Industrials,Capital Goods,Industrial Manufacturing,Ship Building & Allied Services
+IN070204008,Industrials,Capital Goods,Industrial Manufacturing,Industrial Products
+IN070205003,Industrials,Capital Goods,Industrial Products,Cables-Electricals
+IN070205004,Industrials,Capital Goods,Industrial Products,Castings & Forgings
+IN070205008,Industrials,Capital Goods,Industrial Products,Packaging
+IN070205009,Industrials,Capital Goods,Industrial Products,Plastic Products-Industrial
+IN070205011,Industrials,Capital Goods,Industrial Products,Rubber
+IN070205012,Industrials,Capital Goods,Industrial Products,Other Industrial Products
+IN070205013,Industrials,Capital Goods,Industrial Products,Glass-Industrial
+IN070205014,Industrials,Capital Goods,Industrial Products,"Aluminium, Copper & Zinc Products"
+IN070205015,Industrials,Capital Goods,Industrial Products,Iron & Steel Products
+IN070205016,Industrials,Capital Goods,Industrial Products,Abrasives & Bearings
+IN070205017,Industrials,Capital Goods,Industrial Products,"Compressors, Pumps & Diesel Engines"
+IN070205018,Industrials,Capital Goods,Industrial Products,Electrodes & Refractories
+IN080101001,Information Technology,Information Technology,IT-Software,Computers-Software & Consulting
+IN080101002,Information Technology,Information Technology,IT-Software,Software Products
+IN080102001,Information Technology,Information Technology,IT-Services,IT Enabled Services
+IN080103001,Information Technology,Information Technology,IT-Hardware,Computers Hardware & Equipments
+IN090101001,Services,Services,Engineering Services,Dredging
+IN090102001,Services,Services,Transport Services,Airline
+IN090102002,Services,Services,Transport Services,Logistics Solution Provider
+IN090102003,Services,Services,Transport Services,Railways
+IN090102004,Services,Services,Transport Services,Road Transport
+IN090102005,Services,Services,Transport Services,Shipping
+IN090102006,Services,Services,Transport Services,Transport Related Services
+IN090103001,Services,Services,Transport Infrastructure,Airport & Airport services
+IN090103002,Services,Services,Transport Infrastructure,Port & Port services
+IN090103004,Services,Services,Transport Infrastructure,"Road Assets–Toll, Annuity, Hybrid-Annuity"
+IN090104001,Services,Services,Commercial Services & Supplies,Trading & Distributors
+IN090104002,Services,Services,Commercial Services & Supplies,Consulting Services
+IN090104003,Services,Services,Commercial Services & Supplies,Data Processing Services
+IN090104004,Services,Services,Commercial Services & Supplies,Diversified Commercial
+IN090104005,Services,Services,Commercial Services & Supplies,Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)
+IN090105001,Services,Services,Public Services,Urban Local Bodies
+IN090105002,Services,Services,Public Services,Development Authority
+IN100101001,Telecommunication,Telecommunication,Telecom-Services,Telecom-Cellular & Fixed line services
+IN100101002,Telecommunication,Telecommunication,Telecom-Services,Telecom-Infrastructure
+IN100101003,Telecommunication,Telecommunication,Telecom-Services,Other Telecom Services
+IN100102001,Telecommunication,Telecommunication,Telecom-Equipment & Accessories,Telecom-Equipment & Accessories
+IN110101004,Utilities,Power,Power,Power Generation
+IN110101005,Utilities,Power,Power,Integrated Power Utilities
+IN110101002,Utilities,Power,Power,Power Trading
+IN110101003,Utilities,Power,Power,Power-Transmission
+IN110101006,Utilities,Power,Power,Power Distribution
+IN110201001,Utilities,Utilities,Other Utilities,Water Supply & Management
+IN110201002,Utilities,Utilities,Other Utilities,Waste Management
+IN110201003,Utilities,Utilities,Other Utilities,Emergency Services
+IN110201004,Utilities,Utilities,Other Utilities,Multi Utilities
+IN110201005,Utilities,Utilities,Other Utilities,Other Utilities
+IN120101001,Diversified,Diversified,Diversified,Diversified
