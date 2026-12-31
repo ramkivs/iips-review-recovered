@@ -273,7 +273,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, 1.0.0 answers by default; seven 3.0.0 engines off, six promoted (Banking, Hospitality, Healthcare, Consumer, Technology, Materials)', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; five 3.0.0 engines off, eight promoted (Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets)', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -282,9 +282,9 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; seven 3.0.0 engin
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the six fully-off 3.0.0 engines are refused by name; the seven promoted engines answer', () => {
+  test('the five fully-off 3.0.0 engines are refused by name; the eight promoted engines answer', () => {
     assert.equal(V3_IDS.length, 13);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials', 'sector.auto']);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials', 'sector.auto', 'sector.capital-markets']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {
@@ -300,7 +300,7 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; seven 3.0.0 engin
 
   test('a refused 3.0.0 request runs no engine at all', () => {
     let calls = 0;
-    const report = run(MANAGER, { 'sector.capital-markets': '3.0.0' }, { execute: () => { calls += 1; throw new Error('must not run'); } });
+    const report = withV3SwitchedOn({ routingEligible: false }, () => run(MANAGER, { 'sector.capital-markets': '3.0.0' }, { execute: () => { calls += 1; throw new Error('must not run'); } }));
     assert.equal(calls, 0);
     assert.equal(report.executions.length, 0);
     assert.deepEqual(report.refusals.map((refusal) => [refusal.code, refusal.engineId]), [['ENGINE_VERSION_NOT_ROUTABLE', 'sector.capital-markets']]);
@@ -428,8 +428,8 @@ describe('W-R5 route — behaviour once an engine is switched on (registry looku
     assert.equal(JSON.stringify(withV3SwitchedOn({}, () => run(MANAGER))), before);
     assert.equal(withV3SwitchedOn({}, () => run(MANAGER, askManager)).executions[0]?.engineVersion, '3.0.0');
     assert.equal(JSON.stringify(run(MANAGER)), before);
-    assert.deepEqual(run(MANAGER, askManager).refusals.map((refusal) => refusal.code), ['ENGINE_VERSION_NOT_ROUTABLE']);
-    assert.equal(run(MANAGER, askManager).executions.length, 0);
+    assert.deepEqual(withV3SwitchedOn({ routingEligible: false }, () => run(MANAGER, askManager)).refusals.map((refusal) => refusal.code), ['ENGINE_VERSION_NOT_ROUTABLE']);
+    assert.equal(withV3SwitchedOn({ routingEligible: false }, () => run(MANAGER, askManager)).executions.length, 0);
   });
 
   test('each of the three conditions is enough to keep it off', () => {

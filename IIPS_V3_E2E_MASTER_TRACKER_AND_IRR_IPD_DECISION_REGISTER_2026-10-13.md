@@ -30322,4 +30322,10 @@ Next free line: §16.676.
 - Input assemblies replay the committed corpus builders from the sealed records (energy integrated/price-taker assembly; industrials IM_TO_FIELD derivation + GOV-WAIVER-03 aftermarketShare waiver; CM genuine-NA fields). No input defaulted, estimated or renormalised.
 - Next: one flip PR per sector in VR order (Capital Markets Rev 8 → Energy Rev 9 → Insurance Rev 10 → Utilities Rev 11 → Telecom → Industrials), each flags-only with the full count/bundle/A13 surface, citing this artifact.
 
-Next free line: §16.689.
+## 16.689 — Capital Markets (IES-008) liveQualificationAllowed + routingEligible flipped on (2026-12-31)
+
+- `sector.capital-markets` in `CERTIFIED_ENGINES_V3`: both flags `false → true`. Flags only — `VERIFIED WITH LIMITATIONS` / `PA-W11-VER-01`, frozenBaseline and `capital-markets-calibration-3.0.0` unchanged; no calibration JSON touched (§16.683).
+- Evidence: Wave 2 shadow parity (§16.688; `docs/integration/artifacts/shadow-parity-wave2-2026-12-31/`) — CM v3 reproduces frozen on 8/8 E06 observations, v1 completes 8/8 (mean Δ −0.3125, max |Δ| 2); the brokerage record completes via genuine NOT_APPLICABLE CM-001 (PA-B4-NA-02). Verification record VR capital-markets-2026-12-22 (Rev 8). Governed identity admission complete (#996 industry, #998 BSE).
+- Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets; fully off = Energy, Insurance, Utilities, Telecom, Industrials. The frontend already defaults `sector.capital-markets` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob and guard constants untouched). Rollback: flags back to false.
+
+Next free line: §16.690.

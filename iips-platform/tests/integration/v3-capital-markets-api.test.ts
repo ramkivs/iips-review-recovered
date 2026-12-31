@@ -4,7 +4,7 @@
  *
  * Verifies, through the governed adapter:
  *   - registry posture: `VERIFIED` under VR capital-markets-2026-12-22 with LIMITATIONS
- *     carried, not certified, routable or live-qualifiable;
+ *     carried, not certified, live-qualifiable and routable (live+routing flip §16.689);
  *   - the frozen reference subject scores 79.6 Buy with the NON-STANDARD capital-markets
  *     pillar set (earnings-quality/growth/profitability/franchise/operating-efficiency —
  *     no quality/risk keys; the app's governed CSIP axis mapping reads
@@ -41,14 +41,14 @@ const pillarsOf = (response: Response): Record<string, number | null> => {
   return response.pillars as Record<string, number | null>;
 };
 
-test('registry: sector.capital-markets v3.0.0 is VERIFIED with limitations carried, nothing more', () => {
+test('registry: sector.capital-markets v3.0.0 is VERIFIED with limitations carried, live-qualified and routable (SS16.689)', () => {
   const entry = getEngineEntryV3('sector.capital-markets');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-008');
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.match(entry.frozenBaseline ?? entry.readinessCertificate ?? '', /VR capital-markets-2026-12-22/);
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(getEngineEntryByVersion('sector.capital-markets', '3.0.0'), entry);
   /* The earlier generations are untouched by the enrolment. */

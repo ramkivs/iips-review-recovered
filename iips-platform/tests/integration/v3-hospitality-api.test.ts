@@ -5,7 +5,7 @@
  *   - W-R2 registry posture: sector.hospitality VERIFIED (VR v4, LIM-RD02-HM010 carried),
  *     sector.consumer VERIFIED (VR v2), sector.healthcare VERIFIED (VR healthcare-2026-12-21);
  *     the lean v3.0.0 certification (2026-12-24) promoted those three to live-qualifiable and
- *     routable (flags only). Zero CERTIFIED; six v3 entries stay non-routable.
+ *     routable (flags only). Zero CERTIFIED; five v3 entries stay non-routable.
  *   - listEngines('3.0') lists the twelve registered v3 entries with registry posture.
  *   - execute apiVersion '3.0' on sector.hospitality: COMPLETED, engineVersion '3.0.0',
  *     verificationStatus VERIFIED, composite/pillars/verdict from HospitalityScoreEngineV3
@@ -40,7 +40,7 @@ const FULL_INPUT: Record<string, unknown> = {
   roic: 12,
 };
 
-test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certified; nothing CERTIFIED, six entries non-routable', () => {
+test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certified; nothing CERTIFIED, five entries non-routable', () => {
   const hospitality = getEngineEntryV3('sector.hospitality');
   assert.ok(hospitality, 'sector.hospitality must be registered in CERTIFIED_ENGINES_V3');
   assert.equal(hospitality.verificationStatus, 'VERIFIED', 'VR v4 registry eligibility is realised as VERIFIED');
@@ -68,7 +68,7 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certi
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 13, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 7, 'the seven routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Banking OWNER_LOCKED_V3); six are not');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 8, 'the eight routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Banking OWNER_LOCKED_V3); five are not');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
