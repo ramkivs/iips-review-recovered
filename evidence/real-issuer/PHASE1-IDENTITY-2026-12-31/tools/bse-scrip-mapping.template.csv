@@ -1,0 +1,16 @@
+sectorPack,isin,issuerId,legalName,nseSymbol,securityStatus,scripCode,bseGroup,series,sourceUrl,effectiveFrom
+auto,INE0V6F01027,IN:CIN:L29309TN1996PLC035377,Hyundai Motor India Limited,HYUNDAI,ASSESSABLE,544274,A,EQ,https://m.bseindia.com/StockReach.aspx?scripcd=544274,2026-12-31
+auto,INE585B01010,IN:CIN:L34103DL1981PLC011375,Maruti Suzuki India Limited,MARUTI,ASSESSABLE,532500,A,EQ,https://www.bseindia.com/stock-share-price/maruti-suzuki-india-ltd/MARUTI/532500/,2026-12-31
+auto,INE951D01028,IN:CIN:L54100GJ1986PLC016999,Atul Auto Limited,ATULAUTO,OUT_OF_SCOPE,,,,,
+auto,INE294B01019,IN:EQISIN:INE294B01019,SML Mahindra Limited,SMLMAH,OUT_OF_SCOPE,,,,,
+auto,INE155A01022,IN:EQISIN:INE155A01022,TMPV (Tata Motors demerger successor — staged; legal name unverified in-repo),TMPV,INELIGIBLE,,,,,
+auto,INE1TAE01010,IN:EQISIN:INE1TAE01010,TMCV (Tata Motors demerger successor — staged; legal name unverified in-repo),TMCV,INELIGIBLE,,,,,
+materials,INE081A01020,IN:CIN:L27100MH1907PLC000260,Tata Steel Limited,TATASTEEL,ASSESSABLE,500470,A,EQ,https://m.bseindia.com/StockReach.aspx?scripcd=500470,2026-12-31
+materials,INE114A01011,IN:CIN:L27109DL1973GOI006454,Steel Authority of India Limited,SAIL,ASSESSABLE,500113,A,EQ,https://www.bseindia.com/stock-share-price/steel-authority-of-india-ltd/SAIL/500113/,2026-12-31
+materials,INE481G01011,IN:CIN:L26940MH2000PLC128420,UltraTech Cement Limited,ULTRACEMCO,ASSESSABLE,532538,A,EQ,https://m.bseindia.com/StockReach.aspx?scripcd=532538,2026-12-31
+materials,INE070A01015,IN:CIN:L26943RJ1979PLC001935,Shree Cement Limited,SHREECEM,ASSESSABLE,500387,A,EQ,https://www.bseindia.com/stock-share-price/shree-cement-ltd/shreecem/500387/,2026-12-31
+materials,INE139A01034,IN:CIN:L27203OR1981GOI000920,National Aluminium Company Limited,NATIONALUM,ASSESSABLE,532234,A,EQ,https://www.bseindia.com/stock-share-price/nalco/nalco/532234/corp-announcements,2026-12-31
+materials,INE205A01025,IN:CIN:L13209MH1965PLC291394,Vedanta Limited,VEDL,ASSESSABLE,500295,A,EQ,https://www.bseindia.com/stock-share-price/vedanta-ltd/vedl/500295/,2026-12-31
+technology,INE262H01021,IN:CIN:L72300PN1990PLC056696,Persistent Systems Limited,PERSISTENT,ASSESSABLE,533179,A,EQ,https://www.bseindia.com/stock-share-price/persistent-systems-ltd/persistent/533179/,2026-12-31
+technology,INE860A01027,IN:CIN:L74140DL1991PLC046369,HCL Technologies Limited,HCLTECH,ASSESSABLE,532281,A,EQ,https://www.bseindia.com/stock-share-price/hcl-technologies-ltd/hcltech/532281/,2026-12-31
+technology,INE669C01036,IN:CIN:L64200MH1986PLC041370,Tech Mahindra Limited,TECHM,ASSESSABLE,532755,A,EQ,https://www.bseindia.com/stock-share-price/tech-mahindra-ltd/techm/532755/,2026-12-31

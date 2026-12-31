@@ -47,6 +47,34 @@ never typed by hand, so a typo'd tier name cannot enter the roster.
    should now resolve past the industry gate. BSE scrip codes (`bseScripCode` in
    `listing-map.json`) are a separate admission item and are not touched by this tool.
 
+## BSE scrip listings (`prepare-bse-listings.py`)
+
+A pack security with no BSE listing cannot resolve BSE observations, and a BSE listing without
+its governed `bseScripCode` (which must equal its governed symbol) refuses assessability as
+`BSE_SCRIP_UNVERIFIED`. `prepare-bse-listings.py` admits the missing BSE rows from an
+operator-filled sheet: per security it needs the six-digit BSE scrip code, the BSE trading
+group (`A`/`B`), the governed series, the BSE listing-page URL evidencing the code, and the
+staging-anchor `effectiveFrom` date. The shipped `bse-scrip-mapping.template.csv` is prefilled
+with the operator-supplied 2026-12-31 admission (11 codes, all BSE Group A, exchange listing-page
+URL per row; the four non-assessable auto rows are blank by design).
+
+Governed-series convention (owner decision, 2026-12-31): `series: "EQ"` for all admitted BSE
+rows, matching the nine pre-existing BSE rows in these packs (`IN:BSE:500209:EQ:EQUITY` and the
+eight consumer rows); the BSE group letter is recorded in `sourceRef` as provenance, so it stays
+auditable without splitting the convention. The loader's BSE vocabulary is `{A, B, EQ}`; a
+non-`EQ` series is accepted by the tool with a warning.
+
+Admission flow mirrors the industry flow: review the prefilled sheet, run `apply` (fail-closed:
+bad code/group/series/URL/date, duplicates, or a second BSE row for an already-listed security
+all refuse with exit 2 and nothing written), copy the staged `listing-map.json` + `digests.json`
+over the pack dirs, and update the BSE-count expectations in `identityGovernedFields.test.ts`
+(Technology 1→4, Materials 0→6, Auto 0→2) in the same admission commit.
+
+Provenance note: Shree Cement (`500387`) and NALCO (`532234`) enter with exchange-native BSE
+listing-page evidence (code, ISIN and Group A on the page), so they are sourced assertions, not
+bare ones. The Persistent (`533179`) and Vedanta (`500295`) canonical pages were verified live at
+template build time — ISIN, scrip code and Group A all present on the page.
+
 ## Notes
 
 - Nothing here flips a routing flag or touches `EngineRegistry.ts`. Classification only makes
