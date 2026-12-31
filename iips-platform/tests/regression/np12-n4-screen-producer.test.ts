@@ -1195,7 +1195,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
     // Materials live+routing flip (2026-12-31, SS16.686): sector.materials liveQualificationAllowed + routingEligible -> true (flags only; evidence: shadow-parity-2026-12-31 materials v3 = frozen v1 on 16/16 completed records; SAIL-FY25 named refusal root-caused in SS16.686). Seven v3 entries keep both flags false.
     // Auto live+routing flip (2026-12-31, SS16.687): sector.auto liveQualificationAllowed + routingEligible -> true (flags only; VERIFIED WITH LIMITATIONS unchanged; evidence: shadow-parity-2026-12-31 auto v3 = frozen v1 12/12). Six v3 entries keep both flags false.
     // Capital Markets live+routing flip (2026-12-31, SS16.689): sector.capital-markets liveQualificationAllowed + routingEligible -> true (flags only; evidence: shadow-parity-wave2-2026-12-31 CM v3 = frozen 8/8). Five v3 entries keep both flags false.
-    approvedBlob: 'a00cacc73675cb7899653e0b304ba7dcc227c341',
+    // Energy live+routing flip (2026-12-31, SS16.690): sector.energy liveQualificationAllowed + routingEligible -> true (flags only; evidence: shadow-parity-wave2-2026-12-31 Energy v3 = frozen 13/13, v3Only pattern). Four v3 entries keep both flags false.
+    approvedBlob: '01ea4f74d520d40d8cb90aee18eaf07c91a34063',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',

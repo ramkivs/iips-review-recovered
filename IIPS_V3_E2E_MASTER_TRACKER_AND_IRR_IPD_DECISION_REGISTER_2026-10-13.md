@@ -30328,4 +30328,10 @@ Next free line: §16.676.
 - Evidence: Wave 2 shadow parity (§16.688; `docs/integration/artifacts/shadow-parity-wave2-2026-12-31/`) — CM v3 reproduces frozen on 8/8 E06 observations, v1 completes 8/8 (mean Δ −0.3125, max |Δ| 2); the brokerage record completes via genuine NOT_APPLICABLE CM-001 (PA-B4-NA-02). Verification record VR capital-markets-2026-12-22 (Rev 8). Governed identity admission complete (#996 industry, #998 BSE).
 - Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets; fully off = Energy, Insurance, Utilities, Telecom, Industrials. The frontend already defaults `sector.capital-markets` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob and guard constants untouched). Rollback: flags back to false.
 
-Next free line: §16.690.
+## 16.690 — Energy (IES-011) liveQualificationAllowed + routingEligible flipped on (2026-12-31)
+
+- `sector.energy` in `CERTIFIED_ENGINES_V3`: both flags `false → true`. Flags only — `VERIFIED WITH LIMITATIONS` / `PA-W11-VER-01` (EN-R1 bound 5.3, LIM-V09-SINGLE-SIDED bound 1 carried), frozenBaseline and `energy-calibration-3.0.0` unchanged; no calibration JSON touched (§16.683).
+- Evidence: Wave 2 shadow parity (§16.688) — Energy v3 reproduces frozen on 13/13 E06 records under the corpus builder's sealed assembly (integrated segment, price-taker exposure, liftingCost NOT_APPLICABLE); v1 refuses all 13 verbatim (no band for EM-007-lifting-cost under the Wave 1 guard-strip convention) — the v3Only pattern accepted for Technology (§16.685), no delta fabricated. VR energy-2026-12-22 (Rev 9, §16.635). Governed identity admission complete (#996/#998).
+- Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy; fully off = Insurance, Utilities, Telecom, Industrials. The frontend already defaults `sector.energy` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob untouched). Rollback: flags back to false.
+
+Next free line: §16.691.
