@@ -60,3 +60,16 @@ test('review receipt is checked but is not authenticated or a proof of installat
   rmSync(join(out,'unexpected.json'));assert.match(inspectBankingV3IdentityReviewCopy(out).caveat,/not proof of origin/);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
+
+test('standalone review CLI matches its bundled source and runs without checkout branch changes',async()=>{
+ const f=fixture();try{
+  const platform=join(__dirname,'../..'),bundle=join(platform,'operator-tools','export-banking-v3-identity-review.cjs');
+  const {build}=await import('esbuild');
+  const built=await build({absWorkingDir:platform,entryPoints:['src/investment/cli/export-banking-v3-identity-review.ts'],outfile:'operator-tools/export-banking-v3-identity-review.cjs',bundle:true,platform:'node',format:'cjs',target:'node18',write:false,logLevel:'silent'});
+  assert.deepEqual(Buffer.from(built.outputFiles[0]!.contents),readFileSync(bundle),'standalone artifact must be rebuilt when its source changes');
+  const output=join(f.root,'standalone-review');
+  const raw=execFileSync(process.execPath,[bundle,'--data-root',f.dataRoot,'--output',output],{cwd:f.root,encoding:'utf8'});
+  const result=JSON.parse(raw);assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);
+  assert.equal(inspectBankingV3IdentityReviewCopy(output).state,'REVIEW_COPY_MATCHES_SUPPLIED_RECEIPT_NOT_ADMITTED');
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
