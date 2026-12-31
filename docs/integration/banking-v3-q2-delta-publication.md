@@ -658,3 +658,12 @@ checks semantic preservation of all previous identity rows and the existing acti
 arrays. It refuses any promoted bank in the review subset. The output is not installable, does
 not return the merged files, and does not establish source origin, active pins, the current
 Windows state or complete corporate-action coverage. No identity or dataset is written.
+
+`bankingV3SingleKeyPinUpdate.ts` is a tested building block for one **explicitly identified**
+singleton JSON execution pin. With consumers stopped, it verifies a saved dataset/identity/pin
+backup receipt, derives the replacement from the verified persisted dataset, rechecks the old
+pin and dataset, then replaces the pin with a same-directory rename and verifies readback. It
+does not discover active consumers, verify receipt custody, lock other processes, restore on
+post-replacement failure, or coordinate a dataset and identity transaction. It is not exposed
+as a Windows runbook or connected to the disabled Q2 publisher. No live configuration format
+or active pin has been established; do not assume this helper applies to the installation.

@@ -7,6 +7,8 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SingleKeyPinUpdate.ts'
+      - 'iips-platform/tests/investment/banking-v3-single-pin-update.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
       - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
@@ -55,6 +57,8 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3*Backup*.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3RecoveryCopy.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3CombinedCandidate.ts'
+      - 'iips-platform/src/investment/ingestion/bankingV3SingleKeyPinUpdate.ts'
+      - 'iips-platform/tests/investment/banking-v3-single-pin-update.test.ts'
       - 'iips-platform/src/investment/ingestion/bankingV3SourceCustody.ts'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-source-custody.ts'
       - 'iips-platform/tests/investment/banking-v3-source-custody.test.ts'
@@ -148,6 +152,9 @@ jobs:
       - name: Synthetic partial dataset and identity backup
         working-directory: iips-platform
         run: npx tsx --test --test-name-pattern "pair-only backup" tests/investment/banking-v3-explicit-backup.test.ts
+      - name: Synthetic singleton pin update
+        working-directory: iips-platform
+        run: npx tsx --test tests/investment/banking-v3-single-pin-update.test.ts
       - name: Synthetic paired recovery and explicit pin candidate
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-paired-recovery-rehearsal.test.ts
