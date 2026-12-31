@@ -8,10 +8,11 @@
  *
  * Baseline (2026-12-31): 13 VERIFIED entries — the 12 PA-W11-VER-01 sectors plus Banking under
  * `OWNER_LOCKED_V3`. Promoted (both flags true): Banking, Hospitality, Healthcare, Consumer, Technology,
- * Materials, Auto, Capital Markets, Energy, Insurance, Utilities, Telecom (Technology
+ * Materials, Auto, Capital Markets, Energy, Insurance, Utilities, Telecom, Industrials (Technology
  * live-flipped §16.685; Materials §16.686; Auto §16.687; Capital Markets §16.689;
- * Energy §16.690; Insurance §16.691; Utilities §16.692; Telecom §16.693, all 2026-12-31).
- * Fully off (both false, refused): Industrials.
+ * Energy §16.690; Insurance §16.691; Utilities §16.692; Telecom §16.693; Industrials
+ * live+routing flipped 2026-12-31, owner-confirmed; all 2026-12-31).
+ * Fully off (both false, refused): none — all thirteen V3 entries are routable.
  *
  * A refused `3.0.0` request stays refused. It is never answered by `1.0.0`, because that would hand back a
  * different score than the one asked for. To roll back, stop asking for `3.0.0` or turn the flags off.

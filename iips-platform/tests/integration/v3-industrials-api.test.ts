@@ -66,7 +66,7 @@ const KEC_SHAPED: Record<string, unknown> = {
   projectRiskExposure: 51.59,
 };
 
-test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; twelve v3 entries', () => {
+test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), live-qualified and routable (owner-confirmed 2026-12-31); thirteen v3 entries', () => {
   assert.equal(CERTIFIED_ENGINES_V3.length, 13);
   const entry = getEngineEntryV3('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
@@ -76,8 +76,8 @@ test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W1
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
 
   const listed = adapter.listEngines('3.0');
   assert.equal(listed.engines.length, 13);

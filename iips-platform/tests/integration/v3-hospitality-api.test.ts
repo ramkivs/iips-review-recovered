@@ -5,7 +5,7 @@
  *   - W-R2 registry posture: sector.hospitality VERIFIED (VR v4, LIM-RD02-HM010 carried),
  *     sector.consumer VERIFIED (VR v2), sector.healthcare VERIFIED (VR healthcare-2026-12-21);
  *     the lean v3.0.0 certification (2026-12-24) promoted those three to live-qualifiable and
- *     routable (flags only). Zero CERTIFIED; one v3 entry stays non-routable.
+ *     routable (flags only). Zero CERTIFIED; all thirteen v3 entries are routable.
  *   - listEngines('3.0') lists the twelve registered v3 entries with registry posture.
  *   - execute apiVersion '3.0' on sector.hospitality: COMPLETED, engineVersion '3.0.0',
  *     verificationStatus VERIFIED, composite/pillars/verdict from HospitalityScoreEngineV3
@@ -68,7 +68,7 @@ test('W-R2 posture: hospitality, consumer and healthcare VERIFIED and lean-certi
 
   assert.equal(CERTIFIED_ENGINES_V3.length, 13, 'three original v3 entries + four Wave-3 entries (order 5–8) + materials + auto + telecom + industrials (Wave 4 Order 9) + technology');
   assert.equal(CERTIFIED_ENGINES_V3.some((e) => e.verificationStatus === 'CERTIFIED'), false, 'CERTIFIED needs a PA act — out of scope');
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 12, 'the twelve routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Energy live+routing flipped SS16.690; Insurance live+routing flipped SS16.691; Utilities live+routing flipped SS16.692; Telecom live+routing flipped SS16.693; Banking OWNER_LOCKED_V3); one is not');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 13, 'the thirteen routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Auto live+routing flipped SS16.687; Capital Markets live+routing flipped SS16.689; Energy live+routing flipped SS16.690; Insurance live+routing flipped SS16.691; Utilities live+routing flipped SS16.692; Telecom live+routing flipped SS16.693; Industrials live+routing flipped 2026-12-31, owner-confirmed; Banking OWNER_LOCKED_V3)');
 });
 
 test("listEngines('3.0') returns the twelve registered v3 entries with registry posture", () => {
