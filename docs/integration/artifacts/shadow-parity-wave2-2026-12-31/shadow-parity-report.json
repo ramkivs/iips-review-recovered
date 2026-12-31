@@ -1,0 +1,1416 @@
+{
+  "tool": "shadow-parity-wave2 (Phase 2 Wave 2, 2026-12-31)",
+  "baseCommit": "3f81470e",
+  "routingFlagsChanged": false,
+  "a13PinsChanged": false,
+  "note": "Report-only shadow run. All six sectors via governed adapter explicit apiVersion; input assemblies replay the committed corpus builders (see script header). v1.0.0 receives guard-stripped inputs (Wave 1 Auto convention). An adapter COMPLETED with non-finite composite is reported as REFUSED (no score fabricated). No history written, no defaults invented.",
+  "inputs": {
+    "capital-markets": "docs/integration/artifacts/w11-de-2026-12-04/capital-markets-e06-frozen-dataset.json (candidate.observations)",
+    "energy": "docs/integration/artifacts/w11-de-2026-12-04/energy-e06-staged-dataset.json",
+    "insurance": "docs/integration/artifacts/w11-de-2026-12-04/insurance-e06-staged-dataset.json",
+    "utilities": "docs/integration/artifacts/w11-de-2026-12-04/utilities-e06-staged-dataset.json",
+    "telecom": "docs/integration/artifacts/w11-de-2026-12-04/telecom-e06-staged-dataset.json",
+    "industrials": "docs/integration/artifacts/w11-de-2026-12-04/industrials-e06-frozen-dataset.json"
+  },
+  "summary": {
+    "Capital Markets": {
+      "records": 8,
+      "bothCompleted": 8,
+      "v1Only": 0,
+      "v3Only": 0,
+      "bothRefused": 0,
+      "meanDelta": -0.3125,
+      "maxAbsDelta": 2,
+      "v3MatchesFrozen": 8,
+      "v3MismatchesFrozen": 0
+    },
+    "Energy": {
+      "records": 13,
+      "bothCompleted": 0,
+      "v1Only": 0,
+      "v3Only": 13,
+      "bothRefused": 0,
+      "meanDelta": null,
+      "maxAbsDelta": null,
+      "v3MatchesFrozen": 13,
+      "v3MismatchesFrozen": 0
+    },
+    "Insurance": {
+      "records": 8,
+      "bothCompleted": 8,
+      "v1Only": 0,
+      "v3Only": 0,
+      "bothRefused": 0,
+      "meanDelta": 5.9125,
+      "maxAbsDelta": 9,
+      "v3MatchesFrozen": 8,
+      "v3MismatchesFrozen": 0
+    },
+    "Utilities": {
+      "records": 12,
+      "bothCompleted": 0,
+      "v1Only": 0,
+      "v3Only": 12,
+      "bothRefused": 0,
+      "meanDelta": null,
+      "maxAbsDelta": null,
+      "v3MatchesFrozen": 12,
+      "v3MismatchesFrozen": 0
+    },
+    "Telecom": {
+      "records": 13,
+      "bothCompleted": 6,
+      "v1Only": 7,
+      "v3Only": 0,
+      "bothRefused": 0,
+      "meanDelta": 9.5833,
+      "maxAbsDelta": 17.8,
+      "v3MatchesFrozen": 6,
+      "v3MismatchesFrozen": 0
+    },
+    "Industrials": {
+      "records": 12,
+      "bothCompleted": 1,
+      "v1Only": 0,
+      "v3Only": 0,
+      "bothRefused": 11,
+      "meanDelta": 0,
+      "maxAbsDelta": 0,
+      "v3MatchesFrozen": 1,
+      "v3MismatchesFrozen": 0
+    }
+  },
+  "records": [
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ABSLAMC-FY2025-OBSERVATION-01",
+      "issuer": "Aditya Birla Sun Life AMC Limited",
+      "fiscalYear": "2025",
+      "frozenComposite": 78.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 80.1,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 78.6,
+        "verdict": "Buy"
+      },
+      "delta": -1.5,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ABSLAMC-FY2026-OBSERVATION-01",
+      "issuer": "Aditya Birla Sun Life AMC Limited",
+      "fiscalYear": "2026",
+      "frozenComposite": 78.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 80.1,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 78.6,
+        "verdict": "Buy"
+      },
+      "delta": -1.5,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "HDFCAMC-FY2025-OBSERVATION-01",
+      "issuer": "HDFC Asset Management Company Limited",
+      "fiscalYear": "2025",
+      "frozenComposite": 84.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 84.6,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 84.6,
+        "verdict": "Strong Buy"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "HDFCAMC-FY2026-OBSERVATION-01",
+      "issuer": "HDFC Asset Management Company Limited",
+      "fiscalYear": "2026",
+      "frozenComposite": 83.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 83.1,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 83.1,
+        "verdict": "Strong Buy"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "MOTILALOFS-FY2026-OBSERVATION-01",
+      "issuer": "Motilal Oswal Financial Services Limited",
+      "fiscalYear": "2026",
+      "frozenComposite": 70.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 68.6,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 70.6,
+        "verdict": "Buy"
+      },
+      "delta": 2,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=brokerage; notApplicableFields=CM-001,CM-002"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "NIPPONINDIA-FY2024-OBSERVATION-01",
+      "issuer": "Nippon Life India Asset Management Limited",
+      "fiscalYear": "2024",
+      "frozenComposite": 80.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 81.6,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 80.1,
+        "verdict": "Strong Buy"
+      },
+      "delta": -1.5,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "NIPPONINDIA-FY2025-OBSERVATION-01",
+      "issuer": "Nippon Life India Asset Management Limited",
+      "fiscalYear": "2025",
+      "frozenComposite": 81.6,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 81.6,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 81.6,
+        "verdict": "Strong Buy"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "NIPPONINDIA-FY2026-OBSERVATION-01",
+      "issuer": "Nippon Life India Asset Management Limited",
+      "fiscalYear": "2026",
+      "frozenComposite": 80.1,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 80.1,
+        "verdict": "Strong Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 80.1,
+        "verdict": "Strong Buy"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=asset-management; notApplicableFields=none"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY20",
+      "issuer": "OIL",
+      "fiscalYear": "FY20",
+      "frozenComposite": 70.6,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 70.6,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY21",
+      "issuer": "OIL",
+      "fiscalYear": "FY21",
+      "frozenComposite": 56.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 56.2,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY22",
+      "issuer": "OIL",
+      "fiscalYear": "FY22",
+      "frozenComposite": 74.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 74.7,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY23",
+      "issuer": "OIL",
+      "fiscalYear": "FY23",
+      "frozenComposite": 81.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 81.7,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY24",
+      "issuer": "OIL",
+      "fiscalYear": "FY24",
+      "frozenComposite": 73.3,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 73.3,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY25",
+      "issuer": "OIL",
+      "fiscalYear": "FY25",
+      "frozenComposite": 71.7,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 71.7,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "OIL-FY26",
+      "issuer": "OIL",
+      "fiscalYear": "FY26",
+      "frozenComposite": 67.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 67.2,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY20",
+      "issuer": "ONGC",
+      "fiscalYear": "FY20",
+      "frozenComposite": 77.1,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 77.1,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY21",
+      "issuer": "ONGC",
+      "fiscalYear": "FY21",
+      "frozenComposite": 73.5,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 73.5,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY22",
+      "issuer": "ONGC",
+      "fiscalYear": "FY22",
+      "frozenComposite": 77.1,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 77.1,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY23",
+      "issuer": "ONGC",
+      "fiscalYear": "FY23",
+      "frozenComposite": 78,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 78,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY24",
+      "issuer": "ONGC",
+      "fiscalYear": "FY24",
+      "frozenComposite": 77.1,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 77.1,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ONG-FY26",
+      "issuer": "ONGC",
+      "fiscalYear": "FY26",
+      "frozenComposite": 74.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for EM-007-lifting-cost value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 74.8,
+        "verdict": "Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "assembly: w11-ev-energy-corpus.ts builder (segmentDeclared + price-taker + notApplicableFields as sealed)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CUMMINSIND-2023-03-31",
+      "issuer": "Cummins India Ltd",
+      "fiscalYear": "2023-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CUMMINSIND-2024-03-31",
+      "issuer": "Cummins India Ltd",
+      "fiscalYear": "2024-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CUMMINSIND-2025-03-31",
+      "issuer": "Cummins India Ltd",
+      "fiscalYear": "2025-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CUMMINSIND-2026-03-31",
+      "issuer": "Cummins India Ltd",
+      "fiscalYear": "2026-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "SIEMENS-2023-09-30",
+      "issuer": "Siemens Ltd",
+      "fiscalYear": "2023-09-30",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field orderGrowth: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field orderGrowth: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "SIEMENS-2024-09-30",
+      "issuer": "Siemens Ltd",
+      "fiscalYear": "2024-09-30",
+      "frozenComposite": 67.3,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 67.3,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 67.3,
+        "verdict": "Accumulate"
+      },
+      "delta": 0,
+      "v3MatchesFrozen": true,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=SCORED"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "SIEMENS-2025-09-30",
+      "issuer": "Siemens Ltd",
+      "fiscalYear": "2025-09-30",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "SIEMENS-2026-03-31",
+      "issuer": "Siemens Ltd",
+      "fiscalYear": "2026-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field revenueGrowth: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field revenueGrowth: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TCI-2023-03-31",
+      "issuer": "Transport Corporation of India Ltd",
+      "fiscalYear": "2023-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TCI-2024-03-31",
+      "issuer": "Transport Corporation of India Ltd",
+      "fiscalYear": "2024-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TCI-2025-03-31",
+      "issuer": "Transport Corporation of India Ltd",
+      "fiscalYear": "2025-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TCI-2026-03-31",
+      "issuer": "Transport Corporation of India Ltd",
+      "fiscalYear": "2026-03-31",
+      "v1": {
+        "state": "REFUSED",
+        "reason": "adapter COMPLETED with non-numeric composite (NaN) — treated as no score"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field bookToBill: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "derivation replay: w11-ev-industrials-corpus.ts IM_TO_FIELD over sealed IM extractions; sealed scoring=REFUSED (missing-or-invalid required field bookToBill: must be finite number)"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ICICIGI-FY23",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY23",
+      "frozenComposite": 61.4,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 56.8,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.4,
+        "verdict": "Accumulate"
+      },
+      "delta": 4.6,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=general"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ICICIGI-FY24",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY24",
+      "frozenComposite": 61.4,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 56.8,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.4,
+        "verdict": "Accumulate"
+      },
+      "delta": 4.6,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=general"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ICICIGI-FY25",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY25",
+      "frozenComposite": 61.4,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 56.6,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.4,
+        "verdict": "Accumulate"
+      },
+      "delta": 4.8,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=general"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "ICICIGI-FY26",
+      "issuer": "ICICIGI",
+      "fiscalYear": "FY26",
+      "frozenComposite": 61.4,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 56.3,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 61.4,
+        "verdict": "Accumulate"
+      },
+      "delta": 5.1,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=general"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "LIC-FY23",
+      "issuer": "LIC",
+      "fiscalYear": "FY23",
+      "frozenComposite": 71.5,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 66.3,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 71.5,
+        "verdict": "Buy"
+      },
+      "delta": 5.2,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=life"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "LIC-FY24",
+      "issuer": "LIC",
+      "fiscalYear": "FY24",
+      "frozenComposite": 71.5,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 66.3,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 71.5,
+        "verdict": "Buy"
+      },
+      "delta": 5.2,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=life"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "LIC-FY25",
+      "issuer": "LIC",
+      "fiscalYear": "FY25",
+      "frozenComposite": 79,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 70,
+        "verdict": "Accumulate"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 79,
+        "verdict": "Buy"
+      },
+      "delta": 9,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=life"
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "LIC-FY26",
+      "issuer": "LIC",
+      "fiscalYear": "FY26",
+      "frozenComposite": 81,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.2,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 81,
+        "verdict": "Strong Buy"
+      },
+      "delta": 8.8,
+      "v3MatchesFrozen": true,
+      "note": "subSegment=life"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-BHARTIARTL-FY22",
+      "issuer": "BHARTIARTL",
+      "fiscalYear": "FY22",
+      "frozenComposite": 82,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.9,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 82,
+        "verdict": "Strong Buy"
+      },
+      "delta": 9.1,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-BHARTIARTL-FY23",
+      "issuer": "BHARTIARTL",
+      "fiscalYear": "FY23",
+      "frozenComposite": 85,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.9,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 85,
+        "verdict": "Strong Buy"
+      },
+      "delta": 12.1,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-BHARTIARTL-FY24",
+      "issuer": "BHARTIARTL",
+      "fiscalYear": "FY24",
+      "frozenComposite": 82.8,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.2,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 82.8,
+        "verdict": "Strong Buy"
+      },
+      "delta": 10.6,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-BHARTIARTL-FY25",
+      "issuer": "BHARTIARTL",
+      "fiscalYear": "FY25",
+      "frozenComposite": 83.5,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.9,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 83.5,
+        "verdict": "Strong Buy"
+      },
+      "delta": 10.6,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-BHARTIARTL-FY26",
+      "issuer": "BHARTIARTL",
+      "fiscalYear": "FY26",
+      "frozenComposite": 90,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 72.2,
+        "verdict": "Buy"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 90,
+        "verdict": "Strong Buy"
+      },
+      "delta": 17.8,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-IDEA-FY23",
+      "issuer": "IDEA",
+      "fiscalYear": "FY23",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 57.5,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-IDEA-FY24",
+      "issuer": "IDEA",
+      "fiscalYear": "FY24",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 54.8,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-IDEA-FY25",
+      "issuer": "IDEA",
+      "fiscalYear": "FY25",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 48.7,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-IDEA-FY26",
+      "issuer": "IDEA",
+      "fiscalYear": "FY26",
+      "frozenComposite": 65.8,
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 68.5,
+        "verdict": "Watch"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 65.8,
+        "verdict": "Watch"
+      },
+      "delta": -2.7,
+      "v3MatchesFrozen": true
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-TATACOMM-FY23",
+      "issuer": "TATACOMM",
+      "fiscalYear": "FY23",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 58.3,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-TATACOMM-FY24",
+      "issuer": "TATACOMM",
+      "fiscalYear": "FY24",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 53.4,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-TATACOMM-FY25",
+      "issuer": "TATACOMM",
+      "fiscalYear": "FY25",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 53.4,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Telecom",
+      "engineId": "sector.telecom",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TL-TATACOMM-FY26",
+      "issuer": "TATACOMM",
+      "fiscalYear": "FY26",
+      "v1": {
+        "state": "COMPLETED",
+        "composite": 58.3,
+        "verdict": "Hold"
+      },
+      "v3": {
+        "state": "REFUSED",
+        "reason": "Error: missing-or-invalid required field TL-001: must be finite number"
+      },
+      "v3MatchesFrozen": false,
+      "note": "sealed refusal: missing-or-invalid required field TL-001: must be finite number"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CES-FY23",
+      "issuer": "CESC",
+      "fiscalYear": "FY23",
+      "frozenComposite": 63,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CES-FY24",
+      "issuer": "CESC",
+      "fiscalYear": "FY24",
+      "frozenComposite": 63,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CES-FY25",
+      "issuer": "CESC",
+      "fiscalYear": "FY25",
+      "frozenComposite": 63,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "CES-FY26",
+      "issuer": "CESC",
+      "fiscalYear": "FY26",
+      "frozenComposite": 63,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 63,
+        "verdict": "Accumulate"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "JSW-FY23",
+      "issuer": "JSWENERGY",
+      "fiscalYear": "FY23",
+      "frozenComposite": 40.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 40.9,
+        "verdict": "Watch"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=ipp-merchant; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "JSW-FY24",
+      "issuer": "JSWENERGY",
+      "fiscalYear": "FY24",
+      "frozenComposite": 51.8,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 51.8,
+        "verdict": "Hold"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=ipp-merchant; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "JSW-FY25",
+      "issuer": "JSWENERGY",
+      "fiscalYear": "FY25",
+      "frozenComposite": 42.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 42.9,
+        "verdict": "Watch"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=ipp-merchant; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "JSW-FY26",
+      "issuer": "JSWENERGY",
+      "fiscalYear": "FY26",
+      "frozenComposite": 42.9,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 42.9,
+        "verdict": "Watch"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=ipp-merchant; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TOR-FY23",
+      "issuer": "TORNTPOWER",
+      "fiscalYear": "FY23",
+      "frozenComposite": 85.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 85.2,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TOR-FY24",
+      "issuer": "TORNTPOWER",
+      "fiscalYear": "FY24",
+      "frozenComposite": 85.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 85.2,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TOR-FY25",
+      "issuer": "TORNTPOWER",
+      "fiscalYear": "FY25",
+      "frozenComposite": 85.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 85.2,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "method": "adapter explicit apiVersion (E06 inputs as-recorded; corpus-builder assemblies where the sealed corpus requires them)",
+      "recordId": "TOR-FY26",
+      "issuer": "TORNTPOWER",
+      "fiscalYear": "FY26",
+      "frozenComposite": 85.2,
+      "v1": {
+        "state": "REFUSED",
+        "reason": "Error: no band for UM-006-rate-base-growth value undefined"
+      },
+      "v3": {
+        "state": "COMPLETED",
+        "composite": 85.2,
+        "verdict": "Strong Buy"
+      },
+      "v3MatchesFrozen": true,
+      "note": "segment=regulated-electric; regulatoryPosture=neutral"
+    }
+  ]
+}
