@@ -72,6 +72,84 @@
       "effectiveFrom": "2026-12-24",
       "effectiveTo": null,
       "sourceRef": "roster evidence/real-issuer/P3B-COMBINED-55-CA-VEDL-2026-12-27/ingest-input/vedl/roster.json (sha256:5f0ae7673bbdfcb745c4b616ddd5699dda1dd4b8488fa77ff96a46c6559f3466) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:BSE:500387:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE070A01015",
+      "issuerId": "IN:CIN:L26943RJ1979PLC001935",
+      "exchange": "BSE",
+      "symbol": "500387",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://www.bseindia.com/stock-share-price/shree-cement-ltd/shreecem/500387/ (operator-supplied, accessed 2026-12-31): BSE stock code 500387, BSE Group A, ISIN INE070A01015; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "500387"
+    },
+    {
+      "listingId": "IN:BSE:500470:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE081A01020",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
+      "exchange": "BSE",
+      "symbol": "500470",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://m.bseindia.com/StockReach.aspx?scripcd=500470 (operator-supplied, accessed 2026-12-31): BSE stock code 500470, BSE Group A, ISIN INE081A01020; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "500470"
+    },
+    {
+      "listingId": "IN:BSE:500113:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE114A01011",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
+      "exchange": "BSE",
+      "symbol": "500113",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://www.bseindia.com/stock-share-price/steel-authority-of-india-ltd/SAIL/500113/ (operator-supplied, accessed 2026-12-31): BSE stock code 500113, BSE Group A, ISIN INE114A01011; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "500113"
+    },
+    {
+      "listingId": "IN:BSE:532234:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE139A01034",
+      "issuerId": "IN:CIN:L27203OR1981GOI000920",
+      "exchange": "BSE",
+      "symbol": "532234",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://www.bseindia.com/stock-share-price/nalco/nalco/532234/corp-announcements (operator-supplied, accessed 2026-12-31): BSE stock code 532234, BSE Group A, ISIN INE139A01034; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "532234"
+    },
+    {
+      "listingId": "IN:BSE:500295:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE205A01025",
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "exchange": "BSE",
+      "symbol": "500295",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://www.bseindia.com/stock-share-price/vedanta-ltd/vedl/500295/ (operator-supplied, accessed 2026-12-31): BSE stock code 500295, BSE Group A, ISIN INE205A01025; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "500295"
+    },
+    {
+      "listingId": "IN:BSE:532538:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE481G01011",
+      "issuerId": "IN:CIN:L26940MH2000PLC128420",
+      "exchange": "BSE",
+      "symbol": "532538",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://m.bseindia.com/StockReach.aspx?scripcd=532538 (operator-supplied, accessed 2026-12-31): BSE stock code 532538, BSE Group A, ISIN INE481G01011; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "532538"
     }
   ]
 }

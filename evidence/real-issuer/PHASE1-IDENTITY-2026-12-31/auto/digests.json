@@ -9,8 +9,8 @@
       "bytes": 6357
     },
     "listing-map.json": {
-      "sha256": "38c6ae9204f03accea259cda4f4ac595484b164b6e45e8e4e453fed89623f8be",
-      "bytes": 4697
+      "sha256": "a149313dadf26f566127bcabf276183ad30d38b8e546f88a2b35f606b9365068",
+      "bytes": 6233
     },
     "corporate-actions.json": {
       "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
@@ -29,5 +29,11 @@
     "taxonomyReference": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
     "classified": 2,
     "of": 6
+  },
+  "bseListings": {
+    "appliedFrom": "evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\bse-scrip-mapping.template.csv",
+    "accessedOn": "2026-12-31",
+    "added": 2,
+    "totalBseListings": 2
   }
 }

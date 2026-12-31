@@ -72,9 +72,9 @@ function probe(over: Partial<IdentityInput>): IdentityInput {
 describe('Phase 1 committed packs — load, digest pins, counts', () => {
   const EXPECTED: Record<string, { issuers: number; securities: number; listings: number; bse: number }> = {
     consumer: { issuers: 8, securities: 8, listings: 16, bse: 8 },
-    technology: { issuers: 4, securities: 4, listings: 5, bse: 1 },
-    materials: { issuers: 6, securities: 6, listings: 6, bse: 0 },
-    auto: { issuers: 7, securities: 6, listings: 6, bse: 0 },
+    technology: { issuers: 4, securities: 4, listings: 8, bse: 4 },
+    materials: { issuers: 6, securities: 6, listings: 12, bse: 6 },
+    auto: { issuers: 7, securities: 6, listings: 8, bse: 2 },
   };
 
   for (const sector of SECTORS) {
