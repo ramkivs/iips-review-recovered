@@ -30289,4 +30289,10 @@ Next free line: §16.676.
   Capital Markets, Industrials, Energy, Insurance, Telecom, Utilities. Declaration only — no flag,
   calibration, registry-byte, or A13-pin changes.
 
-Next free line: §16.684.
+## 16.684 — NSE industry-classification taxonomy pinned in the Phase 1 packs; company assignments still absent (2026-12-31)
+
+- Operator-supplied `nse-indices_industry-classification-structure-2023-07.pdf` (NSE Indices Ltd., July 2023, 23 pp.) is committed at `evidence/real-issuer/PHASE1-IDENTITY-2026-12-31/` with sha256 `8ae58cbd…f8b`, recorded under `taxonomySource` in every pack `digests.json` and asserted by `identityGovernedFields.test.ts`.
+- Verified by text search: the document contains the Macro Economic Sector → Sector → Industry → Basic Industry code structure and definitions only — zero company names occur in it. It pins the tier vocabulary for the Phase 1 `industryClassification` fields (e.g. `IN010203001` Cement & Cement Products, `IN010301004` Iron & Steel, `IN020101001` Passenger Cars & Utility Vehicles); it does not assign any company to a tier.
+- Consequence, unchanged and by design: pack securities still carry `industryClassification: null` and the resolver refuses assessability (`INDUSTRY_CLASSIFICATION_UNVERIFIED`). The remaining admission step is an operator-supplied, checksum-pinned company→Basic_Ind_Code mapping (e.g. NSE scrip-master extract) against this pinned taxonomy. No tier is inferred from names, sectors or business descriptions.
+
+Next free line: §16.685.

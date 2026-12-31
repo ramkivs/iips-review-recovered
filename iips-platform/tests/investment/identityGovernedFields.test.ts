@@ -10,9 +10,10 @@
  *     classification, `BSE_SCRIP_UNVERIFIED` when the chosen BSE listing declares no scrip code.
  *
  * The committed Phase 1 sector packs (evidence/real-issuer/PHASE1-IDENTITY-2026-12-31) are loaded
- * through the real loader and their digests.json pins verified byte-for-byte. Every pack security
- * currently carries `industryClassification: null` because no NSE classification master exists in
- * this repository — the tests assert that gap explicitly instead of papering over it.
+ * through the real loader and their digests.json pins verified byte-for-byte. The NSE taxonomy
+ * structure document (July 2023) is pinned in the pack root and its sha256 asserted here; it defines
+ * tiers only and contains no company assignments, so every pack security still carries
+ * `industryClassification: null` — the tests assert that gap explicitly instead of papering over it.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -92,6 +93,14 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
           `${sector}/${name} sha256 drifted from its digest pin`,
         );
       }
+      const taxonomyPin = (digests as { taxonomySource?: { sha256?: string } }).taxonomySource;
+      assert.ok(taxonomyPin?.sha256, `${sector}: digests.json must pin the NSE taxonomy source`);
+      const taxonomyBytes = readFileSync(resolvePath(PACKS_ROOT, 'nse-industry-classification-structure-2023-07.pdf'));
+      assert.equal(
+        taxonomyPin!.sha256,
+        createHash('sha256').update(taxonomyBytes).digest('hex'),
+        'pinned taxonomy PDF bytes drifted from digests.json',
+      );
       const sources = loadPack(sector);
       const exp = EXPECTED[sector]!;
       assert.equal(sources.roster.issuers.length, exp.issuers, `${sector} issuer count`);

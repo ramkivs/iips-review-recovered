@@ -16,5 +16,12 @@
       "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
       "bytes": 70
     }
+  },
+  "taxonomySource": {
+    "file": "../nse-industry-classification-structure-2023-07.pdf",
+    "sha256": "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+    "publisher": "NSE Indices Ltd.",
+    "vintage": "July 2023",
+    "scope": "taxonomy structure only (no company-level assignments)"
   }
 }
