@@ -167,7 +167,7 @@ jobs:
           try {
             $ref = (& git rev-parse HEAD^2).Trim()
             if ($LASTEXITCODE -ne 0) { throw 'Could not resolve PR head.' }
-            $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',process.argv[2]+':'+process.argv[3]]),{flag:'wx'});"
+            $js = "const {execFileSync}=require('node:child_process');const fs=require('node:fs');try{fs.writeFileSync(process.argv[1],execFileSync('git',['cat-file','blob',process.argv[2]+':'+process.argv[3]]),{flag:'wx'});}catch(e){console.log('::error::'+String(e.message).replace(/\n/g,' %0A'));process.exit(1)}"
             $files = @(
               @('iips-platform/operator-tools/publish-banking-v3-q2.cjs','publish-banking-v3-q2.cjs'),
               @('docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md','IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md'),
