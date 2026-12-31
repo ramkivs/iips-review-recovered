@@ -119,6 +119,19 @@ jobs:
       - name: Install platform dependencies
         working-directory: iips-platform
         run: npm ci
+      - name: Verify branch-independent exporter extraction
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP ('identity-export-' + [guid]::NewGuid().ToString('N') + '.cjs')
+          try {
+            $ref = (& git rev-parse HEAD).Trim()
+            & node -e 'const {execFileSync}=require("node:child_process");const fs=require("node:fs");const r=process.argv[2]+":iips-platform/operator-tools/export-banking-v3-identity-review.cjs";fs.writeFileSync(process.argv[1],execFileSync("git",["cat-file","blob",r]),{flag:"wx"});' $file $ref
+            if ($LASTEXITCODE -ne 0) { throw 'Blob extraction failed.' }
+            $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
+            $actual = (& git hash-object --no-filters -- $file).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Extracted blob differs.' }
+          } finally { if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file } }
       - name: Synthetic backup and recovery CLI tests
         working-directory: iips-platform
         run: npx tsx --test tests/investment/banking-v3-recovery-copy.test.ts

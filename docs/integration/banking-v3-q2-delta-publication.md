@@ -593,43 +593,42 @@ still contain personal or confidential information, so inspect it before sharing
 with the intended reviewer. It is a point-in-time copy, not a lock, complete backup, active-pin
 proof, identity admission or authorization to write.
 
-For the existing Windows review checkout, the following commands sync only the session branch,
-verify that the wrapper commit is included, and create a new review archive. They do not restart
-services or change the `H:` runtime. If the checkout is not already on the named branch, if the
-fast-forward is unsafe, or if either output path already exists, they stop rather than switching
-branches or overwriting files. Inspect the resulting archive before sharing it; it contains the
-complete installed identity roster, listing map and corporate-action file, which may be sensitive.
-It does not include holdings, credentials, dataset files or process configuration.
+For the existing Windows review checkout, the following command fetches the session branch but
+does **not** change the checked-out branch, switch branches, clone a repository, overwrite files,
+restart services or change the `H:` runtime. It extracts a tested, standalone Node exporter from
+the verified Git commit, verifies that extracted file against its Git blob, and creates a new
+review archive. It works whether the review checkout is on a branch or detached. The archive
+contains the complete installed identity roster, listing map and corporate-action file, which
+may be sensitive. Inspect it before sharing. It does not include holdings, credentials, dataset
+files or process configuration.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 Set-Location 'C:\Users\USER\iips-pr988-review'
+$exporter = 'C:\Users\USER\Downloads\iips-banking-v3-identity-export.cjs'
+$out = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review'
+$zip = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review.zip'
+if ((Test-Path $exporter) -or (Test-Path $out) -or (Test-Path $zip)) {
+  throw 'An output already exists; no files were overwritten.'
+}
 $old = $ErrorActionPreference
 try {
   $ErrorActionPreference = 'Continue'
-  $branch = & git branch --show-current
-  if ($LASTEXITCODE -ne 0 -or $branch -ne 'arena/d1a83251-iips-review-recovered') { throw 'Review checkout is not on the session branch; no update was made.' }
   & git fetch origin arena/d1a83251-iips-review-recovered
   if ($LASTEXITCODE -ne 0) { throw 'Git fetch failed.' }
-  & git merge --ff-only FETCH_HEAD
-  if ($LASTEXITCODE -ne 0) { throw 'Fast-forward failed; resolve the checkout state without discarding changes.' }
-  & git merge-base --is-ancestor 76cb645ea124c4519b77886291958822f99432cb HEAD
-  if ($LASTEXITCODE -ne 0) { throw 'The required identity-export wrapper commit is not included.' }
+  $ref = (& git rev-parse FETCH_HEAD).Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the fetched commit.' }
+  & git merge-base --is-ancestor b41f4d8e53454cc9504ca2c0c65542f01115e47d $ref
+  if ($LASTEXITCODE -ne 0) { throw 'Fetched commit does not contain the tested exporter.' }
+  & node -e 'const {execFileSync}=require("node:child_process");const fs=require("node:fs");const r=process.argv[2]+":iips-platform/operator-tools/export-banking-v3-identity-review.cjs";fs.writeFileSync(process.argv[1],execFileSync("git",["cat-file","blob",r]),{flag:"wx"});' $exporter $ref
+  if ($LASTEXITCODE -ne 0) { throw 'Exporter extraction failed.' }
+  $expected = (& git rev-parse "$($ref):iips-platform/operator-tools/export-banking-v3-identity-review.cjs").Trim()
+  if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the exporter blob.' }
+  $actual = (& git hash-object --no-filters -- $exporter).Trim()
+  if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Exporter bytes did not match the fetched blob.' }
+  & node $exporter --data-root 'H:\IIPS\runtime\iips-data' --output $out
+  if ($LASTEXITCODE -ne 0) { throw 'Identity review export failed.' }
 } finally { $ErrorActionPreference = $old }
-
-if (-not (Test-Path -LiteralPath '.\iips-platform\node_modules\tsx\dist\cli.mjs' -PathType Leaf)) {
-  Push-Location '.\iips-platform'
-  try {
-    $old = $ErrorActionPreference
-    try { $ErrorActionPreference = 'Continue'; & npm ci; $code = $LASTEXITCODE }
-    finally { $ErrorActionPreference = $old }
-    if ($code -ne 0) { throw 'Platform dependency installation failed.' }
-  } finally { Pop-Location }
-}
-$out = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review'
-$zip = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review.zip'
-if ((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $zip)) { throw 'Review output already exists; no files were overwritten.' }
-& '.\scripts\export-banking-v3-identity-review.ps1' -OutputDir $out
 Compress-Archive -LiteralPath @(
   (Join-Path $out 'eligible-roster.json'),
   (Join-Path $out 'listing-map.json'),
