@@ -14132,8 +14132,8 @@ var CERTIFIED_ENGINES_V3 = [
     verificationStatus: "VERIFIED",
     verificationGate: "PA-W11-VER-01",
     frozenBaseline: "IES-011 v3.0.0 \u2014 PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR energy-2026-12-22)",
-    liveQualificationAllowed: false,
-    routingEligible: false
+    liveQualificationAllowed: true,
+    routingEligible: true
   },
   {
     engineId: "sector.materials",

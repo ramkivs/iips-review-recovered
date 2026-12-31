@@ -524,14 +524,16 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     assert.equal(row('sector.capital-markets', 'CM-001').status, 'MAPPED');
   });
 
-  test('the v3 engine is enrolled VERIFIED (VR energy-2026-12-22) — not routable; calibration governance CERTIFIED', () => {
+  test('the v3 engine is enrolled VERIFIED (VR energy-2026-12-22) — live+routing flipped SS16.690; calibration governance CERTIFIED', () => {
     assert.equal(calibration.governance.certified, true);
     assert.equal(calibration.governance.liveQualificationAllowed, false);
     // Wave 3 (order 8) enrolled sector.energy v3.0.0 in CERTIFIED_ENGINES_V3 under
     // PA-W11-VER-01 as PENDING_VERIFICATION; SS16.635 flipped the entry to VERIFIED
     // under VR energy-2026-12-22 (VERIFIED WITH LIMITATIONS, EN-R1 bound 5.3 carried)
-    // on the same gate. Posture otherwise unchanged: non-live, non-routable, zero
-    // CERTIFIED registry entries; the calibration governance block itself is CERTIFIED
+    // on the same gate. Posture at enrolment: non-live, non-routable; SS16.690 flipped
+    // both registry flags on (flags only — the calibration governance block below is a
+    // frozen record per SS16.683 and stays false). Zero CERTIFIED registry entries; the
+    // calibration governance block itself is CERTIFIED
     // under the PA approval of a single non-production user application.
     const entry = getEngineEntryV3('sector.energy');
     assert.ok(entry !== undefined, 'sector.energy must be enrolled in CERTIFIED_ENGINES_V3 (Wave 3, order 8)');
@@ -539,7 +541,7 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     assert.equal(entry.calibrationProfile, 'energy-calibration-3.0.0');
     assert.equal(entry.verificationStatus, 'VERIFIED');
     assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-    assert.equal(entry.liveQualificationAllowed, false);
-    assert.equal(entry.routingEligible, false);
+    assert.equal(entry.liveQualificationAllowed, true);
+    assert.equal(entry.routingEligible, true);
   });
 });

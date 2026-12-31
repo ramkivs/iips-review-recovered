@@ -4,7 +4,7 @@
  * Verifies, through the governed adapter:
  *   - registry posture: `VERIFIED` under VR energy-2026-12-22 with LIMITATIONS carried
  *     in the frozenBaseline (EN-R1 bound 5.3, LIM-V09-SINGLE-SIDED bound 1), not
- *     certified, routable or live-qualifiable;
+ *     certified, live-qualifiable and routable (live+routing flip §16.690);
  *   - the frozen reference subject (integrated / diversified) scores 73.5 Buy with the
  *     standard quality/risk/growth pillar keys;
  *   - the v3 host emits an authoritative evidenceRef (GDS-09), mirroring the Materials
@@ -50,7 +50,7 @@ const pillarsOf = (response: Response): Record<string, number | null> => {
   return response.pillars as Record<string, number | null>;
 };
 
-test('registry: sector.energy v3.0.0 is VERIFIED with limitations carried, nothing more', () => {
+test('registry: sector.energy v3.0.0 is VERIFIED with limitations carried, live-qualified and routable (SS16.690)', () => {
   const entry = getEngineEntryV3('sector.energy');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-011');
@@ -58,8 +58,8 @@ test('registry: sector.energy v3.0.0 is VERIFIED with limitations carried, nothi
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.match(entry.frozenBaseline, /VERIFIED WITH LIMITATIONS \(VR energy-2026-12-22\)/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(getEngineEntryByVersion('sector.energy', '3.0.0'), entry);
   /* The earlier generations are untouched by the enrolment. */
