@@ -592,3 +592,54 @@ consumer configuration; does not stop services; and never writes into the runtim
 still contain personal or confidential information, so inspect it before sharing and share only
 with the intended reviewer. It is a point-in-time copy, not a lock, complete backup, active-pin
 proof, identity admission or authorization to write.
+
+For the existing Windows review checkout, the following commands sync only the session branch,
+verify that the wrapper commit is included, and create a new review archive. They do not restart
+services or change the `H:` runtime. If the checkout is not already on the named branch, if the
+fast-forward is unsafe, or if either output path already exists, they stop rather than switching
+branches or overwriting files. Inspect the resulting archive before sharing it; it contains the
+complete installed identity roster, listing map and corporate-action file, which may be sensitive.
+It does not include holdings, credentials, dataset files or process configuration.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+Set-Location 'C:\Users\USER\iips-pr988-review'
+$old = $ErrorActionPreference
+try {
+  $ErrorActionPreference = 'Continue'
+  $branch = & git branch --show-current
+  if ($LASTEXITCODE -ne 0 -or $branch -ne 'arena/d1a83251-iips-review-recovered') { throw 'Review checkout is not on the session branch; no update was made.' }
+  & git fetch origin arena/d1a83251-iips-review-recovered
+  if ($LASTEXITCODE -ne 0) { throw 'Git fetch failed.' }
+  & git merge --ff-only FETCH_HEAD
+  if ($LASTEXITCODE -ne 0) { throw 'Fast-forward failed; resolve the checkout state without discarding changes.' }
+  & git merge-base --is-ancestor 76cb645ea124c4519b77886291958822f99432cb HEAD
+  if ($LASTEXITCODE -ne 0) { throw 'The required identity-export wrapper commit is not included.' }
+} finally { $ErrorActionPreference = $old }
+
+if (-not (Test-Path -LiteralPath '.\iips-platform\node_modules\tsx\dist\cli.mjs' -PathType Leaf)) {
+  Push-Location '.\iips-platform'
+  try {
+    $old = $ErrorActionPreference
+    try { $ErrorActionPreference = 'Continue'; & npm ci; $code = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $old }
+    if ($code -ne 0) { throw 'Platform dependency installation failed.' }
+  } finally { Pop-Location }
+}
+$out = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review'
+$zip = 'C:\Users\USER\Downloads\iips-banking-v3-identity-review.zip'
+if ((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $zip)) { throw 'Review output already exists; no files were overwritten.' }
+& '.\scripts\export-banking-v3-identity-review.ps1' -OutputDir $out
+Compress-Archive -LiteralPath @(
+  (Join-Path $out 'eligible-roster.json'),
+  (Join-Path $out 'listing-map.json'),
+  (Join-Path $out 'corporate-actions.json'),
+  (Join-Path $out 'review-receipt.json')
+) -DestinationPath $zip
+Write-Host "Created $zip"
+```
+
+The archive is a review input, not a backup or authorization. Its receipt proves only the
+bytes reported during that copy; it does not prove consumer inventory, trusted custody or
+corporate-action completeness. If an archive is shared, the next engineering step is to
+validate it and simulate the existing identity merge without publishing anything.
