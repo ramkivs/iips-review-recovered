@@ -30346,4 +30346,10 @@ Next free line: §16.676.
 - Evidence: Wave 2 shadow parity (§16.688) — Utilities v3 reproduces frozen on 12/12 E06 records; v1 refuses all 12 verbatim (no band for UM-006-rate-base-growth) — the v3Only pattern accepted for Technology (§16.685). VR utilities-2026-12-22 (Rev 11, §16.640). Governed identity admission complete (#996/#998).
 - Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance, Utilities; fully off = Telecom, Industrials. The frontend already defaults `sector.utilities` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob untouched). Rollback: flags back to false.
 
-Next free line: §16.693.
+## 16.693 — Telecom (IES-016) liveQualificationAllowed + routingEligible flipped on (2026-12-31)
+
+- `sector.telecom` in `CERTIFIED_ENGINES_V3`: both flags `false → true`. Flags only — `VERIFIED WITH LIMITATIONS` / `PA-W11-VER-01` (TL-001/TL-004/coverage bounds carried in the readiness certificate), frozenBaseline and `telecommunications-calibration-3.0.0` unchanged; no calibration JSON touched (§16.683).
+- Evidence: Wave 2 shadow parity (§16.688) — Telecom v3 completes 6/13 E06 records, all 6 reproducing frozen (mean Δ +9.5833 on both-complete records, max |Δ| 17.8 — the v3.0.0 ladders score these subjects higher; per-record deltas in the artifact); the other 7 refuse on v3 by name (missing TL-001) exactly as sealed in the corpus — named refusals, never forced scores (the Materials/SAIL-FY25 pattern, §16.686). VR telecom-2026-12-23. Governed identity admission complete (#996/#998).
+- Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance, Utilities, Telecom; fully off = Industrials. The frontend already defaults `sector.telecom` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob untouched). Rollback: flags back to false.
+
+Next free line: §16.694.
