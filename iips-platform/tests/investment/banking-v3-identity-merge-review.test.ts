@@ -50,3 +50,11 @@ test('an empty coverage declaration is not equivalent to an absent declaration',
   assert.throws(()=>inspectBankingV3IdentityMergeReview(readDataset(f.dataset),f.uploaded,copy,'2026-12-13'),/no action claims/);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
+test('an existing empty coverage declaration remains present in a review merge',()=>{
+ const f=fixture();try{
+  const p=join(f.identity,'corporate-actions.json'),r=JSON.parse(readFileSync(p,'utf8'));r.coverage=[];writeFileSync(p,JSON.stringify(r));
+  const uploaded=join(f.root,'declared-upload');exportBankingV3IdentityReview({dataRoot:f.runtime,outputDir:uploaded});
+  const result=inspectBankingV3IdentityMergeReview(readDataset(f.dataset),uploaded,reviewSource,'2026-12-13');
+  assert.equal(result.priorActionAndCoverageArraysPreserved,true);assert.equal(result.writes,false);
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
