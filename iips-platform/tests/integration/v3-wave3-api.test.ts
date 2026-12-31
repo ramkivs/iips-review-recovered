@@ -98,7 +98,7 @@ test('Wave-3 registry posture: capital-markets VERIFIED (Rev 8), energy VERIFIED
     0,
     'CERTIFIED needs a PA act — out of scope',
   );
-  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 5, 'the four routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology promoted 2026-12-28 per PA-W11-VER-01)');
+  assert.equal(CERTIFIED_ENGINES_V3.filter((e) => e.routingEligible).length, 6, 'the six routable entries (hospitality/healthcare/consumer lean-certified 2026-12-24; Technology live-flipped SS16.685; Materials live+routing flipped SS16.686; Banking OWNER_LOCKED_V3)');
   assert.equal(getEngineEntryV3('sector.hospitality')?.verificationStatus, 'VERIFIED', 'hospitality posture untouched');
 });
 
