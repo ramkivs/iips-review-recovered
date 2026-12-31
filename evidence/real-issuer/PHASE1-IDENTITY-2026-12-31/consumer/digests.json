@@ -29,5 +29,11 @@
     "taxonomyReference": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
     "classified": 8,
     "of": 8
+  },
+  "bseListings": {
+    "appliedFrom": "evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\bse-scrip-mapping.template.csv",
+    "accessedOn": "2026-12-31",
+    "added": 0,
+    "totalBseListings": 8
   }
 }

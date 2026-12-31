@@ -72,6 +72,32 @@
       "effectiveFrom": "2026-12-24",
       "effectiveTo": null,
       "sourceRef": "evidence/real-issuer/P3A-CUSTODY-2026-12-25/ (eligible-roster.json + listing-map.json, digests.json pinned): TATAMOTORS absent 2026-12-24 Bhavcopy; successor ISIN INE1TAE01010 recorded there. effectiveFrom is the 2026-12-24 staging anchor (evidence-verified active), not a claimed listing date; demerger effective date and split ratio are not evidenced in-repo, so no corporate-action record is asserted."
+    },
+    {
+      "listingId": "IN:BSE:544274:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "exchange": "BSE",
+      "symbol": "544274",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://m.bseindia.com/StockReach.aspx?scripcd=544274 (operator-supplied, accessed 2026-12-31): BSE stock code 544274, BSE Group A, ISIN INE0V6F01027; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "544274"
+    },
+    {
+      "listingId": "IN:BSE:532500:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "exchange": "BSE",
+      "symbol": "532500",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "BSE listing page https://www.bseindia.com/stock-share-price/maruti-suzuki-india-ltd/MARUTI/532500/ (operator-supplied, accessed 2026-12-31): BSE stock code 532500, BSE Group A, ISIN INE585B01010; governed series EQ per governed BSE EQ admission convention (BSE group recorded here as provenance). effectiveFrom=2026-12-31 is the staging anchor date (evidence-verified active), not a claimed listing date.",
+      "bseScripCode": "532500"
     }
   ]
 }
