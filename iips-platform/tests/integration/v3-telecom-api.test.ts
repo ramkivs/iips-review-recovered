@@ -2,7 +2,7 @@
  * Telecom (IES-016) v3.0.0 — opt-in `apiVersion '3.0'` route (local build, 2026-12-23).
  *
  * Verifies, through the governed adapter:
- *  - registry posture: PENDING_VERIFICATION, not certified, routable or live-qualifiable;
+ *  - registry posture: VERIFIED (VR telecom-2026-12-23), not certified, live-qualifiable and routable (live+routing flip §16.693);
  *  - `apiVersion '3.0'` dispatch scores on the v3.0.0 ladders (TL-002 in millions,
  *    TL-006 <0/0-3/3-6/>=6, TL-007 removed, TL-005 51-A) and the `>= 5.5` Watch cap;
  *  - no silent fallback: the `1.0` and `2.0` routes still answer from their own generations.
@@ -33,7 +33,7 @@ type Response = ReturnType<EngineApiAdapter['execute']>;
 const run = (inputs: Record<string, unknown>, top: Partial<EngineApiRequest> = {}): Response =>
   adapter.execute({ apiVersion: '3.0', engineId: 'sector.telecom', requestId: 'tl-v3', inputs, ...top });
 
-test('registry: sector.telecom v3.0.0 is VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23 and nothing more', () => {
+test('registry: sector.telecom v3.0.0 is VERIFIED under PA-W11-VER-01 VR telecom-2026-12-23, live-qualified and routable (SS16.693)', () => {
   const entry = getEngineEntryV3('sector.telecom');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-016');
@@ -41,8 +41,8 @@ test('registry: sector.telecom v3.0.0 is VERIFIED under PA-W11-VER-01 VR telecom
   assert.equal(entry.calibrationVersion, '3.0.0');
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.match(entry.readinessCertificate, /VERIFIED WITH LIMITATIONS/);
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(getEngineEntryByVersion('sector.telecom', '3.0.0'), entry);
   /* The earlier generations are untouched by the v3.0.0 entry. */

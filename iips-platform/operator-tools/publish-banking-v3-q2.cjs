@@ -14195,8 +14195,8 @@ var CERTIFIED_ENGINES_V3 = [
     verificationStatus: "VERIFIED",
     verificationGate: "PA-W11-VER-01",
     frozenBaseline: "IES-016 v3.0.0 \u2014 PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR telecom-2026-12-23)",
-    liveQualificationAllowed: false,
-    routingEligible: false
+    liveQualificationAllowed: true,
+    routingEligible: true
   },
   /* Wave 4 Order 9 (2026-12-23, Rev 2 D1 flip) — IES-014 v3.0.0 generation clone of
    * v2.0.0 (PA-B4-NA-04 methodology identical; calibration body deep-equal to
