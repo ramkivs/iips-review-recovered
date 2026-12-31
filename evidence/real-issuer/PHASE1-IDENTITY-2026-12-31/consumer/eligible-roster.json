@@ -107,7 +107,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Fast Moving Consumer Goods",
+        "sector": "Fast Moving Consumer Goods",
+        "industry": "Diversified FMCG",
+        "basicIndustry": "Diversified FMCG"
+      }
     },
     {
       "securityId": "IN:ISIN:INE016A01026",
@@ -116,7 +123,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Fast Moving Consumer Goods",
+        "sector": "Fast Moving Consumer Goods",
+        "industry": "Personal Products",
+        "basicIndustry": "Personal Care"
+      }
     },
     {
       "securityId": "IN:ISIN:INE021A01026",
@@ -125,7 +139,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Durables",
+        "industry": "Consumer Durables",
+        "basicIndustry": "Paints"
+      }
     },
     {
       "securityId": "IN:ISIN:INE239A01024",
@@ -134,7 +155,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Fast Moving Consumer Goods",
+        "sector": "Fast Moving Consumer Goods",
+        "industry": "Food Products",
+        "basicIndustry": "Packaged Foods"
+      }
     },
     {
       "securityId": "IN:ISIN:INE216A01030",
@@ -143,7 +171,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Fast Moving Consumer Goods",
+        "sector": "Fast Moving Consumer Goods",
+        "industry": "Food Products",
+        "basicIndustry": "Packaged Foods"
+      }
     },
     {
       "securityId": "IN:ISIN:INE196A01026",
@@ -152,7 +187,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Fast Moving Consumer Goods",
+        "sector": "Fast Moving Consumer Goods",
+        "industry": "Agricultural Food & other Products",
+        "basicIndustry": "Edible Oil"
+      }
     },
     {
       "securityId": "IN:ISIN:INE192R01011",
@@ -161,7 +203,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Retailing",
+        "basicIndustry": "Diversified Retail"
+      }
     },
     {
       "securityId": "IN:ISIN:INE797F01020",
@@ -170,7 +219,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Restaurants"
+      }
     }
   ]
 }

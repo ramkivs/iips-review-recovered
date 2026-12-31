@@ -59,7 +59,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Information Technology",
+        "sector": "Information Technology",
+        "industry": "IT-Software",
+        "basicIndustry": "Computers-Software & Consulting"
+      }
     },
     {
       "securityId": "IN:ISIN:INE262H01021",
@@ -68,7 +75,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Information Technology",
+        "sector": "Information Technology",
+        "industry": "IT-Software",
+        "basicIndustry": "Computers-Software & Consulting"
+      }
     },
     {
       "securityId": "IN:ISIN:INE860A01027",
@@ -77,7 +91,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Information Technology",
+        "sector": "Information Technology",
+        "industry": "IT-Software",
+        "basicIndustry": "Computers-Software & Consulting"
+      }
     },
     {
       "securityId": "IN:ISIN:INE669C01036",
@@ -86,7 +107,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Information Technology",
+        "sector": "Information Technology",
+        "industry": "IT-Software",
+        "basicIndustry": "Computers-Software & Consulting"
+      }
     }
   ]
 }

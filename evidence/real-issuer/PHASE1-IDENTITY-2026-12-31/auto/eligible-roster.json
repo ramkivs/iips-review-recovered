@@ -95,7 +95,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Automobile and Auto Components",
+        "industry": "Automobiles",
+        "basicIndustry": "Passenger Cars & Utility Vehicles"
+      }
     },
     {
       "securityId": "IN:ISIN:INE585B01010",
@@ -104,7 +111,14 @@
       "instrumentType": "EQUITY",
       "status": "ASSESSABLE",
       "statusReason": null,
-      "industryClassification": null
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Automobile and Auto Components",
+        "industry": "Automobiles",
+        "basicIndustry": "Passenger Cars & Utility Vehicles"
+      }
     },
     {
       "securityId": "IN:ISIN:INE951D01028",

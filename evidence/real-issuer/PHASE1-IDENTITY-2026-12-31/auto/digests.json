@@ -5,8 +5,8 @@
   "baseMainCommit": "fd91c1ba (merge PR #992)",
   "files": {
     "eligible-roster.json": {
-      "sha256": "663c7b2c51cf1ffde07a2ba97afecb215896205c02a0cf0d128ed0aa67d7d854",
-      "bytes": 5761
+      "sha256": "39c0e77e5b84112656c562bad722131fc4a4d225a344674923f9b533a18e13f9",
+      "bytes": 6357
     },
     "listing-map.json": {
       "sha256": "38c6ae9204f03accea259cda4f4ac595484b164b6e45e8e4e453fed89623f8be",
@@ -23,5 +23,11 @@
     "publisher": "NSE Indices Ltd.",
     "vintage": "July 2023",
     "scope": "taxonomy structure only (no company-level assignments)"
+  },
+  "industryClassification": {
+    "appliedFrom": "G:\\W05_Filings\\company-industry-mapping.template.csv",
+    "taxonomyReference": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+    "classified": 2,
+    "of": 6
   }
 }
