@@ -42,3 +42,11 @@ test('receipt changes and promoted review identities fail before any installatio
   assert.throws(()=>inspectBankingV3IdentityMergeReview(readDataset(f.dataset),f.uploaded,reviewSource,'2026-12-13'),/does not match/);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
+
+test('an empty coverage declaration is not equivalent to an absent declaration',()=>{
+ const f=fixture();try{
+  const copy=join(f.root,'review');cpSync(reviewSource,copy,{recursive:true});
+  const p=join(copy,'corporate-actions.json'),r=JSON.parse(readFileSync(p,'utf8'));r.coverage=[];writeFileSync(p,JSON.stringify(r));
+  assert.throws(()=>inspectBankingV3IdentityMergeReview(readDataset(f.dataset),f.uploaded,copy,'2026-12-13'),/no action claims/);
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});

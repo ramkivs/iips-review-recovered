@@ -33,7 +33,7 @@ export function inspectBankingV3IdentityMergeReview(base:ReadResult,uploadedDir:
   if(matches.length!==1||matches[0]!.sha256!==file.sha256)throw new Error('Identity source changed after receipt inspection');
  }
  const four=BANKING_V3_Q2_IDENTITIES;
- if(incoming.set.issuers.length!==4||incoming.set.securities.length!==4||incoming.set.listings.length!==4||incoming.set.actions.length!==0||incoming.set.coverage.length!==0)throw new Error('Review subset must contain only the four excluded banks and no action claims');
+ if(incoming.set.issuers.length!==4||incoming.set.securities.length!==4||incoming.set.listings.length!==4||incoming.set.actions.length!==0||incoming.set.coverageDeclared)throw new Error('Review subset must contain only the four excluded banks and no action claims');
  for(const bank of four){
   const issuer=incoming.set.issuers.map(record).filter(r=>r.issuerId===bank.issuerId);
   const security=incoming.set.securities.map(record).filter(r=>r.issuerId===bank.issuerId&&r.securityId===bank.securityId);
@@ -45,7 +45,7 @@ export function inspectBankingV3IdentityMergeReview(base:ReadResult,uploadedDir:
  const roster=record(JSON.parse(merge.candidate.roster)),listings=record(JSON.parse(merge.candidate.listingMap)),actions=record(JSON.parse(merge.candidate.corporateActions));
  if(!Array.isArray(roster.issuers)||!Array.isArray(roster.securities)||!Array.isArray(listings.entries)||!Array.isArray(actions.actions))throw new Error('Merged identity structure invalid');
  if(!unchanged(old.set.issuers,roster.issuers)||!unchanged(old.set.securities,roster.securities)||!unchanged(old.set.listings,listings.entries)||
-    canonicalize(old.set.actions)!==canonicalize(actions.actions)||canonicalize(old.set.coverage)!==canonicalize(actions.coverage??[]))throw new Error('Existing identity records or coverage changed');
+    canonicalize(old.set.actions)!==canonicalize(actions.actions)||old.set.coverageDeclared!==Object.prototype.hasOwnProperty.call(actions,'coverage')||canonicalize(old.set.coverage)!==canonicalize(actions.coverage??[]))throw new Error('Existing identity records or coverage changed');
  const loaded=loadIdentitySources(merge.candidate);if(!loaded.available)throw new Error('Merged identity failed governed validation');
  const rechecked=inspectBankingV3IdentityReviewCopy(uploadedDir);
  if(!receiptBytes.equals(readFileSync(join(uploadedDir,'review-receipt.json')))||canonicalize(receipt.versions)!==canonicalize(rechecked.versions))throw new Error('Identity review changed during merge inspection');
