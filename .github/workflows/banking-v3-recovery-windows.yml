@@ -27,6 +27,7 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
       - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
       - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
+      - 'scripts/export-banking-v3-identity-review.ps1'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -68,6 +69,7 @@ on:
       - 'iips-platform/src/investment/ingestion/bankingV3IdentityReviewExport.ts'
       - 'iips-platform/src/investment/cli/export-banking-v3-identity-review.ts'
       - 'iips-platform/tests/investment/banking-v3-identity-review-export.test.ts'
+      - 'scripts/export-banking-v3-identity-review.ps1'
       - 'iips-platform/src/investment/cli/inspect-banking-v3-decision-proposal.ts'
       - 'iips-platform/src/investment/cli/prepare-banking-v3-q2-draft.ts'
       - 'iips-platform/tests/investment/banking-v3-q2-draft-preparation.test.ts'
@@ -91,11 +93,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 20
           sparse-checkout: |
             iips-platform
             .gitattributes
             handoff/banking-v3-blueprint/q2-identity-review-only
             scripts/inspect-banking-v3-pin-mentions.ps1
+            scripts/export-banking-v3-identity-review.ps1
             scripts/publish-banking-v3-q2.ps1
             docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md
             docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md

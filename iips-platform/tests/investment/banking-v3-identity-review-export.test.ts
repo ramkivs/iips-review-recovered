@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {identitySourceTexts} from './identityFixture';
 import {exportBankingV3IdentityReview} from '../../src/investment/ingestion/bankingV3IdentityReviewExport';
@@ -33,5 +34,14 @@ test('invalid and linked identity inputs are refused before creating an output',
   writeFileSync(source,original);const external=join(f.root,'external.json');writeFileSync(external,original);rmSync(source);
   try{symlinkSync(external,source);}catch(e){if(process.platform==='win32'&&(e as NodeJS.ErrnoException).code==='EPERM')return;throw e;}
   assert.throws(()=>exportBankingV3IdentityReview({dataRoot:f.dataRoot,outputDir:out}),/independent regular/);assert.throws(()=>readdirSync(out));
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
+
+test('PowerShell 5.1 wrapper exports only synthetic identity fixture', {skip:process.platform!=='win32'},()=>{
+ const f=fixture();try{
+  const repo=join(__dirname,'../../..'),out=join(f.root,'review-powershell'),script=join(repo,'scripts','export-banking-v3-identity-review.ps1');
+  const raw=execFileSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',script,'-DataRoot',f.dataRoot,'-OutputDir',out],{cwd:repo,encoding:'utf8'});
+  const result=JSON.parse(raw);assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);
+  assert.equal(readdirSync(out).length,4);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
