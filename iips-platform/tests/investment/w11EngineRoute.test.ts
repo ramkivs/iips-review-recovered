@@ -1,9 +1,9 @@
 /**
  * W-R5 — engine version route (`src/investment/execution/route.ts`) and the v3.0.0 qualification profiles.
  *
- * 1. As shipped: `1.0.0` answers by default. Eight engines still refuse `3.0.0` (never answered by `1.0.0`);
+ * 1. As shipped: `1.0.0` answers by default. Seven engines still refuse `3.0.0` (never answered by `1.0.0`);
  *    hospitality, healthcare and consumer were promoted by the lean v3.0.0 certification (2026-12-24),
- *    technology live-flipped 2026-12-31 (§16.685); banking runs under OWNER_LOCKED_V3.
+ *    technology (§16.685) and materials (§16.686) live-flipped 2026-12-31; banking runs under OWNER_LOCKED_V3.
  * 2. Profiles: filed figures from the frozen Technology and Materials sets go through v3 qualification and
  *    dispatch and must give the frozen scores. The other nine use synthetic issuers, which prove wiring only.
  * 3. On: the registry lookup is replaced in this process only. The product has no switch that does this.
@@ -273,7 +273,7 @@ const V3_IDS = registry.CERTIFIED_ENGINES_V3.map((entry) => entry.engineId);
 
 /* ------------------------------------------------------------------------------------------------ off */
 
-describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engines off, five promoted (Banking, Hospitality, Healthcare, Consumer, Technology)', () => {
+describe('W-R5 route — as shipped, 1.0.0 answers by default; seven 3.0.0 engines off, six promoted (Banking, Hospitality, Healthcare, Consumer, Technology, Materials)', () => {
   test('every engine runs 1.0.0 unless asked, with no change to what it is given', () => {
     for (const { engineId } of TRACKED_ENGINE_PROFILES) assert.deepEqual(routeEngine(engineId), { ok: true, engineVersion: '1.0.0' });
     const report = JSON.stringify(run(MANAGER));
@@ -282,9 +282,9 @@ describe('W-R5 route — as shipped, 1.0.0 answers by default; eight 3.0.0 engin
     assert.equal(JSON.stringify(run(MANAGER, { 'sector.capital-markets': '1.0.0' })), report);
   });
 
-  test('the eight fully-off 3.0.0 engines are refused by name; the five promoted engines answer', () => {
+  test('the seven fully-off 3.0.0 engines are refused by name; the six promoted engines answer', () => {
     assert.equal(V3_IDS.length, 13);
-    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology']);
+    const PROMOTED = new Set(['sector.hospitality', 'sector.healthcare', 'sector.consumer', 'sector.banking', 'sector.technology', 'sector.materials']);
     for (const engineId of V3_IDS) {
       const route = routeEngine(engineId, { [engineId]: '3.0.0' });
       if (PROMOTED.has(engineId)) {

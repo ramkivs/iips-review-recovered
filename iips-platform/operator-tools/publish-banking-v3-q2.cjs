@@ -14153,8 +14153,8 @@ var CERTIFIED_ENGINES_V3 = [
     verificationStatus: "VERIFIED",
     verificationGate: "PA-W11-VER-01",
     frozenBaseline: "IES-020 v3.0.0 \u2014 PA-W11-VER-01 VERIFIED (VR materials-2026-12-23)",
-    liveQualificationAllowed: false,
-    routingEligible: false
+    liveQualificationAllowed: true,
+    routingEligible: true
   },
   {
     engineId: "sector.auto",

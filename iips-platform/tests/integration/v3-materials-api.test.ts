@@ -45,7 +45,7 @@ const pillarsOf = (response: Response): Record<string, number | null> => {
   return response.pillars as Record<string, number | null>;
 };
 
-test('registry: sector.materials v3.0.0 is VERIFIED and nothing more', () => {
+test('registry: sector.materials v3.0.0 is VERIFIED, routable and live-qualified', () => {
   const entry = getEngineEntryV3('sector.materials');
   assert.ok(entry);
   assert.equal(entry.ies, 'IES-020');
@@ -53,8 +53,8 @@ test('registry: sector.materials v3.0.0 is VERIFIED and nothing more', () => {
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.match(entry.readinessCertificate, /VERIFIED \(VR materials-2026-12-23/);
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(getEngineEntryByVersion('sector.materials', '3.0.0'), entry);
   /* The earlier generations are untouched by the enrolment. */
