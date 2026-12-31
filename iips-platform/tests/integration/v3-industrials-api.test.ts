@@ -6,9 +6,10 @@
  * Verifies, against the pinned `IndustrialsScoreEngineV3` +
  * `industrials-calibration-3.0.0` (body deep-equal to v2.0.0; scorer parity is
  * proven in `v3-industrials-parity.test.ts`):
- *   - registry posture: enrolled PENDING_VERIFICATION under PA-W11-VER-01,
- *     `liveQualificationAllowed: false`, `routingEligible: false`, capabilities
- *     exactly metrics/scoring/calibration; `CERTIFIED_ENGINES_V3` now holds 12;
+ *   - registry posture: VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675),
+ *     `liveQualificationAllowed: true`, `routingEligible: true` (live+routing flip
+ *     §16.694), capabilities exactly metrics/scoring/calibration;
+ *     `CERTIFIED_ENGINES_V3` holds 13;
  *   - full-input execution COMPLETED with composite/verdict/pillars IDENTICAL
  *     to the `2.0` route (73.8 / Buy) — the clone must not drift;
  *   - `backlog` NOT_APPLICABLE honoured only for `transportation` (inputs or
@@ -66,7 +67,7 @@ const KEC_SHAPED: Record<string, unknown> = {
   projectRiskExposure: 51.59,
 };
 
-test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), non-live, non-routable; twelve v3 entries', () => {
+test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W11-VER-01 (SS16.675), live-qualified and routable (SS16.694); thirteen v3 entries', () => {
   assert.equal(CERTIFIED_ENGINES_V3.length, 13);
   const entry = getEngineEntryV3('sector.industrials')!;
   assert.equal(entry.ies, 'IES-014');
@@ -76,8 +77,8 @@ test('registry posture: Industrials v3.0.0 VERIFIED WITH LIMITATIONS under PA-W1
   assert.deepEqual([...entry.capabilities], ['metrics', 'scoring', 'calibration']);
   assert.equal(entry.verificationStatus, 'VERIFIED');
   assert.equal(entry.verificationGate, 'PA-W11-VER-01');
-  assert.equal(entry.liveQualificationAllowed, false);
-  assert.equal(entry.routingEligible, false);
+  assert.equal(entry.liveQualificationAllowed, true);
+  assert.equal(entry.routingEligible, true);
 
   const listed = adapter.listEngines('3.0');
   assert.equal(listed.engines.length, 13);
