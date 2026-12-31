@@ -657,8 +657,8 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     verificationStatus: 'VERIFIED',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'IES-012 v3.0.0 — PA-W11-VER-01 VERIFIED WITH LIMITATIONS (VR utilities-2026-12-22)',
-    liveQualificationAllowed: false,
-    routingEligible: false,
+    liveQualificationAllowed: true,
+    routingEligible: true,
   },
   {
     engineId: 'sector.capital-markets',

@@ -30340,4 +30340,10 @@ Next free line: §16.676.
 - Evidence: Wave 2 shadow parity (§16.688) — Insurance v3 reproduces frozen on 8/8 E06 records and v1 completes 8/8 (mean Δ +5.9125, max |Δ| 9; the v3.0.0 recalibration lifts these scores modestly, per-record deltas in the artifact). VR insurance-2026-12-22 (Rev 10, §16.638). Governed identity admission complete (#996/#998).
 - Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance; fully off = Utilities, Telecom, Industrials. The frontend already defaults `sector.insurance` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob untouched). Rollback: flags back to false.
 
-Next free line: §16.692.
+## 16.692 — Utilities (IES-012) liveQualificationAllowed + routingEligible flipped on (2026-12-31)
+
+- `sector.utilities` in `CERTIFIED_ENGINES_V3`: both flags `false → true`. Flags only — `VERIFIED WITH LIMITATIONS` / `PA-W11-VER-01`, frozenBaseline and `utilities-calibration-3.0.0` unchanged; no calibration JSON touched (§16.683).
+- Evidence: Wave 2 shadow parity (§16.688) — Utilities v3 reproduces frozen on 12/12 E06 records; v1 refuses all 12 verbatim (no band for UM-006-rate-base-growth) — the v3Only pattern accepted for Technology (§16.685). VR utilities-2026-12-22 (Rev 11, §16.640). Governed identity admission complete (#996/#998).
+- Posture after the flip: promoted (both flags true) = Banking, Hospitality, Healthcare, Consumer, Technology, Materials, Auto, Capital Markets, Energy, Insurance, Utilities; fully off = Telecom, Industrials. The frontend already defaults `sector.utilities` to `3.0`. `route.ts` header baseline updated; A13 approved blob for `EngineRegistry.ts` re-pinned exactly (reference blob untouched). Rollback: flags back to false.
+
+Next free line: §16.693.
