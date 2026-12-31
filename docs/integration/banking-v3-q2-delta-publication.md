@@ -643,3 +643,10 @@ The archive is a review input, not a backup or authorization. Its receipt proves
 bytes reported during that copy; it does not prove consumer inventory, trusted custody or
 corporate-action completeness. If an archive is shared, the next engineering step is to
 validate it and simulate the existing identity merge without publishing anything.
+
+An extracted review folder can be checked without installation using
+`iips-platform/src/investment/cli/inspect-banking-v3-identity-review-copy.ts`. It checks the
+four-file envelope, the accompanying receipt, source bytes and governed identity schema. A
+receipt travelling with a copy can itself be replaced: a match does not authenticate origin,
+prove current installation, establish corporate-action completeness, discover active pins or
+permit publication.

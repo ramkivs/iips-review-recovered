@@ -4,9 +4,10 @@
  * admit, provision or publish an identity set. Output can contain personal information.
  */
 import {createHash} from 'node:crypto';
-import {lstatSync,mkdirSync,readFileSync,realpathSync,writeFileSync} from 'node:fs';
+import {lstatSync,mkdirSync,readFileSync,readdirSync,realpathSync,writeFileSync} from 'node:fs';
 import {basename,dirname,isAbsolute,join,relative,resolve,sep} from 'node:path';
 import {loadIdentitySources} from '../identity/sources';
+import {canonicalize} from '../fundamentals/canonical';
 const names=['eligible-roster.json','listing-map.json','corporate-actions.json'] as const;
 const inside=(parent:string,child:string)=>{const r=relative(parent,child);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith(`..${sep}`));};
 function dir(path:string){const p=resolve(path),s=lstatSync(p);if(!s.isDirectory()||s.isSymbolicLink())throw new Error('Expected a non-symlink directory');return realpathSync(p);}
@@ -37,4 +38,31 @@ export function exportBankingV3IdentityReview(options:{readonly dataRoot:string;
     dataClass:receipt.dataClass,versions:receipt.versions,runtimeWrites:false as const,backup:'NOT_COMPLETE' as const,activePin:'NOT_INSPECTED' as const,
     caveat:'This explicit copy may contain personal information. Share it only with the intended reviewer. It does not establish trusted custody, consumer coverage, authorization, restore readiness or permission to write.'};
  }catch(error){throw new Error(`Review copy incomplete; new folder retained for inspection: ${target}. ${error instanceof Error?error.message:String(error)}`);}
+}
+
+/** Verify an explicitly supplied review copy against its own receipt, without claiming trust. */
+export function inspectBankingV3IdentityReviewCopy(path:string) {
+ const root=dir(path),expected=[...names,'review-receipt.json'].sort();
+ if(canonicalize(readdirSync(root).sort())!==canonicalize(expected))throw new Error('Identity review folder must contain exactly the four expected files');
+ const raw=copySource(join(root,'review-receipt.json'));
+ if(raw.length>1024*1024)throw new Error('Identity review receipt exceeds 1 MiB');
+ const receipt=JSON.parse(raw.toString('utf8')) as Record<string,unknown>;
+ const keys=['schema','files','versions','dataClass','state','pinState','consumerDiscovery','runtimeWrites'].sort();
+ if(!receipt||typeof receipt!=='object'||Array.isArray(receipt)||canonicalize(Object.keys(receipt).sort())!==canonicalize(keys)||
+    receipt.schema!=='IIPS_BANKING_V3_IDENTITY_REVIEW_EXPORT_V1'||receipt.state!=='IDENTITY_COPY_NOT_A_BACKUP_OR_ADMISSION'||
+    receipt.pinState!=='NOT_INSPECTED'||receipt.consumerDiscovery!=='NOT_PERFORMED'||receipt.runtimeWrites!==false||
+    !Array.isArray(receipt.files)||receipt.files.length!==names.length)throw new Error('Invalid identity review receipt');
+ const bytes=names.map(name=>copySource(join(root,name)));
+ for(let i=0;i<names.length;i++){
+  const row=receipt.files[i] as Record<string,unknown>;
+  if(!row||typeof row!=='object'||Array.isArray(row)||canonicalize(Object.keys(row).sort())!==canonicalize(['name','sha256'])||
+     row.name!==names[i]||row.sha256!==hash(bytes[i]!))throw new Error('Identity review file does not match its supplied receipt');
+ }
+ const loaded=loadIdentitySources({roster:bytes[0]!.toString('utf8'),listingMap:bytes[1]!.toString('utf8'),corporateActions:bytes[2]!.toString('utf8')});
+ if(!loaded.available||canonicalize(loaded.sources.versions)!==canonicalize(receipt.versions)||loaded.sources.rosterDataClass!==receipt.dataClass)throw new Error('Identity review metadata does not match its files');
+ const second=names.map(name=>copySource(join(root,name)));
+ if(bytes.some((value,i)=>!value.equals(second[i]!))||!raw.equals(copySource(join(root,'review-receipt.json'))))throw new Error('Identity review changed during inspection');
+ return {state:'REVIEW_COPY_MATCHES_SUPPLIED_RECEIPT_NOT_ADMITTED' as const,versions:loaded.sources.versions,dataClass:loaded.sources.rosterDataClass,
+   counts:loaded.sources.sourceSummary??null,receiptTrust:'NOT_ESTABLISHED' as const,consumerDiscovery:'NOT_PERFORMED' as const,writes:false as const,
+   caveat:'A receipt supplied with the files can be replaced along with them. This is not proof of origin, installation, action coverage, active pins, approval or a recovery backup.'};
 }

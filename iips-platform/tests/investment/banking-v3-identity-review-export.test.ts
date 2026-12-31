@@ -5,7 +5,8 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {identitySourceTexts} from './identityFixture';
-import {exportBankingV3IdentityReview} from '../../src/investment/ingestion/bankingV3IdentityReviewExport';
+import {exportBankingV3IdentityReview,inspectBankingV3IdentityReviewCopy} from '../../src/investment/ingestion/bankingV3IdentityReviewExport';
+import {inspectIdentityReviewCopyFromArgs} from '../../src/investment/cli/inspect-banking-v3-identity-review-copy';
 import {exportIdentityReviewFromArgs} from '../../src/investment/cli/export-banking-v3-identity-review';
 function fixture(){
  const root=mkdtempSync(join(tmpdir(),'bank-identity-review-')),dataRoot=join(root,'runtime');
@@ -22,6 +23,8 @@ test('explicit review export copies only validated identity bytes and leaves the
   assert.deepEqual(readdirSync(output).sort(),['corporate-actions.json','eligible-roster.json','listing-map.json','review-receipt.json']);
   for(const [name,bytes] of Object.entries(before)){assert.deepEqual(readFileSync(join(output,name)),bytes);assert.deepEqual(readFileSync(join(f.source,name)),bytes);}
   const receipt=JSON.parse(readFileSync(join(output,'review-receipt.json'),'utf8'));assert.equal(receipt.state,'IDENTITY_COPY_NOT_A_BACKUP_OR_ADMISSION');assert.equal(receipt.consumerDiscovery,'NOT_PERFORMED');
+  const checked=inspectIdentityReviewCopyFromArgs(['--review-dir',output]);assert.equal(checked.state,'REVIEW_COPY_MATCHES_SUPPLIED_RECEIPT_NOT_ADMITTED');assert.equal(checked.receiptTrust,'NOT_ESTABLISHED');
+  writeFileSync(join(output,'listing-map.json'),'{}');assert.throws(()=>inspectBankingV3IdentityReviewCopy(output),/does not match/);
   assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',output]));
   assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',join(f.dataRoot,'review')]),/disjoint/);
   assert.throws(()=>exportIdentityReviewFromArgs(['--data-root',f.dataRoot,'--output',join(f.root,'other'),'--extra','x']),/Exactly/);
@@ -43,5 +46,17 @@ test('PowerShell 5.1 wrapper exports only synthetic identity fixture', {skip:pro
   const raw=execFileSync('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',script,'-DataRoot',f.dataRoot,'-OutputDir',out],{cwd:repo,encoding:'utf8'});
   const result=JSON.parse(raw);assert.equal(result.state,'IDENTITY_COPY_CREATED_FOR_REVIEW_NOT_ADMITTED');assert.equal(result.runtimeWrites,false);
   assert.equal(readdirSync(out).length,4);
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
+
+test('review receipt is checked but is not authenticated or a proof of installation',()=>{
+ const f=fixture();try{
+  const out=join(f.root,'review');exportBankingV3IdentityReview({dataRoot:f.dataRoot,outputDir:out});
+  const receiptPath=join(out,'review-receipt.json'),original=readFileSync(receiptPath);
+  const changed=JSON.parse(original.toString('utf8'));changed.pinState='ACTIVE';writeFileSync(receiptPath,JSON.stringify(changed));
+  assert.throws(()=>inspectBankingV3IdentityReviewCopy(out),/Invalid identity review receipt/);
+  writeFileSync(receiptPath,original);writeFileSync(join(out,'unexpected.json'),'{}');
+  assert.throws(()=>inspectBankingV3IdentityReviewCopy(out),/exactly the four expected files/);
+  rmSync(join(out,'unexpected.json'));assert.match(inspectBankingV3IdentityReviewCopy(out).caveat,/not proof of origin/);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
