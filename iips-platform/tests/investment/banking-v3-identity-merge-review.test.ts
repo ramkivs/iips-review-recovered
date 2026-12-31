@@ -58,3 +58,17 @@ test('an existing empty coverage declaration remains present in a review merge',
   assert.equal(result.priorActionAndCoverageArraysPreserved,true);assert.equal(result.writes,false);
  }finally{rmSync(f.root,{recursive:true,force:true});}
 });
+test('existing matching bank identities are not silently overwritten or duplicated',()=>{
+ const f=fixture();try{
+  const rosterPath=join(f.identity,'eligible-roster.json');
+  const roster=JSON.parse(readFileSync(rosterPath,'utf8'));
+  const review=JSON.parse(readFileSync(join(reviewSource,'eligible-roster.json'),'utf8'));
+  roster.issuers.push(review.issuers[0]);
+  roster.securities.push(review.securities[0]);
+  writeFileSync(rosterPath,JSON.stringify(roster));
+  const uploaded=join(f.root,'colliding-upload');
+  exportBankingV3IdentityReview({dataRoot:f.runtime,outputDir:uploaded});
+  assert.throws(()=>inspectBankingV3IdentityMergeReview(readDataset(f.dataset),uploaded,reviewSource,'2026-12-13'),/merge refused/);
+  assert.equal(JSON.parse(readFileSync(rosterPath,'utf8')).issuers.length,roster.issuers.length);
+ }finally{rmSync(f.root,{recursive:true,force:true});}
+});
