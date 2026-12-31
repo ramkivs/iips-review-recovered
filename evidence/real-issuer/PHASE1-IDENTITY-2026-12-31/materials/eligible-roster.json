@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY materials pack 2026-12-31 (committed evidence pack; operator admission still required for runtime use)",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
+      "legalName": "Tata Steel Limited",
+      "cin": "L27100MH1907PLC000260",
+      "equityIsin": "INE081A01020",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "steel",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
+      "legalName": "Steel Authority of India Limited",
+      "cin": "L27109DL1973GOI006454",
+      "equityIsin": "INE114A01011",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "steel",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L26940MH2000PLC128420",
+      "legalName": "UltraTech Cement Limited",
+      "cin": "L26940MH2000PLC128420",
+      "equityIsin": "INE481G01011",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "cement",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L26943RJ1979PLC001935",
+      "legalName": "Shree Cement Limited",
+      "cin": "L26943RJ1979PLC001935",
+      "equityIsin": "INE070A01015",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "cement",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L27203OR1981GOI000920",
+      "legalName": "National Aluminium Company Limited",
+      "cin": "L27203OR1981GOI000920",
+      "equityIsin": "INE139A01034",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "aluminium",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "legalName": "Vedanta Limited",
+      "cin": "L13209MH1965PLC291394",
+      "equityIsin": "INE205A01025",
+      "issuerKeyBasis": "CIN",
+      "sector": "Materials",
+      "subSegment": "diversified",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE081A01020",
+      "issuerId": "IN:CIN:L27100MH1907PLC000260",
+      "isin": "INE081A01020",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE114A01011",
+      "issuerId": "IN:CIN:L27109DL1973GOI006454",
+      "isin": "INE114A01011",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE481G01011",
+      "issuerId": "IN:CIN:L26940MH2000PLC128420",
+      "isin": "INE481G01011",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE070A01015",
+      "issuerId": "IN:CIN:L26943RJ1979PLC001935",
+      "isin": "INE070A01015",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE139A01034",
+      "issuerId": "IN:CIN:L27203OR1981GOI000920",
+      "isin": "INE139A01034",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE205A01025",
+      "issuerId": "IN:CIN:L13209MH1965PLC291394",
+      "isin": "INE205A01025",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    }
+  ]
+}

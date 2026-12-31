@@ -1,0 +1,20 @@
+{
+  "schema": "PHASE1-IDENTITY-DIGESTS/1",
+  "recordedAt": "2026-12-31",
+  "sector": "technology",
+  "baseMainCommit": "fd91c1ba (merge PR #992)",
+  "files": {
+    "eligible-roster.json": {
+      "sha256": "73a727cbc1007dbeb795af04816422bbc66bf688f569ff932eea9b738ab583da",
+      "bytes": 2748
+    },
+    "listing-map.json": {
+      "sha256": "e11b690841539c5b0055041eecbd7e163fea0af6c8c792e1e134a1c791bb363d",
+      "bytes": 2863
+    },
+    "corporate-actions.json": {
+      "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+      "bytes": 70
+    }
+  }
+}

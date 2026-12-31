@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY technology pack 2026-12-31 (committed evidence pack; operator admission still required for runtime use)",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
+      "legalName": "Infosys Limited",
+      "cin": "L85110KA1981PLC013115",
+      "equityIsin": "INE009A01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L72300PN1990PLC056696",
+      "legalName": "Persistent Systems Limited",
+      "cin": "L72300PN1990PLC056696",
+      "equityIsin": "INE262H01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74140DL1991PLC046369",
+      "legalName": "HCL Technologies Limited",
+      "cin": "L74140DL1991PLC046369",
+      "equityIsin": "INE860A01027",
+      "issuerKeyBasis": "CIN",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC041370",
+      "legalName": "Tech Mahindra Limited",
+      "cin": "L64200MH1986PLC041370",
+      "equityIsin": "INE669C01036",
+      "issuerKeyBasis": "CIN",
+      "sector": "Technology",
+      "subSegment": "it-services",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE009A01021",
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
+      "isin": "INE009A01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE262H01021",
+      "issuerId": "IN:CIN:L72300PN1990PLC056696",
+      "isin": "INE262H01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE860A01027",
+      "issuerId": "IN:CIN:L74140DL1991PLC046369",
+      "isin": "INE860A01027",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE669C01036",
+      "issuerId": "IN:CIN:L64200MH1986PLC041370",
+      "isin": "INE669C01036",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    }
+  ]
+}

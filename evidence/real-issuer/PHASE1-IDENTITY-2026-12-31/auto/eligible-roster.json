@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY auto pack 2026-12-31 (committed evidence pack; operator admission still required for runtime use)",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "legalName": "Hyundai Motor India Limited",
+      "cin": "L29309TN1996PLC035377",
+      "equityIsin": "INE0V6F01027",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Auto in scope. Note: auto-e06-frozen-dataset.json carries pre-IPO U29309TN1996PLC035377; post-IPO L29309TN1996PLC035377 verified in AUTO-HYUNDAI-FY26.pdf pp.96,98,124-126,153,158-160,187.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "legalName": "Maruti Suzuki India Limited",
+      "cin": "L34103DL1981PLC011375",
+      "equityIsin": "INE585B01010",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "ELIGIBLE",
+      "statusReason": "Wave 3A Auto in scope. FY25-FY26 AU_MARKET_SHARE remains fail-closed (NOT_DISCLOSED full domestic units).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L28920MH1945PLC004520",
+      "legalName": "Tata Motors Limited (pre-demerger)",
+      "cin": "L28920MH1945PLC004520",
+      "equityIsin": null,
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED pending demerger policy: TATAMOTORS absent on 2026-12-24 NSE CM Bhavcopy (split into TMPV INE155A01022 and TMCV INE1TAE01010).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L54100GJ1986PLC016999",
+      "legalName": "Atul Auto Limited",
+      "cin": "L54100GJ1986PLC016999",
+      "equityIsin": "INE951D01028",
+      "issuerKeyBasis": "CIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED: custody filings cover FY18-FY20 only (stale as of 2026-12-25; FY24-FY26 ARs absent).",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE294B01019",
+      "legalName": "SML Mahindra Limited",
+      "cin": null,
+      "equityIsin": "INE294B01019",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Auto",
+      "subSegment": "oem",
+      "status": "EXCLUDED",
+      "statusReason": "EXCLUDED: renamed from SMLISUZU (absent on 2026-12-24 Bhavcopy); FY25 filing lacks production, capacity, and domestic units; MCA CIN not yet verified in custody transcript.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE155A01022",
+      "legalName": "TMPV (Tata Motors demerger successor — staged; legal name unverified in-repo)",
+      "cin": null,
+      "equityIsin": "INE155A01022",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Auto",
+      "subSegment": null,
+      "status": "EXCLUDED",
+      "statusReason": "Demerger successor staged from P3A custody evidence: TATAMOTORS absent on 2026-12-24 NSE CM Bhavcopy, split into TMPV INE155A01022 and TMCV INE1TAE01010. MCA CIN and full legal name are not evidenced in-repo; admission pending primary filing evidence.",
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE1TAE01010",
+      "legalName": "TMCV (Tata Motors demerger successor — staged; legal name unverified in-repo)",
+      "cin": null,
+      "equityIsin": "INE1TAE01010",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Auto",
+      "subSegment": null,
+      "status": "EXCLUDED",
+      "statusReason": "Demerger successor staged from P3A custody evidence: TATAMOTORS absent on 2026-12-24 NSE CM Bhavcopy, split into TMPV INE155A01022 and TMCV INE1TAE01010. MCA CIN and full legal name are not evidenced in-repo; admission pending primary filing evidence.",
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE0V6F01027",
+      "issuerId": "IN:CIN:L29309TN1996PLC035377",
+      "isin": "INE0V6F01027",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE585B01010",
+      "issuerId": "IN:CIN:L34103DL1981PLC011375",
+      "isin": "INE585B01010",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE951D01028",
+      "issuerId": "IN:CIN:L54100GJ1986PLC016999",
+      "isin": "INE951D01028",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Stale FY18-FY20 filings only.",
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE294B01019",
+      "issuerId": "IN:EQISIN:INE294B01019",
+      "isin": "INE294B01019",
+      "instrumentType": "EQUITY",
+      "status": "OUT_OF_SCOPE",
+      "statusReason": "Incomplete FY25 operational disclosures; CIN pending verification.",
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE155A01022",
+      "issuerId": "IN:EQISIN:INE155A01022",
+      "isin": "INE155A01022",
+      "instrumentType": "EQUITY",
+      "status": "INELIGIBLE",
+      "statusReason": "Staged demerger successor: legal name and CIN unverified in-repo (see pack README).",
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE1TAE01010",
+      "issuerId": "IN:EQISIN:INE1TAE01010",
+      "isin": "INE1TAE01010",
+      "instrumentType": "EQUITY",
+      "status": "INELIGIBLE",
+      "statusReason": "Staged demerger successor: legal name and CIN unverified in-repo (see pack README).",
+      "industryClassification": null
+    }
+  ]
+}

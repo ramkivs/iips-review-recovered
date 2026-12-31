@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY consumer pack 2026-12-31 (committed evidence pack; operator admission still required for runtime use)",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L15140MH1933PLC002030",
+      "legalName": "Hindustan Unilever Limited",
+      "cin": "L15140MH1933PLC002030",
+      "equityIsin": "INE030A01027",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L24230DL1975PLC007908",
+      "legalName": "Dabur India Limited",
+      "cin": "L24230DL1975PLC007908",
+      "equityIsin": "INE016A01026",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L24220MH1945PLC004598",
+      "legalName": "Asian Paints Limited",
+      "cin": "L24220MH1945PLC004598",
+      "equityIsin": "INE021A01026",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L15202DL1959PLC003786",
+      "legalName": "Nestlé India Limited",
+      "cin": "L15202DL1959PLC003786",
+      "equityIsin": "INE239A01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L15412WB1918PLC002964",
+      "legalName": "Britannia Industries Limited",
+      "cin": "L15412WB1918PLC002964",
+      "equityIsin": "INE216A01030",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L15140MH1988PLC049208",
+      "legalName": "Marico Limited",
+      "cin": "L15140MH1988PLC049208",
+      "equityIsin": "INE196A01026",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L51900MH2000PLC126473",
+      "legalName": "Avenue Supermarts Limited",
+      "cin": "L51900MH2000PLC126473",
+      "equityIsin": "INE192R01011",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899UP1995PLC043677",
+      "legalName": "Jubilant FoodWorks Limited",
+      "cin": "L74899UP1995PLC043677",
+      "equityIsin": "INE797F01020",
+      "issuerKeyBasis": "CIN",
+      "sector": "Consumer",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE030A01027",
+      "issuerId": "IN:CIN:L15140MH1933PLC002030",
+      "isin": "INE030A01027",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE016A01026",
+      "issuerId": "IN:CIN:L24230DL1975PLC007908",
+      "isin": "INE016A01026",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE021A01026",
+      "issuerId": "IN:CIN:L24220MH1945PLC004598",
+      "isin": "INE021A01026",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE239A01024",
+      "issuerId": "IN:CIN:L15202DL1959PLC003786",
+      "isin": "INE239A01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE216A01030",
+      "issuerId": "IN:CIN:L15412WB1918PLC002964",
+      "isin": "INE216A01030",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE196A01026",
+      "issuerId": "IN:CIN:L15140MH1988PLC049208",
+      "isin": "INE196A01026",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE192R01011",
+      "issuerId": "IN:CIN:L51900MH2000PLC126473",
+      "isin": "INE192R01011",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    },
+    {
+      "securityId": "IN:ISIN:INE797F01020",
+      "issuerId": "IN:CIN:L74899UP1995PLC043677",
+      "isin": "INE797F01020",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": null
+    }
+  ]
+}

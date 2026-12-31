@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:INFY:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE009A01021",
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
+      "exchange": "NSE",
+      "symbol": "INFY",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "1993-06-01",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/WI3-BORROWINGS-NIL-2026-11-06/ingest-input/roster.json (sha256:426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:BSE:500209:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE009A01021",
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
+      "exchange": "BSE",
+      "symbol": "500209",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "1993-06-01",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/WI3-BORROWINGS-NIL-2026-11-06/ingest-input/roster.json (sha256:426e8478bca1ffc3fd47a6a24995230cfbfc05ccd1df4b92fa774ba15c60f8b4) listings[] verbatim: no sourceRef in source",
+      "bseScripCode": "500209"
+    },
+    {
+      "listingId": "IN:NSE:PERSISTENT:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE262H01021",
+      "issuerId": "IN:CIN:L72300PN1990PLC056696",
+      "exchange": "NSE",
+      "symbol": "PERSISTENT",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/persistent/roster.json (sha256:99396f1e69f9fb8569bcfd19a0274f7486e80a5ebd9ca76bf4a512682ed39144) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:HCLTECH:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE860A01027",
+      "issuerId": "IN:CIN:L74140DL1991PLC046369",
+      "exchange": "NSE",
+      "symbol": "HCLTECH",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/hcltech/roster.json (sha256:051add397271150c9824bd610de9eb0589847634568063b6856cd9d36d5aeea3) listings[] verbatim: no sourceRef in source"
+    },
+    {
+      "listingId": "IN:NSE:TECHM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE669C01036",
+      "issuerId": "IN:CIN:L64200MH1986PLC041370",
+      "exchange": "NSE",
+      "symbol": "TECHM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "roster evidence/real-issuer/P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/techm/roster.json (sha256:f4a9e3bbbdf69230e985b7d355e1cc366c0f356d327312850c2827e8b1d3c3b6) listings[] verbatim: no sourceRef in source"
+    }
+  ]
+}
