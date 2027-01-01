@@ -12,8 +12,10 @@
  * The committed Phase 1 sector packs (evidence/real-issuer/PHASE1-IDENTITY-2026-12-31) are loaded
  * through the real loader and their digests.json pins verified byte-for-byte. The NSE taxonomy
  * structure document (July 2023) is pinned in the pack root and its sha256 asserted here; it defines
- * tiers only and contains no company assignments, so every pack security still carries
- * `industryClassification: null` — the tests assert that gap explicitly instead of papering over it.
+ * tiers only and contains no company assignments. The packs' company assignments are operator-supplied
+ * and recorded in each roster, and the tests pin them per pack (classified securities: consumer 8,
+ * technology 4, materials 6, auto 2 of 6 — every ASSESSABLE security classified; auto's four
+ * non-assessable securities carry `industryClassification: null` by design).
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';

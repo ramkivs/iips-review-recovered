@@ -529,7 +529,15 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  * `sector.consumer` (`CM-010-fcf-yield`; ladder confirmed as-is). Both flags flip to `true` on those
  * three entries only. `verificationStatus` stays `VERIFIED` — `CERTIFIED` is the PA-B4-QUAL-01 v2
  * vocabulary and is not claimed here. No manifest-rev25-pinned engine or calibration file, no acceptance
- * evidence, no gate revision and no v1.0.0 byte changed; the other nine entries keep both flags false.
+ * evidence, no gate revision and no v1.0.0 byte changed.
+ *
+ * Successive flag-only promotions then brought every remaining entry to the same posture:
+ * Technology (SS16.685), Materials (SS16.686), Auto (SS16.687), Capital Markets (SS16.689),
+ * Energy (SS16.690), Insurance (SS16.691), Utilities (SS16.692), Telecom (SS16.693) and
+ * Industrials (SS16.694, via PR #1008). All thirteen `CERTIFIED_ENGINES_V3` entries — the
+ * twelve `PA-W11-VER-01` sectors and `sector.banking` (`OWNER_LOCKED_V3`) — are therefore
+ * `VERIFIED` with `liveQualificationAllowed: true` and `routingEligible: true`; no entry
+ * keeps either flag false.
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
@@ -538,9 +546,9 @@ export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly verificationGate: 'PA-W11-VER-01' | 'OWNER_LOCKED_V3';
   readonly frozenBaseline: string;
   readonly liveQualificationAllowed: boolean;
-  /** `W-R5` opt-in routing, gated per entry. False on the nine entries the lean v3.0.0 certification
-   *  (2026-12-24) did not touch; true on `sector.hospitality`, `sector.healthcare` and `sector.consumer`,
-   *  which that act promoted (flags only — no engine, calibration, acceptance or gate artefact moved). */
+  /** `W-R5` opt-in routing, gated per entry. True on all thirteen entries following the successive
+   *  flag-only promotions (lean v3.0.0 certification of 2026-12-24 first, then SS16.685–SS16.694);
+   *  kept per entry so any future revocation is a single-entry flag change. */
   readonly routingEligible: boolean;
 }
 

@@ -39,10 +39,10 @@ never typed by hand, so a typo'd tier name cannot enter the roster.
 4. **Review, then admit.** Spot-check a few staged classifications against your extract
    (the tier names come from `nse-taxonomy-reference.csv` — check your code is in there).
    Copy each staging sector's files over the committed pack directory and commit roster +
-   digests together. **Expected test change:** `identityGovernedFields.test.ts` currently
-   asserts that all pack classifications are still `null`; update that gap assertion in the
-   same commit as the backfill (it exists to keep the gap honest, and it will fail by design
-   once real classifications land). Counts, pins and the taxonomy assertion must stay green.
+   digests together. **Test change:** `identityGovernedFields.test.ts` pins the classified
+   count per pack (consumer 8, technology 4, materials 6, auto 2 — every ASSESSABLE security
+   classified); update those counts in the same commit as any backfill so the pin stays
+   honest. Counts, pins and the taxonomy assertion must stay green.
 5. **Verify.** Load the updated packs (the test suite does this) — every `ASSESSABLE` security
    should now resolve past the industry gate. BSE scrip codes (`bseScripCode` in
    `listing-map.json`) are a separate admission item and are not touched by this tool.

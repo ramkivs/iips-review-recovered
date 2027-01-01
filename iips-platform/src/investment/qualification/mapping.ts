@@ -4004,8 +4004,10 @@ const FIELDS_V3 = {
 
 /**
  * The `v3.0.0` qualification profiles, one per `CERTIFIED_ENGINES_V3` entry. Opt-in like the v2 set: nothing
- * reads them unless `execution/route.ts` selects `3.0.0`, which refuses the nine entries whose registry flags
- * are still off (the lean v3.0.0 certification of 2026-12-24 promoted hospitality, healthcare and consumer).
+ * reads them unless `execution/route.ts` selects `3.0.0`. All thirteen entries are now promoted
+ * (`liveQualificationAllowed: true`, `routingEligible: true` — lean certification of 2026-12-24 first
+ * promoted hospitality, healthcare and consumer; successive flag-only promotions followed), so the
+ * route's flag gate currently admits every entry; a refused entry would still refuse by name.
  */
 export const TRACKED_ENGINE_PROFILES_V3: readonly EngineQualificationProfile[] = Object.freeze(
   CERTIFIED_ENGINES_V3.map((entry) => {
