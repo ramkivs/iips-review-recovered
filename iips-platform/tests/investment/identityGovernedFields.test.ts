@@ -14,7 +14,7 @@
  * structure document (July 2023) is pinned in the pack root and its sha256 asserted here; it defines
  * tiers only and contains no company assignments. The packs' company assignments are operator-supplied
  * and recorded in each roster, and the tests pin them per pack (classified securities: consumer 8,
- * technology 4, materials 6, auto 2 of 6 — every ASSESSABLE security classified; auto's four
+ * technology 4, materials 6, auto 2 of 6, banking 4 of 4 — every ASSESSABLE security classified; auto's four
  * non-assessable securities carry `industryClassification: null` by design).
  */
 import { describe, test } from 'node:test';
@@ -28,7 +28,7 @@ import { resolveIdentity } from '../../src/investment/identity/resolver';
 import type { IdentityInput, IdentitySources } from '../../src/investment/identity/types';
 
 const PACKS_ROOT = resolvePath(__dirname, '../../../evidence/real-issuer/PHASE1-IDENTITY-2026-12-31');
-const SECTORS = ['consumer', 'technology', 'materials', 'auto', 'capital-markets-intake', 'energy-pack', 'insurance-intake', 'telecom-intake', 'utilities-intake'] as const;
+const SECTORS = ['banking','consumer', 'technology', 'materials', 'auto', 'capital-markets-intake', 'energy-pack', 'insurance-intake', 'telecom-intake', 'utilities-intake'] as const;
 
 function packTexts(sector: string): IdentitySourceTexts {
   const dir = resolvePath(PACKS_ROOT, sector);
@@ -77,6 +77,7 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
     technology: { issuers: 4, securities: 4, listings: 8, bse: 4 },
     materials: { issuers: 6, securities: 6, listings: 12, bse: 6 },
     auto: { issuers: 7, securities: 6, listings: 8, bse: 2 },
+	banking: { issuers: 4, securities: 4, listings: 8, bse: 4 },
     'capital-markets-intake': { issuers: 4, securities: 4, listings: 8, bse: 4 },
     'energy-pack': { issuers: 3, securities: 3, listings: 6, bse: 3 },
     'insurance-intake': { issuers: 2, securities: 2, listings: 4, bse: 2 },
@@ -125,7 +126,7 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
       // Industry coverage: operator mapping applied (classificationAsOf vintage 2026-12-31).
       // Every ASSESSABLE security carries a classification; non-assessable rows may stay null.
       const classified = sources.roster.securities.filter((sec) => sec.industryClassification != null).length;
-      const expectedClassified = { consumer: 8, technology: 4, materials: 6, auto: 2, 'capital-markets-intake': 4, 'energy-pack': 3, 'insurance-intake': 2, 'telecom-intake': 3, 'utilities-intake': 3 }[sector]!;
+      const expectedClassified = { banking: 4, consumer: 8, technology: 4, materials: 6, auto: 2, 'capital-markets-intake': 4, 'energy-pack': 3, 'insurance-intake': 2, 'telecom-intake': 3, 'utilities-intake': 3 }[sector]!;
       assert.equal(classified, expectedClassified, `${sector}: classified security count`);
       assert.ok(
         sources.roster.securities.every((sec) => sec.status !== 'ASSESSABLE' || sec.industryClassification != null),

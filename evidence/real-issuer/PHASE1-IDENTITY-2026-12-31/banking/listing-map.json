@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:AUBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "exchange": "NSE",
+      "symbol": "AUBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-BANKING-STAGING-2026-12-25/ingest-input/aubank/roster.json ; MCA CIN verified (IN:CIN:L36911RJ1996PLC011381). NSE CM EQ ISIN INE949L01017 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). Fincare SFB amalgamation effective 2024-04-01 (73,525,352 shares allotted in FY25; pooling-of-interest AS-14), so FY25/FY26 include eFincare SFB whereas FY24 is pre-amalgamation standalone. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:540611:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "exchange": "BSE",
+      "symbol": "540611",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/au-small-finance-bank-limited/aubank/540611 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "540611"
+    },
+    {
+      "listingId": "IN:NSE:HDFCBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "exchange": "NSE",
+      "symbol": "HDFCBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-BANKING-STAGING-2026-12-25/ingest-input/hdfcbank/roster.json ; MCA CIN verified (IN:CIN:L65920MH1994PLC080618; note prior Q2FY27 quarterly PDF typo L66920MH1994PLC080618 documented in P3A-BANKING-PREFLIGHT). NSE CM EQ ISIN INE040A01034 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). FY26 1:1 bonus issue allotted 2025-08-28 (7,677,039,761 bonus shares, Note 18(1) p.377); FY26 EPS/shares reflect post-bonus basis; FY25/FY24 as-filed EPS/shares reflect pre-bonus basis matching FY-end Bhavcopy closes (FY26 AR retrospectively restates FY25 EPS to 44.15/43.95). ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:500180:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "exchange": "BSE",
+      "symbol": "500180",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/hdfc-bank-ltd/hdfcbank/500180 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500180"
+    },
+    {
+      "listingId": "IN:NSE:ICICIBANK:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "exchange": "NSE",
+      "symbol": "ICICIBANK",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-BANKING-STAGING-2026-12-25/ingest-input/icicibank/roster.json ; MCA CIN verified (IN:CIN:L65190GJ1994PLC021012). NSE CM EQ ISIN INE090A01021 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). Standalone BR Act / RBI IGAAP accounts; Schedule 1 includes Rs 2,119k forfeited equity shares. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:532174:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "exchange": "BSE",
+      "symbol": "532174",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/icici-bank-ltd/icicibank/532174/corp-information ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532174"
+    },
+    {
+      "listingId": "IN:NSE:SBIN:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "exchange": "NSE",
+      "symbol": "SBIN",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-BANKING-STAGING-2026-12-25/ingest-input/sbin/roster.json ; Statutory banking corporation constituted under the State Bank of India Act, 1955 (no MCA CIN; canonical keyBasis EQUITY_ISIN IN:EQISIN:INE062A01020). NSE CM EQ ISIN INE062A01020 verified across 5 Bhavcopy files (2024-03-28 to 2026-12-24). FY26 QIP allotted 305,997,552 equity shares on 2025-07-21 (Rs 25,000 Cr). ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:500112:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "exchange": "BSE",
+      "symbol": "500112",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/state-bank-of-india/SBIN/500112 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500112"
+    }
+  ]
+}

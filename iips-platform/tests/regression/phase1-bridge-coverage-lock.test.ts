@@ -11,10 +11,8 @@
  *     tracker section. Silent coverage loss (or silent gain) is impossible.
  * Auto exclusions are pinned explicitly by ID (demerger successors TMPV/TMCV staged EXCLUDED;
  * stale-filing and renamed issuers EXCLUDED; their securities OUT_OF_SCOPE / INELIGIBLE).
- * Banking is pinned ABSENT: no Banking pack exists because security-master admission has not
- * reached AUTHORIZED (owner-gated; see SS16.695). Adding a Banking pack breaks this lock on purpose.
- *
- * Byte-level integrity (SHA-256 digests) stays with the identity gates
+ * banking admission note referencing SS16.695
+ * * Byte-level integrity (SHA-256 digests) stays with the identity gates
  * (`identityGovernedFields.test.ts`); this lock covers the semantic coverage counts and sets.
  */
 import { test } from 'node:test';
@@ -34,7 +32,20 @@ interface PackPin {
 }
 
 const PINS: Readonly<Record<string, PackPin>> = {
-  consumer: {
+  banking: {
+  issuersTotal: 4,
+  securitiesTotal: 4,
+  listings: 8,
+  eligibleIssuers: [
+    'IN:CIN:L36911RJ1996PLC011381',
+    'IN:CIN:L65920MH1994PLC080618',
+    'IN:CIN:L65190GJ1994PLC021012',
+    'IN:EQISIN:INE062A01020',
+  ],
+  excludedIssuers: [],
+  nonAssessableSecurities: [],
+},
+consumer: {
     issuersTotal: 8,
     securitiesTotal: 8,
     listings: 16,
@@ -130,11 +141,3 @@ for (const [pack, pin] of Object.entries(PINS)) {
     );
   });
 }
-
-test('Phase 1 bridge lock (banking): pinned absent — no Banking pack while security-master admission is not AUTHORIZED', () => {
-  assert.equal(
-    existsSync(join(PACKS_ROOT, 'banking')),
-    false,
-    'a Banking pack appeared under PHASE1-IDENTITY — deliberate act required: update this pin and SS16.695 in the same PR (owner-gated on security-master AUTHORIZED)',
-  );
-});

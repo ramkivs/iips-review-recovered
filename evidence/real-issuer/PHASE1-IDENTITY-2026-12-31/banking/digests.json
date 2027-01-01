@@ -1,0 +1,27 @@
+{
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "banking",
+    "baseMainCommit":  "cdf02d51",
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "3afff203310c4b9c7ff9c8e6e15b28a3337c4c1aa7997393809e40c3eb317b19",
+                                               "bytes":  3661
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "0c7b4cc65da7f31c245174e3183fecb992a01998d230846b231e9dddc6c6b8b6",
+                                           "bytes":  5779
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       }
+}

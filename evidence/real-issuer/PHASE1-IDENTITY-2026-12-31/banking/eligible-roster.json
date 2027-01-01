@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY banking-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "legalName": "AU Small Finance Bank Limited",
+      "cin": "L36911RJ1996PLC011381",
+      "equityIsin": "INE949L01017",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "sfb",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "legalName": "HDFC Bank Limited",
+      "cin": "L65920MH1994PLC080618",
+      "equityIsin": "INE040A01034",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "legalName": "ICICI Bank Limited",
+      "cin": "L65190GJ1994PLC021012",
+      "equityIsin": "INE090A01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Banking",
+      "subSegment": "private-bank",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "legalName": "State Bank of India",
+      "cin": null,
+      "equityIsin": "INE062A01020",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Banking",
+      "subSegment": "psu-bank",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE949L01017",
+      "issuerId": "IN:CIN:L36911RJ1996PLC011381",
+      "isin": "INE949L01017",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Banks",
+        "basicIndustry": "Other Bank"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE040A01034",
+      "issuerId": "IN:CIN:L65920MH1994PLC080618",
+      "isin": "INE040A01034",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Banks",
+        "basicIndustry": "Private Sector Bank"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE090A01021",
+      "issuerId": "IN:CIN:L65190GJ1994PLC021012",
+      "isin": "INE090A01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Banks",
+        "basicIndustry": "Private Sector Bank"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE062A01020",
+      "issuerId": "IN:EQISIN:INE062A01020",
+      "isin": "INE062A01020",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Banks",
+        "basicIndustry": "Public Sector Bank"
+      }
+    }
+  ]
+}
