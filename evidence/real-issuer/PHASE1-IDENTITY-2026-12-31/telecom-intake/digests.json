@@ -1,0 +1,35 @@
+{
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "3382deb0f0fa45da8eb4b9820f8ab8bbaba2fcfb13dea3ae7f03acf366500138",
+                                               "bytes":  2908
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "dd62ed0f91fba3d4e998c77c91e69141c9eb342f6d8ab6bf62fa6069d85d8715",
+                                           "bytes":  3702
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "telecom",
+    "industryClassification":  {
+                                   "appliedFrom":  "H:\\IIPS\\staging\\cleaned-sectors-industry-mapping-v2.csv",
+                                   "taxonomyReference":  "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+                                   "classified":  3,
+                                   "of":  3
+                               },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       },
+    "bseListings":  {
+                        "totalBseListings":  3
+                    }
+}

@@ -1,0 +1,35 @@
+{
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "7b3eca8c1972f68319f08ab061cef121f0cf941e75ffd4f15f9f27be78f9677b",
+                                               "bytes":  2857
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "fbeda5ed54079bb961cc54d8265147b64df86fae8293c74cf673075f920a5ee7",
+                                           "bytes":  3153
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "energy",
+    "industryClassification":  {
+                                   "appliedFrom":  "H:\\IIPS\\staging\\cleaned-sectors-industry-mapping-v2.csv",
+                                   "taxonomyReference":  "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+                                   "classified":  3,
+                                   "of":  3
+                               },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       },
+    "bseListings":  {
+                        "totalBseListings":  3
+                    }
+}

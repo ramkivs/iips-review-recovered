@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:OIL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE274J01014",
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "exchange": "NSE",
+      "symbol": "OIL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2009-09-30",
+      "effectiveTo": null,
+      "sourceRef": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    },
+    {
+      "listingId": "IN:BSE:533106:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE274J01014",
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "exchange": "BSE",
+      "symbol": "533106",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2009-09-30",
+      "effectiveTo": null,
+      "sourceRef": "code and group: https://bseindia.com/stock-share-price/x/y/533106 ; listing date (secondary source): https://chittorgarh.com/ipo/oil_india_ipo/201 ; BSE group A",
+      "bseScripCode": "533106"
+    },
+    {
+      "listingId": "IN:NSE:IOC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE242A01010",
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "exchange": "NSE",
+      "symbol": "IOC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "1996-07-24",
+      "effectiveTo": null,
+      "sourceRef": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    },
+    {
+      "listingId": "IN:BSE:530965:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE242A01010",
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "exchange": "BSE",
+      "symbol": "530965",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code and group: https://bseindia.com/stock-share-price/indian-oil-corporation-ltd/ioc/530965/disclosures-sast ; BSE listing date not verified ; BSE group A ; bseEffectiveFrom is a staging anchor, not a listing date; BSE active status on that date not checked",
+      "bseScripCode": "530965"
+    },
+    {
+      "listingId": "IN:NSE:ONGC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE213A01029",
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "exchange": "NSE",
+      "symbol": "ONGC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "1995-07-19",
+      "effectiveTo": null,
+      "sourceRef": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+    },
+    {
+      "listingId": "IN:BSE:500312:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE213A01029",
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "exchange": "BSE",
+      "symbol": "500312",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code and group: https://bseindia.com/stock-share-price/oil-natural-gas-corpn-ltd/ONGC/500312 ; BSE listing date not verified ; BSE group A ; bseEffectiveFrom is a staging anchor, not a listing date; BSE active status on that date not checked",
+      "bseScripCode": "500312"
+    }
+  ]
+}

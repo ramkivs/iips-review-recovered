@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:BHARTIARTL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE397D01024",
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "exchange": "NSE",
+      "symbol": "BHARTIARTL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TELECOM-STAGING-2026-12-25/ingest-input/bhartiartl/roster.json ; MCA CIN verified (IN:CIN:L74899HR1995PLC095967); NSE CM EQ ISIN verified across 6 Bhavcopy files (2022-03-31 to 2026-12-24). ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:532454:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE397D01024",
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "exchange": "BSE",
+      "symbol": "532454",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/bharti-airtel-ltd/bhartiartl/532454/corp-information ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532454"
+    },
+    {
+      "listingId": "IN:NSE:IDEA:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE669E01016",
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "exchange": "NSE",
+      "symbol": "IDEA",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TELECOM-STAGING-2026-12-25/ingest-input/idea/roster.json ; MCA CIN verified (IN:CIN:L32100GJ1996PLC030976); NSE CM EQ ISIN verified across 6 Bhavcopy files (2022-03-31 to 2026-12-24). ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:532822:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE669E01016",
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "exchange": "BSE",
+      "symbol": "532822",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/vodafone-idea-ltd/idea/532822 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532822"
+    },
+    {
+      "listingId": "IN:NSE:TATACOMM:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE151A01013",
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "exchange": "NSE",
+      "symbol": "TATACOMM",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TELECOM-STAGING-2026-12-25/ingest-input/tatacomm/roster.json ; MCA CIN verified (IN:CIN:L64200MH1986PLC039266); NSE CM EQ ISIN verified across 6 Bhavcopy files (2022-03-31 to 2026-12-24). ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:500483:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE151A01013",
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "exchange": "BSE",
+      "symbol": "500483",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from secondary site page address, ISIN not checked on page: https://simplywall.st/stocks/in/telecom/bse-500483/tata-communications-shares ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500483"
+    }
+  ]
+}

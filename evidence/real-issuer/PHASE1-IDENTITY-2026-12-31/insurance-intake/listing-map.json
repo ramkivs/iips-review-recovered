@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:ICICIGI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE765G01017",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
+      "exchange": "NSE",
+      "symbol": "ICICIGI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-INSURANCE-STAGING-2026-12-25/ingest-input/icicigi/roster.json ; no identity note"
+    },
+    {
+      "listingId": "IN:BSE:540716:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE765G01017",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
+      "exchange": "BSE",
+      "symbol": "540716",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/icici-lombard-general-insurance-company-ltd/ICICIGI/540716 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "540716"
+    },
+    {
+      "listingId": "IN:NSE:LICI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "exchange": "NSE",
+      "symbol": "LICI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-INSURANCE-STAGING-2026-12-25/ingest-input/lici/roster.json ; no identity note"
+    },
+    {
+      "listingId": "IN:BSE:543526:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "exchange": "BSE",
+      "symbol": "543526",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/life-insurance-corporation-of-india/lici/543526 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "543526"
+    }
+  ]
+}

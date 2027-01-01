@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:CESC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE486A01021",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
+      "exchange": "NSE",
+      "symbol": "CESC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/cesc/roster.json ; no identity note"
+    },
+    {
+      "listingId": "IN:BSE:500084:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE486A01021",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
+      "exchange": "BSE",
+      "symbol": "500084",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/cesc-ltd/cesc/500084 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500084"
+    },
+    {
+      "listingId": "IN:NSE:JSWENERGY:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE121E01018",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
+      "exchange": "NSE",
+      "symbol": "JSWENERGY",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/jswenergy/roster.json ; no identity note"
+    },
+    {
+      "listingId": "IN:BSE:533148:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE121E01018",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
+      "exchange": "BSE",
+      "symbol": "533148",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/jsw-energy-ltd/jswenergy/533148 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "533148"
+    },
+    {
+      "listingId": "IN:NSE:TORNTPOWER:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE813H01021",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
+      "exchange": "NSE",
+      "symbol": "TORNTPOWER",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/utilities/torntpower/roster.json ; no identity note"
+    },
+    {
+      "listingId": "IN:BSE:532779:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE813H01021",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
+      "exchange": "BSE",
+      "symbol": "532779",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/torrent-power-ltd/torntpower/532779/brsr ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532779"
+    }
+  ]
+}

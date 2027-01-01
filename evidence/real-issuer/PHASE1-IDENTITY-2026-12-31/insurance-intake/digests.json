@@ -1,0 +1,35 @@
+{
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "81716b1dfa63d23e22d97c5af232147bcc53800a54cfade21a948d038358bff5",
+                                               "bytes":  1943
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "c64d407631e81faf17d6b76690c29d8835e873733c086f336c228461ce9ef4ef",
+                                           "bytes":  2171
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "insurance",
+    "industryClassification":  {
+                                   "appliedFrom":  "H:\\IIPS\\staging\\cleaned-sectors-industry-mapping-v2.csv",
+                                   "taxonomyReference":  "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+                                   "classified":  2,
+                                   "of":  2
+                               },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       },
+    "bseListings":  {
+                        "totalBseListings":  2
+                    }
+}

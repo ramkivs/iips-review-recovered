@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY energy-roster-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "legalName": "Oil India Limited",
+      "cin": "L11101AS1959GOI001148",
+      "equityIsin": "INE274J01014",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "upstream",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "legalName": "Indian Oil Corporation Limited",
+      "cin": "L23201MH1959GOI011388",
+      "equityIsin": "INE242A01010",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "downstream",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "legalName": "Oil and Natural Gas Corporation Limited",
+      "cin": "L74899DL1993GOI054155",
+      "equityIsin": "INE213A01029",
+      "issuerKeyBasis": "CIN",
+      "sector": "Energy",
+      "subSegment": "upstream",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE274J01014",
+      "issuerId": "IN:CIN:L11101AS1959GOI001148",
+      "isin": "INE274J01014",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-02-28",
+        "macroEconomy": "Energy",
+        "sector": "Oil, Gas & Consumable Fuels",
+        "industry": "Oil",
+        "basicIndustry": "Oil Exploration & Production"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE242A01010",
+      "issuerId": "IN:CIN:L23201MH1959GOI011388",
+      "isin": "INE242A01010",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-07-10",
+        "macroEconomy": "Energy",
+        "sector": "Oil, Gas & Consumable Fuels",
+        "industry": "Petroleum Products",
+        "basicIndustry": "Refineries & Marketing"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE213A01029",
+      "issuerId": "IN:CIN:L74899DL1993GOI054155",
+      "isin": "INE213A01029",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-07-10",
+        "macroEconomy": "Energy",
+        "sector": "Oil, Gas & Consumable Fuels",
+        "industry": "Oil",
+        "basicIndustry": "Oil Exploration & Production"
+      }
+    }
+  ]
+}

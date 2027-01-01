@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY insurance-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
+      "legalName": "ICICI Lombard General Insurance Company Limited",
+      "cin": "L67200MH2000PLC129408",
+      "equityIsin": "INE765G01017",
+      "issuerKeyBasis": "CIN",
+      "sector": "Insurance",
+      "subSegment": "general",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "legalName": "Life Insurance Corporation of India",
+      "cin": null,
+      "equityIsin": "INE0J1Y01017",
+      "issuerKeyBasis": "EQUITY_ISIN",
+      "sector": "Insurance",
+      "subSegment": "life",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE765G01017",
+      "issuerId": "IN:CIN:L67200MH2000PLC129408",
+      "isin": "INE765G01017",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-04-28",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Insurance",
+        "basicIndustry": "General Insurance"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE0J1Y01017",
+      "issuerId": "IN:EQISIN:INE0J1Y01017",
+      "isin": "INE0J1Y01017",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-07-14",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Insurance",
+        "basicIndustry": "Life Insurance"
+      }
+    }
+  ]
+}

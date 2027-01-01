@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY telecom-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "legalName": "Bharti Airtel Limited",
+      "cin": "L74899HR1995PLC095967",
+      "equityIsin": "INE397D01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Telecom",
+      "subSegment": "telecom_operator",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "legalName": "Vodafone Idea Limited",
+      "cin": "L32100GJ1996PLC030976",
+      "equityIsin": "INE669E01016",
+      "issuerKeyBasis": "CIN",
+      "sector": "Telecom",
+      "subSegment": "telecom_operator",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "legalName": "Tata Communications Limited",
+      "cin": "L64200MH1986PLC039266",
+      "equityIsin": "INE151A01013",
+      "issuerKeyBasis": "CIN",
+      "sector": "Telecom",
+      "subSegment": "enterprise_telecom",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE397D01024",
+      "issuerId": "IN:CIN:L74899HR1995PLC095967",
+      "isin": "INE397D01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-04-25",
+        "macroEconomy": "Telecommunication",
+        "sector": "Telecommunication",
+        "industry": "Telecom-Services",
+        "basicIndustry": "Telecom-Cellular & Fixed line services"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE669E01016",
+      "issuerId": "IN:CIN:L32100GJ1996PLC030976",
+      "isin": "INE669E01016",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-03-28",
+        "macroEconomy": "Telecommunication",
+        "sector": "Telecommunication",
+        "industry": "Telecom-Services",
+        "basicIndustry": "Telecom-Cellular & Fixed line services"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE151A01013",
+      "issuerId": "IN:CIN:L64200MH1986PLC039266",
+      "isin": "INE151A01013",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Telecommunication",
+        "sector": "Telecommunication",
+        "industry": "Telecom-Services",
+        "basicIndustry": "Other Telecom Services"
+      }
+    }
+  ]
+}

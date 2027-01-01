@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "entries": [
+    {
+      "listingId": "IN:NSE:ANGELONE:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE732I01021",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
+      "exchange": "NSE",
+      "symbol": "ANGELONE",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/angelone/roster.json ; MCA CIN verified (ANGELONE_FY26.pdf ToUnicode CMap stream scan 106 hits). Listed NSE CM EQ ISIN INE732I01021 verified across Bhavcopy files. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:543235:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE732I01021",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
+      "exchange": "BSE",
+      "symbol": "543235",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://www.bseindia.com/stock-share-price/angel-one-ltd/angelone/543235/corp-announcements ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "543235"
+    },
+    {
+      "listingId": "IN:NSE:HDFCAMC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE127D01025",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
+      "exchange": "NSE",
+      "symbol": "HDFCAMC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/hdfcamc/roster.json ; MCA CIN verified (HDFCAMC_AR_2024_2025.pdf TJ-joined FlateDecode stream scan 2 hits). Listed NSE CM EQ ISIN INE127D01025 verified across Bhavcopy files. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:541729:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE127D01025",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
+      "exchange": "BSE",
+      "symbol": "541729",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://www.bseindia.com/stock-share-price/hdfc-asset-management-company-ltd/HDFCAMC/541729/ ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "541729"
+    },
+    {
+      "listingId": "IN:NSE:MOTILALOFS:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE338I01027",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
+      "exchange": "NSE",
+      "symbol": "MOTILALOFS",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/motilalofs/roster.json ; MCA CIN verified (MOTILALOFS_FY26.pdf FlateDecode stream scan 4 hits). Listed NSE CM EQ ISIN INE338I01027 verified across Bhavcopy files. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:532892:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE338I01027",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
+      "exchange": "BSE",
+      "symbol": "532892",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/motilal-oswal-financial-services-ltd/MOTILALOFS/532892 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532892"
+    },
+    {
+      "listingId": "IN:NSE:NUVAMA:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE531F01023",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
+      "exchange": "NSE",
+      "symbol": "NUVAMA",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "P3B-UTL-CM-MAT-STAGING-2026-12-25/ingest-input/capital-markets/nuvama/roster.json ; MCA CIN verified (Nuvama-Annual-Report-FY-24-25-1.pdf (1 hit) + SEAnnualReport.pdf FY26 (4 hits) TJ-joined FlateDecode scan). Listed NSE CM EQ ISIN INE531F01023 verified across Bhavcopy files. ; nseEffectiveFrom is a staging anchor, not a listing date"
+    },
+    {
+      "listingId": "IN:BSE:543988:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE531F01023",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
+      "exchange": "BSE",
+      "symbol": "543988",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from BSE page address in search results, ISIN not checked on page: https://bseindia.com/stock-share-price/nuvama-wealth-management-ltd/nuvama/543988 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "543988"
+    }
+  ]
+}

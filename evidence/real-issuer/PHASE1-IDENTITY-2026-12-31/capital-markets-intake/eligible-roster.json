@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY capital-markets-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
+      "legalName": "Angel One Limited",
+      "cin": "L67120MH1996PLC101709",
+      "equityIsin": "INE732I01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "brokerage",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
+      "legalName": "HDFC Asset Management Company Limited",
+      "cin": "L65991MH1999PLC123027",
+      "equityIsin": "INE127D01025",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "asset-management",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
+      "legalName": "Motilal Oswal Financial Services Limited",
+      "cin": "L67190MH2005PLC153397",
+      "equityIsin": "INE338I01027",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "brokerage",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
+      "legalName": "Nuvama Wealth Management Limited",
+      "cin": "L67110MH1993PLC344634",
+      "equityIsin": "INE531F01023",
+      "issuerKeyBasis": "CIN",
+      "sector": "Capital Markets",
+      "subSegment": "wealth-management",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE732I01021",
+      "issuerId": "IN:CIN:L67120MH1996PLC101709",
+      "isin": "INE732I01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Capital Markets",
+        "basicIndustry": "Stockbroking & Allied"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE127D01025",
+      "issuerId": "IN:CIN:L65991MH1999PLC123027",
+      "isin": "INE127D01025",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Capital Markets",
+        "basicIndustry": "Asset Management Company"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE338I01027",
+      "issuerId": "IN:CIN:L67190MH2005PLC153397",
+      "isin": "INE338I01027",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-04-23",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Capital Markets",
+        "basicIndustry": "Stockbroking & Allied"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE531F01023",
+      "issuerId": "IN:CIN:L67110MH1993PLC344634",
+      "isin": "INE531F01023",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Financial Services",
+        "sector": "Financial Services",
+        "industry": "Capital Markets",
+        "basicIndustry": "Other Capital Market related Services"
+      }
+    }
+  ]
+}

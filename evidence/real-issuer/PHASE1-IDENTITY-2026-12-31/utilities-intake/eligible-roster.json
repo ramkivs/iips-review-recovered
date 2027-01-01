@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+  "rosterLabel": "PHASE1-IDENTITY utilities-intake 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
+      "legalName": "CESC Limited",
+      "cin": "L31901WB1978PLC031411",
+      "equityIsin": "INE486A01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Utilities",
+      "subSegment": "regulated-discom",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
+      "legalName": "JSW Energy Limited",
+      "cin": "L74999MH1994PLC077041",
+      "equityIsin": "INE121E01018",
+      "issuerKeyBasis": "CIN",
+      "sector": "Utilities",
+      "subSegment": "merchant-ipp",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
+      "legalName": "Torrent Power Limited",
+      "cin": "L31200GJ2004PLC044068",
+      "equityIsin": "INE813H01021",
+      "issuerKeyBasis": "CIN",
+      "sector": "Utilities",
+      "subSegment": "regulated-discom",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE486A01021",
+      "issuerId": "IN:CIN:L31901WB1978PLC031411",
+      "isin": "INE486A01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-04-24",
+        "macroEconomy": "Utilities",
+        "sector": "Power",
+        "industry": "Power",
+        "basicIndustry": "Integrated Power Utilities"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE121E01018",
+      "issuerId": "IN:CIN:L74999MH1994PLC077041",
+      "isin": "INE121E01018",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2025-04-16",
+        "macroEconomy": "Utilities",
+        "sector": "Power",
+        "industry": "Power",
+        "basicIndustry": "Power Generation"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE813H01021",
+      "issuerId": "IN:CIN:L31200GJ2004PLC044068",
+      "isin": "INE813H01021",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Utilities",
+        "sector": "Power",
+        "industry": "Power",
+        "basicIndustry": "Integrated Power Utilities"
+      }
+    }
+  ]
+}

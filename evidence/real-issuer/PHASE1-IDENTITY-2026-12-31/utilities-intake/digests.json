@@ -1,0 +1,35 @@
+{
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "082a61c61c6b0ba2d6f8cc41d72643c4deae3ca22edb0f9aa6d9850c53b0cd46",
+                                               "bytes":  2769
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "c9812868b839b04be51a58231b3733332333fb810521b7dd2b64e32fd4481d78",
+                                           "bytes":  3222
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "utilities",
+    "industryClassification":  {
+                                   "appliedFrom":  "H:\\IIPS\\staging\\cleaned-sectors-industry-mapping-v2.csv",
+                                   "taxonomyReference":  "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+                                   "classified":  3,
+                                   "of":  3
+                               },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       },
+    "bseListings":  {
+                        "totalBseListings":  3
+                    }
+}
