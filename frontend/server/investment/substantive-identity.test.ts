@@ -63,31 +63,38 @@ const disposition = buildPayload({
  *
  * The labels follow the decision's own table, not convenience: C2/C3 are the SAME DAY and NEXT DAY re-runs of C1
  * (identical substantive digest), and C4 is an EARLIER clock that falls inside the freshness window, which makes
- * the assessment *fresh* and therefore produces a different substantive digest (`fd9589e4…`). Treating C4 as
+ * the assessment *fresh* and therefore produces a different substantive digest (`b971732f…`). Treating C4 as
  * "another clock" would have hidden the very distinction the decision draws.
+ *
+ * Phase-1 governed-field re-pin: the synthetic M1 roster now carries a verified
+ * industryClassification (the resolver refuses ASSESSABLE securities without one since the
+ * governed-field gate), so the identity input digest — and with it every assessment/input
+ * vector here and in CURRENT/POST_DISCLOSURE/POST_IX/POST_L042 — moved once. The undo-chain
+ * relationships proved below are unchanged; only the fixture's identity bytes moved.
  */
 const REFERENCE = Object.freeze({
   /** C1 — the baseline M1 assessment. */
-  assessment: '08ea8d4ae1732b5a23de17017aad07cd006ba4d8dcf9f4abc032d016ee3f10e1',
+  assessment: 'b4b6fab9beb3eff74d98892dcc2201561aa50d6b46a803fc021e56315d2b8b34',
   /** C2 — same day, +6h: identical substantive digest, different bytes. */
-  assessmentSameDay: '08ea8d4ae1732b5a23de17017aad07cd006ba4d8dcf9f4abc032d016ee3f10e1',
+  assessmentSameDay: 'b4b6fab9beb3eff74d98892dcc2201561aa50d6b46a803fc021e56315d2b8b34',
   /** C3 — next day: still identical substantively, despite `stalenessDays` moving. */
-  assessmentNextDay: '08ea8d4ae1732b5a23de17017aad07cd006ba4d8dcf9f4abc032d016ee3f10e1',
+  assessmentNextDay: 'b4b6fab9beb3eff74d98892dcc2201561aa50d6b46a803fc021e56315d2b8b34',
   /** C4 — an earlier clock INSIDE the freshness window: fresh statements, different substantive digest. */
-  assessmentInsideWindow: 'fd9589e43b33aa07a38f0c0f0a144d1450519b586d17810b64453bcba7b6816c',
+  assessmentInsideWindow: 'b971732f74f67a5ffa4dada3977388b756163801fd95e55a80b10152bfd20199',
   /** C5 — the dataset-v2 assessment: same shapes, different numbers. */
-  assessmentV2: '34240407c627d631e2166d0ce4c209d7ee119a17e9593d3b62cc54afdf1a5346',
-  assessmentInput: 'bea2c9b878f339ea87bef259cac6ae6f816dfbd181b28d910add354d1d384460',
-  assessmentInputV2: 'e2f4af330b5c9e8b25ee72323ac31f44562825df14495536c5ed83996f843039',
+  assessmentV2: '8b4d773e47ed2ec1f4b05b67bd763dd1f85ff84ad2d7c9965c41d76b7b4a52ae',
+  assessmentInput: 'c01de80a1f1c91f96766b60633e9dba922da3cbeeed54c712cf7fe633b5127c8',
+  assessmentInputV2: 'b135ab4e4aefb0a184a74cd92a445b21eb29d886a41331a2b9b00c567be717ee',
   disposition: '5827369fb952c65270dfb0b8b79862ae1ca327a0cae827d04439ac3a471ed5d1',
-  dispositionInput: 'ce61a6a4c70e9a7dd4a4a75b1df8c3c7451810ce55bd0044e98eb80837ae280c',
+  dispositionInput: 'bcb730ea73b2d7b5d28678717188fb36b2338dcdbfbe3609dbc38559947bee54',
 });
 
 /**
  * D-3 moved three of those five, and nothing else.
  *
- * `REFERENCE` above stays exactly as the decision published it: it is true of the payload it measured, and a
- * reader comparing the record to this file should still find the record reproduced. What changed is the payload,
+ * `REFERENCE` above stayed exactly as the decision published it until the Phase-1 re-pin noted
+ * there; it remains true of the payload shape it measured, and a reader comparing the record
+ * to this file should still find the record's shape reproduced. What changed is the payload,
  * not the projection — D-3 adds `risk.evaluation` (a semantic member, so it belongs INSIDE identity by E-2) and
  * changes the risk aggregate's reason from `POLICY_INPUTS_UNAVAILABLE` to `NO_RISK_FACTOR_IDENTIFIED` on these
  * fixtures, because every applicable dimension was evaluated and passed.
@@ -99,11 +106,11 @@ const REFERENCE = Object.freeze({
  */
 const CURRENT = Object.freeze({
   /** C1/C2/C3 after D-3 — same values as each other, as before. */
-  assessment: '6d29501048a1095584c8327cd4804e9d9684f83d53b1196b20e5f2010bfdbb80',
+  assessment: 'e5f65dc6f3b3302a500a124f11ed75a3f6a8d8f2c60de33f78c2ef3ddb327f31',
   /** C4 after D-3. */
-  assessmentInsideWindow: '19a08af33f603315f58b5af226ed786dbcc0b5838e52c9ca99f8845226927370',
+  assessmentInsideWindow: '153f395c98fe6185b83017ec21e287ac662209fce4b0a48dc63b89f1cd73afd9',
   /** C5 after D-3. */
-  assessmentV2: '0032be68e2de75f94a54430593ecc16112c5b7115525ce04e94fd94703a982f8',
+  assessmentV2: 'e2fde77a3447040e4668f7e8dc8d75de2f80a6dda6639bd2ba7ee0c0b427ce28',
 });
 
 /** The risk block as every pre-D-3 artifact carries it: no `evaluation`, and the reason it used then. */
@@ -314,9 +321,9 @@ describe('D-3 — stored history is not reinterpreted by the new risk block', ()
  * tests reconstruct, so a reader can still find both earlier layers reproduced byte for byte.
  */
 const POST_DISCLOSURE = Object.freeze({
-  C1: '33c02caa98219de531e6cc5206830020fab3b56ce1559fc079290145d6f8818c',
-  C4: 'df2cacd8978dba5b09f0649604a35ada47dfa604aa5f229d070e85b9f914dd08',
-  C5: '7e4251bc9d488e2240b7ce7d2299a338bc5db15bd73f08e0ad60a95524cd6cac',
+  C1: '6658f545ad6fe2e8920c9471595ebc038e0e78fde4fbb240404266207f3e4f8a',
+  C4: '69bc743fdb2e3cee1536d4a6210ad77a3152f5f9727ec916eaba8c4d4f4d98ca',
+  C5: 'f4743258ee0456b9b0d0fab24fb204aaf4e8c342b2224609a2e64888ad5ddfcf',
 });
 
 /**
@@ -332,9 +339,9 @@ const POST_DISCLOSURE = Object.freeze({
  * `undoDisclosure(undoIX(…))` → `CURRENT`, `undoIX(…)` → `POST_DISCLOSURE`, and the live payload → `POST_IX`.
  */
 const POST_IX = Object.freeze({
-  C1: 'c010909145475703b5cf2b2bf8495fb18c8427a6ab2969beb69bc4a0705a6dab',
-  C4: '6d1838e4392baa98617cd57ef4071ed081dc18a4e9570678e3b6d76f1ec4bb00',
-  C5: 'abe6c02fbd56361648b7dd384873de97058ce1bd399b6c3dd8f73a32dd825a06',
+  C1: '39efeae20ebb307fe0f4bb25e0e09d202a892d82f70c0e74e9854acdd2702146',
+  C4: '7165eaab7e63209d1a03ad3d236407cee9c49970d30f1b26c277a3ef2ddf8f03',
+  C5: '45b7668e03b81f754e9c76a73e8bfc79dddcc46e68937dfca731e80a038c92c1',
   disposition: '85a64c7d665868adf49adfca02e138059bb3685741aec3061df61060a909e5a5',
 });
 
@@ -346,14 +353,15 @@ const POST_IX = Object.freeze({
  * Only assessments that publish an enterprise-value method move, and only in that string.
  *
  * The disposition digest does not move: it renders confidence and the cited substantive digest, not the method
- * labels. `REFERENCE`, `CURRENT`, `POST_DISCLOSURE` and `POST_IX` stay exactly as published, and
+ * labels. `REFERENCE`, `CURRENT`, `POST_DISCLOSURE` and `POST_IX` stay exactly as published (the Phase-1
+ * fixture re-pin moved every layer once, uniformly), and
  * `undoL042Basis(…)` reproduces each of them from the live payload — the layered proof the L-014 decision requires
  * of any payload evolution.
  */
 const POST_L042 = Object.freeze({
-  C1: '960bf5d2d03fac4e459c8dde2a6c07611011a7ec3eb6e54b9e7c30bd1eda9925',
-  C4: 'f32a3b8b211e57a5a03a7a89d014b61a2bc9ee686f49fbe10cfbcca3aa145d1b',
-  C5: 'd5079d589eed42598960afcbacf69fb39402d47f2fce0a799fe23caef50cc435',
+  C1: '78c3e8099367214d3d32da28c077d8ce017649b5bfb2687944528de61300d4bf',
+  C4: '875569e9b941432ff93f19d92539b71778730fd4369e063099b1d742ff64504d',
+  C5: '8929c4c1d952056fe2a07871e007150edc2d33b3c2949f8c9e30414407cf469a',
   disposition: '85a64c7d665868adf49adfca02e138059bb3685741aec3061df61060a909e5a5',
 });
 

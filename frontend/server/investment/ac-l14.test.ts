@@ -8,7 +8,8 @@
  * WHY A SEPARATE FILE. The decision's §8.2 criteria are the contract; the other IID-5 suites are organised by
  * module (identity grammar, comparison, store). Mapping criterion → test name is what makes the matrix auditable,
  * so each test below names its criterion and asserts the decision's OWN published digits where it publishes them
- * (`08ea8d4a…`, `fd9589e4…`, `34240407…`, `5827369f…`), not values read back from the implementation.
+ * (`08ea8d4a…`, `fd9589e4…`, `34240407…`, `5827369f…`), not values read back from the implementation. (C1/C4/C5 below were re-pinned once for the
+ * Phase-1 governed-field fixture change — see REF.)
  *
  * @vitest-environment node
  */
@@ -45,8 +46,10 @@ const DISPOSITION = 'investment.holding-disposition';
  * The assessment substantive digests, written as constants on purpose: see the file header.
  *
  * These are the L-014 §5 vectors as D-3 leaves them. The decision's own published values (`08ea8d4a…`, `fd9589e4…`,
- * `34240407…`) are unchanged for the payloads it measured and are asserted, byte for byte, in
- * `substantive-identity.test.ts` against a reconstruction of the pre-D-3 risk block. They moved here because the
+ * `34240407…`) are unchanged for the payloads they measured; `substantive-identity.test.ts`
+ * reproduced them byte for byte until the Phase-1 governed-field fixture change (a verified
+ * classification on the synthetic M1 roster) moved every layer's input digest once — see the
+ * re-pin note there. These three moved with it, and only these three. They moved here because the
  * payload gained a semantic member — `risk.evaluation` — and with it a different aggregate reason; the projection,
  * the exclusion list, the canonicalisation and the hash are untouched, and the disposition digest below does not
  * move at all.
@@ -60,19 +63,19 @@ const REF = Object.freeze({
    * `confidence.combined` and `confidence.caps` follow it, `associatesJVReview` publishes the 180-day control, and
    * the associates note on each enterprise-derived per-share observation says which payload it came from. Every
    * earlier layer is still reproduced byte for byte in `substantive-identity.test.ts`: the decision's published
-   * values (`08ea8d4a…`, `fd9589e4…`, `34240407…`) through `preD3(undoDisclosure(undoIX(undoL042Basis(...))))`, the
-   * post-D-3 values (`6d295010…`, `19a08af3…`, `0032be68…`) through `undoDisclosure(undoIX(undoL042Basis(...)))`,
-   * the post-disclosure values (`33c02caa…`, `df2cacd8…`, `7e4251bc…`) through `undoIX(undoL042Basis(...))`, and the
-   * post-IX values (`c0109091…`, `6d1838e4…`, `abe6c02f…`) through `undoL042Basis(...)`.
+   * values (`b4b6fab9…`, `b971732f…`, `8b4d773e…`) through `preD3(undoDisclosure(undoIX(undoL042Basis(...))))`, the
+   * post-D-3 values (`e5f65dc6…`, `153f395c…`, `e2fde77a…`) through `undoDisclosure(undoIX(undoL042Basis(...)))`,
+   * the post-disclosure values (`6658f545…`, `69bc743f…`, `f4743258…`) through `undoIX(undoL042Basis(...))`, and the
+   * post-IX values (`39efeae2…`, `7165eaab…`, `45b7668e…`) through `undoL042Basis(...)`.
    *
    * `L-042` (Option B, register §17.29) moved these three once more, and only these three: the EV_EBITDA/EV_REVENUE
    * `basis` label now states the method's own arithmetic and names the published equity bridge instead of writing
    * "− net debt" as if that were the whole equation. No number moved. The two input digests do not move — the engine
    * takes no new input — and the disposition digest does not move either: it renders confidence, not method labels.
    */
-  C1: '960bf5d2d03fac4e459c8dde2a6c07611011a7ec3eb6e54b9e7c30bd1eda9925',
-  C4: 'f32a3b8b211e57a5a03a7a89d014b61a2bc9ee686f49fbe10cfbcca3aa145d1b',
-  C5: 'd5079d589eed42598960afcbacf69fb39402d47f2fce0a799fe23caef50cc435',
+  C1: '78c3e8099367214d3d32da28c077d8ce017649b5bfb2687944528de61300d4bf',
+  C4: '875569e9b941432ff93f19d92539b71778730fd4369e063099b1d742ff64504d',
+  C5: '8929c4c1d952056fe2a07871e007150edc2d33b3c2949f8c9e30414407cf469a',
   /**
    * The disposition value THIS repository's M1 held fixture produces. Decision §5.2 publishes `126bd28f…` for a D0
    * fixture it does not print; both readings of the `nextReviewOn` rule were executed against this fixture and
@@ -177,7 +180,7 @@ describe('AC-L14.1 — a same-day re-run at a new clock mints no version', () =>
 });
 
 describe('AC-L14.2 — a next-day re-run moves staleness and the binding, not identity', () => {
-  it('moves stalenessDays and bindingRef, keeps 08ea8d4a…, and writes nothing', () => {
+  it('moves stalenessDays and bindingRef, keeps b4b6fab9…, and writes nothing', () => {
     withStore(({ artifacts }) => {
       const c1 = p(C1);
       const c3 = p(C3);

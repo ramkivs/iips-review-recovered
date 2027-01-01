@@ -170,6 +170,17 @@ export const M1_ROSTER = {
       instrumentType: 'EQUITY',
       status: 'ASSESSABLE' as const,
       statusReason: null,
+      // Governed-field gate (Phase 1): an ASSESSABLE security without a verified NSE 4-tier
+      // classification resolves INELIGIBLE. This synthetic record mirrors the platform fixture
+      // convention (SYNTHETIC-* tiers); it asserts nothing about any real issuer.
+      industryClassification: {
+        taxonomy: 'NSE_INDUSTRY_CLASSIFICATION' as const,
+        classificationAsOf: '2026-01-01',
+        macroEconomy: 'SYNTHETIC-TECHNOLOGY',
+        sector: 'Technology',
+        industry: 'IT services',
+        basicIndustry: 'SYNTHETIC-DEMONSTRATION',
+      },
     },
   ],
 };

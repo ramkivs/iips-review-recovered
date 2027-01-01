@@ -555,8 +555,11 @@ function identityDirWith(name: string, sectors: Readonly<Record<string, string |
       issuer(SECOND_ISSUER_ID, 'Some Synthetic Limited', SECOND_ISIN, sectors[SECOND_ISSUER_ID]),
     ],
     securities: [
-      { securityId: M1_SECURITY_ID, issuerId: M1_ISSUER_ID, isin: M1_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null },
-      { securityId: SECOND_SECURITY_ID, issuerId: SECOND_ISSUER_ID, isin: SECOND_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null },
+      // industryClassification: governed-field gate — ASSESSABLE without it resolves INELIGIBLE.
+      // Synthetic tiers only; sector-classification behaviour under test reads issuer/dataset
+      // sector fields, never these tiers.
+      { securityId: M1_SECURITY_ID, issuerId: M1_ISSUER_ID, isin: M1_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null, industryClassification: { taxonomy: 'NSE_INDUSTRY_CLASSIFICATION', classificationAsOf: '2026-01-01', macroEconomy: 'SYNTHETIC-TECHNOLOGY', sector: 'Technology', industry: 'IT services', basicIndustry: 'SYNTHETIC-DEMONSTRATION' } },
+      { securityId: SECOND_SECURITY_ID, issuerId: SECOND_ISSUER_ID, isin: SECOND_ISIN, instrumentType: 'EQUITY', status: 'ASSESSABLE', statusReason: null, industryClassification: { taxonomy: 'NSE_INDUSTRY_CLASSIFICATION', classificationAsOf: '2026-01-01', macroEconomy: 'SYNTHETIC-SECOND', sector: 'Synthetic', industry: 'Synthetic', basicIndustry: 'SYNTHETIC-SECOND' } },
     ],
   });
   write('listing-map.json', {
