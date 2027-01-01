@@ -1,6 +1,120 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "rosterLabel": "PHASE1-IDENTITY industrials pack SCAFFOLD 2026-12-31 (NOT ADMITTED: empty placeholder; the loader refuses empty rosters until operator intake fills evidenced records)",
-  "issuers": [],
-  "securities": []
+  "rosterLabel": "PHASE1-IDENTITY industrials 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
+      "legalName": "Cummins India Limited",
+      "cin": "L29112PN1962PLC012276",
+      "equityIsin": "INE298A01020",
+      "issuerKeyBasis": "CIN",
+      "sector": "Industrials",
+      "subSegment": "capital-goods",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "legalName": "Siemens Limited",
+      "cin": "L28920MH1957PLC010839",
+      "equityIsin": "INE003A01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Industrials",
+      "subSegment": "electrical-equipment",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
+      "legalName": "Transport Corporation of India Limited",
+      "cin": "L70109TG1995PLC019116",
+      "equityIsin": "INE688A01022",
+      "issuerKeyBasis": "CIN",
+      "sector": "Industrials",
+      "subSegment": "transportation",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "legalName": "KEC International Limited",
+      "cin": "L45200MH2005PLC152061",
+      "equityIsin": "INE389H01022",
+      "issuerKeyBasis": "CIN",
+      "sector": "Industrials",
+      "subSegment": null,
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE298A01020",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
+      "isin": "INE298A01020",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "aftermarket % / GOV-WAIVER-03 check still open.",
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Industrials",
+        "sector": "Capital Goods",
+        "industry": "Industrial Products",
+        "basicIndustry": "Compressors, Pumps & Diesel Engines"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE003A01024",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "isin": "INE003A01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "CRITICAL: IND-SIEMENS-FY25.pdf is WRONG ENTITY (Siemens AG EUR parent group report, NOT Siemens Limited India) — FY25 row EXCLUDED from periods.csv! FY26 is 18-month transition period (2024-10-01 to 2026-03-31).",
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Industrials",
+        "sector": "Capital Goods",
+        "industry": "Electrical Equipment",
+        "basicIndustry": "Heavy Electrical Equipment"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE688A01022",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
+      "isin": "INE688A01022",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": "Decision point D-INT-1 (aftermarket ruling for transport services) remains open.",
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2026-12-31",
+        "macroEconomy": "Services",
+        "sector": "Services",
+        "industry": "Transport Services",
+        "basicIndustry": "Logistics Solution Provider"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE389H01022",
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "isin": "INE389H01022",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-01",
+        "macroEconomy": "Industrials",
+        "sector": "Construction",
+        "industry": "Construction",
+        "basicIndustry": "Civil Construction"
+      }
+    }
+  ]
 }

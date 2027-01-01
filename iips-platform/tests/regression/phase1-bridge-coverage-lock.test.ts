@@ -45,6 +45,50 @@ const PINS: Readonly<Record<string, PackPin>> = {
   excludedIssuers: [],
   nonAssessableSecurities: [],
 },
+
+healthcare: {
+    issuersTotal: 5,
+    securitiesTotal: 5,
+    listings: 10,
+    eligibleIssuers: [
+      'IN:CIN:L85110TN1979PLC008035',
+      'IN:CIN:L24239MH1935PLC002380',
+      'IN:CIN:L85195TG1984PLC004507',
+      'IN:CIN:L74899DL1995PLC065388',
+      'IN:CIN:L72200MH2001PLC322854',
+    ],
+    excludedIssuers: [],
+    nonAssessableSecurities: [],
+  },
+  hospitality: {
+    issuersTotal: 6,
+    securitiesTotal: 6,
+    listings: 12,
+    eligibleIssuers: [
+      'IN:CIN:L55101MH1986PLC038538',
+      'IN:CIN:L55101WB1949PLC017981',
+      'IN:CIN:L74999MH1902PLC000183',
+      'IN:CIN:L74899HR1992PLC140546',
+      'IN:CIN:L55101KA1986PLC007392',
+      'IN:CIN:L55101WB1971PLC028152',
+    ],
+    excludedIssuers: [],
+    nonAssessableSecurities: [],
+  },
+  industrials: {
+    issuersTotal: 4,
+    securitiesTotal: 4,
+    listings: 8,
+    eligibleIssuers: [
+      'IN:CIN:L29112PN1962PLC012276',
+      'IN:CIN:L28920MH1957PLC010839',
+      'IN:CIN:L70109TG1995PLC019116',
+      'IN:CIN:L45200MH2005PLC152061',
+    ],
+    excludedIssuers: [],
+    nonAssessableSecurities: [],
+  },
+  
 consumer: {
     issuersTotal: 8,
     securitiesTotal: 8,

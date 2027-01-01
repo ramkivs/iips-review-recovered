@@ -1,6 +1,148 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "rosterLabel": "PHASE1-IDENTITY healthcare pack SCAFFOLD 2026-12-31 (NOT ADMITTED: empty placeholder; the loader refuses empty rosters until operator intake fills evidenced records)",
-  "issuers": [],
-  "securities": []
+  "rosterLabel": "PHASE1-IDENTITY healthcare 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "legalName": "Apollo Hospitals Enterprise Limited",
+      "cin": "L85110TN1979PLC008035",
+      "equityIsin": "INE437A01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "legalName": "Cipla Limited",
+      "cin": "L24239MH1935PLC002380",
+      "equityIsin": "INE059A01026",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "legalName": "Dr. Reddy's Laboratories Limited",
+      "cin": "L85195TG1984PLC004507",
+      "equityIsin": "INE089A01031",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "pharma",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "legalName": "Dr. Lal PathLabs Limited",
+      "cin": "L74899DL1995PLC065388",
+      "equityIsin": "INE600L01024",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "diagnostics",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "legalName": "Max Healthcare Institute Limited",
+      "cin": "L72200MH2001PLC322854",
+      "equityIsin": "INE027H01010",
+      "issuerKeyBasis": "CIN",
+      "sector": "Healthcare",
+      "subSegment": "hospitals",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "isin": "INE437A01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Healthcare",
+        "sector": "Healthcare",
+        "industry": "Healthcare Services",
+        "basicIndustry": "Hospital"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "isin": "INE059A01026",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Healthcare",
+        "sector": "Healthcare",
+        "industry": "Pharmaceuticals & Biotechnology",
+        "basicIndustry": "Pharmaceuticals"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "isin": "INE089A01031",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Healthcare",
+        "sector": "Healthcare",
+        "industry": "Pharmaceuticals & Biotechnology",
+        "basicIndustry": "Pharmaceuticals"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "isin": "INE600L01024",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-01",
+        "macroEconomy": "Healthcare",
+        "sector": "Healthcare",
+        "industry": "Healthcare Services",
+        "basicIndustry": "Healthcare Service Provider"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "isin": "INE027H01010",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Healthcare",
+        "sector": "Healthcare",
+        "industry": "Healthcare Services",
+        "basicIndustry": "Hospital"
+      }
+    }
+  ]
 }

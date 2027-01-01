@@ -1,38 +1,25 @@
 {
-  "schema": "PHASE1-IDENTITY-DIGESTS/1",
-  "status": "SCAFFOLD_NOT_ADMITTED",
-  "recordedAt": "2026-12-31",
-  "sector": "healthcare",
-  "baseMainCommit": "41b7775f (main base for this scaffolding)",
   "files": {
     "eligible-roster.json": {
-      "sha256": "eeea3389c64c147112d6140e2e69dce6961daf0fee3b6eb22b5da70a692884d0",
-      "bytes": 276
+      "sha256": "12f0deb70415adb09c36a6a0b02ffec4aeb1ed3fc41702976ca55563373da52a",
+      "bytes": 4611
     },
     "listing-map.json": {
-      "sha256": "cb2c8b55dfe5b99221a55ab634216e98f793cdf381395092831352cf08dfec78",
-      "bytes": 70
+      "sha256": "87b6ff6616c14be9bd2a7d4e6a1383aeea7b47d2f9a40252c3d9aa377d7ba2ac",
+      "bytes": 5122
     },
     "corporate-actions.json": {
-      "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
-      "bytes": 70
+      "sha256": "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+      "bytes": 74
     }
   },
-  "taxonomySource": {
-    "file": "../nse-industry-classification-structure-2023-07.pdf",
-    "sha256": "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
-    "publisher": "NSE Indices Ltd.",
-    "vintage": "July 2023",
-    "scope": "taxonomy structure only (no company-level assignments)"
-  },
+  "schema": "PHASE1-IDENTITY-DIGESTS/1",
+  "recordedAt": "2026-12-31",
+  "sector": "healthcare",
   "industryClassification": {
-    "classified": 0,
-    "of": 0,
-    "note": "scaffold placeholder: no securities admitted yet"
-  },
-  "bseListings": {
-    "added": 0,
-    "totalBseListings": 0,
-    "note": "scaffold placeholder: no listings admitted yet"
+    "appliedFrom": "G:\\csvtoidentity\\phase1-industry-mapping.csv",
+    "taxonomyReference": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+    "classified": 5,
+    "of": 5
   }
 }

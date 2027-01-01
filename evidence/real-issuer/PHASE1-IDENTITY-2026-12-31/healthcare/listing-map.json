@@ -1,4 +1,130 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "entries": []
+  "entries": [
+    {
+      "listingId": "IN:NSE:APOLLOHOSP:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "exchange": "NSE",
+      "symbol": "APOLLOHOSP",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HEALTHCARE-2026-12-25/ingest-input/apollohosp/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:508869:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE437A01024",
+      "issuerId": "IN:CIN:L85110TN1979PLC008035",
+      "exchange": "BSE",
+      "symbol": "508869",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/apollo-hospitals-enterprise-ltd/apollohosp/508869/financials-results ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "508869"
+    },
+    {
+      "listingId": "IN:NSE:CIPLA:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "exchange": "NSE",
+      "symbol": "CIPLA",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HEALTHCARE-2026-12-25/ingest-input/cipla/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500087:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE059A01026",
+      "issuerId": "IN:CIN:L24239MH1935PLC002380",
+      "exchange": "BSE",
+      "symbol": "500087",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/cipla-ltd/CIPLA/500087 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500087"
+    },
+    {
+      "listingId": "IN:NSE:DRREDDY:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "exchange": "NSE",
+      "symbol": "DRREDDY",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HEALTHCARE-2026-12-25/ingest-input/drreddy/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500124:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE089A01031",
+      "issuerId": "IN:CIN:L85195TG1984PLC004507",
+      "exchange": "BSE",
+      "symbol": "500124",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/dr-reddys-laboratories-ltd/drreddy/500124/ascr ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500124"
+    },
+    {
+      "listingId": "IN:NSE:LALPATHLAB:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "exchange": "NSE",
+      "symbol": "LALPATHLAB",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HEALTHCARE-2026-12-25/ingest-input/lalpathlab/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:539524:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE600L01024",
+      "issuerId": "IN:CIN:L74899DL1995PLC065388",
+      "exchange": "BSE",
+      "symbol": "539524",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://stockanalysis.com/quote/bom/539524/company ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "539524"
+    },
+    {
+      "listingId": "IN:NSE:MAXHEALTH:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "exchange": "NSE",
+      "symbol": "MAXHEALTH",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HEALTHCARE-2026-12-25/ingest-input/maxhealth/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:543220:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE027H01010",
+      "issuerId": "IN:CIN:L72200MH2001PLC322854",
+      "exchange": "BSE",
+      "symbol": "543220",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/max-healthcare-institute-ltd/MAXHEALTH/543220 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "543220"
+    }
+  ]
 }

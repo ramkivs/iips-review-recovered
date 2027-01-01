@@ -1,4 +1,155 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "entries": []
+  "entries": [
+    {
+      "listingId": "IN:NSE:CHALET:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "exchange": "NSE",
+      "symbol": "CHALET",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/chalet/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:542399:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "exchange": "BSE",
+      "symbol": "542399",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/chalet-hotels-ltd/chalet/542399/shpunit ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "542399"
+    },
+    {
+      "listingId": "IN:NSE:EIHOTEL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE230A01023",
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "exchange": "NSE",
+      "symbol": "EIHOTEL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/eihotel/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500840:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE230A01023",
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "exchange": "BSE",
+      "symbol": "500840",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/eih-ltd/eihotel/500840 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500840"
+    },
+    {
+      "listingId": "IN:NSE:INDHOTEL:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "exchange": "NSE",
+      "symbol": "INDHOTEL",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/indhotel/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500850:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "exchange": "BSE",
+      "symbol": "500850",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/indian-hotels-company-ltd/indhotel/500850/corp-information ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500850"
+    },
+    {
+      "listingId": "IN:NSE:LEMONTREE:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "exchange": "NSE",
+      "symbol": "LEMONTREE",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/lemontree/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:541233:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "exchange": "BSE",
+      "symbol": "541233",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/lemon-tree-hotels-ltd/lemontree/541233/corp-information ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "541233"
+    },
+    {
+      "listingId": "IN:NSE:ROHLTD:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "exchange": "NSE",
+      "symbol": "ROHLTD",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/rohltd/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:532699:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "exchange": "BSE",
+      "symbol": "532699",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/royal-orchid-hotels-ltd/rohltd/532699 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532699"
+    },
+    {
+      "listingId": "IN:NSE:SINCLAIR:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "exchange": "NSE",
+      "symbol": "SINCLAIR",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3A-HOSPITALITY-AUTO-2026-12-25/ingest-input/sinclair/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:523023:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "exchange": "BSE",
+      "symbol": "523023",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/sinclairs-hotels-ltd/sinclair/523023/corp-announcements ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "523023"
+    }
+  ]
 }

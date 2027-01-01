@@ -1,4 +1,105 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "entries": []
+  "entries": [
+    {
+      "listingId": "IN:NSE:CUMMINSIND:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE298A01020",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
+      "exchange": "NSE",
+      "symbol": "CUMMINSIND",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/cummins/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500480:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE298A01020",
+      "issuerId": "IN:CIN:L29112PN1962PLC012276",
+      "exchange": "BSE",
+      "symbol": "500480",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/cummins-india-ltd/cumminsind/500480 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500480"
+    },
+    {
+      "listingId": "IN:NSE:SIEMENS:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE003A01024",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "exchange": "NSE",
+      "symbol": "SIEMENS",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/siemens/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:500550:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE003A01024",
+      "issuerId": "IN:CIN:L28920MH1957PLC010839",
+      "exchange": "BSE",
+      "symbol": "500550",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://stockanalysis.com/quote/bom/500550/company ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "500550"
+    },
+    {
+      "listingId": "IN:NSE:TCI:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE688A01022",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
+      "exchange": "NSE",
+      "symbol": "TCI",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-24",
+      "effectiveTo": null,
+      "sourceRef": "P3B-TECH-IND-DEPTH-2026-12-25/ingest-input/tci/roster.json"
+    },
+    {
+      "listingId": "IN:BSE:532349:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE688A01022",
+      "issuerId": "IN:CIN:L70109TG1995PLC019116",
+      "exchange": "BSE",
+      "symbol": "532349",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/transport-corporation-of-india-ltd/tci/532349 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532349"
+    },
+    {
+      "listingId": "IN:NSE:KEC:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE389H01022",
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "exchange": "NSE",
+      "symbol": "KEC",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2021-04-01",
+      "effectiveTo": null,
+      "sourceRef": "Listing-identifier window declared by the operator for this work item from 2021-04-01 (the start of the oldest audited period in the dataset). THIS DATE IS AN OPERATOR RECORD, NOT A FILING FACT. Identity evidence: the CIN L45200MH2005PLC152061 is printed at FY2025-26 report PDF p.119 (Note 1, General Information); the ISIN is printed at PDF p.107, where the filing states \"Identification Number allotted to the Equity Shares of the Company is INE389H01022\"; and that same page states \"The Equity Shares of the Company are listed on BSE Limited and the National Stock Exchange of India Limited\". Neither annual report prints a trading symbol or a BSE scrip code anywhere in its 215 and 206 pages. The NSE symbol KEC was corroborated on 2026-11-07 from NSE's own quote-routing payload for get-quotes/equity?symbol=KEC, which carries symbol: \"KEC\" and companyName: \"KEC-International-Limited\" (source/identity-nse-corroboration.json). BSE was fetched the same day and returned only a JavaScript shell with no company content, so the BSE leg is deliberately NOT asserted and no BSE scrip code is invented."
+    },
+    {
+      "listingId": "IN:BSE:532714:EQ:EQUITY",
+      "securityId": "IN:ISIN:INE389H01022",
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "exchange": "BSE",
+      "symbol": "532714",
+      "series": "EQ",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "sourceRef": "code from page address in search results, ISIN not checked: https://bseindia.com/stock-share-price/kec-international-ltd/kec/532714 ; bseEffectiveFrom is a staging anchor, not a listing date",
+      "bseScripCode": "532714"
+    }
+  ]
 }

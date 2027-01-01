@@ -1,6 +1,176 @@
 {
   "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
-  "rosterLabel": "PHASE1-IDENTITY hospitality pack SCAFFOLD 2026-12-31 (NOT ADMITTED: empty placeholder; the loader refuses empty rosters until operator intake fills evidenced records)",
-  "issuers": [],
-  "securities": []
+  "rosterLabel": "PHASE1-IDENTITY hospitality 2026-12-31",
+  "issuers": [
+    {
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "legalName": "Chalet Hotels Limited",
+      "cin": "L55101MH1986PLC038538",
+      "equityIsin": "INE427F01016",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "legalName": "EIH Limited",
+      "cin": "L55101WB1949PLC017981",
+      "equityIsin": "INE230A01023",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "legalName": "The Indian Hotels Company Limited",
+      "cin": "L74999MH1902PLC000183",
+      "equityIsin": "INE053A01029",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "legalName": "Lemon Tree Hotels Limited",
+      "cin": "L74899HR1992PLC140546",
+      "equityIsin": "INE970X01018",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "legalName": "Royal Orchid Hotels Limited",
+      "cin": "L55101KA1986PLC007392",
+      "equityIsin": "INE283H01019",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "managed-franchised",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    },
+    {
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "legalName": "Sinclairs Hotels Limited",
+      "cin": "L55101WB1971PLC028152",
+      "equityIsin": "INE985A01022",
+      "issuerKeyBasis": "CIN",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased",
+      "status": "ELIGIBLE",
+      "statusReason": null,
+      "foreignIssuer": false
+    }
+  ],
+  "securities": [
+    {
+      "securityId": "IN:ISIN:INE427F01016",
+      "issuerId": "IN:CIN:L55101MH1986PLC038538",
+      "isin": "INE427F01016",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE230A01023",
+      "issuerId": "IN:CIN:L55101WB1949PLC017981",
+      "isin": "INE230A01023",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE053A01029",
+      "issuerId": "IN:CIN:L74999MH1902PLC000183",
+      "isin": "INE053A01029",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE970X01018",
+      "issuerId": "IN:CIN:L74899HR1992PLC140546",
+      "isin": "INE970X01018",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE283H01019",
+      "issuerId": "IN:CIN:L55101KA1986PLC007392",
+      "isin": "INE283H01019",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-01",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    },
+    {
+      "securityId": "IN:ISIN:INE985A01022",
+      "issuerId": "IN:CIN:L55101WB1971PLC028152",
+      "isin": "INE985A01022",
+      "instrumentType": "EQUITY",
+      "status": "ASSESSABLE",
+      "statusReason": null,
+      "industryClassification": {
+        "taxonomy": "NSE_INDUSTRY_CLASSIFICATION",
+        "classificationAsOf": "2027-01-02",
+        "macroEconomy": "Consumer Discretionary",
+        "sector": "Consumer Services",
+        "industry": "Leisure Services",
+        "basicIndustry": "Hotels & Resorts"
+      }
+    }
+  ]
 }

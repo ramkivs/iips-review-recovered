@@ -83,6 +83,9 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
     'insurance-intake': { issuers: 2, securities: 2, listings: 4, bse: 2 },
     'telecom-intake': { issuers: 3, securities: 3, listings: 6, bse: 3 },
     'utilities-intake': { issuers: 3, securities: 3, listings: 6, bse: 3 },
+	healthcare: { issuers: 5, securities: 5, listings: 10, bse: 5 },
+	hospitality: { issuers: 6, securities: 6, listings: 12, bse: 6 },
+	industrials: { issuers: 4, securities: 4, listings: 8, bse: 4 },
   };
 
   for (const sector of SECTORS) {
@@ -126,7 +129,7 @@ describe('Phase 1 committed packs — load, digest pins, counts', () => {
       // Industry coverage: operator mapping applied (classificationAsOf vintage 2026-12-31).
       // Every ASSESSABLE security carries a classification; non-assessable rows may stay null.
       const classified = sources.roster.securities.filter((sec) => sec.industryClassification != null).length;
-      const expectedClassified = { banking: 4, consumer: 8, technology: 4, materials: 6, auto: 2, 'capital-markets-intake': 4, 'energy-pack': 3, 'insurance-intake': 2, 'telecom-intake': 3, 'utilities-intake': 3 }[sector]!;
+      const expectedClassified = { healthcare: 5, hospitality: 6, industrials: 4, banking: 4, consumer: 8, technology: 4, materials: 6, auto: 2, 'capital-markets-intake': 4, 'energy-pack': 3, 'insurance-intake': 2, 'telecom-intake': 3, 'utilities-intake': 3 }[sector]!;
       assert.equal(classified, expectedClassified, `${sector}: classified security count`);
       assert.ok(
         sources.roster.securities.every((sec) => sec.status !== 'ASSESSABLE' || sec.industryClassification != null),
