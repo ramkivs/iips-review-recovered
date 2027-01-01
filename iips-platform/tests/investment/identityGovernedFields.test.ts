@@ -28,8 +28,7 @@ import { resolveIdentity } from '../../src/investment/identity/resolver';
 import type { IdentityInput, IdentitySources } from '../../src/investment/identity/types';
 
 const PACKS_ROOT = resolvePath(__dirname, '../../../evidence/real-issuer/PHASE1-IDENTITY-2026-12-31');
-const SECTORS = ['banking','consumer', 'technology', 'materials', 'auto', 'capital-markets-intake', 'energy-pack', 'insurance-intake', 'telecom-intake', 'utilities-intake'] as const;
-
+const SECTORS = ['banking','consumer', 'technology', 'materials', 'auto', 'capital-markets-intake', 'energy-pack', 'insurance-intake', 'telecom-intake', 'utilities-intake', 'healthcare', 'hospitality', 'industrials'] as const;
 function packTexts(sector: string): IdentitySourceTexts {
   const dir = resolvePath(PACKS_ROOT, sector);
   return {

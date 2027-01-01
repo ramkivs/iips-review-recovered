@@ -1,25 +1,32 @@
 {
-  "files": {
-    "eligible-roster.json": {
-      "sha256": "12f0deb70415adb09c36a6a0b02ffec4aeb1ed3fc41702976ca55563373da52a",
-      "bytes": 4611
-    },
-    "listing-map.json": {
-      "sha256": "87b6ff6616c14be9bd2a7d4e6a1383aeea7b47d2f9a40252c3d9aa377d7ba2ac",
-      "bytes": 5122
-    },
-    "corporate-actions.json": {
-      "sha256": "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
-      "bytes": 74
-    }
-  },
-  "schema": "PHASE1-IDENTITY-DIGESTS/1",
-  "recordedAt": "2026-12-31",
-  "sector": "healthcare",
-  "industryClassification": {
-    "appliedFrom": "G:\\csvtoidentity\\phase1-industry-mapping.csv",
-    "taxonomyReference": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
-    "classified": 5,
-    "of": 5
-  }
+    "files":  {
+                  "eligible-roster.json":  {
+                                               "sha256":  "12f0deb70415adb09c36a6a0b02ffec4aeb1ed3fc41702976ca55563373da52a",
+                                               "bytes":  4611
+                                           },
+                  "listing-map.json":  {
+                                           "sha256":  "87b6ff6616c14be9bd2a7d4e6a1383aeea7b47d2f9a40252c3d9aa377d7ba2ac",
+                                           "bytes":  5122
+                                       },
+                  "corporate-actions.json":  {
+                                                 "sha256":  "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3",
+                                                 "bytes":  74
+                                             }
+              },
+    "schema":  "PHASE1-IDENTITY-DIGESTS/1",
+    "recordedAt":  "2026-12-31",
+    "sector":  "healthcare",
+    "industryClassification":  {
+                                   "appliedFrom":  "G:\\csvtoidentity\\phase1-industry-mapping.csv",
+                                   "taxonomyReference":  "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\PHASE1-IDENTITY-2026-12-31\\tools\\nse-taxonomy-reference.csv",
+                                   "classified":  5,
+                                   "of":  5
+                               },
+    "taxonomySource":  {
+                           "file":  "../nse-industry-classification-structure-2023-07.pdf",
+                           "sha256":  "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+                           "publisher":  "NSE Indices Ltd.",
+                           "vintage":  "July 2023",
+                           "scope":  "taxonomy structure only (no company-level assignments)"
+                       }
 }
