@@ -14,6 +14,8 @@ never typed by hand, so a typo'd tier name cannot enter the roster.
 | `prepare-industry-classification.py` | The tool (Python 3, standard library; `taxonomy` mode also needs `pdfplumber` + `pypdf`) |
 | `nse-taxonomy-reference.csv` | 197 rows: `Basic_Ind_Code` → macroEconomy / sector / industry / basicIndustry, parsed from the pinned July-2023 NSE structure PDF (sha256 `8ae58cbd…f8b`) and cross-checked against an independent census of every code printed in that document |
 | `company-industry-mapping.template.csv` | One row per pack security (24): ISIN, issuer, listings and status prefilled; `basicIndCode` and `classificationAsOf` blank for you to fill |
+| `validate-identity-intake.py` | Fail-closed local pre-check for staged identity source dirs: loader structure, NSE 4-tier taxonomy join, BSE scrip join (`bseScripCode === symbol`), cross-source duplicate claims, optional published-set shrink guard. Run it before `provision-identity --preflight`; exit `2` = refused |
+| `OPERATOR-INTAKE-CHECKLIST.md` | The eight scaffold sectors, required pack layout, intake sequence, lock-file re-pin conventions, and provision commands |
 
 ## Steps
 

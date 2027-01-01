@@ -29,3 +29,13 @@ assignments. Every pack's `digests.json` records this pin under `taxonomySource`
   listings), each carrying governed `bseScripCode` equal to its symbol.
 - These are committed evidence packs. Copying one into an operator data directory is a separate, explicit
   admission act; the runtime loader and resolver gates above are what will judge it.
+
+## Scaffold sectors (not admitted)
+
+Eight further sector directories — `insurance`, `capital-markets`, `healthcare`, `hospitality`, `energy`,
+`utilities`, `industrials`, `telecom` — carry the same file layout as **empty, fail-closed placeholders**
+(`status: SCAFFOLD_NOT_ADMITTED` in their `digests.json`). The loader refuses empty rosters/listings, and
+the two lock tests enumerate only the admitted packs above, so scaffolds confer no coverage. Banking has
+no scaffold (parked). Operator intake, validation, lock re-pin conventions, and the
+preflight/execute/verify sequence are in `tools/OPERATOR-INTAKE-CHECKLIST.md`; the local pre-check is
+`tools/validate-identity-intake.py`.
