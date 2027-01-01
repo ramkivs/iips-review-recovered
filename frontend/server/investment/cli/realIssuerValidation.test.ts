@@ -26,17 +26,25 @@ import { buildDatasetContent, type DatasetInputs } from '../../../../iips-platfo
 import { writeDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
 import type { IssuerRecord, ListingRecord, SecurityRecord } from '../../../../iips-platform/src/investment/fundamentals/types';
 import { runCli, limitationsForDatasetClass } from './generate-investment-artifacts';
+import { stageClassifiedIdentityDir } from '../demo/governedIdentityStaging';
 
 /** Work Item 1 evidence directory. `process.cwd()` is `frontend/` under vitest. */
 const EVIDENCE_DIR = resolve(process.cwd(), '../evidence/real-issuer/REL-1-INFOSYS-2026-11-06');
 const INGEST_INPUT_DIR = join(EVIDENCE_DIR, 'ingest-input');
-const IDENTITY_DIR = join(EVIDENCE_DIR, 'identity');
+const IDENTITY_SOURCE_DIR = join(EVIDENCE_DIR, 'identity');
 
 const ISSUER_ID = 'IN:CIN:L85110KA1981PLC013115';
 const GENERATED_AT = '2026-11-06T00:00:00.000Z';
 
 const scratch = mkdtempSync(join(tmpdir(), 'iips-real-issuer-'));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+
+/**
+ * Staged classified copy of the REL-1 identity set (see governedIdentityStaging): the committed
+ * pack predates the Phase-1 governed-field gate, under which its unclassified security resolves
+ * INELIGIBLE. The evidence bytes stay untouched; the CLI runs against this copy.
+ */
+const IDENTITY_DIR = stageClassifiedIdentityDir(IDENTITY_SOURCE_DIR, join(scratch, 'identity'));
 
 function text(file: string): string {
   return readFileSync(file, 'utf8');

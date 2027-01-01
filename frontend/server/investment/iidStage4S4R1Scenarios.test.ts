@@ -56,6 +56,7 @@ import { LINE_ITEMS } from '../../../iips-platform/src/investment/contracts/line
 import type { LineItemId } from '../../../iips-platform/src/investment/contracts/lineItems';
 import type { SectorName } from '../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { materialiseReportsOwnerCarrier } from '../reports-owner-carrier';
+import { stageClassifiedIdentityDir } from './demo/governedIdentityStaging';
 import { releaseNp04DatabasesUnderDirectory } from '../reports/persistence-port';
 import { runCli, type CliSummary } from './cli/generate-investment-artifacts';
 
@@ -141,8 +142,13 @@ beforeAll(() => {
   ]);
   expect(ingestCode, 'the real ingestion CLI must install the three admitted bundles').toBe(0);
 
+  // Staged classified copies of the admitted identity sets (see governedIdentityStaging):
+  // the committed packs predate the Phase-1 governed-field gate; their bytes stay untouched.
+  const stagedIdentity = ADMITTED_IDENTITY.map((dir, index) =>
+    stageClassifiedIdentityDir(dir, join(root, 'staged-identity', String(index))),
+  );
   const provisionCode = provision([
-    ...ADMITTED_IDENTITY.flatMap((dir) => ['--source', dir]),
+    ...stagedIdentity.flatMap((dir) => ['--source', dir]),
     '--data-root',
     dataRoot,
     '--execute',

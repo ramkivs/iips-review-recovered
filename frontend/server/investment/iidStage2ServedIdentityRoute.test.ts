@@ -32,6 +32,7 @@ import { join, sep } from 'node:path';
 import type { AddressInfo } from 'node:net';
 
 import { handleInvestmentCoverageRequest } from './coverage-transport';
+import { stageClassifiedIdentityDir } from './demo/governedIdentityStaging';
 import { run as provision } from '../../../iips-platform/src/investment/cli/provision-identity';
 import { IDENTITY_FILE_NAMES } from '../../../iips-platform/src/investment/identity/sources';
 import type { IdentityCoverageReport } from '../../../iips-platform/src/investment/identity/coverage';
@@ -66,9 +67,28 @@ function freshDataRoot(): string {
   return dir;
 }
 
+/**
+ * Staged copies of the admitted sets with fixture classifications supplied (see
+ * governedIdentityStaging): the committed evidence bytes predate the Phase-1 governed-field
+ * gate and stay untouched; resolution over raw copies would refuse every observation.
+ */
+function stagedAdmitted(): string[] {
+  const stageRoot = mkdtempSync(join(tmpdir(), 'iid-stage2-sources-'));
+  roots.push(stageRoot);
+  // Dest paths end in the bundle segment: the provisioner's composed roster label names its
+  // sources by their last non-generic path segment, and the dests must also be distinct.
+  return ADMITTED.map((dir, index) => {
+    const segments = dir.split(/[\\/]/).filter((segment) => segment !== '');
+    while (segments.length > 1 && ['identity', 'identity-sources', 'ingest-input', 'ingest', 'input'].includes(segments[segments.length - 1]!)) {
+      segments.pop();
+    }
+    return stageClassifiedIdentityDir(dir, join(stageRoot, String(index), segments[segments.length - 1]!));
+  });
+}
+
 /** Publish with the REAL Stage 2 CLI, so what is served is exactly what the operator would publish. */
 function publishAdmitted(dataRoot: string): void {
-  const argv = [...ADMITTED.flatMap((dir) => ['--source', dir]), '--data-root', dataRoot, '--execute'];
+  const argv = [...stagedAdmitted().flatMap((dir) => ['--source', dir]), '--data-root', dataRoot, '--execute'];
   const code = provision(argv);
   expect(code, 'the provisioner must publish the admitted set').toBe(0);
 }
@@ -367,7 +387,7 @@ describe('IID Stage 2 — the served identity-coverage route over the published 
     // whitespace would break here, so the same proof is repeated on such a path.
     const spaced = freshDataRoot();
     const withSpace = join(spaced, 'iips data root');
-    const argv = [...ADMITTED.flatMap((dir) => ['--source', dir]), '--data-root', withSpace, '--execute'];
+    const argv = [...stagedAdmitted().flatMap((dir) => ['--source', dir]), '--data-root', withSpace, '--execute'];
     expect(provision(argv)).toBe(0);
     expect(identityDir(withSpace).includes(`${sep}investment${sep}identity`)).toBe(true);
 
