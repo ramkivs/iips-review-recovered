@@ -8,7 +8,7 @@ and `listing-map.json` are empty placeholders the identity loader refuses
 resolved until operator intake fills evidenced records. Do not add this directory to
 `identityGovernedFields.test.ts` (`SECTORS` / `EXPECTED`) or to the
 `phase1-bridge-coverage-lock.test.ts` pins (`PINS`) until the admission commit that
-fills it — see `../tools/OPERATOR-INTAKE-CHECKLIST.md`.
+fills it.
 
 ## Required layout (compatible with `provision-identity.ts` / `sources.ts`)
 
@@ -60,4 +60,4 @@ for its exchange (NSE: `EQ|BE|BZ|N1|W1|SM|IT|MT`; BSE: `A|B|EQ`, admission conve
    (`PINS`, SS16.695). Regenerate `digests.json` pins over the final bytes.
 6. Provision only with **all** sources (previously admitted packs included — provision
    publishes the merged set whole): `--preflight`, then `--execute`, then
-   `--verify-only --probe`. See `../tools/OPERATOR-INTAKE-CHECKLIST.md` for commands.
+   `--verify-only --probe` for the exact commands.
