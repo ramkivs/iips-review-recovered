@@ -30365,4 +30365,10 @@ Next free line: §16.676.
 - Audit doc `docs/LIVE-QUALIFICATION-AUDIT-2026-12-31.md` committed in final form (Phases 0–4 marked complete with PR/test references; §8 final state).
 - Parked by owner decision (2026-12-31), not pending work: SAIL-FY25 derivation follow-up (SAIL not in holdings — named refusal stands, §16.686); Banking app-default `1.0→3.0` (state left as-is pending security-master AUTHORIZED + AU/SBI/HDFC caveats, owner-gated). STAGED_AT_FLOOR dataset rename skipped per owner instruction — Wave 2 flips proceeded on the staged corpora as sealed (§16.688); dataset bytes unchanged.
 
-Next free line: §16.696.
+## 16.696 — Phase 2 E-06 disposition recorded: Option A deferral recommended, pending owner signature (2027-01-02)
+
+- `docs/integration/PHASE2-E06-DISPOSITION-2027-01-02.md` records the honest position for gate `PA-W11-VER-01` criterion `E-06`: floors 32 (12 hospitality / 12 consumer / 8 healthcare), **accepted 0 of 32, gate NOT ENTERED** — unchanged from the W-R4 record (§16.4xx lineage; `W11-DC-W-R4-E06-OBSERVATION-SET-READINESS-2026-12-10`). Recommended disposition **Option A (deferral)** with the Option C completion path itemised (primary documents on the operator host, band coverage both sides, frozen digest, `V-09` ≥20% at 100%); Option B (signed scope reduction) recorded as not existing until signed. No observation claimed or counted; `verification-state.json` untouched; §§16.685–16.694 promotions stand as `VERIFIED WITH LIMITATIONS` with `PA-W11-VER-01` limitations carried — this entry neither reopens nor extends them.
+- Verification (2027-01-02, branch tree): `npx tsx scripts/w11-wr4-readiness-check.ts` → **PASS, 18 checks**, exit 0 (W-R4 snapshot reproduced; 0 of 32 in that snapshot). Negative control intact (inflated count fails on digest + count).
+- Status: **draft pending the owner sign-off block** in the disposition record §6. Until signed, this entry is a recorded recommendation only and changes no gate state.
+
+Next free line: §16.697.
