@@ -1,0 +1,29 @@
+{
+  "pilot": "phase7-infy-successor",
+  "issuer": "IN:CIN:L85110KA1981PLC013115",
+  "D1": "ii bound-NIL CURR_MAT = same-row LT_BORR text, FY25+FY26",
+  "sources": [
+    {
+      "file": "TECH-INFY-FY26.pdf",
+      "sha256": "602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f",
+      "pages": "P&L pdf287/printed318; BS pdf285-286/printed316-317; share note pdf243/printed274; liquidity pdf319/printed350"
+    },
+    {
+      "file": "TECH-INFY-FY25.pdf",
+      "sha256": "a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44",
+      "pages": "P&L pdf276/printed304; BS pdf274-275/printed302-303; share note pdf231"
+    },
+    {
+      "file": "INFY-Q2FY27-RESULTS.pdf (BSE filing 23-Oct-2026)",
+      "sha256": "65e459d2b8bc4ed1e754d15250e209f68db29d06e0b98593c7a023d29b6ef151",
+      "pages": "consolidated results PDF p.18; detailed P&L PDF p.162/printed p.2"
+    },
+    {
+      "file": "BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
+      "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59",
+      "note": "INFY ClsPric 994.10 on 2026-09-30"
+    }
+  ],
+  "quarterTax": "TAX_EXPENSE = current+deferred (3225 = 3398-173 ; 2854 = 3178-324); filing shows components only",
+  "quarterTaxonomy": "row source changed IFRS press-release extract -> Ind AS BSE filing table; revenue identical 49244"
+}

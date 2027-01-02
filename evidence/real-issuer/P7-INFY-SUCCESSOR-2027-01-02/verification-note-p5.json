@@ -1,0 +1,66 @@
+{
+  "phase": "Phase 7 INFY pilot successor evidence (P5), R1-R8",
+  "date": "2027-01-02",
+  "bundle": "Successor copy of evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/infosys (originals untouched); fills applied P3/P5a/P5b/P5f",
+  "annualFillsCrore": {
+    "EMPLOYEE_BENEFIT_EXPENSE": {
+      "FY26": 95094,
+      "FY25": 85950
+    },
+    "OTHER_EXPENSES": {
+      "FY26": 5343,
+      "FY25": 4787
+    },
+    "CASH_AND_CASH_EQUIVALENTS": {
+      "FY25": 24455
+    },
+    "CURRENT_INVESTMENTS": {
+      "FY26": 12950,
+      "FY25": 12482
+    },
+    "SHARES_OUTSTANDING": {
+      "FY26": 4055591723,
+      "FY25": 4153263455,
+      "FY24": 4150867464,
+      "FY23": 4148560044,
+      "FY22": "blank - no custodied source"
+    },
+    "sources": "TECH-INFY-FY26.pdf sha256:602f04ec2abfacbf28ca8ff6e592db51942c620af4c12287d3a717edb6cd078f; TECH-INFY-FY25.pdf sha256:a2b9acdfbe79586ffdbe1780c4f14e5b2630743a4c81ee626f812f4c2fff1b44 (custody evidence/technology-intake-raw @ d4a6f5d386fbc58193c33be4f696265964860771)"
+  },
+  "nilDecisions": [
+    "D1(ii): CURRENT_MATURITIES_OF_LONG_TERM_DEBT FY25+FY26 bound-NIL copied from LONG_TERM_BORROWINGS (BS has no borrowings lines; FY26 pdfp319 no-borrowings statement)",
+    "PREFERENCE_CAPITAL FY25+FY26 bound-NIL: only-one-class-of-shares sentence (FY25 pdfp230, FY26 pdfp242) - unblocked EV bridge claim"
+  ],
+  "quarterly": "Sep-2026 row INDAS/INFY-INDAS-CONSOL-FY27-Q2 filed 2026-10-23 from INFY-Q2FY27-RESULTS.pdf sha256:65e459d2... (BSE 23-Oct-2026); comparative Sep-2025 row added; full P&L lines as filed",
+  "pricesAppended": [
+    {
+      "asOf": "2026-09-30",
+      "close": 994.1,
+      "zipSha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
+    },
+    {
+      "asOf": "2026-04-23",
+      "close": 1240.6,
+      "zipSha256": "1805f7b580f1cba53ed1636bd65042c8aad2c6480e0291880363ebe82dc13ee4"
+    },
+    {
+      "asOf": "2026-08-31",
+      "close": 1133.8,
+      "zipSha256": "572449d8de5539fc6a91c5987a7f50808f53403f7e5431cea7b120f32ac692a3"
+    }
+  ],
+  "priceAdjustment": "All 13 price records declare bonus adjustment CA-INFY-BONUS-2018-09-06 factor 0.5 (perShareComparable=false) - required by selectPrice R-6 alignment",
+  "candidates": {
+    "successor1": "sha256:94b88b9b727734523241ac5e139c86c76c5c2b2fd76b069c6b110c0d9340eac2 verify PASS 26/0",
+    "successor2": "sha256:badb9bd2dfdf272d23c6de8036a359f3e8860ac84c77ffe55d908a254ef945a6 verify PASS 26/26",
+    "successor3": "sha256:58708dbc7136fad41b74c19cfc4dd11334b7f2d5f0af74da5eecb1d6cc57683b verify PASS 26/26",
+    "successor4": "sha256:4129ed31a2c045cc5e311f392b9873f304a04115b9bbb54c350a0abd0bbe868a verify PASS 26/26"
+  },
+  "judge": {
+    "INFY@2026-08-31 successor4": "REFUSED only grossMargin + customerConcentration FIELD_OBSERVED_IN_FUTURE (observed 2026-12-22); all annual derivations derive incl EV + FCF yield",
+    "INFY@2026-12-31 successor4": "REFUSED revenueGrowth DERIVATION_BLOCKED, debtEbitda PERIOD_MISMATCH, evRevenue PERIOD_MISMATCH, fcfYield DERIVATION_BLOCKED, capexIntensity DERIVATION_BLOCKED (quarter-target calendar design)",
+    "Marico@2026-12-31 control": "identical 9 refusals as pre-successor build"
+  },
+  "install": "NOT installed to H: - production dataset sha256:4dd3ae1089f4e9e717a375390e1e71dac2383c597f62b2b358b8536d693794e1 untouched; install requires separate explicit publish decision (R8)",
+  "custodyPending": "INFY-Q2FY27-RESULTS.pdf (26721438 B) + 3 BhavCopy zips in local staging; custody-branch push decision pending"
+}
