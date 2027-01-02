@@ -1,0 +1,76 @@
+{
+  "phase": "Phase 7 Marico successor evidence (P5), R1-R8",
+  "date": "2027-01-02",
+  "bundle": "Successor copy of evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico (originals untouched); fills M3/M4",
+  "sources": {
+    "FY26AR": "Marico_Annual_Report_FY26.pdf sha256:7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+    "FY25AR": "AR_27099_MARICO_2024_2025_U_24072025194510.pdf sha256:c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+    "H1FY27": "Quarter- HalfYearEnded-September30-2026.pdf sha256:27e38e1f2d2736a052b1f40e9ca174c7f34b41add2b2ed4e5a9ae26d17941591 (consolidated pdfp6 discrete Q2 + Q1 comparative columns)",
+    "Q2Update": "Quarterly_Update_Q2FY27.pdf sha256:f6a3b2ecb95648d6bc2053e7f6c201da2c85555a9f3854cd00fd3f8c390659ce (qualitative only)",
+    "custody": "evidence/consumer-invcov-raw@e12983c0a841d4f09e8be76dfd9be503d86acf31:evidence/real-issuer/W11-EV-CONSUMER-INVCOV-INTAKE/raw/ (never merged to main)"
+  },
+  "fills": {
+    "SHARES_OUTSTANDING": {
+      "2026-03-31": 1298148935,
+      "2025-03-31": 1295497599,
+      "2024-03-31": 1294101828,
+      "note": "FY26AR Note 12(a) pdfp205; FY22/FY23/Q1/Q2 blank - exact quarter counts not filed in results"
+    },
+    "CURRENT_MATURITIES_OF_LONG_TERM_DEBT": "bound-NIL FY25+FY26: Note 13(a) pdfp207 - total borrowings Rs355cr (FY25 Rs379cr) all current, non-current Rs0cr, no maturities line",
+    "Q2FY27": {
+      "EMPLOYEE_BENEFIT_EXPENSE": 259,
+      "OTHER_EXPENSES": 907,
+      "FINANCE_COSTS": 24,
+      "DEPRECIATION_AND_AMORTISATION": 64,
+      "PROFIT_BEFORE_TAX": 674,
+      "TAX_EXPENSE": 116
+    },
+    "Q1FY27": {
+      "EMPLOYEE_BENEFIT_EXPENSE": 269,
+      "OTHER_EXPENSES": 757,
+      "FINANCE_COSTS": 21,
+      "DEPRECIATION_AND_AMORTISATION": 56,
+      "PROFIT_BEFORE_TAX": 790,
+      "TAX_EXPENSE": 138
+    }
+  },
+  "decisions": {
+    "D-M1": "subSegment staples (Marico is a consumer staples FMCG company - user-approved)",
+    "D-M2": "CM_PRICE_CONTRIBUTION_PCT 71.43 @2026-03-31 COMPUTED_FROM_STATEMENTS. Label: Non-volume share of India revenue growth, FY26. Derived, not reported by Marico: (28% - 8%) / 28% using India revenue growth and underlying volume growth (FY26AR pdfp117 MD&A). Includes price, product mix, interaction and other non-volume effects incl. acquisitions. Not a price-only measure. Rounding about 69-74%; log method about 69%."
+  },
+  "pricesAppended": [
+    {
+      "asOf": "2026-05-05",
+      "close": 807.2,
+      "zipSha256": "e610ee3dd44261398559208049a7f33b070305f179ab718b9633bc1744e91b0f",
+      "custody": "evidence/consumer-invcov-raw@d6afd8f8028573ce74a423cc39d83596cd49bd9c"
+    },
+    {
+      "asOf": "2026-08-31",
+      "close": 820.0,
+      "zipSha256": "572449d8de5539fc6a91c5987a7f50808f53403f7e5431cea7b120f32ac692a3",
+      "custody": "evidence/prices-bhavcopy-2026-12-25-raw@2c4aa65a00a1198107baaa8ccac3c1d9cafc073a"
+    },
+    {
+      "asOf": "2026-06-29",
+      "close": 839.95,
+      "zipSha256": "69a6961134a7e06823e30c9b602db02519b17b6f3c1bc43f06332edfb9993550",
+      "custody": "evidence/consumer-invcov-raw@e12983c0a841d4f09e8be76dfd9be503d86acf31"
+    }
+  ],
+  "candidates": {
+    "v6-only-single": "sha256:a6f09e3d3deee5404311ed80a3d716cabe6329b662aca55b906c2da549358226 verify FAIL 23/2 (provenance-entries/provenance-recorded only - single-input runs write no manifest.inputs by design; all digest/coverage checks PASS)",
+    "v6-2input-marico-kec": "sha256:e4eb908ecafea3fd1d73eb2de202235394423bc46ac95c3f9d69784856f885f9 verify PASS 26/26",
+    "v5-3input": "REFUSED at ingest: CM_PRICE_CONTRIBUTION_PCT is V6-only (METRIC_REQUIRES_DATASET_SCHEMA_V6); V6 mixed build refused: V5 issuer attribute archetype (INFY) under builder.ts exact-V5 gate"
+  },
+  "judge": {
+    "MARICO@2026-06-29 diagnostic (FY26 annual target)": "REFUSED only priceContribution FIELD_OBSERVED_IN_FUTURE (observed_at 2027-01-02 > diagnostic clock; calendar effect) + roic DERIVATION_NOT_PERMITTED (policy gate). segment/revenueGrowth/marginResilience/fcfYield/ebitdaMargin/debtEbitda/peRatio all RESOLVED",
+    "MARICO@2026-12-31": "segment + ebitdaMargin RESOLVED; refusals: revenueGrowth DERIVATION_BLOCKED, priceContribution PERIOD_MISMATCH (annual metric vs quarter view - metric present under V6), marginResilience DERIVATION_BLOCKED, debtEbitda PERIOD_MISMATCH, fcfYield DERIVATION_BLOCKED, peRatio DERIVATION_BLOCKED, roic DERIVATION_NOT_PERMITTED"
+  },
+  "structuralGates": [
+    "roic: ROIC_PCT policyGate CLOSING_BALANCE_DENOMINATOR, allowClosingBalanceRatioDerivations=false by default policy - no evidence fix; owner policy decision",
+    "V6 adoption: builder.ts exact-V5 gate refuses V5 issuer attributes (archetype etc.) under V6 - mixed-se123ctor V6 datasets blocked until code decision; production dataset remains V5 where CM_PRICE_CONTRIBUTION_PCT cannot exist",
+    "priceContribution at annual target needs observed_at <= asOf < next quarter periodEnd - resolves in FY27 annual cycle"
+  ],
+  "install": "NOT installed to H: - production dataset sha256:4dd3ae1089f4e9e717a375390e1e71dac2383c597f62b2b358b8536d693794e1 untouched; install requires separate explicit publish decision (R8) + V6 adoption decision"
+}
