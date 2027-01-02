@@ -1,12 +1,16 @@
 /** Direct P1 HTTP composition tests: read-only IPC calls and preserved write fences. */
 import { describe, it, expect, vi } from 'vitest';
 import http from 'node:http';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { G2Error } from './user-portfolio/userPortfolioContract.js';
 import type { UserPortfolioPort } from './user-portfolio/userPortfolioPort.js';
 import type { G2PortfolioView } from './user-portfolio/userPortfolioContract.js';
 import { syntheticFreshnessStatus, syntheticQuoteEnvelope, SYNTHETIC_AS_OF } from './market-data/dhanSyntheticFixtures';
 import type { W30PortfolioValuationDeps } from './user-portfolio/w30PortfolioValuation.js';
+import type { CloseReferenceRequestDeps } from './user-portfolio/closeReferenceEndpoint.js';
 import { handleUserPortfolioRequest, isUserPortfolioPath } from './user-portfolio-transport.js';
 
 const BOUND = { IIPS_G3_IPC_BINDING_PROVISIONED: 'true' } as NodeJS.ProcessEnv;
@@ -44,6 +48,7 @@ async function request(
     readonly authorization?: string;
     readonly body?: string;
     readonly valuationDeps?: W30PortfolioValuationDeps;
+    readonly closeReferenceDeps?: CloseReferenceRequestDeps;
   } = {},
 ): Promise<{ status: number; body: Record<string, unknown>; allow?: string | null }> {
   const server = http.createServer((req, res) => {
@@ -51,6 +56,7 @@ async function request(
       ...(options.port ? { portFactory: () => options.port! } : {}),
       ...(options.env ? { env: options.env } : {}),
       ...(options.valuationDeps ? { valuationDeps: options.valuationDeps } : {}),
+      ...(options.closeReferenceDeps ? { closeReferenceDeps: options.closeReferenceDeps } : {}),
     });
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -114,6 +120,93 @@ describe('Direct P1 user-portfolio HTTP composition', () => {
     expect(head.status).toBe(405);
     expect(port.getPortfolio).toHaveBeenCalledTimes(1);
     expect(isUserPortfolioPath('/api/user-portfolios/pf-1/valuation')).toBe(true);
+  });
+
+
+  it('serves a dated completed-close reference only from the retained EquiCore snapshot (default-off otherwise)', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'close-ref-route-'));
+    try {
+      const holding = {
+        symbol: 'SYNTH-A', companyId: 'SYNTH:COMPANY-A', isin: 'INE002A01018', exchange: 'NSE',
+        securityIdentity: { securityId: 'ISIN:INE002A01018:EQ', isin: 'INE002A01018', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' as const },
+        quantity: 2, averageBuyPrice: 40, currentPrice: 50, marketValue: 100, weightPercentage: 100,
+        active: true, sourceBroker: 'fictional-fixture', lineageDigest: 'a'.repeat(64),
+        identityStatus: 'RESOLVED', resolutionDisposition: 'CANONICAL_P04',
+      };
+      const view = {
+        portfolioId: 'pf-1', portfolioName: 'Personal', revision: 1, holdings: [holding],
+        totalMarketValue: 100, totalHoldingsCount: 1, weightSumPercentage: 100,
+        lastUpdated: '2026-11-06T09:45:00.000Z', provenanceDigest: 'b'.repeat(64),
+        isSaved: true, contributions: [],
+      };
+      const port = {
+        listPortfolios: vi.fn(async () => []),
+        getPortfolio: vi.fn(async () => view),
+        revisionHistory: vi.fn(async () => []),
+        createPortfolio: vi.fn(), saveHoldings: vi.fn(), resetPortfolio: vi.fn(), deletePortfolio: vi.fn(),
+      } as unknown as UserPortfolioPort;
+      const listingId = 'SYNTH-LISTING:SYNTH:COMPANY-A:NSE';
+      const envelope = {
+        snapshot: {
+          source: 'EQUICORE_NSE_DAILY', datasetVersion: 'fixture-close-v1', contentDigest: 'b'.repeat(64),
+          capturedAt: '2026-11-06T10:04:00.000Z', coveredFrom: '2026-11-04', coveredThrough: '2026-11-06',
+          supportedExchanges: ['NSE'], limitations: ['fictional test data'],
+          observations: [{
+            source: 'EQUICORE_NSE_DAILY', companyId: 'SYNTH:COMPANY-A', securityId: 'ISIN:INE002A01018:EQ',
+            listingId, exchange: 'NSE', sessionDate: '2026-11-06', closePrice: 100.6, currency: 'INR',
+            datasetVersion: 'fixture-close-v1', contentDigest: 'a'.repeat(64), retrievedAt: '2026-11-06T10:03:00.000Z',
+            publication: 'FINAL', freshness: 'CURRENT', adjustmentBasis: 'RAW_UNADJUSTED',
+            corporateActionCoverage: 'COMPLETE', corporateActionVersion: 'fixture-actions-v1', limitations: ['fictional test data'],
+          }],
+        },
+        calendar: {
+          calendarId: 'synthetic-calendar', version: 'fixture-calendar-v1', digest: 'c'.repeat(64),
+          source: 'fictional calendar fixture', coveredFrom: '2026-11-04', coveredThrough: '2026-11-08',
+          days: [
+            { exchange: 'NSE', date: '2026-11-04', status: 'OPEN', closesAt: '2026-11-04T10:00:00.000Z' },
+            { exchange: 'NSE', date: '2026-11-05', status: 'OPEN', closesAt: '2026-11-05T10:00:00.000Z' },
+            { exchange: 'NSE', date: '2026-11-06', status: 'OPEN', closesAt: '2026-11-06T10:00:00.000Z' },
+            { exchange: 'NSE', date: '2026-11-07', status: 'CLOSED', closesAt: null },
+            { exchange: 'NSE', date: '2026-11-08', status: 'CLOSED', closesAt: null },
+          ],
+        },
+      };
+      const snapshotPath = join(dir, 'envelope.json');
+      await writeFile(snapshotPath, JSON.stringify(envelope), 'utf8');
+      const closeReferenceDeps: CloseReferenceRequestDeps = {
+        listingSelectionsFor: () => [{
+          positionIndex: 0, listingId, listingMapVersion: 'fixture-listing-map-v1', listingMapDigest: 'd'.repeat(64),
+        }],
+        today: () => '2026-11-06',
+        nowInstant: () => '2026-11-06T10:05:00.000Z',
+      };
+      const result = await request('/api/user-portfolios/pf-1/close-reference', 'GET', {
+        port,
+        env: { ...BOUND, IIPS_CLOSE_REFERENCE_SNAPSHOT_PATH: snapshotPath },
+        closeReferenceDeps,
+      });
+      expect(result.status).toBe(200);
+      expect(port.getPortfolio).toHaveBeenCalledWith({ scope: {}, portfolioId: 'pf-1' });
+      const report = result.body.closeReference as {
+        schema: string; source: string;
+        positions: readonly { status: string; observedReferenceValue: number | null }[];
+        totals: { valued: number; observedReferenceTotal: number | null };
+      };
+      expect(report.schema).toBe('iips.w30.completed-close-reference/v1');
+      expect(report.source).toBe('EQUICORE_NSE_DAILY');
+      expect(report.positions.map((position) => position.status)).toEqual(['REFERENCE_VALUED']);
+      expect(report.totals).toMatchObject({ valued: 1, observedReferenceTotal: 201.2 });
+      expect(isUserPortfolioPath('/api/user-portfolios/pf-1/close-reference')).toBe(true);
+
+      const offline = await request('/api/user-portfolios/pf-1/close-reference', 'GET', {
+        port, env: BOUND, closeReferenceDeps,
+      });
+      expect(offline.status).toBe(200);
+      const offlineReport = offline.body.closeReference as { positions: readonly { status: string }[] };
+      expect(offlineReport.positions.map((position) => position.status)).toEqual(['SOURCE_UNAVAILABLE']);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it('carries a read-wide synthetic rate limit through W-30, W13, and response accounting', async () => {

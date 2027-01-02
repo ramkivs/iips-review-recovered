@@ -957,7 +957,7 @@ export function PersonalPortfolio() {
                   ) : null}
                   {view !== null ? (
                     <BrokerPanel eyebrow="After-hours reference" title="Completed daily close" hint="A separate reference view; no source is qualified or enabled." secondary tight>
-                      <AfterHoursCloseReference />
+                      <AfterHoursCloseReference portfolioId={view.portfolioId} />
                     </BrokerPanel>
                   ) : null}
                 </>
