@@ -60,6 +60,29 @@ describe('Executive Dashboard', () => {
     expect(screen.queryByTestId('state-stale')).not.toBeInTheDocument();
   });
 
+  it('Phase 1: no rank-derived trend arrow; ranking has no fabricated Trend column', async () => {
+    (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({ ok: true, json: async () => FIXTURE });
+    render(<ExecutiveDashboard />);
+    await screen.findByTestId('decision-list');
+    expect(screen.queryByTestId('trend-up')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('trend-flat')).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Trend' })).not.toBeInTheDocument();
+  });
+
+  it.each(['STALE', 'UNAVAILABLE', 'REPLAY'] as const)(
+    'Phase 1: provenance %s never renders a LIVE badge',
+    async (freshness) => {
+      (globalThis.fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+        ok: true,
+        json: async () => ({ ...FIXTURE, provenance: { ...FIXTURE.provenance, freshness } }),
+      });
+      render(<ExecutiveDashboard />);
+      await screen.findByTestId('decision-list');
+      expect(screen.getByTestId(`freshness-${freshness.toLowerCase()}`)).toHaveTextContent(freshness);
+      expect(screen.queryByTestId('freshness-live')).not.toBeInTheDocument();
+    },
+  );
+
   it('REG-08: maps all 13 canonical sectors (including the 4 multi-word/abbreviated sectors) to canonical engine IDs without duplicates or noncanonical interpolations', async () => {
     const canonicalPairs: ReadonlyArray<readonly [string, string]> = [
       ['Banking', 'sector.banking'],

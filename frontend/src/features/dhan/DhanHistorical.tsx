@@ -46,7 +46,7 @@ import {
   type InstrumentSearchResult,
 } from '../../api/dhanIdentity';
 import { DataTable, type Column } from '../../components/data/DataComponents';
-import { FreshnessBadge, StatusBadge } from '../../components/ui/Badges';
+import { FreshnessBadge, freshnessBadgeState, StatusBadge } from '../../components/ui/Badges';
 import { LoadingState, UnavailableState } from '../../components/state/StateComponents';
 import { DhanFreshnessPanel } from './DhanFreshnessStatus';
 import {
@@ -523,7 +523,7 @@ export function DhanHistorical() {
         return (
         <div data-testid="dhan-historical-result" style={{ marginTop: 20 }}>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <FreshnessBadge state={result.freshness.toLowerCase() as 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay'} />
+            <FreshnessBadge state={freshnessBadgeState(result.freshness)} />
             <StatusBadge status="informational" label={`Candles: ${result.returnedCandleCount}`} />
             <StatusBadge status="warning" label="Adjustment basis: unknown / unverified" />
             <span style={{ fontSize: 12 }}>SNAPSHOT is a historical display label, not freshness, completeness, or execution eligibility.</span>

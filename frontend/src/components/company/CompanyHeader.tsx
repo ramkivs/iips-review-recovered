@@ -5,7 +5,7 @@
  */
 import type { Verdict } from '../decision/DecisionComponents';
 import { DecisionBadge } from '../decision/DecisionComponents';
-import { CertifiedBadge, FreshnessBadge, LimitationsBadge } from '../ui/Badges';
+import { CertifiedBadge, FreshnessBadge, freshnessBadgeState, LimitationsBadge } from '../ui/Badges';
 
 export interface CompanyHeaderProps {
   readonly companyName: string;
@@ -29,7 +29,7 @@ export function CompanyHeader({ companyName, sector, verdict, composite, confide
         <span style={{ color: 'var(--color-ink-secondary)' }}>{sector}</span>
         <CertifiedBadge label={certifiedLabel} />
         {limitationsLabel && <LimitationsBadge label={limitationsLabel} />}
-        <FreshnessBadge state={freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
+        <FreshnessBadge state={freshnessBadgeState(freshness)} />
       </div>
       {subLabel && <p style={{ color: 'var(--color-ink-secondary)', margin: '4px 0 8px', fontSize: 13 }}>{subLabel}</p>}
       <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginTop: 8 }}>

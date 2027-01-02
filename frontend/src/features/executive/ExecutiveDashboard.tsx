@@ -13,10 +13,10 @@ import { useEffect, useState } from 'react';
 import { fetchExecutiveData, type ExecutiveData, type RankedSector } from '../../api/executive';
 import { ChartContainer, SimpleBarChart } from '../../components/viz/ChartFoundations';
 import { DecisionBadge } from '../../components/decision/DecisionComponents';
-import { MetricCard, MetricGroup, DataTable, TrendIndicator } from '../../components/data/DataComponents';
+import { MetricCard, MetricGroup, DataTable } from '../../components/data/DataComponents';
 import { EvidenceCard, type EvidenceReference } from '../../components/evidence/EvidenceComponents';
 import { LoadingState, ErrorState, StaleDataState, UnavailableState } from '../../components/state/StateComponents';
-import { CertifiedBadge, certifiedLabelFor, FreshnessBadge } from '../../components/ui/Badges';
+import { CertifiedBadge, certifiedLabelFor, FreshnessBadge, freshnessBadgeState } from '../../components/ui/Badges';
 
 /**
  * Governed 13-sector display-name -> canonical engineId mapping (REG-08; mirrors
@@ -75,7 +75,7 @@ export function ExecutiveDashboard() {
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>Executive</h1>
           <CertifiedBadge label={certifiedLabelFor('3.0.0')} />
-          <FreshnessBadge state={provenance.freshness === 'SNAPSHOT' ? 'snapshot' : 'live'} />
+          <FreshnessBadge state={freshnessBadgeState(provenance.freshness)} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>
           {provenance.dataSource}
@@ -103,11 +103,10 @@ export function ExecutiveDashboard() {
       <h2 style={{ fontSize: 18, marginTop: 24 }}>Priority Opportunities</h2>
       <DataTable
         columns={[
-          { key: 'sector', header: 'Sector', render: (r: RankedRow) => r.sector },
-          { key: 'conviction', header: 'Conviction', render: (r: RankedRow) => r.conviction },
-          { key: 'trend', header: 'Trend', render: (r: RankedRow) => <TrendIndicator direction={r.index < 3 ? 'up' : 'flat'} /> },
+          { key: 'sector', header: 'Sector', render: (r: RankedSector) => r.sector },
+          { key: 'conviction', header: 'Conviction', render: (r: RankedSector) => r.conviction },
         ]}
-        rows={ranking.map((r, i) => ({ ...r, index: i }))}
+        rows={ranking}
         emptyLabel="No opportunities available"
       />
 
@@ -150,6 +149,3 @@ export function ExecutiveDashboard() {
   );
 }
 
-interface RankedRow extends RankedSector {
-  index: number;
-}

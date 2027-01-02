@@ -40,7 +40,7 @@ import {
   type InstrumentSearchResult,
 } from '../../api/dhanIdentity';
 import { MetricCard, MetricGroup } from '../../components/data/DataComponents';
-import { FreshnessBadge, StatusBadge } from '../../components/ui/Badges';
+import { FreshnessBadge, freshnessBadgeState, StatusBadge } from '../../components/ui/Badges';
 import { LoadingState, UnavailableState } from '../../components/state/StateComponents';
 import { DhanFreshnessPanel } from './DhanFreshnessStatus';
 import {
@@ -291,7 +291,7 @@ export function DhanQuotes() {
       {!loading && quote !== null && (
         <div data-testid="dhan-quote-result" style={{ marginTop: 20 }}>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <FreshnessBadge state={quote.freshness.toLowerCase() as 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay'} />
+            <FreshnessBadge state={freshnessBadgeState(quote.freshness)} />
             <StatusBadge
               status={quote.freshness === 'UNAVAILABLE' ? 'negative' : quote.freshness === 'STALE' ? 'warning' : 'informational'}
               label={`Quality: ${quote.qualityState}`}
