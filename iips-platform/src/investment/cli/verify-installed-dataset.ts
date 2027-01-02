@@ -552,12 +552,19 @@ export function run(argv: readonly string[]): number {
         detail: `${String(quarterly)} quarterly period(s); expected ${String(args.expectations.quarterlyPeriods)}`,
       });
     }
+    const errorIssues = content.issues.filter((issue) => issue.severity === 'ERROR');
     checks.push({
       id: 'ingestion-issues',
-      ok: content.issues.length === 0,
+      // Gate on ERROR severity, matching coverage-issues: WARNING-severity issues are disclosed in
+      // issues.json and counted here but do not fail verification (e.g. CSV history rows admitted with
+      // unknown filing date — the as-built production parity case). Consumers still fail closed on
+      // unknown filing dates where point-in-time correctness requires them.
+      ok: errorIssues.length === 0,
       detail: content.issues.length === 0
         ? '0 issue(s) recorded in the dataset'
-        : content.issues.map((issue) => `${issue.severity} ${issue.code} ${issue.subject}`).join('; '),
+        : errorIssues.length === 0
+          ? `${String(content.issues.length)} warning-severity issue(s) disclosed in issues.json; 0 error-severity`
+          : errorIssues.map((issue) => `${issue.severity} ${issue.code} ${issue.subject}`).join('; '),
     });
     const rights = manifest.sourceRights;
     checks.push({
