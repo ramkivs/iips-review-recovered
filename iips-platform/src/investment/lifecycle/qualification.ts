@@ -77,7 +77,7 @@ export const QUALIFICATION_RULESET = 'qualification/1.0.0' as const;
 export interface QualificationPolicyConfig {
   readonly valuationPolicyVersion: string;
   readonly freshnessPolicyVersion: string;
-  readonly freshness: { readonly pnlDays: number; readonly balanceSheetDays: number };
+  readonly freshness: { readonly pnlDays: number; readonly balanceSheetDays: number; readonly annualCapDays: number };
   readonly adequacy: {
     readonly minimumAnnualPeriods: number;
     readonly sufficientFieldCoveragePct: number;
@@ -91,6 +91,7 @@ export const DEFAULT_QUALIFICATION_POLICY: QualificationPolicyConfig = Object.fr
   freshnessPolicyVersion: FRESHNESS_POLICY_VERSION,
   freshness: Object.freeze({
     pnlDays: VALUATION_POLICY.freshness.pnlDays,
+    annualCapDays: VALUATION_POLICY.freshness.annualCapDays,
     balanceSheetDays: VALUATION_POLICY.freshness.balanceSheetDays,
   }),
   adequacy: Object.freeze({
