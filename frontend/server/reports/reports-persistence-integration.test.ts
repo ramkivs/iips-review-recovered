@@ -95,7 +95,7 @@ describe('R3-Option B dependency surface', () => {
     // and now `af45c8d…` (IPD PR #302 early quote-timer wake fix). The advance is additive;
     // every subpath this guard's consumers rely on is still published at the new commit.
     expect(manifest.dependencies['iips-production-market-data']).toBe(
-      'github:ramkivs/iips-production-market-data#af45c8d09187054f7e5b4046428ec0684319d1f4',
+      'github:ramkivs/iips-production-market-data#3a5ac7faa7cd62910398fd28de98c55feb68a5d5',
     );
     // The broker-import alias is guarded by `broker-import-package-profile.json`, the single source
     // of truth shared with `scripts/materialize-broker-import.mjs` and the CAP-02 B-1R guard.
