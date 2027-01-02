@@ -8,7 +8,8 @@
  *
  *     • is the *valuation basis* and the *newest reported period* the same thing? (no — and the payload used to publish
  *       only one of them);
- *     • is a **period end** a **filing date**? (no — a late filing must not make an old period current);
+ *     • is a **period end** a **filing date**? (no — but since the operator ruling of 2027-01-02 freshness is
+ *       measured from the filing date, bounded by an outer cap; see the late-filing case below);
  *     • is "no annual period" fresh? (it used to be: staleness was computed from `annual[0]` and fell back to zero
  *       days, i.e. fresh, when the series held only quarters);
  *     • does a missing year or quarter look like a shorter series? (it used to, and every consumer read it as
@@ -22,7 +23,7 @@
  *   It does not relax a threshold, lift a confidence cap, admit an issuer, install a dataset or claim that any issuer
  *   is current. `freshness-policy/1.0.0`'s windows are read from the policy, not restated here, and the decisive case
  *   is the one that asserts an issuer with a 48-day-old quarter is still **stale**, because the valuation rests on a
- *   231-day-old annual period.
+ *   annual period whose filing is beyond the supersession cap.
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -132,17 +133,20 @@ describe('S4-R3 — the freshness rules are period algebra', () => {
   });
 
   test('a period end beyond the window is STALE, and says which window it broke', () => {
-    const block = fresh(seriesOf({ annual: [annualAgo(WINDOWS.pnlDays + 31)] }));
+    // Beyond the annual supersession cap on the filing anchor (period age cap+60, filing age cap+30):
+    // the latest filed annual is no longer fresh, however the filing lag compares to its period end.
+    const block = fresh(seriesOf({ annual: [annualAgo(WINDOWS.annualCapDays + 60)] }));
     assert.equal(block.status, 'STALE');
     assert.deepEqual(block.reasons, ['VALUATION_BASIS_BEYOND_PNL_WINDOW']);
     assert.equal(block.valuationBasis?.withinPnlWindow, false);
-    // The balance-sheet window is the wider one; a period can be beyond the P&L window and inside this one.
-    assert.equal(block.valuationBasis?.withinBalanceSheetWindow, WINDOWS.balanceSheetDays >= WINDOWS.pnlDays + 31);
+    // Under supersession both statement windows share the cap for the latest annual, so beyond the
+    // cap the basis is outside every window at once.
+    assert.equal(block.valuationBasis?.withinBalanceSheetWindow, false);
   });
 
   test('fresh information beside a stale valuation basis: both are published, neither stands for the other', () => {
-    /* The real shape: an annual period 231 days old, and two quarters since. */
-    const annual = annualAgo(231, 46);
+    /* The real shape: an annual period filed beyond the supersession cap, and two quarters since. */
+    const annual = annualAgo(520, 46);
     const block = fresh(
       seriesOf({
         annual: [annual],
@@ -154,7 +158,7 @@ describe('S4-R3 — the freshness rules are period algebra', () => {
     );
     assert.equal(block.status, 'STALE', 'the valuation basis decides the verdict');
     assert.equal(block.valuationBasis?.periodType, 'ANNUAL');
-    assert.equal(block.valuationBasis?.daysSincePeriodEnd, 231);
+    assert.equal(block.valuationBasis?.daysSincePeriodEnd, 520);
     assert.equal(block.latestReported?.periodType, 'QUARTER');
     assert.equal(block.latestReported?.periodEnd, '2026-09-30');
     assert.equal(block.latestReported?.daysSincePeriodEnd, 45);
@@ -164,20 +168,26 @@ describe('S4-R3 — the freshness rules are period algebra', () => {
     assert.notEqual(block.valuationBasis?.periodEnd, block.latestReported?.periodEnd);
   });
 
-  test('a period end is not a filing date: a late filing does not make an old period current', () => {
+  test('freshness is measured from filing: a late filing counts, but the cap still buries ancient periods', () => {
     /*
-     * Same period end, two publication dates 300 days apart. Freshness must not move: the policy measures the
-     * statement, not the lag. This is the failure mode a "days since we learned it" shortcut would produce.
+     * Operator ruling 2027-01-02 (Variant B): freshness runs from the filing date when one is usable,
+     * bounded by the annual supersession cap. The same period end, filed at the clock, is therefore
+     * current; filed 1,293 days ago it is beyond the cap and stale regardless of the period's age.
      */
     const old = { periodType: 'ANNUAL' as const, periodStart: '2022-04-01', periodEnd: '2023-03-31' };
     const earlyFiling = fresh(seriesOf({ annual: [{ ...old, filedAt: '2023-05-01' }] }));
     const lateFiling = fresh(seriesOf({ annual: [{ ...old, filedAt: CLOCK }] }));
     assert.equal(earlyFiling.status, 'STALE');
-    assert.equal(lateFiling.status, 'STALE');
+    assert.equal(lateFiling.status, 'FRESH', 'filed today: the filing anchor is zero days old, inside the cap');
     assert.equal(earlyFiling.valuationBasis?.daysSincePeriodEnd, lateFiling.valuationBasis?.daysSincePeriodEnd);
     assert.notEqual(earlyFiling.valuationBasis?.daysSinceFiling, lateFiling.valuationBasis?.daysSinceFiling);
     assert.equal(lateFiling.valuationBasis?.filedAt, CLOCK);
     assert.equal(lateFiling.valuationBasis?.periodEnd, '2023-03-31');
+    // The cap is the anti-resurrection bound: filed one day beyond it, the same period is stale again.
+    const beyondCap = new Date(Date.parse(`${CLOCK}T00:00:00Z`) - (WINDOWS.annualCapDays + 1) * 86_400_000).toISOString().slice(0, 10);
+    const capped = fresh(seriesOf({ annual: [{ ...old, filedAt: beyondCap }] }));
+    assert.equal(capped.status, 'STALE');
+    assert.equal(capped.valuationBasis?.daysSinceFiling, WINDOWS.annualCapDays + 1);
   });
 
   test('unknown and future filing dates have no zero filing age', () => {
@@ -252,9 +262,9 @@ describe('S4-R3 — the freshness rules are period algebra', () => {
   test('the clock is the caller’s, so one series measured at two clocks moves only where the window is crossed', () => {
     const series = seriesOf({ annual: [annualAgo(190, 40)] });
     const atClock = fresh(series);
-    const later = fresh(series, new Date(Date.parse(`${CLOCK}T00:00:00Z`) + 30 * 86_400_000).toISOString().slice(0, 10));
+    const later = fresh(series, new Date(Date.parse(`${CLOCK}T00:00:00Z`) + (WINDOWS.annualCapDays + 30) * 86_400_000).toISOString().slice(0, 10));
     assert.equal(atClock.status, 'FRESH');
-    assert.equal(later.status, 'STALE', 'no policy change: the same series crosses the 200-day window');
+    assert.equal(later.status, 'STALE', 'no policy change: the same series crosses the annual supersession cap on the filing anchor');
     assert.equal(later.valuationBasis?.periodEnd, atClock.valuationBasis?.periodEnd);
     assert.equal(later.valuationBasis?.filedAt, atClock.valuationBasis?.filedAt);
     assert.equal(later.windows.pnlDays, atClock.windows.pnlDays);
@@ -482,7 +492,7 @@ function assess(
 }
 
 /** A three-year annual history with two quarters of the current fiscal year on top. */
-function annualPlusQuarters(options: { quarters?: boolean; gap?: boolean; stale?: boolean } = {}): RowSpec[] {
+function annualPlusQuarters(options: { quarters?: boolean; gap?: boolean; stale?: boolean; annualStale?: boolean } = {}): RowSpec[] {
   const rows: RowSpec[] = [
     { issuerId: GAMMA.issuerId, periodType: 'ANNUAL', fiscalYear: 2026, periodStart: '2025-04-01', periodEnd: '2026-03-31', filedAt: '2026-05-16' },
     { issuerId: GAMMA.issuerId, periodType: 'ANNUAL', fiscalYear: 2025, periodStart: '2024-04-01', periodEnd: '2025-03-31', filedAt: '2025-05-16', scale: 0.9 },
@@ -498,6 +508,19 @@ function annualPlusQuarters(options: { quarters?: boolean; gap?: boolean; stale?
       periodEnd: options.gap === true ? '2026-12-31' : '2026-09-30',
       filedAt: '2026-11-02', quarterForm: 'DISCRETE', quarterIndex: options.gap === true ? 3 : 2, scale: 0.3,
     });
+  }
+  if (options.annualStale === true) {
+    // Only the annual history shifts back three years: the quarters stay current, so the basis is
+    // beyond the supersession cap while the newest information is fresh — the withholding shape.
+    return rows.map((row) => (row.periodType === 'ANNUAL'
+      ? {
+          ...row,
+          fiscalYear: row.fiscalYear - 3,
+          periodStart: `${Number(row.periodStart.slice(0, 4)) - 3}${row.periodStart.slice(4)}`,
+          periodEnd: `${Number(row.periodEnd.slice(0, 4)) - 3}${row.periodEnd.slice(4)}`,
+          filedAt: `${Number(row.filedAt.slice(0, 4)) - 3}${row.filedAt.slice(4)}`,
+        }
+      : row));
   }
   if (options.stale === true) {
     // Everything shifts three years back, so both limbs are outside the window.
@@ -529,7 +552,8 @@ describe('S4-R3 — a new issuer with quarterly data, through the real ingestion
     const block = assessFreshness({ series, clock: CLOCK, windows: WINDOWS, policyVersion: FRESHNESS_POLICY_VERSION });
     assert.equal(block.valuationBasis?.periodEnd, '2026-03-31', 'the valuation basis is the annual period');
     assert.equal(block.latestReported?.periodEnd, '2026-09-30', 'the newest reported period is the quarter');
-    assert.equal(block.status, 'STALE');
+    // FY26 was filed 2026-05-16: 182 days before this clock, inside the annual supersession cap.
+    assert.equal(block.status, 'FRESH');
 
     /* The coverage read model reports the same decomposition, from the same module. */
     const report = buildInvestmentCoverageReport({
@@ -559,8 +583,9 @@ describe('S4-R3 — a new issuer with quarterly data, through the real ingestion
   });
 
   test('the newest quarter does not make the annual basis fresh — the withholding is unchanged', () => {
-    const payload = assess(install([bundle(annualPlusQuarters())], 'gamma-stale-flag').dataset!, GAMMA.issuerId);
-    assert.equal(payload.asOf.dataAsOf, '2026-03-31', 'the published data-as-of is the valuation basis');
+    // Annual history shifted beyond the supersession cap; the quarters stay current.
+    const payload = assess(install([bundle(annualPlusQuarters({ annualStale: true }))], 'gamma-stale-flag').dataset!, GAMMA.issuerId);
+    assert.equal(payload.asOf.dataAsOf, '2023-03-31', 'the published data-as-of is the valuation basis');
     assert.ok(payload.asOf.stalenessDays > WINDOWS.pnlDays);
     assert.equal(payload.asOf.staleBeyondPolicy, true);
     assert.ok(payload.quality.flags.some((flag) => flag.code === 'STALE_STATEMENTS'));
@@ -667,7 +692,7 @@ describe('S4-R3 — the admitted population, measured', () => {
     assert.equal(installed.dataset!.manifest.coverage.quarterlyPeriods, 2);
   });
 
-  test('per-issuer freshness on the admitted candidate: a fresh quarter beside a stale annual basis', () => {
+  test('per-issuer freshness on the admitted candidate: measured on the filing anchor', () => {
     const dataset = install(ADMITTED_S4R3_INPUTS, 's4r3-freshness').dataset!;
     const facts = Object.fromEntries(
       [INFOSYS, MARICO, KEC].map((issuerId) => {
@@ -684,12 +709,15 @@ describe('S4-R3 — the admitted population, measured', () => {
         ];
       }),
     );
-    // Infosys: the Stage 3 bundle, unchanged, and still the oldest series in the population.
+    // Infosys: the Stage 3 bundle, unchanged, and still the oldest series in the population — its
+    // FY24 annual was filed 2024-04-18, beyond the supersession cap at this clock, so it stays stale.
     assert.deepEqual(facts[INFOSYS], { status: 'STALE', basis: ['ANNUAL', '2024-03-31', 958], latest: ['ANNUAL', '2024-03-31', 958], gaps: 0 });
-    // Marico: refreshed to FY2026, still beyond the 200-day window at this clock.
-    assert.deepEqual(facts[MARICO], { status: 'STALE', basis: ['ANNUAL', '2026-03-31', 228], latest: ['ANNUAL', '2026-03-31', 228], gaps: 0 });
-    // KEC: two quarters since the annual period — the newest information is 43 days old and the basis is 228.
-    assert.deepEqual(facts[KEC], { status: 'STALE', basis: ['ANNUAL', '2026-03-31', 228], latest: ['QUARTER', '2026-09-30', 45], gaps: 0 });
+    // Marico: refreshed to FY2026 and filed 2026-05-05 — 193 days before this clock, inside the cap
+    // (the 228 still published is the period-end age; it no longer decides freshness).
+    assert.deepEqual(facts[MARICO], { status: 'FRESH', basis: ['ANNUAL', '2026-03-31', 228], latest: ['ANNUAL', '2026-03-31', 228], gaps: 0 });
+    // KEC: two quarters since the annual period; the newest information is 45 days old by period end,
+    // and the FY26 basis (filed 2026-05-16, 182 days) is inside the supersession cap.
+    assert.deepEqual(facts[KEC], { status: 'FRESH', basis: ['ANNUAL', '2026-03-31', 228], latest: ['QUARTER', '2026-09-30', 45], gaps: 0 });
     for (const issuerId of [INFOSYS, MARICO, KEC]) assert.equal(facts[issuerId]?.gaps, 0, `${issuerId} has no sequence gap`);
   });
 

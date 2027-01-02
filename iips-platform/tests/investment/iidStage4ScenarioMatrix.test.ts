@@ -735,13 +735,16 @@ describe('§23 scenario 9 — (R) KEC debt-side: components reasoned, bridge ref
     assert.equal(bridged.value, null, 'the bridge produces no number');
   });
 
-  it('caps confidence with STALE_DATA', () => {
+  it('does not cap confidence with STALE_DATA: the FY26 filing is inside the supersession cap', () => {
+    // Operator ruling 2027-01-02 (Variant B): KEC's FY26 annual was filed 2026-05-16, 182 days before
+    // this clock — inside the 460-day annual supersession cap — so the staleness cap and flag lift.
+    // The debt-side incompleteness demonstrated above (NOT_REPORTED components, refused bridge) holds.
     const result = assessAdmitted(kec);
-    assert.ok(result.payload.confidence.caps.includes('STALE_DATA'));
-    assert.ok(result.payload.confidence.combined < 1, 'the cap actually reduces confidence');
-    assert.ok(
+    assert.equal(result.payload.confidence.caps.includes('STALE_DATA'), false);
+    assert.equal(
       result.payload.quality.flags.some((flag) => flag.code === 'STALE_STATEMENTS'),
-      'and the quality block carries the matching flag',
+      false,
+      'and the quality block carries no staleness flag',
     );
   });
 
@@ -751,7 +754,7 @@ describe('§23 scenario 9 — (R) KEC debt-side: components reasoned, bridge ref
      * either layer — `REQUIRED_ITEMS` is nine statement fields and does not include borrowings or current
      * investments, so KEC's required-field coverage is 100% while its capital structure is incomplete. The
      * incompleteness §23 was pointing at is real and is demonstrated above (NOT_REPORTED components, refused
-     * bridge, STALE_DATA cap); it simply does not reach the adequacy ladder.
+     * bridge); it simply does not reach the adequacy ladder.
      *
      * RESOLVED AT S4-R1 (second pass), by evidence rather than by relaxing anything. The two facts are about
      * different things and both are true:
@@ -909,7 +912,7 @@ const MATRIX: readonly ScenarioRow[] = [
     labels: [SYNTHETIC, operator(BUNDLE_MARICO), operator(BUNDLE_KEC)], verdict: 'DEMONSTRATED', residual: null },
   /*
    * S4-R1 second pass: resolved. §23's substantive requirements — NOT_REPORTED components, net debt unresolved,
-   * the bridge refusing, STALE_DATA capping confidence, and missing-with-reason everywhere — all hold on the
+   * the bridge refusing, and missing-with-reason everywhere — all hold on the
    * admitted data. The adequacy label differs because adequacy scores statement coverage, not capital structure;
    * both statements are true and neither threshold moved. Recorded as a documentation-scope divergence with its
    * evidence, which is what §23's own preamble asks for ("missing-with-reason everywhere").

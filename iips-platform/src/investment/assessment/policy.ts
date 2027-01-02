@@ -235,10 +235,15 @@ export const VALUATION_POLICY = Object.freeze({
     EV_SUB_ANNUAL_ARPU_MULT: 5.0,
   }),
 
-  /** R-6.2: per-statement staleness thresholds, in days past period end. */
+  /**
+   * R-6.2: per-statement staleness thresholds, measured from the filing date when usable
+   * (period-end fallback). `annualCapDays` bounds annual supersession: the latest filed annual
+   * stays the valuation basis until a newer annual is filed, never beyond this cap.
+   */
   freshness: Object.freeze({
     pnlDays: 200,
     balanceSheetDays: 250,
+    annualCapDays: 460,
     /** R-6.4: a price older than this many calendar days is refused, not carried forward. */
     priceMaxAgeDays: 7,
   }),

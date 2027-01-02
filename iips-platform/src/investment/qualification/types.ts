@@ -401,6 +401,12 @@ export interface QualificationPolicy {
   readonly pnlFreshnessDays: number;
   readonly balanceSheetFreshnessDays: number;
   /**
+   * Outer cap (days from the filing anchor) for annual-supersession freshness: the latest filed
+   * annual remains usable for annual-anchored derivations until a newer annual is filed, but never
+   * beyond this cap. Quarter/TTM periods keep the day windows above.
+   */
+  readonly annualFreshnessCapDays: number;
+  /**
    * Closing-balance ratios (ROA/ROE on period-end assets/equity) are a declared deviation from the
    * common average-balance convention. They are refused by default; the deviation is surfaced when a
    * caller enables them.
@@ -418,6 +424,7 @@ export interface QualificationPolicy {
 export const DEFAULT_QUALIFICATION_POLICY: QualificationPolicy = Object.freeze({
   pnlFreshnessDays: 200,
   balanceSheetFreshnessDays: 250,
+  annualFreshnessCapDays: 460,
   allowClosingBalanceRatioDerivations: false,
   allowImputedObservations: false,
   allowRestatedPeriods: true,

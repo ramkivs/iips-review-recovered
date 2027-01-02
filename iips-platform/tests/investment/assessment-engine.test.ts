@@ -262,7 +262,9 @@ describe('AC-A1 / AC-A2 — sector behaviour is structural, not cosmetic', () =>
 
 describe('quality flags and staleness', () => {
   test('statements beyond the freshness window raise STALE_STATEMENTS and cap confidence', () => {
-    const { payload } = assessCompany(techAssessmentInput({ generatedAt: '2027-06-30' }));
+    // FY26 was filed 2026-05-16; the annual supersession cap (460 days on the filing anchor) expires
+    // 2027-08-19, so a 2027-09-30 clock is beyond every window for this fixture.
+    const { payload } = assessCompany(techAssessmentInput({ generatedAt: '2027-09-30' }));
     assert.equal(payload.asOf.staleBeyondPolicy, true);
     assert.ok(payload.quality.flags.some((flag) => flag.code === 'STALE_STATEMENTS'));
     assert.ok(payload.confidence.caps.includes('STALE_DATA'));

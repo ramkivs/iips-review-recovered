@@ -123,13 +123,19 @@ describe('Auto AU-002 — v2.0.0 mapping', () => {
     }
   });
 
-  test('a quarterly target is refused; pinning the annual period end resolves the annual figure', () => {
+  test('a quarterly headline resolves the annual figure; pinning the quarter still refuses', () => {
     const spec: Case = {
       periods: [quarter(), annual(FY26), annual(FY25)],
       metrics: [utilisation(78), utilisation(91, { periodEnd: Q1_END, observedAt: '2026-08-10' })],
     };
-    assertRefused(fieldFor(spec), 'PERIOD_MISMATCH', 'FIELD_PERIOD_MISMATCH');
+    // Variant B (2027-01-02): the subsector metric is an annual figure, so it resolves against
+    // the latest filed annual behind the quarter headline — the annual value, never the quarter's.
+    const headline = fieldFor(spec);
+    assert.equal(headline.outcome, 'RESOLVED', headline.note);
+    assert.equal(headline.value, 78);
     assert.equal(fieldFor({ ...spec, periodEnd: END }).value, 78);
+    // An explicit quarter pin keeps legacy semantics: the annual figure is never read as a quarter's.
+    assertRefused(fieldFor({ ...spec, periodEnd: Q1_END }), 'PERIOD_MISMATCH', 'FIELD_PERIOD_MISMATCH');
   });
 
   test('the profile no longer qualifies on AU-007: the Batch-6 removal leaves it NOT_EVALUATED', () => {

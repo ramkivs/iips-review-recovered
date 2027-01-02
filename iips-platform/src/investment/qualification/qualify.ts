@@ -192,6 +192,27 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
           view.periodEnd < chosen.periodEnd,
       ) ?? null;
 
+  // Mixed-period qualification (operator ruling 2027-01-02, Variant B): derivations are
+  // annual-anchored (consecutive-annual comparisons, annual cash-flow/price ratios), so they
+  // resolve against the latest eligible ANNUAL candidate even when a fresher quarter/TTM is
+  // the headline target above. `candidates` is sorted newest-first, so the first ANNUAL entry
+  // is that annual target. Pinned requests keep legacy single-target semantics (a pinned
+  // quarter derives against the quarter; a pinned annual is its own annual target), and the
+  // banking-V3-only route keeps quarter-only targets, so both fall back inside the resolver.
+  const annualTarget = bankingV3Only
+    ? null
+    : pinned !== null
+      ? (chosen !== null && chosen.periodType === 'ANNUAL' ? chosen : null)
+      : (candidates.find((view) => view.periodType === 'ANNUAL') ?? null);
+  const annualPrior = annualTarget === null
+    ? null
+    : series.annual.find(
+        (view) =>
+          view.statementScope === annualTarget.statementScope &&
+          view.fiscalYear === annualTarget.fiscalYear - 1 &&
+          view.periodEnd < annualTarget.periodEnd,
+      ) ?? null;
+
   const context: QualificationContext = Object.freeze({
     content,
     issuerId,
@@ -205,7 +226,7 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     policy,
   });
 
-  const resolver = new FieldResolver(content, context, series, chosen, prior);
+  const resolver = new FieldResolver(content, context, series, chosen, prior, annualTarget, annualPrior);
   const engines: EngineQualification[] = [];
 
   for (const profile of profiles) {
