@@ -1,77 +1,82 @@
-# Phase 2 — `E-06` disposition: Option A (deferral), pending owner signature
+# Phase 2 — `E-06` disposition: CORRECTED record (supersedes v1 of 2027-01-02)
 
 | Field | Value |
 |---|---|
 | **Document ID** | `PHASE2-E06-DISPOSITION-2027-01-02` |
-| **Date** | 2027-01-02 |
+| **Date** | 2027-01-02 (corrected same day) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
-| **Authority** | Phase 2 IRR plan (`PHASE-2-IRR-EXECUTION-PLAN-AND-GATE-2026-12-31.md`, §3.5); tracker §16.696 |
+| **Authority** | Phase 2 IRR plan (`PHASE-2-IRR-EXECUTION-PLAN-AND-GATE-2026-12-31.md`, §3.5); tracker §16.697 |
 | **Criterion / gate** | `E-06` under gate `PA-W11-VER-01` |
-| **Status** | **DRAFT — RECOMMENDS OPTION A DEFERRAL. Not in force until the owner sign-off block in §6 is completed.** |
+| **Status** | **CORRECTED. v1 (merged in PR #1019, commit `f3e376e`) stated the 2026-12-10 W-R4 snapshot as the current position; that was wrong. This version supersedes it. Owner ratification of the corrected record is requested in §6.** |
+
+> **Correction notice.** On owner challenge (2027-01-02) the remote state was re-checked. v1 of this record claimed "Accepted: 0 of 32, gate NOT ENTERED, `verification-state.json` untouched" and cited sandbox inaccessibility of primary documents as a blocker. Both claims described only the **2026-12-10 W-R4 snapshot**. The repository's own `verification-state.json` and per-sector evidence packages — all in-tree since 2026-12-12 — record `E-06` as **ENTERED for 12 sectors** under successive gate revisions, entered by the Principal / Program Authority. §1 below states the verified position; §2 reframes the options against what was actually executed; §3 corrects the readiness-checker citation.
 
 ---
 
-## 1. Facts of record (unchanged by this disposition)
+## 1. Verified facts of record (remote `main`, re-checked 2027-01-02)
 
-- The `E-06` floors are **32 accepted real-issuer `operatingMetricRecords`** — 12 hospitality, 12 consumer, 8 healthcare — each with identity, fiscal-year and band coverage, source provenance and supporting document hashes (`docs/integration/W11-DC-W-R4-E06-OBSERVATION-SET-READINESS-2026-12-10.md`, §2).
-- **Accepted: 0 of 32.** Gate `PA-W11-VER-01` is **NOT ENTERED**; `verification-state.json` is untouched.
-- Genuinely held (§2.1 of the W-R4 record): one sealed hospitality observation (`IHCL-FY2026-OBSERVATION-01`, 7 of 9 inputs, PARTIAL) that does not count toward any floor.
-- Hospitality audit (`docs/integration/W11-EV-E06-AUDIT-AND-GAP-ANALYSIS-2026-12-12.md`): 11 records re-seal byte-identical, but only **9 distinct issuer-periods**, 7 of 8 band families, **0 genuine `NOT_APPLICABLE`** ⇒ not gate-complete.
-- Independent blockers (any one sufficient): (1) primary issuer/exchange documents are unreachable from the sandbox (`bseindia.com`, `nseindia.com`, issuer IR sites return HTTP 000; the repository holds four PDFs, all IHCL); (2) `operatingMetricRecords` is **0** on the installed dataset; (3) no consumer/healthcare candidate rosters exist, and the hospitality roster records all 12 candidates `NOT OBTAINED`.
-- §5.1 of the gate specification voids estimated/interpolated/filled-forward values, synthetic or modelled figures presented as issuer data, vendor/aggregator values without a primary document, `G-3`-kind TRI/vendor data, duplicate issuer-period pairs, and the programme's own worked examples. A fabricated set would have to be withdrawn and re-audited.
+Source: `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` (the only `verification-state.json` in the repository), `gateId: PA-W11-VER-01`, `stateStatus: ENTERED — sector.hospitality, sector.consumer, sector.healthcare, sector.capital-markets, sector.energy, sector.insurance, sector.utilities, sector.auto, sector.telecom, sector.materials, sector.industrials and sector.technology (E-06) frozen and returned`.
 
-## 2. Options
+| Sector entry | Observations | Entered | Authority / instrument | Dataset digest (short) |
+|---|---|---|---|---|
+| hospitality (`e06Entry`) | 14 (prior 12) | 2026-12-12; re-frozen 2026-12-17 | Principal / Program Authority — Rev-2 waiver (`f3e9c9cc…`), re-frozen under Gate Revision 6; added LEMON-TREE-FY2021 (PR #849) + SINCLAIRS-FY2026 (PR #850) | `9f219e06…` |
+| consumer | 14 | 2026-12-16 determination | `CONSUMER-E06-ADM-2026-12-16`; status `FROZEN_WITH_QUALIFICATIONS`; timing policy: 3 issuer letters, 11 accepted signing-date proxies, "not proof of dissemination" | `c6189de0…` |
+| healthcare | 8 | 2026-12-15 | Principal freeze ("grounded quality decision") | `ecc6c7cc…` |
+| capital-markets | 8 | 2026-12-22 | Principal freeze (stated-basis canon §§16.605/16.607) | `7be288aa…` |
+| energy | 13 | 2026-12-22 | Principal freeze (§16.630) | `2d002fc2…` |
+| insurance | 8 | 2026-12-22 | Principal freeze (§16.638) | `aa3cedcd…` |
+| utilities | 12 | 2026-12-22 | Principal freeze (§16.640) | `ecb66d06…` |
+| telecom | 13 | 2026-12-23 | Principal freeze, Gate Revision 15 | `96493662…` |
+| auto | 12 | 2026-12-23 | Principal freeze (§16.649) | `886f50b0…` |
+| materials | 17 | 2026-12-23 | Principal-approved frozen set (§16.660) | `6c234881…` |
+| technology | 12 | 2026-12-23 | Principal-approved freeze (§16.678) | `98e9a3fa…` |
+| industrials | 12 | 2026-12-24 | Principal freeze, Gate Revision 20 | `68e14c5f…` |
 
-### Option A — Deferral (RECOMMENDED)
+Supporting evidence in-tree (verified by full-tree listing, 9,620 paths):
 
-`E-06` remains **NOT SATISFIED**; `PA-W11-VER-01` remains **NOT ENTERED**. No observation is claimed, counted or carried as partial credit toward the floors. Sector routing promotions already recorded in tracker §§16.685–16.694 stand exactly as recorded — `VERIFIED WITH LIMITATIONS`, with their `PA-W11-VER-01` limitations carried verbatim; this disposition neither reopens nor extends them.
+- Per-sector evidence packages `docs/integration/artifacts/w11-ev-<sector>-e06-<date>/` for auto, capital-markets, energy, healthcare, insurance, materials, technology, telecom, utilities — each with observation JSONs, `*-e06-summary.json` (dataset digest, floors, extractions), and audit transcripts.
+- 14 hospitality observation packages under `docs/integration/artifacts/w11-ev-observation-<issuer>-<fy>-2026-12-*` (Chalet, EIH, IHCL, Lemon Tree, Royal Orchid, Sinclairs), each with `observation.json` + `pages.json`.
+- Consumer primary documents: `evidence/consumer-e06-source-archive/` — 8 issuers (Asian Paints, Avenue Supermarts, Britannia, Dabur, Hindustan Unilever, Jubilant FoodWorks, Marico, Nestlé India), annual reports/results releases across FY2022-23…FY2025-26, referenced by SHA-256 in `consumer-e06-frozen-dataset.json` (14 records, `ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION`).
+- 156 PDFs repository-wide. The v1 claim that "the repository holds four PDFs, all IHCL" was false for current `main`.
 
-Completion path (operator host, with primary-document access):
+Open residuals (unchanged by this correction): 17 `residualDispositions` in `verification-state.json`; consumer record qualifications (majority `NOT_VERIFIED` dissemination timing; 11 top-level limitations); sector `LIM-*` limitations carried verbatim at tracker §§16.685–16.694 (`VERIFIED WITH LIMITATIONS`); hospitality HM-008 handled under the recorded governance precedent (`W11-EV-GOVERNANCE-PRECEDENT-HM008-NA-2026-12-12.md`).
 
-1. Acquire primary documents and build governed records per issuer: identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper/engine versions, inputs as mapped, outputs as scored, every refusal/`NOT_APPLICABLE` decision.
-2. Band coverage: every band family exercised on **both sides of at least one threshold** (8/8 hospitality, 9/9 consumer, 4/4 healthcare); ≥2 fiscal years per sector; ≥2 hospitality business models and ≥1 genuine NA observation; ≥4 of 6 consumer segments and ≥1 `MARGIN_RESILIENCE_INDEX` end-to-end; ≥2 healthcare clinical standings plus `HC-007`/`HC-012` paths.
-3. Hospitality completion from the audited set: dedupe to distinct issuer-periods, close `HM-008`, add ≥1 genuine NA observation.
-4. Create consumer/healthcare candidate rosters with verified identities (`identityVerified > 0`).
-5. Freeze the dataset digest over the complete set before adjudication; independent verifier re-derives ≥20% of mapped inputs at 100% agreement (`V-09`).
+## 2. Options — reframed against what was executed
 
-### Option B — Owner-signed scope reduction
+v1 presented A (deferral) / B (signed scope reduction) / C (real evidence completion) as a pending choice. Re-checking shows the December programme in fact executed a **combination of C and B mechanisms**, sector by sector: primary-document evidence was collected and sealed (C-style completion), and the gate specification itself was formally revised along the way (Rev 1 → Rev 20+, Rev-2 waiver for hospitality, consumer determination `CONSUMER-E06-ADM-2026-12-16`) — i.e., scope changes were made by signed gate revision, not silently (B-style, executed by the Principal). **Option A (deferral) was not taken**; it accurately describes only the position inside the 2026-12-10 W-R4 snapshot.
 
-The owner amends the `PA-W11-VER-01` floors/spec in a signed record (restated floors per sector). The readiness checker reads floors from the gate specification, so it tracks the amendment without silent drift. Until such a record is signed, Option B does not exist and no reduced floor may be quoted.
+For completeness, the three options as decision-point choices were:
 
-### Option C — Real evidence completion
+- **Option A — Deferral:** leave `E-06` NOT SATISFIED with no claims counted, completing evidence later on an operator host. (Not the path taken.)
+- **Option B — Owner-signed scope reduction:** amend `PA-W11-VER-01` floors/spec by signed record; the checker reads floors from the gate, so it tracks amendments. (Mechanism exercised via gate revisions 1–20+ and recorded determinations/waivers.)
+- **Option C — Real evidence completion:** sealed records meeting the floors with frozen digests and independent re-derivation. (Mechanism exercised per sector, Dec 12–24, with qualifications recorded rather than concealed.)
 
-The only path to "`E-06` satisfied": sealed records meeting the floors, band coverage on both sides of every threshold, frozen dataset digest, and `V-09` re-derivation — as itemised in Option A's completion path. This is **not producible** in a sandbox PR; it requires operator-host primary documents. No partial credit is claimed en route.
+Still forbidden under every option: filling, interpolating or duplicating observations; counting distinct issuer-periods inconsistently with the sealed sets; entering anything into `verification-state.json` without a recorded gate-revision instrument; restating counts above the sealed evidence.
 
-**Forbidden under every option:** filling, interpolating or duplicating observations; counting the 9 distinct hospitality issuer-periods as 11; entering any observation into `verification-state.json` without Option C completing; restating accepted counts above the sealed evidence.
+## 3. Readiness checker — corrected scope
 
-## 3. Verification performed for this record
+`cd iips-platform && npx tsx scripts/w11-wr4-readiness-check.ts` prints `PASS — 18 checks: historical 2026-12-10 W-R4 snapshot reproduced (… 0 of 32 accepted in that pre-W11-EV snapshot)`. Verified against the script source: it validates **only** that historical snapshot artifact (`evidence/real-issuer/W-R4-OBSERVATION-SET-2026-12-10/observation-set-reconciliation.json`) — its digest, the gate floors (hospitality 12 / consumer 12 / healthcare 8), and that the snapshot's held observation is PARTIAL and not floor-counted. **PASS therefore evidences snapshot integrity, not current gate state**, and v1's use of it as current-position verification was incorrect. Current state is `verification-state.json` (§1), which the checker does not read.
 
-| Check | Result |
-|---|---|
-| `cd iips-platform && npx tsx scripts/w11-wr4-readiness-check.ts` (branch tree, 2027-01-02) | **PASS — 18 checks**, exit 0: "historical 2026-12-10 W-R4 snapshot reproduced (W-R4 floors read from the gate; 0 of 32 accepted in that pre-W11-EV snapshot)" |
-| Negative control (existing, W-R4 §6) | inflating the accepted count fails on digest + count, as intended |
-| Artifact drift | This disposition changes no reconciliation artifact, sealed observation, or gate file; checker outcome is therefore identical to the W-R4 record |
+## 4. What remains for the owner
 
-## 4. Effect until signature
-
-Until §6 is completed this document is a recorded recommendation only: `E-06` status remains exactly as §1 states, and no workflow, gate or tracker state changes on the strength of this draft alone. On signature, Option A (or the owner's substituted B/C instruction) takes effect and the master tracker entry (§16.696) is read subject to that signature.
+Not an A/B/C choice — that decision was taken and executed in December. The live items are residual: (1) disposition/closure plan for the 17 `residualDispositions` and sector `LIM-*` limitations carried at tracker §§16.685–16.694; (2) consumer qualifications (timing proxies, `FROZEN_WITH_QUALIFICATIONS`); (3) whether the Rev-2 hospitality waiver posture remains acceptable or should be retired under a later revision. §6 requests ratification of this corrected record and direction on (1)–(3).
 
 ## 5. Companion records
 
-- `PHASE-2-IRR-EXECUTION-PLAN-AND-GATE-2026-12-31.md` §3.5 (this disposition's mandate).
-- `docs/integration/W11-DC-W-R4-E06-OBSERVATION-SET-READINESS-2026-12-10.md` (floors, held evidence, blockers).
-- `docs/integration/W11-EV-E06-AUDIT-AND-GAP-ANALYSIS-2026-12-12.md` (hospitality audit).
-- `evidence/real-issuer/W-R4-OBSERVATION-SET-2026-12-10/observation-set-reconciliation.json` (machine-readable reconciliation; unchanged).
-- Master tracker §16.696.
+- `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` (governing state; 12 sector entries).
+- `docs/integration/W11-DC-W-R4-E06-OBSERVATION-SET-READINESS-2026-12-10.md` (the Dec-10 snapshot — historical only).
+- `docs/integration/W11-EV-INDEPENDENT-AUDIT-2026-12-17.md`; `docs/integration/W11-EV-GOVERNANCE-PRECEDENT-HM008-NA-2026-12-12.md`.
+- Per-sector `w11-ev-<sector>-e06-*` summaries/audit transcripts; `evidence/consumer-e06-source-archive/`.
+- Master tracker §16.696 (superseded v1 entry) and §16.697 (correction).
 
-## 6. Owner sign-off (placeholder — complete to adopt)
+## 6. Owner ratification (placeholder — complete to adopt)
 
-- [ ] **Option A — Deferral adopted** (recommended): `E-06` remains NOT SATISFIED / gate NOT ENTERED until Option C completes on the operator host.
-- [ ] **Option B — Scope reduction directed**: floors to be restated by signed amendment before any reliance.
-- [ ] **Option C — Evidence completion directed**: operator-host collection per §2 Option C / §3 criteria.
+- [ ] **Corrected record ratified**: §1 facts accepted as the current `E-06` position; v1 superseded.
+- [ ] **Residual closure directed**: owner to disposition the 17 residual items / `LIM-*` limitations and consumer qualifications by a dated plan.
+- [ ] **Waiver posture directed**: confirm or retire the hospitality Rev-2 waiver basis under current gate revision.
 
 Owner signature: ____________________________________  Date: ________________
 
 Name / authority: ____________________________________
 
-_Completing this block (and only this block) converts this draft into the governing disposition. The readiness checker, reconciliation artifact and `verification-state.json` must not be edited on the strength of an unsigned copy._
+_Ratifying this block adopts the corrected facts. It does not alter any sealed dataset, digest, or `verification-state.json` entry — those change only by gate-revision instrument._
