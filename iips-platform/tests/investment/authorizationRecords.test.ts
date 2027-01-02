@@ -180,8 +180,8 @@ function refusedCitation(run: () => unknown, code: string, ...mentions: string[]
 }
 
 describe('W05 — the record list transcribes the committed records, and nothing else', () => {
-  test('twenty-one records are listed, all decision O3', () => {
-    assert.equal(AUTHORIZATION_RECORDS.length, 21);
+  test('twenty-three records are listed, all decision O3', () => {
+    assert.equal(AUTHORIZATION_RECORDS.length, 23);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => [record.decision, record.decisionDate]), [
       ['O3', '2026-11-13'],
       ['O3', '2026-11-14'],
@@ -204,6 +204,8 @@ describe('W05 — the record list transcribes the committed records, and nothing
       ['O3', '2026-12-27'],
       ['O3', '2026-12-27'],
       ['O3', '2026-12-13'],
+      ['O3', '2027-01-02'],
+      ['O3', '2027-01-02'],
     ]);
     assert.deepEqual(AUTHORIZATION_RECORDS.map((record) => record.record), [
       'docs/integration/IID-O3-DATASET-ADMISSION-PA-DECISION-2026-11-13.md',
@@ -227,6 +229,8 @@ describe('W05 — the record list transcribes the committed records, and nothing
       'docs/integration/IID-O3-P3B-COMBINED-55-CA-VEDL-PA-DECISION-2026-12-27.md',
       'docs/integration/IID-O3-P3B-COMBINED-55-CA-ALL-PA-DECISION-2026-12-27.md',
       'docs/integration/IID-O3-BANKING-V3-Q2-LOCAL-DECISION-2026-12-13.md',
+      'docs/integration/IID-O3-P7-PROD-REBUILD-55-DECISION-2027-01-02.md',
+      'docs/integration/IID-O3-P7-BANKING-V3-Q2-REBOUND-DECISION-2027-01-02.md',
     ]);
   });
 
