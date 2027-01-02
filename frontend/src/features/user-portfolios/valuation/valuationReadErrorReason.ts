@@ -6,7 +6,7 @@
  *   The IPD message is arbitrary provider text and must NEVER be rendered or exported:
  *   it could carry identifiers, credentials, paths or other data outside the contract.
  *   Only the EXACT message grammar of the merged IPD implementation
- *   (`af45c8d09187054f7e5b4046428ec0684319d1f4`), carrying an allowlisted reason token
+ *   (`3a5ac7faa7cd62910398fd28de98c55feb68a5d5`), carrying an allowlisted reason token
  *   under the public `STALE_DATA_SUPPRESSED` code, is recognized; a recognized token maps
  *   to a fixed short plain-English label. Absent, malformed, unexpected or unrecognized
  *   input shows the public code alone — the raw message is never displayed, exported, or

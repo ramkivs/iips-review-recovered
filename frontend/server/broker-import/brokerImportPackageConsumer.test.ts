@@ -115,7 +115,7 @@ const frontendRoot = resolve(here, '..', '..');
 // IPD PR #302 merge handles early quote timer wakes: a just-future quote is re-evaluated
 // after the bounded wait instead of being rejected immediately (same public failure code,
 // fixed reason tokens). The prior pin was PR #301 quote-family pacing and deadline transport.
-export const EXPECTED_IPD_PIN_SHA = 'af45c8d09187054f7e5b4046428ec0684319d1f4';
+export const EXPECTED_IPD_PIN_SHA = '3a5ac7faa7cd62910398fd28de98c55feb68a5d5';
 
 /**
  * The prior primary pin (IPD PR #301 quote-family pacing), retained so a silent
