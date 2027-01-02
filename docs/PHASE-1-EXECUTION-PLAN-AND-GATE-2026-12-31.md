@@ -3,7 +3,8 @@
 **Date:** 2026-12-31 · **Method:** remote-only (`gh api` / `git ls-remote` / `gh pr list`); no local working-tree inspection of IRR or IPD.
 **Audit basis:** IRR `main@29293340f6bc66f83d0365accd9db59a86455b7b`, IPD `main@5339e35ac7c4f46bbc2383355699aae7c0fd3983`.
 **Branch:** `arena/d371cd19-iips-review-recovered` (created from current IRR `main@2be1a50de30828d1e94b787dd71002cba4a2f416`, which had advanced 2 commits since the audit).
-**IRR PR:** https://github.com/ramkivs/iips-review-recovered/pull/1019 — commit `c5cbdf0ff942b47eddb4d3df6f2cf352552bd7e8` (13 files).
+**IRR PR:** https://github.com/ramkivs/iips-review-recovered/pull/1019 — branch head `a206f1d…` (code commit `c5cbdf0ff942b47eddb4d3df6f2cf352552bd7e8`, 13 files; gate-doc commit `a206f1d…`).
+**IRR CI on `a206f1d`:** `CI` (`Typecheck · Test · Build`, run `53289658245`) **PASS** 4m58s; `Windows test compatibility (focused)` (run `53289658270`) **PASS** 3m1s.
 **IPD:** no push possible with the current token — exact ready-to-apply patch below (see Blockers).
 
 ---
@@ -118,22 +119,21 @@ describe('D05 identity count reconciliation (Phase 1)', () => {
 | 1.2 | D05 count reconciled | IPD `tests/d05_count_reconciliation.test.ts`: dataset length === 2390; navigation + surface both contain `2,390` and `SUPERSEDED`; any `2,250` has `SUPERSEDED` within ±120 chars | **Not pushed** (IPD 403) |
 | 1.3 | No fake LIVE | `Badges.test.tsx` `freshnessBadgeState` table (LIVE→live, SNAPSHOT→snapshot, STALE→stale, REPLAY→replay, UNAVAILABLE/GOOD/unknown/''/null/undefined→unavailable); `ExecutiveDashboard.test.tsx` `it.each(['STALE','UNAVAILABLE','REPLAY'])` asserts `freshness-live` absent; `grep -n "=== 'SNAPSHOT' ? 'snapshot' : 'live'" frontend/src` → no hits | Committed |
 | 1.4 | Prototype noise retired | `docs/PHASE-1-TRUST-CLEANUP-2026-12-31.md` out-of-scope list; `search/code` in `frontend/src` for `18,732`, `Monte Carlo`, `What-If`, `SEBI LODR` = 0; historical W11 "12 engines" preserved verbatim | Committed |
-| Gate | IRR build/test | `iips-platform` CI floors: 40/40 unit, 37/37 integration, 2500/2499 investment, 934/934 regression; `CI` Typecheck · Test · Build | **Pending CI on `c5cbdf0`** |
+| Gate | IRR build/test | `CI` (`Typecheck · Test · Build`, run `53289658245`) + `Windows test compatibility` (run `53289658270`) on `a206f1d` | **PASS** (4m58s / 3m1s) |
 
 ---
 
 ## 4. Phase 1 gate sign-off
 
-**Verdict: CONDITIONAL PASS (IRR-side code complete; two blockers remain).**
+**Verdict: CONDITIONAL PASS — IRR-side Phase 1 complete and CI-green; IPD-side item 2 blocked by token permissions.**
 
 | Item | Status |
 |---|---|
-| 1.1 Executive rank-based `TrendIndicator` | **PASS (code + tests committed)** — CI verification pending |
+| 1.1 Executive rank-based `TrendIndicator` | **PASS** — code + tests committed in PR #1019; CI green on `a206f1d` |
 | 1.2 D05 2,390 / 2,250 reconciliation | **FAIL / BLOCKED** — IRR doc done; IPD `navigation.ts`, `SecurityMasterSurface.tsx` and the new test could not be pushed (HTTP 403) |
-| 1.3 SNAPSHOT vs live Dhan labels | **PASS (code + tests committed)** — found and fixed 6 real fake-LIVE ternaries + 3 unsafe lowercase casts; CI pending |
-| 1.4 Retire dead prototype noise | **PASS (docs committed; live frontend verified clean)** |
+| 1.3 SNAPSHOT vs live Dhan labels | **PASS** — 6 fake-LIVE ternaries + 3 unsafe lowercase casts fixed; fail-closed `freshnessBadgeState` + tests; CI green |
+| 1.4 Retire dead prototype noise | **PASS** — out-of-scope record committed; live frontend verified clean; historical W11 records preserved |
 
 ### Blockers
-1. **IPD write permission (403):** `gh api POST repos/ramkivs/iips-production-market-data/git/blobs` → *"Resource not accessible by integration (HTTP 403)"*; `git push` → *"Permission to ramkivs/iips-production-market-data.git denied to ramkivs"*, despite REST `permissions.push: true`. Requires GitHub reconnect / Contents write permission on IPD, then apply §2 patch and open the IPD PR.
-2. **IRR PR #1019 CI pending:** `CI` run `53289464911` and `Windows test compatibility` `53289464926` were queued at sign-off; the Phase 1 gate is final only once `Typecheck · Test · Build` is green with existing floors.
-3. **Inherited Phase 2 blocker (not introduced by Phase 1):** IPD `main@5339e35` CI remains red (`typecheck · build · test` + `executed test count` failure). Phase 1 deliberately does not fix it.
+1. **IPD write permission (403):** `gh api POST repos/ramkivs/iips-production-market-data/git/blobs` → *"Resource not accessible by integration (HTTP 403)"*; `git push` → *"Permission to ramkivs/iips-production-market-data.git denied to ramkivs"*, despite REST `permissions.push: true`. Requires GitHub reconnect / Contents write permission on IPD, then apply §2 patch and open the IPD PR. **This is the sole Phase 1 failure.**
+2. **Inherited Phase 2 blocker (not introduced by Phase 1):** IPD `main@5339e35` CI remains red (`typecheck · build · test` + `executed test count` failure). Phase 1 deliberately does not fix it.
