@@ -5714,6 +5714,7 @@ var QUALIFICATION_CODE_SEVERITY = Object.freeze({
 var DEFAULT_QUALIFICATION_POLICY = Object.freeze({
   pnlFreshnessDays: 200,
   balanceSheetFreshnessDays: 250,
+  annualFreshnessCapDays: 460,
   allowClosingBalanceRatioDerivations: false,
   allowImputedObservations: false,
   allowRestatedPeriods: true,
@@ -18275,10 +18276,15 @@ var VALUATION_POLICY = Object.freeze({
     /** Telecom: default EV/subscriber factor expressed in years of annualised ARPU. */
     EV_SUB_ANNUAL_ARPU_MULT: 5
   }),
-  /** R-6.2: per-statement staleness thresholds, in days past period end. */
+  /**
+   * R-6.2: per-statement staleness thresholds, measured from the filing date when usable
+   * (period-end fallback). `annualCapDays` bounds annual supersession: the latest filed annual
+   * stays the valuation basis until a newer annual is filed, never beyond this cap.
+   */
   freshness: Object.freeze({
     pnlDays: 200,
     balanceSheetDays: 250,
+    annualCapDays: 460,
     /** R-6.4: a price older than this many calendar days is refused, not carried forward. */
     priceMaxAgeDays: 7
   }),
@@ -18877,13 +18883,31 @@ function evidenceOf(view, observation, components = [], sourceClass = null) {
     components: Object.freeze([...components])
   });
 }
+var ANNUAL_ANCHORED_DERIVATIONS = /* @__PURE__ */ new Set([
+  "REVENUE_GROWTH_YOY_PCT",
+  "CM_AUM_GROWTH_YOY_PCT",
+  "RAB_GROWTH_YOY_PCT",
+  "IN_ORDER_GROWTH_YOY_PCT",
+  "GROSS_DEBT_TO_EBITDA_X",
+  "EV_TO_TRAILING_EBITDA_X",
+  "FCF_YIELD_MCAP_PCT",
+  "TELECOM_FCF_YIELD_MCAP_PCT",
+  "PE_RATIO_X",
+  "CAPEX_TO_REVENUE_PCT",
+  "FFO_TO_GROSS_DEBT_PCT",
+  "BACKLOG_TO_REVENUE_X",
+  "MARGIN_RESILIENCE_INDEX",
+  "RECEIVABLE_DAYS"
+]);
 var FieldResolver = class {
-  constructor(content, context, series, target, prior) {
+  constructor(content, context, series, target, prior, annualTarget, annualPrior) {
     this.content = content;
     this.context = context;
     this.series = series;
     this.target = target;
     this.prior = prior;
+    this.annualTarget = annualTarget;
+    this.annualPrior = annualPrior;
     this.memo = /* @__PURE__ */ new Map();
     this.capitalStructure = null;
     this.capitalStructureBuilt = false;
@@ -18955,7 +18979,8 @@ var FieldResolver = class {
       if (applicabilityResolution !== null) return applicabilityResolution;
     }
     if (mapping.applicability.kind === "METRIC_ABSENT") {
-      const probe = this.resolveOperatingMetricForPeriod(mapping.applicability.metricId, this.target, {
+      const probeView = this.viewFor(mapping);
+      const probe = this.resolveOperatingMetricForPeriod(mapping.applicability.metricId, probeView, {
         requiredScope: this.context.policy.requiredStatementScope,
         freshnessWindowDays: null
       });
@@ -18970,7 +18995,7 @@ var FieldResolver = class {
             sourceValue: null,
             source: { kind: "OPERATING_METRIC", ref: mapping.applicability.metricId }
           },
-          note: `${mapping.applicability.metricId} is absent from this dataset at ${this.target.periodEnd}: ${this.target.statementScope} by-nature reporting without disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES has no governed record \u2014 ${mapping.applicability.rationale}`
+          note: `${mapping.applicability.metricId} is absent from this dataset at ${probeView.periodEnd}: ${probeView.statementScope} by-nature reporting without disclosed grossProfit or COST_OF_REVENUE/COST_OF_SERVICES has no governed record \u2014 ${mapping.applicability.rationale}`
         };
       }
     }
@@ -19080,7 +19105,7 @@ var FieldResolver = class {
     if (rule.notApplicableSubsectors.includes(normalised)) {
       const probedMetric = mapping.source.kind === "OPERATING_METRIC" ? mapping.source.metricId : mapping.source.kind === "DERIVATION" ? DERIVATIONS2[mapping.source.derivationId].requiresMetrics?.[0] : void 0;
       if (rule.naOnlyWhenAbsent === true && probedMetric !== void 0) {
-        const probe = this.resolveOperatingMetricForPeriod(probedMetric, this.target, {
+        const probe = this.resolveOperatingMetricForPeriod(probedMetric, this.annualTarget ?? this.target, {
           requiredScope: this.context.policy.requiredStatementScope,
           freshnessWindowDays: null
         });
@@ -19106,23 +19131,55 @@ var FieldResolver = class {
     }
     return null;
   }
-  /** Freshness is evaluated before resolution so a stale period refuses once, with one code. */
+  /** The view a field resolves against: derivations are annual-anchored under mixed-period qualification. */
+  viewFor(mapping) {
+    return mapping.source.kind === "DERIVATION" && ANNUAL_ANCHORED_DERIVATIONS.has(mapping.source.derivationId) ? this.annualTarget ?? this.target : this.target;
+  }
+  /**
+   * Freshness age from the filing anchor: a usable ISO `filedAt` at or before the assessment
+   * clock, else the period end. A blank, invalid or future `filedAt` never reads as zero age —
+   * it falls back to the period end, preserving the pre-2027 behaviour for rows whose filing
+   * date was never captured.
+   */
+  freshnessAgeDays(view) {
+    const filedAt = view.filedAt;
+    if (typeof filedAt === "string" && /^\d{4}-\d{2}-\d{2}/.test(filedAt)) {
+      const age = daysBetween(filedAt.slice(0, 10), this.context.asOf);
+      if (age !== null && age >= 0) return age;
+    }
+    return daysBetween(view.periodEnd, this.context.asOf);
+  }
+  /** Annual supersession applies only to the annual target view itself, never to priors or history rows. */
+  annualSupersessionApplies(view) {
+    return view !== null && view === this.annualTarget && view.periodType === "ANNUAL";
+  }
+  freshnessLimitDays(view, windowDays) {
+    return this.annualSupersessionApplies(view) ? this.context.policy.annualFreshnessCapDays : windowDays;
+  }
+  /**
+   * Freshness is evaluated before resolution so a stale period refuses once, with one code.
+   * The governing view is the field's own view (derivations: the annual target); age is measured
+   * from the filing anchor (period-end fallback), and the annual target uses supersession: fresh
+   * while it remains the latest filed annual, bounded by the policy cap.
+   */
   stalenessRefusal(mapping) {
-    const view = this.target;
+    const view = this.viewFor(mapping);
     if (view === null) return null;
-    const age = daysBetween(view.periodEnd, this.context.asOf);
-    const limit = mapping.freshnessKind === "BALANCE_SHEET" ? this.context.policy.balanceSheetFreshnessDays : this.context.policy.pnlFreshnessDays;
-    if (age === null) {
+    const periodAge = daysBetween(view.periodEnd, this.context.asOf);
+    if (periodAge === null) {
       return refuse("INVALID", "FIELD_PERIOD_MISMATCH", `The period end '${view.periodEnd}' is not a usable ISO date, so freshness cannot be established.`);
     }
-    if (age < 0) {
+    if (periodAge < 0) {
       return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
     }
+    const supersession = this.annualSupersessionApplies(view);
+    const age = this.freshnessAgeDays(view) ?? periodAge;
+    const limit = supersession ? this.context.policy.annualFreshnessCapDays : mapping.freshnessKind === "BALANCE_SHEET" ? this.context.policy.balanceSheetFreshnessDays : this.context.policy.pnlFreshnessDays;
     if (age > limit) {
       return refuse(
         "STALE",
         "FIELD_STALE",
-        `The latest period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the ${mapping.freshnessKind === "BALANCE_SHEET" ? "balance-sheet" : "P&L"} window is ${limit} days (${mapping.freshness}).`,
+        supersession ? `The latest annual period (end ${view.periodEnd}, filed ${view.filedAt || "date not captured"}) is ${age} days before ${this.context.asOf} on the filing anchor; the annual supersession cap is ${limit} days and no newer annual has been filed (${mapping.freshness}).` : `The latest period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the ${mapping.freshnessKind === "BALANCE_SHEET" ? "balance-sheet" : "P&L"} window is ${limit} days (${mapping.freshness}).`,
         {
           ...EMPTY_EVIDENCE,
           periodEnd: view.periodEnd,
@@ -19321,8 +19378,8 @@ var FieldResolver = class {
     }
     return { ok: true, record, value: observation.value, evidence: metricEvidence };
   }
-  resolveMetric(mapping, metricId) {
-    const target = this.target;
+  resolveMetric(mapping, metricId, view) {
+    const target = view ?? this.target;
     const outcome = this.resolveOperatingMetricForPeriod(metricId, target, {
       requiredScope: this.context.policy.requiredStatementScope,
       freshnessWindowDays: null
@@ -19459,7 +19516,7 @@ var FieldResolver = class {
       );
     }
     const metricId = metricBySubsector[normalised];
-    const target = this.target;
+    const target = this.annualTarget ?? this.target;
     if (target.periodType !== "ANNUAL") {
       return refuse(
         "PERIOD_MISMATCH",
@@ -19474,7 +19531,7 @@ var FieldResolver = class {
         `${metricId} is accepted on a consolidated basis only; this qualification is ${target.statementScope}.`
       );
     }
-    return this.resolveMetric(mapping, metricId);
+    return this.resolveMetric(mapping, metricId, target);
   }
   resolveSelector(mapping) {
     const vocabulary = mapping.source.kind === "ISSUER_SUBSECTOR" ? mapping.source.vocabulary : [];
@@ -20068,7 +20125,9 @@ var FieldResolver = class {
     return resolved;
   }
   computeDerivation(derivationId) {
-    const view = this.target;
+    const useAnnual = this.annualTarget !== null && ANNUAL_ANCHORED_DERIVATIONS.has(derivationId);
+    const view = useAnnual ? this.annualTarget : this.target;
+    const prior = useAnnual ? this.annualPrior : this.prior;
     if (view === null) {
       return refuse("MISSING", "ENGINE_NO_CONSOLIDATED_PERIOD", "No annual consolidated period exists, so no derivation can run.");
     }
@@ -20136,7 +20195,7 @@ var FieldResolver = class {
       if (view.periodType !== "ANNUAL") {
         return blocked(`${derivationId} compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
       }
-      const previous = this.prior;
+      const previous = prior;
       if (previous === null) return blocked(`no prior annual period is available for ${view.periodEnd}.`);
       const previousRevenue = periodObservation(previous, "REVENUE_FROM_OPERATIONS");
       snapshotOf("REVENUE_FROM_OPERATIONS", previousRevenue);
@@ -20226,7 +20285,7 @@ var FieldResolver = class {
       if (view.periodType !== "ANNUAL") {
         return blocked(`CM_AUM_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
       }
-      const previous = this.prior;
+      const previous = prior;
       if (previous === null) {
         return blocked(`no prior consolidated annual period is available for ${view.periodEnd}.`);
       }
@@ -20284,11 +20343,13 @@ var FieldResolver = class {
       if (pnlAge < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `REVENUE_FROM_OPERATIONS period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `REVENUE_FROM_OPERATIONS period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const revenue2 = input("REVENUE_FROM_OPERATIONS");
@@ -20331,11 +20392,13 @@ var FieldResolver = class {
       if (pnlAge < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `EBIT period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `EBIT period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const ebit = input("EBIT");
@@ -20430,7 +20493,7 @@ var FieldResolver = class {
       if (view.periodType !== "ANNUAL") {
         return blocked(`UM_RAB_GROWTH_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
       }
-      const previous = this.prior;
+      const previous = prior;
       if (previous === null) {
         return blocked(`no prior consolidated annual period is available for ${view.periodEnd}.`);
       }
@@ -20482,11 +20545,13 @@ var FieldResolver = class {
       if (pnlAge < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `MANAGEMENT_AND_FRANCHISE_FEE_REVENUE period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `MANAGEMENT_AND_FRANCHISE_FEE_REVENUE period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
@@ -20584,18 +20649,21 @@ var FieldResolver = class {
       if (age < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const bsLimit = this.freshnessLimitDays(view, this.context.policy.balanceSheetFreshnessDays);
+      const anchorAge = this.freshnessAgeDays(view) ?? age;
+      if (anchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `Trailing consolidated EBITDA period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `Trailing consolidated EBITDA period end ${view.periodEnd} is ${anchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
-      if (age > this.context.policy.balanceSheetFreshnessDays) {
+      if (anchorAge > bsLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `Balance-sheet period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the balance-sheet window is ${this.context.policy.balanceSheetFreshnessDays} days.`
+          `Balance-sheet period end ${view.periodEnd} is ${anchorAge} days before ${this.context.asOf}; the balance-sheet window is ${bsLimit} days.`
         );
       }
       const ebitda = input("EBITDA");
@@ -20893,11 +20961,13 @@ var FieldResolver = class {
       if (age < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? age;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `${derivationId} period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const shares = input("SHARES_OUTSTANDING");
@@ -21095,11 +21165,13 @@ var FieldResolver = class {
       if (age < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? age;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `${derivationId} period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const ocfBeforeWc = input("OCF_BEFORE_WORKING_CAPITAL");
@@ -21188,7 +21260,7 @@ var FieldResolver = class {
       if (view.periodType !== "ANNUAL") {
         return blocked(`IN_ORDER_INTAKE_YOY_PCT compares consecutive annual periods, and the selected target is ${view.periodType} ${view.periodEnd}; an annual prior is not a like-for-like base for a shorter period.`);
       }
-      const previous = this.prior;
+      const previous = prior;
       if (previous === null) return blocked(`no prior annual period is available for ${view.periodEnd}.`);
       const previousIntake = periodObservation(previous, "IN_ORDER_INTAKE");
       snapshotOf("IN_ORDER_INTAKE", previousIntake);
@@ -21265,11 +21337,13 @@ var FieldResolver = class {
       if (pnlAge < 0) {
         return refuse("INVALID", "FIELD_OBSERVED_IN_FUTURE", `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           "STALE",
           "FIELD_STALE",
-          `R&D / revenue period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`
+          `R&D / revenue period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`
         );
       }
       const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
@@ -21666,6 +21740,10 @@ function qualifyIssuerToEngines(request) {
   const prior = chosen === null ? null : series.annual.find(
     (view) => view.statementScope === chosen.statementScope && view.fiscalYear === chosen.fiscalYear - 1 && view.periodEnd < chosen.periodEnd
   ) ?? null;
+  const annualTarget = bankingV3Only ? null : pinned !== null ? chosen !== null && chosen.periodType === "ANNUAL" ? chosen : null : candidates.find((view) => view.periodType === "ANNUAL") ?? null;
+  const annualPrior = annualTarget === null ? null : series.annual.find(
+    (view) => view.statementScope === annualTarget.statementScope && view.fiscalYear === annualTarget.fiscalYear - 1 && view.periodEnd < annualTarget.periodEnd
+  ) ?? null;
   const context = Object.freeze({
     content,
     issuerId,
@@ -21678,7 +21756,7 @@ function qualifyIssuerToEngines(request) {
     statementScope: chosen?.statementScope ?? null,
     policy
   });
-  const resolver = new FieldResolver(content, context, series, chosen, prior);
+  const resolver = new FieldResolver(content, context, series, chosen, prior, annualTarget, annualPrior);
   const engines = [];
   for (const profile2 of profiles) {
     const sectorApplicable = issuer.sector === profile2.sectorFamily;

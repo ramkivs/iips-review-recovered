@@ -353,7 +353,7 @@ describe('IES-016 acceptance — TL-003 revenue growth', () => {
     assertRefused(growth(-1_000), 'DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE');
   });
 
-  test('derivation: a missing prior year and a shorter-than-annual target both block', () => {
+  test('derivation: a missing prior year blocks; a fresher quarter derives against the filed annual pair (Variant B)', () => {
     const onlyCurrent = fieldIn(report({ periods: [annual(FY26, { REVENUE_FROM_OPERATIONS: filed(55_000, END) })], metrics: [] }), 'TL-003');
     assertRefused(onlyCurrent, 'DERIVATION_BLOCKED', 'FIELD_DERIVATION_INPUT_MISSING');
     assert.match(String(onlyCurrent.note), /no prior annual period/);
@@ -366,9 +366,17 @@ describe('IES-016 acceptance — TL-003 revenue growth', () => {
       filingRef: 'FIL-TL-Q1FY27',
       values: { REVENUE_FROM_OPERATIONS: filed(13_000, '2026-06-30') },
     };
-    const shortTarget = fieldIn(report({ periods: [quarter, fy26, annual(FY25, { REVENUE_FROM_OPERATIONS: filed(50_000, FY25.periodEnd) })], metrics: [] }), 'TL-003');
-    assertRefused(shortTarget, 'DERIVATION_BLOCKED', 'FIELD_DERIVATION_INPUT_MISSING');
-    assert.match(String(shortTarget.note), /compares consecutive annual periods/);
+    // Mixed-period ruling (2027-01-02): the headline target is the Q1 FY27 quarter, but the
+    // annual-anchored derivation resolves against the latest filed annual pair behind it.
+    const mixed = fieldIn(report({ periods: [quarter, fy26, annual(FY25, { REVENUE_FROM_OPERATIONS: filed(50_000, FY25.periodEnd) })], metrics: [] }), 'TL-003');
+    assert.equal(mixed.outcome, 'RESOLVED', mixed.note);
+    approx(mixed.value as number, 10, 'annual pair 50,000 → 55,000 = +10% (not the quarter)');
+
+    // With no annual period in the series at all there is no annual pair to derive against —
+    // and no valuation basis either: every field refuses MISSING before derivation is reached.
+    const quarterOnly = fieldIn(report({ periods: [quarter], metrics: [] }), 'TL-003');
+    assertRefused(quarterOnly, 'MISSING', 'ENGINE_NO_CONSOLIDATED_PERIOD');
+    assert.match(String(quarterOnly.note), /no annual period/);
   });
 
   test('v3.0.0 growth pillar reads TL-003 — a band move changes growth and nothing else', () => {

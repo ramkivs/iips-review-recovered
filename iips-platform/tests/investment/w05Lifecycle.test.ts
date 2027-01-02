@@ -620,9 +620,10 @@ describe('W05 — negative tests: malformed manifests and inconsistent rights ev
       sourceRights: { state: 'OPERATOR_ASSERTED', basis: 'terms recorded', note: '' },
       rights: operatorAssertedRightsRecord('2026-11-17'),
     });
-    // FY2026 ended 2026-03-31; by 2026-11-17 it is outside the 200-day P&L window.
+    // FY2026 ended 2026-03-31 and was filed 2026-05-30; by 2027-09-30 the filing is beyond the
+    // 460-day annual supersession cap, so the dataset is stale (Variant B ruling, 2027-01-02).
     const result = buildIssuerLifecycle({
-      asOf: '2026-11-17',
+      asOf: '2027-09-30',
       portfolios: [{ portfolioId: 'portfolio-primary', portfolioRevision: 'rev-1' }],
       observations: [holding('H-001', 'portfolio-primary', ISSUER_A)],
       identitySources: loadFixtureSources(),

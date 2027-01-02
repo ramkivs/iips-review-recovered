@@ -9,10 +9,11 @@
  *     else — so a reader could not tell "the company reported 48 days ago" from "the statements the valuation
  *     rests on are 231 days old". Both are now published, side by side, and neither is allowed to stand for
  *     the other.
- *  2. **A period end is not a publication date.** `filedAt` is captured per period at ingestion and was never
- *     surfaced. Freshness is measured from the period end — that is what `freshness-policy/1.0.0` says, and
- *     measuring from the filing date would make a late filer look current — but the filing date and the age
- *     since filing are published beside it so the two can never be confused.
+ *  2. **A period end is not a publication date.** `filedAt` is captured per period at ingestion. Since the
+ *     operator ruling of 2027-01-02 (Variant B), freshness windows are measured from the filing date when a
+ *     usable one exists (period-end fallback otherwise, never a zero age), and the latest filed annual stays
+ *     within window under annual supersession until a newer annual is filed, bounded by a policy cap. The
+ *     period-end age remains published beside the filing age so the two can never be confused.
  *  3. **No annual period is not "fresh".** The engine computed staleness from `annual[0]` and treated a series
  *     with no annual period as zero days old, i.e. fresh. That is a false negative: an issuer whose series
  *     contains only quarters has no annual basis for a valuation at all, and its newest quarter may itself be
@@ -21,8 +22,8 @@
  *     (Q1 then Q3) used to be invisible: the series was simply shorter and every consumer read it as
  *     continuous. Gaps are now detected and published as `sequenceGaps`.
  *
- * The policy is unchanged: `pnlDays` and `balanceSheetDays` are read from `VALUATION_POLICY.freshness`, the
- * window is applied to the period end (never the filing date), and nothing here can move a threshold, a
+ * The windows are read from `VALUATION_POLICY.freshness` (`pnlDays`, `balanceSheetDays`, `annualCapDays`),
+ * applied on the filing anchor with the period-end fallback above, and nothing here can move a threshold, a
  * confidence cap or a valuation figure. Every rule is a property of the grammar and of period algebra, not of
  * an issuer: no identifier, sector, year or fiscal-year-end appears below.
  */
@@ -44,6 +45,8 @@ function daysBetween(earlier: string, later: string): number {
 export interface FreshnessWindows {
   readonly pnlDays: number;
   readonly balanceSheetDays: number;
+  /** Outer cap for annual supersession, on the filing anchor (see the header ruling of 2027-01-02). */
+  readonly annualCapDays: number;
 }
 
 /** Why a series is stale, or why freshness cannot be established. Each reason is a code, not a sentence. */
@@ -136,6 +139,9 @@ function measure(
     ? null
     : daysBetween(filedAtDay, clockDay);
   const futurePeriodEnd = view.periodEnd > clock;
+  // Filing anchor (2027-01-02 ruling): a usable filing age governs the windows; a blank, invalid
+  // or future filing date falls back to the period-end age — never to zero.
+  const anchorAgeDays = daysSinceFiling ?? daysSincePeriodEnd;
   return {
     periodType,
     periodEnd: view.periodEnd,
@@ -147,8 +153,8 @@ function measure(
     quarterForm: (view.quarterForm ?? null) as 'YTD' | 'DISCRETE' | null,
     daysSincePeriodEnd,
     daysSinceFiling,
-    withinPnlWindow: daysSincePeriodEnd <= windows.pnlDays,
-    withinBalanceSheetWindow: daysSincePeriodEnd <= windows.balanceSheetDays,
+    withinPnlWindow: anchorAgeDays <= windows.pnlDays,
+    withinBalanceSheetWindow: anchorAgeDays <= windows.balanceSheetDays,
     futurePeriodEnd,
   };
 }
@@ -257,7 +263,17 @@ export function assessFreshness(input: {
   const { series, windows, policyVersion } = input;
   const clock = input.clock.slice(0, 10);
 
-  const latestAnnual = series.annual[0] === undefined ? null : measure(series.annual[0], 'ANNUAL', clock, windows);
+  const measuredLatestAnnual = series.annual[0] === undefined ? null : measure(series.annual[0], 'ANNUAL', clock, windows);
+  // Annual supersession (2027-01-02 ruling): the latest filed annual is the valuation basis while
+  // it remains the newest annual, bounded by the policy cap on the filing anchor — mirroring the
+  // qualification gate so this disclosure never contradicts it.
+  const latestAnnual = measuredLatestAnnual === null || measuredLatestAnnual.futurePeriodEnd
+    ? measuredLatestAnnual
+    : {
+        ...measuredLatestAnnual,
+        withinPnlWindow: (measuredLatestAnnual.daysSinceFiling ?? measuredLatestAnnual.daysSincePeriodEnd) <= windows.annualCapDays,
+        withinBalanceSheetWindow: (measuredLatestAnnual.daysSinceFiling ?? measuredLatestAnnual.daysSincePeriodEnd) <= windows.annualCapDays,
+      };
   // `series.annual` is newest-first while `series.quarterly` is oldest-first, so neither is indexed here: the newest
   // quarter is chosen by period end, which cannot drift if either ordering changes.
   const latestQuarter = newest(series.quarterly.map((period) => measure(period, 'QUARTER', clock, windows)));

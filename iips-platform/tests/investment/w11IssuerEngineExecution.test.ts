@@ -366,7 +366,9 @@ describe('W11 — synthetic contract tests: fail-closed inputs', () => {
   });
 
   test('stale statements refuse at a later evaluation date', () => {
-    const report = runWith({ asOf: '2026-11-12' });
+    // Variant B: freshness runs from the filing anchor (FY26 filed 2026-05-16) under the 460-day
+    // annual supersession cap — 2026-11-12 is inside it (180 days) and executes; 2027-09-30 is beyond.
+    const report = runWith({ asOf: '2027-09-30' });
     assert.equal(report.executions.length, 0);
     assert.deepEqual(codesOf(report), ['QUALIFICATION_NOT_QUALIFIED']);
     assert.ok(report.refusals[0]!.fieldRefusals.every((field) => field.codes.includes('FIELD_STALE')));
