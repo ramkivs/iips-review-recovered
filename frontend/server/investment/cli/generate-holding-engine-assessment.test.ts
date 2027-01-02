@@ -270,13 +270,16 @@ describe('Phase 2 slice over the committed Infosys fixture (identity admitted; s
     // The P2 bundle's latest period is a sparse 2026-09-30 quarter: its derived Technology inputs
     // cannot resolve, and deep probes found no qualifying `asOf` for this committed bundle. The
     // slice must surface that W10 refusal verbatim — never a score, never a weakened gate.
+    // Variant B (2027-01-02) mixed-period qualification resolves `revenueGrowth` and
+    // `capexIntensity` from earlier periods of this bundle and refuses `rdIntensity` instead;
+    // the exact refused set below is the post-Variant-B refusal, asserted verbatim.
     expect(report.refusal).toMatchObject({
       code: 'QUALIFICATION_NOT_QUALIFIED',
       engineId: 'sector.technology',
       qualificationState: 'NOT_QUALIFIED',
     });
     expect(report.refusal?.fieldRefusals.map((field) => field.field)).toEqual(
-      expect.arrayContaining(['ebitdaMargin', 'revenueGrowth', 'debtEbitda', 'evRevenue', 'fcfYield', 'capexIntensity']),
+      ['ebitdaMargin', 'debtEbitda', 'evRevenue', 'fcfYield', 'rdIntensity'],
     );
     expect(report.engineVersionRequested).toContain('1.0.0');
   });

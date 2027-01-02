@@ -12,7 +12,7 @@
 import { useEffect, useState } from 'react';
 import { fetchAiAdvisory, type AiAdvisoryDto } from '../../api/aiAdvisory';
 import { LoadingState, ErrorState, UnavailableState } from '../../components/state/StateComponents';
-import { AiBadge, FreshnessBadge, StatusBadge } from '../../components/ui/Badges';
+import { AiBadge, FreshnessBadge, freshnessBadgeState, StatusBadge } from '../../components/ui/Badges';
 
 /**
  * The 13 governed certified sectors supported by GET /api/ai-advisory/:sectorKey
@@ -65,7 +65,7 @@ export function AiAdvisory() {
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
           <h1 style={{ fontSize: 24, margin: 0 }}>AI Explanation</h1>
           <AiBadge />
-          <FreshnessBadge state={data.freshness === 'SNAPSHOT' ? 'snapshot' : data.freshness.toLowerCase() as 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay'} />
+          <FreshnessBadge state={freshnessBadgeState(data.freshness)} />
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13, fontWeight: 600 }}>
           {data.label}

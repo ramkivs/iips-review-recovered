@@ -254,7 +254,7 @@ async function getJson(url: string): Promise<{ status: number; body: Record<stri
   return { status: response.status, body };
 }
 
-function assessAdmitted(issuerId: string) {
+function assessAdmitted(issuerId: string, clockAsOf: string = AS_OF) {
   if (installed === null) throw new Error('the admitted dataset must be installed');
   const issuer = installed.content.issuers.find((entry) => entry.issuerId === issuerId);
   const security = installed.content.securities.find((entry) => entry.issuerId === issuerId);
@@ -275,8 +275,8 @@ function assessAdmitted(issuerId: string) {
       listingMapVersion: 'sha256:admitted',
       corporateActionTableVersion: 'sha256:admitted',
     },
-    generatedAt: NOW,
-    knownAsOf: AS_OF,
+    generatedAt: `${clockAsOf}T00:00:00.000Z`,
+    knownAsOf: clockAsOf,
   });
 }
 
@@ -616,9 +616,23 @@ describe('§23 scenario 9 (R, KEC) — the adequacy divergence, resolved from co
     expect(perShareMid?.presence, 'the bridge refuses rather than zeroing net debt').toBe('NOT_COMPUTABLE');
     expect(perShareMid?.note).toContain('blocked by netDebt');
 
-    expect(result.payload.confidence.caps).toContain('STALE_DATA');
+    /*
+     * Variant B (owner ruling 2027-01-02, PR #1018): annual freshness is measured from the filing
+     * date against the 460-day supersession cap (`annualCapDays`), not from period end against
+     * `pnlDays`. KEC's latest annual ended 2026-03-31 (228 days before AS_OF) but was filed
+     * 2026-05-16 (182 days), so it is FRESH under the cap — while its period-end age and basis
+     * date remain published. The stale withholdings therefore no longer occur at AS_OF; the
+     * net-debt withholdings above are unaffected, and the verdict is still driven by the
+     * cash-flow/earnings divergence flag.
+     */
+    expect(result.payload.asOf.staleBeyondPolicy, 'filed 182d ago, within the 460d cap ⇒ not stale').toBe(false);
+    expect(result.payload.asOf.stalenessDays, 'the period-end age is still disclosed').toBe(228);
+    expect(result.payload.asOf.dataAsOf).toBe('2026-03-31');
+    expect(result.payload.confidence.caps).not.toContain('STALE_DATA');
+    expect(result.payload.confidence.caps).toContain('DILUTION_PROXY');
     expect(result.payload.confidence.combined).toBeLessThan(1);
-    expect(result.payload.quality.flags.map((flag) => flag.code)).toContain('STALE_STATEMENTS');
+    expect(result.payload.quality.flags.map((flag) => flag.code)).not.toContain('STALE_STATEMENTS');
+    expect(result.payload.quality.flags.map((flag) => flag.code)).toContain('CASH_FLOW_EARNINGS_DIVERGENCE');
     expect(result.payload.quality.verdict).toBe('MATERIAL_CONCERNS');
   });
 
@@ -647,16 +661,30 @@ describe('§23 scenario 9 (R, KEC) — the adequacy divergence, resolved from co
     expect(result.payload.valuation.marginOfSafety?.band ?? null, 'and no MoS band').toBeNull();
   });
 
-  it('is not an artifact of staleness: the same completeness holds on a fresh asOf', () => {
+  it('is not an artifact of staleness: completeness is independent of the assessment clock, both ways', () => {
     /*
-     * A control. If SUFFICIENT were caused by a stale-period exclusion, moving the clock would move adequacy.
-     * It does not: completeness is computed from the series, which does not change with `knownAsOf`. Only the
-     * quality/staleness side responds to the clock.
+     * A control, in both directions. If SUFFICIENT were caused by a stale-period exclusion, moving
+     * the clock would move adequacy. It does not: completeness is computed from the series, which
+     * does not change with `knownAsOf`. Only the quality/staleness side responds to the clock.
+     *
+     * Under Variant B the freshness anchor is the filing date (2026-05-16) against the 460-day
+     * supersession cap: the statements are fresh at AS_OF (2026-11-14, filing age 182d) and stale
+     * once the clock passes the cap (2027-09-01, filing age 473d). Adequacy is SUFFICIENT in both.
      */
-    const result = assessAdmitted(KEC);
-    const stale = result.payload.quality.flags.find((flag) => flag.code === 'STALE_STATEMENTS');
-    expect(stale, 'the statements are stale at this asOf').toBeDefined();
-    expect(result.payload.completeness.adequacy, 'staleness and adequacy are independent axes').toBe('SUFFICIENT');
+    const fresh = assessAdmitted(KEC);
+    expect(
+      fresh.payload.quality.flags.find((flag) => flag.code === 'STALE_STATEMENTS'),
+      'fresh at AS_OF under the filing-based cap',
+    ).toBeUndefined();
+    expect(fresh.payload.asOf.staleBeyondPolicy).toBe(false);
+    expect(fresh.payload.completeness.adequacy, 'staleness and adequacy are independent axes').toBe('SUFFICIENT');
+
+    const staleResult = assessAdmitted(KEC, '2027-09-01');
+    const stale = staleResult.payload.quality.flags.find((flag) => flag.code === 'STALE_STATEMENTS');
+    expect(stale, 'the statements are stale once the filing age passes the 460d cap').toBeDefined();
+    expect(staleResult.payload.asOf.staleBeyondPolicy).toBe(true);
+    expect(staleResult.payload.confidence.caps).toContain('STALE_DATA');
+    expect(staleResult.payload.completeness.adequacy, 'adequacy does not move with the clock').toBe('SUFFICIENT');
   });
 });
 

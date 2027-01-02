@@ -53,6 +53,25 @@ describe('after-hours completed-close reference view', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('shows no load button without a portfolioId (inert default)', () => {
+    render(<AfterHoursCloseReference />);
+    expect(screen.queryByRole('button', { name: /load completed-close reference/i })).toBeNull();
+  });
+
+  it('fetches the retained-snapshot reference only after an explicit press', async () => {
+    const fetchMock = vi.fn(async () => ({ ok: true, json: async () => ({ closeReference: report() }) }));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<AfterHoursCloseReference portfolioId="pf-1" />);
+    expect(screen.getByText(/No qualified close source is enabled/i)).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /load completed-close reference/i }));
+    expect(await screen.findByTestId('close-reference-capture')).toHaveTextContent('SYNTHETIC_FIXTURE_ONLY');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('/api/user-portfolios/pf-1/close-reference', {
+      headers: { Accept: 'application/json' },
+    });
+  });
+
   it('renders fictional source, revision, date, limitations, and withheld rows without implying official-close status', () => {
     render(<AfterHoursCloseReference report={report()} />);
     expect(screen.getByTestId('close-reference-capture')).toHaveTextContent('SYNTHETIC_FIXTURE_ONLY');

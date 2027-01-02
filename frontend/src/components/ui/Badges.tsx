@@ -68,6 +68,23 @@ export function PlatformBadge() {
   return <Badge label="PLATFORM" symbol="◇" colorVar="var(--color-authority-platform)" testid="badge-platform" />;
 }
 
+/**
+ * Map a provenance freshness token onto a governed FreshnessBadge state, fail-closed.
+ * ONLY an explicit 'LIVE' token may produce a LIVE badge; SNAPSHOT, STALE, REPLAY,
+ * UNAVAILABLE and any unknown/missing value never degrade to 'live'.
+ */
+export function freshnessBadgeState(
+  freshness: string | null | undefined,
+): 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay' {
+  switch (typeof freshness === 'string' ? freshness.trim().toUpperCase() : '') {
+    case 'LIVE': return 'live';
+    case 'SNAPSHOT': return 'snapshot';
+    case 'STALE': return 'stale';
+    case 'REPLAY': return 'replay';
+    default: return 'unavailable';
+  }
+}
+
 /** Freshness badges. */
 export function FreshnessBadge({ state }: { state: 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay' }) {
   const map: Record<string, { symbol: string; colorVar: string }> = {

@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { CertifiedBadge, AiBadge, PlatformBadge, FreshnessBadge, LimitationsBadge, StatusBadge, certifiedLabelFor } from './Badges';
+import { CertifiedBadge, AiBadge, PlatformBadge, FreshnessBadge, freshnessBadgeState, LimitationsBadge, StatusBadge, certifiedLabelFor } from './Badges';
 
 describe('Semantic badges (non-color-only)', () => {
   it('CertifiedBadge is visually distinct from AiBadge (authority separation)', () => {
@@ -62,6 +62,20 @@ describe('Semantic badges (non-color-only)', () => {
     expect(screen.getByTestId('freshness-unavailable')).toHaveTextContent('UNAVAILABLE');
     expect(screen.getByTestId('freshness-replay')).toHaveTextContent('REPLAY');
     expect(screen.getByTestId('freshness-snapshot')).toHaveTextContent('SNAPSHOT');
+  });
+
+  it('freshnessBadgeState is fail-closed: only LIVE can render LIVE', () => {
+    expect(freshnessBadgeState('LIVE')).toBe('live');
+    expect(freshnessBadgeState('SNAPSHOT')).toBe('snapshot');
+    expect(freshnessBadgeState('STALE')).toBe('stale');
+    expect(freshnessBadgeState('REPLAY')).toBe('replay');
+    expect(freshnessBadgeState('UNAVAILABLE')).toBe('unavailable');
+    expect(freshnessBadgeState('GOOD')).toBe('unavailable');
+    expect(freshnessBadgeState('live')).toBe('live');
+    expect(freshnessBadgeState('unknown')).toBe('unavailable');
+    expect(freshnessBadgeState('')).toBe('unavailable');
+    expect(freshnessBadgeState(null)).toBe('unavailable');
+    expect(freshnessBadgeState(undefined)).toBe('unavailable');
   });
 
   it('StatusBadge renders with icon + label', () => {

@@ -44,10 +44,12 @@ import {
 } from './user-portfolio/ownerContextFromBinding.js';
 import type { G2Scope, UserPortfolioPort } from './user-portfolio/userPortfolioPort.js';
 import { measureW30PortfolioValuation, type W30PortfolioValuationDeps } from './user-portfolio/w30PortfolioValuation.js';
+import { buildCloseReferenceReport, type CloseReferenceRequestDeps } from './user-portfolio/closeReferenceEndpoint.js';
+import { resolveCloseReferenceSnapshotPath } from './user-portfolio/closeReferenceSnapshotAdapter.js';
 
 interface UserPortfolioRoute {
   readonly methods: readonly string[];
-  readonly operation: 'context' | 'list' | 'detail' | 'revisions' | 'valuation' | 'write';
+  readonly operation: 'context' | 'list' | 'detail' | 'revisions' | 'valuation' | 'close-reference' | 'write';
 }
 
 const USER_PORTFOLIO_ROUTES: ReadonlyMap<string, UserPortfolioRoute> = new Map([
@@ -57,6 +59,7 @@ const USER_PORTFOLIO_ROUTES: ReadonlyMap<string, UserPortfolioRoute> = new Map([
   ['/api/user-portfolios/:portfolioId/holdings', { methods: ['PUT'], operation: 'write' }],
   ['/api/user-portfolios/:portfolioId/revisions', { methods: ['GET', 'HEAD'], operation: 'revisions' }],
   ['/api/user-portfolios/:portfolioId/valuation', { methods: ['GET'], operation: 'valuation' }],
+  ['/api/user-portfolios/:portfolioId/close-reference', { methods: ['GET', 'HEAD'], operation: 'close-reference' }],
   ['/api/user-portfolios/:portfolioId/reset', { methods: ['POST'], operation: 'write' }],
 ]);
 
@@ -178,6 +181,8 @@ export interface UserPortfolioTransportDeps {
   readonly env?: NodeJS.ProcessEnv;
   /** Synthetic-only test seam; production always uses the W29 server boundary. */
   readonly valuationDeps?: W30PortfolioValuationDeps;
+  /** Completed-close reference seams (listing resolution, clocks); the snapshot path itself stays server-owned env. */
+  readonly closeReferenceDeps?: CloseReferenceRequestDeps;
 }
 
 function sendJson(
@@ -485,6 +490,19 @@ export async function handleUserPortfolioRequest(
         return;
       }
       sendJson(res, 200, { valuation: outcome.report }, head);
+      return;
+    }
+    if (route.operation === 'close-reference') {
+      const portfolio: G2PortfolioView = await port.getPortfolio({ scope, portfolioId: portfolioId! });
+      const outcome = await buildCloseReferenceReport(portfolioId!, portfolio, {
+        ...deps.closeReferenceDeps,
+        snapshotPath: deps.closeReferenceDeps?.snapshotPath ?? resolveCloseReferenceSnapshotPath(env),
+      });
+      if (!outcome.ok) {
+        sendJson(res, 422, { error: 'close-reference-unavailable', code: outcome.code, message: outcome.message }, head);
+        return;
+      }
+      sendJson(res, 200, { closeReference: outcome.report }, head);
       return;
     }
     const revisions: readonly G2RevisionEntry[] = await port.revisionHistory({
