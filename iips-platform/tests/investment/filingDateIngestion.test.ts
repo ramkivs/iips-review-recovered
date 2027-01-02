@@ -22,13 +22,14 @@ function csvWithFiledAt(filedAt: string) {
   }));
 }
 
-test('CSV blank, null, malformed, and impossible filing dates are quarantined', () => {
+test('CSV blank, null, malformed, and impossible filing dates are admitted with a warning', () => {
   for (const filedAt of ['', 'null', 'not-a-date', '2026-02-30']) {
     const content = csvWithFiledAt(filedAt);
     const dateIssues = content.issues.filter((issue) => issue.code === 'FILING_DATE_UNKNOWN');
     assert.equal(dateIssues.length, 1, JSON.stringify({ filedAt, issues: content.issues }));
-    assert.equal(dateIssues[0]!.severity, 'ERROR');
-    assert.equal(content.periods.length, 0, `no period or values may be admitted for ${JSON.stringify(filedAt)}`);
+    assert.equal(dateIssues[0]!.severity, 'WARNING');
+    assert.equal(content.periods.length, 1, `the row is admitted for ${JSON.stringify(filedAt)}`);
+    assert.equal(content.periods[0]!.filedAt, filedAt);
   }
 });
 

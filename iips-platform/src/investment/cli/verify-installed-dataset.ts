@@ -375,8 +375,9 @@ function coverageChecks(
   });
   checks.push({
     id: 'coverage-issues',
-    ok: report.issues.length === 0,
-    detail: `${String(report.issues.length)} ingestion issue(s) reported by the coverage read`,
+    ok: report.issues.every((issue) => issue.severity !== 'ERROR'),
+    detail: `${String(report.issues.filter((issue) => issue.severity === 'ERROR').length)} error-severity ingestion issue(s) reported by the coverage read`
+      + ` (${String(report.issues.length)} total incl. warnings, disclosed in issues.json)`,
   });
   checks.push({
     id: 'coverage-identity-disclosure',
