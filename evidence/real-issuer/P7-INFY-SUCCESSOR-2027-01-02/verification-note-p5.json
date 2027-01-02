@@ -62,5 +62,10 @@
     "Marico@2026-12-31 control": "identical 9 refusals as pre-successor build"
   },
   "install": "NOT installed to H: - production dataset sha256:4dd3ae1089f4e9e717a375390e1e71dac2383c597f62b2b358b8536d693794e1 untouched; install requires separate explicit publish decision (R8)",
-  "custodyPending": "INFY-Q2FY27-RESULTS.pdf (26721438 B) + 3 BhavCopy zips in local staging; custody-branch push decision pending"
+  "custody": {
+    "technologyIntakeRaw": "evidence/technology-intake-raw@3d2e3107b9a9a06f2d26d03af944bd7e7bb0ee45:evidence/real-issuer/W11-EV-TECHNOLOGY-INTAKE/raw/INFY-Q2FY27-RESULTS.pdf",
+    "q2PdfSha256": "sha256:65e459d2b8bc4ed1e754d15250e209f68db29d06e0b98593c7a023d29b6ef151",
+    "pricesBhavcopy": "evidence/prices-bhavcopy-2026-12-25-raw@2c4aa65a00a1198107baaa8ccac3c1d9cafc073a:evidence/real-issuer/P7-BHAVCOPY-INFY-2027-01-02/raw/ (3 UDiFF zips; zip sha256s in pricesAppended)",
+    "priceSourceRefs": "prices.json sourceRefs cite zip sha256 + local staging (custody commit pending P5) at build time; custody commits recorded here - bundle bytes unchanged, no rebuild"
+  }
 }
