@@ -135,11 +135,13 @@ check(
  * 110 required, G 88 / A 21 / R 1 (blocked = TL-002 only). The EV-1 TL-002 admission (2026-12-24)
  * then promoted TL-002 -> MAPPED on the admitted nine-observation corpus: G 89 / A 21 / R 0.
  * The lean v3.0.0 certification (2026-12-24) then certified the five scoring rows
- * (hospitality ebitdaMargin/roic, healthcare HC-007/HC-012, consumer fcfYield): G 94 / A 16 / R 0. */
-check('reconciliation still publishes 110 required', /\*\*Total\*\* \| \| \*\*110\*\*/.test(recon));
+ * (hospitality ebitdaMargin/roic, healthcare HC-007/HC-012, consumer fcfYield): G 94 / A 16 / R 0.
+ * Operator ruling 2026-12-31 moved technology rdIntensity REQUIRED -> OPTIONAL (PA 049 Option A
+ * shape): the live totals row now publishes 109 | 93 | 16 | 0. */
+check('reconciliation still publishes 109 required', /\*\*Total\*\* \| \| \*\*109\*\*/.test(recon));
 check(
-  'reconciliation publishes the lean-certification totals 110 / 94 / 16 / 0',
-  /\| \*\*110\*\* \| \*\*94\*\* \| \*\*16\*\* \| \*\*0\*\* \|/.test(recon),
+  'reconciliation publishes the lean-certification totals 109 / 93 / 16 / 0',
+  /\| \*\*109\*\* \| \*\*93\*\* \| \*\*16\*\* \| \*\*0\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));

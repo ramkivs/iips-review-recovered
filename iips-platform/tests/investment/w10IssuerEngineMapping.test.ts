@@ -211,7 +211,9 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // 116 -> 115. The Batch-6 cut-over (2026-12-24) moves TL-007 (PA-PH-A-17), AU-007 (PA-PH-A-18),
     // MM-007 (PA-PH-A-19 Option B), brandLoyalty (PA 030 Option A) and demandQualityMix (PA 016 Option A)
     // to DECLARED_UNUSED: they leave the required register, 115 -> 110.
-    assert.equal(totals.required, 110);
+    // Operator ruling 2026-12-31 (INFY rdIntensity evidence review, PA 049 Option A shape) moves
+    // technology rdIntensity REQUIRED -> OPTIONAL: 110 -> 109.
+    assert.equal(totals.required, 109);
     // G-2a (PA-PH-A-09, -11, -16) wires three previously UNMAPPED REQUIRED rows
     // (utilities ffoDebt, industrials orderGrowth, industrials projectRiskExposure) to closed derivations,
     // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
@@ -238,7 +240,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // (subsegment-routed V5 kt metrics): 106 -> 109 authorised, 4 -> 1 blocked (0 UNMAPPED + 1 CONFLICT):
     // TL-002 only. The EV-1 TL-002 admission (2026-12-24) then promoted TL-002 -> MAPPED on the
     // admitted nine-observation issuer corpus: 109 -> 110 authorised, 1 -> 0 blocked.
-    assert.equal(totals.requiredMappedOrDerived, 110);
+    // Operator ruling 2026-12-31 then moves technology rdIntensity (DERIVED) out of the required
+    // set to OPTIONAL (no governed CONSOLIDATED nil for RD_DEVELOPMENT_CAPITALISED; declined to
+    // invent a cross-scope acceptance): 110 -> 109 authorised, blocked stays 0.
+    assert.equal(totals.requiredMappedOrDerived, 109);
     assert.equal(totals.required - totals.requiredMappedOrDerived, 0);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets

@@ -17089,7 +17089,16 @@ var TECHNOLOGY_FIELDS = [
     label: "R&D intensity",
     type: "number",
     optional: true,
-    requirement: "REQUIRED",
+    // Operator ruling 2026-12-31 (INFY rdIntensity evidence review; PA 049 Option A shape, cf.
+    // usageGrowth below): the recognised-expense term is filed at CONSOLIDATED scope (AR 2025-26
+    // Note 2.4.2, printed p.337: Rs 1,832 cr FY26), but no governed CONSOLIDATED nil exists for
+    // RD_DEVELOPMENT_CAPITALISED — the 2.4.2 rollforward covers acquired intangibles only and the
+    // cash-flow statement combines PPE and intangibles in one line. A standalone annexure nil may
+    // fill a consolidated row only as a recorded cross-scope acceptance (L-035 `acceptedBy`), which
+    // was declined rather than invented. The input is therefore evaluated and published when both
+    // PA 047 terms are filed, but never blocks; REQUIRED reopens only with an authorized
+    // consolidated nil source or a recorded cross-scope acceptance.
+    requirement: "OPTIONAL",
     status: "DERIVED",
     meaning: "R&D spend (recognised expense + capitalised development expenditure) as a share of revenue.",
     engineUnit: "PERCENT",

@@ -22,7 +22,7 @@ Derived ratios are computed by the qualification itself (23 declared derivations
 
 ## 3. Field-level determination
 
-13 engines · 192 declared inputs · 110 required · 60 mapped · 60 derived · 71 unmapped · 1 conflict. Of the 110 required inputs, 110 have an authorized source and 0 do not. 13 of 13 engines have no structural blocker in the registry.
+13 engines · 192 declared inputs · 109 required · 60 mapped · 60 derived · 71 unmapped · 1 conflict. Of the 109 required inputs, 109 have an authorized source and 0 do not. 13 of 13 engines have no structural blocker in the registry.
 
 | Engine | IES | Sector | Declared | Required | Mapped | Derived | Unmapped | Conflict | Structural blockers |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ Derived ratios are computed by the qualification itself (23 declared derivations
 | sector.utilities | IES-012 | Utilities | 19 | 8 | 4 | 7 | 8 | 0 | 0 |
 | sector.consumer | IES-013 | Consumer | 19 | 9 | 2 | 7 | 10 | 0 | 0 |
 | sector.industrials | IES-014 | Industrials | 19 | 14 | 4 | 10 | 5 | 0 | 0 |
-| sector.technology | IES-015 | Technology | 23 | 13 | 7 | 7 | 9 | 0 | 0 |
+| sector.technology | IES-015 | Technology | 23 | 12 | 7 | 7 | 9 | 0 | 0 |
 | sector.telecom | IES-016 | Telecom | 11 | 7 | 2 | 5 | 4 | 0 | 0 |
 | sector.auto | IES-017 | Auto | 11 | 7 | 3 | 4 | 4 | 0 | 0 |
 | sector.materials | IES-020 | Materials | 13 | 9 | 5 | 4 | 3 | 1 | 0 |
@@ -548,7 +548,7 @@ The rows above describe the certified `1.0.0` contract and remain true of it. Th
 
 ### Technology — `sector.technology` (IES-015, engine 1.0.0, calibration technology-calibration-1.0.0)
 
-- Declared inputs: 23 total · 7 mapped · 7 derived · 9 unmapped · 0 conflict; **required inputs: 13 total · 6 mapped · 7 derived · 0 unmapped · 0 conflict**.
+- Declared inputs: 23 total · 7 mapped · 7 derived · 9 unmapped · 0 conflict; **required inputs: 12 total · 6 mapped · 6 derived · 0 unmapped · 0 conflict**.
 - no structural blocker in the registry (all required inputs have an authorized source).
 - Declared in `iips-platform/src/sector-engines/technology/metrics/TechnologyMetrics.ts`.
 - Closed subsector applicability: `evRevenue` applicable to [it-services, it-services-export, software-services, technology-services], `NOT_APPLICABLE` for [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services] (v1.0.0 omission safety: `UNSAFE_THROWS_OR_NEUTRAL_DEFAULT`); `recurringRevenuePct` applicable to [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services], `NOT_APPLICABLE` for [it-services, it-services-export, software-services, technology-services] (v1.0.0 omission safety: `SAFE_RENORM_OR_IGNORED`; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)); `nrr` applicable to [software-saas, digital-platforms, internet-consumer-tech, semiconductors, electronics-hardware, cybersecurity, data-infrastructure, tech-enabled-services], `NOT_APPLICABLE` for [it-services, it-services-export, software-services, technology-services] (v1.0.0 omission safety: `SAFE_RENORM_OR_IGNORED`; NA only while the source is absent — a disclosed value still resolves (disclosed-absence ruling, PA-W11-D3 B1)).
@@ -569,7 +569,7 @@ The rows above describe the certified `1.0.0` contract and remain true of it. Th
 | `recurringRevenuePct` | Recurring revenue share | REQUIRED | **MAPPED** | Recurring revenue over total revenue. | IID operating metric 'TM_RECURRING_REVENUE_PCT' in operatingMetrics.csv | identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation |
 | `nrr` | Net revenue retention | REQUIRED | **MAPPED** | Trailing net revenue retention for the cohort. | IID operating metric 'TM_NRR' in operatingMetrics.csv | identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation |
 | `grossMargin` | Gross margin | REQUIRED | **MAPPED** | Disclosed software/technology gross margin including cost of services, hosting, support, and engineering delivery COGS (never derive from Schedule III nature-of-expense items). | IID operating metric 'TM_GROSS_MARGIN_PCT' in operatingMetrics.csv | identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation |
-| `rdIntensity` | R&D intensity | REQUIRED | **DERIVED** | R&D spend (recognised expense + capitalised development expenditure) as a share of revenue. | dataset schema V5 CONSOLIDATED annual period: RD_EXPENSE_RECOGNISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=PNL, class=EXPENSES) plus RD_DEVELOPMENT_CAPITALISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=CF, class=CASH_FLOW) divided by REVENUE_FROM_OPERATIONS > 0 at one periodEnd within P&L freshness window (PA 047 / 056) | 100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse) |
+| `rdIntensity` | R&D intensity | OPTIONAL (never blocks) | **DERIVED** | R&D spend (recognised expense + capitalised development expenditure) as a share of revenue. | dataset schema V5 CONSOLIDATED annual period: RD_EXPENSE_RECOGNISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=PNL, class=EXPENSES) plus RD_DEVELOPMENT_CAPITALISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=CF, class=CASH_FLOW) divided by REVENUE_FROM_OPERATIONS > 0 at one periodEnd within P&L freshness window (PA 047 / 056) | 100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse) |
 | `customerConcentration` | Customer concentration | REQUIRED | **MAPPED** | Share of consolidated revenue from top-ten customers combined (never substitute single-customer Ind AS 108.34 disclosure). | IID operating metric 'TM_TOP10_CUSTOMER_PCT' in operatingMetrics.csv | identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation |
 | `capexIntensity` | Capex intensity | REQUIRED | **DERIVED** | Capital expenditure as a share of revenue. | normalized annual period: as-filed capital expenditure (cash-flow statement) and revenue from operations; a missing capital expenditure blocks the field rather than being treated as nil | 100 × CAPITAL_EXPENDITURE ÷ REVENUE_FROM_OPERATIONS |
 | `usageGrowth` | Usage growth | OPTIONAL (never blocks) | **UNMAPPED** | Growth in usage/consumption volume. | none established — no canonical usage-growth metric | none — no mapping authorized (no canonical usage-growth metric) |
