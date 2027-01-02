@@ -242,16 +242,19 @@ export function parsePeriodCsv(
   for (const [index, row] of table.rows.entries()) {
     const record = rowAsRecord(table.header, row);
     const subject = `${record.issuer_id || '<blank>'}#${index + 2}`;
-    // A filing without a real filing date cannot support freshness, cutoff, or provenance decisions.
-    // Quarantine the whole row before creating any observation or deriving anything from its values.
+    // A CSV history row transcribed without a filing date is admitted with a warning, not quarantined.
+    // The as-built production dataset (2026-12-31) carries such rows with filedAt blank, and refusing
+    // them would make that dataset irreproducible from its own bundles. No look-ahead is introduced:
+    // point-in-time consumers fail closed on an unknown filing date (R-6 price selection refuses with
+    // FILING_DATE_UNKNOWN), while freshness and coverage read the period end, which is present. The
+    // XBRL declaration path below remains strict and quarantines undated filings before extraction.
     if (filingDateDay(record.filed_at) === null) {
       issues.push(issue(
-        'ERROR',
+        'WARNING',
         'FILING_DATE_UNKNOWN',
         subject,
-        `filed_at ${JSON.stringify(record.filed_at ?? '')} is blank, null, or malformed; the row is quarantined`,
+        `filed_at ${JSON.stringify(record.filed_at ?? '')} is blank, null, or malformed; row admitted with unknown filing date`,
       ));
-      continue;
     }
     const periodType = record.period_type;
     if (periodType !== 'ANNUAL' && periodType !== 'QUARTER' && periodType !== 'TTM') {

@@ -252,7 +252,7 @@ export interface InvestmentCoverageReport {
   readonly issuers: readonly InvestmentCoverageIssuerRow[];
   readonly counts: Readonly<Record<InvestmentCoverageState | 'observed', number>>;
   /** Ingestion issues observed across the dataset (not per issuer). */
-  readonly issues: readonly { readonly code: string; readonly subject: string; readonly detail: string }[];
+  readonly issues: readonly { readonly severity: IngestionIssue['severity']; readonly code: string; readonly subject: string; readonly detail: string }[];
   /** The IID-0 financial-coverage disclosure, carried verbatim. */
   readonly financialCoverage: FinancialCoverageDisclosure;
   readonly statusLine: string;
@@ -743,6 +743,7 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
     issuers: rows,
     counts,
     issues: issues.map((issue) => ({
+      severity: issue.severity,
       code: issue.code,
       subject: issue.subject,
       detail: issue.detail,
