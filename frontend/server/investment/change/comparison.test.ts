@@ -36,7 +36,9 @@ const sha = (text: string): string => createHash('sha256').update(text, 'utf8').
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 const env = prepareM1Environment();
-const v1 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: M1_NOW });
+// Variant B (2027-01-02): the baseline must sit PAST the 460-day filing-age cap to be stale
+// (fixture annual filed 2026-03-31), preserving the MATERIAL_CONCERNS baseline the pairs below assume.
+const v1 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: '2027-07-06T00:00:00.000Z' });
 const BASE = assessmentPayloadOf(v1) as Record<string, any>;
 const DISP = buildPayload({
   payload: BASE as never,

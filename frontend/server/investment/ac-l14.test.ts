@@ -36,7 +36,7 @@ import { createInvestmentArtifactService, type InvestmentArtifactService } from 
 import { createChangeService, type ChangeService } from './changeService';
 import { createDispositionRecordsService, type DispositionRecordsService } from './dispositionService';
 import { assessmentPayloadOf, buildPayload } from './dispositionTestFixtures';
-import { M1_NOW, assembleAssessment, prepareM1Environment } from './demo/m1Pipeline';
+import { assembleAssessment, prepareM1Environment } from './demo/m1Pipeline';
 
 const OWNER = { tenantId: 'iid5-ac-tenant', userId: 'iid5-ac-owner' } as const;
 const ASSESSMENT = 'investment.company-assessment';
@@ -90,12 +90,19 @@ const env = prepareM1Environment();
 const at = (clock: string, datasetDir: string = env.datasetV1Dir) =>
   assembleAssessment({ identityDir: env.identityDir, datasetDir, generatedAt: clock });
 
-/** The decision's own clocks. C4 is EARLIER and inside the freshness window; C1/C2/C3 are the same run advanced. */
-const C1 = at('2026-11-06T00:00:00.000Z');
-const C2 = at('2026-11-06T06:30:00.000Z');
-const C3 = at('2026-11-07T00:00:00.000Z');
+/**
+ * The decision's own clocks, with the C1 family advanced for Variant B (owner ruling 2027-01-02):
+ * annual freshness is now filing-age against the 460-day supersession cap, and the M1 fixture's
+ * latest annual was filed 2026-03-31 — so 2026-11-06 (filing age 220d) is fresh, not stale. C1/C2/C3
+ * run at 2027-07-06 (filing age 462d, stale) to preserve the decision's fresh/stale pair; C4 stays
+ * inside the window. The substantive projection excludes the clock members, so REF.C1/C4/C5 and
+ * the disposition digest are unchanged — only the manufactured clocks moved.
+ */
+const C1 = at('2027-07-06T00:00:00.000Z');
+const C2 = at('2027-07-06T06:30:00.000Z');
+const C3 = at('2027-07-07T00:00:00.000Z');
 const C4 = at('2026-04-10T00:00:00.000Z');
-const V2 = at(M1_NOW, env.datasetV2Dir);
+const V2 = at('2027-07-06T00:00:00.000Z', env.datasetV2Dir);
 
 const p = (assembly: typeof C1): Record<string, any> => assessmentPayloadOf(assembly) as Record<string, any>;
 

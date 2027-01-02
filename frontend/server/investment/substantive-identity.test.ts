@@ -37,7 +37,7 @@ import {
   substantiveProjection,
 } from './substantiveIdentity';
 import { buildPayload, assessmentPayloadOf } from './dispositionTestFixtures';
-import { M1_NOW, assembleAssessment, prepareM1Environment } from './demo/m1Pipeline';
+import { assembleAssessment, prepareM1Environment } from './demo/m1Pipeline';
 import { canonicalizePayload } from '../reports/canonical';
 
 const ASSESSMENT = 'investment.company-assessment';
@@ -47,8 +47,18 @@ const sha = (text: string): string => createHash('sha256').update(text, 'utf8').
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 const env = prepareM1Environment();
-const v1 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: M1_NOW });
-const v2 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV2Dir, generatedAt: M1_NOW });
+/**
+ * Variant B (owner ruling 2027-01-02, PR #1018) moved annual freshness to filing-age against the
+ * 460-day supersession cap (`annualCapDays`). The M1 fixture's latest annual was filed 2026-03-31,
+ * so the decision's baseline clock (2026-11-06, filing age 220d) is FRESH under the cap instead of
+ * stale under the old period-end rule. The C1 family therefore runs at 2027-07-06 (filing age
+ * 462d, stale), preserving the decision's fresh/stale pair: the substantive projection excludes
+ * the clock members (generatedAt, stalenessDays, bindingRef), so every published digest asserted
+ * below is unchanged — only the wall-clock at which the stale side is manufactured moved.
+ */
+const BASE_CLOCK = '2027-07-06T00:00:00.000Z';
+const v1 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: BASE_CLOCK });
+const v2 = assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV2Dir, generatedAt: BASE_CLOCK });
 const assessment = assessmentPayloadOf(v1) as Record<string, any>;
 const assessmentV2 = assessmentPayloadOf(v2) as Record<string, any>;
 const disposition = buildPayload({
@@ -565,11 +575,11 @@ describe('O-1 — the published reference digests are reproduced exactly', () =>
       assessmentPayloadOf(
         assembleAssessment({ identityDir: env.identityDir, datasetDir: env.datasetV1Dir, generatedAt: clock }) as never,
       ) as Record<string, any>;
-    const c2 = build('2026-11-06T06:30:00.000Z');
-    const c3 = build('2026-11-07T00:00:00.000Z');
+    const c2 = build('2027-07-06T06:30:00.000Z');
+    const c3 = build('2027-07-07T00:00:00.000Z');
     expect(substantiveDigestOfPayload(ASSESSMENT, undoDisclosure(undoIX(undoL042Basis(c2))))).toBe(CURRENT.assessment);
     expect(substantiveDigestOfPayload(ASSESSMENT, undoDisclosure(undoIX(undoL042Basis(c3))))).toBe(CURRENT.assessment);
-    // C3 moved `stalenessDays` (220 → 221) and the identity binding reference, and still did not move identity.
+    // C3 moved `stalenessDays` (462 → 463) and the identity binding reference, and still did not move identity.
     expect(c3.asOf.stalenessDays).not.toBe(assessment.asOf.stalenessDays);
   });
 
