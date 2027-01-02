@@ -125,9 +125,9 @@ describe('D05 identity count reconciliation (Phase 1)', () => {
 
 ---
 
-## 4. Phase 1 gate sign-off — FULL PASS (2027-01-02 update)
+## 4. Phase 1 gate sign-off — FULL PASS (functional items), with pre-existing time-sensitive CI note
 
-**Verdict: PASS — all four Phase 1 items landed across IRR and IPD with item-level verification.** The only red CI remaining is the pre-existing Phase 2 blocker on IPD `main`, reproduced identically on the clean base and unrelated to Phase 1.
+**Verdict: PASS at item level — all four Phase 1 items landed across IRR and IPD with item-level verification.** No Phase 1 file is implicated in either repo's remaining CI failures; both are pre-existing and reproduced outside Phase 1 changes.
 
 | Item | Status | Proof |
 |---|---|---|
@@ -147,3 +147,6 @@ IPD `main@cf756b5…` check-runs remain `typecheck · build · test` failure and
 
 ### One implementation deviation (accepted)
 IPD PR #307 used `process.cwd()` (IPD's repo convention, `tests/d05_corpus_audit.test.ts`) instead of the handoff's `import.meta.dirname`, which would resolve to `dist/` in compiled mode and break source-file reads. Functionally identical, verified green in compiled mode.
+
+### IRR CI note (observed after gate-doc commits on 2027-01-02)
+IRR PR #1019 CI was **SUCCESS** on code commit `ae94cf0` (runs `53289658245` / `53289658270`). Later re-runs on the docs-only commits `1330d86` and the `main` sync merge `06f4ce4` failed in `frontend/server/investment/iidStage4S4R1Scenarios.test.ts:658` — *"§23 scenario 9 (R, KEC) — is not an artifact of staleness: the statements are stale at this asOf"* (`AssertionError: expected undefined to be defined`; 2 failures in 106 tests in that file on Windows; Linux full Vitest suite exit 1). The test comments confirm it depends on the wall clock (`knownAsOf`), so this is a **pre-existing date-sensitive test**, unrelated to any Phase 1 file. IRR `main@208ee31` remains green on its `iips-platform` and `Windows fixtures` workflows (5 floors). Track the time-sensitive test fix in Phase 2 if PR #1019 requires fresh green CI before merge.

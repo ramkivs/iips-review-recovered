@@ -10,8 +10,8 @@
 | IRR `main` at execution | `2be1a50de30828d1e94b787dd71002cba4a2f416` (2 commits ahead of audit baseline; `iips-platform` success) |
 | Session branch | `arena/d371cd19-iips-review-recovered` → head `ae94cf0200cf4b6874dd0d0c4b837a30ef996dd4` |
 | Open PR | **#1019** `https://github.com/ramkivs/iips-review-recovered/pull/1019` — `MERGEABLE`, `OPEN`, base `main` |
-| PR CI | `Typecheck · Test · Build` **SUCCESS** (run `53289658245`, 4m58s); `Windows test compatibility (focused)` **SUCCESS** (run `53289658270`, 3m1s) |
-| Commits on branch | `c5cbdf0` (13 files: code + tests + trust-cleanup doc), `a206f1d` (gate plan doc), `ae94cf0` (final CI sign-off update) |
+| PR CI | **SUCCESS** on code commit `ae94cf0` (`53289658245`, `53289658270`); later re-runs on docs-only `1330d86` and main-sync merge `06f4ce4` fail on a **pre-existing date-sensitive test** `iidStage4S4R1Scenarios.test.ts:658` (`§23 scenario 9 (R, KEC)` staleness at `knownAsOf`), unrelated to Phase 1; IRR `main@208ee31` green on `iips-platform` + `Windows fixtures` |
+| Commits on branch | `c5cbdf0` (13 files: code + tests + trust-cleanup doc), `a206f1d` (gate plan doc), `ae94cf0` (CI sign-off), `1330d86` (full PASS sign-off), `06f4ce4` (merge of main `208ee31`) |
 
 ## What this session already delivered (Phase 1 — IRR side)
 
