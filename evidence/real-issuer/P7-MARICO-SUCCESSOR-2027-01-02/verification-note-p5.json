@@ -1,4 +1,4 @@
-{
+﻿{
   "phase": "Phase 7 Marico successor evidence (P5), R1-R8",
   "date": "2027-01-02",
   "bundle": "Successor copy of evidence/real-issuer/P2-THREE-ISSUER-REFRESH-2026-12-25/ingest-input/marico (originals untouched); fills M3/M4",
@@ -69,7 +69,7 @@
   },
   "structuralGates": [
     "roic: ROIC_PCT policyGate CLOSING_BALANCE_DENOMINATOR, allowClosingBalanceRatioDerivations=false by default policy - no evidence fix; owner policy decision",
-    "V6 adoption: builder.ts exact-V5 gate refuses V5 issuer attributes (archetype etc.) under V6 - mixed-se123ctor V6 datasets blocked until code decision; production dataset remains V5 where CM_PRICE_CONTRIBUTION_PCT cannot exist",
+    "V6 adoption: builder.ts exact-V5 gate refuses V5 issuer attributes (archetype etc.) under V6 - mixed-sector V6 datasets blocked until code decision; production dataset remains V5 where CM_PRICE_CONTRIBUTION_PCT cannot exist",
     "priceContribution at annual target needs observed_at <= asOf < next quarter periodEnd - resolves in FY27 annual cycle"
   ],
   "install": "NOT installed to H: - production dataset sha256:4dd3ae1089f4e9e717a375390e1e71dac2383c597f62b2b358b8536d693794e1 untouched; install requires separate explicit publish decision (R8) + V6 adoption decision"
