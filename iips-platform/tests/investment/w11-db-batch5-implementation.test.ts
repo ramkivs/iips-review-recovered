@@ -178,7 +178,8 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     // PA 049 Option A (contract flip executed 2026-12-22) moved technology usageGrowth
     // REQUIRED -> OPTIONAL, so it leaves this required register: 116 -> 115 and 12 -> 11.
-    assert.equal(required.length, 110);
+    // Operator ruling 2026-12-31 moves technology rdIntensity REQUIRED -> OPTIONAL: 110 -> 109.
+    assert.equal(required.length, 109);
     // W11-DO/DS/ED moved 21 -> 18. W11-EL moved energy roce and evEbitda to DERIVED: 18 -> 15.
     // W11-EN moved energy fcfYield (the last Energy row): 15 -> 14. W11-EQ moved insurance IM-007
     // (the last Insurance row): 14 -> 13. W11-EU moved consumer peRatio: 13 -> 12. PA 049 removed
