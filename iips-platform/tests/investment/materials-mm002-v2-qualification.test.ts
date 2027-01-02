@@ -187,18 +187,26 @@ describe('Materials MM-002 — v2.0.0 subsegment-keyed mapping', () => {
     );
   });
 
-  test('a quarterly target is refused; pinning the annual period end resolves the annual figure', () => {
+  test('a quarterly headline resolves the annual figure; pinning the quarter still refuses', () => {
     const spec: Case = {
       subSegment: 'steel',
       periods: [quarter(), annual(FY26), annual(FY25)],
       metrics: [kt('MM_STEEL_PRODUCTION_KT', 6_000), kt('MM_STEEL_PRODUCTION_KT', 1_600, { periodEnd: Q1_END, observedAt: '2026-08-10' })],
     };
     assert.equal(qualify(spec).periodEnd, Q1_END);
-    assertRefused(mm002(spec), 'PERIOD_MISMATCH', 'FIELD_PERIOD_MISMATCH');
+
+    // Variant B (2027-01-02): the annual-anchored subsector metric resolves on the filed annual
+    // behind the quarter headline — 6,000 (annual), not the quarter's 1,600.
+    const headline = mm002(spec);
+    assert.equal(headline.outcome, 'RESOLVED', headline.note);
+    assert.equal(headline.value, 6_000);
 
     const pinned = mm002({ ...spec, periodEnd: END });
     assert.equal(pinned.outcome, 'RESOLVED', pinned.note);
     assert.equal(pinned.value, 6_000);
+
+    // An explicit quarter pin keeps legacy semantics: refused, never read as a quarter figure.
+    assertRefused(mm002({ ...spec, periodEnd: Q1_END }), 'PERIOD_MISMATCH', 'FIELD_PERIOD_MISMATCH');
   });
 
   test('a unit other than COUNT is refused', () => {

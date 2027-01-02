@@ -46,7 +46,7 @@ import {
 } from './w05LifecycleFixture';
 
 const AS_OF_FRESH = '2026-09-15'; // FY2026 (ended 2026-03-31) is 168 days old — inside the 200-day P&L window
-const AS_OF_STALE = '2026-11-17'; // the same period is 231 days old — outside it
+const AS_OF_STALE = '2027-09-30'; // FY26 filed 2026-05-16: 502 days before this clock, beyond the 460-day cap
 
 function rightsSummary() {
   return rightsBlockOf(syntheticRightsRecord(AS_OF_FRESH));

@@ -381,7 +381,7 @@ describe('S4-R3 — the candidate dataset built by the real CLI', () => {
 });
 
 describe('S4-R3 — assessment freshness is not lifted by quarterly data or by a still-stale annual', () => {
-  it('Infosys remains 958 days stale; Marico improves to 228 but remains stale; KEC remains 228 annual days stale', () => {
+  it('Infosys remains beyond the supersession cap; Marico and KEC are fresh on the filing anchor', () => {
     const expected: Record<string, { dataAsOf: string; stalenessDays: number; quarterlyPeriods: number }> = {
       [INFOSYS]: { dataAsOf: '2024-03-31', stalenessDays: 958, quarterlyPeriods: 0 },
       [MARICO]: { dataAsOf: '2026-03-31', stalenessDays: 228, quarterlyPeriods: 0 },
@@ -391,11 +391,19 @@ describe('S4-R3 — assessment freshness is not lifted by quarterly data or by a
       const payload = payloadFor(issuerId);
       assert.equal(payload.asOf.dataAsOf, want.dataAsOf, issuerId);
       assert.equal(payload.asOf.stalenessDays, want.stalenessDays, issuerId);
-      assert.equal(payload.asOf.staleBeyondPolicy, true, issuerId);
       assert.equal(payload.data.series.quarterlyPeriods, want.quarterlyPeriods, issuerId);
-      assert.ok(payload.quality.flags.some((flag: any) => flag.code === 'STALE_STATEMENTS'), issuerId);
-      assert.ok(payload.confidence.caps.includes('STALE_DATA'), issuerId);
-      assert.equal(payload.quality.verdict, 'MATERIAL_CONCERNS', issuerId);
+      // Operator ruling 2027-01-02 (Variant B): freshness runs from the filing anchor under the
+      // annual supersession cap. Infosys' FY24 annual was filed 2024-04-18 (beyond the cap at this
+      // clock) and stays stale; Marico (filed 2026-05-05) and KEC (filed 2026-05-16) are inside it,
+      // so the 228 period-end days are published but no longer decide the verdict.
+      const stale = issuerId === INFOSYS;
+      assert.equal(payload.asOf.staleBeyondPolicy, stale, issuerId);
+      assert.equal(payload.quality.flags.some((flag: any) => flag.code === 'STALE_STATEMENTS'), stale, issuerId);
+      assert.equal(payload.confidence.caps.includes('STALE_DATA'), stale, issuerId);
+      // Marico comes out CLEAN; KEC stays MATERIAL_CONCERNS on its remaining (non-staleness) flags —
+      // only the staleness flag and cap lifted for it.
+      const verdicts: Record<string, string> = { [INFOSYS]: 'MATERIAL_CONCERNS', [MARICO]: 'CLEAN', [KEC]: 'MATERIAL_CONCERNS' };
+      assert.equal(payload.quality.verdict, verdicts[issuerId], issuerId);
     }
   });
 

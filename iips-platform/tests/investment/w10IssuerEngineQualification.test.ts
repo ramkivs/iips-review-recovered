@@ -212,12 +212,19 @@ describe('W10 qualification — fail closed on absent, invalid or unusable evide
   });
 
   test('a statement older than the frozen freshness window is stale, and the window is published', () => {
-    const report = bank(BANK_METRICS, BANK_PERIODS, '2026-11-12');
+    // Variant B: freshness runs from the filing anchor (FY26 filed 2026-05-16) under the annual
+    // supersession cap — at 2026-11-12 the filing is 180 days old, inside the cap, so it resolves.
+    const withinCap = bank(BANK_METRICS, BANK_PERIODS, '2026-11-12');
+    const freshField = fieldOf(withinCap, 'sector.banking', 'BM-005');
+    assert.equal(freshField.outcome, 'RESOLVED', freshField.note);
+
+    // Beyond the cap (filed 502 days before the clock) the same statement is stale, cap published.
+    const report = bank(BANK_METRICS, BANK_PERIODS, '2027-09-30');
     const field = fieldOf(report, 'sector.banking', 'BM-005');
     assert.equal(field.outcome, 'STALE');
     assert.deepEqual(field.codes, ['FIELD_STALE']);
-    assert.match(field.note, /226 days/);
-    assert.match(field.note, /200 days/);
+    assert.match(field.note, /502 days/);
+    assert.match(field.note, /460 days/);
     assert.equal(report.engines[0]!.state, 'NOT_QUALIFIED');
     assert.deepEqual(report.engines[0]!.codes, ['ENGINE_REQUIRED_INPUT_UNRESOLVED']);
   });
@@ -767,7 +774,7 @@ describe('W10 qualification — Batch 1A PA 038 (backlog / BACKLOG_TO_REVENUE_X)
     }
   });
 
-  test('backlog enforces INR_CRORE unit, same period, CONSOLIDATED scope, BALANCE_SHEET freshness and positive revenue', () => {
+  test('backlog enforces INR_CRORE unit, same period, CONSOLIDATED scope, supersession-cap freshness and positive revenue', () => {
     const wrongUnit = qualifyIssuerToEngines({
       content: orderBookDataset({ orderBookOverrides: { unit: 'INR' as never } }),
       issuerId: IND_ISSUER,
@@ -807,9 +814,12 @@ describe('W10 qualification — Batch 1A PA 038 (backlog / BACKLOG_TO_REVENUE_X)
     const bsFreshnessExceeded = qualifyIssuerToEngines({
       content: orderBookDataset(),
       issuerId: IND_ISSUER,
-      asOf: AS_OF, // 183 days after 2026-03-31
+      asOf: AS_OF, // 183 days after 2026-03-31 by period end; 137 days on the filing anchor
       engineIds: ['sector.industrials'],
-      policy: { pnlFreshnessDays: 250, balanceSheetFreshnessDays: 180 },
+      // Variant B: for the annual target the supersession cap governs in place of the day
+      // windows, so the cap is the knob tightened here — 137 days is beyond a 100-day cap
+      // while sitting inside the 180-day balance-sheet window.
+      policy: { pnlFreshnessDays: 250, balanceSheetFreshnessDays: 180, annualFreshnessCapDays: 100 },
     });
     assert.equal(fieldOf(bsFreshnessExceeded, 'sector.industrials', 'backlog').outcome, 'STALE');
     assert.deepEqual(fieldOf(bsFreshnessExceeded, 'sector.industrials', 'backlog').codes, ['FIELD_STALE']);
@@ -817,7 +827,7 @@ describe('W10 qualification — Batch 1A PA 038 (backlog / BACKLOG_TO_REVENUE_X)
     const pnlFreshnessExceeded = qualifyIssuerToEngines({
       content: orderBookDataset(),
       issuerId: IND_ISSUER,
-      asOf: '2026-11-12', // 226 days: within 250d BALANCE_SHEET window but outside 200d P&L window
+      asOf: '2027-09-30', // filing-anchor age 502 days: beyond the 460-day supersession cap
       engineIds: ['sector.industrials'],
     });
     assert.equal(fieldOf(pnlFreshnessExceeded, 'sector.industrials', 'backlog').outcome, 'STALE');
@@ -1290,8 +1300,9 @@ describe('W10 Batch 2 — PA reconciliation (001, 002, 007, 012, 013, 015, 019, 
     assert.equal(fieldOf(overflowFee, 'sector.hospitality', 'feeMix').outcome, 'INVALID');
     assert.deepEqual(fieldOf(overflowFee, 'sector.hospitality', 'feeMix').codes, ['FIELD_CROSS_FIELD_VIOLATION']);
 
-    // Stale period (> 200d) -> STALE.
-    const staleFee = qualifyIssuerToEngines({ content: makeHotel(filed(240, FY26.periodEnd)), issuerId: HOSP_ISSUER, asOf: '2026-12-31', engineIds: ['sector.hospitality'] });
+    // Beyond the supersession cap on the filing anchor (FY26 filed 2026-05-16; 502 days at
+    // 2027-09-30, past the 460-day cap) -> STALE.
+    const staleFee = qualifyIssuerToEngines({ content: makeHotel(filed(240, FY26.periodEnd)), issuerId: HOSP_ISSUER, asOf: '2027-09-30', engineIds: ['sector.hospitality'] });
     assert.equal(fieldOf(staleFee, 'sector.hospitality', 'feeMix').outcome, 'STALE');
 
     // Smuggled V4 line item under V3 -> UNSUPPORTED (FIELD_SOURCE_UNSUPPORTED).

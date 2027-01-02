@@ -146,6 +146,31 @@ function evidenceOf(
 }
 
 /** One issuer's resolution context: period views, W07 capital structure and per-derivation memo. */
+/**
+ * Derivations whose definition is annual: consecutive-annual comparisons (explicit annual
+ * guards), W07 one-instant multiples, annual cash-flow ratios, annual-series indexes and
+ * stock/flow multiples scaled to a full year. Under the Variant B ruling (2027-01-02) these
+ * resolve against the latest filed annual even when a fresher quarter/TTM is the headline
+ * target; every other derivation (margins, closing-balance ratios) keeps reading the
+ * headline period exactly as before.
+ */
+const ANNUAL_ANCHORED_DERIVATIONS: ReadonlySet<DerivationId> = new Set<DerivationId>([
+  'REVENUE_GROWTH_YOY_PCT',
+  'CM_AUM_GROWTH_YOY_PCT',
+  'RAB_GROWTH_YOY_PCT',
+  'IN_ORDER_GROWTH_YOY_PCT',
+  'GROSS_DEBT_TO_EBITDA_X',
+  'EV_TO_TRAILING_EBITDA_X',
+  'FCF_YIELD_MCAP_PCT',
+  'TELECOM_FCF_YIELD_MCAP_PCT',
+  'PE_RATIO_X',
+  'CAPEX_TO_REVENUE_PCT',
+  'FFO_TO_GROSS_DEBT_PCT',
+  'BACKLOG_TO_REVENUE_X',
+  'MARGIN_RESILIENCE_INDEX',
+  'RECEIVABLE_DAYS',
+]);
+
 export class FieldResolver {
   private readonly memo = new Map<DerivationId, Resolution>();
   private capitalStructure: CapitalStructure | null = null;
@@ -410,7 +435,9 @@ export class FieldResolver {
 
   /** The view a field resolves against: derivations are annual-anchored under mixed-period qualification. */
   private viewFor(mapping: FieldMapping): FinancialPeriodView | null {
-    return mapping.source.kind === 'DERIVATION' ? (this.annualTarget ?? this.target) : this.target;
+    return mapping.source.kind === 'DERIVATION' && ANNUAL_ANCHORED_DERIVATIONS.has(mapping.source.derivationId)
+      ? (this.annualTarget ?? this.target)
+      : this.target;
   }
 
   /**
@@ -1494,11 +1521,11 @@ export class FieldResolver {
   }
 
   private computeDerivation(derivationId: DerivationId): Resolution {
-    // Mixed-period ruling: derivations resolve against the annual target when one exists
-    // (consecutive-annual and annual-ratio derivations are annual-anchored by construction);
-    // otherwise they keep the legacy headline-target behaviour.
-    const view = this.annualTarget ?? this.target;
-    const prior = this.annualTarget !== null ? this.annualPrior : this.prior;
+    // Mixed-period ruling (Variant B, scoped): only ANNUAL_ANCHORED_DERIVATIONS resolve
+    // against the annual target; period-generic derivations keep the headline target.
+    const useAnnual = this.annualTarget !== null && ANNUAL_ANCHORED_DERIVATIONS.has(derivationId);
+    const view = useAnnual ? this.annualTarget : this.target;
+    const prior = useAnnual ? this.annualPrior : this.prior;
     if (view === null) {
       return refuse('MISSING', 'ENGINE_NO_CONSOLIDATED_PERIOD', 'No annual consolidated period exists, so no derivation can run.');
     }
@@ -1955,11 +1982,13 @@ export class FieldResolver {
       if (pnlAge < 0) {
         return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `MANAGEMENT_AND_FRANCHISE_FEE_REVENUE period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+          `MANAGEMENT_AND_FRANCHISE_FEE_REVENUE period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`,
         );
       }
 
@@ -2069,18 +2098,21 @@ export class FieldResolver {
       if (age < 0) {
         return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const bsLimit = this.freshnessLimitDays(view, this.context.policy.balanceSheetFreshnessDays);
+      const anchorAge = this.freshnessAgeDays(view) ?? age;
+      if (anchorAge > pnlLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `Trailing consolidated EBITDA period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+          `Trailing consolidated EBITDA period end ${view.periodEnd} is ${anchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`,
         );
       }
-      if (age > this.context.policy.balanceSheetFreshnessDays) {
+      if (anchorAge > bsLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `Balance-sheet period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the balance-sheet window is ${this.context.policy.balanceSheetFreshnessDays} days.`,
+          `Balance-sheet period end ${view.periodEnd} is ${anchorAge} days before ${this.context.asOf}; the balance-sheet window is ${bsLimit} days.`,
         );
       }
 
@@ -2418,11 +2450,13 @@ export class FieldResolver {
       if (age < 0) {
         return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? age;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+          `${derivationId} period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`,
         );
       }
 
@@ -2648,11 +2682,13 @@ export class FieldResolver {
       if (age < 0) {
         return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (age > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? age;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+          `${derivationId} period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`,
         );
       }
 
@@ -2828,11 +2864,13 @@ export class FieldResolver {
       if (pnlAge < 0) {
         return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
       }
-      if (pnlAge > this.context.policy.pnlFreshnessDays) {
+      const pnlLimit = this.freshnessLimitDays(view, this.context.policy.pnlFreshnessDays);
+      const pnlAnchorAge = this.freshnessAgeDays(view) ?? pnlAge;
+      if (pnlAnchorAge > pnlLimit) {
         return refuse(
           'STALE',
           'FIELD_STALE',
-          `R&D / revenue period end ${view.periodEnd} is ${pnlAge} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+          `R&D / revenue period end ${view.periodEnd} is ${pnlAnchorAge} days before ${this.context.asOf}; the P&L window is ${pnlLimit} days.`,
         );
       }
 
